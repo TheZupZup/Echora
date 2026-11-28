@@ -3,8 +3,8 @@
 //! Phase 2 of docs/development/rust-backend.md moves the client here in
 //! steps. First, reading what a server answers ([response], over the JSON
 //! reader in [json]), and building what is asked ([request]: the URLs and
-//! the credentials in them). The requests themselves still go out from
-//! Dart.
+//! the credentials in them). Dart still drives the requests, sent through
+//! [crate::http] on Linux and the platform's HTTP stack on Android.
 
 pub mod json;
 pub mod request;
