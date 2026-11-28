@@ -28,6 +28,9 @@ mod frb_generated;
 pub mod http;
 pub mod library_grouping;
 pub mod local_reconcile;
+pub mod lyrics;
+#[cfg(test)]
+mod lyrics_cases_test;
 mod normalize;
 pub mod optical;
 pub mod playback_rules;

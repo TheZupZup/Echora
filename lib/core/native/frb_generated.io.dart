@@ -11,6 +11,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
 import 'api/core.dart';
 import 'api/http.dart';
+import 'api/lyrics.dart';
 import 'api/scan.dart';
 import 'api/subsonic.dart';
 import 'frb_generated.dart';
@@ -119,6 +120,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<HttpHeader> dco_decode_list_http_header(dynamic raw);
 
   @protected
+  List<LyricsLine> dco_decode_list_lyrics_line(dynamic raw);
+
+  @protected
   List<FileStamp?> dco_decode_list_opt_box_autoadd_file_stamp(dynamic raw);
 
   @protected
@@ -150,6 +154,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<SubsonicSong> dco_decode_list_subsonic_song(dynamic raw);
+
+  @protected
+  LyricsLine dco_decode_lyrics_line(dynamic raw);
 
   @protected
   String? dco_decode_opt_String(dynamic raw);
@@ -184,6 +191,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   WalkFault? dco_decode_opt_box_autoadd_walk_fault(dynamic raw);
+
+  @protected
+  List<LyricsLine>? dco_decode_opt_list_lyrics_line(dynamic raw);
 
   @protected
   Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw);
@@ -353,6 +363,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<HttpHeader> sse_decode_list_http_header(SseDeserializer deserializer);
 
   @protected
+  List<LyricsLine> sse_decode_list_lyrics_line(SseDeserializer deserializer);
+
+  @protected
   List<FileStamp?> sse_decode_list_opt_box_autoadd_file_stamp(
       SseDeserializer deserializer);
 
@@ -393,6 +406,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  LyricsLine sse_decode_lyrics_line(SseDeserializer deserializer);
+
+  @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
@@ -428,6 +444,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   WalkFault? sse_decode_opt_box_autoadd_walk_fault(
+      SseDeserializer deserializer);
+
+  @protected
+  List<LyricsLine>? sse_decode_opt_list_lyrics_line(
       SseDeserializer deserializer);
 
   @protected
@@ -609,6 +629,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<HttpHeader> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_lyrics_line(
+      List<LyricsLine> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_opt_box_autoadd_file_stamp(
       List<FileStamp?> self, SseSerializer serializer);
 
@@ -652,6 +676,9 @@ abstract class LinthraBridgeApiImplPlatform
       List<SubsonicSong> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_lyrics_line(LyricsLine self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
@@ -689,6 +716,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_walk_fault(
       WalkFault? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_list_lyrics_line(
+      List<LyricsLine>? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_list_prim_u_8_strict(
