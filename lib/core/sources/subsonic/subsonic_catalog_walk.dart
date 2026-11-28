@@ -9,6 +9,8 @@ class SubsonicCatalogWalk {
     required this.missingAlbumCount,
     required this.trackCount,
     required this.truncated,
+    required this.isComplete,
+    required this.worthResuming,
     this.failedAlbumCount = 0,
     this.listingConfirmed = true,
     this.stopped = false,
@@ -50,15 +52,11 @@ class SubsonicCatalogWalk {
   ///
   /// A handful of missing albums is expected (a rescan on the server removed
   /// them mid-walk) and their rows really are stale. When a large share of the
-  /// list goes missing, something other than an edit is going on, so the walk
-  /// is not trusted to prune: the rows stay until a later sync, which will not
-  /// list those albums at all if they are truly gone.
-  bool get isComplete =>
-      !stopped &&
-      !truncated &&
-      failedAlbumCount == 0 &&
-      listingConfirmed &&
-      missingAlbumCount * _maxMissingAlbumRatio <= albumCount;
+  /// list goes missing (more than one album in ten), something other than an
+  /// edit is going on, so the walk is not trusted to prune: the rows stay
+  /// until a later sync, which will not list those albums at all if they are
+  /// truly gone. Decided in the Rust core, with the walk.
+  final bool isComplete;
 
   /// Whether running the walk again soon could get further: a rescan on the
   /// server took out many albums (they won't be listed next time), or the
@@ -68,9 +66,5 @@ class SubsonicCatalogWalk {
   /// would fail it the same way, after reading everything before it again,
   /// on every launch and resume. A manual sync still retries it. Not a
   /// truncated walk either: it would only hit the page cap again.
-  bool get worthResuming =>
-      !stopped && !truncated && failedAlbumCount == 0 && !isComplete;
-
-  /// At most one album in ten may go missing for the walk to count as complete.
-  static const int _maxMissingAlbumRatio = 10;
+  final bool worthResuming;
 }

@@ -7,8 +7,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `album`, `artist`, `named`, `not_subsonic`, `of`, `read`, `song`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`
+// These functions are ignored because they are not marked as `pub`: `album`, `artist`, `count`, `named`, `not_subsonic`, `of`, `read`, `song`, `step`, `walk_step`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`, `from`
 
 /// `{base_url}/rest/{method}.view` with the credentials and `params` in its
 /// query (see `subsonic::request::url`).
@@ -51,6 +51,33 @@ SubsonicReply readSubsonic(
         call: call,
         body: body,
         what: what);
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>>
+abstract class SubsonicWalk implements RustOpaqueInterface {
+  SubsonicWalkStep albumRead({required int songCount});
+
+  SubsonicWalkStep batchDelivered({required bool keepGoing});
+
+  SubsonicWalkStep failed({required SubsonicFailureKind kind});
+
+  factory SubsonicWalk(
+          {required int pageSize,
+          required int maxPages,
+          required int batchSize,
+          required List<int> retryMs}) =>
+      LinthraBridge.instance.api.crateApiSubsonicSubsonicWalkNew(
+          pageSize: pageSize,
+          maxPages: maxPages,
+          batchSize: batchSize,
+          retryMs: retryMs);
+
+  SubsonicWalkStep pageRead(
+      {required List<String> albumIds, required int entryCount});
+
+  SubsonicWalkStep pinged();
+
+  SubsonicWalkStep start();
+}
 
 class SubsonicAlbum {
   final String id;
@@ -134,6 +161,22 @@ enum SubsonicCall {
   lyrics,
   probe,
   browse,
+  ;
+}
+
+/// Why a request of the walk failed, as the Dart client reports it
+/// (`SubsonicErrorKind`).
+enum SubsonicFailureKind {
+  invalidUrl,
+  notReachable,
+  cleartextBlocked,
+  insecureConnection,
+  unauthorized,
+  notSubsonic,
+  serverError,
+  streamUnavailable,
+  unsupportedResponse,
+  unexpected,
   ;
 }
 
@@ -422,4 +465,125 @@ class SubsonicSong {
           durationSeconds == other.durationSeconds &&
           created == other.created &&
           coverArt == other.coverArt;
+}
+
+/// What the walk asks for next (see `subsonic::walk::Step`).
+enum SubsonicWalkAction {
+  /// The album list page at `offset`, `size` albums.
+  listPage,
+
+  /// The songs of album `album_id`.
+  readAlbum,
+
+  /// A ping.
+  ping,
+
+  /// Hand the tracks read so far to the sync.
+  deliverBatch,
+
+  /// End with the error the last request failed with.
+  failWithLast,
+
+  /// End with the error the album being read failed with.
+  failWithAlbum,
+
+  /// Over: see `summary`.
+  done,
+  ;
+}
+
+class SubsonicWalkStep {
+  final SubsonicWalkAction action;
+  final int offset;
+  final int size;
+  final String albumId;
+
+  /// Set on a retry: wait this long before the request.
+  final int? waitMs;
+  final SubsonicWalkSummary? summary;
+
+  const SubsonicWalkStep({
+    required this.action,
+    required this.offset,
+    required this.size,
+    required this.albumId,
+    this.waitMs,
+    this.summary,
+  });
+
+  @override
+  int get hashCode =>
+      action.hashCode ^
+      offset.hashCode ^
+      size.hashCode ^
+      albumId.hashCode ^
+      waitMs.hashCode ^
+      summary.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SubsonicWalkStep &&
+          runtimeType == other.runtimeType &&
+          action == other.action &&
+          offset == other.offset &&
+          size == other.size &&
+          albumId == other.albumId &&
+          waitMs == other.waitMs &&
+          summary == other.summary;
+}
+
+class SubsonicWalkSummary {
+  final int albumCount;
+  final int missingAlbumCount;
+  final int failedAlbumCount;
+  final int trackCount;
+  final bool truncated;
+  final bool listingConfirmed;
+  final bool stopped;
+
+  /// Whether every album was read, so the rows the walk didn't see may go.
+  final bool isComplete;
+
+  /// Whether running the walk again soon could get further.
+  final bool worthResuming;
+
+  const SubsonicWalkSummary({
+    required this.albumCount,
+    required this.missingAlbumCount,
+    required this.failedAlbumCount,
+    required this.trackCount,
+    required this.truncated,
+    required this.listingConfirmed,
+    required this.stopped,
+    required this.isComplete,
+    required this.worthResuming,
+  });
+
+  @override
+  int get hashCode =>
+      albumCount.hashCode ^
+      missingAlbumCount.hashCode ^
+      failedAlbumCount.hashCode ^
+      trackCount.hashCode ^
+      truncated.hashCode ^
+      listingConfirmed.hashCode ^
+      stopped.hashCode ^
+      isComplete.hashCode ^
+      worthResuming.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SubsonicWalkSummary &&
+          runtimeType == other.runtimeType &&
+          albumCount == other.albumCount &&
+          missingAlbumCount == other.missingAlbumCount &&
+          failedAlbumCount == other.failedAlbumCount &&
+          trackCount == other.trackCount &&
+          truncated == other.truncated &&
+          listingConfirmed == other.listingConfirmed &&
+          stopped == other.stopped &&
+          isComplete == other.isComplete &&
+          worthResuming == other.worthResuming;
 }

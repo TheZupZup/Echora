@@ -74,7 +74,7 @@ class LinthraBridge extends BaseEntrypoint<LinthraBridgeApi,
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => -783604914;
+  int get rustContentHash => 1662180610;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -85,6 +85,32 @@ class LinthraBridge extends BaseEntrypoint<LinthraBridgeApi,
 }
 
 abstract class LinthraBridgeApi extends BaseApi {
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkAlbumRead(
+      {required SubsonicWalk that, required int songCount});
+
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkBatchDelivered(
+      {required SubsonicWalk that, required bool keepGoing});
+
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkFailed(
+      {required SubsonicWalk that, required SubsonicFailureKind kind});
+
+  SubsonicWalk crateApiSubsonicSubsonicWalkNew(
+      {required int pageSize,
+      required int maxPages,
+      required int batchSize,
+      required List<int> retryMs});
+
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkPageRead(
+      {required SubsonicWalk that,
+      required List<String> albumIds,
+      required int entryCount});
+
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkPinged(
+      {required SubsonicWalk that});
+
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkStart(
+      {required SubsonicWalk that});
+
   Future<int> crateApiCoreBridgeAbiVersion();
 
   Stream<int> crateApiCoreBridgeCount({required int to});
@@ -126,6 +152,14 @@ abstract class LinthraBridgeApi extends BaseApi {
 
   Future<FolderWalk> crateApiScanWalkFolder(
       {required String folder, required int stallLimitMs});
+
+  RustArcIncrementStrongCountFnType
+      get rust_arc_increment_strong_count_SubsonicWalk;
+
+  RustArcDecrementStrongCountFnType
+      get rust_arc_decrement_strong_count_SubsonicWalk;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_SubsonicWalkPtr;
 }
 
 class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
@@ -138,12 +172,207 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   });
 
   @override
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkAlbumRead(
+      {required SubsonicWalk that, required int songCount}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+            that, serializer);
+        sse_encode_u_32(songCount, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 1)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_subsonic_walk_step,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicSubsonicWalkAlbumReadConstMeta,
+      argValues: [that, songCount],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicSubsonicWalkAlbumReadConstMeta =>
+      const TaskConstMeta(
+        debugName: "SubsonicWalk_album_read",
+        argNames: ["that", "songCount"],
+      );
+
+  @override
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkBatchDelivered(
+      {required SubsonicWalk that, required bool keepGoing}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+            that, serializer);
+        sse_encode_bool(keepGoing, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 2)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_subsonic_walk_step,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicSubsonicWalkBatchDeliveredConstMeta,
+      argValues: [that, keepGoing],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicSubsonicWalkBatchDeliveredConstMeta =>
+      const TaskConstMeta(
+        debugName: "SubsonicWalk_batch_delivered",
+        argNames: ["that", "keepGoing"],
+      );
+
+  @override
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkFailed(
+      {required SubsonicWalk that, required SubsonicFailureKind kind}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+            that, serializer);
+        sse_encode_subsonic_failure_kind(kind, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 3)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_subsonic_walk_step,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicSubsonicWalkFailedConstMeta,
+      argValues: [that, kind],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicSubsonicWalkFailedConstMeta =>
+      const TaskConstMeta(
+        debugName: "SubsonicWalk_failed",
+        argNames: ["that", "kind"],
+      );
+
+  @override
+  SubsonicWalk crateApiSubsonicSubsonicWalkNew(
+      {required int pageSize,
+      required int maxPages,
+      required int batchSize,
+      required List<int> retryMs}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_u_32(pageSize, serializer);
+        sse_encode_u_32(maxPages, serializer);
+        sse_encode_u_32(batchSize, serializer);
+        sse_encode_list_prim_u_32_loose(retryMs, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 4)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData:
+            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicSubsonicWalkNewConstMeta,
+      argValues: [pageSize, maxPages, batchSize, retryMs],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicSubsonicWalkNewConstMeta =>
+      const TaskConstMeta(
+        debugName: "SubsonicWalk_new",
+        argNames: ["pageSize", "maxPages", "batchSize", "retryMs"],
+      );
+
+  @override
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkPageRead(
+      {required SubsonicWalk that,
+      required List<String> albumIds,
+      required int entryCount}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+            that, serializer);
+        sse_encode_list_String(albumIds, serializer);
+        sse_encode_u_32(entryCount, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 5)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_subsonic_walk_step,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicSubsonicWalkPageReadConstMeta,
+      argValues: [that, albumIds, entryCount],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicSubsonicWalkPageReadConstMeta =>
+      const TaskConstMeta(
+        debugName: "SubsonicWalk_page_read",
+        argNames: ["that", "albumIds", "entryCount"],
+      );
+
+  @override
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkPinged(
+      {required SubsonicWalk that}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+            that, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_subsonic_walk_step,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicSubsonicWalkPingedConstMeta,
+      argValues: [that],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicSubsonicWalkPingedConstMeta =>
+      const TaskConstMeta(
+        debugName: "SubsonicWalk_pinged",
+        argNames: ["that"],
+      );
+
+  @override
+  SubsonicWalkStep crateApiSubsonicSubsonicWalkStart(
+      {required SubsonicWalk that}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+            that, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 7)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_subsonic_walk_step,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicSubsonicWalkStartConstMeta,
+      argValues: [that],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicSubsonicWalkStartConstMeta =>
+      const TaskConstMeta(
+        debugName: "SubsonicWalk_start",
+        argNames: ["that"],
+      );
+
+  @override
   Future<int> crateApiCoreBridgeAbiVersion() {
     return handler.executeNormal(NormalTask(
       callFfi: (port_) {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 1, port: port_);
+            funcId: 8, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_u_32,
@@ -170,7 +399,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_u_32(to, serializer);
         sse_encode_StreamSink_u_32_Sse(sink, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 2, port: port_);
+            funcId: 9, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -206,7 +435,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_bool(followRedirects, serializer);
         sse_encode_StreamSink_http_part_Sse(sink, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 3, port: port_);
+            funcId: 10, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -241,7 +470,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(root, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 4, port: port_);
+            funcId: 11, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -267,7 +496,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(path, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 5, port: port_);
+            funcId: 12, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
@@ -299,7 +528,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_subsonic_call(call, serializer);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_subsonic_read(what, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 13)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_reply,
@@ -326,7 +555,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(path, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 7, port: port_);
+            funcId: 14, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_file_stamp,
@@ -352,7 +581,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_String(paths, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 8, port: port_);
+            funcId: 15, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_opt_box_autoadd_file_stamp,
@@ -377,7 +606,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(password, serializer);
         sse_encode_String(salt, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 9)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 16)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -408,7 +637,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(method, serializer);
         sse_encode_box_autoadd_subsonic_login(login, serializer);
         sse_encode_list_subsonic_param(params, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 10)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 17)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -435,7 +664,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(folder, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 11, port: port_);
+            funcId: 18, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_folder_walk,
@@ -452,10 +681,42 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         argNames: ["folder", "stallLimitMs"],
       );
 
+  RustArcIncrementStrongCountFnType
+      get rust_arc_increment_strong_count_SubsonicWalk => wire
+          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk;
+
+  RustArcDecrementStrongCountFnType
+      get rust_arc_decrement_strong_count_SubsonicWalk => wire
+          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk;
+
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return AnyhowException(raw as String);
+  }
+
+  @protected
+  SubsonicWalk
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return SubsonicWalkImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  SubsonicWalk
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return SubsonicWalkImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  SubsonicWalk
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return SubsonicWalkImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -525,7 +786,20 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicWalkSummary dco_decode_box_autoadd_subsonic_walk_summary(
+      dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_subsonic_walk_summary(raw);
+  }
+
+  @protected
   int dco_decode_box_autoadd_u_16(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as int;
+  }
+
+  @protected
+  int dco_decode_box_autoadd_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
   }
@@ -627,6 +901,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  List<int> dco_decode_list_prim_u_32_loose(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as List<int>;
+  }
+
+  @protected
+  Uint32List dco_decode_list_prim_u_32_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as Uint32List;
+  }
+
+  @protected
   List<int> dco_decode_list_prim_u_8_loose(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as List<int>;
@@ -717,9 +1003,24 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicWalkSummary? dco_decode_opt_box_autoadd_subsonic_walk_summary(
+      dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_subsonic_walk_summary(raw);
+  }
+
+  @protected
   int? dco_decode_opt_box_autoadd_u_16(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_u_16(raw);
+  }
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_32(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_u_32(raw);
   }
 
   @protected
@@ -776,6 +1077,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   SubsonicCall dco_decode_subsonic_call(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return SubsonicCall.values[raw as int];
+  }
+
+  @protected
+  SubsonicFailureKind dco_decode_subsonic_failure_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return SubsonicFailureKind.values[raw as int];
   }
 
   @protected
@@ -893,6 +1200,47 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicWalkAction dco_decode_subsonic_walk_action(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return SubsonicWalkAction.values[raw as int];
+  }
+
+  @protected
+  SubsonicWalkStep dco_decode_subsonic_walk_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return SubsonicWalkStep(
+      action: dco_decode_subsonic_walk_action(arr[0]),
+      offset: dco_decode_u_32(arr[1]),
+      size: dco_decode_u_32(arr[2]),
+      albumId: dco_decode_String(arr[3]),
+      waitMs: dco_decode_opt_box_autoadd_u_32(arr[4]),
+      summary: dco_decode_opt_box_autoadd_subsonic_walk_summary(arr[5]),
+    );
+  }
+
+  @protected
+  SubsonicWalkSummary dco_decode_subsonic_walk_summary(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return SubsonicWalkSummary(
+      albumCount: dco_decode_u_32(arr[0]),
+      missingAlbumCount: dco_decode_u_32(arr[1]),
+      failedAlbumCount: dco_decode_u_32(arr[2]),
+      trackCount: dco_decode_u_32(arr[3]),
+      truncated: dco_decode_bool(arr[4]),
+      listingConfirmed: dco_decode_bool(arr[5]),
+      stopped: dco_decode_bool(arr[6]),
+      isComplete: dco_decode_bool(arr[7]),
+      worthResuming: dco_decode_bool(arr[8]),
+    );
+  }
+
+  @protected
   int dco_decode_u_16(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
@@ -917,6 +1265,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  BigInt dco_decode_usize(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeU64(raw);
+  }
+
+  @protected
   WalkFault dco_decode_walk_fault(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -934,6 +1288,33 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     // Codec=Sse (Serialization based), see doc to use other codecs
     final inner = sse_decode_String(deserializer);
     return AnyhowException(inner);
+  }
+
+  @protected
+  SubsonicWalk
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return SubsonicWalkImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  SubsonicWalk
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return SubsonicWalkImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  SubsonicWalk
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return SubsonicWalkImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
   @protected
@@ -1009,9 +1390,22 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicWalkSummary sse_decode_box_autoadd_subsonic_walk_summary(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_subsonic_walk_summary(deserializer));
+  }
+
+  @protected
   int sse_decode_box_autoadd_u_16(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_u_16(deserializer));
+  }
+
+  @protected
+  int sse_decode_box_autoadd_u_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_u_32(deserializer));
   }
 
   @protected
@@ -1118,6 +1512,20 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       ans_.add(sse_decode_opt_box_autoadd_file_stamp(deserializer));
     }
     return ans_;
+  }
+
+  @protected
+  List<int> sse_decode_list_prim_u_32_loose(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getUint32List(len_);
+  }
+
+  @protected
+  Uint32List sse_decode_list_prim_u_32_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getUint32List(len_);
   }
 
   @protected
@@ -1293,11 +1701,34 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicWalkSummary? sse_decode_opt_box_autoadd_subsonic_walk_summary(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_subsonic_walk_summary(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   int? sse_decode_opt_box_autoadd_u_16(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_u_16(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_u_32(deserializer));
     } else {
       return null;
     }
@@ -1377,6 +1808,14 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     // Codec=Sse (Serialization based), see doc to use other codecs
     final inner = sse_decode_i_32(deserializer);
     return SubsonicCall.values[inner];
+  }
+
+  @protected
+  SubsonicFailureKind sse_decode_subsonic_failure_kind(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return SubsonicFailureKind.values[inner];
   }
 
   @protected
@@ -1505,6 +1944,58 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicWalkAction sse_decode_subsonic_walk_action(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return SubsonicWalkAction.values[inner];
+  }
+
+  @protected
+  SubsonicWalkStep sse_decode_subsonic_walk_step(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_action = sse_decode_subsonic_walk_action(deserializer);
+    final var_offset = sse_decode_u_32(deserializer);
+    final var_size = sse_decode_u_32(deserializer);
+    final var_albumId = sse_decode_String(deserializer);
+    final var_waitMs = sse_decode_opt_box_autoadd_u_32(deserializer);
+    final var_summary =
+        sse_decode_opt_box_autoadd_subsonic_walk_summary(deserializer);
+    return SubsonicWalkStep(
+        action: var_action,
+        offset: var_offset,
+        size: var_size,
+        albumId: var_albumId,
+        waitMs: var_waitMs,
+        summary: var_summary);
+  }
+
+  @protected
+  SubsonicWalkSummary sse_decode_subsonic_walk_summary(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_albumCount = sse_decode_u_32(deserializer);
+    final var_missingAlbumCount = sse_decode_u_32(deserializer);
+    final var_failedAlbumCount = sse_decode_u_32(deserializer);
+    final var_trackCount = sse_decode_u_32(deserializer);
+    final var_truncated = sse_decode_bool(deserializer);
+    final var_listingConfirmed = sse_decode_bool(deserializer);
+    final var_stopped = sse_decode_bool(deserializer);
+    final var_isComplete = sse_decode_bool(deserializer);
+    final var_worthResuming = sse_decode_bool(deserializer);
+    return SubsonicWalkSummary(
+        albumCount: var_albumCount,
+        missingAlbumCount: var_missingAlbumCount,
+        failedAlbumCount: var_failedAlbumCount,
+        trackCount: var_trackCount,
+        truncated: var_truncated,
+        listingConfirmed: var_listingConfirmed,
+        stopped: var_stopped,
+        isComplete: var_isComplete,
+        worthResuming: var_worthResuming);
+  }
+
+  @protected
   int sse_decode_u_16(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getUint16();
@@ -1528,6 +2019,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  BigInt sse_decode_usize(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getBigUint64();
+  }
+
+  @protected
   WalkFault sse_decode_walk_fault(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final var_interrupted = sse_decode_bool(deserializer);
@@ -1542,6 +2039,36 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       AnyhowException self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.message, serializer);
+  }
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SubsonicWalk self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as SubsonicWalkImpl).frbInternalSseEncode(move: true),
+        serializer);
+  }
+
+  @protected
+  void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SubsonicWalk self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as SubsonicWalkImpl).frbInternalSseEncode(move: false),
+        serializer);
+  }
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SubsonicWalk self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as SubsonicWalkImpl).frbInternalSseEncode(move: null),
+        serializer);
   }
 
   @protected
@@ -1630,9 +2157,22 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_box_autoadd_subsonic_walk_summary(
+      SubsonicWalkSummary self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_subsonic_walk_summary(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_u_16(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_16(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self, serializer);
   }
 
   @protected
@@ -1719,6 +2259,23 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     for (final item in self) {
       sse_encode_opt_box_autoadd_file_stamp(item, serializer);
     }
+  }
+
+  @protected
+  void sse_encode_list_prim_u_32_loose(
+      List<int> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer
+        .putUint32List(self is Uint32List ? self : Uint32List.fromList(self));
+  }
+
+  @protected
+  void sse_encode_list_prim_u_32_strict(
+      Uint32List self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putUint32List(self);
   }
 
   @protected
@@ -1873,12 +2430,33 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_subsonic_walk_summary(
+      SubsonicWalkSummary? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_subsonic_walk_summary(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_u_16(int? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_u_16(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_u_32(self, serializer);
     }
   }
 
@@ -1939,6 +2517,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_subsonic_call(SubsonicCall self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_subsonic_failure_kind(
+      SubsonicFailureKind self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
   }
@@ -2031,6 +2616,40 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_subsonic_walk_action(
+      SubsonicWalkAction self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_subsonic_walk_step(
+      SubsonicWalkStep self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_subsonic_walk_action(self.action, serializer);
+    sse_encode_u_32(self.offset, serializer);
+    sse_encode_u_32(self.size, serializer);
+    sse_encode_String(self.albumId, serializer);
+    sse_encode_opt_box_autoadd_u_32(self.waitMs, serializer);
+    sse_encode_opt_box_autoadd_subsonic_walk_summary(self.summary, serializer);
+  }
+
+  @protected
+  void sse_encode_subsonic_walk_summary(
+      SubsonicWalkSummary self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.albumCount, serializer);
+    sse_encode_u_32(self.missingAlbumCount, serializer);
+    sse_encode_u_32(self.failedAlbumCount, serializer);
+    sse_encode_u_32(self.trackCount, serializer);
+    sse_encode_bool(self.truncated, serializer);
+    sse_encode_bool(self.listingConfirmed, serializer);
+    sse_encode_bool(self.stopped, serializer);
+    sse_encode_bool(self.isComplete, serializer);
+    sse_encode_bool(self.worthResuming, serializer);
+  }
+
+  @protected
   void sse_encode_u_16(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putUint16(self);
@@ -2054,10 +2673,63 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_usize(BigInt self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putBigUint64(self);
+  }
+
+  @protected
   void sse_encode_walk_fault(WalkFault self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_bool(self.interrupted, serializer);
     sse_encode_bool(self.stalled, serializer);
     sse_encode_opt_box_autoadd_i_32(self.errno, serializer);
   }
+}
+
+@sealed
+class SubsonicWalkImpl extends RustOpaque implements SubsonicWalk {
+  // Not to be used by end users
+  SubsonicWalkImpl.frbInternalDcoDecode(List<dynamic> wire)
+      : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  SubsonicWalkImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        LinthraBridge.instance.api.rust_arc_increment_strong_count_SubsonicWalk,
+    rustArcDecrementStrongCount:
+        LinthraBridge.instance.api.rust_arc_decrement_strong_count_SubsonicWalk,
+    rustArcDecrementStrongCountPtr: LinthraBridge
+        .instance.api.rust_arc_decrement_strong_count_SubsonicWalkPtr,
+  );
+
+  SubsonicWalkStep albumRead({required int songCount}) => LinthraBridge
+      .instance.api
+      .crateApiSubsonicSubsonicWalkAlbumRead(that: this, songCount: songCount);
+
+  SubsonicWalkStep batchDelivered({required bool keepGoing}) =>
+      LinthraBridge.instance.api.crateApiSubsonicSubsonicWalkBatchDelivered(
+          that: this, keepGoing: keepGoing);
+
+  SubsonicWalkStep failed({required SubsonicFailureKind kind}) =>
+      LinthraBridge.instance.api
+          .crateApiSubsonicSubsonicWalkFailed(that: this, kind: kind);
+
+  SubsonicWalkStep pageRead(
+          {required List<String> albumIds, required int entryCount}) =>
+      LinthraBridge.instance.api.crateApiSubsonicSubsonicWalkPageRead(
+          that: this, albumIds: albumIds, entryCount: entryCount);
+
+  SubsonicWalkStep pinged() =>
+      LinthraBridge.instance.api.crateApiSubsonicSubsonicWalkPinged(
+        that: this,
+      );
+
+  SubsonicWalkStep start() =>
+      LinthraBridge.instance.api.crateApiSubsonicSubsonicWalkStart(
+        that: this,
+      );
 }
