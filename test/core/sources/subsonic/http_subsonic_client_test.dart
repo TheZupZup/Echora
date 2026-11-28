@@ -399,7 +399,7 @@ void main() {
       final probe = await client.probeStream(Uri.parse('$_base/rest/stream'));
 
       expect(probe.statusCode, 206);
-      expect(probe.isAudio, isTrue);
+      expect(probe.contentType, 'audio/mpeg');
     });
   });
 

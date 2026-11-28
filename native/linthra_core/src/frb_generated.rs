@@ -38,7 +38,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -136943225;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 2136116280;
 
 // Section: executor
 
@@ -549,6 +549,71 @@ fn wire__crate__api__scan__is_file_gone_impl(
                     .await,
                 )
             }
+        },
+    )
+}
+fn wire__crate__api__media__is_media_document_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "is_media_document",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_content_type = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::media::is_media_document(api_content_type))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__subsonic__judge_subsonic_stream_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "judge_subsonic_stream",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_status = <u16>::sse_decode(&mut deserializer);
+            let api_content_type = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::subsonic::judge_subsonic_stream(
+                    api_status,
+                    api_content_type,
+                ))?;
+                Ok(output_ok)
+            })())
         },
     )
 }
@@ -1622,6 +1687,19 @@ impl SseDecode for crate::api::subsonic::SubsonicSong {
     }
 }
 
+impl SseDecode for crate::api::subsonic::SubsonicStreamVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_problem =
+            <Option<crate::api::subsonic::SubsonicProblem>>::sse_decode(deserializer);
+        let mut var_problemStatus = <Option<u16>>::sse_decode(deserializer);
+        return crate::api::subsonic::SubsonicStreamVerdict {
+            problem: var_problem,
+            problem_status: var_problemStatus,
+        };
+    }
+}
+
 impl SseDecode for crate::api::subsonic::SubsonicWalkAction {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1746,10 +1824,10 @@ fn pde_ffi_dispatcher_primary_impl(
         9 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
         10 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
         11 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
-        14 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
-        16 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
-        20 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
+        16 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
+        22 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -1773,11 +1851,13 @@ fn pde_ffi_dispatcher_sync_impl(
         5 => wire__crate__api__subsonic__SubsonicWalk_page_read_impl(ptr, rust_vec_len, data_len),
         6 => wire__crate__api__subsonic__SubsonicWalk_pinged_impl(ptr, rust_vec_len, data_len),
         7 => wire__crate__api__subsonic__SubsonicWalk_start_impl(ptr, rust_vec_len, data_len),
-        12 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
-        13 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
-        15 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
-        18 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
-        19 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
+        12 => wire__crate__api__media__is_media_document_impl(ptr, rust_vec_len, data_len),
+        13 => wire__crate__api__subsonic__judge_subsonic_stream_impl(ptr, rust_vec_len, data_len),
+        14 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
+        15 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
+        17 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
+        20 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2247,6 +2327,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicSong>
     for crate::api::subsonic::SubsonicSong
 {
     fn into_into_dart(self) -> crate::api::subsonic::SubsonicSong {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicStreamVerdict {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.problem.into_into_dart().into_dart(),
+            self.problem_status.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::subsonic::SubsonicStreamVerdict
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicStreamVerdict>
+    for crate::api::subsonic::SubsonicStreamVerdict
+{
+    fn into_into_dart(self) -> crate::api::subsonic::SubsonicStreamVerdict {
         self
     }
 }
@@ -2944,6 +3045,14 @@ impl SseEncode for crate::api::subsonic::SubsonicSong {
         <Option<i64>>::sse_encode(self.duration_seconds, serializer);
         <Option<String>>::sse_encode(self.created, serializer);
         <Option<String>>::sse_encode(self.cover_art, serializer);
+    }
+}
+
+impl SseEncode for crate::api::subsonic::SubsonicStreamVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::api::subsonic::SubsonicProblem>>::sse_encode(self.problem, serializer);
+        <Option<u16>>::sse_encode(self.problem_status, serializer);
     }
 }
 

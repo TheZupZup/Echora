@@ -37,21 +37,28 @@ Future<rust.SubsonicReply> readSubsonicAnswer(
 rust.SubsonicReply usableOrThrow(rust.SubsonicReply reply) {
   final rust.SubsonicProblem? problem = reply.problem;
   if (problem == null) return reply;
-  final int? status = reply.problemStatus;
-  throw switch (problem) {
-    rust.SubsonicProblem.unauthorized => SubsonicException.unauthorized(),
-    rust.SubsonicProblem.notSubsonic => SubsonicException.notSubsonic(),
-    rust.SubsonicProblem.serverError => SubsonicException.serverError(status),
-    rust.SubsonicProblem.streamUnavailable =>
-      SubsonicException.streamUnavailable(),
-    rust.SubsonicProblem.unsupportedResponse =>
-      SubsonicException.unsupportedResponse(status),
-    rust.SubsonicProblem.passwordRedirectRefused =>
-      SubsonicException.passwordRedirectRefused(),
-    rust.SubsonicProblem.playlistTooLong =>
-      SubsonicException.playlistTooLong(status!),
-  };
+  throw subsonicExceptionFor(problem, reply.problemStatus);
 }
+
+/// The friendly error the Rust core's [problem] stands for, with the HTTP
+/// [status] behind it when the status was the reason.
+SubsonicException subsonicExceptionFor(
+  rust.SubsonicProblem problem,
+  int? status,
+) =>
+    switch (problem) {
+      rust.SubsonicProblem.unauthorized => SubsonicException.unauthorized(),
+      rust.SubsonicProblem.notSubsonic => SubsonicException.notSubsonic(),
+      rust.SubsonicProblem.serverError => SubsonicException.serverError(status),
+      rust.SubsonicProblem.streamUnavailable =>
+        SubsonicException.streamUnavailable(),
+      rust.SubsonicProblem.unsupportedResponse =>
+        SubsonicException.unsupportedResponse(status),
+      rust.SubsonicProblem.passwordRedirectRefused =>
+        SubsonicException.passwordRedirectRefused(),
+      rust.SubsonicProblem.playlistTooLong =>
+        SubsonicException.playlistTooLong(status!),
+    };
 
 SubsonicServerInfo serverInfoOf(rust.SubsonicReply reply) => SubsonicServerInfo(
       apiVersion: reply.version,

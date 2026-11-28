@@ -1,3 +1,5 @@
+import '../native/api/media.dart' as rust;
+
 /// Tells a server's error or login page apart from a media file by the
 /// response `Content-Type`.
 ///
@@ -12,21 +14,13 @@
 /// inconsistently (`application/octet-stream`, `binary/octet-stream`,
 /// `application/ogg`, or no type at all) and the audio engine sniffs the
 /// container, so anything that isn't plainly a document is kept. Mirrors the
-/// cast relay's check in `LocalCastMediaProxy`.
+/// cast relay's check in `LocalCastMediaProxy`. Decided by the Rust core
+/// (native/linthra_core/src/media.rs).
 abstract final class MediaContentType {
   /// Whether [contentType] names a document (any `text/*`, or JSON/XML such as
   /// `application/json`, `application/xhtml+xml`, `application/problem+json`)
   /// rather than media. Parameters and case are ignored; a missing, empty, or
   /// unrecognized type is not a document.
-  static bool isDocument(String? contentType) {
-    if (contentType == null) return false;
-    final String type = contentType.split(';').first.trim().toLowerCase();
-    if (type.startsWith('text/')) return true;
-    if (!type.startsWith('application/')) return false;
-    final String subtype = type.substring('application/'.length);
-    return subtype == 'json' ||
-        subtype == 'xml' ||
-        subtype.endsWith('+json') ||
-        subtype.endsWith('+xml');
-  }
+  static bool isDocument(String? contentType) =>
+      rust.isMediaDocument(contentType: contentType);
 }

@@ -6,13 +6,13 @@ import '../../native/api/subsonic.dart' as rust;
 import '../../native/linthra_bridge.dart';
 import '../../services/music_source.dart';
 import '../../services/playback_diagnostics.dart';
-import '../media_content_type.dart';
 import 'subsonic_api.dart';
 import 'subsonic_auth.dart';
 import 'subsonic_catalog_walk.dart';
 import 'subsonic_client.dart';
 import 'subsonic_endpoints.dart';
 import 'subsonic_exception.dart';
+import 'subsonic_reply.dart';
 import 'subsonic_stream_source.dart';
 import 'subsonic_track_mapper.dart';
 
@@ -304,36 +304,20 @@ class SubsonicMusicSource implements MusicSource, SubsonicStreamSource {
   }
 
   /// Turns a stream [probe] into a typed [SubsonicException] when the response
-  /// isn't playable audio. Order mirrors Jellyfin: HTML first (a proxy/login
-  /// page is never audio), then auth, then a missing item, then server errors,
-  /// then any other non-2xx, then a 2xx error document, and finally a 2xx
-  /// whose body isn't audio.
+  /// isn't playable audio, as the Rust core judges it
+  /// (native/linthra_core/src/subsonic/verdict.rs): an HTML page (a proxy or
+  /// login page is never audio), then auth, then a missing item, then server
+  /// errors, then any other non-2xx, then a 2xx error document (a Subsonic
+  /// server answers a stream it won't give with 200 and an error in JSON or
+  /// XML: that's this track, the same answer as a 404).
   void _ensurePlayableAudio(SubsonicStreamProbe probe) {
-    if (probe.isHtml) {
-      throw SubsonicException.notSubsonic();
-    }
-    final int code = probe.statusCode;
-    if (code == 401 || code == 403) {
-      throw SubsonicException.unauthorized();
-    }
-    if (code == 404) {
-      throw SubsonicException.streamUnavailable();
-    }
-    if (code >= 500) {
-      throw SubsonicException.serverError(code);
-    }
-    if (!probe.isSuccess) {
-      throw SubsonicException.unsupportedResponse(code);
-    }
-    // A Subsonic server answers a stream it won't give (a song removed since
-    // the library sync, error 70, or one this account may not play, error 50)
-    // with 200 and an error document, JSON or XML. That's this track, not the
-    // server's version: the same answer as a 404.
-    if (MediaContentType.isDocument(probe.contentType)) {
-      throw SubsonicException.streamUnavailable();
-    }
-    if (!probe.isAudio) {
-      throw SubsonicException.unsupportedResponse();
+    final rust.SubsonicStreamVerdict verdict = rust.judgeSubsonicStream(
+      status: probe.statusCode,
+      contentType: probe.contentType,
+    );
+    final rust.SubsonicProblem? problem = verdict.problem;
+    if (problem != null) {
+      throw subsonicExceptionFor(problem, verdict.problemStatus);
     }
   }
 

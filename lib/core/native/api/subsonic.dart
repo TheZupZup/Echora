@@ -52,6 +52,13 @@ SubsonicReply readSubsonic(
         body: body,
         what: what);
 
+/// What a stream probe's `status` and `content_type` mean. A panic gets an
+/// answer Linthra can't use, rather than a stream handed to the engine.
+SubsonicStreamVerdict judgeSubsonicStream(
+        {required int status, String? contentType}) =>
+    LinthraBridge.instance.api.crateApiSubsonicJudgeSubsonicStream(
+        status: status, contentType: contentType);
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>>
 abstract class SubsonicWalk implements RustOpaqueInterface {
   SubsonicWalkStep albumRead({required int songCount});
@@ -465,6 +472,29 @@ class SubsonicSong {
           durationSeconds == other.durationSeconds &&
           created == other.created &&
           coverArt == other.coverArt;
+}
+
+/// Whether a stream probe's answer can be played: no `problem`, or why not
+/// (see `subsonic::verdict::stream`).
+class SubsonicStreamVerdict {
+  final SubsonicProblem? problem;
+  final int? problemStatus;
+
+  const SubsonicStreamVerdict({
+    this.problem,
+    this.problemStatus,
+  });
+
+  @override
+  int get hashCode => problem.hashCode ^ problemStatus.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SubsonicStreamVerdict &&
+          runtimeType == other.runtimeType &&
+          problem == other.problem &&
+          problemStatus == other.problemStatus;
 }
 
 /// What the walk asks for next (see `subsonic::walk::Step`).

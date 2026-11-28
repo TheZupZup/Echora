@@ -12,6 +12,8 @@
 //! usable gives none. Never fails: a timestamp too large to be a time
 //! leaves its line plain.
 
+use crate::dart_str;
+
 /// A line: where its text is in the input, in bytes, and when it starts for
 /// a timed one.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -43,10 +45,10 @@ pub fn parse_lrc(input: &str) -> Option<Vec<Line>> {
     let mut timed: Vec<Line> = Vec::new();
     let mut plain: Vec<Line> = Vec::new();
     for raw in split_lines(input) {
-        let line = dart_trim(raw);
+        let line = dart_str::trim(raw);
         match timestamps(line) {
             Some((stamps, rest)) => {
-                let lyric = dart_trim(rest);
+                let lyric = dart_str::trim(rest);
                 for start_ms in stamps {
                     timed.push(Line::of(input, lyric, Some(start_ms)));
                 }
@@ -66,7 +68,7 @@ pub fn parse_lrc(input: &str) -> Option<Vec<Line>> {
 /// Plain text: every line, untimed, trailing whitespace dropped.
 pub fn parse_plain(input: &str) -> Option<Vec<Line>> {
     let lines = split_lines(input)
-        .map(|line| Line::of(input, dart_trim_end(line), None))
+        .map(|line| Line::of(input, dart_str::trim_end(line), None))
         .collect();
     plain_or_none(input, lines)
 }
@@ -98,7 +100,7 @@ fn split_lines(text: &str) -> impl Iterator<Item = &str> {
 /// `lines` with blank ones dropped from both ends, or none when nothing
 /// else is left.
 fn plain_or_none(input: &str, lines: Vec<Line>) -> Option<Vec<Line>> {
-    let blank = |l: &Line| dart_trim(l.text(input)).is_empty();
+    let blank = |l: &Line| dart_str::trim(l.text(input)).is_empty();
     let start = lines.iter().position(|l| !blank(l))?;
     let end = lines.iter().rposition(|l| !blank(l))?;
     Some(lines[start..=end].to_vec())
@@ -178,20 +180,6 @@ fn is_id_tag(line: &str) -> bool {
         return false;
     };
     value.ends_with(']') && !value.contains(['\u{2028}', '\u{2029}'])
-}
-
-/// Whitespace as Dart's `String.trim` sees it: Unicode's, and the byte order
-/// mark.
-fn is_dart_space(c: char) -> bool {
-    c.is_whitespace() || c == '\u{feff}'
-}
-
-fn dart_trim(text: &str) -> &str {
-    text.trim_matches(is_dart_space)
-}
-
-fn dart_trim_end(text: &str) -> &str {
-    text.trim_end_matches(is_dart_space)
 }
 
 #[cfg(test)]
