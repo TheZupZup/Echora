@@ -8,13 +8,14 @@
 //! bundled in the app: a self-hosted server behind a private CA has to keep
 //! working.
 //!
-//! Nothing sends requests through here yet. Each client moves over once this
-//! path is proven on the platform it runs on; on Android that needs
+//! The Subsonic client sends its requests through here on Linux and Android
+//! (`RustHttpClient` in lib/core/native/). On Android that needs
 //! [android::init] first (see android/app/.../NativeTls.kt).
 //!
 //! Android's cleartext rule (the network security config) applies to the
-//! platform's HTTP stack, not to sockets opened here: a client that moves
-//! over has to keep its own rule about plain `http://`.
+//! platform's HTTP stack, not to sockets opened here. That config allows
+//! plain `http://` app-wide, and so does this: a server on the local network
+//! is reached at whatever address it has.
 
 #[cfg(target_os = "android")]
 pub mod android;
