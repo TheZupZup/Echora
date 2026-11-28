@@ -134,24 +134,13 @@ class SubsonicFolderBrowserSource implements FolderBrowsableMusicSource {
       throw SubsonicException.notReachable();
     }
 
-    final int status = response.statusCode;
-    if (session.isLegacy && status >= 300 && status < 400) {
-      throw SubsonicException.passwordRedirectRefused();
-    }
-    if (status == 401 || status == 403) {
-      throw SubsonicException.unauthorized();
-    }
-    if (status >= 500) {
-      throw SubsonicException.serverError(status);
-    }
-    if (status < 200 || status >= 300) {
-      throw SubsonicException.notSubsonic();
-    }
-
-    return okOrThrow(
-      await readSubsonicAnswer(response.bodyBytes, what),
-      _mapErrorCode,
-    );
+    return usableOrThrow(await readSubsonicAnswer(
+      response.bodyBytes,
+      what,
+      status: response.statusCode,
+      carriesPassword: session.isLegacy,
+      call: SubsonicCall.browse,
+    ));
   }
 
   /// GETs [uri] without following a redirect: it carries the legacy password,
@@ -161,22 +150,6 @@ class SubsonicFolderBrowserSource implements FolderBrowsableMusicSource {
       ..followRedirects = false
       ..headers['Accept'] = 'application/json';
     return http.Response.fromStream(await _client.send(request));
-  }
-
-  SubsonicException _mapErrorCode(int? code) {
-    switch (code) {
-      case 40:
-      case 41:
-      case 44:
-      case 45:
-      case 50:
-        return SubsonicException.unauthorized();
-      case 20:
-      case 30:
-        return SubsonicException.unsupportedResponse();
-      default:
-        return SubsonicException.serverError();
-    }
   }
 
   static int _compareFolders(MusicFolder a, MusicFolder b) =>

@@ -40,6 +40,9 @@ abstract class LinthraBridgeApiImplPlatform
   bool dco_decode_bool(dynamic raw);
 
   @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw);
+
+  @protected
   FileStamp dco_decode_box_autoadd_file_stamp(dynamic raw);
 
   @protected
@@ -53,6 +56,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw);
+
+  @protected
+  SubsonicProblem dco_decode_box_autoadd_subsonic_problem(dynamic raw);
 
   @protected
   int dco_decode_box_autoadd_u_16(dynamic raw);
@@ -118,6 +124,9 @@ abstract class LinthraBridgeApiImplPlatform
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
+
+  @protected
   FileStamp? dco_decode_opt_box_autoadd_file_stamp(dynamic raw);
 
   @protected
@@ -128,6 +137,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
+
+  @protected
+  SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw);
 
   @protected
   int? dco_decode_opt_box_autoadd_u_16(dynamic raw);
@@ -148,6 +160,9 @@ abstract class LinthraBridgeApiImplPlatform
   SubsonicArtist dco_decode_subsonic_artist(dynamic raw);
 
   @protected
+  SubsonicCall dco_decode_subsonic_call(dynamic raw);
+
+  @protected
   SubsonicLogin dco_decode_subsonic_login(dynamic raw);
 
   @protected
@@ -161,6 +176,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicParam dco_decode_subsonic_param(dynamic raw);
+
+  @protected
+  SubsonicProblem dco_decode_subsonic_problem(dynamic raw);
 
   @protected
   SubsonicRead dco_decode_subsonic_read(dynamic raw);
@@ -204,6 +222,9 @@ abstract class LinthraBridgeApiImplPlatform
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
   FileStamp sse_decode_box_autoadd_file_stamp(SseDeserializer deserializer);
 
   @protected
@@ -217,6 +238,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicLogin sse_decode_box_autoadd_subsonic_login(
+      SseDeserializer deserializer);
+
+  @protected
+  SubsonicProblem sse_decode_box_autoadd_subsonic_problem(
       SseDeserializer deserializer);
 
   @protected
@@ -290,6 +315,9 @@ abstract class LinthraBridgeApiImplPlatform
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
   FileStamp? sse_decode_opt_box_autoadd_file_stamp(
       SseDeserializer deserializer);
 
@@ -302,6 +330,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  SubsonicProblem? sse_decode_opt_box_autoadd_subsonic_problem(
+      SseDeserializer deserializer);
 
   @protected
   int? sse_decode_opt_box_autoadd_u_16(SseDeserializer deserializer);
@@ -324,6 +356,9 @@ abstract class LinthraBridgeApiImplPlatform
   SubsonicArtist sse_decode_subsonic_artist(SseDeserializer deserializer);
 
   @protected
+  SubsonicCall sse_decode_subsonic_call(SseDeserializer deserializer);
+
+  @protected
   SubsonicLogin sse_decode_subsonic_login(SseDeserializer deserializer);
 
   @protected
@@ -338,6 +373,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicParam sse_decode_subsonic_param(SseDeserializer deserializer);
+
+  @protected
+  SubsonicProblem sse_decode_subsonic_problem(SseDeserializer deserializer);
 
   @protected
   SubsonicRead sse_decode_subsonic_read(SseDeserializer deserializer);
@@ -382,6 +420,9 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_file_stamp(
       FileStamp self, SseSerializer serializer);
 
@@ -399,6 +440,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_subsonic_login(
       SubsonicLogin self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_subsonic_problem(
+      SubsonicProblem self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_u_16(int self, SseSerializer serializer);
@@ -474,6 +519,9 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_file_stamp(
       FileStamp? self, SseSerializer serializer);
 
@@ -487,6 +535,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_i_64(
       PlatformInt64? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_subsonic_problem(
+      SubsonicProblem? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_u_16(int? self, SseSerializer serializer);
@@ -511,6 +563,9 @@ abstract class LinthraBridgeApiImplPlatform
       SubsonicArtist self, SseSerializer serializer);
 
   @protected
+  void sse_encode_subsonic_call(SubsonicCall self, SseSerializer serializer);
+
+  @protected
   void sse_encode_subsonic_login(SubsonicLogin self, SseSerializer serializer);
 
   @protected
@@ -526,6 +581,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_subsonic_param(SubsonicParam self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_subsonic_problem(
+      SubsonicProblem self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_read(SubsonicRead self, SseSerializer serializer);

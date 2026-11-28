@@ -8,6 +8,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import '../frb_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `album`, `artist`, `named`, `not_subsonic`, `of`, `read`, `song`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`
 
 /// `{base_url}/rest/{method}.view` with the credentials and `params` in its
 /// query (see `subsonic::request::url`).
@@ -28,7 +29,10 @@ String subsonicToken({required String password, required String salt}) =>
     LinthraBridge.instance.api
         .crateApiSubsonicSubsonicToken(password: password, salt: salt);
 
-/// Reads `body`, a Subsonic server's answer, for `what`.
+/// Reads a Subsonic server's answer to a `call`: its HTTP `status` and
+/// `body`, for `what`. `carries_password` is whether the request carried
+/// the legacy password. An answer that can't be used comes back with its
+/// `problem` and nothing read from it (see `subsonic::verdict`).
 ///
 /// A panic while reading gets the safe answer: not a Subsonic answer, which
 /// Dart reports as one it can't use, and nothing of it is kept.
@@ -36,9 +40,17 @@ String subsonicToken({required String password, required String salt}) =>
 /// Synchronous, as `jsonDecode` was where this ran before: the answer is
 /// read in the order it arrived, and nothing waits on another thread.
 SubsonicReply readSubsonic(
-        {required List<int> body, required SubsonicRead what}) =>
-    LinthraBridge.instance.api
-        .crateApiSubsonicReadSubsonic(body: body, what: what);
+        {required int status,
+        required bool carriesPassword,
+        required SubsonicCall call,
+        required List<int> body,
+        required SubsonicRead what}) =>
+    LinthraBridge.instance.api.crateApiSubsonicReadSubsonic(
+        status: status,
+        carriesPassword: carriesPassword,
+        call: call,
+        body: body,
+        what: what);
 
 class SubsonicAlbum {
   final String id;
@@ -111,6 +123,18 @@ class SubsonicArtist {
           name == other.name &&
           albumCount == other.albumCount &&
           coverArt == other.coverArt;
+}
+
+/// The kind of call an answer is for (see `subsonic::verdict::Call`).
+enum SubsonicCall {
+  plain,
+  songList,
+  formPost,
+  formPostLookup,
+  lyrics,
+  probe,
+  browse,
+  ;
 }
 
 /// Who sends a request: `password` for a server without token auth,
@@ -221,6 +245,18 @@ class SubsonicParam {
           value == other.value;
 }
 
+/// Why an answer can't be used (see `subsonic::verdict::Problem`).
+enum SubsonicProblem {
+  unauthorized,
+  notSubsonic,
+  serverError,
+  streamUnavailable,
+  unsupportedResponse,
+  passwordRedirectRefused,
+  playlistTooLong,
+  ;
+}
+
 /// What to read out of an answer, by the request it answers.
 enum SubsonicRead {
   /// `ping`: the envelope only.
@@ -232,7 +268,6 @@ enum SubsonicRead {
   playlists,
   playlistSongIds,
   createdPlaylistId,
-  formPost,
   structuredLyrics,
   legacyLyrics,
   musicFolders,
@@ -242,8 +277,13 @@ enum SubsonicRead {
 }
 
 /// What an answer said. Only the fields the [SubsonicRead] asked for are
-/// filled, and only when `outcome` is ok.
+/// filled, and only when the answer can be used: `problem` is none.
 class SubsonicReply {
+  /// Why the answer can't be used, if it can't.
+  final SubsonicProblem? problem;
+
+  /// The HTTP status behind `problem`, when the status was the reason.
+  final int? problemStatus;
   final SubsonicOutcome outcome;
   final PlatformInt64? errorCode;
   final String? version;
@@ -260,11 +300,16 @@ class SubsonicReply {
   /// Playlists, or the folder browser's folders.
   final List<SubsonicNamed> named;
   final String? id;
-  final bool takesFormPosts;
+
+  /// For a form-post lookup: whether the server takes form posts, none
+  /// when it didn't say.
+  final bool? formPosts;
   final List<SubsonicLyricLine>? lyrics;
   final String? text;
 
   const SubsonicReply({
+    this.problem,
+    this.problemStatus,
     required this.outcome,
     this.errorCode,
     this.version,
@@ -277,13 +322,15 @@ class SubsonicReply {
     required this.ids,
     required this.named,
     this.id,
-    required this.takesFormPosts,
+    this.formPosts,
     this.lyrics,
     this.text,
   });
 
   @override
   int get hashCode =>
+      problem.hashCode ^
+      problemStatus.hashCode ^
       outcome.hashCode ^
       errorCode.hashCode ^
       version.hashCode ^
@@ -296,7 +343,7 @@ class SubsonicReply {
       ids.hashCode ^
       named.hashCode ^
       id.hashCode ^
-      takesFormPosts.hashCode ^
+      formPosts.hashCode ^
       lyrics.hashCode ^
       text.hashCode;
 
@@ -305,6 +352,8 @@ class SubsonicReply {
       identical(this, other) ||
       other is SubsonicReply &&
           runtimeType == other.runtimeType &&
+          problem == other.problem &&
+          problemStatus == other.problemStatus &&
           outcome == other.outcome &&
           errorCode == other.errorCode &&
           version == other.version &&
@@ -317,7 +366,7 @@ class SubsonicReply {
           ids == other.ids &&
           named == other.named &&
           id == other.id &&
-          takesFormPosts == other.takesFormPosts &&
+          formPosts == other.formPosts &&
           lyrics == other.lyrics &&
           text == other.text;
 }

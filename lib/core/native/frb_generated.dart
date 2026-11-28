@@ -103,7 +103,11 @@ abstract class LinthraBridgeApi extends BaseApi {
       {required String path, required int stallLimitMs});
 
   SubsonicReply crateApiSubsonicReadSubsonic(
-      {required List<int> body, required SubsonicRead what});
+      {required int status,
+      required bool carriesPassword,
+      required SubsonicCall call,
+      required List<int> body,
+      required SubsonicRead what});
 
   Future<FileStamp?> crateApiScanStampFile(
       {required String path, required int stallLimitMs});
@@ -282,10 +286,17 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
 
   @override
   SubsonicReply crateApiSubsonicReadSubsonic(
-      {required List<int> body, required SubsonicRead what}) {
+      {required int status,
+      required bool carriesPassword,
+      required SubsonicCall call,
+      required List<int> body,
+      required SubsonicRead what}) {
     return handler.executeSync(SyncTask(
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_u_16(status, serializer);
+        sse_encode_bool(carriesPassword, serializer);
+        sse_encode_subsonic_call(call, serializer);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_subsonic_read(what, serializer);
         return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 6)!;
@@ -295,7 +306,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         decodeErrorData: null,
       ),
       constMeta: kCrateApiSubsonicReadSubsonicConstMeta,
-      argValues: [body, what],
+      argValues: [status, carriesPassword, call, body, what],
       apiImpl: this,
     ));
   }
@@ -303,7 +314,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   TaskConstMeta get kCrateApiSubsonicReadSubsonicConstMeta =>
       const TaskConstMeta(
         debugName: "read_subsonic",
-        argNames: ["body", "what"],
+        argNames: ["status", "carriesPassword", "call", "body", "what"],
       );
 
   @override
@@ -472,6 +483,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  bool dco_decode_box_autoadd_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as bool;
+  }
+
+  @protected
   FileStamp dco_decode_box_autoadd_file_stamp(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_file_stamp(raw);
@@ -499,6 +516,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_subsonic_login(raw);
+  }
+
+  @protected
+  SubsonicProblem dco_decode_box_autoadd_subsonic_problem(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_subsonic_problem(raw);
   }
 
   @protected
@@ -658,6 +681,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  bool? dco_decode_opt_box_autoadd_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_bool(raw);
+  }
+
+  @protected
   FileStamp? dco_decode_opt_box_autoadd_file_stamp(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_file_stamp(raw);
@@ -679,6 +708,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_i_64(raw);
+  }
+
+  @protected
+  SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_subsonic_problem(raw);
   }
 
   @protected
@@ -738,6 +773,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicCall dco_decode_subsonic_call(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return SubsonicCall.values[raw as int];
+  }
+
+  @protected
   SubsonicLogin dco_decode_subsonic_login(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -794,6 +835,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicProblem dco_decode_subsonic_problem(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return SubsonicProblem.values[raw as int];
+  }
+
+  @protected
   SubsonicRead dco_decode_subsonic_read(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return SubsonicRead.values[raw as int];
@@ -803,24 +850,26 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   SubsonicReply dco_decode_subsonic_reply(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 15)
-      throw Exception('unexpected arr length: expect 15 but see ${arr.length}');
+    if (arr.length != 17)
+      throw Exception('unexpected arr length: expect 17 but see ${arr.length}');
     return SubsonicReply(
-      outcome: dco_decode_subsonic_outcome(arr[0]),
-      errorCode: dco_decode_opt_box_autoadd_i_64(arr[1]),
-      version: dco_decode_opt_String(arr[2]),
-      serverType: dco_decode_opt_String(arr[3]),
-      serverVersion: dco_decode_opt_String(arr[4]),
-      artists: dco_decode_list_subsonic_artist(arr[5]),
-      albums: dco_decode_list_subsonic_album(arr[6]),
-      entryCount: dco_decode_u_32(arr[7]),
-      songs: dco_decode_list_subsonic_song(arr[8]),
-      ids: dco_decode_list_String(arr[9]),
-      named: dco_decode_list_subsonic_named(arr[10]),
-      id: dco_decode_opt_String(arr[11]),
-      takesFormPosts: dco_decode_bool(arr[12]),
-      lyrics: dco_decode_opt_list_subsonic_lyric_line(arr[13]),
-      text: dco_decode_opt_String(arr[14]),
+      problem: dco_decode_opt_box_autoadd_subsonic_problem(arr[0]),
+      problemStatus: dco_decode_opt_box_autoadd_u_16(arr[1]),
+      outcome: dco_decode_subsonic_outcome(arr[2]),
+      errorCode: dco_decode_opt_box_autoadd_i_64(arr[3]),
+      version: dco_decode_opt_String(arr[4]),
+      serverType: dco_decode_opt_String(arr[5]),
+      serverVersion: dco_decode_opt_String(arr[6]),
+      artists: dco_decode_list_subsonic_artist(arr[7]),
+      albums: dco_decode_list_subsonic_album(arr[8]),
+      entryCount: dco_decode_u_32(arr[9]),
+      songs: dco_decode_list_subsonic_song(arr[10]),
+      ids: dco_decode_list_String(arr[11]),
+      named: dco_decode_list_subsonic_named(arr[12]),
+      id: dco_decode_opt_String(arr[13]),
+      formPosts: dco_decode_opt_box_autoadd_bool(arr[14]),
+      lyrics: dco_decode_opt_list_subsonic_lyric_line(arr[15]),
+      text: dco_decode_opt_String(arr[16]),
     );
   }
 
@@ -915,6 +964,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  bool sse_decode_box_autoadd_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_bool(deserializer));
+  }
+
+  @protected
   FileStamp sse_decode_box_autoadd_file_stamp(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_file_stamp(deserializer));
@@ -944,6 +999,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_subsonic_login(deserializer));
+  }
+
+  @protected
+  SubsonicProblem sse_decode_box_autoadd_subsonic_problem(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_subsonic_problem(deserializer));
   }
 
   @protected
@@ -1162,6 +1224,17 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_bool(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   FileStamp? sse_decode_opt_box_autoadd_file_stamp(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -1202,6 +1275,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_i_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  SubsonicProblem? sse_decode_opt_box_autoadd_subsonic_problem(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_subsonic_problem(deserializer));
     } else {
       return null;
     }
@@ -1288,6 +1373,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicCall sse_decode_subsonic_call(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return SubsonicCall.values[inner];
+  }
+
+  @protected
   SubsonicLogin sse_decode_subsonic_login(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final var_username = sse_decode_String(deserializer);
@@ -1334,6 +1426,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicProblem sse_decode_subsonic_problem(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return SubsonicProblem.values[inner];
+  }
+
+  @protected
   SubsonicRead sse_decode_subsonic_read(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final inner = sse_decode_i_32(deserializer);
@@ -1343,6 +1442,9 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   @protected
   SubsonicReply sse_decode_subsonic_reply(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_problem =
+        sse_decode_opt_box_autoadd_subsonic_problem(deserializer);
+    final var_problemStatus = sse_decode_opt_box_autoadd_u_16(deserializer);
     final var_outcome = sse_decode_subsonic_outcome(deserializer);
     final var_errorCode = sse_decode_opt_box_autoadd_i_64(deserializer);
     final var_version = sse_decode_opt_String(deserializer);
@@ -1355,10 +1457,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     final var_ids = sse_decode_list_String(deserializer);
     final var_named = sse_decode_list_subsonic_named(deserializer);
     final var_id = sse_decode_opt_String(deserializer);
-    final var_takesFormPosts = sse_decode_bool(deserializer);
+    final var_formPosts = sse_decode_opt_box_autoadd_bool(deserializer);
     final var_lyrics = sse_decode_opt_list_subsonic_lyric_line(deserializer);
     final var_text = sse_decode_opt_String(deserializer);
     return SubsonicReply(
+        problem: var_problem,
+        problemStatus: var_problemStatus,
         outcome: var_outcome,
         errorCode: var_errorCode,
         version: var_version,
@@ -1371,7 +1475,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         ids: var_ids,
         named: var_named,
         id: var_id,
-        takesFormPosts: var_takesFormPosts,
+        formPosts: var_formPosts,
         lyrics: var_lyrics,
         text: var_text);
   }
@@ -1479,6 +1583,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_file_stamp(
       FileStamp self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -1510,6 +1620,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       SubsonicLogin self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_subsonic_login(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_subsonic_problem(
+      SubsonicProblem self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_subsonic_problem(self, serializer);
   }
 
   @protected
@@ -1692,6 +1809,16 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_bool(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_file_stamp(
       FileStamp? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -1731,6 +1858,17 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_i_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_subsonic_problem(
+      SubsonicProblem? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_subsonic_problem(self, serializer);
     }
   }
 
@@ -1800,6 +1938,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_subsonic_call(SubsonicCall self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_subsonic_login(SubsonicLogin self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.username, serializer);
@@ -1838,6 +1982,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_subsonic_problem(
+      SubsonicProblem self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_subsonic_read(SubsonicRead self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
@@ -1846,6 +1997,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_subsonic_reply(SubsonicReply self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_subsonic_problem(self.problem, serializer);
+    sse_encode_opt_box_autoadd_u_16(self.problemStatus, serializer);
     sse_encode_subsonic_outcome(self.outcome, serializer);
     sse_encode_opt_box_autoadd_i_64(self.errorCode, serializer);
     sse_encode_opt_String(self.version, serializer);
@@ -1858,7 +2011,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_list_String(self.ids, serializer);
     sse_encode_list_subsonic_named(self.named, serializer);
     sse_encode_opt_String(self.id, serializer);
-    sse_encode_bool(self.takesFormPosts, serializer);
+    sse_encode_opt_box_autoadd_bool(self.formPosts, serializer);
     sse_encode_opt_list_subsonic_lyric_line(self.lyrics, serializer);
     sse_encode_opt_String(self.text, serializer);
   }

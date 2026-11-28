@@ -4,30 +4,54 @@ import 'subsonic_api.dart';
 import 'subsonic_exception.dart';
 
 export '../../native/api/subsonic.dart'
-    show SubsonicLyricLine, SubsonicOutcome, SubsonicRead, SubsonicReply;
+    show
+        SubsonicCall,
+        SubsonicLyricLine,
+        SubsonicOutcome,
+        SubsonicRead,
+        SubsonicReply;
 
 /// Reads a Subsonic server's answer in the Rust core
-/// (native/linthra_core/src/subsonic/): the `subsonic-response` envelope and
-/// whatever [what] asks for. The requests themselves still go out from Dart.
+/// (native/linthra_core/src/subsonic/): what its [status] and the
+/// `subsonic-response` envelope in [body] mean for a [call], and whatever
+/// [what] asks for. [carriesPassword] is whether the request carried the
+/// legacy password. The requests themselves go out from Dart.
 Future<rust.SubsonicReply> readSubsonicAnswer(
   List<int> body,
-  rust.SubsonicRead what,
-) async {
+  rust.SubsonicRead what, {
+  int status = 200,
+  bool carriesPassword = false,
+  rust.SubsonicCall call = rust.SubsonicCall.plain,
+}) async {
   await LinthraBridgeLoader.ensureReady();
-  return rust.readSubsonic(body: body, what: what);
+  return rust.readSubsonic(
+    status: status,
+    carriesPassword: carriesPassword,
+    call: call,
+    body: body,
+    what: what,
+  );
 }
 
-/// [reply], or the friendly error it stands for: not a Subsonic answer at
-/// all, or the Subsonic error inside it ([errorFor] maps its code).
-rust.SubsonicReply okOrThrow(
-  rust.SubsonicReply reply,
-  SubsonicException Function(int? code) errorFor,
-) =>
-    switch (reply.outcome) {
-      rust.SubsonicOutcome.ok => reply,
-      rust.SubsonicOutcome.failed => throw errorFor(reply.errorCode),
-      rust.SubsonicOutcome.notSubsonic => throw SubsonicException.notSubsonic(),
-    };
+/// [reply], or the friendly error its problem stands for.
+rust.SubsonicReply usableOrThrow(rust.SubsonicReply reply) {
+  final rust.SubsonicProblem? problem = reply.problem;
+  if (problem == null) return reply;
+  final int? status = reply.problemStatus;
+  throw switch (problem) {
+    rust.SubsonicProblem.unauthorized => SubsonicException.unauthorized(),
+    rust.SubsonicProblem.notSubsonic => SubsonicException.notSubsonic(),
+    rust.SubsonicProblem.serverError => SubsonicException.serverError(status),
+    rust.SubsonicProblem.streamUnavailable =>
+      SubsonicException.streamUnavailable(),
+    rust.SubsonicProblem.unsupportedResponse =>
+      SubsonicException.unsupportedResponse(status),
+    rust.SubsonicProblem.passwordRedirectRefused =>
+      SubsonicException.passwordRedirectRefused(),
+    rust.SubsonicProblem.playlistTooLong =>
+      SubsonicException.playlistTooLong(status!),
+  };
+}
 
 SubsonicServerInfo serverInfoOf(rust.SubsonicReply reply) => SubsonicServerInfo(
       apiVersion: reply.version,
