@@ -124,7 +124,7 @@ void main() {
       expect(q['u'], _user);
       expect(q['t'], _creds.token);
       expect(q['s'], _creds.salt);
-      expect(q['v'], SubsonicEndpoints.apiVersion);
+      expect(q['v'], '1.16.1');
       expect(q['c'], 'Linthra');
       expect(q['f'], 'json');
       expect(uri.path, isNot(contains(_creds.token)));
@@ -190,7 +190,7 @@ void main() {
       expect(q['u'], _user);
       expect(q['t'], _creds.token);
       expect(q['s'], _creds.salt);
-      expect(q['v'], SubsonicEndpoints.apiVersion);
+      expect(q['v'], '1.16.1');
       expect(q['c'], 'Linthra');
       expect(q['f'], 'json');
     });

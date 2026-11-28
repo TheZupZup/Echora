@@ -35,6 +35,8 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 # Pinned exactly: the Android side runs the Kotlin component vendored from
 # this very release (android/app/src/main/java/org/rustls/platformverifier/).
 rustls-platform-verifier = "=0.7.1"
+# The Subsonic token, md5(password + salt) (src/subsonic/request.rs).
+md-5 = "0.10"
 
 [target.'cfg(target_os = "android")'.dependencies]
 # The JNI handles rustls-platform-verifier needs to reach Android's trust

@@ -1,7 +1,6 @@
-import 'dart:convert';
 import 'dart:math';
 
-import 'package:crypto/crypto.dart';
+import '../../native/api/subsonic.dart' as rust;
 
 /// The salt + token pair that authenticates a Subsonic request, derived once
 /// from the password and then carried instead of it.
@@ -56,8 +55,8 @@ class SubsonicCredentials {
       : 'SubsonicCredentials(salt: <redacted>, token: <redacted>)';
 }
 
-/// Derives Subsonic [SubsonicCredentials] from a password, the one place the
-/// token+salt scheme is implemented.
+/// Derives Subsonic [SubsonicCredentials] from a password. The token itself
+/// is worked out by the Rust core ([tokenFor]).
 ///
 /// Pure and side-effect-free (apart from generating a random salt), so it is
 /// trivially unit-testable: a fixed [saltGenerator] yields a deterministic
@@ -81,26 +80,12 @@ abstract final class SubsonicAuth {
     return SubsonicCredentials.legacy(password);
   }
 
-  /// `md5(password + salt)` as a lowercase hex string — exactly what a Subsonic
-  /// server recomputes from its stored password to verify a request.
-  static String tokenFor(String password, String salt) {
-    return md5.convert(utf8.encode('$password$salt')).toString();
-  }
-
-  /// [password] as the legacy `p=` value: `enc:` and its UTF-8 bytes in hex,
-  /// the form every server that takes `p=` understands.
-  ///
-  /// The hex is an encoding, not encryption: anyone holding the URL holds the
-  /// password. It keeps a password that itself starts with `enc:` from being
-  /// read as hex, and keeps `+`, `%` and non-ASCII characters out of the query
-  /// escaping servers and proxies disagree on.
-  static String encodePassword(String password) {
-    final String hex = utf8
-        .encode(password)
-        .map((int byte) => byte.toRadixString(16).padLeft(2, '0'))
-        .join();
-    return 'enc:$hex';
-  }
+  /// `md5(password + salt)` as a lowercase hex string, exactly what a Subsonic
+  /// server works out from the password it holds to check a request. Computed
+  /// by the Rust core, which also writes the legacy `p=` form
+  /// (native/linthra_core/src/subsonic/request.rs).
+  static String tokenFor(String password, String salt) =>
+      rust.subsonicToken(password: password, salt: salt);
 
   static String _randomSalt() {
     final Random rng = Random.secure();

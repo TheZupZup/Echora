@@ -9,6 +9,25 @@ import '../frb_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `album`, `artist`, `named`, `not_subsonic`, `of`, `read`, `song`
 
+/// `{base_url}/rest/{method}.view` with the credentials and `params` in its
+/// query (see `subsonic::request::url`).
+///
+/// A panic gets an empty string: not a URL anything can be fetched from, and
+/// nothing of the credentials in it.
+String subsonicUrl(
+        {required String baseUrl,
+        required String method,
+        required SubsonicLogin login,
+        required List<SubsonicParam> params}) =>
+    LinthraBridge.instance.api.crateApiSubsonicSubsonicUrl(
+        baseUrl: baseUrl, method: method, login: login, params: params);
+
+/// The token for `password` and `salt`: `md5(password + salt)` in lowercase
+/// hex. A panic gets an empty string, which no server accepts.
+String subsonicToken({required String password, required String salt}) =>
+    LinthraBridge.instance.api
+        .crateApiSubsonicSubsonicToken(password: password, salt: salt);
+
 /// Reads `body`, a Subsonic server's answer, for `what`.
 ///
 /// A panic while reading gets the safe answer: not a Subsonic answer, which
@@ -94,6 +113,36 @@ class SubsonicArtist {
           coverArt == other.coverArt;
 }
 
+/// Who sends a request: `password` for a server without token auth,
+/// otherwise `token` and `salt`.
+class SubsonicLogin {
+  final String username;
+  final String token;
+  final String salt;
+  final String? password;
+
+  const SubsonicLogin({
+    required this.username,
+    required this.token,
+    required this.salt,
+    this.password,
+  });
+
+  @override
+  int get hashCode =>
+      username.hashCode ^ token.hashCode ^ salt.hashCode ^ password.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SubsonicLogin &&
+          runtimeType == other.runtimeType &&
+          username == other.username &&
+          token == other.token &&
+          salt == other.salt &&
+          password == other.password;
+}
+
 class SubsonicLyricLine {
   final String text;
 
@@ -148,6 +197,28 @@ enum SubsonicOutcome {
   failed,
   ok,
   ;
+}
+
+/// One query parameter after the credentials. A name may repeat.
+class SubsonicParam {
+  final String name;
+  final String value;
+
+  const SubsonicParam({
+    required this.name,
+    required this.value,
+  });
+
+  @override
+  int get hashCode => name.hashCode ^ value.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SubsonicParam &&
+          runtimeType == other.runtimeType &&
+          name == other.name &&
+          value == other.value;
 }
 
 /// What to read out of an answer, by the request it answers.

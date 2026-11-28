@@ -2,9 +2,12 @@
 //!
 //! Phase 2 of docs/development/rust-backend.md moves the client here in
 //! steps. First, reading what a server answers ([response], over the JSON
-//! reader in [json]); the requests still go out from Dart, through the
-//! platform's HTTP stack and trust store, until TLS through the system's
-//! trust store is proven here.
+//! reader in [json]), and building what is asked ([request]: the URLs and
+//! the credentials in them). Dart still drives the requests, sent through
+//! [crate::http] on Linux and the platform's HTTP stack on Android.
 
 pub mod json;
+pub mod request;
+#[cfg(test)]
+mod request_cases_test;
 pub mod response;

@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_artwork.dart';
-import 'package:linthra/core/sources/subsonic/subsonic_endpoints.dart';
 
 const _session = SubsonicSession(
   baseUrl: 'https://music.example.com',
@@ -84,7 +83,7 @@ void main() {
       expect(q['u'], 'alice');
       expect(q['t'], 'the-secret-token');
       expect(q['s'], 'the-salt');
-      expect(q['v'], SubsonicEndpoints.apiVersion);
+      expect(q['v'], '1.16.1');
     });
 
     test('keeps the credential in the query only, never in the path', () {

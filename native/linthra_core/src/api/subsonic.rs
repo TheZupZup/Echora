@@ -1,10 +1,66 @@
-//! Reading Subsonic answers, for Dart: `HttpSubsonicClient` and
-//! `SubsonicFolderBrowserSource` (lib/core/sources/subsonic/) send the
-//! requests and hand each body here (see `subsonic::response`).
+//! Subsonic requests and answers, for Dart: `SubsonicEndpoints`
+//! (lib/core/sources/subsonic/) builds every URL here (see
+//! `subsonic::request`), and `HttpSubsonicClient` and
+//! `SubsonicFolderBrowserSource` send the requests and hand each body back
+//! here to read (see `subsonic::response`).
 
 use flutter_rust_bridge::frb;
 
+use crate::subsonic::request::{self, Login};
 use crate::subsonic::response::{self, Envelope, Outcome};
+
+/// Who sends a request: `password` for a server without token auth,
+/// otherwise `token` and `salt`.
+pub struct SubsonicLogin {
+    pub username: String,
+    pub token: String,
+    pub salt: String,
+    pub password: Option<String>,
+}
+
+/// One query parameter after the credentials. A name may repeat.
+pub struct SubsonicParam {
+    pub name: String,
+    pub value: String,
+}
+
+/// `{base_url}/rest/{method}.view` with the credentials and `params` in its
+/// query (see `subsonic::request::url`).
+///
+/// A panic gets an empty string: not a URL anything can be fetched from, and
+/// nothing of the credentials in it.
+#[frb(sync)]
+pub fn subsonic_url(
+    base_url: String,
+    method: String,
+    login: SubsonicLogin,
+    params: Vec<SubsonicParam>,
+) -> String {
+    crate::ffi::fail_safe(
+        || {
+            let proof = match &login.password {
+                Some(password) => Login::Password(password),
+                None => Login::Token {
+                    token: &login.token,
+                    salt: &login.salt,
+                },
+            };
+            let params: Vec<(&str, &str)> = params
+                .iter()
+                .map(|p| (p.name.as_str(), p.value.as_str()))
+                .collect();
+            request::url(&base_url, &method, &login.username, proof, &params)
+        },
+        String::new,
+    )
+}
+
+/// The token for `password` and `salt`: `md5(password + salt)` in lowercase
+/// hex. A panic gets an empty string, which no server accepts.
+#[frb(sync)]
+pub fn subsonic_token(password: String, salt: String) -> String {
+    crate::ffi::fail_safe(|| request::token(&password, &salt), String::new)
+}
 
 /// What to read out of an answer, by the request it answers.
 pub enum SubsonicRead {

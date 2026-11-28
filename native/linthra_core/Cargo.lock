@@ -528,6 +528,7 @@ version = "0.1.0"
 dependencies = [
  "flutter_rust_bridge",
  "jni",
+ "md-5",
  "rustls",
  "rustls-platform-verifier",
  "ureq",

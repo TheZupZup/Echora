@@ -74,7 +74,7 @@ class LinthraBridge extends BaseEntrypoint<LinthraBridgeApi,
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => 1720861953;
+  int get rustContentHash => -783604914;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -110,6 +110,15 @@ abstract class LinthraBridgeApi extends BaseApi {
 
   Future<List<FileStamp?>> crateApiScanStampFiles(
       {required List<String> paths, required int stallLimitMs});
+
+  String crateApiSubsonicSubsonicToken(
+      {required String password, required String salt});
+
+  String crateApiSubsonicSubsonicUrl(
+      {required String baseUrl,
+      required String method,
+      required SubsonicLogin login,
+      required List<SubsonicParam> params});
 
   Future<FolderWalk> crateApiScanWalkFolder(
       {required String folder, required int stallLimitMs});
@@ -350,6 +359,63 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  String crateApiSubsonicSubsonicToken(
+      {required String password, required String salt}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(password, serializer);
+        sse_encode_String(salt, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 9)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_String,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicSubsonicTokenConstMeta,
+      argValues: [password, salt],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicSubsonicTokenConstMeta =>
+      const TaskConstMeta(
+        debugName: "subsonic_token",
+        argNames: ["password", "salt"],
+      );
+
+  @override
+  String crateApiSubsonicSubsonicUrl(
+      {required String baseUrl,
+      required String method,
+      required SubsonicLogin login,
+      required List<SubsonicParam> params}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(baseUrl, serializer);
+        sse_encode_String(method, serializer);
+        sse_encode_box_autoadd_subsonic_login(login, serializer);
+        sse_encode_list_subsonic_param(params, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 10)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_String,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicSubsonicUrlConstMeta,
+      argValues: [baseUrl, method, login, params],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicSubsonicUrlConstMeta =>
+      const TaskConstMeta(
+        debugName: "subsonic_url",
+        argNames: ["baseUrl", "method", "login", "params"],
+      );
+
+  @override
   Future<FolderWalk> crateApiScanWalkFolder(
       {required String folder, required int stallLimitMs}) {
     return handler.executeNormal(NormalTask(
@@ -358,7 +424,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(folder, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 9, port: port_);
+            funcId: 11, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_folder_walk,
@@ -427,6 +493,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_i_64(raw);
+  }
+
+  @protected
+  SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_subsonic_login(raw);
   }
 
   @protected
@@ -568,6 +640,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  List<SubsonicParam> dco_decode_list_subsonic_param(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_subsonic_param).toList();
+  }
+
+  @protected
   List<SubsonicSong> dco_decode_list_subsonic_song(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_subsonic_song).toList();
@@ -660,6 +738,20 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicLogin dco_decode_subsonic_login(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return SubsonicLogin(
+      username: dco_decode_String(arr[0]),
+      token: dco_decode_String(arr[1]),
+      salt: dco_decode_String(arr[2]),
+      password: dco_decode_opt_String(arr[3]),
+    );
+  }
+
+  @protected
   SubsonicLyricLine dco_decode_subsonic_lyric_line(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -687,6 +779,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   SubsonicOutcome dco_decode_subsonic_outcome(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return SubsonicOutcome.values[raw as int];
+  }
+
+  @protected
+  SubsonicParam dco_decode_subsonic_param(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return SubsonicParam(
+      name: dco_decode_String(arr[0]),
+      value: dco_decode_String(arr[1]),
+    );
   }
 
   @protected
@@ -833,6 +937,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_i_64(deserializer));
+  }
+
+  @protected
+  SubsonicLogin sse_decode_box_autoadd_subsonic_login(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_subsonic_login(deserializer));
   }
 
   @protected
@@ -1014,6 +1125,19 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  List<SubsonicParam> sse_decode_list_subsonic_param(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    final len_ = sse_decode_i_32(deserializer);
+    final ans_ = <SubsonicParam>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_subsonic_param(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<SubsonicSong> sse_decode_list_subsonic_song(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -1164,6 +1288,20 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicLogin sse_decode_subsonic_login(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_username = sse_decode_String(deserializer);
+    final var_token = sse_decode_String(deserializer);
+    final var_salt = sse_decode_String(deserializer);
+    final var_password = sse_decode_opt_String(deserializer);
+    return SubsonicLogin(
+        username: var_username,
+        token: var_token,
+        salt: var_salt,
+        password: var_password);
+  }
+
+  @protected
   SubsonicLyricLine sse_decode_subsonic_lyric_line(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -1185,6 +1323,14 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     // Codec=Sse (Serialization based), see doc to use other codecs
     final inner = sse_decode_i_32(deserializer);
     return SubsonicOutcome.values[inner];
+  }
+
+  @protected
+  SubsonicParam sse_decode_subsonic_param(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_name = sse_decode_String(deserializer);
+    final var_value = sse_decode_String(deserializer);
+    return SubsonicParam(name: var_name, value: var_value);
   }
 
   @protected
@@ -1360,6 +1506,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_box_autoadd_subsonic_login(
+      SubsonicLogin self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_subsonic_login(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_u_16(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_16(self, serializer);
@@ -1509,6 +1662,16 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_list_subsonic_param(
+      List<SubsonicParam> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_subsonic_param(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_subsonic_song(
       List<SubsonicSong> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -1637,6 +1800,15 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_subsonic_login(SubsonicLogin self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.username, serializer);
+    sse_encode_String(self.token, serializer);
+    sse_encode_String(self.salt, serializer);
+    sse_encode_opt_String(self.password, serializer);
+  }
+
+  @protected
   void sse_encode_subsonic_lyric_line(
       SubsonicLyricLine self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -1656,6 +1828,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       SubsonicOutcome self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_subsonic_param(SubsonicParam self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.value, serializer);
   }
 
   @protected
