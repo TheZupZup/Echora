@@ -4,5 +4,6 @@
 
 pub mod core;
 pub mod http;
+pub mod lyrics;
 pub mod scan;
 pub mod subsonic;
