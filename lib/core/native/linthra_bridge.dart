@@ -13,13 +13,21 @@ import 'linthra_core.dart';
 /// there is no other path.
 abstract final class LinthraBridgeLoader {
   static Future<bool>? _ready;
+  static bool _up = false;
 
   /// Whether the bridge is up, starting it on first use.
   static Future<bool> ready() => _ready ??= _start();
 
   /// Starts the bridge on first use, and throws when it can't start.
+  ///
+  /// Once it is up this returns without waiting on [ready]'s future, which
+  /// belongs to the zone that started the bridge (`main`, or a test's
+  /// `flutter_test_config.dart`): waiting on it from another zone, such as a
+  /// widget test's fake clock, would wait for a turn of the real event loop.
   static Future<void> ensureReady() async {
-    if (await ready()) return;
+    if (_up) return;
+    _up = await ready();
+    if (_up) return;
     throw StateError(
       "The Rust core's async bridge did not start. Linthra cannot read local "
       'files without it; reinstall the app, or rebuild it with Rust '

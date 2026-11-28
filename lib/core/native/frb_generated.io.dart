@@ -45,6 +45,9 @@ abstract class LinthraBridgeApiImplPlatform
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
 
   @protected
+  SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw);
+
+  @protected
   WalkFault dco_decode_box_autoadd_walk_fault(dynamic raw);
 
   @protected
@@ -84,6 +87,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<SubsonicNamed> dco_decode_list_subsonic_named(dynamic raw);
 
   @protected
+  List<SubsonicParam> dco_decode_list_subsonic_param(dynamic raw);
+
+  @protected
   List<SubsonicSong> dco_decode_list_subsonic_song(dynamic raw);
 
   @protected
@@ -114,6 +120,9 @@ abstract class LinthraBridgeApiImplPlatform
   SubsonicArtist dco_decode_subsonic_artist(dynamic raw);
 
   @protected
+  SubsonicLogin dco_decode_subsonic_login(dynamic raw);
+
+  @protected
   SubsonicLyricLine dco_decode_subsonic_lyric_line(dynamic raw);
 
   @protected
@@ -121,6 +130,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicOutcome dco_decode_subsonic_outcome(dynamic raw);
+
+  @protected
+  SubsonicParam dco_decode_subsonic_param(dynamic raw);
 
   @protected
   SubsonicRead dco_decode_subsonic_read(dynamic raw);
@@ -164,6 +176,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
+
+  @protected
+  SubsonicLogin sse_decode_box_autoadd_subsonic_login(
+      SseDeserializer deserializer);
 
   @protected
   WalkFault sse_decode_box_autoadd_walk_fault(SseDeserializer deserializer);
@@ -210,6 +226,10 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<SubsonicParam> sse_decode_list_subsonic_param(
+      SseDeserializer deserializer);
+
+  @protected
   List<SubsonicSong> sse_decode_list_subsonic_song(
       SseDeserializer deserializer);
 
@@ -244,6 +264,9 @@ abstract class LinthraBridgeApiImplPlatform
   SubsonicArtist sse_decode_subsonic_artist(SseDeserializer deserializer);
 
   @protected
+  SubsonicLogin sse_decode_subsonic_login(SseDeserializer deserializer);
+
+  @protected
   SubsonicLyricLine sse_decode_subsonic_lyric_line(
       SseDeserializer deserializer);
 
@@ -252,6 +275,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicOutcome sse_decode_subsonic_outcome(SseDeserializer deserializer);
+
+  @protected
+  SubsonicParam sse_decode_subsonic_param(SseDeserializer deserializer);
 
   @protected
   SubsonicRead sse_decode_subsonic_read(SseDeserializer deserializer);
@@ -300,6 +326,10 @@ abstract class LinthraBridgeApiImplPlatform
       PlatformInt64 self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_subsonic_login(
+      SubsonicLogin self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_walk_fault(
       WalkFault self, SseSerializer serializer);
 
@@ -346,6 +376,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<SubsonicNamed> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_subsonic_param(
+      List<SubsonicParam> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_subsonic_song(
       List<SubsonicSong> self, SseSerializer serializer);
 
@@ -383,6 +417,9 @@ abstract class LinthraBridgeApiImplPlatform
       SubsonicArtist self, SseSerializer serializer);
 
   @protected
+  void sse_encode_subsonic_login(SubsonicLogin self, SseSerializer serializer);
+
+  @protected
   void sse_encode_subsonic_lyric_line(
       SubsonicLyricLine self, SseSerializer serializer);
 
@@ -392,6 +429,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_subsonic_outcome(
       SubsonicOutcome self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_subsonic_param(SubsonicParam self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_read(SubsonicRead self, SseSerializer serializer);

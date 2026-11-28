@@ -112,8 +112,13 @@ void main() {
         ]);
       }
 
-      expect(
-          SubsonicAuth.encodePassword('secret123'), 'enc:736563726574313233');
+      String sent(String password) => SubsonicEndpoints.ping(
+            'https://music.example.com',
+            username: 'u',
+            credentials: SubsonicCredentials.legacy(password),
+          ).queryParameters['p']!;
+
+      expect(sent('secret123'), 'enc:736563726574313233');
       // A password that itself starts with enc: still means itself, and the
       // characters query escaping disagrees on come back intact.
       for (final String password in <String>[
@@ -121,7 +126,7 @@ void main() {
         'a+b%20c&d=e',
         'pässwörd ключ 🎵',
       ]) {
-        expect(decode(SubsonicAuth.encodePassword(password)), password);
+        expect(decode(sent(password)), password);
       }
     });
 

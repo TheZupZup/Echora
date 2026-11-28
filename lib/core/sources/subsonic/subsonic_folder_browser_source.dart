@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:http/http.dart' as http;
 
-import '../../app_info.dart';
 import '../../models/music_folder.dart';
 import '../../models/subsonic_session.dart';
 import '../../models/track.dart';
@@ -44,8 +43,13 @@ class SubsonicFolderBrowserSource implements FolderBrowsableMusicSource {
 
   @override
   Future<List<MusicFolder>> fetchRootFolders() async {
-    final SubsonicReply reply =
-        await _call('getMusicFolders', SubsonicRead.musicFolders);
+    final SubsonicReply reply = await _call(
+        SubsonicEndpoints.getMusicFolders(
+          session.baseUrl,
+          username: session.username,
+          credentials: _credentials,
+        ),
+        SubsonicRead.musicFolders);
     return <MusicFolder>[
       for (final folder in reply.named)
         MusicFolder(id: '$_musicFolderPrefix${folder.id}', name: folder.name),
@@ -65,9 +69,13 @@ class SubsonicFolderBrowserSource implements FolderBrowsableMusicSource {
 
   Future<MusicFolderListing> _fetchIndex(String musicFolderId) async {
     final SubsonicReply reply = await _call(
-      'getIndexes',
+      SubsonicEndpoints.getIndexes(
+        session.baseUrl,
+        username: session.username,
+        credentials: _credentials,
+        musicFolderId: musicFolderId,
+      ),
       SubsonicRead.indexes,
-      extra: <String, String>{'musicFolderId': musicFolderId},
     );
     if (reply.named.isEmpty) return MusicFolderListing.empty;
     return MusicFolderListing(
@@ -80,9 +88,13 @@ class SubsonicFolderBrowserSource implements FolderBrowsableMusicSource {
 
   Future<MusicFolderListing> _fetchDirectory(String directoryId) async {
     final SubsonicReply reply = await _call(
-      'getMusicDirectory',
+      SubsonicEndpoints.getMusicDirectory(
+        session.baseUrl,
+        username: session.username,
+        credentials: _credentials,
+        directoryId: directoryId,
+      ),
       SubsonicRead.directory,
-      extra: <String, String>{'id': directoryId},
     );
     if (reply.named.isEmpty && reply.songs.isEmpty) {
       return MusicFolderListing.empty;
@@ -101,30 +113,11 @@ class SubsonicFolderBrowserSource implements FolderBrowsableMusicSource {
 
   void close() => _client.close();
 
-  Future<SubsonicReply> _call(
-    String method,
-    SubsonicRead what, {
-    Map<String, String> extra = const <String, String>{},
-  }) async {
-    final Map<String, String> queryParams = <String, String>{
-      'u': session.username,
-      'v': SubsonicEndpoints.apiVersion,
-      'c': AppInfo.name,
-      'f': 'json',
-      ...extra,
-    };
+  SubsonicCredentials get _credentials => session.isLegacy
+      ? SubsonicCredentials.legacy(session.password!)
+      : SubsonicCredentials(salt: session.salt!, token: session.token!);
 
-    if (session.isLegacy) {
-      queryParams['p'] = SubsonicAuth.encodePassword(session.password!);
-    } else {
-      queryParams['t'] = session.token!;
-      queryParams['s'] = session.salt!;
-    }
-
-    final Uri uri = Uri.parse('${session.baseUrl}/rest/$method.view').replace(
-      queryParameters: queryParams,
-    );
-
+  Future<SubsonicReply> _call(Uri uri, SubsonicRead what) async {
     final http.Response response;
     try {
       response = await (session.isLegacy

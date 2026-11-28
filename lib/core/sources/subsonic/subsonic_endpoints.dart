@@ -1,4 +1,4 @@
-import '../../app_info.dart';
+import '../../native/api/subsonic.dart' as rust;
 import 'subsonic_auth.dart';
 
 /// Every Subsonic REST path and URL Linthra builds, in one place.
@@ -18,18 +18,9 @@ import 'subsonic_auth.dart';
 /// audio engine and the offline downloader fetch — which is exactly why those
 /// URLs must be minted on demand here and never persisted on a [Track].
 abstract final class SubsonicEndpoints {
-  /// The Subsonic API version Linthra targets. 1.16.1 covers the token+salt
-  /// auth and the ID3 browsing endpoints used here.
-  static const String apiVersion = '1.16.1';
-
-  // --- Query-parameter keys, named once so a typo can't split a request. ---
-  static const String userParam = 'u';
-  static const String tokenParam = 't';
-  static const String saltParam = 's';
+  // The credential and format keys (`u`, `t`, `s`, `p`, `v`, `c`, `f`) are
+  // written by the Rust core; the rest are named once here.
   static const String passwordParam = 'p';
-  static const String versionParam = 'v';
-  static const String clientParam = 'c';
-  static const String formatParam = 'f';
   static const String idParam = 'id';
   static const String playlistIdParam = 'playlistId';
   static const String nameParam = 'name';
@@ -96,11 +87,11 @@ abstract final class SubsonicEndpoints {
     required int size,
     required int offset,
   }) =>
-      _build(baseUrl, 'getAlbumList2', username, credentials, extra: {
-        'type': 'alphabeticalByName',
-        'size': '$size',
-        'offset': '$offset',
-      });
+      _build(baseUrl, 'getAlbumList2', username, credentials, <_Param>[
+        ('type', 'alphabeticalByName'),
+        ('size', '$size'),
+        ('offset', '$offset'),
+      ]);
 
   /// `GET /rest/getAlbum.view?id=` — one album with its child songs.
   static Uri getAlbum(
@@ -110,7 +101,7 @@ abstract final class SubsonicEndpoints {
     required String albumId,
   }) =>
       _build(baseUrl, 'getAlbum', username, credentials,
-          extra: {idParam: albumId});
+          <_Param>[(idParam, albumId)]);
 
   /// `GET /rest/getLyricsBySongId.view?id=` — the OpenSubsonic `songLyrics`
   /// extension: a song's synced or plain lyrics, keyed by its id (which Linthra
@@ -125,7 +116,7 @@ abstract final class SubsonicEndpoints {
     required String songId,
   }) =>
       _build(baseUrl, 'getLyricsBySongId', username, credentials,
-          extra: {idParam: songId});
+          <_Param>[(idParam, songId)]);
 
   /// `GET /rest/getLyrics.view?artist=&title=` — the legacy Subsonic lyrics
   /// lookup (plain text only, matched by artist + title). Used as a fallback for
@@ -139,7 +130,7 @@ abstract final class SubsonicEndpoints {
     required String title,
   }) =>
       _build(baseUrl, 'getLyrics', username, credentials,
-          extra: <String, String>{'artist': artist, 'title': title});
+          <_Param>[('artist', artist), ('title', title)]);
 
   /// `GET /rest/scrobble.view?id=…&submission=…` — registers playback of a
   /// song. With `submission=false` the server marks it as "now playing"
@@ -156,10 +147,10 @@ abstract final class SubsonicEndpoints {
     required String songId,
     required bool submission,
   }) =>
-      _build(baseUrl, 'scrobble', username, credentials, extra: {
-        idParam: songId,
-        'submission': '$submission',
-      });
+      _build(baseUrl, 'scrobble', username, credentials, <_Param>[
+        (idParam, songId),
+        ('submission', '$submission'),
+      ]);
 
   /// `GET /rest/getStarred2.view` — the ID3 list of the signed-in user's
   /// starred (favourited) songs, albums, and artists. Linthra reads the `song`
@@ -182,7 +173,7 @@ abstract final class SubsonicEndpoints {
     required SubsonicCredentials credentials,
     required String id,
   }) =>
-      _build(baseUrl, 'star', username, credentials, extra: {idParam: id});
+      _build(baseUrl, 'star', username, credentials, <_Param>[(idParam, id)]);
 
   /// `GET /rest/unstar.view?id=…` — removes the star (favourite) from the song
   /// [id] for the signed-in user.
@@ -192,7 +183,7 @@ abstract final class SubsonicEndpoints {
     required SubsonicCredentials credentials,
     required String id,
   }) =>
-      _build(baseUrl, 'unstar', username, credentials, extra: {idParam: id});
+      _build(baseUrl, 'unstar', username, credentials, <_Param>[(idParam, id)]);
 
   /// `GET /rest/getPlaylists.view` — the signed-in user's playlists (id + name,
   /// no entries). Contents are fetched per-playlist with [getPlaylist].
@@ -212,7 +203,7 @@ abstract final class SubsonicEndpoints {
     required String playlistId,
   }) =>
       _build(baseUrl, 'getPlaylist', username, credentials,
-          extra: {idParam: playlistId});
+          <_Param>[(idParam, playlistId)]);
 
   /// `GET /rest/createPlaylist.view` — creates a new playlist (when [name] is
   /// given) or **replaces the song list** of an existing one (when [playlistId]
@@ -230,11 +221,11 @@ abstract final class SubsonicEndpoints {
     String? playlistId,
     List<String> songIds = const <String>[],
   }) =>
-      _buildMulti(baseUrl, 'createPlaylist', username, credentials, extra: {
-        if (name != null) nameParam: name,
-        if (playlistId != null) playlistIdParam: playlistId,
-        if (songIds.isNotEmpty) songIdParam: songIds,
-      });
+      _build(baseUrl, 'createPlaylist', username, credentials, <_Param>[
+        if (name != null) (nameParam, name),
+        if (playlistId != null) (playlistIdParam, playlistId),
+        for (final String id in songIds) (songIdParam, id),
+      ]);
 
   /// `GET /rest/updatePlaylist.view` — updates an existing playlist's [name]
   /// and/or applies incremental membership changes ([songIdsToAdd] appended,
@@ -249,13 +240,13 @@ abstract final class SubsonicEndpoints {
     List<String> songIdsToAdd = const <String>[],
     List<String> songIndexesToRemove = const <String>[],
   }) =>
-      _buildMulti(baseUrl, 'updatePlaylist', username, credentials, extra: {
-        playlistIdParam: playlistId,
-        if (name != null) nameParam: name,
-        if (songIdsToAdd.isNotEmpty) songIdToAddParam: songIdsToAdd,
-        if (songIndexesToRemove.isNotEmpty)
-          songIndexToRemoveParam: songIndexesToRemove,
-      });
+      _build(baseUrl, 'updatePlaylist', username, credentials, <_Param>[
+        (playlistIdParam, playlistId),
+        if (name != null) (nameParam, name),
+        for (final String id in songIdsToAdd) (songIdToAddParam, id),
+        for (final String index in songIndexesToRemove)
+          (songIndexToRemoveParam, index),
+      ]);
 
   /// `GET /rest/deletePlaylist.view?id=…` — deletes the playlist [playlistId]
   /// from the server. Only ever called behind an explicit user confirmation.
@@ -266,7 +257,7 @@ abstract final class SubsonicEndpoints {
     required String playlistId,
   }) =>
       _build(baseUrl, 'deletePlaylist', username, credentials,
-          extra: {idParam: playlistId});
+          <_Param>[(idParam, playlistId)]);
 
   /// The audio stream URL for a song: `/rest/stream.view?id=…` plus auth.
   ///
@@ -281,7 +272,7 @@ abstract final class SubsonicEndpoints {
     required String songId,
   }) =>
       _build(baseUrl, 'stream', username, credentials,
-          extra: {idParam: songId});
+          <_Param>[(idParam, songId)]);
 
   /// The original-file download URL: `/rest/download.view?id=…` plus auth, so
   /// the offline copy is the real source file rather than a transcode. Like
@@ -293,7 +284,7 @@ abstract final class SubsonicEndpoints {
     required String songId,
   }) =>
       _build(baseUrl, 'download', username, credentials,
-          extra: {idParam: songId});
+          <_Param>[(idParam, songId)]);
 
   /// The cover-art image URL: `/rest/getCoverArt.view?id=…` plus auth.
   ///
@@ -316,10 +307,10 @@ abstract final class SubsonicEndpoints {
     required String coverArtId,
     int? size,
   }) =>
-      _build(baseUrl, 'getCoverArt', username, credentials, extra: {
-        idParam: coverArtId,
-        if (size != null) 'size': '$size',
-      });
+      _build(baseUrl, 'getCoverArt', username, credentials, <_Param>[
+        (idParam, coverArtId),
+        if (size != null) ('size', '$size'),
+      ]);
 
   /// Whether [uri] carries the legacy password (`p`). Such a request is never
   /// sent on through a redirect: the password goes to the address the user
@@ -329,69 +320,68 @@ abstract final class SubsonicEndpoints {
       .split('&')
       .any((String pair) => pair.split('=').first == passwordParam);
 
-  /// Builds `/rest/<method>.view` with the standard auth + format query and any
-  /// method-specific [extra] parameters. The single place the salt+token are
-  /// woven into a URL.
+  /// `GET /rest/getMusicFolders.view`: the server's top-level music folders,
+  /// the roots of the folder browser.
+  static Uri getMusicFolders(
+    String baseUrl, {
+    required String username,
+    required SubsonicCredentials credentials,
+  }) =>
+      _build(baseUrl, 'getMusicFolders', username, credentials);
+
+  /// `GET /rest/getIndexes.view?musicFolderId=`: the top-level directories of
+  /// one music folder.
+  static Uri getIndexes(
+    String baseUrl, {
+    required String username,
+    required SubsonicCredentials credentials,
+    required String musicFolderId,
+  }) =>
+      _build(baseUrl, 'getIndexes', username, credentials,
+          <_Param>[('musicFolderId', musicFolderId)]);
+
+  /// `GET /rest/getMusicDirectory.view?id=`: one directory's subdirectories
+  /// and songs.
+  static Uri getMusicDirectory(
+    String baseUrl, {
+    required String username,
+    required SubsonicCredentials credentials,
+    required String directoryId,
+  }) =>
+      _build(baseUrl, 'getMusicDirectory', username, credentials,
+          <_Param>[(idParam, directoryId)]);
+
+  /// `/rest/<method>.view` with the credentials and [params] in its query,
+  /// built by the Rust core (native/linthra_core/src/subsonic/request.rs):
+  /// the one place they are put into a URL.
   static Uri _build(
     String baseUrl,
     String method,
     String username,
-    SubsonicCredentials credentials, {
-    Map<String, String> extra = const <String, String>{},
-  }) {
-    final Map<String, String> query = <String, String>{
-      userParam: username,
-      versionParam: apiVersion,
-      clientParam: AppInfo.name,
-      formatParam: 'json',
-    };
-
-    if (credentials.isLegacy) {
-      query[passwordParam] = SubsonicAuth.encodePassword(credentials.password!);
-    } else {
-      query[tokenParam] = credentials.token!;
-      query[saltParam] = credentials.salt!;
-    }
-
-    return Uri.parse('$baseUrl/rest/$method.view').replace(
-      queryParameters: <String, String>{
-        ...query,
-        ...extra,
-      },
-    );
-  }
-
-  /// Like [_build], but for endpoints that repeat a query key (e.g.
-  /// `songId=a&songId=b`). Each [extra] value is either a `String` or an
-  /// `Iterable<String>`; `Uri.replace` emits a repeated key for the iterable.
-  /// The auth+format params are always single-valued, woven in identically to
-  /// [_build] so the credential rule lives in one place.
-  static Uri _buildMulti(
-    String baseUrl,
-    String method,
-    String username,
-    SubsonicCredentials credentials, {
-    Map<String, dynamic> extra = const <String, dynamic>{},
-  }) {
-    final Map<String, dynamic> query = <String, dynamic>{
-      userParam: username,
-      versionParam: apiVersion,
-      clientParam: AppInfo.name,
-      formatParam: 'json',
-    };
-
-    if (credentials.isLegacy) {
-      query[passwordParam] = SubsonicAuth.encodePassword(credentials.password!);
-    } else {
-      query[tokenParam] = credentials.token!;
-      query[saltParam] = credentials.salt!;
-    }
-
-    return Uri.parse('$baseUrl/rest/$method.view').replace(
-      queryParameters: <String, dynamic>{
-        ...query,
-        ...extra,
-      },
-    );
-  }
+    SubsonicCredentials credentials, [
+    List<_Param> params = const <_Param>[],
+  ]) =>
+      Uri.parse(rust.subsonicUrl(
+        baseUrl: baseUrl,
+        method: method,
+        login: credentials.isLegacy
+            ? rust.SubsonicLogin(
+                username: username,
+                token: '',
+                salt: '',
+                password: credentials.password!,
+              )
+            : rust.SubsonicLogin(
+                username: username,
+                token: credentials.token!,
+                salt: credentials.salt!,
+              ),
+        params: <rust.SubsonicParam>[
+          for (final (String name, String value) in params)
+            rust.SubsonicParam(name: name, value: value),
+        ],
+      ));
 }
+
+/// A query parameter: name and value. A name may repeat.
+typedef _Param = (String, String);
