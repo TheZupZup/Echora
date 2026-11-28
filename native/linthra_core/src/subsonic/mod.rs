@@ -11,3 +11,4 @@ pub mod request;
 #[cfg(test)]
 mod request_cases_test;
 pub mod response;
+pub mod verdict;

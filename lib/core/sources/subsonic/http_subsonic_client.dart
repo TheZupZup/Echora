@@ -214,7 +214,13 @@ class HttpSubsonicClient implements SubsonicClient {
       ),
     );
     await _release(response);
-    _refusePasswordRedirect(url, response.statusCode);
+    usableOrThrow(await readSubsonicAnswer(
+      const <int>[],
+      SubsonicRead.envelope,
+      status: response.statusCode,
+      carriesPassword: SubsonicEndpoints.carriesPassword(url),
+      call: SubsonicCall.probe,
+    ));
     return SubsonicStreamProbe(
       statusCode: response.statusCode,
       contentType: response.headers['content-type'],
@@ -376,11 +382,7 @@ class HttpSubsonicClient implements SubsonicClient {
         await _supportsFormPost(session)) {
       return _postForm(request, what);
     }
-    return _get(request, what, onRejectedStatus: (int code) {
-      if (code == 414 || code == 431) {
-        throw SubsonicException.playlistTooLong(code);
-      }
-    });
+    return _get(request, what, call: SubsonicCall.songList);
   }
 
   /// Whether to send [session]'s long playlist writes as form posts. A server
@@ -413,46 +415,21 @@ class HttpSubsonicClient implements SubsonicClient {
   /// server, same connection, same credentials), and that is the error worth
   /// showing. Anything else says nothing about the write.
   Future<bool?> _lookUpFormPost(SubsonicSession session) async {
-    bool noSuchEndpoint = false;
-    final SubsonicReply reply;
-    try {
-      reply = await _get(
-        SubsonicEndpoints.getOpenSubsonicExtensions(
-          session.baseUrl,
-          username: session.username,
-          credentials: _credentials(session),
-        ),
-        SubsonicRead.formPost,
-        onRejectedStatus: (int code) {
-          noSuchEndpoint = code == 404;
-        },
-        // Asked at the configured address itself, where the form would go. A
-        // POST isn't sent on through a redirect the way a GET is, so an
-        // address that redirects gets no answer here, and its write goes as
-        // a GET that follows the redirect, as it did before form posts.
-        followRedirects: false,
-      );
-    } on SubsonicException catch (error) {
-      switch (error.kind) {
-        case SubsonicErrorKind.notReachable:
-        case SubsonicErrorKind.cleartextBlocked:
-        case SubsonicErrorKind.insecureConnection:
-        case SubsonicErrorKind.unauthorized:
-          rethrow;
-        // A server without OpenSubsonic saying it has no such data
-        // (Subsonic error 70).
-        case SubsonicErrorKind.streamUnavailable:
-          return false;
-        // A 404 is one with no such endpoint. Anything else is not an answer:
-        // a server error or a rate limit (5xx, 429), a generic Subsonic
-        // error, a page that isn't Subsonic, a redirect. Some servers answer an endpoint
-        // they don't have with a 500, and a passing failure on one that does
-        // take forms must not shut it out for the session.
-        default:
-          return noSuchEndpoint ? false : null;
-      }
-    }
-    return reply.takesFormPosts;
+    final SubsonicReply reply = await _get(
+      SubsonicEndpoints.getOpenSubsonicExtensions(
+        session.baseUrl,
+        username: session.username,
+        credentials: _credentials(session),
+      ),
+      SubsonicRead.envelope,
+      call: SubsonicCall.formPostLookup,
+      // Asked at the configured address itself, where the form would go. A
+      // POST isn't sent on through a redirect the way a GET is, so an
+      // address that redirects gets no answer here, and its write goes as
+      // a GET that follows the redirect, as it did before form posts.
+      followRedirects: false,
+    );
+    return reply.formPosts;
   }
 
   /// [request] as an OpenSubsonic form POST: same endpoint, its parameters
@@ -478,13 +455,9 @@ class HttpSubsonicClient implements SubsonicClient {
         ..body = form.body;
       return http.Response.fromStream(await _client.send(post));
     });
-    _refusePasswordRedirect(request, response.statusCode);
-    // A body over a proxy's size limit: too many songs for one request, not
-    // a wrong address.
-    if (response.statusCode == 413) {
-      throw SubsonicException.playlistTooLong(413);
-    }
-    return _readReply(response, what);
+    // A 413 is a body over a proxy's size limit: too many songs for one
+    // request, not a wrong address.
+    return _readReply(response, request, what, SubsonicCall.formPost);
   }
 
   @override
@@ -539,21 +512,23 @@ class HttpSubsonicClient implements SubsonicClient {
     Lyrics? Function(SubsonicReply reply) parse,
   ) async {
     final http.Response response = await _getJson(uri);
-    if (response.statusCode < 200 || response.statusCode >= 300) return null;
-    // A 2xx body that isn't a Subsonic answer, or one carrying an error:
-    // "no lyrics here", not an error.
-    final SubsonicReply reply =
-        await readSubsonicAnswer(response.bodyBytes, what);
-    if (reply.outcome != SubsonicOutcome.ok) return null;
+    // Anything but a 2xx ok answer is "no lyrics here", not an error: the
+    // Rust core then reads nothing out of it.
+    final SubsonicReply reply = await readSubsonicAnswer(
+      response.bodyBytes,
+      what,
+      status: response.statusCode,
+      carriesPassword: SubsonicEndpoints.carriesPassword(uri),
+      call: SubsonicCall.lyrics,
+    );
+    if (reply.problem != null) return null;
     return parse(reply);
   }
 
-  /// Performs a JSON `GET`, then decodes and validates the `subsonic-response`
-  /// envelope — throwing a friendly [SubsonicException] for a transport failure,
-  /// a non-2xx status, a non-Subsonic body, or a Subsonic error code.
-  ///
-  /// [onRejectedStatus] sees a non-2xx status first, so a caller that knows
-  /// what a status means for its request can throw something more precise.
+  /// Performs a JSON `GET` and reads its answer for [call] in the Rust core,
+  /// throwing a friendly [SubsonicException] for a transport failure or an
+  /// answer that can't be used: a status that isn't 2xx, a body that isn't
+  /// a Subsonic answer, a Subsonic error code (see [_readReply]).
   ///
   /// [followRedirects] off answers a redirect with its own 3xx, which then
   /// fails like any other unexpected status. A redirect for a [uri] carrying
@@ -561,17 +536,12 @@ class HttpSubsonicClient implements SubsonicClient {
   Future<SubsonicReply> _get(
     Uri uri,
     SubsonicRead what, {
-    void Function(int statusCode)? onRejectedStatus,
+    SubsonicCall call = SubsonicCall.plain,
     bool followRedirects = true,
   }) async {
     final http.Response response =
         await _getJson(uri, followRedirects: followRedirects);
-    final int code = response.statusCode;
-    _refusePasswordRedirect(uri, code);
-    if (onRejectedStatus != null && (code < 200 || code >= 300)) {
-      onRejectedStatus(code);
-    }
-    return _readReply(response, what);
+    return _readReply(response, uri, what, call);
   }
 
   /// [_get] for a request whose answer only has to be ok.
@@ -599,30 +569,23 @@ class HttpSubsonicClient implements SubsonicClient {
   static bool _mayFollowRedirects(Uri uri) =>
       !SubsonicEndpoints.carriesPassword(uri);
 
-  /// Refuses the redirect a request carrying the legacy password was answered
-  /// with. It was not followed (see [_mayFollowRedirects]); this says why.
-  static void _refusePasswordRedirect(Uri uri, int statusCode) {
-    if (statusCode >= 300 &&
-        statusCode < 400 &&
-        SubsonicEndpoints.carriesPassword(uri)) {
-      throw SubsonicException.passwordRedirectRefused();
-    }
-  }
-
-  /// Checks [response]'s status, then reads its `subsonic-response` envelope
-  /// and [what] in the Rust core. A body that isn't a Subsonic answer (an
-  /// HTML error page, say) is [SubsonicErrorKind.notSubsonic]; a Subsonic
-  /// error inside it maps by its code.
+  /// Reads [response], the answer to [request], for [call] in the Rust core
+  /// (native/linthra_core/src/subsonic/verdict.rs decides what its status
+  /// and envelope mean), and throws the friendly error for one that can't
+  /// be used. Error handling never echoes response content.
   Future<SubsonicReply> _readReply(
     http.Response response,
+    Uri request,
     SubsonicRead what,
-  ) async {
-    _checkStatus(response);
-    return okOrThrow(
-      await readSubsonicAnswer(response.bodyBytes, what),
-      _mapErrorCode,
-    );
-  }
+    SubsonicCall call,
+  ) async =>
+      usableOrThrow(await readSubsonicAnswer(
+        response.bodyBytes,
+        what,
+        status: response.statusCode,
+        carriesPassword: SubsonicEndpoints.carriesPassword(request),
+        call: call,
+      ));
 
   /// Runs a request with a timeout, turning any transport-level failure into a
   /// friendly [SubsonicException] without leaking low-level details (which could
@@ -661,48 +624,6 @@ class HttpSubsonicClient implements SubsonicClient {
     // SocketException (DNS / refused) and any other transport error: all "can't
     // reach it".
     return SubsonicException.notReachable();
-  }
-
-  /// Maps an HTTP status to a [SubsonicException]. 2xx passes (the envelope is
-  /// inspected next); everything else throws before the body is parsed, so error
-  /// handling never depends on — or echoes — response content.
-  void _checkStatus(http.Response response) {
-    final int code = response.statusCode;
-    if (code >= 200 && code < 300) return;
-    if (code == 401 || code == 403) {
-      throw SubsonicException.unauthorized();
-    }
-    // 429 Too Many Requests: a server or reverse proxy rate-limiting the
-    // thousands of requests a large library sync makes. That is transient,
-    // so it maps to the retryable server-error kind rather than "not
-    // Subsonic".
-    if (code >= 500 || code == 429) {
-      throw SubsonicException.serverError(code);
-    }
-    // Other 4xx (wrong path, proxy 4xx, …): the address probably isn't a
-    // Subsonic API root.
-    throw SubsonicException.notSubsonic();
-  }
-
-  /// Maps a Subsonic error [code] (returned inside a 200 response) to a typed,
-  /// friendly exception. Credentials errors re-prompt; "not found" is a
-  /// stream-unavailable; an incompatible version is unsupported.
-  SubsonicException _mapErrorCode(int? code) {
-    switch (code) {
-      case 40: // wrong username or password
-      case 41: // token auth not supported for LDAP
-      case 44: // invalid API key
-      case 45: // API key not authorized
-      case 50: // user not authorized for the operation
-        return SubsonicException.unauthorized();
-      case 70: // requested data not found
-        return SubsonicException.streamUnavailable();
-      case 20: // incompatible client version
-      case 30: // incompatible server version
-        return SubsonicException.unsupportedResponse();
-      default:
-        return SubsonicException.serverError();
-    }
   }
 
   /// [Lyrics] from an OpenSubsonic `getLyricsBySongId` answer

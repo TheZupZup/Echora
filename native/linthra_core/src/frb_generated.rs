@@ -271,12 +271,20 @@ fn wire__crate__api__subsonic__read_subsonic_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_status = <u16>::sse_decode(&mut deserializer);
+            let api_carries_password = <bool>::sse_decode(&mut deserializer);
+            let api_call = <crate::api::subsonic::SubsonicCall>::sse_decode(&mut deserializer);
             let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
             let api_what = <crate::api::subsonic::SubsonicRead>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
-                let output_ok =
-                    Result::<_, ()>::Ok(crate::api::subsonic::read_subsonic(api_body, api_what))?;
+                let output_ok = Result::<_, ()>::Ok(crate::api::subsonic::read_subsonic(
+                    api_status,
+                    api_carries_password,
+                    api_call,
+                    api_body,
+                    api_what,
+                ))?;
                 Ok(output_ok)
             })())
         },
@@ -746,6 +754,17 @@ impl SseDecode for Option<String> {
     }
 }
 
+impl SseDecode for Option<bool> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<bool>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::scan::FileStamp> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -784,6 +803,19 @@ impl SseDecode for Option<i64> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<i64>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::subsonic::SubsonicProblem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::subsonic::SubsonicProblem>::sse_decode(
+                deserializer,
+            ));
         } else {
             return None;
         }
@@ -874,6 +906,23 @@ impl SseDecode for crate::api::subsonic::SubsonicArtist {
     }
 }
 
+impl SseDecode for crate::api::subsonic::SubsonicCall {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::subsonic::SubsonicCall::Plain,
+            1 => crate::api::subsonic::SubsonicCall::SongList,
+            2 => crate::api::subsonic::SubsonicCall::FormPost,
+            3 => crate::api::subsonic::SubsonicCall::FormPostLookup,
+            4 => crate::api::subsonic::SubsonicCall::Lyrics,
+            5 => crate::api::subsonic::SubsonicCall::Probe,
+            6 => crate::api::subsonic::SubsonicCall::Browse,
+            _ => unreachable!("Invalid variant for SubsonicCall: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::subsonic::SubsonicLogin {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -939,6 +988,23 @@ impl SseDecode for crate::api::subsonic::SubsonicParam {
     }
 }
 
+impl SseDecode for crate::api::subsonic::SubsonicProblem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::subsonic::SubsonicProblem::Unauthorized,
+            1 => crate::api::subsonic::SubsonicProblem::NotSubsonic,
+            2 => crate::api::subsonic::SubsonicProblem::ServerError,
+            3 => crate::api::subsonic::SubsonicProblem::StreamUnavailable,
+            4 => crate::api::subsonic::SubsonicProblem::UnsupportedResponse,
+            5 => crate::api::subsonic::SubsonicProblem::PasswordRedirectRefused,
+            6 => crate::api::subsonic::SubsonicProblem::PlaylistTooLong,
+            _ => unreachable!("Invalid variant for SubsonicProblem: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::subsonic::SubsonicRead {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -952,12 +1018,11 @@ impl SseDecode for crate::api::subsonic::SubsonicRead {
             5 => crate::api::subsonic::SubsonicRead::Playlists,
             6 => crate::api::subsonic::SubsonicRead::PlaylistSongIds,
             7 => crate::api::subsonic::SubsonicRead::CreatedPlaylistId,
-            8 => crate::api::subsonic::SubsonicRead::FormPost,
-            9 => crate::api::subsonic::SubsonicRead::StructuredLyrics,
-            10 => crate::api::subsonic::SubsonicRead::LegacyLyrics,
-            11 => crate::api::subsonic::SubsonicRead::MusicFolders,
-            12 => crate::api::subsonic::SubsonicRead::Indexes,
-            13 => crate::api::subsonic::SubsonicRead::Directory,
+            8 => crate::api::subsonic::SubsonicRead::StructuredLyrics,
+            9 => crate::api::subsonic::SubsonicRead::LegacyLyrics,
+            10 => crate::api::subsonic::SubsonicRead::MusicFolders,
+            11 => crate::api::subsonic::SubsonicRead::Indexes,
+            12 => crate::api::subsonic::SubsonicRead::Directory,
             _ => unreachable!("Invalid variant for SubsonicRead: {}", inner),
         };
     }
@@ -966,6 +1031,9 @@ impl SseDecode for crate::api::subsonic::SubsonicRead {
 impl SseDecode for crate::api::subsonic::SubsonicReply {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_problem =
+            <Option<crate::api::subsonic::SubsonicProblem>>::sse_decode(deserializer);
+        let mut var_problemStatus = <Option<u16>>::sse_decode(deserializer);
         let mut var_outcome = <crate::api::subsonic::SubsonicOutcome>::sse_decode(deserializer);
         let mut var_errorCode = <Option<i64>>::sse_decode(deserializer);
         let mut var_version = <Option<String>>::sse_decode(deserializer);
@@ -978,11 +1046,13 @@ impl SseDecode for crate::api::subsonic::SubsonicReply {
         let mut var_ids = <Vec<String>>::sse_decode(deserializer);
         let mut var_named = <Vec<crate::api::subsonic::SubsonicNamed>>::sse_decode(deserializer);
         let mut var_id = <Option<String>>::sse_decode(deserializer);
-        let mut var_takesFormPosts = <bool>::sse_decode(deserializer);
+        let mut var_formPosts = <Option<bool>>::sse_decode(deserializer);
         let mut var_lyrics =
             <Option<Vec<crate::api::subsonic::SubsonicLyricLine>>>::sse_decode(deserializer);
         let mut var_text = <Option<String>>::sse_decode(deserializer);
         return crate::api::subsonic::SubsonicReply {
+            problem: var_problem,
+            problem_status: var_problemStatus,
             outcome: var_outcome,
             error_code: var_errorCode,
             version: var_version,
@@ -995,7 +1065,7 @@ impl SseDecode for crate::api::subsonic::SubsonicReply {
             ids: var_ids,
             named: var_named,
             id: var_id,
-            takes_form_posts: var_takesFormPosts,
+            form_posts: var_formPosts,
             lyrics: var_lyrics,
             text: var_text,
         };
@@ -1251,6 +1321,32 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicArtist>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicCall {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Plain => 0.into_dart(),
+            Self::SongList => 1.into_dart(),
+            Self::FormPost => 2.into_dart(),
+            Self::FormPostLookup => 3.into_dart(),
+            Self::Lyrics => 4.into_dart(),
+            Self::Probe => 5.into_dart(),
+            Self::Browse => 6.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::subsonic::SubsonicCall
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicCall>
+    for crate::api::subsonic::SubsonicCall
+{
+    fn into_into_dart(self) -> crate::api::subsonic::SubsonicCall {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicLogin {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -1359,6 +1455,32 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicParam>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicProblem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Unauthorized => 0.into_dart(),
+            Self::NotSubsonic => 1.into_dart(),
+            Self::ServerError => 2.into_dart(),
+            Self::StreamUnavailable => 3.into_dart(),
+            Self::UnsupportedResponse => 4.into_dart(),
+            Self::PasswordRedirectRefused => 5.into_dart(),
+            Self::PlaylistTooLong => 6.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::subsonic::SubsonicProblem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicProblem>
+    for crate::api::subsonic::SubsonicProblem
+{
+    fn into_into_dart(self) -> crate::api::subsonic::SubsonicProblem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicRead {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
@@ -1370,12 +1492,11 @@ impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicRead {
             Self::Playlists => 5.into_dart(),
             Self::PlaylistSongIds => 6.into_dart(),
             Self::CreatedPlaylistId => 7.into_dart(),
-            Self::FormPost => 8.into_dart(),
-            Self::StructuredLyrics => 9.into_dart(),
-            Self::LegacyLyrics => 10.into_dart(),
-            Self::MusicFolders => 11.into_dart(),
-            Self::Indexes => 12.into_dart(),
-            Self::Directory => 13.into_dart(),
+            Self::StructuredLyrics => 8.into_dart(),
+            Self::LegacyLyrics => 9.into_dart(),
+            Self::MusicFolders => 10.into_dart(),
+            Self::Indexes => 11.into_dart(),
+            Self::Directory => 12.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -1395,6 +1516,8 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicRead>
 impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicReply {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
+            self.problem.into_into_dart().into_dart(),
+            self.problem_status.into_into_dart().into_dart(),
             self.outcome.into_into_dart().into_dart(),
             self.error_code.into_into_dart().into_dart(),
             self.version.into_into_dart().into_dart(),
@@ -1407,7 +1530,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicReply {
             self.ids.into_into_dart().into_dart(),
             self.named.into_into_dart().into_dart(),
             self.id.into_into_dart().into_dart(),
-            self.takes_form_posts.into_into_dart().into_dart(),
+            self.form_posts.into_into_dart().into_dart(),
             self.lyrics.into_into_dart().into_dart(),
             self.text.into_into_dart().into_dart(),
         ]
@@ -1689,6 +1812,16 @@ impl SseEncode for Option<String> {
     }
 }
 
+impl SseEncode for Option<bool> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <bool>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::scan::FileStamp> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1725,6 +1858,16 @@ impl SseEncode for Option<i64> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <i64>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::subsonic::SubsonicProblem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::subsonic::SubsonicProblem>::sse_encode(value, serializer);
         }
     }
 }
@@ -1792,6 +1935,27 @@ impl SseEncode for crate::api::subsonic::SubsonicArtist {
     }
 }
 
+impl SseEncode for crate::api::subsonic::SubsonicCall {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::subsonic::SubsonicCall::Plain => 0,
+                crate::api::subsonic::SubsonicCall::SongList => 1,
+                crate::api::subsonic::SubsonicCall::FormPost => 2,
+                crate::api::subsonic::SubsonicCall::FormPostLookup => 3,
+                crate::api::subsonic::SubsonicCall::Lyrics => 4,
+                crate::api::subsonic::SubsonicCall::Probe => 5,
+                crate::api::subsonic::SubsonicCall::Browse => 6,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::subsonic::SubsonicLogin {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1843,6 +2007,27 @@ impl SseEncode for crate::api::subsonic::SubsonicParam {
     }
 }
 
+impl SseEncode for crate::api::subsonic::SubsonicProblem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::subsonic::SubsonicProblem::Unauthorized => 0,
+                crate::api::subsonic::SubsonicProblem::NotSubsonic => 1,
+                crate::api::subsonic::SubsonicProblem::ServerError => 2,
+                crate::api::subsonic::SubsonicProblem::StreamUnavailable => 3,
+                crate::api::subsonic::SubsonicProblem::UnsupportedResponse => 4,
+                crate::api::subsonic::SubsonicProblem::PasswordRedirectRefused => 5,
+                crate::api::subsonic::SubsonicProblem::PlaylistTooLong => 6,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::subsonic::SubsonicRead {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -1856,12 +2041,11 @@ impl SseEncode for crate::api::subsonic::SubsonicRead {
                 crate::api::subsonic::SubsonicRead::Playlists => 5,
                 crate::api::subsonic::SubsonicRead::PlaylistSongIds => 6,
                 crate::api::subsonic::SubsonicRead::CreatedPlaylistId => 7,
-                crate::api::subsonic::SubsonicRead::FormPost => 8,
-                crate::api::subsonic::SubsonicRead::StructuredLyrics => 9,
-                crate::api::subsonic::SubsonicRead::LegacyLyrics => 10,
-                crate::api::subsonic::SubsonicRead::MusicFolders => 11,
-                crate::api::subsonic::SubsonicRead::Indexes => 12,
-                crate::api::subsonic::SubsonicRead::Directory => 13,
+                crate::api::subsonic::SubsonicRead::StructuredLyrics => 8,
+                crate::api::subsonic::SubsonicRead::LegacyLyrics => 9,
+                crate::api::subsonic::SubsonicRead::MusicFolders => 10,
+                crate::api::subsonic::SubsonicRead::Indexes => 11,
+                crate::api::subsonic::SubsonicRead::Directory => 12,
                 _ => {
                     unimplemented!("");
                 }
@@ -1874,6 +2058,8 @@ impl SseEncode for crate::api::subsonic::SubsonicRead {
 impl SseEncode for crate::api::subsonic::SubsonicReply {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::api::subsonic::SubsonicProblem>>::sse_encode(self.problem, serializer);
+        <Option<u16>>::sse_encode(self.problem_status, serializer);
         <crate::api::subsonic::SubsonicOutcome>::sse_encode(self.outcome, serializer);
         <Option<i64>>::sse_encode(self.error_code, serializer);
         <Option<String>>::sse_encode(self.version, serializer);
@@ -1886,7 +2072,7 @@ impl SseEncode for crate::api::subsonic::SubsonicReply {
         <Vec<String>>::sse_encode(self.ids, serializer);
         <Vec<crate::api::subsonic::SubsonicNamed>>::sse_encode(self.named, serializer);
         <Option<String>>::sse_encode(self.id, serializer);
-        <bool>::sse_encode(self.takes_form_posts, serializer);
+        <Option<bool>>::sse_encode(self.form_posts, serializer);
         <Option<Vec<crate::api::subsonic::SubsonicLyricLine>>>::sse_encode(self.lyrics, serializer);
         <Option<String>>::sse_encode(self.text, serializer);
     }

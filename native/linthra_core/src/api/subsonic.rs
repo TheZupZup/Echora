@@ -8,6 +8,7 @@ use flutter_rust_bridge::frb;
 
 use crate::subsonic::request::{self, Login};
 use crate::subsonic::response::{self, Envelope, Outcome};
+use crate::subsonic::verdict::{self, Call, Problem, Verdict};
 
 /// Who sends a request: `password` for a server without token auth,
 /// otherwise `token` and `salt`.
@@ -73,12 +74,33 @@ pub enum SubsonicRead {
     Playlists,
     PlaylistSongIds,
     CreatedPlaylistId,
-    FormPost,
     StructuredLyrics,
     LegacyLyrics,
     MusicFolders,
     Indexes,
     Directory,
+}
+
+/// The kind of call an answer is for (see `subsonic::verdict::Call`).
+pub enum SubsonicCall {
+    Plain,
+    SongList,
+    FormPost,
+    FormPostLookup,
+    Lyrics,
+    Probe,
+    Browse,
+}
+
+/// Why an answer can't be used (see `subsonic::verdict::Problem`).
+pub enum SubsonicProblem {
+    Unauthorized,
+    NotSubsonic,
+    ServerError,
+    StreamUnavailable,
+    UnsupportedResponse,
+    PasswordRedirectRefused,
+    PlaylistTooLong,
 }
 
 /// The envelope's verdict.
@@ -134,8 +156,12 @@ pub struct SubsonicLyricLine {
 }
 
 /// What an answer said. Only the fields the [SubsonicRead] asked for are
-/// filled, and only when `outcome` is ok.
+/// filled, and only when the answer can be used: `problem` is none.
 pub struct SubsonicReply {
+    /// Why the answer can't be used, if it can't.
+    pub problem: Option<SubsonicProblem>,
+    /// The HTTP status behind `problem`, when the status was the reason.
+    pub problem_status: Option<u16>,
     pub outcome: SubsonicOutcome,
     pub error_code: Option<i64>,
     pub version: Option<String>,
@@ -150,7 +176,9 @@ pub struct SubsonicReply {
     /// Playlists, or the folder browser's folders.
     pub named: Vec<SubsonicNamed>,
     pub id: Option<String>,
-    pub takes_form_posts: bool,
+    /// For a form-post lookup: whether the server takes form posts, none
+    /// when it didn't say.
+    pub form_posts: Option<bool>,
     pub lyrics: Option<Vec<SubsonicLyricLine>>,
     pub text: Option<String>,
 }
@@ -158,6 +186,8 @@ pub struct SubsonicReply {
 impl SubsonicReply {
     fn of(envelope: &Envelope) -> Self {
         SubsonicReply {
+            problem: None,
+            problem_status: None,
             outcome: match envelope.outcome {
                 Outcome::NotSubsonic => SubsonicOutcome::NotSubsonic,
                 Outcome::Failed => SubsonicOutcome::Failed,
@@ -174,7 +204,7 @@ impl SubsonicReply {
             ids: Vec::new(),
             named: Vec::new(),
             id: None,
-            takes_form_posts: false,
+            form_posts: None,
             lyrics: None,
             text: None,
         }
@@ -182,11 +212,16 @@ impl SubsonicReply {
 
     /// The safe answer when reading panicked: not something to trust.
     fn not_subsonic() -> Self {
-        SubsonicReply::of(&response::envelope(None))
+        let mut reply = SubsonicReply::of(&response::envelope(None));
+        reply.problem = Some(SubsonicProblem::NotSubsonic);
+        reply
     }
 }
 
-/// Reads `body`, a Subsonic server's answer, for `what`.
+/// Reads a Subsonic server's answer to a `call`: its HTTP `status` and
+/// `body`, for `what`. `carries_password` is whether the request carried
+/// the legacy password. An answer that can't be used comes back with its
+/// `problem` and nothing read from it (see `subsonic::verdict`).
 ///
 /// A panic while reading gets the safe answer: not a Subsonic answer, which
 /// Dart reports as one it can't use, and nothing of it is kept.
@@ -194,16 +229,41 @@ impl SubsonicReply {
 /// Synchronous, as `jsonDecode` was where this ran before: the answer is
 /// read in the order it arrived, and nothing waits on another thread.
 #[frb(sync)]
-pub fn read_subsonic(body: Vec<u8>, what: SubsonicRead) -> SubsonicReply {
-    crate::ffi::fail_safe(|| read(&body, what), SubsonicReply::not_subsonic)
+pub fn read_subsonic(
+    status: u16,
+    carries_password: bool,
+    call: SubsonicCall,
+    body: Vec<u8>,
+    what: SubsonicRead,
+) -> SubsonicReply {
+    crate::ffi::fail_safe(
+        || read(status, carries_password, call, &body, what),
+        SubsonicReply::not_subsonic,
+    )
 }
 
-fn read(body: &[u8], what: SubsonicRead) -> SubsonicReply {
+fn read(
+    status: u16,
+    carries_password: bool,
+    call: SubsonicCall,
+    body: &[u8],
+    what: SubsonicRead,
+) -> SubsonicReply {
     let mut slot = None;
     let envelope = response::read(body, &mut slot);
     let mut reply = SubsonicReply::of(&envelope);
-    let (Outcome::Ok, Some(root)) = (envelope.outcome, envelope.root) else {
-        return reply;
+    let root = match verdict::judge(call.into(), status, carries_password, &envelope) {
+        Verdict::Read(root) => root,
+        Verdict::Refused(refusal) => {
+            reply.problem = Some(refusal.problem.into());
+            reply.problem_status = refusal.status;
+            return reply;
+        }
+        Verdict::Nothing => return reply,
+        Verdict::FormPosts(answer) => {
+            reply.form_posts = answer;
+            return reply;
+        }
     };
     match what {
         SubsonicRead::Envelope => {}
@@ -230,7 +290,6 @@ fn read(body: &[u8], what: SubsonicRead) -> SubsonicReply {
         }
         SubsonicRead::PlaylistSongIds => reply.ids = response::playlist_song_ids(root),
         SubsonicRead::CreatedPlaylistId => reply.id = response::created_playlist_id(root),
-        SubsonicRead::FormPost => reply.takes_form_posts = response::takes_form_posts(root),
         SubsonicRead::StructuredLyrics => {
             reply.lyrics = response::structured_lyrics(root).map(|lines| {
                 lines
@@ -259,6 +318,34 @@ fn read(body: &[u8], what: SubsonicRead) -> SubsonicReply {
         }
     }
     reply
+}
+
+impl From<SubsonicCall> for Call {
+    fn from(call: SubsonicCall) -> Self {
+        match call {
+            SubsonicCall::Plain => Call::Plain,
+            SubsonicCall::SongList => Call::SongList,
+            SubsonicCall::FormPost => Call::FormPost,
+            SubsonicCall::FormPostLookup => Call::FormPostLookup,
+            SubsonicCall::Lyrics => Call::Lyrics,
+            SubsonicCall::Probe => Call::Probe,
+            SubsonicCall::Browse => Call::Browse,
+        }
+    }
+}
+
+impl From<Problem> for SubsonicProblem {
+    fn from(problem: Problem) -> Self {
+        match problem {
+            Problem::Unauthorized => SubsonicProblem::Unauthorized,
+            Problem::NotSubsonic => SubsonicProblem::NotSubsonic,
+            Problem::ServerError => SubsonicProblem::ServerError,
+            Problem::StreamUnavailable => SubsonicProblem::StreamUnavailable,
+            Problem::UnsupportedResponse => SubsonicProblem::UnsupportedResponse,
+            Problem::PasswordRedirectRefused => SubsonicProblem::PasswordRedirectRefused,
+            Problem::PlaylistTooLong => SubsonicProblem::PlaylistTooLong,
+        }
+    }
 }
 
 fn artist(a: response::Artist) -> SubsonicArtist {
