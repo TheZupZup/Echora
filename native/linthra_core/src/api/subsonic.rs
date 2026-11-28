@@ -9,6 +9,7 @@ use flutter_rust_bridge::frb;
 use crate::subsonic::request::{self, Login};
 use crate::subsonic::response::{self, Envelope, Outcome};
 use crate::subsonic::verdict::{self, Call, Problem, Verdict};
+use crate::subsonic::walk::{ErrorKind, Step, Walk};
 
 /// Who sends a request: `password` for a server without token auth,
 /// otherwise `token` and `salt`.
@@ -387,5 +388,191 @@ fn named(f: response::Folder) -> SubsonicNamed {
     SubsonicNamed {
         id: f.id,
         name: f.name,
+    }
+}
+
+/// Why a request of the walk failed, as the Dart client reports it
+/// (`SubsonicErrorKind`).
+pub enum SubsonicFailureKind {
+    InvalidUrl,
+    NotReachable,
+    CleartextBlocked,
+    InsecureConnection,
+    Unauthorized,
+    NotSubsonic,
+    ServerError,
+    StreamUnavailable,
+    UnsupportedResponse,
+    Unexpected,
+}
+
+/// What the walk asks for next (see `subsonic::walk::Step`).
+pub enum SubsonicWalkAction {
+    /// The album list page at `offset`, `size` albums.
+    ListPage,
+    /// The songs of album `album_id`.
+    ReadAlbum,
+    /// A ping.
+    Ping,
+    /// Hand the tracks read so far to the sync.
+    DeliverBatch,
+    /// End with the error the last request failed with.
+    FailWithLast,
+    /// End with the error the album being read failed with.
+    FailWithAlbum,
+    /// Over: see `summary`.
+    Done,
+}
+
+pub struct SubsonicWalkSummary {
+    pub album_count: u32,
+    pub missing_album_count: u32,
+    pub failed_album_count: u32,
+    pub track_count: u32,
+    pub truncated: bool,
+    pub listing_confirmed: bool,
+    pub stopped: bool,
+    /// Whether every album was read, so the rows the walk didn't see may go.
+    pub is_complete: bool,
+    /// Whether running the walk again soon could get further.
+    pub worth_resuming: bool,
+}
+
+pub struct SubsonicWalkStep {
+    pub action: SubsonicWalkAction,
+    pub offset: u32,
+    pub size: u32,
+    pub album_id: String,
+    /// Set on a retry: wait this long before the request.
+    pub wait_ms: Option<u32>,
+    pub summary: Option<SubsonicWalkSummary>,
+}
+
+/// A Subsonic library walk in progress (see `subsonic::walk`): each call
+/// reports what the last request got and returns the next step. A panic
+/// ends the walk on the last error.
+#[frb(opaque)]
+pub struct SubsonicWalk(Walk);
+
+impl SubsonicWalk {
+    #[frb(sync)]
+    pub fn new(
+        page_size: u32,
+        max_pages: u32,
+        batch_size: u32,
+        retry_ms: Vec<u32>,
+    ) -> SubsonicWalk {
+        SubsonicWalk(Walk::new(
+            page_size,
+            max_pages,
+            u64::from(batch_size),
+            retry_ms,
+        ))
+    }
+
+    #[frb(sync)]
+    pub fn start(&mut self) -> SubsonicWalkStep {
+        self.step(Walk::start)
+    }
+
+    #[frb(sync)]
+    pub fn page_read(&mut self, album_ids: Vec<String>, entry_count: u32) -> SubsonicWalkStep {
+        self.step(|w| w.page_read(album_ids, u64::from(entry_count)))
+    }
+
+    #[frb(sync)]
+    pub fn album_read(&mut self, song_count: u32) -> SubsonicWalkStep {
+        self.step(|w| w.album_read(u64::from(song_count)))
+    }
+
+    #[frb(sync)]
+    pub fn pinged(&mut self) -> SubsonicWalkStep {
+        self.step(Walk::pinged)
+    }
+
+    #[frb(sync)]
+    pub fn batch_delivered(&mut self, keep_going: bool) -> SubsonicWalkStep {
+        self.step(|w| w.batch_delivered(keep_going))
+    }
+
+    #[frb(sync)]
+    pub fn failed(&mut self, kind: SubsonicFailureKind) -> SubsonicWalkStep {
+        self.step(|w| w.failed(kind.into()))
+    }
+
+    fn step(&mut self, f: impl FnOnce(&mut Walk) -> Step) -> SubsonicWalkStep {
+        let walk = &mut self.0;
+        let step = crate::ffi::fail_safe(|| f(walk), || Step::FailWithLast);
+        walk_step(step)
+    }
+}
+
+fn count(n: u64) -> u32 {
+    u32::try_from(n).unwrap_or(u32::MAX)
+}
+
+fn walk_step(step: Step) -> SubsonicWalkStep {
+    let mut out = SubsonicWalkStep {
+        action: SubsonicWalkAction::Done,
+        offset: 0,
+        size: 0,
+        album_id: String::new(),
+        wait_ms: None,
+        summary: None,
+    };
+    match step {
+        Step::ListPage {
+            offset,
+            size,
+            wait_ms,
+        } => {
+            out.action = SubsonicWalkAction::ListPage;
+            out.offset = count(offset);
+            out.size = size;
+            out.wait_ms = wait_ms;
+        }
+        Step::ReadAlbum { id, wait_ms } => {
+            out.action = SubsonicWalkAction::ReadAlbum;
+            out.album_id = id;
+            out.wait_ms = wait_ms;
+        }
+        Step::Ping { wait_ms } => {
+            out.action = SubsonicWalkAction::Ping;
+            out.wait_ms = wait_ms;
+        }
+        Step::DeliverBatch => out.action = SubsonicWalkAction::DeliverBatch,
+        Step::FailWithLast => out.action = SubsonicWalkAction::FailWithLast,
+        Step::FailWithAlbum => out.action = SubsonicWalkAction::FailWithAlbum,
+        Step::Done(s) => {
+            out.summary = Some(SubsonicWalkSummary {
+                album_count: count(s.album_count),
+                missing_album_count: count(s.missing_album_count),
+                failed_album_count: count(s.failed_album_count),
+                track_count: count(s.track_count),
+                truncated: s.truncated,
+                listing_confirmed: s.listing_confirmed,
+                stopped: s.stopped,
+                is_complete: s.is_complete(),
+                worth_resuming: s.worth_resuming(),
+            });
+        }
+    }
+    out
+}
+
+impl From<SubsonicFailureKind> for ErrorKind {
+    fn from(kind: SubsonicFailureKind) -> Self {
+        match kind {
+            SubsonicFailureKind::InvalidUrl => ErrorKind::InvalidUrl,
+            SubsonicFailureKind::NotReachable => ErrorKind::NotReachable,
+            SubsonicFailureKind::CleartextBlocked => ErrorKind::CleartextBlocked,
+            SubsonicFailureKind::InsecureConnection => ErrorKind::InsecureConnection,
+            SubsonicFailureKind::Unauthorized => ErrorKind::Unauthorized,
+            SubsonicFailureKind::NotSubsonic => ErrorKind::NotSubsonic,
+            SubsonicFailureKind::ServerError => ErrorKind::ServerError,
+            SubsonicFailureKind::StreamUnavailable => ErrorKind::StreamUnavailable,
+            SubsonicFailureKind::UnsupportedResponse => ErrorKind::UnsupportedResponse,
+            SubsonicFailureKind::Unexpected => ErrorKind::Unexpected,
+        }
     }
 }

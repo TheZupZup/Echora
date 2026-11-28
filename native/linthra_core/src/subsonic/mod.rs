@@ -12,3 +12,4 @@ pub mod request;
 mod request_cases_test;
 pub mod response;
 pub mod verdict;
+pub mod walk;

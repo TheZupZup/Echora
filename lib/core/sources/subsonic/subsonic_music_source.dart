@@ -2,6 +2,8 @@ import '../../models/album.dart';
 import '../../models/artist.dart';
 import '../../models/subsonic_session.dart';
 import '../../models/track.dart';
+import '../../native/api/subsonic.dart' as rust;
+import '../../native/linthra_bridge.dart';
 import '../../services/music_source.dart';
 import '../../services/playback_diagnostics.dart';
 import '../media_content_type.dart';
@@ -93,29 +95,16 @@ class SubsonicMusicSource implements MusicSource, SubsonicStreamSource {
   /// Walks the whole library for a sync, handing tracks to [onBatch] in runs of
   /// about [batchSize] (whole albums, so a batch can run over by one album).
   ///
-  /// The album list is read first, as one snapshot, and de-duplicated by id (an
-  /// album that shifts across alphabetical pages is only read once). Each album
-  /// is then fetched in turn:
+  /// The walk itself is decided in the Rust core
+  /// (native/linthra_core/src/subsonic/walk.rs, which says how each failure
+  /// is handled): which album-list page or album to read next, when to retry
+  /// after each of [retryDelays], when an album that keeps failing is put to
+  /// the server with a ping, when the list is read a second time, when a
+  /// batch is due, and whether the walk saw everything. This runs each
+  /// request it asks for and hands back what came of it.
   ///
-  ///  * a transient failure (unreachable, server error) is retried after each of
-  ///    [retryDelays];
-  ///  * "not found" (Subsonic error 70, which the client reports as
-  ///    [SubsonicErrorKind.streamUnavailable]) means the album was removed while
-  ///    the walk ran: it is counted in [SubsonicCatalogWalk.missingAlbumCount]
-  ///    and skipped;
-  ///  * a failure that outlasts the retries is put to the server: if it still
-  ///    answers a ping, the album is the problem, and it is counted in
-  ///    [SubsonicCatalogWalk.failedAlbumCount] and skipped, so one bad album
-  ///    can't keep the rest of the library from syncing. If the server
-  ///    doesn't answer either, the [SubsonicException] propagates and the walk
-  ///    ends there, with every earlier batch already delivered;
-  ///  * a rejected credential, a blocked or untrusted connection or a bad
-  ///    address propagate immediately: they are never about one album.
-  ///
-  /// Once every album has been read, the album list is read again, and any
-  /// album in it the walk hadn't seen is read too. Between two pages of the
-  /// first reading, an album deleted or renamed earlier in the list shifts the
-  /// others, and one at the page boundary is never listed.
+  /// A [SubsonicException] that ends the walk propagates unchanged, with every
+  /// earlier batch already delivered; so does any other error, at once.
   ///
   /// [onBatch] returns false to stop the walk early (the account changed); the
   /// result then reports [SubsonicCatalogWalk.stopped]. [albumPageSize] and
@@ -127,182 +116,135 @@ class SubsonicMusicSource implements MusicSource, SubsonicStreamSource {
     int albumPageSize = SubsonicMusicSource.albumPageSize,
     int maxAlbumPages = SubsonicMusicSource.maxAlbumPages,
   }) async {
-    final (List<String> listed, bool truncated) = await _listAlbums(
-      retryDelays: retryDelays,
-      albumPageSize: albumPageSize,
-      maxAlbumPages: maxAlbumPages,
+    await LinthraBridgeLoader.ensureReady();
+    final rust.SubsonicWalk walk = rust.SubsonicWalk(
+      pageSize: albumPageSize,
+      maxPages: maxAlbumPages,
+      batchSize: batchSize,
+      retryMs: <int>[for (final Duration d in retryDelays) d.inMilliseconds],
     );
+    try {
+      List<Track> batch = <Track>[];
+      (SubsonicException, StackTrace)? last;
+      (SubsonicException, StackTrace)? albumFailure;
+      rust.SubsonicWalkStep step = walk.start();
+      while (true) {
+        switch (step.action) {
+          case rust.SubsonicWalkAction.failWithLast:
+            _rethrow(last);
+          case rust.SubsonicWalkAction.failWithAlbum:
+            _rethrow(albumFailure);
+          case rust.SubsonicWalkAction.done:
+            return _summaryOf(step.summary!);
+          case rust.SubsonicWalkAction.deliverBatch:
+            final bool keepGoing = await onBatch(batch);
+            if (keepGoing) batch = <Track>[];
+            step = walk.batchDelivered(keepGoing: keepGoing);
+            continue;
+          case rust.SubsonicWalkAction.listPage:
+          case rust.SubsonicWalkAction.readAlbum:
+          case rust.SubsonicWalkAction.ping:
+            break;
+        }
+        final int? wait = step.waitMs;
+        if (wait != null) {
+          await Future<void>.delayed(Duration(milliseconds: wait));
+        }
+        try {
+          step = await _request(step, batch, (failure) {
+            albumFailure = failure;
+          }, walk);
+        } on SubsonicException catch (error, stackTrace) {
+          last = (error, stackTrace);
+          step = walk.failed(kind: _failureKind(error.kind));
+        }
+      }
+    } finally {
+      walk.dispose();
+    }
+  }
 
-    final Set<String> listedIds = <String>{...listed};
-    final Set<String> walked = <String>{};
-    int trackCount = 0;
-    int missingAlbumCount = 0;
-    int failedAlbumCount = 0;
-    bool listingConfirmed = true;
-    SubsonicCatalogWalk result({bool stopped = false}) => SubsonicCatalogWalk(
-          albumCount: listedIds.length,
-          missingAlbumCount: missingAlbumCount,
-          failedAlbumCount: failedAlbumCount,
-          trackCount: trackCount,
-          truncated: truncated,
-          listingConfirmed: listingConfirmed,
-          stopped: stopped,
+  /// Makes the request [step] asks for and tells [walk] what came of it,
+  /// adding an album's tracks to [batch]. An album's failure also goes to
+  /// [onAlbumFailure], for a walk that ends on it after a ping.
+  Future<rust.SubsonicWalkStep> _request(
+    rust.SubsonicWalkStep step,
+    List<Track> batch,
+    void Function((SubsonicException, StackTrace)) onAlbumFailure,
+    rust.SubsonicWalk walk,
+  ) async {
+    switch (step.action) {
+      case rust.SubsonicWalkAction.listPage:
+        final SubsonicAlbumPage page = await _client.getAlbumListPage(
+          session,
+          size: step.size,
+          offset: step.offset,
         );
-
-    List<Track> batch = <Track>[];
-
-    /// Reads [albumIds] into batches. False when [onBatch] asked to stop.
-    Future<bool> walk(Iterable<String> albumIds) async {
-      for (final String albumId in albumIds) {
-        if (!walked.add(albumId)) continue;
+        return walk.pageRead(
+          albumIds: <String>[
+            for (final SubsonicAlbumDto album in page.albums) album.id,
+          ],
+          entryCount: page.entryCount,
+        );
+      case rust.SubsonicWalkAction.readAlbum:
         final List<SubsonicSongDto> songs;
         try {
-          songs = await _withRetry(
-            () => _client.getAlbumSongs(session, albumId),
-            // A server that has failed several albums while answering pings
-            // isn't having a blip; waiting out the retries on every album
-            // after that would stretch a broken library over hours.
-            failedAlbumCount < _albumFailuresRetried
-                ? retryDelays
-                : const <Duration>[],
-          );
+          songs = await _client.getAlbumSongs(session, step.albumId);
         } on SubsonicException catch (error, stackTrace) {
-          if (error.kind == SubsonicErrorKind.streamUnavailable) {
-            missingAlbumCount++;
-            continue;
-          }
-          if (!_mayBeThisAlbum(error.kind)) rethrow;
-          try {
-            await _withRetry(() => _client.verifySession(session), retryDelays);
-          } on SubsonicException catch (verifyError) {
-            // The ping found what the user has to fix (a rejected credential,
-            // a connection or answer gone bad): that is what they hear about.
-            if (!_isTransient(verifyError.kind)) rethrow;
-            // The server doesn't answer either: the walk ends here, and the
-            // sync is retried later.
-            Error.throwWithStackTrace(error, stackTrace);
-          }
-          failedAlbumCount++;
-          continue;
+          onAlbumFailure((error, stackTrace));
+          rethrow;
         }
         for (final SubsonicSongDto song in songs) {
           batch.add(SubsonicTrackMapper.toTrack(song));
         }
-        if (batch.length >= batchSize) {
-          if (!await onBatch(batch)) return false;
-          trackCount += batch.length;
-          batch = <Track>[];
-        }
-      }
-      return true;
-    }
-
-    if (!await walk(listed)) return result(stopped: true);
-    if (!truncated) {
-      // A truncated list would only hit the page cap again.
-      List<String>? relisted;
-      try {
-        final (List<String> ids, bool relistTruncated) = await _listAlbums(
-          retryDelays: retryDelays,
-          albumPageSize: albumPageSize,
-          maxAlbumPages: maxAlbumPages,
-        );
-        if (relistTruncated) listingConfirmed = false;
-        relisted = ids;
-      } on SubsonicException catch (error) {
-        // A rejected credential, a blocked or untrusted connection or a
-        // server that stopped speaking Subsonic is the user's to hear about,
-        // as it is from the first reading. A server that only dropped out
-        // leaves what was read kept; the walk just can't vouch for having
-        // seen every album, and is resumed later.
-        if (!_isTransient(error.kind)) rethrow;
-        listingConfirmed = false;
-      }
-      if (relisted != null) {
-        listedIds.addAll(relisted);
-        // The albums only this reading found fail the way the others do.
-        if (!await walk(relisted)) return result(stopped: true);
-      }
-    }
-    if (batch.isNotEmpty) {
-      if (!await onBatch(batch)) return result(stopped: true);
-      trackCount += batch.length;
-    }
-    return result();
-  }
-
-  /// How many albums may fail (each after its retries) before the rest get a
-  /// single attempt each.
-  static const int _albumFailuresRetried = 3;
-
-  /// Whether a failure of one `getAlbum` call can be about that album alone.
-  /// Credentials, a blocked or untrusted connection and a bad address are
-  /// about the whole server, whichever album hit them first.
-  static bool _mayBeThisAlbum(SubsonicErrorKind kind) {
-    switch (kind) {
-      case SubsonicErrorKind.notReachable:
-      case SubsonicErrorKind.serverError:
-      case SubsonicErrorKind.notSubsonic:
-      case SubsonicErrorKind.unsupportedResponse:
-      case SubsonicErrorKind.unexpected:
-        return true;
-      case SubsonicErrorKind.invalidUrl:
-      case SubsonicErrorKind.cleartextBlocked:
-      case SubsonicErrorKind.insecureConnection:
-      case SubsonicErrorKind.unauthorized:
-      case SubsonicErrorKind.streamUnavailable:
-        return false;
+        return walk.albumRead(songCount: songs.length);
+      case rust.SubsonicWalkAction.ping:
+        await _client.verifySession(session);
+        return walk.pinged();
+      default:
+        throw StateError('not a request: ${step.action}');
     }
   }
 
-  /// Reads the whole album list, de-duplicated by id in list order, and
-  /// whether it stopped at the page cap with a full last page.
-  Future<(List<String>, bool)> _listAlbums({
-    required List<Duration> retryDelays,
-    required int albumPageSize,
-    required int maxAlbumPages,
-  }) async {
-    final List<String> albumIds = <String>[];
-    final Set<String> seen = <String>{};
-    for (int page = 0; page < maxAlbumPages; page++) {
-      final SubsonicAlbumPage albums = await _withRetry(
-        () => _client.getAlbumListPage(
-          session,
-          size: albumPageSize,
-          offset: page * albumPageSize,
-        ),
-        retryDelays,
+  /// Ends the walk with [failure], or with an unexpected error if the walk
+  /// asked for one it was never given.
+  static Never _rethrow((SubsonicException, StackTrace)? failure) {
+    if (failure == null) {
+      throw const SubsonicException('The library walk lost track of itself.');
+    }
+    Error.throwWithStackTrace(failure.$1, failure.$2);
+  }
+
+  static SubsonicCatalogWalk _summaryOf(rust.SubsonicWalkSummary s) =>
+      SubsonicCatalogWalk(
+        albumCount: s.albumCount,
+        missingAlbumCount: s.missingAlbumCount,
+        failedAlbumCount: s.failedAlbumCount,
+        trackCount: s.trackCount,
+        truncated: s.truncated,
+        listingConfirmed: s.listingConfirmed,
+        stopped: s.stopped,
+        isComplete: s.isComplete,
+        worthResuming: s.worthResuming,
       );
-      for (final SubsonicAlbumDto album in albums.albums) {
-        if (seen.add(album.id)) albumIds.add(album.id);
-      }
-      if (albums.entryCount < albumPageSize) return (albumIds, false);
-    }
-    return (albumIds, true);
-  }
 
-  /// Runs [request], retrying a transient failure once per entry in [delays]
-  /// after waiting that long. A non-transient failure, or the last transient
-  /// one, propagates unchanged.
-  static Future<T> _withRetry<T>(
-    Future<T> Function() request,
-    List<Duration> delays,
-  ) async {
-    for (int attempt = 0;; attempt++) {
-      try {
-        return await request();
-      } on SubsonicException catch (error) {
-        if (!_isTransient(error.kind) || attempt >= delays.length) rethrow;
-        await Future<void>.delayed(delays[attempt]);
-      }
-    }
-  }
-
-  /// Whether a failure of [kind] can pass on its own (the server dropped out,
-  /// or answered with an error), so a later attempt may succeed.
-  static bool _isTransient(SubsonicErrorKind kind) =>
-      kind == SubsonicErrorKind.notReachable ||
-      kind == SubsonicErrorKind.serverError;
+  static rust.SubsonicFailureKind _failureKind(SubsonicErrorKind kind) =>
+      switch (kind) {
+        SubsonicErrorKind.invalidUrl => rust.SubsonicFailureKind.invalidUrl,
+        SubsonicErrorKind.notReachable => rust.SubsonicFailureKind.notReachable,
+        SubsonicErrorKind.cleartextBlocked =>
+          rust.SubsonicFailureKind.cleartextBlocked,
+        SubsonicErrorKind.insecureConnection =>
+          rust.SubsonicFailureKind.insecureConnection,
+        SubsonicErrorKind.unauthorized => rust.SubsonicFailureKind.unauthorized,
+        SubsonicErrorKind.notSubsonic => rust.SubsonicFailureKind.notSubsonic,
+        SubsonicErrorKind.serverError => rust.SubsonicFailureKind.serverError,
+        SubsonicErrorKind.streamUnavailable =>
+          rust.SubsonicFailureKind.streamUnavailable,
+        SubsonicErrorKind.unsupportedResponse =>
+          rust.SubsonicFailureKind.unsupportedResponse,
+        SubsonicErrorKind.unexpected => rust.SubsonicFailureKind.unexpected,
+      };
 
   @override
   Future<List<Album>> fetchAlbums() async {

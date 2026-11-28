@@ -24,8 +24,27 @@ abstract class LinthraBridgeApiImplPlatform
     required super.portManager,
   });
 
+  CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_SubsonicWalkPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalkPtr;
+
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw);
+
+  @protected
+  SubsonicWalk
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          dynamic raw);
+
+  @protected
+  SubsonicWalk
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          dynamic raw);
+
+  @protected
+  SubsonicWalk
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          dynamic raw);
 
   @protected
   RustStreamSink<HttpPart> dco_decode_StreamSink_http_part_Sse(dynamic raw);
@@ -61,7 +80,13 @@ abstract class LinthraBridgeApiImplPlatform
   SubsonicProblem dco_decode_box_autoadd_subsonic_problem(dynamic raw);
 
   @protected
+  SubsonicWalkSummary dco_decode_box_autoadd_subsonic_walk_summary(dynamic raw);
+
+  @protected
   int dco_decode_box_autoadd_u_16(dynamic raw);
+
+  @protected
+  int dco_decode_box_autoadd_u_32(dynamic raw);
 
   @protected
   WalkFault dco_decode_box_autoadd_walk_fault(dynamic raw);
@@ -95,6 +120,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<FileStamp?> dco_decode_list_opt_box_autoadd_file_stamp(dynamic raw);
+
+  @protected
+  List<int> dco_decode_list_prim_u_32_loose(dynamic raw);
+
+  @protected
+  Uint32List dco_decode_list_prim_u_32_strict(dynamic raw);
 
   @protected
   List<int> dco_decode_list_prim_u_8_loose(dynamic raw);
@@ -142,7 +173,14 @@ abstract class LinthraBridgeApiImplPlatform
   SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw);
 
   @protected
+  SubsonicWalkSummary? dco_decode_opt_box_autoadd_subsonic_walk_summary(
+      dynamic raw);
+
+  @protected
   int? dco_decode_opt_box_autoadd_u_16(dynamic raw);
+
+  @protected
+  int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
 
   @protected
   WalkFault? dco_decode_opt_box_autoadd_walk_fault(dynamic raw);
@@ -161,6 +199,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicCall dco_decode_subsonic_call(dynamic raw);
+
+  @protected
+  SubsonicFailureKind dco_decode_subsonic_failure_kind(dynamic raw);
 
   @protected
   SubsonicLogin dco_decode_subsonic_login(dynamic raw);
@@ -190,6 +231,15 @@ abstract class LinthraBridgeApiImplPlatform
   SubsonicSong dco_decode_subsonic_song(dynamic raw);
 
   @protected
+  SubsonicWalkAction dco_decode_subsonic_walk_action(dynamic raw);
+
+  @protected
+  SubsonicWalkStep dco_decode_subsonic_walk_step(dynamic raw);
+
+  @protected
+  SubsonicWalkSummary dco_decode_subsonic_walk_summary(dynamic raw);
+
+  @protected
   int dco_decode_u_16(dynamic raw);
 
   @protected
@@ -202,10 +252,28 @@ abstract class LinthraBridgeApiImplPlatform
   void dco_decode_unit(dynamic raw);
 
   @protected
+  BigInt dco_decode_usize(dynamic raw);
+
+  @protected
   WalkFault dco_decode_walk_fault(dynamic raw);
 
   @protected
   AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
+
+  @protected
+  SubsonicWalk
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SseDeserializer deserializer);
+
+  @protected
+  SubsonicWalk
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SseDeserializer deserializer);
+
+  @protected
+  SubsonicWalk
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SseDeserializer deserializer);
 
   @protected
   RustStreamSink<HttpPart> sse_decode_StreamSink_http_part_Sse(
@@ -245,7 +313,14 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  SubsonicWalkSummary sse_decode_box_autoadd_subsonic_walk_summary(
+      SseDeserializer deserializer);
+
+  @protected
   int sse_decode_box_autoadd_u_16(SseDeserializer deserializer);
+
+  @protected
+  int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
   WalkFault sse_decode_box_autoadd_walk_fault(SseDeserializer deserializer);
@@ -280,6 +355,12 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   List<FileStamp?> sse_decode_list_opt_box_autoadd_file_stamp(
       SseDeserializer deserializer);
+
+  @protected
+  List<int> sse_decode_list_prim_u_32_loose(SseDeserializer deserializer);
+
+  @protected
+  Uint32List sse_decode_list_prim_u_32_strict(SseDeserializer deserializer);
 
   @protected
   List<int> sse_decode_list_prim_u_8_loose(SseDeserializer deserializer);
@@ -336,7 +417,14 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  SubsonicWalkSummary? sse_decode_opt_box_autoadd_subsonic_walk_summary(
+      SseDeserializer deserializer);
+
+  @protected
   int? sse_decode_opt_box_autoadd_u_16(SseDeserializer deserializer);
+
+  @protected
+  int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
   WalkFault? sse_decode_opt_box_autoadd_walk_fault(
@@ -357,6 +445,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicCall sse_decode_subsonic_call(SseDeserializer deserializer);
+
+  @protected
+  SubsonicFailureKind sse_decode_subsonic_failure_kind(
+      SseDeserializer deserializer);
 
   @protected
   SubsonicLogin sse_decode_subsonic_login(SseDeserializer deserializer);
@@ -387,6 +479,17 @@ abstract class LinthraBridgeApiImplPlatform
   SubsonicSong sse_decode_subsonic_song(SseDeserializer deserializer);
 
   @protected
+  SubsonicWalkAction sse_decode_subsonic_walk_action(
+      SseDeserializer deserializer);
+
+  @protected
+  SubsonicWalkStep sse_decode_subsonic_walk_step(SseDeserializer deserializer);
+
+  @protected
+  SubsonicWalkSummary sse_decode_subsonic_walk_summary(
+      SseDeserializer deserializer);
+
+  @protected
   int sse_decode_u_16(SseDeserializer deserializer);
 
   @protected
@@ -399,11 +502,29 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_decode_unit(SseDeserializer deserializer);
 
   @protected
+  BigInt sse_decode_usize(SseDeserializer deserializer);
+
+  @protected
   WalkFault sse_decode_walk_fault(SseDeserializer deserializer);
 
   @protected
   void sse_encode_AnyhowException(
       AnyhowException self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SubsonicWalk self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SubsonicWalk self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SubsonicWalk self, SseSerializer serializer);
 
   @protected
   void sse_encode_StreamSink_http_part_Sse(
@@ -446,7 +567,14 @@ abstract class LinthraBridgeApiImplPlatform
       SubsonicProblem self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_subsonic_walk_summary(
+      SubsonicWalkSummary self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_u_16(int self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_walk_fault(
@@ -483,6 +611,14 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_list_opt_box_autoadd_file_stamp(
       List<FileStamp?> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_prim_u_32_loose(
+      List<int> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_prim_u_32_strict(
+      Uint32List self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_8_loose(List<int> self, SseSerializer serializer);
@@ -541,7 +677,14 @@ abstract class LinthraBridgeApiImplPlatform
       SubsonicProblem? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_subsonic_walk_summary(
+      SubsonicWalkSummary? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_u_16(int? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_walk_fault(
@@ -564,6 +707,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_subsonic_call(SubsonicCall self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_subsonic_failure_kind(
+      SubsonicFailureKind self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_login(SubsonicLogin self, SseSerializer serializer);
@@ -596,6 +743,18 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_subsonic_song(SubsonicSong self, SseSerializer serializer);
 
   @protected
+  void sse_encode_subsonic_walk_action(
+      SubsonicWalkAction self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_subsonic_walk_step(
+      SubsonicWalkStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_subsonic_walk_summary(
+      SubsonicWalkSummary self, SseSerializer serializer);
+
+  @protected
   void sse_encode_u_16(int self, SseSerializer serializer);
 
   @protected
@@ -606,6 +765,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_unit(void self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_usize(BigInt self, SseSerializer serializer);
 
   @protected
   void sse_encode_walk_fault(WalkFault self, SseSerializer serializer);
@@ -624,4 +786,36 @@ class LinthraBridgeWire implements BaseWire {
   /// The symbols are looked up in [dynamicLibrary].
   LinthraBridgeWire(ffi.DynamicLibrary dynamicLibrary)
       : _lookup = dynamicLibrary.lookup;
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalkPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalkPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalkPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalkPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 }

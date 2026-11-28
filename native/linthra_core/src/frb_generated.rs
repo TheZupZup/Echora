@@ -25,6 +25,7 @@
 
 // Section: imports
 
+use crate::api::subsonic::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
 use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
 use flutter_rust_bridge::{Handler, IntoIntoDart};
@@ -37,7 +38,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -783604914;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1662180610;
 
 // Section: executor
 
@@ -45,6 +46,346 @@ flutter_rust_bridge::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
+fn wire__crate__api__subsonic__SubsonicWalk_album_read_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SubsonicWalk_album_read",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>,
+            >>::sse_decode(&mut deserializer);
+            let api_song_count = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::subsonic::SubsonicWalk::album_read(
+                        &mut *api_that_guard,
+                        api_song_count,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__subsonic__SubsonicWalk_batch_delivered_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SubsonicWalk_batch_delivered",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>,
+            >>::sse_decode(&mut deserializer);
+            let api_keep_going = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::subsonic::SubsonicWalk::batch_delivered(
+                        &mut *api_that_guard,
+                        api_keep_going,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__subsonic__SubsonicWalk_failed_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SubsonicWalk_failed",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>,
+            >>::sse_decode(&mut deserializer);
+            let api_kind =
+                <crate::api::subsonic::SubsonicFailureKind>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(crate::api::subsonic::SubsonicWalk::failed(
+                    &mut *api_that_guard,
+                    api_kind,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__subsonic__SubsonicWalk_new_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SubsonicWalk_new",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_page_size = <u32>::sse_decode(&mut deserializer);
+            let api_max_pages = <u32>::sse_decode(&mut deserializer);
+            let api_batch_size = <u32>::sse_decode(&mut deserializer);
+            let api_retry_ms = <Vec<u32>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::subsonic::SubsonicWalk::new(
+                    api_page_size,
+                    api_max_pages,
+                    api_batch_size,
+                    api_retry_ms,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__subsonic__SubsonicWalk_page_read_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SubsonicWalk_page_read",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>,
+            >>::sse_decode(&mut deserializer);
+            let api_album_ids = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_entry_count = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::subsonic::SubsonicWalk::page_read(
+                        &mut *api_that_guard,
+                        api_album_ids,
+                        api_entry_count,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__subsonic__SubsonicWalk_pinged_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SubsonicWalk_pinged",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(crate::api::subsonic::SubsonicWalk::pinged(
+                    &mut *api_that_guard,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__subsonic__SubsonicWalk_start_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "SubsonicWalk_start",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(crate::api::subsonic::SubsonicWalk::start(
+                    &mut *api_that_guard,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__core__bridge_abi_version_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -481,6 +822,12 @@ fn wire__crate__api__scan__walk_folder_impl(
     )
 }
 
+// Section: related_funcs
+
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>
+);
+
 // Section: dart2rust
 
 impl SseDecode for flutter_rust_bridge::for_generated::anyhow::Error {
@@ -488,6 +835,26 @@ impl SseDecode for flutter_rust_bridge::for_generated::anyhow::Error {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut inner = <String>::sse_decode(deserializer);
         return flutter_rust_bridge::for_generated::anyhow::anyhow!("{}", inner);
+    }
+}
+
+impl SseDecode for SubsonicWalk {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
+impl SseDecode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
     }
 }
 
@@ -642,6 +1009,18 @@ impl SseDecode for Vec<Option<crate::api::scan::FileStamp>> {
             ans_.push(<Option<crate::api::scan::FileStamp>>::sse_decode(
                 deserializer,
             ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<u32>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -822,11 +1201,35 @@ impl SseDecode for Option<crate::api::subsonic::SubsonicProblem> {
     }
 }
 
+impl SseDecode for Option<crate::api::subsonic::SubsonicWalkSummary> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::subsonic::SubsonicWalkSummary>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<u16> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<u16>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<u32>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -919,6 +1322,26 @@ impl SseDecode for crate::api::subsonic::SubsonicCall {
             5 => crate::api::subsonic::SubsonicCall::Probe,
             6 => crate::api::subsonic::SubsonicCall::Browse,
             _ => unreachable!("Invalid variant for SubsonicCall: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::subsonic::SubsonicFailureKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::subsonic::SubsonicFailureKind::InvalidUrl,
+            1 => crate::api::subsonic::SubsonicFailureKind::NotReachable,
+            2 => crate::api::subsonic::SubsonicFailureKind::CleartextBlocked,
+            3 => crate::api::subsonic::SubsonicFailureKind::InsecureConnection,
+            4 => crate::api::subsonic::SubsonicFailureKind::Unauthorized,
+            5 => crate::api::subsonic::SubsonicFailureKind::NotSubsonic,
+            6 => crate::api::subsonic::SubsonicFailureKind::ServerError,
+            7 => crate::api::subsonic::SubsonicFailureKind::StreamUnavailable,
+            8 => crate::api::subsonic::SubsonicFailureKind::UnsupportedResponse,
+            9 => crate::api::subsonic::SubsonicFailureKind::Unexpected,
+            _ => unreachable!("Invalid variant for SubsonicFailureKind: {}", inner),
         };
     }
 }
@@ -1098,6 +1521,70 @@ impl SseDecode for crate::api::subsonic::SubsonicSong {
     }
 }
 
+impl SseDecode for crate::api::subsonic::SubsonicWalkAction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::subsonic::SubsonicWalkAction::ListPage,
+            1 => crate::api::subsonic::SubsonicWalkAction::ReadAlbum,
+            2 => crate::api::subsonic::SubsonicWalkAction::Ping,
+            3 => crate::api::subsonic::SubsonicWalkAction::DeliverBatch,
+            4 => crate::api::subsonic::SubsonicWalkAction::FailWithLast,
+            5 => crate::api::subsonic::SubsonicWalkAction::FailWithAlbum,
+            6 => crate::api::subsonic::SubsonicWalkAction::Done,
+            _ => unreachable!("Invalid variant for SubsonicWalkAction: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::subsonic::SubsonicWalkStep {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_action = <crate::api::subsonic::SubsonicWalkAction>::sse_decode(deserializer);
+        let mut var_offset = <u32>::sse_decode(deserializer);
+        let mut var_size = <u32>::sse_decode(deserializer);
+        let mut var_albumId = <String>::sse_decode(deserializer);
+        let mut var_waitMs = <Option<u32>>::sse_decode(deserializer);
+        let mut var_summary =
+            <Option<crate::api::subsonic::SubsonicWalkSummary>>::sse_decode(deserializer);
+        return crate::api::subsonic::SubsonicWalkStep {
+            action: var_action,
+            offset: var_offset,
+            size: var_size,
+            album_id: var_albumId,
+            wait_ms: var_waitMs,
+            summary: var_summary,
+        };
+    }
+}
+
+impl SseDecode for crate::api::subsonic::SubsonicWalkSummary {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_albumCount = <u32>::sse_decode(deserializer);
+        let mut var_missingAlbumCount = <u32>::sse_decode(deserializer);
+        let mut var_failedAlbumCount = <u32>::sse_decode(deserializer);
+        let mut var_trackCount = <u32>::sse_decode(deserializer);
+        let mut var_truncated = <bool>::sse_decode(deserializer);
+        let mut var_listingConfirmed = <bool>::sse_decode(deserializer);
+        let mut var_stopped = <bool>::sse_decode(deserializer);
+        let mut var_isComplete = <bool>::sse_decode(deserializer);
+        let mut var_worthResuming = <bool>::sse_decode(deserializer);
+        return crate::api::subsonic::SubsonicWalkSummary {
+            album_count: var_albumCount,
+            missing_album_count: var_missingAlbumCount,
+            failed_album_count: var_failedAlbumCount,
+            track_count: var_trackCount,
+            truncated: var_truncated,
+            listing_confirmed: var_listingConfirmed,
+            stopped: var_stopped,
+            is_complete: var_isComplete,
+            worth_resuming: var_worthResuming,
+        };
+    }
+}
+
 impl SseDecode for u16 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1124,6 +1611,13 @@ impl SseDecode for () {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {}
 }
 
+impl SseDecode for usize {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        deserializer.cursor.read_u64::<NativeEndian>().unwrap() as _
+    }
+}
+
 impl SseDecode for crate::api::scan::WalkFault {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1147,14 +1641,14 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        1 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
-        2 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
-        3 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
-        4 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
-        5 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
-        8 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
+        8 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
+        9 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
+        10 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
+        11 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
+        12 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
+        14 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
+        15 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -1167,14 +1661,40 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        6 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
-        9 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
-        10 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
+        1 => wire__crate__api__subsonic__SubsonicWalk_album_read_impl(ptr, rust_vec_len, data_len),
+        2 => wire__crate__api__subsonic__SubsonicWalk_batch_delivered_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        3 => wire__crate__api__subsonic__SubsonicWalk_failed_impl(ptr, rust_vec_len, data_len),
+        4 => wire__crate__api__subsonic__SubsonicWalk_new_impl(ptr, rust_vec_len, data_len),
+        5 => wire__crate__api__subsonic__SubsonicWalk_page_read_impl(ptr, rust_vec_len, data_len),
+        6 => wire__crate__api__subsonic__SubsonicWalk_pinged_impl(ptr, rust_vec_len, data_len),
+        7 => wire__crate__api__subsonic__SubsonicWalk_start_impl(ptr, rust_vec_len, data_len),
+        13 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
+        16 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
+        17 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
 
 // Section: rust2dart
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<SubsonicWalk> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<SubsonicWalk> {}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<SubsonicWalk>> for SubsonicWalk {
+    fn into_into_dart(self) -> FrbWrapper<SubsonicWalk> {
+        self.into()
+    }
+}
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::scan::FileStamp {
@@ -1343,6 +1863,35 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicCall>
     for crate::api::subsonic::SubsonicCall
 {
     fn into_into_dart(self) -> crate::api::subsonic::SubsonicCall {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicFailureKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::InvalidUrl => 0.into_dart(),
+            Self::NotReachable => 1.into_dart(),
+            Self::CleartextBlocked => 2.into_dart(),
+            Self::InsecureConnection => 3.into_dart(),
+            Self::Unauthorized => 4.into_dart(),
+            Self::NotSubsonic => 5.into_dart(),
+            Self::ServerError => 6.into_dart(),
+            Self::StreamUnavailable => 7.into_dart(),
+            Self::UnsupportedResponse => 8.into_dart(),
+            Self::Unexpected => 9.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::subsonic::SubsonicFailureKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicFailureKind>
+    for crate::api::subsonic::SubsonicFailureKind
+{
+    fn into_into_dart(self) -> crate::api::subsonic::SubsonicFailureKind {
         self
     }
 }
@@ -1577,6 +2126,85 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicSong>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicWalkAction {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::ListPage => 0.into_dart(),
+            Self::ReadAlbum => 1.into_dart(),
+            Self::Ping => 2.into_dart(),
+            Self::DeliverBatch => 3.into_dart(),
+            Self::FailWithLast => 4.into_dart(),
+            Self::FailWithAlbum => 5.into_dart(),
+            Self::Done => 6.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::subsonic::SubsonicWalkAction
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicWalkAction>
+    for crate::api::subsonic::SubsonicWalkAction
+{
+    fn into_into_dart(self) -> crate::api::subsonic::SubsonicWalkAction {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicWalkStep {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.action.into_into_dart().into_dart(),
+            self.offset.into_into_dart().into_dart(),
+            self.size.into_into_dart().into_dart(),
+            self.album_id.into_into_dart().into_dart(),
+            self.wait_ms.into_into_dart().into_dart(),
+            self.summary.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::subsonic::SubsonicWalkStep
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicWalkStep>
+    for crate::api::subsonic::SubsonicWalkStep
+{
+    fn into_into_dart(self) -> crate::api::subsonic::SubsonicWalkStep {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicWalkSummary {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.album_count.into_into_dart().into_dart(),
+            self.missing_album_count.into_into_dart().into_dart(),
+            self.failed_album_count.into_into_dart().into_dart(),
+            self.track_count.into_into_dart().into_dart(),
+            self.truncated.into_into_dart().into_dart(),
+            self.listing_confirmed.into_into_dart().into_dart(),
+            self.stopped.into_into_dart().into_dart(),
+            self.is_complete.into_into_dart().into_dart(),
+            self.worth_resuming.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::subsonic::SubsonicWalkSummary
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::subsonic::SubsonicWalkSummary>
+    for crate::api::subsonic::SubsonicWalkSummary
+{
+    fn into_into_dart(self) -> crate::api::subsonic::SubsonicWalkSummary {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::scan::WalkFault {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -1600,6 +2228,24 @@ impl SseEncode for flutter_rust_bridge::for_generated::anyhow::Error {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(format!("{:?}", self), serializer);
+    }
+}
+
+impl SseEncode for SubsonicWalk {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
+impl SseEncode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
     }
 }
 
@@ -1728,6 +2374,16 @@ impl SseEncode for Vec<Option<crate::api::scan::FileStamp>> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <Option<crate::api::scan::FileStamp>>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <u32>::sse_encode(item, serializer);
         }
     }
 }
@@ -1872,12 +2528,32 @@ impl SseEncode for Option<crate::api::subsonic::SubsonicProblem> {
     }
 }
 
+impl SseEncode for Option<crate::api::subsonic::SubsonicWalkSummary> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::subsonic::SubsonicWalkSummary>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<u16> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <u16>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<u32> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <u32>::sse_encode(value, serializer);
         }
     }
 }
@@ -1947,6 +2623,30 @@ impl SseEncode for crate::api::subsonic::SubsonicCall {
                 crate::api::subsonic::SubsonicCall::Lyrics => 4,
                 crate::api::subsonic::SubsonicCall::Probe => 5,
                 crate::api::subsonic::SubsonicCall::Browse => 6,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::subsonic::SubsonicFailureKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::subsonic::SubsonicFailureKind::InvalidUrl => 0,
+                crate::api::subsonic::SubsonicFailureKind::NotReachable => 1,
+                crate::api::subsonic::SubsonicFailureKind::CleartextBlocked => 2,
+                crate::api::subsonic::SubsonicFailureKind::InsecureConnection => 3,
+                crate::api::subsonic::SubsonicFailureKind::Unauthorized => 4,
+                crate::api::subsonic::SubsonicFailureKind::NotSubsonic => 5,
+                crate::api::subsonic::SubsonicFailureKind::ServerError => 6,
+                crate::api::subsonic::SubsonicFailureKind::StreamUnavailable => 7,
+                crate::api::subsonic::SubsonicFailureKind::UnsupportedResponse => 8,
+                crate::api::subsonic::SubsonicFailureKind::Unexpected => 9,
                 _ => {
                     unimplemented!("");
                 }
@@ -2093,6 +2793,54 @@ impl SseEncode for crate::api::subsonic::SubsonicSong {
     }
 }
 
+impl SseEncode for crate::api::subsonic::SubsonicWalkAction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::subsonic::SubsonicWalkAction::ListPage => 0,
+                crate::api::subsonic::SubsonicWalkAction::ReadAlbum => 1,
+                crate::api::subsonic::SubsonicWalkAction::Ping => 2,
+                crate::api::subsonic::SubsonicWalkAction::DeliverBatch => 3,
+                crate::api::subsonic::SubsonicWalkAction::FailWithLast => 4,
+                crate::api::subsonic::SubsonicWalkAction::FailWithAlbum => 5,
+                crate::api::subsonic::SubsonicWalkAction::Done => 6,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::subsonic::SubsonicWalkStep {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::subsonic::SubsonicWalkAction>::sse_encode(self.action, serializer);
+        <u32>::sse_encode(self.offset, serializer);
+        <u32>::sse_encode(self.size, serializer);
+        <String>::sse_encode(self.album_id, serializer);
+        <Option<u32>>::sse_encode(self.wait_ms, serializer);
+        <Option<crate::api::subsonic::SubsonicWalkSummary>>::sse_encode(self.summary, serializer);
+    }
+}
+
+impl SseEncode for crate::api::subsonic::SubsonicWalkSummary {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <u32>::sse_encode(self.album_count, serializer);
+        <u32>::sse_encode(self.missing_album_count, serializer);
+        <u32>::sse_encode(self.failed_album_count, serializer);
+        <u32>::sse_encode(self.track_count, serializer);
+        <bool>::sse_encode(self.truncated, serializer);
+        <bool>::sse_encode(self.listing_confirmed, serializer);
+        <bool>::sse_encode(self.stopped, serializer);
+        <bool>::sse_encode(self.is_complete, serializer);
+        <bool>::sse_encode(self.worth_resuming, serializer);
+    }
+}
+
 impl SseEncode for u16 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -2119,6 +2867,16 @@ impl SseEncode for () {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {}
 }
 
+impl SseEncode for usize {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        serializer
+            .cursor
+            .write_u64::<NativeEndian>(self as _)
+            .unwrap();
+    }
+}
+
 impl SseEncode for crate::api::scan::WalkFault {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -2136,6 +2894,7 @@ mod io {
     // Section: imports
 
     use super::*;
+    use crate::api::subsonic::*;
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
     };
@@ -2145,6 +2904,20 @@ mod io {
     // Section: boilerplate
 
     flutter_rust_bridge::frb_generated_boilerplate_io!();
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>>::decrement_strong_count(ptr as _);
+    }
 }
 #[cfg(not(target_family = "wasm"))]
 pub use io::*;
