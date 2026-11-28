@@ -232,7 +232,7 @@ void main() {
     );
   });
 
-  test('Linux sends Subsonic requests through Rust, Android does not yet', () {
+  test('Linux and Android send Subsonic requests through Rust', () {
     http.Client transport(HostPlatform host) {
       final ProviderContainer container = ProviderContainer(
         overrides: <Override>[hostPlatformProvider.overrideWithValue(host)],
@@ -242,6 +242,24 @@ void main() {
     }
 
     expect(transport(HostPlatform.linux), isA<RustHttpClient>());
-    expect(transport(HostPlatform.android), isNot(isA<RustHttpClient>()));
+    expect(transport(HostPlatform.android), isA<RustHttpClient>());
+    expect(transport(HostPlatform.ios), isNot(isA<RustHttpClient>()));
+  });
+
+  test(
+      "Android's network config allows cleartext app-wide, as the Rust "
+      'transport does', () {
+    // Android applies network_security_config.xml to its own HTTP stack, not
+    // to sockets the Rust core opens, which send plain http:// anywhere. If
+    // the config ever narrows cleartext, the Rust transport has to narrow
+    // with it: this fails so that isn't missed.
+    final String config = File(
+      'android/app/src/main/res/xml/network_security_config.xml',
+    ).readAsStringSync();
+    expect(
+      config,
+      contains('<base-config cleartextTrafficPermitted="true">'),
+    );
+    expect(config, isNot(contains('<domain-config')));
   });
 }

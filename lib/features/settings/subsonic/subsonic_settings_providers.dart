@@ -12,15 +12,19 @@ import '../local_network/local_network_providers.dart';
 /// How Navidrome/Subsonic requests travel, as a new client for each user
 /// (the folder browser closes its own).
 ///
-/// On Linux they go out through the Rust core ([RustHttpClient]), with TLS
-/// checked by the system's trust store, proven there by
-/// native/linthra_core/tests/tls_*.rs. Elsewhere through `package:http`, until
-/// the same is checked on an Android device with a CA the user installed
-/// (docs/development/rust-backend.md).
+/// On Linux and Android they go out through the Rust core ([RustHttpClient]),
+/// with TLS checked by the platform's own trust store: the system's CA bundle
+/// on Linux (native/linthra_core/tests/tls_*.rs), Android's trust manager on
+/// Android, which follows network_security_config.xml and so trusts the CAs
+/// the user installed. That config also allows cleartext app-wide, which the
+/// Rust core matches: it sends plain `http://` to whatever address it is
+/// given, as the platform's HTTP stack did here. Elsewhere through
+/// `package:http`.
 final subsonicTransportProvider = Provider<http.Client Function()>((ref) {
-  return ref.watch(hostPlatformProvider) == HostPlatform.linux
-      ? RustHttpClient.new
-      : http.Client.new;
+  return switch (ref.watch(hostPlatformProvider)) {
+    HostPlatform.linux || HostPlatform.android => RustHttpClient.new,
+    _ => http.Client.new,
+  };
 });
 
 /// The HTTP seam for all Subsonic networking.
