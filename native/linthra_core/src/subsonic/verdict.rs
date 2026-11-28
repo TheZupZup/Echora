@@ -74,16 +74,11 @@ pub enum Verdict<'a> {
     FormPosts(Option<bool>),
 }
 
-/// What `status` and `envelope` mean for `call`. `carries_password` is
-/// whether the request carried the legacy password.
-pub fn judge<'a>(
-    call: Call,
-    status: u16,
-    carries_password: bool,
-    envelope: &Envelope<'a>,
-) -> Verdict<'a> {
+/// What `status` and `envelope` mean for `call`. `legacy` is whether the
+/// request signed in the legacy way, with the password in its query.
+pub fn judge<'a>(call: Call, status: u16, legacy: bool, envelope: &Envelope<'a>) -> Verdict<'a> {
     match call {
-        Call::Probe if carries_password && (300..400).contains(&status) => {
+        Call::Probe if legacy && (300..400).contains(&status) => {
             Verdict::Refused(refused(Problem::PasswordRedirectRefused, None))
         }
         Call::Probe => Verdict::Nothing,
@@ -91,7 +86,7 @@ pub fn judge<'a>(
             (true, Outcome::Ok, Some(root)) => Verdict::Read(root),
             _ => Verdict::Nothing,
         },
-        Call::FormPostLookup => match answer(Call::Plain, status, carries_password, envelope) {
+        Call::FormPostLookup => match answer(Call::Plain, status, legacy, envelope) {
             Ok(root) => Verdict::FormPosts(Some(takes_form_posts(root))),
             Err(refusal) => match refusal.problem {
                 // Sending the write would fail the same way.
@@ -107,7 +102,7 @@ pub fn judge<'a>(
                 _ => Verdict::FormPosts(None),
             },
         },
-        _ => match answer(call, status, carries_password, envelope) {
+        _ => match answer(call, status, legacy, envelope) {
             Ok(root) => Verdict::Read(root),
             Err(refusal) => Verdict::Refused(refusal),
         },
@@ -126,10 +121,10 @@ fn refused(problem: Problem, status: Option<u16>) -> Refusal {
 fn answer<'a>(
     call: Call,
     status: u16,
-    carries_password: bool,
+    legacy: bool,
     envelope: &Envelope<'a>,
 ) -> Result<&'a Value, Refusal> {
-    if carries_password && (300..400).contains(&status) {
+    if legacy && (300..400).contains(&status) {
         return Err(refused(Problem::PasswordRedirectRefused, None));
     }
     match (call, status) {
@@ -173,10 +168,10 @@ mod tests {
     use super::super::response;
     use super::*;
 
-    fn judged(call: Call, status: u16, password: bool, body: &str) -> String {
+    fn judged(call: Call, status: u16, legacy: bool, body: &str) -> String {
         let mut slot = None;
         let envelope = response::read(body.as_bytes(), &mut slot);
-        format!("{:?}", judge(call, status, password, &envelope))
+        format!("{:?}", judge(call, status, legacy, &envelope))
     }
 
     const OK: &str = r#"{"subsonic-response":{"status":"ok"}}"#;
