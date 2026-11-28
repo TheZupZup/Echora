@@ -164,9 +164,9 @@ pub struct Walk {
     batch_size: u64,
     retry_ms: Vec<u32>,
     stage: Stage,
-    /// The listing being read, and the ids it already has.
+    /// The listing being read. An album listed twice is read once: the
+    /// second time it is already walked.
     reading: Vec<String>,
-    reading_seen: HashSet<String>,
     /// Albums whose songs are being read, the next one's place, and whether
     /// they are the second listing's.
     queue: Vec<String>,
@@ -195,7 +195,6 @@ impl Walk {
                 page: 0,
             },
             reading: Vec::new(),
-            reading_seen: HashSet::new(),
             queue: Vec::new(),
             next: 0,
             queue_is_second: false,
@@ -223,11 +222,7 @@ impl Walk {
             return self.misuse();
         };
         self.attempt = 0;
-        for id in album_ids {
-            if self.reading_seen.insert(id.clone()) {
-                self.reading.push(id);
-            }
-        }
+        self.reading.extend(album_ids);
         if entry_count < u64::from(self.page_size) {
             return self.listed(second, false);
         }
@@ -367,7 +362,6 @@ impl Walk {
     /// A reading of the list is over; `truncated` when it hit the cap.
     fn listed(&mut self, second: bool, truncated: bool) -> Step {
         let ids = std::mem::take(&mut self.reading);
-        self.reading_seen.clear();
         self.listed.extend(ids.iter().cloned());
         self.summary.album_count = self.listed.len() as u64;
         if second {
@@ -573,6 +567,34 @@ mod tests {
             Step::Done(s) => assert!(s.truncated && !s.worth_resuming()),
             other => panic!("{other:?}"),
         }
+    }
+
+    #[test]
+    fn a_second_listing_cut_off_by_the_cap_is_not_confirmed() {
+        let mut walk = Walk::new(2, 1, 100, Vec::new());
+        assert_eq!(walk.start(), list(0, None));
+        // One album: the first reading ends short of the cap.
+        assert_eq!(walk.page_read(ids(&["a"]), 1), album("a", None));
+        assert_eq!(walk.album_read(0), list(0, None));
+        // A second album appeared: the page is full, and it is the last one.
+        assert_eq!(walk.page_read(ids(&["a", "b"]), 2), album("b", None));
+        match walk.album_read(0) {
+            Step::Done(s) => {
+                assert!(!s.truncated && !s.listing_confirmed);
+                assert_eq!(s.album_count, 2);
+            }
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn an_album_listed_twice_is_read_once() {
+        let mut walk = Walk::new(2, 10, 100, Vec::new());
+        assert_eq!(walk.start(), list(0, None));
+        assert_eq!(walk.page_read(ids(&["a", "b"]), 2), list(2, None));
+        assert_eq!(walk.page_read(ids(&["b"]), 1), album("a", None));
+        assert_eq!(walk.album_read(0), album("b", None));
+        assert_eq!(walk.album_read(0), list(0, None));
     }
 
     #[test]
