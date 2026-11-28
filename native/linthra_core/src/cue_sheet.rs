@@ -12,7 +12,7 @@
 //! tricky and random sheets before it was removed, and
 //! `cue_sheet_cases_test.dart` replays it.
 
-use crate::library_grouping::{dart_trim, is_dart_whitespace};
+use crate::dart_str;
 
 /// One audio track the sheet describes, before its FILE is joined to the
 /// sheet's folder.
@@ -62,7 +62,7 @@ pub fn parse(contents: &str) -> Vec<CueTrack> {
     for raw in source.split('\n') {
         // `split(RegExp(r'\r?\n'))`: a CR right before the LF goes with it.
         let raw = raw.strip_suffix('\r').unwrap_or(raw);
-        state.line(dart_trim(raw));
+        state.line(dart_str::trim(raw));
     }
     state.finish_track();
     state.tracks
@@ -287,7 +287,7 @@ fn value(keyword: &str, line: &str) -> Option<String> {
         tail[line_end..].chars().all(is_space).then(|| {
             // Dart's `trimRight`.
             text[..first.len_utf8() + line_end]
-                .trim_end_matches(is_dart_whitespace)
+                .trim_end_matches(dart_str::is_space)
                 .to_owned()
         })
     })

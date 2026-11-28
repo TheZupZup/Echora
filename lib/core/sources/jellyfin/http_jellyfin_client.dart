@@ -1,16 +1,19 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
 import '../../models/jellyfin_session.dart';
 import '../../models/lyrics.dart';
+import '../../native/api/jellyfin.dart' as rust;
 import 'jellyfin_api.dart';
 import 'jellyfin_auth_header.dart';
 import 'jellyfin_client.dart';
 import 'jellyfin_endpoints.dart';
 import 'jellyfin_exception.dart';
+import 'jellyfin_reply.dart';
 import 'jellyfin_sync_diagnostics.dart';
 
 /// The real [JellyfinClient], backed by `package:http`.
@@ -81,12 +84,13 @@ class HttpJellyfinClient implements JellyfinClient {
       }),
     );
     _checkStatus(response);
-    final JellyfinServerInfo? info =
-        JellyfinServerInfo.fromJson(_decodeObject(response));
+    final rust.JellyfinServerInfo? info =
+        (await readJellyfinAnswer(response.bodyBytes, JellyfinRead.serverInfo))
+            .serverInfo;
     if (info == null) {
       throw JellyfinException.notJellyfin();
     }
-    return info;
+    return serverInfoOf(info);
   }
 
   @override
@@ -114,12 +118,12 @@ class HttpJellyfinClient implements JellyfinClient {
       ),
     );
     _checkStatus(response);
-    final JellyfinAuthResult? result =
-        JellyfinAuthResult.fromJson(_decodeObject(response));
+    final rust.JellyfinAuth? result =
+        (await readJellyfinAnswer(response.bodyBytes, JellyfinRead.auth)).auth;
     if (result == null) {
       throw JellyfinException.notJellyfin();
     }
-    return result;
+    return authResultOf(result);
   }
 
   @override
@@ -167,11 +171,10 @@ class HttpJellyfinClient implements JellyfinClient {
       );
       _checkStatus(response);
 
-      final Map<String, dynamic> json = _decodeObject(response);
-      final Object? rawItems = json['Items'];
-      final Object? rawTotal = json['TotalRecordCount'];
-      final int? total = rawTotal is num ? rawTotal.toInt() : null;
-      if (rawItems is! List) {
+      final JellyfinReply reply =
+          await readJellyfinAnswer(response.bodyBytes, JellyfinRead.itemPage);
+      final int? total = reply.total;
+      if (!reply.listed) {
         // A valid but empty library, or a shape we don't recognize, stops here
         // rather than being treated as an error. Unless it comes after part of
         // the library, which the server's own total says is not all of it.
@@ -179,20 +182,14 @@ class HttpJellyfinClient implements JellyfinClient {
         break;
       }
 
-      for (final Object? entry in rawItems) {
-        if (entry is! Map<String, dynamic>) {
-          skipped++;
-          continue;
-        }
-        final JellyfinItemDto? dto = _parseItem(entry);
-        if (dto == null) {
-          skipped++;
-          continue;
-        }
-        if (listedIds.add(dto.id)) items.add(dto);
+      // Entries too broken to use (not an object, no id or name) are
+      // skipped by the Rust core and counted here.
+      skipped += reply.skipped;
+      for (final rust.JellyfinItem item in reply.items) {
+        if (listedIds.add(item.id)) items.add(itemDto(item));
       }
 
-      final int received = rawItems.length;
+      final int received = reply.received;
       if (received == 0) {
         _failIfShort(startIndex, total);
         break;
@@ -240,20 +237,6 @@ class HttpJellyfinClient implements JellyfinClient {
   static void _failIfShort(int startIndex, int? total) {
     if (startIndex > 0 && total != null && startIndex < total) {
       throw JellyfinException.unsupportedResponse();
-    }
-  }
-
-  /// Parses one wire entry into a DTO, or `null` when it is unusable.
-  ///
-  /// Defence-in-depth: [JellyfinItemDto.fromJson] already coerces every field
-  /// so it shouldn't throw, but guarding here guarantees one malformed entry is
-  /// skipped — never propagated — even if a future field is added without a
-  /// coercing read.
-  static JellyfinItemDto? _parseItem(Map<String, dynamic> entry) {
-    try {
-      return JellyfinItemDto.fromJson(entry);
-    } catch (_) {
-      return null;
     }
   }
 
@@ -327,7 +310,19 @@ class HttpJellyfinClient implements JellyfinClient {
     // No lyrics on the server is a normal outcome, not an error.
     if (response.statusCode == 404) return null;
     _checkStatus(response);
-    return _parseLyrics(_decodeObject(response));
+    final List<rust.JellyfinLyricLine>? lines =
+        (await readJellyfinAnswer(response.bodyBytes, JellyfinRead.lyrics))
+            .lyrics;
+    if (lines == null) return null;
+    return Lyrics(lines: <LyricLine>[
+      for (final rust.JellyfinLyricLine line in lines)
+        LyricLine(
+          text: String.fromCharCodes(line.text),
+          start: line.startUs == null
+              ? null
+              : Duration(microseconds: line.startUs!),
+        ),
+    ]);
   }
 
   @override
@@ -413,15 +408,11 @@ class HttpJellyfinClient implements JellyfinClient {
       () => _client.get(uri, headers: _authHeaders(session)),
     );
     _checkStatus(response);
-    final List<Object?> rawItems = _itemsOf(_decodeObject(response));
-    final Set<String> ids = <String>{};
-    for (final Object? entry in rawItems) {
-      if (entry is Map<String, dynamic>) {
-        final Object? id = entry['Id'];
-        if (id is String && id.isNotEmpty) ids.add(id);
-      }
-    }
-    return ids;
+    return <String>{
+      for (final Uint16List id
+          in (await _readSet(response, JellyfinRead.favoriteIds)).ids)
+        String.fromCharCodes(id),
+    };
   }
 
   @override
@@ -456,15 +447,11 @@ class HttpJellyfinClient implements JellyfinClient {
       () => _client.get(uri, headers: _authHeaders(session)),
     );
     _checkStatus(response);
-    final List<Object?> rawItems = _itemsOf(_decodeObject(response));
-    final List<JellyfinPlaylistDto> playlists = <JellyfinPlaylistDto>[];
-    for (final Object? entry in rawItems) {
-      if (entry is Map<String, dynamic>) {
-        final JellyfinPlaylistDto? dto = JellyfinPlaylistDto.fromJson(entry);
-        if (dto != null) playlists.add(dto);
-      }
-    }
-    return playlists;
+    return <JellyfinPlaylistDto>[
+      for (final rust.JellyfinNamed p
+          in (await _readSet(response, JellyfinRead.playlists)).named)
+        JellyfinPlaylistDto(id: p.id, name: p.name),
+    ];
   }
 
   @override
@@ -481,16 +468,14 @@ class HttpJellyfinClient implements JellyfinClient {
       () => _client.get(uri, headers: _authHeaders(session)),
     );
     _checkStatus(response);
-    final List<Object?> rawItems = _itemsOf(_decodeObject(response));
-    final List<JellyfinPlaylistEntry> entries = <JellyfinPlaylistEntry>[];
-    for (final Object? entry in rawItems) {
-      if (entry is Map<String, dynamic>) {
-        final JellyfinPlaylistEntry? parsed =
-            JellyfinPlaylistEntry.fromJson(entry);
-        if (parsed != null) entries.add(parsed);
-      }
-    }
-    return entries;
+    return <JellyfinPlaylistEntry>[
+      for (final rust.JellyfinPlaylistEntryRead e
+          in (await _readSet(response, JellyfinRead.playlistEntries)).entries)
+        JellyfinPlaylistEntry(
+          itemId: e.itemId,
+          playlistItemId: e.playlistItemId,
+        ),
+    ];
   }
 
   @override
@@ -509,9 +494,13 @@ class HttpJellyfinClient implements JellyfinClient {
       () => _client.post(uri, headers: _authHeaders(session)),
     );
     _checkStatus(response);
-    final Map<String, dynamic> json = _decodeObject(response);
-    final Object? id = json['Id'];
-    if (id is! String || id.isEmpty) {
+    final Uint16List? units = (await readJellyfinAnswer(
+      response.bodyBytes,
+      JellyfinRead.createdPlaylistId,
+    ))
+        .id;
+    final String? id = units == null ? null : String.fromCharCodes(units);
+    if (id == null) {
       throw JellyfinException.unsupportedResponse(response.statusCode);
     }
     return id;
@@ -603,32 +592,6 @@ class HttpJellyfinClient implements JellyfinClient {
       'Authorization':
           JellyfinAuthHeader.forToken(session.deviceId, session.accessToken),
     };
-  }
-
-  /// Parses Jellyfin's `/Audio/<id>/Lyrics` body into [Lyrics], or `null` when
-  /// it carries no usable lines. Each entry is a `Text` string plus an optional
-  /// `Start` in 100-nanosecond ticks (synced) — or no `Start` at all (plain).
-  static Lyrics? _parseLyrics(Map<String, dynamic> json) {
-    final Object? raw = json['Lyrics'];
-    if (raw is! List) return null;
-    final List<LyricLine> lines = <LyricLine>[];
-    for (final Object? entry in raw) {
-      if (entry is! Map<String, dynamic>) continue;
-      final Object? text = entry['Text'];
-      if (text is! String) continue;
-      // Tolerant read: a server that sends `Start` as a string (or omits it)
-      // yields a plain, un-timed line rather than throwing on an `as num` cast.
-      final Object? rawStart = entry['Start'];
-      final int? ticks = rawStart is num ? rawStart.toInt() : null;
-      lines.add(LyricLine(
-        text: text,
-        start: (ticks != null && ticks >= 0)
-            ? Duration(microseconds: ticks ~/ 10)
-            : null,
-      ));
-    }
-    if (lines.isEmpty) return null;
-    return Lyrics(lines: lines);
   }
 
   /// Runs a request with a timeout, turning any transport-level failure (DNS,
@@ -745,36 +708,18 @@ class HttpJellyfinClient implements JellyfinClient {
     throw JellyfinException.notJellyfin();
   }
 
-  /// The `Items` of an answer that lists a whole set (favourites, playlists,
-  /// a playlist's entries). Jellyfin sends an empty list when there is
-  /// nothing; an answer without one can't say what the set holds, and read as
-  /// empty it would replace what the app has. Only the server's own total of
-  /// 0 still reads as empty.
-  static List<Object?> _itemsOf(Map<String, dynamic> json) {
-    final Object? rawItems = json['Items'];
-    if (rawItems is List) return rawItems;
-    if (rawItems == null && json['TotalRecordCount'] == 0) {
-      return const <Object?>[];
-    }
-    throw JellyfinException.unsupportedResponse();
-  }
-
-  /// Decodes a JSON object body, or throws [JellyfinErrorKind.notJellyfin] when
-  /// the body isn't JSON (e.g. a Cloudflare/HTML error page) or isn't an object.
-  Map<String, dynamic> _decodeObject(http.Response response) {
-    Object? decoded;
-    try {
-      // Decode the raw bytes as UTF-8 rather than using `response.body`, which
-      // falls back to latin1 when the server omits a charset and would mangle
-      // non-ASCII titles and artist names.
-      final String text = utf8.decode(response.bodyBytes, allowMalformed: true);
-      decoded = jsonDecode(text);
-    } on FormatException {
-      throw JellyfinException.notJellyfin();
-    }
-    if (decoded is Map<String, dynamic>) {
-      return decoded;
-    }
-    throw JellyfinException.notJellyfin();
+  /// An answer that lists a whole set (favourites, playlists, a playlist's
+  /// entries), read for [what]. Jellyfin sends an empty list when there is
+  /// nothing; an answer without one can't say what the set holds, and read
+  /// as empty it would replace what the app has, so it fails instead. Only
+  /// the server's own total of 0 still reads as empty.
+  static Future<JellyfinReply> _readSet(
+    http.Response response,
+    JellyfinRead what,
+  ) async {
+    final JellyfinReply reply =
+        await readJellyfinAnswer(response.bodyBytes, what);
+    if (!reply.setKnown) throw JellyfinException.unsupportedResponse();
+    return reply;
   }
 }

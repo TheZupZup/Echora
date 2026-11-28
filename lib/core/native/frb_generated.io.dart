@@ -11,6 +11,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
 import 'api/core.dart';
 import 'api/http.dart';
+import 'api/jellyfin.dart';
 import 'api/lyrics.dart';
 import 'api/media.dart';
 import 'api/scan.dart';
@@ -76,6 +77,12 @@ abstract class LinthraBridgeApiImplPlatform
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
 
   @protected
+  JellyfinAuth dco_decode_box_autoadd_jellyfin_auth(dynamic raw);
+
+  @protected
+  JellyfinServerInfo dco_decode_box_autoadd_jellyfin_server_info(dynamic raw);
+
+  @protected
   SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw);
 
   @protected
@@ -115,16 +122,60 @@ abstract class LinthraBridgeApiImplPlatform
   PlatformInt64 dco_decode_i_64(dynamic raw);
 
   @protected
+  JellyfinAuth dco_decode_jellyfin_auth(dynamic raw);
+
+  @protected
+  JellyfinItem dco_decode_jellyfin_item(dynamic raw);
+
+  @protected
+  JellyfinLyricLine dco_decode_jellyfin_lyric_line(dynamic raw);
+
+  @protected
+  JellyfinNamed dco_decode_jellyfin_named(dynamic raw);
+
+  @protected
+  JellyfinPlaylistEntryRead dco_decode_jellyfin_playlist_entry_read(
+      dynamic raw);
+
+  @protected
+  JellyfinRead dco_decode_jellyfin_read(dynamic raw);
+
+  @protected
+  JellyfinReply dco_decode_jellyfin_reply(dynamic raw);
+
+  @protected
+  JellyfinServerInfo dco_decode_jellyfin_server_info(dynamic raw);
+
+  @protected
   List<String> dco_decode_list_String(dynamic raw);
 
   @protected
   List<HttpHeader> dco_decode_list_http_header(dynamic raw);
 
   @protected
+  List<JellyfinItem> dco_decode_list_jellyfin_item(dynamic raw);
+
+  @protected
+  List<JellyfinLyricLine> dco_decode_list_jellyfin_lyric_line(dynamic raw);
+
+  @protected
+  List<JellyfinNamed> dco_decode_list_jellyfin_named(dynamic raw);
+
+  @protected
+  List<JellyfinPlaylistEntryRead> dco_decode_list_jellyfin_playlist_entry_read(
+      dynamic raw);
+
+  @protected
+  List<Uint16List> dco_decode_list_list_prim_u_16_strict(dynamic raw);
+
+  @protected
   List<LyricsLine> dco_decode_list_lyrics_line(dynamic raw);
 
   @protected
   List<FileStamp?> dco_decode_list_opt_box_autoadd_file_stamp(dynamic raw);
+
+  @protected
+  Uint16List dco_decode_list_prim_u_16_strict(dynamic raw);
 
   @protected
   List<int> dco_decode_list_prim_u_32_loose(dynamic raw);
@@ -178,6 +229,13 @@ abstract class LinthraBridgeApiImplPlatform
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
 
   @protected
+  JellyfinAuth? dco_decode_opt_box_autoadd_jellyfin_auth(dynamic raw);
+
+  @protected
+  JellyfinServerInfo? dco_decode_opt_box_autoadd_jellyfin_server_info(
+      dynamic raw);
+
+  @protected
   SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw);
 
   @protected
@@ -194,7 +252,13 @@ abstract class LinthraBridgeApiImplPlatform
   WalkFault? dco_decode_opt_box_autoadd_walk_fault(dynamic raw);
 
   @protected
+  List<JellyfinLyricLine>? dco_decode_opt_list_jellyfin_lyric_line(dynamic raw);
+
+  @protected
   List<LyricsLine>? dco_decode_opt_list_lyrics_line(dynamic raw);
+
+  @protected
+  Uint16List? dco_decode_opt_list_prim_u_16_strict(dynamic raw);
 
   @protected
   Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw);
@@ -319,6 +383,14 @@ abstract class LinthraBridgeApiImplPlatform
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
+  JellyfinAuth sse_decode_box_autoadd_jellyfin_auth(
+      SseDeserializer deserializer);
+
+  @protected
+  JellyfinServerInfo sse_decode_box_autoadd_jellyfin_server_info(
+      SseDeserializer deserializer);
+
+  @protected
   SubsonicLogin sse_decode_box_autoadd_subsonic_login(
       SseDeserializer deserializer);
 
@@ -361,10 +433,57 @@ abstract class LinthraBridgeApiImplPlatform
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
 
   @protected
+  JellyfinAuth sse_decode_jellyfin_auth(SseDeserializer deserializer);
+
+  @protected
+  JellyfinItem sse_decode_jellyfin_item(SseDeserializer deserializer);
+
+  @protected
+  JellyfinLyricLine sse_decode_jellyfin_lyric_line(
+      SseDeserializer deserializer);
+
+  @protected
+  JellyfinNamed sse_decode_jellyfin_named(SseDeserializer deserializer);
+
+  @protected
+  JellyfinPlaylistEntryRead sse_decode_jellyfin_playlist_entry_read(
+      SseDeserializer deserializer);
+
+  @protected
+  JellyfinRead sse_decode_jellyfin_read(SseDeserializer deserializer);
+
+  @protected
+  JellyfinReply sse_decode_jellyfin_reply(SseDeserializer deserializer);
+
+  @protected
+  JellyfinServerInfo sse_decode_jellyfin_server_info(
+      SseDeserializer deserializer);
+
+  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
 
   @protected
   List<HttpHeader> sse_decode_list_http_header(SseDeserializer deserializer);
+
+  @protected
+  List<JellyfinItem> sse_decode_list_jellyfin_item(
+      SseDeserializer deserializer);
+
+  @protected
+  List<JellyfinLyricLine> sse_decode_list_jellyfin_lyric_line(
+      SseDeserializer deserializer);
+
+  @protected
+  List<JellyfinNamed> sse_decode_list_jellyfin_named(
+      SseDeserializer deserializer);
+
+  @protected
+  List<JellyfinPlaylistEntryRead> sse_decode_list_jellyfin_playlist_entry_read(
+      SseDeserializer deserializer);
+
+  @protected
+  List<Uint16List> sse_decode_list_list_prim_u_16_strict(
+      SseDeserializer deserializer);
 
   @protected
   List<LyricsLine> sse_decode_list_lyrics_line(SseDeserializer deserializer);
@@ -372,6 +491,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   List<FileStamp?> sse_decode_list_opt_box_autoadd_file_stamp(
       SseDeserializer deserializer);
+
+  @protected
+  Uint16List sse_decode_list_prim_u_16_strict(SseDeserializer deserializer);
 
   @protected
   List<int> sse_decode_list_prim_u_32_loose(SseDeserializer deserializer);
@@ -433,6 +555,14 @@ abstract class LinthraBridgeApiImplPlatform
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
+  JellyfinAuth? sse_decode_opt_box_autoadd_jellyfin_auth(
+      SseDeserializer deserializer);
+
+  @protected
+  JellyfinServerInfo? sse_decode_opt_box_autoadd_jellyfin_server_info(
+      SseDeserializer deserializer);
+
+  @protected
   SubsonicProblem? sse_decode_opt_box_autoadd_subsonic_problem(
       SseDeserializer deserializer);
 
@@ -451,7 +581,15 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<JellyfinLyricLine>? sse_decode_opt_list_jellyfin_lyric_line(
+      SseDeserializer deserializer);
+
+  @protected
   List<LyricsLine>? sse_decode_opt_list_lyrics_line(
+      SseDeserializer deserializer);
+
+  @protected
+  Uint16List? sse_decode_opt_list_prim_u_16_strict(
       SseDeserializer deserializer);
 
   @protected
@@ -587,6 +725,14 @@ abstract class LinthraBridgeApiImplPlatform
       PlatformInt64 self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_jellyfin_auth(
+      JellyfinAuth self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_jellyfin_server_info(
+      JellyfinServerInfo self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_subsonic_login(
       SubsonicLogin self, SseSerializer serializer);
 
@@ -630,11 +776,58 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
 
   @protected
+  void sse_encode_jellyfin_auth(JellyfinAuth self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_item(JellyfinItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_lyric_line(
+      JellyfinLyricLine self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_named(JellyfinNamed self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_playlist_entry_read(
+      JellyfinPlaylistEntryRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_read(JellyfinRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_reply(JellyfinReply self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_server_info(
+      JellyfinServerInfo self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_http_header(
       List<HttpHeader> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_jellyfin_item(
+      List<JellyfinItem> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_jellyfin_lyric_line(
+      List<JellyfinLyricLine> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_jellyfin_named(
+      List<JellyfinNamed> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_jellyfin_playlist_entry_read(
+      List<JellyfinPlaylistEntryRead> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_list_prim_u_16_strict(
+      List<Uint16List> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_lyrics_line(
@@ -643,6 +836,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_list_opt_box_autoadd_file_stamp(
       List<FileStamp?> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_prim_u_16_strict(
+      Uint16List self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_u_32_loose(
@@ -708,6 +905,14 @@ abstract class LinthraBridgeApiImplPlatform
       PlatformInt64? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_jellyfin_auth(
+      JellyfinAuth? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_jellyfin_server_info(
+      JellyfinServerInfo? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_subsonic_problem(
       SubsonicProblem? self, SseSerializer serializer);
 
@@ -726,8 +931,16 @@ abstract class LinthraBridgeApiImplPlatform
       WalkFault? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_list_jellyfin_lyric_line(
+      List<JellyfinLyricLine>? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_list_lyrics_line(
       List<LyricsLine>? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_list_prim_u_16_strict(
+      Uint16List? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_list_prim_u_8_strict(

@@ -16,7 +16,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use crate::library_grouping::dart_trim;
+use crate::dart_str;
 
 /// One local track as the reconciliation sees it.
 pub struct ReconcileTrack<'a> {
@@ -146,7 +146,7 @@ pub fn identity(track: &ReconcileTrack) -> Option<String> {
 fn normalize(lower: &str) -> String {
     let mut out = String::with_capacity(lower.len());
     let mut in_space = false;
-    for ch in dart_trim(lower).chars() {
+    for ch in dart_str::trim(lower).chars() {
         if is_regexp_space(ch) {
             if !in_space {
                 out.push(' ');

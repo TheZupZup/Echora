@@ -117,3 +117,10 @@ path = "fuzz_targets/lyrics.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "jellyfin_response"
+path = "fuzz_targets/jellyfin_response.rs"
+test = false
+doc = false
+bench = false

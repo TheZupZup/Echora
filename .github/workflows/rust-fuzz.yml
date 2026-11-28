@@ -1,7 +1,7 @@
 name: Rust parser fuzzing
 
 # Throws mutated files at the tag readers, the CUE sheet parser, the lyrics
-# text parser and the Subsonic answer reader
+# text parser and the Subsonic and Jellyfin answer readers
 # (native/linthra_core/fuzz/README.md) and fails on the
 # first panic, leaving the input that caused it as an artifact to turn into a
 # regression test.
@@ -25,6 +25,9 @@ on:
       - 'native/linthra_core/src/cue_sheet.rs'
       - 'native/linthra_core/src/lyrics.rs'
       - 'native/linthra_core/src/subsonic/**'
+      - 'native/linthra_core/src/jellyfin/**'
+      - 'native/linthra_core/src/dart_num.rs'
+      - 'native/linthra_core/src/dart_str.rs'
       - '.github/workflows/rust-fuzz.yml'
 
 permissions:
@@ -43,6 +46,7 @@ jobs:
       matrix:
         target:
           - cue_sheet
+          - jellyfin_response
           - lyrics
           - subsonic_response
           - tags_aiff

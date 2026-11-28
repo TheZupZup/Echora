@@ -1,15 +1,15 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
 import '../../models/jellyfin_session.dart';
 import '../../models/music_folder.dart';
 import '../../models/track.dart';
+import '../../native/api/jellyfin.dart' as rust;
 import '../../services/folder_browsable_music_source.dart';
-import 'jellyfin_api.dart';
 import 'jellyfin_auth_header.dart';
 import 'jellyfin_exception.dart';
+import 'jellyfin_reply.dart';
 import 'jellyfin_track_mapper.dart';
 
 /// Folder-hierarchy browsing for a signed-in Jellyfin server.
@@ -44,28 +44,14 @@ class JellyfinFolderBrowserSource implements FolderBrowsableMusicSource {
         Uri.parse('${session.baseUrl}/Library/MediaFolders').replace(
       queryParameters: const <String, String>{'IsHidden': 'false'},
     );
-    final Map<String, dynamic> body = await _getObject(uri);
-    final Object? rawItems = body['Items'];
-    if (rawItems is! List) return const <MusicFolder>[];
-
-    final List<MusicFolder> folders = <MusicFolder>[];
-    for (final Object? raw in rawItems) {
-      if (raw is! Map<String, dynamic>) continue;
-      final String? id = _string(raw['Id']);
-      final String? name = _string(raw['Name']);
-      if (id == null || name == null) continue;
-
-      // Jellyfin normally reports `music`. A missing CollectionType is kept for
-      // compatibility with older/custom servers; an explicit non-music type is
-      // not shown in Linthra's music browser.
-      final String? collectionType = _string(raw['CollectionType']);
-      if (collectionType != null && collectionType.toLowerCase() != 'music') {
-        continue;
-      }
-      folders.add(MusicFolder(id: id, name: name));
-    }
-    folders.sort(_compareFolders);
-    return folders;
+    // Jellyfin normally reports `music`. A missing CollectionType is kept for
+    // compatibility with older/custom servers; an explicit non-music type is
+    // not shown in Linthra's music browser (decided in the Rust core).
+    final JellyfinReply reply = await _get(uri, JellyfinRead.mediaFolders);
+    return <MusicFolder>[
+      for (final rust.JellyfinNamed folder in reply.named)
+        MusicFolder(id: folder.id, name: folder.name),
+    ]..sort(_compareFolders);
   }
 
   @override
@@ -82,43 +68,23 @@ class JellyfinFolderBrowserSource implements FolderBrowsableMusicSource {
         'EnableImages': 'true',
       },
     );
-    final Map<String, dynamic> body = await _getObject(uri);
-    final Object? rawItems = body['Items'];
-    if (rawItems is! List) return MusicFolderListing.empty;
-
-    final List<MusicFolder> folders = <MusicFolder>[];
-    final List<Track> tracks = <Track>[];
-    for (final Object? raw in rawItems) {
-      if (raw is! Map<String, dynamic>) continue;
-      final String type = _string(raw['Type']) ?? '';
-      if (type == 'Audio') {
-        final JellyfinItemDto? dto = JellyfinItemDto.fromJson(raw);
-        if (dto != null) {
-          tracks.add(
-            JellyfinTrackMapper.toTrack(dto, baseUrl: session.baseUrl),
-          );
-        }
-        continue;
-      }
-      if (!_isFolder(raw, type)) continue;
-      final String? childId = _string(raw['Id']);
-      final String? name = _string(raw['Name']);
-      if (childId != null && name != null) {
-        folders.add(MusicFolder(id: childId, name: name));
-      }
-    }
-    folders.sort(_compareFolders);
-    return MusicFolderListing(folders: folders, tracks: tracks);
+    final JellyfinReply reply = await _get(uri, JellyfinRead.folder);
+    return MusicFolderListing(
+      folders: <MusicFolder>[
+        for (final rust.JellyfinNamed folder in reply.named)
+          MusicFolder(id: folder.id, name: folder.name),
+      ]..sort(_compareFolders),
+      tracks: <Track>[
+        for (final rust.JellyfinItem item in reply.items)
+          JellyfinTrackMapper.toTrack(itemDto(item), baseUrl: session.baseUrl),
+      ],
+    );
   }
 
   void close() => _client.close();
 
-  bool _isFolder(Map<String, dynamic> raw, String type) {
-    if (raw['IsFolder'] == true) return true;
-    return type == 'Folder' || type == 'MusicArtist' || type == 'MusicAlbum';
-  }
-
-  Future<Map<String, dynamic>> _getObject(Uri uri) async {
+  /// GETs [uri] and reads its answer for [what] in the Rust core.
+  Future<JellyfinReply> _get(Uri uri, JellyfinRead what) async {
     final http.Response response;
     try {
       response = await _client.get(uri, headers: <String, String>{
@@ -146,21 +112,7 @@ class JellyfinFolderBrowserSource implements FolderBrowsableMusicSource {
       throw JellyfinException.notJellyfin();
     }
 
-    try {
-      final Object? decoded = jsonDecode(
-        utf8.decode(response.bodyBytes, allowMalformed: true),
-      );
-      if (decoded is Map<String, dynamic>) return decoded;
-    } on FormatException {
-      // Fall through to the same friendly, secret-free response error.
-    }
-    throw JellyfinException.notJellyfin();
-  }
-
-  static String? _string(Object? value) {
-    if (value is! String) return null;
-    final String trimmed = value.trim();
-    return trimmed.isEmpty ? null : trimmed;
+    return readJellyfinAnswer(response.bodyBytes, what);
   }
 
   static int _compareFolders(MusicFolder a, MusicFolder b) =>
