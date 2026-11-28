@@ -12,6 +12,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 import 'api/core.dart';
 import 'api/http.dart';
 import 'api/lyrics.dart';
+import 'api/media.dart';
 import 'api/scan.dart';
 import 'api/subsonic.dart';
 import 'frb_generated.dart';
@@ -239,6 +240,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicSong dco_decode_subsonic_song(dynamic raw);
+
+  @protected
+  SubsonicStreamVerdict dco_decode_subsonic_stream_verdict(dynamic raw);
 
   @protected
   SubsonicWalkAction dco_decode_subsonic_walk_action(dynamic raw);
@@ -497,6 +501,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicSong sse_decode_subsonic_song(SseDeserializer deserializer);
+
+  @protected
+  SubsonicStreamVerdict sse_decode_subsonic_stream_verdict(
+      SseDeserializer deserializer);
 
   @protected
   SubsonicWalkAction sse_decode_subsonic_walk_action(
@@ -772,6 +780,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_subsonic_song(SubsonicSong self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_subsonic_stream_verdict(
+      SubsonicStreamVerdict self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_walk_action(

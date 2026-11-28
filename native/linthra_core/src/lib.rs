@@ -14,6 +14,7 @@ pub mod cache_eviction;
 #[cfg(test)]
 mod cache_eviction_cases_test;
 pub mod cue_sheet;
+mod dart_str;
 pub mod download_gate;
 #[cfg(test)]
 mod download_gate_cases_test;
@@ -31,6 +32,7 @@ pub mod local_reconcile;
 pub mod lyrics;
 #[cfg(test)]
 mod lyrics_cases_test;
+pub mod media;
 mod normalize;
 pub mod optical;
 pub mod playback_rules;
@@ -47,6 +49,8 @@ mod search_rank_cases_test;
 #[cfg(test)]
 mod shared_cases_test;
 pub mod song_sort;
+#[cfg(test)]
+mod stream_probe_cases_test;
 pub mod stream_recovery;
 pub mod streaming;
 pub mod subsonic;

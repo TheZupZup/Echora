@@ -576,3 +576,29 @@ impl From<SubsonicFailureKind> for ErrorKind {
         }
     }
 }
+
+/// Whether a stream probe's answer can be played: no `problem`, or why not
+/// (see `subsonic::verdict::stream`).
+pub struct SubsonicStreamVerdict {
+    pub problem: Option<SubsonicProblem>,
+    pub problem_status: Option<u16>,
+}
+
+/// What a stream probe's `status` and `content_type` mean. A panic gets an
+/// answer Linthra can't use, rather than a stream handed to the engine.
+#[frb(sync)]
+pub fn judge_subsonic_stream(status: u16, content_type: Option<String>) -> SubsonicStreamVerdict {
+    let refusal = crate::ffi::fail_safe(
+        || verdict::stream(status, content_type.as_deref()).err(),
+        || {
+            Some(verdict::Refusal {
+                problem: Problem::UnsupportedResponse,
+                status: None,
+            })
+        },
+    );
+    SubsonicStreamVerdict {
+        problem: refusal.map(|r| r.problem.into()),
+        problem_status: refusal.and_then(|r| r.status),
+    }
+}

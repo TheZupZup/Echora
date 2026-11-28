@@ -11,6 +11,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'api/core.dart';
 import 'api/http.dart';
 import 'api/lyrics.dart';
+import 'api/media.dart';
 import 'api/scan.dart';
 import 'api/subsonic.dart';
 import 'frb_generated.dart';
@@ -75,7 +76,7 @@ class LinthraBridge extends BaseEntrypoint<LinthraBridgeApi,
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => -136943225;
+  int get rustContentHash => 2136116280;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -125,6 +126,11 @@ abstract class LinthraBridgeApi extends BaseApi {
 
   Future<bool> crateApiScanIsFileGone(
       {required String path, required String root, required int stallLimitMs});
+
+  bool crateApiMediaIsMediaDocument({String? contentType});
+
+  SubsonicStreamVerdict crateApiSubsonicJudgeSubsonicStream(
+      {required int status, String? contentType});
 
   List<LyricsLine>? crateApiLyricsParseLrcLyrics({required String text});
 
@@ -493,12 +499,62 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  bool crateApiMediaIsMediaDocument({String? contentType}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_opt_String(contentType, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 12)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_bool,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMediaIsMediaDocumentConstMeta,
+      argValues: [contentType],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMediaIsMediaDocumentConstMeta =>
+      const TaskConstMeta(
+        debugName: "is_media_document",
+        argNames: ["contentType"],
+      );
+
+  @override
+  SubsonicStreamVerdict crateApiSubsonicJudgeSubsonicStream(
+      {required int status, String? contentType}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_u_16(status, serializer);
+        sse_encode_opt_String(contentType, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 13)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_subsonic_stream_verdict,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSubsonicJudgeSubsonicStreamConstMeta,
+      argValues: [status, contentType],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSubsonicJudgeSubsonicStreamConstMeta =>
+      const TaskConstMeta(
+        debugName: "judge_subsonic_stream",
+        argNames: ["status", "contentType"],
+      );
+
+  @override
   List<LyricsLine>? crateApiLyricsParseLrcLyrics({required String text}) {
     return handler.executeSync(SyncTask(
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(text, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 12)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 14)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_lyrics_line,
@@ -522,7 +578,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(text, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 13)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 15)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_lyrics_line,
@@ -549,7 +605,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(path, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 14, port: port_);
+            funcId: 16, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
@@ -581,7 +637,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_subsonic_call(call, serializer);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_subsonic_read(what, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 15)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 17)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_reply,
@@ -608,7 +664,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(path, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 16, port: port_);
+            funcId: 18, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_file_stamp,
@@ -634,7 +690,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_String(paths, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 17, port: port_);
+            funcId: 19, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_opt_box_autoadd_file_stamp,
@@ -659,7 +715,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(password, serializer);
         sse_encode_String(salt, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 18)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 20)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -690,7 +746,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(method, serializer);
         sse_encode_box_autoadd_subsonic_login(login, serializer);
         sse_encode_list_subsonic_param(params, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 19)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 21)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -717,7 +773,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(folder, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 20, port: port_);
+            funcId: 22, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_folder_walk,
@@ -1274,6 +1330,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       durationSeconds: dco_decode_opt_box_autoadd_i_64(arr[6]),
       created: dco_decode_opt_String(arr[7]),
       coverArt: dco_decode_opt_String(arr[8]),
+    );
+  }
+
+  @protected
+  SubsonicStreamVerdict dco_decode_subsonic_stream_verdict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return SubsonicStreamVerdict(
+      problem: dco_decode_opt_box_autoadd_subsonic_problem(arr[0]),
+      problemStatus: dco_decode_opt_box_autoadd_u_16(arr[1]),
     );
   }
 
@@ -2055,6 +2123,17 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SubsonicStreamVerdict sse_decode_subsonic_stream_verdict(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_problem =
+        sse_decode_opt_box_autoadd_subsonic_problem(deserializer);
+    final var_problemStatus = sse_decode_opt_box_autoadd_u_16(deserializer);
+    return SubsonicStreamVerdict(
+        problem: var_problem, problemStatus: var_problemStatus);
+  }
+
+  @protected
   SubsonicWalkAction sse_decode_subsonic_walk_action(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -2753,6 +2832,14 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_opt_box_autoadd_i_64(self.durationSeconds, serializer);
     sse_encode_opt_String(self.created, serializer);
     sse_encode_opt_String(self.coverArt, serializer);
+  }
+
+  @protected
+  void sse_encode_subsonic_stream_verdict(
+      SubsonicStreamVerdict self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_subsonic_problem(self.problem, serializer);
+    sse_encode_opt_box_autoadd_u_16(self.problemStatus, serializer);
   }
 
   @protected

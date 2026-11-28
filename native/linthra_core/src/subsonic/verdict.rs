@@ -9,6 +9,7 @@
 
 use super::json::Value;
 use super::response::{takes_form_posts, Envelope, Outcome};
+use crate::media;
 
 /// The kind of call an answer is for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -149,6 +150,31 @@ fn answer<'a>(
     }
 }
 
+/// Whether a stream probe's answer is audio the engine can play, or why
+/// not: an HTML page (a proxy's, a login's) first, since it is never audio;
+/// then the credentials; then a missing song; then the server; then any
+/// other status; then a 2xx document. A Subsonic server answers a stream it
+/// won't give (a song removed since the sync, error 70, or one this account
+/// may not play, error 50) with 200 and an error in JSON or XML: that's this
+/// track, the same answer as a 404.
+pub fn stream(status: u16, content_type: Option<&str>) -> Result<(), Refusal> {
+    let problem = if media::is_html(content_type) {
+        Problem::NotSubsonic
+    } else {
+        match status {
+            401 | 403 => Problem::Unauthorized,
+            404 => Problem::StreamUnavailable,
+            500.. => return Err(refused(Problem::ServerError, Some(status))),
+            _ if !is_success(status) => {
+                return Err(refused(Problem::UnsupportedResponse, Some(status)))
+            }
+            _ if media::is_document(content_type) => Problem::StreamUnavailable,
+            _ => return Ok(()),
+        }
+    };
+    Err(refused(problem, None))
+}
+
 /// What a Subsonic error code inside an answer means.
 fn error_problem(call: Call, code: Option<i64>) -> Problem {
     match code {
@@ -186,6 +212,30 @@ mod tests {
         assert!(judged(Call::Probe, 302, true, "").contains("PasswordRedirectRefused"));
         assert_eq!(judged(Call::Probe, 302, false, ""), "Nothing");
         assert_eq!(judged(Call::Probe, 401, true, ""), "Nothing");
+    }
+
+    #[test]
+    fn a_stream_is_refused_for_the_first_thing_wrong_with_it() {
+        let problem = |status, ty| stream(status, ty).err().map(|r| (r.problem, r.status));
+        assert_eq!(problem(200, Some("audio/flac")), None);
+        assert_eq!(problem(206, None), None);
+        assert_eq!(problem(200, Some("application/octet-stream")), None);
+        // An HTML page before anything the status says.
+        assert_eq!(
+            problem(500, Some("text/html")),
+            Some((Problem::NotSubsonic, None))
+        );
+        assert_eq!(problem(403, None), Some((Problem::Unauthorized, None)));
+        assert_eq!(problem(404, None), Some((Problem::StreamUnavailable, None)));
+        assert_eq!(problem(503, None), Some((Problem::ServerError, Some(503))));
+        assert_eq!(
+            problem(302, None),
+            Some((Problem::UnsupportedResponse, Some(302)))
+        );
+        assert_eq!(
+            problem(200, Some("application/json")),
+            Some((Problem::StreamUnavailable, None))
+        );
     }
 
     #[test]
