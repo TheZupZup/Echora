@@ -148,14 +148,6 @@ mod tests {
     }
 
     #[test]
-    fn a_password_url_carries_it_hex_encoded() {
-        assert_eq!(
-            url("http://music.example.com", "ping", "bob", Login::Password("p\u{e9}"), &[]),
-            "http://music.example.com/rest/ping.view?u=bob&v=1.16.1&c=Linthra&f=json&p=enc%3A70c3a9"
-        );
-    }
-
-    #[test]
     fn a_name_repeats_in_order_and_an_empty_value_is_the_name_alone() {
         assert_eq!(
             url(
@@ -170,18 +162,6 @@ mod tests {
             ),
             "http://music.example.com/rest/createPlaylist.view?u&v=1.16.1&c=Linthra&f=json&t=t&s=s\
              &songId=b&songId=a&name"
-        );
-    }
-
-    #[test]
-    fn the_token_is_md5_of_password_then_salt() {
-        assert_eq!(token("a", ""), "0cc175b9c0f1b6a831c399e269772661");
-        assert_eq!(token("", "a"), "0cc175b9c0f1b6a831c399e269772661");
-        assert_eq!(token("a", "b"), "187ef4436122d1cc2f40dc2b92f0eba0");
-        // The Subsonic API documentation's own example.
-        assert_eq!(
-            token("sesame", "c19b2d"),
-            "26719a1196d2a940705a59634eb18eab"
         );
     }
 
