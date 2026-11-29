@@ -1,12 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/sources/plex/plex_tv_api.dart';
 
+import 'plex_json.dart';
+
 const String _accessToken = 'super-secret-server-token';
 
 void main() {
   group('PlexPin', () {
-    test('parses id, code, and expiry', () {
-      final PlexPin? pin = PlexPin.fromJson(const <String, dynamic>{
+    test('parses id, code, and expiry', () async {
+      final PlexPin? pin = await pinFromJson(const <String, dynamic>{
         'id': 123456,
         'code': 'abcDEF123',
         'expiresIn': 1800,
@@ -19,8 +21,8 @@ void main() {
       expect(pin.expiresInSeconds, 1800);
     });
 
-    test('tolerates string-typed numbers', () {
-      final PlexPin? pin = PlexPin.fromJson(const <String, dynamic>{
+    test('tolerates string-typed numbers', () async {
+      final PlexPin? pin = await pinFromJson(const <String, dynamic>{
         'id': '42',
         'code': 'c0de',
         'expiresIn': '900',
@@ -30,16 +32,16 @@ void main() {
       expect(pin.expiresInSeconds, 900);
     });
 
-    test('returns null without an id or code', () {
-      expect(PlexPin.fromJson(const <String, dynamic>{'code': 'x'}), isNull);
-      expect(PlexPin.fromJson(const <String, dynamic>{'id': 1}), isNull);
+    test('returns null without an id or code', () async {
+      expect(await pinFromJson(const <String, dynamic>{'code': 'x'}), isNull);
+      expect(await pinFromJson(const <String, dynamic>{'id': 1}), isNull);
       expect(
-        PlexPin.fromJson(const <String, dynamic>{'id': 1, 'code': ''}),
+        await pinFromJson(const <String, dynamic>{'id': 1, 'code': ''}),
         isNull,
       );
     });
 
-    test('toString omits the code', () {
+    test('toString omits the code', () async {
       const PlexPin pin = PlexPin(id: 9, code: 'should-not-print');
       expect(pin.toString(), isNot(contains('should-not-print')));
       expect(pin.toString(), contains('9'));
@@ -47,9 +49,9 @@ void main() {
   });
 
   group('PlexResource', () {
-    test('parses a server resource with its connections', () {
+    test('parses a server resource with its connections', () async {
       final PlexResource? resource =
-          PlexResource.fromJson(const <String, dynamic>{
+          await resourceFromJson(const <String, dynamic>{
         'name': 'Office Server',
         'clientIdentifier': 'machine-abc',
         'provides': 'server',
@@ -89,7 +91,7 @@ void main() {
       expect(resource.connections.last.relay, isTrue);
     });
 
-    test('providesServer matches inside a comma-separated list only', () {
+    test('providesServer matches inside a comma-separated list only', () async {
       PlexResource resource({required String provides}) =>
           PlexResource(name: 'X', clientIdentifier: 'id', provides: provides);
 
@@ -102,9 +104,9 @@ void main() {
       expect(resource(provides: '').providesServer, isFalse);
     });
 
-    test('tolerates 0/1 and string booleans from older envelopes', () {
+    test('tolerates 0/1 and string booleans from older envelopes', () async {
       final PlexResource? resource =
-          PlexResource.fromJson(const <String, dynamic>{
+          await resourceFromJson(const <String, dynamic>{
         'name': 'S',
         'clientIdentifier': 'id',
         'provides': 'server',
@@ -123,9 +125,9 @@ void main() {
       expect(resource.connections.single.relay, isFalse);
     });
 
-    test('skips malformed connections and tolerates a missing token', () {
+    test('skips malformed connections and tolerates a missing token', () async {
       final PlexResource? resource =
-          PlexResource.fromJson(const <String, dynamic>{
+          await resourceFromJson(const <String, dynamic>{
         'name': 'S',
         'clientIdentifier': 'id',
         'provides': 'server',
@@ -141,14 +143,14 @@ void main() {
       expect(resource.connections.single.uri, 'http://10.0.0.2:32400');
     });
 
-    test('returns null without a clientIdentifier', () {
+    test('returns null without a clientIdentifier', () async {
       expect(
-        PlexResource.fromJson(const <String, dynamic>{'name': 'S'}),
+        await resourceFromJson(const <String, dynamic>{'name': 'S'}),
         isNull,
       );
     });
 
-    test('toString redacts the access token', () {
+    test('toString redacts the access token', () async {
       const PlexResource resource = PlexResource(
         name: 'Office Server',
         clientIdentifier: 'machine-abc',
@@ -167,7 +169,7 @@ void main() {
       expect(text, contains('machine-abc'));
     });
 
-    test('toString says null when there is no token to redact', () {
+    test('toString says null when there is no token to redact', () async {
       const PlexResource resource =
           PlexResource(name: 'S', clientIdentifier: 'id');
       expect(resource.toString(), contains('accessToken: null'));
@@ -175,8 +177,9 @@ void main() {
   });
 
   group('PlexHomeUser', () {
-    test('parses the owner and a managed profile', () {
-      final PlexHomeUser? owner = PlexHomeUser.fromJson(const <String, dynamic>{
+    test('parses the owner and a managed profile', () async {
+      final PlexHomeUser? owner =
+          await homeUserFromJson(const <String, dynamic>{
         'id': 12345,
         'uuid': 'uuid-owner',
         'title': 'Dad',
@@ -192,7 +195,7 @@ void main() {
       expect(owner.restricted, isFalse);
       expect(owner.protected, isTrue);
 
-      final PlexHomeUser? kid = PlexHomeUser.fromJson(const <String, dynamic>{
+      final PlexHomeUser? kid = await homeUserFromJson(const <String, dynamic>{
         'uuid': 'uuid-kid',
         'title': 'Kids',
         'admin': false,
@@ -204,23 +207,23 @@ void main() {
       expect(kid.protected, isFalse);
     });
 
-    test('falls back to username, then empty, for a missing title', () {
+    test('falls back to username, then empty, for a missing title', () async {
       expect(
-        PlexHomeUser.fromJson(const <String, dynamic>{
+        (await homeUserFromJson(const <String, dynamic>{
           'uuid': 'u',
           'username': 'guest42',
-        })!
+        }))!
             .title,
         'guest42',
       );
       expect(
-        PlexHomeUser.fromJson(const <String, dynamic>{'uuid': 'u'})!.title,
+        (await homeUserFromJson(const <String, dynamic>{'uuid': 'u'}))!.title,
         '',
       );
     });
 
-    test('tolerates 0/1 and string booleans from older envelopes', () {
-      final PlexHomeUser? user = PlexHomeUser.fromJson(const <String, dynamic>{
+    test('tolerates 0/1 and string booleans from older envelopes', () async {
+      final PlexHomeUser? user = await homeUserFromJson(const <String, dynamic>{
         'uuid': 'u',
         'id': '99',
         'admin': '1',
@@ -233,13 +236,13 @@ void main() {
       expect(user.protected, isTrue);
     });
 
-    test('returns null without a uuid (nothing to switch into)', () {
+    test('returns null without a uuid (nothing to switch into)', () async {
       expect(
-        PlexHomeUser.fromJson(const <String, dynamic>{'title': 'No uuid'}),
+        await homeUserFromJson(const <String, dynamic>{'title': 'No uuid'}),
         isNull,
       );
       expect(
-        PlexHomeUser.fromJson(const <String, dynamic>{'uuid': ''}),
+        await homeUserFromJson(const <String, dynamic>{'uuid': ''}),
         isNull,
       );
     });

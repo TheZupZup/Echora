@@ -1,4 +1,6 @@
 import '../../models/plex_session.dart';
+import '../../native/api/plex.dart' as rust;
+import '../../native/linthra_bridge.dart';
 import 'plex_api.dart';
 import 'plex_client.dart';
 import 'plex_exception.dart';
@@ -113,21 +115,26 @@ class PlexPinAuth {
   }) async {
     final int maxAttempts =
         pollTimeout.inMilliseconds ~/ pollInterval.inMilliseconds;
-    int consecutiveFailures = 0;
-    for (int attempt = 0; attempt < maxAttempts; attempt++) {
+    // The Rust core keeps count (native/linthra_core/src/plex/sign_in.rs).
+    await LinthraBridgeLoader.ensureReady();
+    final rust.PlexPinPoll poll = rust.PlexPinPoll(
+      maxAttempts: maxAttempts,
+      maxFailures: maxConsecutivePollFailures,
+    );
+    while (poll.pollAgain()) {
       if (isCancelled?.call() ?? false) return null;
       try {
         final String? token = await _tvClient.checkPin(pinId);
-        consecutiveFailures = 0;
+        poll.answered();
         if (token != null && token.isNotEmpty) {
           return token;
         }
       } on PlexException catch (error) {
         // A 401/403/404 from the PIN endpoint is definitive (the PIN lapsed
         // or was refused); anything else is treated as transient.
-        if (error.kind == PlexErrorKind.unauthorized) rethrow;
-        consecutiveFailures++;
-        if (consecutiveFailures >= maxConsecutivePollFailures) rethrow;
+        if (!poll.failed(refused: error.kind == PlexErrorKind.unauthorized)) {
+          rethrow;
+        }
       }
       if (isCancelled?.call() ?? false) return null;
       await _wait(pollInterval);
@@ -142,15 +149,13 @@ class PlexPinAuth {
   }) async {
     final List<PlexResource> resources =
         await _tvClient.fetchResources(token: accountToken);
-    final List<PlexResource> servers = <PlexResource>[
-      for (final PlexResource resource in resources)
-        if (resource.providesServer) resource,
-    ];
+    await LinthraBridgeLoader.ensureReady();
     return <PlexResource>[
-      for (final PlexResource server in servers)
-        if (server.owned) server,
-      for (final PlexResource server in servers)
-        if (!server.owned) server,
+      for (final int i in rust.plexServerOrder(
+        provides: <String>[for (final PlexResource r in resources) r.provides],
+        owned: <bool>[for (final PlexResource r in resources) r.owned],
+      ))
+        resources[i],
     ];
   }
 
@@ -220,11 +225,14 @@ class PlexPinAuth {
         ? accessToken
         : accountToken;
 
+    await LinthraBridgeLoader.ensureReady();
     final List<PlexResourceConnection> ordered = <PlexResourceConnection>[
-      for (final PlexResourceConnection c in server.connections)
-        if (!c.relay) c,
-      for (final PlexResourceConnection c in server.connections)
-        if (c.relay) c,
+      for (final int i in rust.plexConnectionOrder(
+        relay: <bool>[
+          for (final PlexResourceConnection c in server.connections) c.relay,
+        ],
+      ))
+        server.connections[i],
     ];
 
     // Remembered across the whole probe: a 401/403 from any single address is

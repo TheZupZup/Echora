@@ -26,3 +26,4 @@ seed cue_sheet seeds/cue_sheet/*
 seed subsonic_response seeds/subsonic_response/*
 seed lyrics seeds/lyrics/*
 seed jellyfin_response seeds/jellyfin_response/*
+seed plex_response seeds/plex_response/*

@@ -124,3 +124,10 @@ path = "fuzz_targets/jellyfin_response.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "plex_response"
+path = "fuzz_targets/plex_response.rs"
+test = false
+doc = false
+bench = false

@@ -3,9 +3,11 @@ import 'package:linthra/core/catalog/library_grouping.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_track_mapper.dart';
 
+import 'plex_json.dart';
+
 void main() {
   group('PlexTrackMapper.toTrack (Plex type 10)', () {
-    test('maps a track to a token-free plex: uri', () {
+    test('maps a track to a token-free plex: uri', () async {
       const item = PlexMetadata(
         ratingKey: '301',
         type: 'track',
@@ -34,11 +36,11 @@ void main() {
       );
     });
 
-    test('uses the ratingKey, never the Part path, for the uri', () {
+    test('uses the ratingKey, never the Part path, for the uri', () async {
       // A realistic track item carries its Media/Part (the playable file
       // path); the mapped uri must stay the opaque ratingKey reference so the
       // catalog never names a server file path.
-      final PlexMetadata item = PlexMetadata.fromJson(<String, dynamic>{
+      final PlexMetadata item = (await metadataFromJson(<String, dynamic>{
         'ratingKey': '301',
         'type': 'track',
         'title': 'Nightcall',
@@ -51,7 +53,7 @@ void main() {
             ],
           },
         ],
-      })!;
+      }))!;
 
       final track = PlexTrackMapper.toTrack(item);
 
@@ -61,7 +63,7 @@ void main() {
     });
 
     test('the uri and artwork reference never embed a credential or server',
-        () {
+        () async {
       const item = PlexMetadata(
         ratingKey: '301',
         title: 'x',
@@ -84,14 +86,15 @@ void main() {
       expect(artwork, isNot(contains('http')));
     });
 
-    test('falls back to a safe title when Plex omits or blanks it', () {
+    test('falls back to a safe title when Plex omits or blanks it', () async {
       const missing = PlexMetadata(ratingKey: '1');
       const blank = PlexMetadata(ratingKey: '2', title: '   ');
       expect(PlexTrackMapper.toTrack(missing).title, 'Untitled');
       expect(PlexTrackMapper.toTrack(blank).title, 'Untitled');
     });
 
-    test('leaves artist/album null when the parent titles are missing', () {
+    test('leaves artist/album null when the parent titles are missing',
+        () async {
       const item = PlexMetadata(ratingKey: '301', title: 'Nightcall');
       final track = PlexTrackMapper.toTrack(item);
       // Null names let the grouping layer fold the track into its Unknown
@@ -100,7 +103,8 @@ void main() {
       expect(track.albumName, isNull);
     });
 
-    test('prefers the album artist (grandparentTitle) over originalTitle', () {
+    test('prefers the album artist (grandparentTitle) over originalTitle',
+        () async {
       const item = PlexMetadata(
         ratingKey: '301',
         title: 'Nightcall',
@@ -113,7 +117,8 @@ void main() {
       expect(PlexTrackMapper.toTrack(item).artistName, 'Kavinsky');
     });
 
-    test('falls back to the credited originalTitle when no album artist', () {
+    test('falls back to the credited originalTitle when no album artist',
+        () async {
       const missing = PlexMetadata(
         ratingKey: '301',
         title: 'Avril 14th',
@@ -133,7 +138,8 @@ void main() {
 
     // Issue #281: these drive album grouping, so a collaboration track stays
     // with its album instead of splitting off into its own entry.
-    test('maps the album id from parentRatingKey, namespaced like the uri', () {
+    test('maps the album id from parentRatingKey, namespaced like the uri',
+        () async {
       const item = PlexMetadata(
         ratingKey: '301',
         title: 'Nightcall',
@@ -144,7 +150,7 @@ void main() {
       expect(PlexTrackMapper.toTrack(item).albumId, 'plex:201');
     });
 
-    test('maps the album artist from grandparentTitle', () {
+    test('maps the album artist from grandparentTitle', () async {
       const item = PlexMetadata(
         ratingKey: '301',
         title: 'Nightcall',
@@ -153,7 +159,7 @@ void main() {
       expect(PlexTrackMapper.toTrack(item).albumArtistName, 'Kavinsky');
     });
 
-    test('never falls back to originalTitle for the album artist', () {
+    test('never falls back to originalTitle for the album artist', () async {
       const item = PlexMetadata(
         ratingKey: '301',
         title: 'Nightcall',
@@ -168,14 +174,15 @@ void main() {
       expect(track.artistName, 'Lovefoxxx');
     });
 
-    test('leaves both album grouping fields null when PMS omits them', () {
+    test('leaves both album grouping fields null when PMS omits them',
+        () async {
       const item = PlexMetadata(ratingKey: '301', title: 'x');
       final track = PlexTrackMapper.toTrack(item);
       expect(track.albumId, isNull);
       expect(track.albumArtistName, isNull);
     });
 
-    test('treats a blank parentRatingKey/grandparentTitle as absent', () {
+    test('treats a blank parentRatingKey/grandparentTitle as absent', () async {
       const item = PlexMetadata(
         ratingKey: '301',
         title: 'x',
@@ -187,7 +194,7 @@ void main() {
       expect(track.albumArtistName, isNull);
     });
 
-    test('the album id never embeds a credential or server', () {
+    test('the album id never embeds a credential or server', () async {
       const item = PlexMetadata(
         ratingKey: '301',
         title: 'x',
@@ -200,7 +207,7 @@ void main() {
     });
 
     test('prefers the track\'s own thumb over the album cover (parentThumb)',
-        () {
+        () async {
       const item = PlexMetadata(
         ratingKey: '301',
         title: 'Nightcall',
@@ -213,7 +220,8 @@ void main() {
       );
     });
 
-    test('falls back to the album cover (parentThumb) when no track thumb', () {
+    test('falls back to the album cover (parentThumb) when no track thumb',
+        () async {
       const missing = PlexMetadata(
         ratingKey: '301',
         title: 'Nightcall',
@@ -238,19 +246,20 @@ void main() {
       );
     });
 
-    test('maps absent or zero duration to zero', () {
+    test('maps absent or zero duration to zero', () async {
       const absent = PlexMetadata(ratingKey: '1', title: 't');
       const zero = PlexMetadata(ratingKey: '2', title: 't', duration: 0);
       expect(PlexTrackMapper.toTrack(absent).duration, Duration.zero);
       expect(PlexTrackMapper.toTrack(zero).duration, Duration.zero);
     });
 
-    test('carries the track number from the Plex index', () {
+    test('carries the track number from the Plex index', () async {
       const item = PlexMetadata(ratingKey: '301', title: 'Nightcall', index: 7);
       expect(PlexTrackMapper.toTrack(item).trackNumber, 7);
     });
 
-    test('leaves trackNumber null for an absent or non-positive index', () {
+    test('leaves trackNumber null for an absent or non-positive index',
+        () async {
       const absent = PlexMetadata(ratingKey: '1', title: 't');
       const zero = PlexMetadata(ratingKey: '2', title: 't', index: 0);
       // PMS omits the index it doesn't know; a stray 0 is meaningless as a
@@ -260,7 +269,7 @@ void main() {
       expect(PlexTrackMapper.toTrack(zero).trackNumber, isNull);
     });
 
-    test('leaves artworkUri null when the item reports no thumb', () {
+    test('leaves artworkUri null when the item reports no thumb', () async {
       const item = PlexMetadata(ratingKey: '1', title: 't');
       // No thumb → null → the UI shows its placeholder (not a broken image).
       expect(PlexTrackMapper.toTrack(item).artworkUri, isNull);
@@ -268,7 +277,7 @@ void main() {
   });
 
   group('PlexTrackMapper.toAlbum (Plex type 9)', () {
-    test('maps an album, with its parentTitle as the artist name', () {
+    test('maps an album, with its parentTitle as the artist name', () async {
       const item = PlexMetadata(
         ratingKey: '201',
         type: 'album',
@@ -290,19 +299,19 @@ void main() {
     });
 
     test('falls back to the shared Unknown Album label for a missing title',
-        () {
+        () async {
       const item = PlexMetadata(ratingKey: '201', type: 'album');
       expect(PlexTrackMapper.toAlbum(item).title, kUnknownAlbum);
     });
 
-    test('leaves artistName and artwork null when Plex omits them', () {
+    test('leaves artistName and artwork null when Plex omits them', () async {
       const item = PlexMetadata(ratingKey: '201', title: 'OutRun');
       final album = PlexTrackMapper.toAlbum(item);
       expect(album.artistName, isNull);
       expect(album.artworkUri, isNull);
     });
 
-    test('carries the release year and track count when reported', () {
+    test('carries the release year and track count when reported', () async {
       const item = PlexMetadata(
         ratingKey: '201',
         type: 'album',
@@ -315,7 +324,8 @@ void main() {
       expect(album.trackCount, 13);
     });
 
-    test('defaults year to null and track count to 0 when PMS omits them', () {
+    test('defaults year to null and track count to 0 when PMS omits them',
+        () async {
       const item = PlexMetadata(ratingKey: '201', title: 'OutRun');
       final album = PlexTrackMapper.toAlbum(item);
       // A missing year stays null (Unknown); a missing count is 0, mirroring
@@ -324,7 +334,7 @@ void main() {
       expect(album.trackCount, 0);
     });
 
-    test('folds a non-positive year to null', () {
+    test('folds a non-positive year to null', () async {
       const item = PlexMetadata(ratingKey: '201', title: 'OutRun', year: 0);
       // PMS occasionally reports year 0 for an unknown date; that is not a real
       // year, so it folds to null like an omitted field.
@@ -333,7 +343,7 @@ void main() {
   });
 
   group('PlexTrackMapper.toArtist (Plex type 8)', () {
-    test('maps artist id, name, and artwork reference', () {
+    test('maps artist id, name, and artwork reference', () async {
       const item = PlexMetadata(
         ratingKey: '101',
         type: 'artist',
@@ -352,14 +362,14 @@ void main() {
     });
 
     test('falls back to the shared Unknown Artist label for a missing title',
-        () {
+        () async {
       const item = PlexMetadata(ratingKey: '101', type: 'artist');
       expect(PlexTrackMapper.toArtist(item).name, kUnknownArtist);
     });
   });
 
   group('plex-thumb artwork reference', () {
-    test('round-trips through the catalog persistence shape', () {
+    test('round-trips through the catalog persistence shape', () async {
       const item = PlexMetadata(
         ratingKey: '1',
         title: 't',
@@ -376,7 +386,7 @@ void main() {
       );
     });
 
-    test('round-trips a sizing-transcoder thumb, query and all', () {
+    test('round-trips a sizing-transcoder thumb, query and all', () async {
       // Some items report art as a photo-transcoder path whose query *is* the
       // request. Riding as a Uri path encodes the `?`; thumbPath must hand
       // back exactly the string PMS reported, or the render-time URL would
@@ -394,7 +404,8 @@ void main() {
       expect(PlexTrackMapper.thumbPath(reparsed), transcodeThumb);
     });
 
-    test('round-trips a transcoder thumb whose url value PMS pre-encoded', () {
+    test('round-trips a transcoder thumb whose url value PMS pre-encoded',
+        () async {
       // The trap: the Uri constructor *preserves* valid escape triplets, so a
       // thumb whose `url=` value is itself percent-encoded would store with
       // the server's `%3A`/`%26` and the builder's `%3F` collapsed into one
@@ -410,7 +421,7 @@ void main() {
       expect(PlexTrackMapper.thumbPath(reparsed), nestedThumb);
     });
 
-    test('thumbPath leaves other providers\' artwork untouched', () {
+    test('thumbPath leaves other providers\' artwork untouched', () async {
       expect(
         PlexTrackMapper.thumbPath(Uri.parse('https://x.example/cover.jpg')),
         isNull,

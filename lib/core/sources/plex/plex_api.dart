@@ -8,9 +8,10 @@
 /// `SubsonicApi` do.
 ///
 /// **JSON-only (phase 1, intentional).** PMS defaults to XML and only returns
-/// JSON when the client sends `Accept: application/json`. These parsers read
-/// **JSON only**; XML is deliberately unsupported in phase 1 (the future client
-/// sets the `Accept` header and maps a non-JSON body to a clear error). See
+/// JSON when the client sends `Accept: application/json`. They are read, in
+/// the Rust core (see `plex_reply.dart`), from **JSON only**; XML is
+/// deliberately unsupported in phase 1 (the client sets the `Accept` header
+/// and maps a non-JSON body to a clear error). See
 /// docs/servers/plex.md → Risks.
 ///
 /// **No credentials here.** None of these DTOs carry, parse, or hold an
@@ -93,20 +94,6 @@ class PlexServerIdentity {
   /// The PMS version string, when reported (display/diagnostics only — never
   /// used to branch request behavior).
   final String? version;
-
-  /// Parses the `/identity` body, or returns `null` when it lacks the
-  /// `machineIdentifier` a real PMS always sends (so the caller can report "not
-  /// a Plex server").
-  static PlexServerIdentity? fromJson(Map<String, dynamic> json) {
-    final Object? container = json['MediaContainer'];
-    if (container is! Map<String, dynamic>) return null;
-    final String? id = _asString(container['machineIdentifier']);
-    if (id == null || id.isEmpty) return null;
-    return PlexServerIdentity(
-      machineIdentifier: id,
-      version: _asString(container['version']),
-    );
-  }
 }
 
 /// The `MediaContainer` envelope every Plex listing endpoint wraps its payload
@@ -147,41 +134,6 @@ class PlexMediaContainer {
   /// The total item count for pagination: [totalSize] when PMS reports it, else
   /// [size] (a single-page response omits `totalSize`), else `null`.
   int? get total => totalSize ?? size;
-
-  /// Parses the top-level body, or returns `null` when it isn't a
-  /// `MediaContainer` envelope (so the client can report "not a Plex server"
-  /// rather than surfacing a half-empty object). Malformed individual entries
-  /// are skipped, so one bad item can't break a whole listing.
-  static PlexMediaContainer? fromJson(Map<String, dynamic> json) {
-    final Object? raw = json['MediaContainer'];
-    if (raw is! Map<String, dynamic>) return null;
-
-    final Object? rawDirectories = raw['Directory'];
-    final List<PlexDirectory> directories = rawDirectories is List
-        ? <PlexDirectory>[
-            for (final Object? entry in rawDirectories)
-              if (entry is Map<String, dynamic>)
-                if (PlexDirectory.fromJson(entry) case final PlexDirectory d) d,
-          ]
-        : const <PlexDirectory>[];
-
-    final Object? rawMetadata = raw['Metadata'];
-    final List<PlexMetadata> metadata = rawMetadata is List
-        ? <PlexMetadata>[
-            for (final Object? entry in rawMetadata)
-              if (entry is Map<String, dynamic>)
-                if (PlexMetadata.fromJson(entry) case final PlexMetadata m) m,
-          ]
-        : const <PlexMetadata>[];
-
-    return PlexMediaContainer(
-      size: _asInt(raw['size']),
-      totalSize: _asInt(raw['totalSize']),
-      offset: _asInt(raw['offset']),
-      directories: directories,
-      metadata: metadata,
-    );
-  }
 }
 
 /// A library section (`Directory`) from `GET /library/sections`.
@@ -213,20 +165,6 @@ class PlexDirectory {
 
   /// Whether this is a music library (PMS types a music section as `artist`).
   bool get isMusic => type == 'artist';
-
-  /// Parses one section, or returns `null` when it lacks a key/title so a single
-  /// malformed entry can't break the sections listing.
-  static PlexDirectory? fromJson(Map<String, dynamic> json) {
-    final String? key = _asString(json['key']);
-    final String? title = _asString(json['title']);
-    if (key == null || key.isEmpty || title == null) return null;
-    return PlexDirectory(
-      key: key,
-      title: title,
-      type: _asString(json['type']),
-      uuid: _asString(json['uuid']),
-    );
-  }
 }
 
 /// A single music item (artist, album, or track) from a `Metadata` array.
@@ -348,40 +286,6 @@ class PlexMetadata {
     }
     return null;
   }
-
-  /// Parses one item, or returns `null` when it lacks a [ratingKey] (its stable
-  /// identity) so a single malformed entry can't break a whole listing. A
-  /// missing title is tolerated (kept `null`); the mapper supplies a fallback.
-  static PlexMetadata? fromJson(Map<String, dynamic> json) {
-    final String? ratingKey = _asString(json['ratingKey']);
-    if (ratingKey == null || ratingKey.isEmpty) return null;
-
-    final Object? rawMedia = json['Media'];
-    final List<PlexMedia> media = rawMedia is List
-        ? <PlexMedia>[
-            for (final Object? entry in rawMedia)
-              if (entry is Map<String, dynamic>) PlexMedia.fromJson(entry),
-          ]
-        : const <PlexMedia>[];
-
-    return PlexMetadata(
-      ratingKey: ratingKey,
-      type: _asString(json['type']),
-      title: _asString(json['title']),
-      parentRatingKey: _asString(json['parentRatingKey']),
-      grandparentRatingKey: _asString(json['grandparentRatingKey']),
-      parentTitle: _asString(json['parentTitle']),
-      grandparentTitle: _asString(json['grandparentTitle']),
-      originalTitle: _asString(json['originalTitle']),
-      thumb: _asString(json['thumb']),
-      parentThumb: _asString(json['parentThumb']),
-      duration: _asInt(json['duration']),
-      index: _asInt(json['index']),
-      year: _asInt(json['year']),
-      leafCount: _asInt(json['leafCount']),
-      media: media,
-    );
-  }
 }
 
 /// A `Media` entry on a track — a single playable rendition, holding the
@@ -397,23 +301,6 @@ class PlexMedia {
   final String? container;
 
   final List<PlexPart> parts;
-
-  /// Parses one `Media` entry. Malformed parts are skipped; a media with no
-  /// usable part yields an empty [parts] (the caller treats it as not playable).
-  static PlexMedia fromJson(Map<String, dynamic> json) {
-    final Object? rawParts = json['Part'];
-    final List<PlexPart> parts = rawParts is List
-        ? <PlexPart>[
-            for (final Object? entry in rawParts)
-              if (entry is Map<String, dynamic>)
-                if (PlexPart.fromJson(entry) case final PlexPart p) p,
-          ]
-        : const <PlexPart>[];
-    return PlexMedia(
-      container: _asString(json['container']),
-      parts: parts,
-    );
-  }
 }
 
 /// A `Part` of a [PlexMedia] — one physical file, whose [key] is the path the
@@ -435,36 +322,4 @@ class PlexPart {
 
   /// Duration in milliseconds, when reported.
   final int? duration;
-
-  /// Parses one part, or returns `null` when it lacks a [key] (without which it
-  /// can't be streamed) so a malformed part is skipped rather than half-built.
-  static PlexPart? fromJson(Map<String, dynamic> json) {
-    final String? key = _asString(json['key']);
-    if (key == null || key.isEmpty) return null;
-    return PlexPart(
-      key: key,
-      container: _asString(json['container']),
-      duration: _asInt(json['duration']),
-    );
-  }
-}
-
-/// Reads a field that PMS may report as either a JSON string or a number
-/// (`ratingKey`, `key`, and friends are usually strings but some servers/fields
-/// emit bare numbers), returning a `String?` either way. Returns `null` for any
-/// other type so a malformed value is treated as "absent".
-String? _asString(Object? value) {
-  if (value is String) return value;
-  if (value is num) return value.toString();
-  return null;
-}
-
-/// Reads a count, offset or duration that PMS sends as a number, or that a
-/// proxy or a modified server sends as a numeric string. Returns `null` for
-/// anything else, so one odd value is "absent" rather than a parse that
-/// throws and takes the whole listing with it.
-int? _asInt(Object? value) {
-  if (value is num) return value.toInt();
-  if (value is String) return int.tryParse(value);
-  return null;
 }

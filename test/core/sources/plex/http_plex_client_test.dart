@@ -10,6 +10,7 @@ import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_client.dart';
 import 'package:linthra/core/sources/plex/plex_endpoints.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
+import 'package:linthra/core/sources/plex/plex_reply.dart';
 
 const String _base = 'https://plex.example.com:32400';
 const String _token = 'super-secret-plex-token';
@@ -960,9 +961,8 @@ void main() {
   });
 
   group('off-isolate parsing of large library pages', () {
-    PlexMediaContainer? decodeInline(Uint8List bytes) =>
-        PlexMediaContainer.fromJson(
-            jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>);
+    Future<PlexMediaContainer?> decodeInline(Uint8List bytes) =>
+        readPlexContainerBody(bytes);
 
     test('routes a large page through the background parser seam', () async {
       int parserCalls = 0;

@@ -1,30 +1,32 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
 
+import 'plex_json.dart';
+
 void main() {
   group('PlexMetadataType', () {
-    test('maps the three music kinds to PMS numeric types', () {
+    test('maps the three music kinds to PMS numeric types', () async {
       expect(PlexMetadataType.artist.value, 8);
       expect(PlexMetadataType.album.value, 9);
       expect(PlexMetadataType.track.value, 10);
     });
 
-    test('resolves a type from its string name', () {
+    test('resolves a type from its string name', () async {
       expect(PlexMetadataType.fromTypeName('artist'), PlexMetadataType.artist);
       expect(PlexMetadataType.fromTypeName('album'), PlexMetadataType.album);
       expect(PlexMetadataType.fromTypeName('track'), PlexMetadataType.track);
     });
 
-    test('returns null for a non-music or missing type', () {
+    test('returns null for a non-music or missing type', () async {
       expect(PlexMetadataType.fromTypeName('movie'), isNull);
       expect(PlexMetadataType.fromTypeName(null), isNull);
     });
   });
 
-  group('PlexServerIdentity.fromJson', () {
-    test('parses machineIdentifier and version from /identity', () {
+  group('PlexServerIdentity', () {
+    test('parses machineIdentifier and version from /identity', () async {
       final PlexServerIdentity? identity =
-          PlexServerIdentity.fromJson(<String, dynamic>{
+          await identityFromJson(<String, dynamic>{
         'MediaContainer': <String, dynamic>{
           'machineIdentifier': 'abc123def',
           'version': '1.40.2.8395',
@@ -36,19 +38,19 @@ void main() {
       expect(identity.version, '1.40.2.8395');
     });
 
-    test('tolerates a missing version', () {
+    test('tolerates a missing version', () async {
       final PlexServerIdentity? identity =
-          PlexServerIdentity.fromJson(<String, dynamic>{
+          await identityFromJson(<String, dynamic>{
         'MediaContainer': <String, dynamic>{'machineIdentifier': 'abc123def'},
       });
       expect(identity, isNotNull);
       expect(identity!.version, isNull);
     });
 
-    test('returns null when the body is not a Plex MediaContainer', () {
-      expect(PlexServerIdentity.fromJson(<String, dynamic>{}), isNull);
+    test('returns null when the body is not a Plex MediaContainer', () async {
+      expect(await identityFromJson(<String, dynamic>{}), isNull);
       expect(
-        PlexServerIdentity.fromJson(<String, dynamic>{
+        await identityFromJson(<String, dynamic>{
           'MediaContainer': <String, dynamic>{'version': '1.40'},
         }),
         isNull,
@@ -57,10 +59,10 @@ void main() {
     });
   });
 
-  group('PlexMediaContainer.fromJson — library sections (Directory)', () {
-    test('parses sections and flags music libraries', () {
+  group('PlexMediaContainer — library sections (Directory)', () {
+    test('parses sections and flags music libraries', () async {
       final PlexMediaContainer? container =
-          PlexMediaContainer.fromJson(<String, dynamic>{
+          await containerFromJson(<String, dynamic>{
         'MediaContainer': <String, dynamic>{
           'size': 2,
           'Directory': <dynamic>[
@@ -92,9 +94,9 @@ void main() {
       expect(container.directories[1].isMusic, isFalse);
     });
 
-    test('skips a section missing its key or title', () {
+    test('skips a section missing its key or title', () async {
       final PlexMediaContainer? container =
-          PlexMediaContainer.fromJson(<String, dynamic>{
+          await containerFromJson(<String, dynamic>{
         'MediaContainer': <String, dynamic>{
           'Directory': <dynamic>[
             <String, dynamic>{'title': 'No key'},
@@ -108,9 +110,9 @@ void main() {
     });
   });
 
-  group('PlexMediaContainer.fromJson — metadata items', () {
-    test('parses an artist (type 8)', () {
-      final PlexMetadata artist = _single(<String, dynamic>{
+  group('PlexMediaContainer — metadata items', () {
+    test('parses an artist (type 8)', () async {
+      final PlexMetadata artist = await _single(<String, dynamic>{
         'ratingKey': '50',
         'type': 'artist',
         'title': 'Boards of Canada',
@@ -126,8 +128,8 @@ void main() {
     });
 
     test('parses an album (type 9) with its parent link, year, and track count',
-        () {
-      final PlexMetadata album = _single(<String, dynamic>{
+        () async {
+      final PlexMetadata album = await _single(<String, dynamic>{
         'ratingKey': '100',
         'type': 'album',
         'title': 'Music Has the Right to Children',
@@ -145,8 +147,8 @@ void main() {
     });
 
     test('parses a track (type 10) with parent + grandparent links and Part',
-        () {
-      final PlexMetadata track = _single(<String, dynamic>{
+        () async {
+      final PlexMetadata track = await _single(<String, dynamic>{
         'ratingKey': '123',
         'type': 'track',
         'title': 'Roygbiv',
@@ -192,8 +194,9 @@ void main() {
       expect(track.firstPartKey, '/library/parts/12345/167/file.flac');
     });
 
-    test('parses a track\'s originalTitle and parentThumb fallback fields', () {
-      final PlexMetadata track = _single(<String, dynamic>{
+    test('parses a track\'s originalTitle and parentThumb fallback fields',
+        () async {
+      final PlexMetadata track = await _single(<String, dynamic>{
         'ratingKey': '321',
         'type': 'track',
         'title': 'Avril 14th',
@@ -209,8 +212,9 @@ void main() {
       expect(track.thumb, isNull);
     });
 
-    test('leaves originalTitle / parentThumb null when PMS omits them', () {
-      final PlexMetadata track = _single(<String, dynamic>{
+    test('leaves originalTitle / parentThumb null when PMS omits them',
+        () async {
+      final PlexMetadata track = await _single(<String, dynamic>{
         'ratingKey': '322',
         'type': 'track',
         'title': 'Plain track',
@@ -219,8 +223,8 @@ void main() {
       expect(track.parentThumb, isNull);
     });
 
-    test('tolerates a track without duration or media', () {
-      final PlexMetadata track = _single(<String, dynamic>{
+    test('tolerates a track without duration or media', () async {
+      final PlexMetadata track = await _single(<String, dynamic>{
         'ratingKey': '124',
         'type': 'track',
         'title': 'No media here',
@@ -230,8 +234,8 @@ void main() {
       expect(track.firstPartKey, isNull);
     });
 
-    test('leaves index / year / leafCount null when PMS omits them', () {
-      final PlexMetadata item = _single(<String, dynamic>{
+    test('leaves index / year / leafCount null when PMS omits them', () async {
+      final PlexMetadata item = await _single(<String, dynamic>{
         'ratingKey': '125',
         'type': 'track',
         'title': 'Unnumbered',
@@ -241,9 +245,9 @@ void main() {
       expect(item.leafCount, isNull);
     });
 
-    test('skips an item missing its ratingKey, keeps the valid ones', () {
+    test('skips an item missing its ratingKey, keeps the valid ones', () async {
       final PlexMediaContainer? container =
-          PlexMediaContainer.fromJson(<String, dynamic>{
+          await containerFromJson(<String, dynamic>{
         'MediaContainer': <String, dynamic>{
           'Metadata': <dynamic>[
             <String, dynamic>{'type': 'track', 'title': 'Orphan'},
@@ -255,8 +259,8 @@ void main() {
       expect(container.metadata.single.ratingKey, '7');
     });
 
-    test('tolerates a missing title (mapper supplies the fallback)', () {
-      final PlexMetadata item = _single(<String, dynamic>{
+    test('tolerates a missing title (mapper supplies the fallback)', () async {
+      final PlexMetadata item = await _single(<String, dynamic>{
         'ratingKey': '9',
         'type': 'track',
       });
@@ -264,9 +268,9 @@ void main() {
       expect(item.title, isNull);
     });
 
-    test('accepts ratingKey reported as a bare number', () {
+    test('accepts ratingKey reported as a bare number', () async {
       // Some PMS fields/servers emit numeric ids rather than strings.
-      final PlexMetadata item = _single(<String, dynamic>{
+      final PlexMetadata item = await _single(<String, dynamic>{
         'ratingKey': 42,
         'type': 'album',
         'title': 'Numbered',
@@ -275,9 +279,9 @@ void main() {
     });
   });
 
-  group('PlexMediaContainer.fromJson — pagination', () {
-    test('reads totalSize / size / offset for the paged walk', () {
-      final PlexMediaContainer container = _container(<String, dynamic>{
+  group('PlexMediaContainer — pagination', () {
+    test('reads totalSize / size / offset for the paged walk', () async {
+      final PlexMediaContainer container = await _container(<String, dynamic>{
         'size': 50,
         'totalSize': 1234,
         'offset': 500,
@@ -289,8 +293,9 @@ void main() {
       expect(container.total, 1234);
     });
 
-    test('total falls back to size when totalSize is absent (single page)', () {
-      final PlexMediaContainer container = _container(<String, dynamic>{
+    test('total falls back to size when totalSize is absent (single page)',
+        () async {
+      final PlexMediaContainer container = await _container(<String, dynamic>{
         'size': 12,
         'Metadata': <dynamic>[],
       });
@@ -298,16 +303,16 @@ void main() {
       expect(container.total, 12);
     });
 
-    test('returns null when the body is not a MediaContainer', () {
-      expect(PlexMediaContainer.fromJson(<String, dynamic>{}), isNull);
+    test('returns null when the body is not a MediaContainer', () async {
+      expect(await containerFromJson(<String, dynamic>{}), isNull);
     });
   });
 
   group('no token leakage', () {
-    test('DTOs carry only credential-free paths/ids, never a token', () {
+    test('DTOs carry only credential-free paths/ids, never a token', () async {
       // ratingKey is identity; the Part key is a server path. Neither is the
       // X-Plex-Token, which only the URL builders weave in at play/render time.
-      final PlexMetadata track = _single(<String, dynamic>{
+      final PlexMetadata track = await _single(<String, dynamic>{
         'ratingKey': '123',
         'type': 'track',
         'title': 'Roygbiv',
@@ -333,17 +338,17 @@ void main() {
 }
 
 /// Parses [meta] as the sole item of a one-element `Metadata` array.
-PlexMetadata _single(Map<String, dynamic> meta) {
-  final PlexMediaContainer container = _container(<String, dynamic>{
+Future<PlexMetadata> _single(Map<String, dynamic> meta) async {
+  final PlexMediaContainer container = await _container(<String, dynamic>{
     'Metadata': <dynamic>[meta],
   });
   return container.metadata.single;
 }
 
 /// Wraps [body] in the `MediaContainer` envelope and parses it.
-PlexMediaContainer _container(Map<String, dynamic> body) {
+Future<PlexMediaContainer> _container(Map<String, dynamic> body) async {
   final PlexMediaContainer? container =
-      PlexMediaContainer.fromJson(<String, dynamic>{'MediaContainer': body});
+      await containerFromJson(<String, dynamic>{'MediaContainer': body});
   expect(container, isNotNull);
   return container!;
 }

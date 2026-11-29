@@ -99,9 +99,80 @@ pub fn num_try_parse_int(text: &str) -> Option<i64> {
     int_try_parse(text).or_else(|| double_try_parse(text).and_then(to_int))
 }
 
+/// `f.toString()` as Dart writes a double: the shortest digits that read
+/// back as `f`, as JavaScript writes them, but a whole number keeps a `.0`
+/// (`100.0`, not `100`).
+pub fn double_to_string(f: f64) -> String {
+    if f.is_nan() {
+        return "NaN".into();
+    }
+    if f.is_infinite() {
+        return if f < 0.0 { "-Infinity" } else { "Infinity" }.into();
+    }
+    let sign = if f.is_sign_negative() { "-" } else { "" };
+    if f == 0.0 {
+        return format!("{sign}0.0");
+    }
+    // Rust writes the shortest digits that read back: `1.5e300`, `1e-7`.
+    let exp = format!("{:e}", f.abs());
+    let (mantissa, exponent) = exp.split_once('e').unwrap_or((exp.as_str(), "0"));
+    let digits: String = mantissa.chars().filter(char::is_ascii_digit).collect();
+    let k = digits.len() as i64;
+    let n = exponent.parse::<i64>().unwrap_or(0) + 1;
+    let body = if k <= n && n <= 21 {
+        format!(
+            "{digits}{}.0",
+            "0".repeat(usize::try_from(n - k).unwrap_or(0))
+        )
+    } else if 0 < n && n <= 21 {
+        let (whole, fraction) = digits.split_at(usize::try_from(n).unwrap_or(0));
+        format!("{whole}.{fraction}")
+    } else if -6 < n && n <= 0 {
+        format!("0.{}{digits}", "0".repeat(usize::try_from(-n).unwrap_or(0)))
+    } else {
+        let (first, rest) = digits.split_at(1);
+        let dot = if rest.is_empty() {
+            String::new()
+        } else {
+            format!(".{rest}")
+        };
+        let e = n - 1;
+        format!("{first}{dot}e{}{}", if e >= 0 { "+" } else { "-" }, e.abs())
+    };
+    format!("{sign}{body}")
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn doubles_print_as_dart_prints_them() {
+        for (f, dart) in [
+            (1.0, "1.0"),
+            (100.0, "100.0"),
+            (1e20, "100000000000000000000.0"),
+            (1e21, "1e+21"),
+            (1.5e300, "1.5e+300"),
+            (0.1, "0.1"),
+            (3.7, "3.7"),
+            (-3.7, "-3.7"),
+            (1e-7, "1e-7"),
+            (2.5e-7, "2.5e-7"),
+            (0.000001, "0.000001"),
+            // Checked against Dart's own `toString`.
+            (9.223372036854776e18, "9223372036854776000.0"),
+            (1.2345678901234568e20, "123456789012345680000.0"),
+            (5e-324, "5e-324"),
+            (f64::MAX, "1.7976931348623157e+308"),
+            (0.1 + 0.2, "0.30000000000000004"),
+            (1.2345678901234567e19, "12345678901234567000.0"),
+            (-0.0, "-0.0"),
+            (f64::INFINITY, "Infinity"),
+        ] {
+            assert_eq!(double_to_string(f), dart, "{f}");
+        }
+    }
 
     #[test]
     fn as_dart_reads_them() {

@@ -1,10 +1,10 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
 import 'plex_client.dart';
 import 'plex_exception.dart';
+import 'plex_reply.dart';
 import 'plex_tv_api.dart';
 import 'plex_tv_client.dart';
 import 'plex_tv_endpoints.dart';
@@ -40,7 +40,7 @@ class HttpPlexTvClient implements PlexTvClient {
       () => _client.post(PlexTvEndpoints.pins(), headers: _headers()),
     );
     _checkStatus(response);
-    final PlexPin? pin = PlexPin.fromJson(_decodeObject(response));
+    final PlexPin? pin = pinOf(await _readObject(response, PlexRead.pin));
     if (pin == null) {
       // A 2xx body without an id/code: nothing Linthra could poll.
       throw PlexException.plexTvUnexpected();
@@ -53,17 +53,10 @@ class HttpPlexTvClient implements PlexTvClient {
     final http.Response response = await _send(
       () => _client.get(PlexTvEndpoints.pin(pinId), headers: _headers()),
     );
-    if (response.statusCode == 404) {
-      // plex.tv discarded the PIN before it was approved — definitive, so the
-      // poll loop stops instead of spinning on a dead id.
-      throw PlexException.signInExpired();
-    }
-    _checkStatus(response);
-    final Object? token = _decodeObject(response)['authToken'];
-    if (token is String && token.isNotEmpty) {
-      return token;
-    }
-    return null;
+    // A 404: plex.tv discarded the PIN before it was approved — definitive,
+    // so the poll loop stops instead of spinning on a dead id.
+    _checkStatus(response, PlexCall.tvPin);
+    return authTokenOf(await _readObject(response, PlexRead.authToken));
   }
 
   @override
@@ -75,18 +68,15 @@ class HttpPlexTvClient implements PlexTvClient {
       ),
     );
     _checkStatus(response);
-    final Object? decoded = _decode(response);
-    if (decoded is! List) {
+    final List<PlexResource>? resources = resourcesOf(
+      await readPlexAnswer(response.bodyBytes, PlexRead.resources),
+    );
+    if (resources == null) {
       // /api/v2/resources answers a bare JSON array; anything else isn't a
       // response Linthra can use.
       throw PlexException.plexTvUnexpected();
     }
-    return <PlexResource>[
-      for (final Object? entry in decoded)
-        if (entry is Map<String, dynamic>)
-          if (PlexResource.fromJson(entry) case final PlexResource resource)
-            resource,
-    ];
+    return resources;
   }
 
   @override
@@ -98,19 +88,15 @@ class HttpPlexTvClient implements PlexTvClient {
       ),
     );
     _checkStatus(response);
-    final Object? decoded = _decode(response);
-    // api/v2 answers an object with a `users` array; tolerate a bare array too
-    // so an older/alternate envelope still parses.
-    final Object? rawUsers =
-        decoded is Map<String, dynamic> ? decoded['users'] : decoded;
-    if (rawUsers is! List) {
+    // api/v2 answers an object with a `users` array; a bare array is read
+    // too so an older/alternate envelope still parses.
+    final List<PlexHomeUser>? users = homeUsersOf(
+      await readPlexAnswer(response.bodyBytes, PlexRead.homeUsers),
+    );
+    if (users == null) {
       throw PlexException.plexTvUnexpected();
     }
-    return <PlexHomeUser>[
-      for (final Object? entry in rawUsers)
-        if (entry is Map<String, dynamic>)
-          if (PlexHomeUser.fromJson(entry) case final PlexHomeUser user) user,
-    ];
+    return users;
   }
 
   @override
@@ -126,8 +112,9 @@ class HttpPlexTvClient implements PlexTvClient {
       ),
     );
     _checkStatus(response);
-    final Object? authToken = _decodeObject(response)['authToken'];
-    if (authToken is String && authToken.isNotEmpty) {
+    final String? authToken =
+        authTokenOf(await _readObject(response, PlexRead.authToken));
+    if (authToken != null) {
       return authToken;
     }
     // A 2xx switch with no token is unusable — there's nothing to connect with.
@@ -162,44 +149,27 @@ class HttpPlexTvClient implements PlexTvClient {
     }
   }
 
-  /// Maps an HTTP status to a [PlexException]. 2xx passes; everything else
-  /// throws before the body is parsed, so error handling never depends on —
-  /// or echoes — response content. (A PIN-poll 404 is handled by the caller,
-  /// which knows it means "expired", before this runs.)
-  void _checkStatus(http.Response response) {
-    final int code = response.statusCode;
-    if (code >= 200 && code < 300) return;
-    if (code == 401 || code == 403) {
-      throw PlexException.signInRejected();
-    }
-    if (code >= 500) {
-      throw PlexException.plexTvError(code);
-    }
-    throw PlexException.plexTvUnexpected(code);
+  /// Maps an HTTP status to a [PlexException], as the Rust core judges it
+  /// for [call] (a PIN poll's 404 means "expired"). 2xx passes; everything
+  /// else throws before the body is parsed, so error handling never depends
+  /// on — or echoes — response content.
+  void _checkStatus(
+    http.Response response, [
+    PlexCall call = PlexCall.tv,
+  ]) {
+    final PlexException? problem = plexStatusProblem(call, response.statusCode);
+    if (problem != null) throw problem;
   }
 
-  /// Decodes a JSON object body, or throws [PlexException.plexTvUnexpected]
-  /// when the body isn't a JSON object.
-  Map<String, dynamic> _decodeObject(http.Response response) {
-    final Object? decoded = _decode(response);
-    if (decoded is Map<String, dynamic>) {
-      return decoded;
-    }
-    throw PlexException.plexTvUnexpected();
-  }
-
-  /// Decodes a JSON body of any shape (the resources endpoint answers a bare
-  /// array), or throws [PlexException.plexTvUnexpected] for non-JSON.
-  Object? _decode(http.Response response) {
-    try {
-      // Decode the raw bytes as UTF-8 rather than `response.body` (which
-      // falls back to latin1 without a charset and would mangle non-ASCII
-      // server names).
-      final String text = utf8.decode(response.bodyBytes, allowMalformed: true);
-      return jsonDecode(text);
-    } on FormatException {
-      // Not JSON at all — e.g. plex.tv's default XML or an HTML error page.
-      throw PlexException.plexTvUnexpected();
-    }
+  /// Reads what [what] asks for out of a JSON object body, or throws
+  /// [PlexException.plexTvUnexpected] when the body isn't a JSON object
+  /// (plex.tv's default XML, an HTML error page, …).
+  static Future<PlexReply> _readObject(
+    http.Response response,
+    PlexRead what,
+  ) async {
+    final PlexReply reply = await readPlexAnswer(response.bodyBytes, what);
+    if (!reply.isObject) throw PlexException.plexTvUnexpected();
+    return reply;
   }
 }

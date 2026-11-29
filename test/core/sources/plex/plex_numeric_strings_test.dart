@@ -37,6 +37,8 @@ import 'package:linthra/features/settings/plex/plex_settings_providers.dart';
 import 'package:linthra/features/settings/plex/plex_sync_controller.dart';
 import 'package:linthra/features/settings/plex/plex_sync_state.dart';
 
+import 'plex_json.dart';
+
 const String _base = 'https://plex.example.com:32400';
 
 const PlexSession _session = PlexSession(
@@ -117,8 +119,9 @@ HttpPlexClient _client() => HttpPlexClient(
     );
 
 void main() {
-  test('every numeric field reads from a numeric string, or as absent', () {
-    final PlexMediaContainer container = PlexMediaContainer.fromJson(
+  test('every numeric field reads from a numeric string, or as absent',
+      () async {
+    final PlexMediaContainer container = (await containerFromJson(
       <String, dynamic>{
         'MediaContainer': <String, dynamic>{
           'size': '2',
@@ -146,7 +149,7 @@ void main() {
           ],
         },
       },
-    )!;
+    ))!;
 
     expect(
       (container.size, container.totalSize, container.offset),

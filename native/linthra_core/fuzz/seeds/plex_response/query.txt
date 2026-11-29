@@ -1,0 +1,1 @@
+/photo/:/transcode?url=x&X-Plex-Token=old&X%2DPLEX-token=z&a=%zz+b
