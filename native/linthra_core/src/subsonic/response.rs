@@ -9,6 +9,8 @@
 //! line's may not; folder names are trimmed, song titles are not).
 
 use super::json::{self, Value};
+use crate::dart_num;
+use crate::dart_str;
 
 /// The envelope's verdict.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -385,7 +387,7 @@ fn non_empty(value: Option<String>) -> Option<String> {
 
 /// A string trimmed as Dart's `trim` does, None when nothing is left.
 fn trimmed(value: Option<&Value>) -> Option<String> {
-    let text = dart_trim(value.and_then(Value::as_str)?);
+    let text = dart_str::trim(value.and_then(Value::as_str)?);
     (!text.is_empty()).then(|| text.to_string())
 }
 
@@ -394,7 +396,7 @@ fn trimmed(value: Option<&Value>) -> Option<String> {
 fn number_int(value: &Value) -> Option<i64> {
     match value {
         Value::Int(n) => Some(*n),
-        Value::Float(f) => finite_int(*f),
+        Value::Float(f) => dart_num::to_int(*f),
         _ => None,
     }
 }
@@ -404,98 +406,9 @@ fn number_int(value: &Value) -> Option<i64> {
 /// `0x` hex, truncated, and clamped where Dart's `toInt` clamps.
 fn loose_int(value: &Value) -> Option<i64> {
     match value {
-        Value::String(s) => dart_num_parse(dart_trim(s)),
+        Value::String(s) => dart_num::num_try_parse_int(dart_str::trim(s)),
         other => number_int(other),
     }
-}
-
-/// `f` truncated toward zero and clamped to `i64`, as Dart's `toInt` does;
-/// None for NaN and infinities.
-fn finite_int(f: f64) -> Option<i64> {
-    f.is_finite().then_some(f as i64)
-}
-
-/// `num.tryParse(text)` turned into a whole number: `int.tryParse` first
-/// (an optional sign, then decimal digits, or `0x` and hex digits up to 64
-/// bits, read as two's complement), then `double.tryParse`.
-pub(crate) fn dart_num_parse(text: &str) -> Option<i64> {
-    let (negative, unsigned) = match text.as_bytes().first() {
-        Some(b'-') => (true, text.get(1..)?),
-        Some(b'+') => (false, text.get(1..)?),
-        _ => (false, text),
-    };
-    if let Some(hex) = unsigned
-        .strip_prefix("0x")
-        .or_else(|| unsigned.strip_prefix("0X"))
-    {
-        if hex.is_empty() || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
-            return None;
-        }
-        let value = u64::from_str_radix(hex, 16).ok()?;
-        return if negative {
-            match value {
-                0..=0x7FFF_FFFF_FFFF_FFFF => Some(-(value as i64)),
-                0x8000_0000_0000_0000 => Some(i64::MIN),
-                _ => None,
-            }
-        } else {
-            Some(value as i64)
-        };
-    }
-    if !unsigned.is_empty() && unsigned.bytes().all(|b| b.is_ascii_digit()) {
-        if let Ok(n) = text.parse::<i64>() {
-            return Some(n);
-        }
-    }
-    dart_double(text).and_then(finite_int)
-}
-
-/// `double.tryParse(text)` for decimal text: an optional sign, digits with
-/// an optional fraction (either side of the point may be empty, not both),
-/// an optional exponent. `NaN` and `Infinity` are left out: no whole number
-/// comes of them.
-fn dart_double(text: &str) -> Option<f64> {
-    let b = text.as_bytes();
-    let mut i = usize::from(matches!(b.first(), Some(b'+' | b'-')));
-    let int_start = i;
-    while b.get(i).is_some_and(u8::is_ascii_digit) {
-        i += 1;
-    }
-    let mut digits = i - int_start;
-    if b.get(i) == Some(&b'.') {
-        i += 1;
-        let frac_start = i;
-        while b.get(i).is_some_and(u8::is_ascii_digit) {
-            i += 1;
-        }
-        digits += i - frac_start;
-    }
-    if digits == 0 {
-        return None;
-    }
-    if matches!(b.get(i), Some(b'e' | b'E')) {
-        i += 1;
-        if matches!(b.get(i), Some(b'+' | b'-')) {
-            i += 1;
-        }
-        let exp_start = i;
-        while b.get(i).is_some_and(u8::is_ascii_digit) {
-            i += 1;
-        }
-        if i == exp_start {
-            return None;
-        }
-    }
-    if i != b.len() {
-        return None;
-    }
-    text.parse::<f64>().ok()
-}
-
-/// Dart's `String.trim`: Unicode White_Space (6.2, so not U+180E) and the
-/// byte order mark.
-pub(crate) fn dart_trim(text: &str) -> &str {
-    text.trim_matches(|c: char| c == '\u{FEFF}' || (c.is_whitespace() && c != '\u{180E}'))
 }
 
 #[cfg(test)]
@@ -540,16 +453,16 @@ mod tests {
             ("0b1", None),
         ];
         for (text, want) in cases {
-            assert_eq!(dart_num_parse(text), *want, "{text:?}");
+            assert_eq!(dart_num::num_try_parse_int(text), *want, "{text:?}");
         }
     }
 
     #[test]
     fn trim_is_darts() {
-        assert_eq!(dart_trim("\u{a0}\u{feff} x \u{3000}"), "x");
-        assert_eq!(dart_trim("\u{180e}x"), "\u{180e}x");
-        assert_eq!(dart_trim("\u{200b}x"), "\u{200b}x");
-        assert_eq!(dart_trim("\u{1c}x"), "\u{1c}x");
+        assert_eq!(dart_str::trim("\u{a0}\u{feff} x \u{3000}"), "x");
+        assert_eq!(dart_str::trim("\u{180e}x"), "\u{180e}x");
+        assert_eq!(dart_str::trim("\u{200b}x"), "\u{200b}x");
+        assert_eq!(dart_str::trim("\u{1c}x"), "\u{1c}x");
     }
 
     #[test]

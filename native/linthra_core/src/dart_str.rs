@@ -1,10 +1,26 @@
 //! Dart's string rules, where a rule moved here has to read text exactly as
 //! the Dart code it replaced did.
 
-/// Whitespace as Dart's `String.trim` sees it: Unicode's, and the byte order
-/// mark.
+/// Whitespace as Dart's `String.trim` sees it: the Unicode White_Space
+/// characters (as of Unicode 6.2, so not U+180E) and the byte order mark.
+/// Listed, not `char::is_whitespace`, so a new Unicode version can't change
+/// it.
 pub fn is_space(c: char) -> bool {
-    c.is_whitespace() || c == '\u{feff}'
+    matches!(
+        c,
+        '\u{09}'..='\u{0D}'
+            | '\u{20}'
+            | '\u{85}'
+            | '\u{A0}'
+            | '\u{1680}'
+            | '\u{2000}'..='\u{200A}'
+            | '\u{2028}'
+            | '\u{2029}'
+            | '\u{202F}'
+            | '\u{205F}'
+            | '\u{3000}'
+            | '\u{FEFF}'
+    )
 }
 
 /// Dart's `trim`.

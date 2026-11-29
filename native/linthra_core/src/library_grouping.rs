@@ -15,6 +15,7 @@
 //! - Strings compare by UTF-16 code unit, and lengths count UTF-16 code units,
 //!   the way Dart's `compareTo` and `length` do.
 
+use crate::dart_str;
 use std::cmp::Ordering;
 use std::collections::HashMap;
 
@@ -164,33 +165,7 @@ pub fn fold(lower: &str) -> String {
             None => out.push(ch),
         }
     }
-    dart_trim(&out).to_owned()
-}
-
-/// `value` without the leading and trailing characters Dart's `String.trim`
-/// removes.
-pub fn dart_trim(value: &str) -> &str {
-    value.trim_matches(is_dart_whitespace)
-}
-
-/// Dart's `String.trim` whitespace: the Unicode White_Space characters plus
-/// the byte order mark.
-pub(crate) fn is_dart_whitespace(ch: char) -> bool {
-    matches!(
-        ch,
-        '\u{09}'..='\u{0D}'
-            | '\u{20}'
-            | '\u{85}'
-            | '\u{A0}'
-            | '\u{1680}'
-            | '\u{2000}'..='\u{200A}'
-            | '\u{2028}'
-            | '\u{2029}'
-            | '\u{202F}'
-            | '\u{205F}'
-            | '\u{3000}'
-            | '\u{FEFF}'
-    )
+    dart_str::trim(&out).to_owned()
 }
 
 /// The table in `lib/core/catalog/text_folding.dart`.
@@ -235,7 +210,7 @@ struct Names<'a> {
 
 impl<'a> Names<'a> {
     fn track(&mut self, track: &GroupingTrack<'a>) -> FoldedTrack {
-        let album_id = dart_trim(track.album_id);
+        let album_id = dart_str::trim(track.album_id);
         // Lower-casing never turns a character into whitespace or back, so a
         // blank check on the lower-cased text answers for the raw text.
         FoldedTrack {
@@ -245,8 +220,8 @@ impl<'a> Names<'a> {
             album_artist: self.fold(track.album_artist),
             has_album: !track.album.is_empty(),
             has_artist: !track.artist.is_empty(),
-            artist_not_blank: !dart_trim(track.artist).is_empty(),
-            album_artist_not_blank: !dart_trim(track.album_artist).is_empty(),
+            artist_not_blank: !dart_str::trim(track.artist).is_empty(),
+            album_artist_not_blank: !dart_str::trim(track.album_artist).is_empty(),
         }
     }
 

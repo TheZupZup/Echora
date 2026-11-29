@@ -4,6 +4,7 @@
 
 pub mod core;
 pub mod http;
+pub mod jellyfin;
 pub mod lyrics;
 pub mod media;
 pub mod scan;

@@ -9,7 +9,8 @@
 use std::cmp::Ordering;
 use std::collections::HashMap;
 
-use crate::library_grouping::{album_ids, dart_trim, fold, GroupingTrack};
+use crate::dart_str;
+use crate::library_grouping::{album_ids, fold, GroupingTrack};
 
 /// What the list is sorted by (`SongSortField`, in Dart's order).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -86,7 +87,7 @@ fn nulls_last<T>(a: Option<T>, b: Option<T>, cmp: impl Fn(&T, &T) -> Ordering) -
 
 /// `_SongKey._fold`: trimmed, folded, and none when nothing is left.
 fn fold_value(lower: &str) -> Option<String> {
-    let folded = fold(dart_trim(lower));
+    let folded = fold(dart_str::trim(lower));
     (!folded.is_empty()).then_some(folded)
 }
 

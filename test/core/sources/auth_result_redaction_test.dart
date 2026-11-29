@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_api.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
 
+import 'jellyfin/jellyfin_read.dart';
+
 // A sign-in result is the first object in each provider's flow to hold the
 // freshly granted token, and the one most likely to be interpolated into a
 // debug print or an error while sign-in is being diagnosed. Its toString must
@@ -15,7 +17,7 @@ const String _absRefreshToken = 'abs-refresh-token-do-not-leak';
 
 void main() {
   group('JellyfinAuthResult.toString', () {
-    test('redacts the token but keeps the non-secret identity', () {
+    test('redacts the token but keeps the non-secret identity', () async {
       const JellyfinAuthResult result = JellyfinAuthResult(
         accessToken: _jellyfinToken,
         userId: 'user-1',
@@ -32,14 +34,14 @@ void main() {
       expect(text, contains('server-1'));
     });
 
-    test('a result parsed from the server response redacts it too', () {
-      final JellyfinAuthResult result = JellyfinAuthResult.fromJson(
+    test('a result parsed from the server response redacts it too', () async {
+      final JellyfinAuthResult result = (await jellyfinAuthFrom(
         <String, dynamic>{
           'AccessToken': _jellyfinToken,
           'ServerId': 'server-1',
           'User': <String, dynamic>{'Id': 'user-1', 'Name': 'alice'},
         },
-      )!;
+      ))!;
 
       expect(result.accessToken, _jellyfinToken);
       expect('$result', isNot(contains(_jellyfinToken)));
@@ -48,7 +50,7 @@ void main() {
   });
 
   group('AudiobookshelfAuthResult.toString', () {
-    test('renders neither the access nor the refresh token', () {
+    test('renders neither the access nor the refresh token', () async {
       const AudiobookshelfAuthResult result = AudiobookshelfAuthResult(
         userId: 'user-1',
         accessToken: _absAccessToken,
@@ -63,7 +65,8 @@ void main() {
       expect(text, isNot(contains(_absRefreshToken)));
     });
 
-    test('a legacy server token, parsed as the access token, stays hidden', () {
+    test('a legacy server token, parsed as the access token, stays hidden',
+        () async {
       // Servers before 2.26.0 send only `token`, which never expires.
       final AudiobookshelfAuthResult result = AudiobookshelfAuthResult.fromJson(
         <String, dynamic>{

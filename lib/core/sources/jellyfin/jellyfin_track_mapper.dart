@@ -74,7 +74,7 @@ abstract final class JellyfinTrackMapper {
 
   /// A persistable `jellyfin:<albumId>` album-id reference, or `null` when
   /// [albumId] is absent or blank ([JellyfinItemDto.albumId] is already
-  /// blank-filtered by `_coerceString`, but this guard is cheap insurance
+  /// blank-filtered when the Rust core reads it, but this guard is cheap insurance
   /// against a future DTO change). Mirrors [Track.uri]'s namespacing so this
   /// can never collide with another provider's album id in
   /// `library_grouping.dart`.

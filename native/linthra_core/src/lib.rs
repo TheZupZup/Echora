@@ -14,6 +14,7 @@ pub mod cache_eviction;
 #[cfg(test)]
 mod cache_eviction_cases_test;
 pub mod cue_sheet;
+mod dart_num;
 mod dart_str;
 pub mod download_gate;
 #[cfg(test)]
@@ -27,6 +28,7 @@ pub mod ffi;
 /// flutter_rust_bridge's glue for [api], generated: do not edit.
 mod frb_generated;
 pub mod http;
+pub mod jellyfin;
 pub mod library_grouping;
 pub mod local_reconcile;
 pub mod lyrics;

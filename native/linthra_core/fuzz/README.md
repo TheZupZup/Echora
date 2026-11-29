@@ -16,6 +16,7 @@ unreadable, so every one found is a bug to fix, with a regression test.
 | `tags_vorbis_comments` | a Vorbis comment block |
 | `tags_picture` | a FLAC picture block |
 | `cue_sheet` | a sheet's bytes, decoded and parsed |
+| `jellyfin_response` | a Jellyfin server's answer, read as every kind of answer |
 | `lyrics` | lyrics text, as `.lrc` and as plain text: every line a slice of the input |
 | `subsonic_response` | a server's answer: the envelope, then every list read out of it |
 

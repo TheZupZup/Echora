@@ -4,7 +4,7 @@
 //! name (a leading "01 - " read as the track number) and the artist and album
 //! from the folders below the selected one.
 
-use crate::library_grouping::{dart_trim, is_dart_whitespace};
+use crate::dart_str;
 use crate::scan::files::{is_within, normalize};
 
 /// What a tag read found, as `LocalAudioMetadata` holds it. All `None` when
@@ -110,9 +110,9 @@ fn build(
 /// `\s`, and a `.` that stops at line terminators); otherwise the trimmed
 /// name, or the name as it was when nothing is left of it.
 pub fn name_parts(name: &str) -> (Option<i64>, String) {
-    let trimmed = dart_trim(name);
+    let trimmed = dart_str::trim(name);
     if let Some((digits, rest)) = leading_track_number(trimmed) {
-        let rest = dart_trim(rest);
+        let rest = dart_str::trim(rest);
         if !rest.is_empty() {
             return (digits.parse().ok(), rest.to_owned());
         }
@@ -153,7 +153,7 @@ fn is_separator(c: char) -> bool {
 
 /// JavaScript's `\s`: Dart's trim whitespace without U+0085.
 fn is_js_whitespace(c: char) -> bool {
-    c != '\u{85}' && is_dart_whitespace(c)
+    c != '\u{85}' && dart_str::is_space(c)
 }
 
 fn is_line_terminator(c: char) -> bool {
@@ -221,7 +221,7 @@ fn first_non_blank(values: &[Option<&str>]) -> Option<String> {
 }
 
 fn blank_to_null(value: Option<&str>) -> Option<String> {
-    let trimmed = dart_trim(value?);
+    let trimmed = dart_str::trim(value?);
     (!trimmed.is_empty()).then(|| trimmed.to_owned())
 }
 
