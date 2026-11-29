@@ -77,7 +77,7 @@ class LinthraBridge extends BaseEntrypoint<LinthraBridgeApi,
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => 1121618161;
+  int get rustContentHash => -831989589;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -158,6 +158,8 @@ abstract class LinthraBridgeApi extends BaseApi {
       required String deviceId,
       String? token});
 
+  JellyfinSupport crateApiJellyfinJellyfinServerSupport({String? version});
+
   String crateApiJellyfinJellyfinUrl(
       {required String baseUrl,
       required List<String> segments,
@@ -173,6 +175,8 @@ abstract class LinthraBridgeApi extends BaseApi {
   SubsonicStreamVerdict crateApiSubsonicJudgeSubsonicStream(
       {required int status, String? contentType});
 
+  JellyfinVersion? crateApiJellyfinParseJellyfinVersion({required String raw});
+
   List<LyricsLine>? crateApiLyricsParseLrcLyrics({required String text});
 
   List<LyricsLine>? crateApiLyricsParsePlainLyrics({required String text});
@@ -182,6 +186,8 @@ abstract class LinthraBridgeApi extends BaseApi {
 
   JellyfinReply crateApiJellyfinReadJellyfin(
       {required List<int> body, required JellyfinRead what});
+
+  JellyfinMessage crateApiJellyfinReadJellyfinMessage({required String raw});
 
   SubsonicReply crateApiSubsonicReadSubsonic(
       {required int status,
@@ -752,6 +758,30 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  JellyfinSupport crateApiJellyfinJellyfinServerSupport({String? version}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_opt_String(version, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 19)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_jellyfin_support,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiJellyfinJellyfinServerSupportConstMeta,
+      argValues: [version],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiJellyfinJellyfinServerSupportConstMeta =>
+      const TaskConstMeta(
+        debugName: "jellyfin_server_support",
+        argNames: ["version"],
+      );
+
+  @override
   String crateApiJellyfinJellyfinUrl(
       {required String baseUrl,
       required List<String> segments,
@@ -764,7 +794,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_String(segments, serializer);
         sse_encode_list_jellyfin_param(params, serializer);
         sse_encode_bool(websocket, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 19)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 20)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -790,7 +820,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_jellyfin_call(call, serializer);
         sse_encode_u_16(status, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 20)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 21)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_jellyfin_verdict,
@@ -816,7 +846,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_u_16(status, serializer);
         sse_encode_opt_String(contentType, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 21)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 22)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_jellyfin_verdict,
@@ -842,7 +872,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_u_16(status, serializer);
         sse_encode_opt_String(contentType, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 22)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 23)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_stream_verdict,
@@ -861,12 +891,36 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  JellyfinVersion? crateApiJellyfinParseJellyfinVersion({required String raw}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(raw, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 24)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_opt_box_autoadd_jellyfin_version,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiJellyfinParseJellyfinVersionConstMeta,
+      argValues: [raw],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiJellyfinParseJellyfinVersionConstMeta =>
+      const TaskConstMeta(
+        debugName: "parse_jellyfin_version",
+        argNames: ["raw"],
+      );
+
+  @override
   List<LyricsLine>? crateApiLyricsParseLrcLyrics({required String text}) {
     return handler.executeSync(SyncTask(
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(text, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 23)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 25)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_lyrics_line,
@@ -890,7 +944,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(text, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 24)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 26)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_lyrics_line,
@@ -917,7 +971,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(path, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 25, port: port_);
+            funcId: 27, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
@@ -942,7 +996,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_jellyfin_read(what, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 26)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 28)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_jellyfin_reply,
@@ -961,6 +1015,30 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  JellyfinMessage crateApiJellyfinReadJellyfinMessage({required String raw}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(raw, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 29)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_jellyfin_message,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiJellyfinReadJellyfinMessageConstMeta,
+      argValues: [raw],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiJellyfinReadJellyfinMessageConstMeta =>
+      const TaskConstMeta(
+        debugName: "read_jellyfin_message",
+        argNames: ["raw"],
+      );
+
+  @override
   SubsonicReply crateApiSubsonicReadSubsonic(
       {required int status,
       required bool carriesPassword,
@@ -975,7 +1053,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_subsonic_call(call, serializer);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_subsonic_read(what, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 27)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 30)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_reply,
@@ -1002,7 +1080,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(path, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 28, port: port_);
+            funcId: 31, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_file_stamp,
@@ -1028,7 +1106,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_String(paths, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 29, port: port_);
+            funcId: 32, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_opt_box_autoadd_file_stamp,
@@ -1053,7 +1131,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(password, serializer);
         sse_encode_String(salt, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 30)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 33)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -1084,7 +1162,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(method, serializer);
         sse_encode_box_autoadd_subsonic_login(login, serializer);
         sse_encode_list_subsonic_param(params, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 31)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 34)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -1111,7 +1189,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(folder, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 32, port: port_);
+            funcId: 35, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_folder_walk,
@@ -1268,6 +1346,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   JellyfinServerInfo dco_decode_box_autoadd_jellyfin_server_info(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_jellyfin_server_info(raw);
+  }
+
+  @protected
+  JellyfinVersion dco_decode_box_autoadd_jellyfin_version(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_jellyfin_version(raw);
   }
 
   @protected
@@ -1459,6 +1543,25 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  JellyfinMessage dco_decode_jellyfin_message(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return JellyfinMessage(
+      kind: dco_decode_jellyfin_message_kind(arr[0]),
+      keepAliveEverySecs: dco_decode_u_32(arr[1]),
+      seekUs: dco_decode_i_64(arr[2]),
+    );
+  }
+
+  @protected
+  JellyfinMessageKind dco_decode_jellyfin_message_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return JellyfinMessageKind.values[raw as int];
+  }
+
+  @protected
   JellyfinNamed dco_decode_jellyfin_named(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -1547,6 +1650,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  JellyfinSupport dco_decode_jellyfin_support(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return JellyfinSupport.values[raw as int];
+  }
+
+  @protected
   JellyfinVerdict dco_decode_jellyfin_verdict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -1556,6 +1665,19 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       problem: dco_decode_opt_box_autoadd_jellyfin_problem(arr[0]),
       problemStatus: dco_decode_opt_box_autoadd_u_16(arr[1]),
       read: dco_decode_bool(arr[2]),
+    );
+  }
+
+  @protected
+  JellyfinVersion dco_decode_jellyfin_version(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return JellyfinVersion(
+      major: dco_decode_i_64(arr[0]),
+      minor: dco_decode_i_64(arr[1]),
+      patch: dco_decode_i_64(arr[2]),
     );
   }
 
@@ -1766,6 +1888,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     return raw == null
         ? null
         : dco_decode_box_autoadd_jellyfin_server_info(raw);
+  }
+
+  @protected
+  JellyfinVersion? dco_decode_opt_box_autoadd_jellyfin_version(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_jellyfin_version(raw);
   }
 
   @protected
@@ -2227,6 +2355,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  JellyfinVersion sse_decode_box_autoadd_jellyfin_version(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_jellyfin_version(deserializer));
+  }
+
+  @protected
   SubsonicLogin sse_decode_box_autoadd_subsonic_login(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -2427,6 +2562,26 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  JellyfinMessage sse_decode_jellyfin_message(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_kind = sse_decode_jellyfin_message_kind(deserializer);
+    final var_keepAliveEverySecs = sse_decode_u_32(deserializer);
+    final var_seekUs = sse_decode_i_64(deserializer);
+    return JellyfinMessage(
+        kind: var_kind,
+        keepAliveEverySecs: var_keepAliveEverySecs,
+        seekUs: var_seekUs);
+  }
+
+  @protected
+  JellyfinMessageKind sse_decode_jellyfin_message_kind(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return JellyfinMessageKind.values[inner];
+  }
+
+  @protected
   JellyfinNamed sse_decode_jellyfin_named(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final var_id = sse_decode_String(deserializer);
@@ -2520,6 +2675,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  JellyfinSupport sse_decode_jellyfin_support(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return JellyfinSupport.values[inner];
+  }
+
+  @protected
   JellyfinVerdict sse_decode_jellyfin_verdict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final var_problem =
@@ -2528,6 +2690,16 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     final var_read = sse_decode_bool(deserializer);
     return JellyfinVerdict(
         problem: var_problem, problemStatus: var_problemStatus, read: var_read);
+  }
+
+  @protected
+  JellyfinVersion sse_decode_jellyfin_version(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_major = sse_decode_i_64(deserializer);
+    final var_minor = sse_decode_i_64(deserializer);
+    final var_patch = sse_decode_i_64(deserializer);
+    return JellyfinVersion(
+        major: var_major, minor: var_minor, patch: var_patch);
   }
 
   @protected
@@ -2890,6 +3062,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_jellyfin_server_info(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  JellyfinVersion? sse_decode_opt_box_autoadd_jellyfin_version(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_jellyfin_version(deserializer));
     } else {
       return null;
     }
@@ -3448,6 +3632,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_box_autoadd_jellyfin_version(
+      JellyfinVersion self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_jellyfin_version(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_subsonic_login(
       SubsonicLogin self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -3602,6 +3793,22 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_jellyfin_message(
+      JellyfinMessage self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_jellyfin_message_kind(self.kind, serializer);
+    sse_encode_u_32(self.keepAliveEverySecs, serializer);
+    sse_encode_i_64(self.seekUs, serializer);
+  }
+
+  @protected
+  void sse_encode_jellyfin_message_kind(
+      JellyfinMessageKind self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_jellyfin_named(JellyfinNamed self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.id, serializer);
@@ -3668,12 +3875,28 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_jellyfin_support(
+      JellyfinSupport self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
   void sse_encode_jellyfin_verdict(
       JellyfinVerdict self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_opt_box_autoadd_jellyfin_problem(self.problem, serializer);
     sse_encode_opt_box_autoadd_u_16(self.problemStatus, serializer);
     sse_encode_bool(self.read, serializer);
+  }
+
+  @protected
+  void sse_encode_jellyfin_version(
+      JellyfinVersion self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.major, serializer);
+    sse_encode_i_64(self.minor, serializer);
+    sse_encode_i_64(self.patch, serializer);
   }
 
   @protected
@@ -3987,6 +4210,17 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_jellyfin_server_info(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_jellyfin_version(
+      JellyfinVersion? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_jellyfin_version(self, serializer);
     }
   }
 

@@ -6,7 +6,7 @@ use flutter_rust_bridge::frb;
 
 use crate::jellyfin::listing::{Listing, Step as ListingStep};
 use crate::jellyfin::verdict::{self, Problem};
-use crate::jellyfin::{request, response};
+use crate::jellyfin::{message, request, response};
 
 /// What to read out of an answer, by the request it answers.
 pub enum JellyfinRead {
@@ -502,4 +502,102 @@ impl From<Problem> for JellyfinProblem {
             Problem::NotReachable => JellyfinProblem::NotReachable,
         }
     }
+}
+
+/// A server version (see `jellyfin::message::version`).
+pub struct JellyfinVersion {
+    pub major: i64,
+    pub minor: i64,
+    pub patch: i64,
+}
+
+/// The first `major.minor(.patch)` in `raw`, or none.
+#[frb(sync)]
+pub fn parse_jellyfin_version(raw: String) -> Option<JellyfinVersion> {
+    crate::ffi::fail_safe(
+        || {
+            message::version(&raw).map(|(major, minor, patch)| JellyfinVersion {
+                major,
+                minor,
+                patch,
+            })
+        },
+        || None,
+    )
+}
+
+/// How well Linthra expects to work with a server version.
+pub enum JellyfinSupport {
+    Supported,
+    NewerUntested,
+    Untested,
+    Unknown,
+}
+
+#[frb(sync)]
+pub fn jellyfin_server_support(version: Option<String>) -> JellyfinSupport {
+    let support = crate::ffi::fail_safe(
+        || message::support(version.as_deref()),
+        || message::Support::Unknown,
+    );
+    match support {
+        message::Support::Supported => JellyfinSupport::Supported,
+        message::Support::NewerUntested => JellyfinSupport::NewerUntested,
+        message::Support::Untested => JellyfinSupport::Untested,
+        message::Support::Unknown => JellyfinSupport::Unknown,
+    }
+}
+
+/// What a control socket message asks (see `jellyfin::message::message`).
+pub enum JellyfinMessageKind {
+    Ignored,
+    KeepAlive,
+    Play,
+    Pause,
+    PlayPause,
+    Stop,
+    Next,
+    Previous,
+    Seek,
+}
+
+pub struct JellyfinMessage {
+    pub kind: JellyfinMessageKind,
+    /// For a keep-alive: how often to answer.
+    pub keep_alive_every_secs: u32,
+    /// For a seek: where to, in microseconds.
+    pub seek_us: i64,
+}
+
+/// A control socket message. A panic reads as one to ignore.
+#[frb(sync)]
+pub fn read_jellyfin_message(raw: String) -> JellyfinMessage {
+    let read = crate::ffi::fail_safe(|| message::message(&raw), || message::Message::Ignored);
+    let mut out = JellyfinMessage {
+        kind: JellyfinMessageKind::Ignored,
+        keep_alive_every_secs: 0,
+        seek_us: 0,
+    };
+    match read {
+        message::Message::Ignored => {}
+        message::Message::KeepAlive(timeout) => {
+            out.kind = JellyfinMessageKind::KeepAlive;
+            out.keep_alive_every_secs = message::keep_alive_every_secs(timeout);
+        }
+        message::Message::Command(command) => {
+            out.kind = match command {
+                message::Command::Play => JellyfinMessageKind::Play,
+                message::Command::Pause => JellyfinMessageKind::Pause,
+                message::Command::PlayPause => JellyfinMessageKind::PlayPause,
+                message::Command::Stop => JellyfinMessageKind::Stop,
+                message::Command::Next => JellyfinMessageKind::Next,
+                message::Command::Previous => JellyfinMessageKind::Previous,
+                message::Command::Seek(us) => {
+                    out.seek_us = us;
+                    JellyfinMessageKind::Seek
+                }
+            };
+        }
+    }
+    out
 }

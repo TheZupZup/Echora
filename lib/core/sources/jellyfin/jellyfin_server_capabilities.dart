@@ -12,6 +12,8 @@
 /// coupling this hardening pass is meant to avoid.
 library;
 
+import '../../native/api/jellyfin.dart' as rust;
+
 /// A parsed Jellyfin `major.minor.patch` version.
 ///
 /// Pure and comparable so the support classification and any future "is this at
@@ -27,16 +29,8 @@ class JellyfinServerVersion implements Comparable<JellyfinServerVersion> {
   /// Parses `"10.9.11"` / `"10.9"` / `"10.9.11-rc1"`, or returns `null` when the
   /// string carries no recognizable `major.minor` version.
   static JellyfinServerVersion? tryParse(String raw) {
-    final RegExpMatch? match =
-        RegExp(r'(\d+)\.(\d+)(?:\.(\d+))?').firstMatch(raw.trim());
-    if (match == null) {
-      return null;
-    }
-    return JellyfinServerVersion(
-      int.parse(match.group(1)!),
-      int.parse(match.group(2)!),
-      int.parse(match.group(3) ?? '0'),
-    );
+    final rust.JellyfinVersion? v = rust.parseJellyfinVersion(raw: raw);
+    return v == null ? null : JellyfinServerVersion(v.major, v.minor, v.patch);
   }
 
   @override
@@ -122,18 +116,10 @@ const int kMaximumTestedJellyfinMajor = 10;
 /// [kMaximumTestedJellyfinMajor] as the forward ceiling. Diagnostic only — the
 /// result drives a calm note and the diagnostics report, never request
 /// behavior.
-JellyfinServerSupport jellyfinServerSupportFor(String? version) {
-  if (version == null || version.trim().isEmpty) {
-    return JellyfinServerSupport.unknown;
-  }
-  final JellyfinServerVersion? parsed = JellyfinServerVersion.tryParse(version);
-  if (parsed == null) {
-    return JellyfinServerSupport.unknown;
-  }
-  if (parsed.major > kMaximumTestedJellyfinMajor) {
-    return JellyfinServerSupport.newerUntested;
-  }
-  return parsed >= kMinimumTestedJellyfinVersion
-      ? JellyfinServerSupport.supported
-      : JellyfinServerSupport.untested;
-}
+JellyfinServerSupport jellyfinServerSupportFor(String? version) =>
+    switch (rust.jellyfinServerSupport(version: version)) {
+      rust.JellyfinSupport.supported => JellyfinServerSupport.supported,
+      rust.JellyfinSupport.newerUntested => JellyfinServerSupport.newerUntested,
+      rust.JellyfinSupport.untested => JellyfinServerSupport.untested,
+      rust.JellyfinSupport.unknown => JellyfinServerSupport.unknown,
+    };

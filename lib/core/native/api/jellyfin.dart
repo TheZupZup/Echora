@@ -52,6 +52,18 @@ JellyfinVerdict judgeJellyfinStream(
     LinthraBridge.instance.api.crateApiJellyfinJudgeJellyfinStream(
         status: status, contentType: contentType);
 
+/// The first `major.minor(.patch)` in `raw`, or none.
+JellyfinVersion? parseJellyfinVersion({required String raw}) =>
+    LinthraBridge.instance.api.crateApiJellyfinParseJellyfinVersion(raw: raw);
+
+JellyfinSupport jellyfinServerSupport({String? version}) =>
+    LinthraBridge.instance.api
+        .crateApiJellyfinJellyfinServerSupport(version: version);
+
+/// A control socket message. A panic reads as one to ignore.
+JellyfinMessage readJellyfinMessage({required String raw}) =>
+    LinthraBridge.instance.api.crateApiJellyfinReadJellyfinMessage(raw: raw);
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>
 abstract class JellyfinListing implements RustOpaqueInterface {
   JellyfinListingStep answered({required int status});
@@ -278,6 +290,49 @@ class JellyfinLyricLine {
           startUs == other.startUs;
 }
 
+class JellyfinMessage {
+  final JellyfinMessageKind kind;
+
+  /// For a keep-alive: how often to answer.
+  final int keepAliveEverySecs;
+
+  /// For a seek: where to, in microseconds.
+  final PlatformInt64 seekUs;
+
+  const JellyfinMessage({
+    required this.kind,
+    required this.keepAliveEverySecs,
+    required this.seekUs,
+  });
+
+  @override
+  int get hashCode =>
+      kind.hashCode ^ keepAliveEverySecs.hashCode ^ seekUs.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinMessage &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          keepAliveEverySecs == other.keepAliveEverySecs &&
+          seekUs == other.seekUs;
+}
+
+/// What a control socket message asks (see `jellyfin::message::message`).
+enum JellyfinMessageKind {
+  ignored,
+  keepAlive,
+  play,
+  pause,
+  playPause,
+  stop,
+  next,
+  previous,
+  seek,
+  ;
+}
+
 /// A playlist, or a folder of the folder browser.
 class JellyfinNamed {
   final String id;
@@ -496,6 +551,15 @@ class JellyfinServerInfo {
           operatingSystem == other.operatingSystem;
 }
 
+/// How well Linthra expects to work with a server version.
+enum JellyfinSupport {
+  supported,
+  newerUntested,
+  untested,
+  unknown,
+  ;
+}
+
 /// What a status, or a stream probe, means: `problem` when the answer can't
 /// be used, with the status behind it when that was the reason; otherwise
 /// whether there is anything to read.
@@ -521,4 +585,29 @@ class JellyfinVerdict {
           problem == other.problem &&
           problemStatus == other.problemStatus &&
           read == other.read;
+}
+
+/// A server version (see `jellyfin::message::version`).
+class JellyfinVersion {
+  final PlatformInt64 major;
+  final PlatformInt64 minor;
+  final PlatformInt64 patch;
+
+  const JellyfinVersion({
+    required this.major,
+    required this.minor,
+    required this.patch,
+  });
+
+  @override
+  int get hashCode => major.hashCode ^ minor.hashCode ^ patch.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinVersion &&
+          runtimeType == other.runtimeType &&
+          major == other.major &&
+          minor == other.minor &&
+          patch == other.patch;
 }

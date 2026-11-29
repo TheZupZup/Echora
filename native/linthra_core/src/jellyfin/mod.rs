@@ -4,6 +4,7 @@
 //! requests still go out from Dart.
 
 pub mod listing;
+pub mod message;
 pub mod request;
 pub mod response;
 pub mod verdict;

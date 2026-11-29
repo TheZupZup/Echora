@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import '../../native/api/jellyfin.dart' as rust;
 import '../../services/remote_command.dart';
 
 /// Maps a Jellyfin control-WebSocket message to a neutral [RemoteCommand], or
@@ -19,57 +22,31 @@ abstract final class JellyfinRemoteCommand {
   /// The `MessageType` that carries a playstate transport command.
   static const String playstateMessageType = 'Playstate';
 
-  /// Jellyfin records position in ticks of 100 ns, so there are 10 ticks per
-  /// microsecond (10,000,000 per second) — the same unit `PositionTicks` and
-  /// `RunTimeTicks` use elsewhere. A seek's `SeekPositionTicks` is converted to
-  /// a [Duration] through this.
-  static const int _ticksPerMicrosecond = 10;
-
   /// Translates one decoded WebSocket [message] into a neutral command, or
   /// returns `null` when it is not a transport command Linthra applies.
-  static RemoteCommand? fromMessage(Map<String, dynamic> message) {
-    final Object? type = message['MessageType'];
-    if (type is! String) return null;
-    if (type.toLowerCase() != playstateMessageType.toLowerCase()) return null;
+  static RemoteCommand? fromMessage(Map<String, dynamic> message) =>
+      commandOf(read(jsonEncode(message)));
 
-    final Object? data = message['Data'];
-    if (data is! Map<String, dynamic>) return null;
+  /// One raw WebSocket message, read by the Rust core
+  /// (native/linthra_core/src/jellyfin/message.rs): a command, a keep-alive
+  /// request, or one to ignore (not JSON, another kind, a seek to no
+  /// position).
+  static rust.JellyfinMessage read(String raw) =>
+      rust.readJellyfinMessage(raw: raw);
 
-    final Object? command = data['Command'];
-    if (command is! String) return null;
-
-    switch (command.toLowerCase()) {
-      case 'play':
-      case 'unpause':
-        return const RemotePlay();
-      case 'pause':
-        return const RemotePause();
-      case 'playpause':
-        return const RemotePlayPause();
-      case 'stop':
-        return const RemoteStop();
-      case 'nexttrack':
-        return const RemoteNext();
-      case 'previoustrack':
-        return const RemotePrevious();
-      case 'seek':
-        final Duration? position = _seekPosition(data);
-        return position == null ? null : RemoteSeek(position);
-      default:
-        // Rewind / FastForward and anything else Linthra doesn't model.
-        return null;
-    }
-  }
-
-  static Duration? _seekPosition(Map<String, dynamic> data) {
-    final Object? ticks = data['SeekPositionTicks'];
-    int? value;
-    if (ticks is int) {
-      value = ticks;
-    } else if (ticks is double) {
-      value = ticks.toInt();
-    }
-    if (value == null || value < 0) return null;
-    return Duration(microseconds: value ~/ _ticksPerMicrosecond);
-  }
+  /// The neutral command [message] carries, or `null` when it carries none.
+  static RemoteCommand? commandOf(rust.JellyfinMessage message) =>
+      switch (message.kind) {
+        rust.JellyfinMessageKind.play => const RemotePlay(),
+        rust.JellyfinMessageKind.pause => const RemotePause(),
+        rust.JellyfinMessageKind.playPause => const RemotePlayPause(),
+        rust.JellyfinMessageKind.stop => const RemoteStop(),
+        rust.JellyfinMessageKind.next => const RemoteNext(),
+        rust.JellyfinMessageKind.previous => const RemotePrevious(),
+        rust.JellyfinMessageKind.seek =>
+          RemoteSeek(Duration(microseconds: message.seekUs)),
+        rust.JellyfinMessageKind.keepAlive ||
+        rust.JellyfinMessageKind.ignored =>
+          null,
+      };
 }

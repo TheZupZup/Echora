@@ -105,6 +105,9 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinServerInfo dco_decode_box_autoadd_jellyfin_server_info(dynamic raw);
 
   @protected
+  JellyfinVersion dco_decode_box_autoadd_jellyfin_version(dynamic raw);
+
+  @protected
   SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw);
 
   @protected
@@ -162,6 +165,12 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinLyricLine dco_decode_jellyfin_lyric_line(dynamic raw);
 
   @protected
+  JellyfinMessage dco_decode_jellyfin_message(dynamic raw);
+
+  @protected
+  JellyfinMessageKind dco_decode_jellyfin_message_kind(dynamic raw);
+
+  @protected
   JellyfinNamed dco_decode_jellyfin_named(dynamic raw);
 
   @protected
@@ -184,7 +193,13 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinServerInfo dco_decode_jellyfin_server_info(dynamic raw);
 
   @protected
+  JellyfinSupport dco_decode_jellyfin_support(dynamic raw);
+
+  @protected
   JellyfinVerdict dco_decode_jellyfin_verdict(dynamic raw);
+
+  @protected
+  JellyfinVersion dco_decode_jellyfin_version(dynamic raw);
 
   @protected
   List<String> dco_decode_list_String(dynamic raw);
@@ -283,6 +298,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinServerInfo? dco_decode_opt_box_autoadd_jellyfin_server_info(
       dynamic raw);
+
+  @protected
+  JellyfinVersion? dco_decode_opt_box_autoadd_jellyfin_version(dynamic raw);
 
   @protected
   SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw);
@@ -459,6 +477,10 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  JellyfinVersion sse_decode_box_autoadd_jellyfin_version(
+      SseDeserializer deserializer);
+
+  @protected
   SubsonicLogin sse_decode_box_autoadd_subsonic_login(
       SseDeserializer deserializer);
 
@@ -522,6 +544,13 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  JellyfinMessage sse_decode_jellyfin_message(SseDeserializer deserializer);
+
+  @protected
+  JellyfinMessageKind sse_decode_jellyfin_message_kind(
+      SseDeserializer deserializer);
+
+  @protected
   JellyfinNamed sse_decode_jellyfin_named(SseDeserializer deserializer);
 
   @protected
@@ -545,7 +574,13 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  JellyfinSupport sse_decode_jellyfin_support(SseDeserializer deserializer);
+
+  @protected
   JellyfinVerdict sse_decode_jellyfin_verdict(SseDeserializer deserializer);
+
+  @protected
+  JellyfinVersion sse_decode_jellyfin_version(SseDeserializer deserializer);
 
   @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
@@ -659,6 +694,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinServerInfo? sse_decode_opt_box_autoadd_jellyfin_server_info(
+      SseDeserializer deserializer);
+
+  @protected
+  JellyfinVersion? sse_decode_opt_box_autoadd_jellyfin_version(
       SseDeserializer deserializer);
 
   @protected
@@ -851,6 +890,10 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinServerInfo self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_jellyfin_version(
+      JellyfinVersion self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_subsonic_login(
       SubsonicLogin self, SseSerializer serializer);
 
@@ -915,6 +958,14 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinLyricLine self, SseSerializer serializer);
 
   @protected
+  void sse_encode_jellyfin_message(
+      JellyfinMessage self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_message_kind(
+      JellyfinMessageKind self, SseSerializer serializer);
+
+  @protected
   void sse_encode_jellyfin_named(JellyfinNamed self, SseSerializer serializer);
 
   @protected
@@ -939,8 +990,16 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinServerInfo self, SseSerializer serializer);
 
   @protected
+  void sse_encode_jellyfin_support(
+      JellyfinSupport self, SseSerializer serializer);
+
+  @protected
   void sse_encode_jellyfin_verdict(
       JellyfinVerdict self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_version(
+      JellyfinVersion self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
@@ -1062,6 +1121,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_jellyfin_server_info(
       JellyfinServerInfo? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_jellyfin_version(
+      JellyfinVersion? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_subsonic_problem(
