@@ -9,6 +9,7 @@ pub mod http;
 pub mod jellyfin;
 pub mod lyrics;
 pub mod media;
+pub mod playlists;
 pub mod plex;
 pub mod scan;
 pub mod subsonic;
