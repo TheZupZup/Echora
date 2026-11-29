@@ -45,6 +45,7 @@ jobs:
       fail-fast: false
       matrix:
         target:
+          - audiobookshelf_response
           - cue_sheet
           - jellyfin_response
           - lyrics

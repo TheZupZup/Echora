@@ -2,6 +2,7 @@
 //! bindings live in lib/core/native/; regenerate them with
 //! `flutter_rust_bridge_codegen generate` after changing anything here.
 
+pub mod audiobookshelf;
 pub mod core;
 pub mod favorites;
 pub mod http;

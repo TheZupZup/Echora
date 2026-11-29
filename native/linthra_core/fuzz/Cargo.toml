@@ -131,3 +131,10 @@ path = "fuzz_targets/plex_response.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "audiobookshelf_response"
+path = "fuzz_targets/audiobookshelf_response.rs"
+test = false
+doc = false
+bench = false

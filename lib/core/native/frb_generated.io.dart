@@ -9,6 +9,7 @@ import 'dart:ffi' as ffi;
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
+import 'api/audiobookshelf.dart';
 import 'api/core.dart';
 import 'api/favorites.dart';
 import 'api/http.dart';
@@ -142,7 +143,40 @@ abstract class LinthraBridgeApiImplPlatform
   String dco_decode_String(dynamic raw);
 
   @protected
+  AbsAddress dco_decode_abs_address(dynamic raw);
+
+  @protected
+  AbsAuth dco_decode_abs_auth(dynamic raw);
+
+  @protected
+  AbsItem dco_decode_abs_item(dynamic raw);
+
+  @protected
+  AbsItemsPage dco_decode_abs_items_page(dynamic raw);
+
+  @protected
+  AbsLibrary dco_decode_abs_library(dynamic raw);
+
+  @protected
+  AbsPaths dco_decode_abs_paths(dynamic raw);
+
+  @protected
+  AbsRead dco_decode_abs_read(dynamic raw);
+
+  @protected
+  AbsReply dco_decode_abs_reply(dynamic raw);
+
+  @protected
+  AbsStatus dco_decode_abs_status(dynamic raw);
+
+  @protected
   bool dco_decode_bool(dynamic raw);
+
+  @protected
+  AbsAuth dco_decode_box_autoadd_abs_auth(dynamic raw);
+
+  @protected
+  AbsItemsPage dco_decode_box_autoadd_abs_items_page(dynamic raw);
 
   @protected
   bool dco_decode_box_autoadd_bool(dynamic raw);
@@ -299,6 +333,12 @@ abstract class LinthraBridgeApiImplPlatform
   List<String> dco_decode_list_String(dynamic raw);
 
   @protected
+  List<AbsItem> dco_decode_list_abs_item(dynamic raw);
+
+  @protected
+  List<AbsLibrary> dco_decode_list_abs_library(dynamic raw);
+
+  @protected
   List<bool> dco_decode_list_bool(dynamic raw);
 
   @protected
@@ -403,6 +443,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   String? dco_decode_opt_String(dynamic raw);
+
+  @protected
+  AbsAuth? dco_decode_opt_box_autoadd_abs_auth(dynamic raw);
+
+  @protected
+  AbsItemsPage? dco_decode_opt_box_autoadd_abs_items_page(dynamic raw);
 
   @protected
   bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
@@ -700,7 +746,41 @@ abstract class LinthraBridgeApiImplPlatform
   String sse_decode_String(SseDeserializer deserializer);
 
   @protected
+  AbsAddress sse_decode_abs_address(SseDeserializer deserializer);
+
+  @protected
+  AbsAuth sse_decode_abs_auth(SseDeserializer deserializer);
+
+  @protected
+  AbsItem sse_decode_abs_item(SseDeserializer deserializer);
+
+  @protected
+  AbsItemsPage sse_decode_abs_items_page(SseDeserializer deserializer);
+
+  @protected
+  AbsLibrary sse_decode_abs_library(SseDeserializer deserializer);
+
+  @protected
+  AbsPaths sse_decode_abs_paths(SseDeserializer deserializer);
+
+  @protected
+  AbsRead sse_decode_abs_read(SseDeserializer deserializer);
+
+  @protected
+  AbsReply sse_decode_abs_reply(SseDeserializer deserializer);
+
+  @protected
+  AbsStatus sse_decode_abs_status(SseDeserializer deserializer);
+
+  @protected
   bool sse_decode_bool(SseDeserializer deserializer);
+
+  @protected
+  AbsAuth sse_decode_box_autoadd_abs_auth(SseDeserializer deserializer);
+
+  @protected
+  AbsItemsPage sse_decode_box_autoadd_abs_items_page(
+      SseDeserializer deserializer);
 
   @protected
   bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
@@ -870,6 +950,12 @@ abstract class LinthraBridgeApiImplPlatform
   List<String> sse_decode_list_String(SseDeserializer deserializer);
 
   @protected
+  List<AbsItem> sse_decode_list_abs_item(SseDeserializer deserializer);
+
+  @protected
+  List<AbsLibrary> sse_decode_list_abs_library(SseDeserializer deserializer);
+
+  @protected
   List<bool> sse_decode_list_bool(SseDeserializer deserializer);
 
   @protected
@@ -994,6 +1080,13 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
+
+  @protected
+  AbsAuth? sse_decode_opt_box_autoadd_abs_auth(SseDeserializer deserializer);
+
+  @protected
+  AbsItemsPage? sse_decode_opt_box_autoadd_abs_items_page(
+      SseDeserializer deserializer);
 
   @protected
   bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
@@ -1316,7 +1409,41 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_String(String self, SseSerializer serializer);
 
   @protected
+  void sse_encode_abs_address(AbsAddress self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_abs_auth(AbsAuth self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_abs_item(AbsItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_abs_items_page(AbsItemsPage self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_abs_library(AbsLibrary self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_abs_paths(AbsPaths self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_abs_read(AbsRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_abs_reply(AbsReply self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_abs_status(AbsStatus self, SseSerializer serializer);
+
+  @protected
   void sse_encode_bool(bool self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_abs_auth(AbsAuth self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_abs_items_page(
+      AbsItemsPage self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
@@ -1498,6 +1625,13 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_abs_item(List<AbsItem> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_abs_library(
+      List<AbsLibrary> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_bool(List<bool> self, SseSerializer serializer);
 
   @protected
@@ -1632,6 +1766,14 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_abs_auth(
+      AbsAuth? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_abs_items_page(
+      AbsItemsPage? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
