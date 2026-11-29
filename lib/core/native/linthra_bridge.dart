@@ -18,6 +18,11 @@ abstract final class LinthraBridgeLoader {
   /// Whether the bridge is up, starting it on first use.
   static Future<bool> ready() => _ready ??= _start();
 
+  /// Whether the bridge is up already, so a caller that must not wait a
+  /// turn (the order of its awaits is part of its behaviour) can skip
+  /// [ensureReady].
+  static bool get isUp => _up;
+
   /// Starts the bridge on first use, and throws when it can't start.
   ///
   /// Once it is up this returns without waiting on [ready]'s future, which

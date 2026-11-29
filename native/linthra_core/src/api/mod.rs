@@ -3,6 +3,7 @@
 //! `flutter_rust_bridge_codegen generate` after changing anything here.
 
 pub mod core;
+pub mod favorites;
 pub mod http;
 pub mod jellyfin;
 pub mod lyrics;
