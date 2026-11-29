@@ -8,11 +8,13 @@ import 'audiobookshelf_api.dart';
 import 'audiobookshelf_client.dart';
 import 'audiobookshelf_endpoints.dart';
 import 'audiobookshelf_exception.dart';
+import 'audiobookshelf_reply.dart';
 
 /// The real [AudiobookshelfClient], backed by `package:http`.
 ///
-/// This is the only file in the app that constructs Audiobookshelf URLs, sets
-/// the auth header, and parses JSON for this provider. Every failure becomes
+/// This is the only file in the app that sends Audiobookshelf requests and
+/// sets the auth header; each body is read in the Rust core
+/// (`audiobookshelf_reply.dart`). Every failure becomes
 /// an [AudiobookshelfException]; the password and both tokens are never
 /// written to an exception, so a leaked error string can't expose them.
 class HttpAudiobookshelfClient implements AudiobookshelfClient {
@@ -34,8 +36,9 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
       }),
     );
     _checkStatus(response);
-    final AudiobookshelfServerStatus? status =
-        AudiobookshelfServerStatus.fromJson(_decodeObject(response));
+    final AudiobookshelfServerStatus? status = serverStatusOf(
+      await readAudiobookshelfAnswer(response.bodyBytes, AbsRead.status),
+    );
     if (status == null) {
       throw AudiobookshelfException.notAudiobookshelf();
     }
@@ -70,8 +73,9 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
       ),
     );
     _checkStatus(response);
-    final AudiobookshelfAuthResult? result =
-        AudiobookshelfAuthResult.fromJson(_decodeObject(response));
+    final AudiobookshelfAuthResult? result = authResultOf(
+      await readAudiobookshelfAnswer(response.bodyBytes, AbsRead.auth),
+    );
     if (result == null) {
       throw AudiobookshelfException.notAudiobookshelf();
     }
@@ -98,8 +102,9 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
     );
     _checkStatus(response);
     // The answer has the login response's shape.
-    final AudiobookshelfAuthResult? result =
-        AudiobookshelfAuthResult.fromJson(_decodeObject(response));
+    final AudiobookshelfAuthResult? result = authResultOf(
+      await readAudiobookshelfAnswer(response.bodyBytes, AbsRead.auth),
+    );
     if (result == null) {
       throw AudiobookshelfException.unsupportedResponse();
     }
@@ -118,24 +123,11 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
       }),
     );
     _checkStatus(response);
-    final Map<String, dynamic> json = _decodeObject(response);
-    final Object? rawLibraries = json['libraries'];
-    if (rawLibraries is! List) {
-      // A valid but empty account, or a shape we don't recognize — treat as
-      // no libraries rather than an error.
-      return const <AudiobookshelfLibraryDto>[];
-    }
-    final List<AudiobookshelfLibraryDto> libraries =
-        <AudiobookshelfLibraryDto>[];
-    for (final Object? entry in rawLibraries) {
-      if (entry is! Map<String, dynamic>) continue;
-      final AudiobookshelfLibraryDto? library =
-          AudiobookshelfLibraryDto.fromJson(entry);
-      // A single malformed entry is skipped, never thrown — one bad library
-      // record can't fail the whole listing.
-      if (library != null) libraries.add(library);
-    }
-    return libraries;
+    // A missing or unrecognised list reads as no libraries, and a single
+    // malformed entry is skipped, never thrown.
+    return librariesOf(
+      await readAudiobookshelfAnswer(response.bodyBytes, AbsRead.libraries),
+    );
   }
 
   @override
@@ -158,9 +150,12 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
       }),
     );
     _checkStatus(response);
-    return AudiobookshelfLibraryItemsPage.fromJson(
-      _decodeObject(response),
-      requestedPage: page,
+    return itemsPageOf(
+      await readAudiobookshelfAnswer(
+        response.bodyBytes,
+        AbsRead.items,
+        requestedPage: page,
+      ),
     );
   }
 
@@ -180,47 +175,13 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
     }
   }
 
-  /// Maps an HTTP status to an [AudiobookshelfException]. 2xx passes;
-  /// everything else throws before the body is parsed, so error handling
-  /// never depends on response content (and never echoes it).
+  /// Maps an HTTP status to an [AudiobookshelfException], as the Rust core
+  /// judges it. 2xx passes; everything else throws before the body is read,
+  /// so error handling never depends on response content (and never echoes
+  /// it).
   void _checkStatus(http.Response response) {
-    final int code = response.statusCode;
-    if (code >= 200 && code < 300) {
-      return;
-    }
-    if (code == 401 || code == 403) {
-      throw AudiobookshelfException.unauthorized(statusCode: code);
-    }
-    if (code >= 500) {
-      throw AudiobookshelfException.serverError(code);
-    }
-    if (code == 408 || code == 429) {
-      // A request timeout or a rate-limit (often a Cloudflare/reverse-proxy
-      // 429) is transient, not a wrong address.
-      throw AudiobookshelfException.serverError(code);
-    }
-    // Other 4xx (wrong path, Cloudflare 4xx, …) usually mean the address
-    // isn't really an Audiobookshelf API root.
-    throw AudiobookshelfException.notAudiobookshelf();
-  }
-
-  /// Decodes a JSON object body, or throws
-  /// [AudiobookshelfErrorKind.notAudiobookshelf] when the body isn't JSON
-  /// (e.g. a Cloudflare/HTML error page) or isn't an object.
-  Map<String, dynamic> _decodeObject(http.Response response) {
-    Object? decoded;
-    try {
-      // Decode the raw bytes as UTF-8 rather than using `response.body`,
-      // which falls back to latin1 when the server omits a charset and would
-      // mangle non-ASCII titles and author names.
-      final String text = utf8.decode(response.bodyBytes, allowMalformed: true);
-      decoded = jsonDecode(text);
-    } on FormatException {
-      throw AudiobookshelfException.notAudiobookshelf();
-    }
-    if (decoded is Map<String, dynamic>) {
-      return decoded;
-    }
-    throw AudiobookshelfException.notAudiobookshelf();
+    final AudiobookshelfException? problem =
+        audiobookshelfStatusProblem(response.statusCode);
+    if (problem != null) throw problem;
   }
 }

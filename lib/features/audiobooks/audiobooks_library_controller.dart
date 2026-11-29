@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/audiobookshelf_session.dart';
+import '../../core/native/api/audiobookshelf.dart' as rust;
 import '../../core/sources/audiobookshelf/audiobookshelf_api.dart';
 import '../../core/sources/audiobookshelf/audiobookshelf_exception.dart';
 import '../settings/audiobookshelf/audiobookshelf_settings_controller.dart';
@@ -285,7 +286,11 @@ class AudiobooksLibraryController extends Notifier<AudiobooksLibraryState> {
   /// page whose records were all skipped still counts as read, so the books
   /// after it stay reachable.
   bool _hasMore(AudiobookshelfLibraryItemsPage page) =>
-      page.rawCount > 0 && _rawRead < page.total;
+      rust.audiobookshelfHasMore(
+        rawCount: page.rawCount,
+        rawRead: _rawRead,
+        total: page.total,
+      );
 
   /// Starts a new generation of requests for the current sign-in: whatever
   /// was in flight for the previous one no longer owns the screen.

@@ -15,6 +15,7 @@ unreadable, so every one found is a bug to fix, with a regression test.
 | `tags_id3v2` | an ID3v2 body (first two bytes: version, flags) |
 | `tags_vorbis_comments` | a Vorbis comment block |
 | `tags_picture` | a FLAC picture block |
+| `audiobookshelf_response` | an Audiobookshelf server's answer, read as every kind of answer, and as a library id a URL is built from |
 | `cue_sheet` | a sheet's bytes, decoded and parsed |
 | `jellyfin_response` | a Jellyfin server's answer, read as every kind of answer, and as a control socket message and a version |
 | `plex_response` | a Plex server's or plex.tv's answer, read as every kind of answer and as a lyric stream, and as text the URLs and the token redaction are built from |

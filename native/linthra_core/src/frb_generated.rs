@@ -40,7 +40,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 2145661152;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1549923036;
 
 // Section: executor
 
@@ -941,6 +941,142 @@ fn wire__crate__api__subsonic__SubsonicWalk_start_impl(
                 let output_ok = Result::<_, ()>::Ok(crate::api::subsonic::SubsonicWalk::start(
                     &mut *api_that_guard,
                 ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__audiobookshelf__audiobookshelf_has_more_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "audiobookshelf_has_more",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_raw_count = <i64>::sse_decode(&mut deserializer);
+            let api_raw_read = <i64>::sse_decode(&mut deserializer);
+            let api_total = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::audiobookshelf::audiobookshelf_has_more(
+                        api_raw_count,
+                        api_raw_read,
+                        api_total,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__audiobookshelf__audiobookshelf_library_items_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "audiobookshelf_library_items",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_library_id = <String>::sse_decode(&mut deserializer);
+            let api_limit = <i64>::sse_decode(&mut deserializer);
+            let api_page = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::audiobookshelf::audiobookshelf_library_items(
+                        api_library_id,
+                        api_limit,
+                        api_page,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__audiobookshelf__audiobookshelf_paths_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "audiobookshelf_paths",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::audiobookshelf::audiobookshelf_paths())?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__audiobookshelf__audiobookshelf_status_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "audiobookshelf_status",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_code = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::audiobookshelf::audiobookshelf_status(api_code),
+                )?;
                 Ok(output_ok)
             })())
         },
@@ -1876,6 +2012,43 @@ fn wire__crate__api__plex__plex_with_token_impl(
         },
     )
 }
+fn wire__crate__api__audiobookshelf__read_audiobookshelf_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_audiobookshelf",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_what = <crate::api::audiobookshelf::AbsRead>::sse_decode(&mut deserializer);
+            let api_requested_page = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::audiobookshelf::read_audiobookshelf(
+                        api_body,
+                        api_what,
+                        api_requested_page,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__scan__read_file_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2470,6 +2643,156 @@ impl SseDecode for String {
     }
 }
 
+impl SseDecode for crate::api::audiobookshelf::AbsAddress {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_path = <String>::sse_decode(deserializer);
+        let mut var_query = <String>::sse_decode(deserializer);
+        return crate::api::audiobookshelf::AbsAddress {
+            path: var_path,
+            query: var_query,
+        };
+    }
+}
+
+impl SseDecode for crate::api::audiobookshelf::AbsAuth {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_userId = <String>::sse_decode(deserializer);
+        let mut var_accessToken = <String>::sse_decode(deserializer);
+        let mut var_refreshToken = <Option<String>>::sse_decode(deserializer);
+        let mut var_userName = <Option<String>>::sse_decode(deserializer);
+        let mut var_defaultLibraryId = <Option<String>>::sse_decode(deserializer);
+        return crate::api::audiobookshelf::AbsAuth {
+            user_id: var_userId,
+            access_token: var_accessToken,
+            refresh_token: var_refreshToken,
+            user_name: var_userName,
+            default_library_id: var_defaultLibraryId,
+        };
+    }
+}
+
+impl SseDecode for crate::api::audiobookshelf::AbsItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_title = <String>::sse_decode(deserializer);
+        let mut var_subtitle = <Option<String>>::sse_decode(deserializer);
+        let mut var_authorName = <Option<String>>::sse_decode(deserializer);
+        let mut var_narratorName = <Option<String>>::sse_decode(deserializer);
+        let mut var_seriesName = <Option<String>>::sse_decode(deserializer);
+        let mut var_durationMicros = <Option<i64>>::sse_decode(deserializer);
+        return crate::api::audiobookshelf::AbsItem {
+            id: var_id,
+            title: var_title,
+            subtitle: var_subtitle,
+            author_name: var_authorName,
+            narrator_name: var_narratorName,
+            series_name: var_seriesName,
+            duration_micros: var_durationMicros,
+        };
+    }
+}
+
+impl SseDecode for crate::api::audiobookshelf::AbsItemsPage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_items = <Vec<crate::api::audiobookshelf::AbsItem>>::sse_decode(deserializer);
+        let mut var_rawCount = <i64>::sse_decode(deserializer);
+        let mut var_total = <i64>::sse_decode(deserializer);
+        let mut var_page = <i64>::sse_decode(deserializer);
+        return crate::api::audiobookshelf::AbsItemsPage {
+            items: var_items,
+            raw_count: var_rawCount,
+            total: var_total,
+            page: var_page,
+        };
+    }
+}
+
+impl SseDecode for crate::api::audiobookshelf::AbsLibrary {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_mediaType = <Option<String>>::sse_decode(deserializer);
+        return crate::api::audiobookshelf::AbsLibrary {
+            id: var_id,
+            name: var_name,
+            media_type: var_mediaType,
+        };
+    }
+}
+
+impl SseDecode for crate::api::audiobookshelf::AbsPaths {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_status = <String>::sse_decode(deserializer);
+        let mut var_login = <String>::sse_decode(deserializer);
+        let mut var_refresh = <String>::sse_decode(deserializer);
+        let mut var_libraries = <String>::sse_decode(deserializer);
+        return crate::api::audiobookshelf::AbsPaths {
+            status: var_status,
+            login: var_login,
+            refresh: var_refresh,
+            libraries: var_libraries,
+        };
+    }
+}
+
+impl SseDecode for crate::api::audiobookshelf::AbsRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::audiobookshelf::AbsRead::Status,
+            1 => crate::api::audiobookshelf::AbsRead::Auth,
+            2 => crate::api::audiobookshelf::AbsRead::Libraries,
+            3 => crate::api::audiobookshelf::AbsRead::Items,
+            _ => unreachable!("Invalid variant for AbsRead: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::audiobookshelf::AbsReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_isObject = <bool>::sse_decode(deserializer);
+        let mut var_isStatus = <bool>::sse_decode(deserializer);
+        let mut var_serverVersion = <Option<String>>::sse_decode(deserializer);
+        let mut var_isInitialized = <Option<bool>>::sse_decode(deserializer);
+        let mut var_auth = <Option<crate::api::audiobookshelf::AbsAuth>>::sse_decode(deserializer);
+        let mut var_libraries =
+            <Vec<crate::api::audiobookshelf::AbsLibrary>>::sse_decode(deserializer);
+        let mut var_page =
+            <Option<crate::api::audiobookshelf::AbsItemsPage>>::sse_decode(deserializer);
+        return crate::api::audiobookshelf::AbsReply {
+            is_object: var_isObject,
+            is_status: var_isStatus,
+            server_version: var_serverVersion,
+            is_initialized: var_isInitialized,
+            auth: var_auth,
+            libraries: var_libraries,
+            page: var_page,
+        };
+    }
+}
+
+impl SseDecode for crate::api::audiobookshelf::AbsStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::audiobookshelf::AbsStatus::Ok,
+            1 => crate::api::audiobookshelf::AbsStatus::Unauthorized,
+            2 => crate::api::audiobookshelf::AbsStatus::ServerError,
+            3 => crate::api::audiobookshelf::AbsStatus::NotAudiobookshelf,
+            _ => unreachable!("Invalid variant for AbsStatus: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for bool {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2900,6 +3223,34 @@ impl SseDecode for Vec<String> {
     }
 }
 
+impl SseDecode for Vec<crate::api::audiobookshelf::AbsItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::audiobookshelf::AbsItem>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::audiobookshelf::AbsLibrary> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::audiobookshelf::AbsLibrary>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<bool> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -3275,6 +3626,32 @@ impl SseDecode for Option<String> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<String>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::audiobookshelf::AbsAuth> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::audiobookshelf::AbsAuth>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::audiobookshelf::AbsItemsPage> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::audiobookshelf::AbsItemsPage>::sse_decode(
+                deserializer,
+            ));
         } else {
             return None;
         }
@@ -4265,20 +4642,20 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        20 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
-        21 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
-        22 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
-        47 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
-        52 => wire__crate__api__plex__read_plex_container_in_background_impl(
+        24 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
+        25 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
+        26 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
+        27 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
+        52 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__plex__read_plex_container_in_background_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        55 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
-        56 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
+        60 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -4320,37 +4697,58 @@ fn pde_ffi_dispatcher_sync_impl(
         17 => wire__crate__api__subsonic__SubsonicWalk_page_read_impl(ptr, rust_vec_len, data_len),
         18 => wire__crate__api__subsonic__SubsonicWalk_pinged_impl(ptr, rust_vec_len, data_len),
         19 => wire__crate__api__subsonic__SubsonicWalk_start_impl(ptr, rust_vec_len, data_len),
-        24 => wire__crate__api__media__is_media_document_impl(ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__jellyfin__jellyfin_auth_header_impl(ptr, rust_vec_len, data_len),
-        26 => wire__crate__api__jellyfin__jellyfin_server_support_impl(ptr, rust_vec_len, data_len),
-        27 => wire__crate__api__jellyfin__jellyfin_url_impl(ptr, rust_vec_len, data_len),
-        28 => wire__crate__api__jellyfin__judge_jellyfin_status_impl(ptr, rust_vec_len, data_len),
-        29 => wire__crate__api__jellyfin__judge_jellyfin_stream_impl(ptr, rust_vec_len, data_len),
-        30 => wire__crate__api__subsonic__judge_subsonic_stream_impl(ptr, rust_vec_len, data_len),
-        31 => wire__crate__api__jellyfin__parse_jellyfin_version_impl(ptr, rust_vec_len, data_len),
-        32 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
-        33 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
-        34 => wire__crate__api__plex__plex_connection_order_impl(ptr, rust_vec_len, data_len),
-        35 => wire__crate__api__plex__plex_cover_art_impl(ptr, rust_vec_len, data_len),
-        36 => wire__crate__api__plex__plex_download_query_impl(ptr, rust_vec_len, data_len),
-        37 => wire__crate__api__plex__plex_metadata_path_impl(ptr, rust_vec_len, data_len),
-        38 => wire__crate__api__plex__plex_provides_server_impl(ptr, rust_vec_len, data_len),
-        39 => wire__crate__api__plex__plex_redact_token_impl(ptr, rust_vec_len, data_len),
-        40 => wire__crate__api__plex__plex_section_items_impl(ptr, rust_vec_len, data_len),
-        41 => wire__crate__api__plex__plex_server_order_impl(ptr, rust_vec_len, data_len),
-        42 => wire__crate__api__plex__plex_status_impl(ptr, rust_vec_len, data_len),
-        43 => wire__crate__api__plex__plex_timeline_query_impl(ptr, rust_vec_len, data_len),
-        44 => wire__crate__api__plex__plex_tv_auth_app_impl(ptr, rust_vec_len, data_len),
-        45 => wire__crate__api__plex__plex_tv_switch_user_impl(ptr, rust_vec_len, data_len),
-        46 => wire__crate__api__plex__plex_with_token_impl(ptr, rust_vec_len, data_len),
-        48 => wire__crate__api__jellyfin__read_jellyfin_impl(ptr, rust_vec_len, data_len),
-        49 => wire__crate__api__jellyfin__read_jellyfin_message_impl(ptr, rust_vec_len, data_len),
-        50 => wire__crate__api__plex__read_plex_impl(ptr, rust_vec_len, data_len),
-        51 => wire__crate__api__plex__read_plex_container_impl(ptr, rust_vec_len, data_len),
-        53 => wire__crate__api__plex__read_plex_lyrics_impl(ptr, rust_vec_len, data_len),
-        54 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
-        57 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
-        58 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
+        20 => wire__crate__api__audiobookshelf__audiobookshelf_has_more_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        21 => wire__crate__api__audiobookshelf__audiobookshelf_library_items_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        22 => {
+            wire__crate__api__audiobookshelf__audiobookshelf_paths_impl(ptr, rust_vec_len, data_len)
+        }
+        23 => wire__crate__api__audiobookshelf__audiobookshelf_status_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        28 => wire__crate__api__media__is_media_document_impl(ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__jellyfin__jellyfin_auth_header_impl(ptr, rust_vec_len, data_len),
+        30 => wire__crate__api__jellyfin__jellyfin_server_support_impl(ptr, rust_vec_len, data_len),
+        31 => wire__crate__api__jellyfin__jellyfin_url_impl(ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__jellyfin__judge_jellyfin_status_impl(ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__jellyfin__judge_jellyfin_stream_impl(ptr, rust_vec_len, data_len),
+        34 => wire__crate__api__subsonic__judge_subsonic_stream_impl(ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__jellyfin__parse_jellyfin_version_impl(ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__plex__plex_connection_order_impl(ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__plex__plex_cover_art_impl(ptr, rust_vec_len, data_len),
+        40 => wire__crate__api__plex__plex_download_query_impl(ptr, rust_vec_len, data_len),
+        41 => wire__crate__api__plex__plex_metadata_path_impl(ptr, rust_vec_len, data_len),
+        42 => wire__crate__api__plex__plex_provides_server_impl(ptr, rust_vec_len, data_len),
+        43 => wire__crate__api__plex__plex_redact_token_impl(ptr, rust_vec_len, data_len),
+        44 => wire__crate__api__plex__plex_section_items_impl(ptr, rust_vec_len, data_len),
+        45 => wire__crate__api__plex__plex_server_order_impl(ptr, rust_vec_len, data_len),
+        46 => wire__crate__api__plex__plex_status_impl(ptr, rust_vec_len, data_len),
+        47 => wire__crate__api__plex__plex_timeline_query_impl(ptr, rust_vec_len, data_len),
+        48 => wire__crate__api__plex__plex_tv_auth_app_impl(ptr, rust_vec_len, data_len),
+        49 => wire__crate__api__plex__plex_tv_switch_user_impl(ptr, rust_vec_len, data_len),
+        50 => wire__crate__api__plex__plex_with_token_impl(ptr, rust_vec_len, data_len),
+        51 => {
+            wire__crate__api__audiobookshelf__read_audiobookshelf_impl(ptr, rust_vec_len, data_len)
+        }
+        53 => wire__crate__api__jellyfin__read_jellyfin_impl(ptr, rust_vec_len, data_len),
+        54 => wire__crate__api__jellyfin__read_jellyfin_message_impl(ptr, rust_vec_len, data_len),
+        55 => wire__crate__api__plex__read_plex_impl(ptr, rust_vec_len, data_len),
+        56 => wire__crate__api__plex__read_plex_container_impl(ptr, rust_vec_len, data_len),
+        58 => wire__crate__api__plex__read_plex_lyrics_impl(ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
+        62 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
+        63 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -4417,6 +4815,217 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<SubsonicWalk>> for SubsonicWal
     }
 }
 
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::audiobookshelf::AbsAddress {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.path.into_into_dart().into_dart(),
+            self.query.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::audiobookshelf::AbsAddress
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::audiobookshelf::AbsAddress>
+    for crate::api::audiobookshelf::AbsAddress
+{
+    fn into_into_dart(self) -> crate::api::audiobookshelf::AbsAddress {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::audiobookshelf::AbsAuth {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.user_id.into_into_dart().into_dart(),
+            self.access_token.into_into_dart().into_dart(),
+            self.refresh_token.into_into_dart().into_dart(),
+            self.user_name.into_into_dart().into_dart(),
+            self.default_library_id.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::audiobookshelf::AbsAuth
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::audiobookshelf::AbsAuth>
+    for crate::api::audiobookshelf::AbsAuth
+{
+    fn into_into_dart(self) -> crate::api::audiobookshelf::AbsAuth {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::audiobookshelf::AbsItem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.title.into_into_dart().into_dart(),
+            self.subtitle.into_into_dart().into_dart(),
+            self.author_name.into_into_dart().into_dart(),
+            self.narrator_name.into_into_dart().into_dart(),
+            self.series_name.into_into_dart().into_dart(),
+            self.duration_micros.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::audiobookshelf::AbsItem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::audiobookshelf::AbsItem>
+    for crate::api::audiobookshelf::AbsItem
+{
+    fn into_into_dart(self) -> crate::api::audiobookshelf::AbsItem {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::audiobookshelf::AbsItemsPage {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.items.into_into_dart().into_dart(),
+            self.raw_count.into_into_dart().into_dart(),
+            self.total.into_into_dart().into_dart(),
+            self.page.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::audiobookshelf::AbsItemsPage
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::audiobookshelf::AbsItemsPage>
+    for crate::api::audiobookshelf::AbsItemsPage
+{
+    fn into_into_dart(self) -> crate::api::audiobookshelf::AbsItemsPage {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::audiobookshelf::AbsLibrary {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.name.into_into_dart().into_dart(),
+            self.media_type.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::audiobookshelf::AbsLibrary
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::audiobookshelf::AbsLibrary>
+    for crate::api::audiobookshelf::AbsLibrary
+{
+    fn into_into_dart(self) -> crate::api::audiobookshelf::AbsLibrary {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::audiobookshelf::AbsPaths {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.status.into_into_dart().into_dart(),
+            self.login.into_into_dart().into_dart(),
+            self.refresh.into_into_dart().into_dart(),
+            self.libraries.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::audiobookshelf::AbsPaths
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::audiobookshelf::AbsPaths>
+    for crate::api::audiobookshelf::AbsPaths
+{
+    fn into_into_dart(self) -> crate::api::audiobookshelf::AbsPaths {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::audiobookshelf::AbsRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Status => 0.into_dart(),
+            Self::Auth => 1.into_dart(),
+            Self::Libraries => 2.into_dart(),
+            Self::Items => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::audiobookshelf::AbsRead
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::audiobookshelf::AbsRead>
+    for crate::api::audiobookshelf::AbsRead
+{
+    fn into_into_dart(self) -> crate::api::audiobookshelf::AbsRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::audiobookshelf::AbsReply {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.is_object.into_into_dart().into_dart(),
+            self.is_status.into_into_dart().into_dart(),
+            self.server_version.into_into_dart().into_dart(),
+            self.is_initialized.into_into_dart().into_dart(),
+            self.auth.into_into_dart().into_dart(),
+            self.libraries.into_into_dart().into_dart(),
+            self.page.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::audiobookshelf::AbsReply
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::audiobookshelf::AbsReply>
+    for crate::api::audiobookshelf::AbsReply
+{
+    fn into_into_dart(self) -> crate::api::audiobookshelf::AbsReply {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::audiobookshelf::AbsStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Ok => 0.into_dart(),
+            Self::Unauthorized => 1.into_dart(),
+            Self::ServerError => 2.into_dart(),
+            Self::NotAudiobookshelf => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::audiobookshelf::AbsStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::audiobookshelf::AbsStatus>
+    for crate::api::audiobookshelf::AbsStatus
+{
+    fn into_into_dart(self) -> crate::api::audiobookshelf::AbsStatus {
+        self
+    }
+}
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::scan::FileStamp {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
@@ -5950,6 +6559,116 @@ impl SseEncode for String {
     }
 }
 
+impl SseEncode for crate::api::audiobookshelf::AbsAddress {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.path, serializer);
+        <String>::sse_encode(self.query, serializer);
+    }
+}
+
+impl SseEncode for crate::api::audiobookshelf::AbsAuth {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.user_id, serializer);
+        <String>::sse_encode(self.access_token, serializer);
+        <Option<String>>::sse_encode(self.refresh_token, serializer);
+        <Option<String>>::sse_encode(self.user_name, serializer);
+        <Option<String>>::sse_encode(self.default_library_id, serializer);
+    }
+}
+
+impl SseEncode for crate::api::audiobookshelf::AbsItem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.title, serializer);
+        <Option<String>>::sse_encode(self.subtitle, serializer);
+        <Option<String>>::sse_encode(self.author_name, serializer);
+        <Option<String>>::sse_encode(self.narrator_name, serializer);
+        <Option<String>>::sse_encode(self.series_name, serializer);
+        <Option<i64>>::sse_encode(self.duration_micros, serializer);
+    }
+}
+
+impl SseEncode for crate::api::audiobookshelf::AbsItemsPage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::audiobookshelf::AbsItem>>::sse_encode(self.items, serializer);
+        <i64>::sse_encode(self.raw_count, serializer);
+        <i64>::sse_encode(self.total, serializer);
+        <i64>::sse_encode(self.page, serializer);
+    }
+}
+
+impl SseEncode for crate::api::audiobookshelf::AbsLibrary {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.name, serializer);
+        <Option<String>>::sse_encode(self.media_type, serializer);
+    }
+}
+
+impl SseEncode for crate::api::audiobookshelf::AbsPaths {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.status, serializer);
+        <String>::sse_encode(self.login, serializer);
+        <String>::sse_encode(self.refresh, serializer);
+        <String>::sse_encode(self.libraries, serializer);
+    }
+}
+
+impl SseEncode for crate::api::audiobookshelf::AbsRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::audiobookshelf::AbsRead::Status => 0,
+                crate::api::audiobookshelf::AbsRead::Auth => 1,
+                crate::api::audiobookshelf::AbsRead::Libraries => 2,
+                crate::api::audiobookshelf::AbsRead::Items => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::audiobookshelf::AbsReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_object, serializer);
+        <bool>::sse_encode(self.is_status, serializer);
+        <Option<String>>::sse_encode(self.server_version, serializer);
+        <Option<bool>>::sse_encode(self.is_initialized, serializer);
+        <Option<crate::api::audiobookshelf::AbsAuth>>::sse_encode(self.auth, serializer);
+        <Vec<crate::api::audiobookshelf::AbsLibrary>>::sse_encode(self.libraries, serializer);
+        <Option<crate::api::audiobookshelf::AbsItemsPage>>::sse_encode(self.page, serializer);
+    }
+}
+
+impl SseEncode for crate::api::audiobookshelf::AbsStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::audiobookshelf::AbsStatus::Ok => 0,
+                crate::api::audiobookshelf::AbsStatus::Unauthorized => 1,
+                crate::api::audiobookshelf::AbsStatus::ServerError => 2,
+                crate::api::audiobookshelf::AbsStatus::NotAudiobookshelf => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for bool {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -6299,6 +7018,26 @@ impl SseEncode for Vec<String> {
     }
 }
 
+impl SseEncode for Vec<crate::api::audiobookshelf::AbsItem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::audiobookshelf::AbsItem>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::audiobookshelf::AbsLibrary> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::audiobookshelf::AbsLibrary>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<bool> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -6584,6 +7323,26 @@ impl SseEncode for Option<String> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <String>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::audiobookshelf::AbsAuth> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::audiobookshelf::AbsAuth>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::audiobookshelf::AbsItemsPage> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::audiobookshelf::AbsItemsPage>::sse_encode(value, serializer);
         }
     }
 }
