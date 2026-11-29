@@ -49,6 +49,7 @@ jobs:
           - cue_sheet
           - jellyfin_response
           - lyrics
+          - offline_file_names
           - plex_response
           - subsonic_response
           - tags_aiff

@@ -39,33 +39,6 @@ class _InstantDownloader implements RemoteTrackDownloader {
       const RemoteTrackData(bytes: <int>[1, 2, 3, 4], fileExtension: 'mp3');
 }
 
-/// An open file whose flush fails, the way it does once the disk is full.
-class _FailingFlush implements RandomAccessFile {
-  _FailingFlush(this._inner);
-
-  final RandomAccessFile _inner;
-
-  @override
-  Future<RandomAccessFile> writeFrom(
-    List<int> buffer, [
-    int start = 0,
-    int? end,
-  ]) async {
-    await _inner.writeFrom(buffer, start, end);
-    return this;
-  }
-
-  @override
-  Future<RandomAccessFile> flush() async =>
-      throw const FileSystemException('No space left on device');
-
-  @override
-  Future<void> close() => _inner.close();
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
 void main() {
   test('the evicted copy has no record left once the publish fails', () async {
     final Directory dir =
@@ -91,8 +64,7 @@ void main() {
       store: records,
       files: FileSystemOfflineFileStore(
         directory: () async => dir,
-        openDraft: (File temp) async =>
-            _FailingFlush(await temp.open(mode: FileMode.writeOnly)),
+        faults: const OfflineFaults(shortWrites: false, failFlush: true),
       ),
       downloader: _InstantDownloader(),
       connectivity: _Wifi(),

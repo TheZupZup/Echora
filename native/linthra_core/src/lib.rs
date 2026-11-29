@@ -38,6 +38,7 @@ pub mod lyrics;
 mod lyrics_cases_test;
 pub mod media;
 mod normalize;
+pub mod offline_files;
 pub mod optical;
 pub mod ordered;
 pub mod paging;
