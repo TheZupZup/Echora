@@ -114,7 +114,8 @@ Future<List<String>> runFavoritesCase(int seed) async {
   final _Server jf = _Server('jellyfin:', trace, held);
   final List<_Server> servers = <_Server>[sub, jf];
   for (final _Server s in servers) {
-    for (final String u in _uris.where((String u) => u.startsWith(s.uriScheme))) {
+    for (final String u
+        in _uris.where((String u) => u.startsWith(s.uriScheme))) {
       if (r.nextBool()) s.starred.add(u);
     }
   }
@@ -166,9 +167,12 @@ Future<List<String>> runFavoritesCase(int seed) async {
           return null;
         });
       case 3:
-        final String? scheme = pick(<String?>[null, null, 'subsonic:', 'jellyfin:', 'plex:']);
-        fire('refresh $scheme',
-            () async => _result(await repo.refreshFromRemote(providerScheme: scheme)));
+        final String? scheme =
+            pick(<String?>[null, null, 'subsonic:', 'jellyfin:', 'plex:']);
+        fire(
+            'refresh $scheme',
+            () async =>
+                _result(await repo.refreshFromRemote(providerScheme: scheme)));
       case 4:
         final String? scheme = pick(<String?>[null, 'subsonic:', 'jellyfin:']);
         fire('clear $scheme', () async {
