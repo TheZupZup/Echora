@@ -25,6 +25,7 @@
 
 // Section: imports
 
+use crate::api::jellyfin::*;
 use crate::api::subsonic::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
 use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
@@ -38,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1362218445;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -831989589;
 
 // Section: executor
 
@@ -46,6 +47,248 @@ flutter_rust_bridge::frb_generated_default_handler!();
 
 // Section: wire_funcs
 
+fn wire__crate__api__jellyfin__JellyfinListing_answered_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "JellyfinListing_answered",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>,
+            >>::sse_decode(&mut deserializer);
+            let api_status = <u16>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::jellyfin::JellyfinListing::answered(
+                        &mut *api_that_guard,
+                        api_status,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__JellyfinListing_new_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "JellyfinListing_new",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_page_size = <u32>::sse_decode(&mut deserializer);
+            let api_max_pages = <u32>::sse_decode(&mut deserializer);
+            let api_max_attempts = <u32>::sse_decode(&mut deserializer);
+            let api_backoff_ms = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::jellyfin::JellyfinListing::new(
+                    api_page_size,
+                    api_max_pages,
+                    api_max_attempts,
+                    api_backoff_ms,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__JellyfinListing_page_read_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "JellyfinListing_page_read",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>,
+            >>::sse_decode(&mut deserializer);
+            let api_listed = <bool>::sse_decode(&mut deserializer);
+            let api_received = <u32>::sse_decode(&mut deserializer);
+            let api_total = <Option<i64>>::sse_decode(&mut deserializer);
+            let api_ids = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::jellyfin::JellyfinListing::page_read(
+                        &mut *api_that_guard,
+                        api_listed,
+                        api_received,
+                        api_total,
+                        api_ids,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__JellyfinListing_start_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "JellyfinListing_start",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(crate::api::jellyfin::JellyfinListing::start(
+                    &mut *api_that_guard,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__JellyfinListing_transport_failed_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "JellyfinListing_transport_failed",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::jellyfin::JellyfinListing::transport_failed(&mut *api_that_guard),
+                )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__subsonic__SubsonicWalk_album_read_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -583,6 +826,182 @@ fn wire__crate__api__media__is_media_document_impl(
         },
     )
 }
+fn wire__crate__api__jellyfin__jellyfin_auth_header_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "jellyfin_auth_header",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_client = <String>::sse_decode(&mut deserializer);
+            let api_version = <String>::sse_decode(&mut deserializer);
+            let api_device_id = <String>::sse_decode(&mut deserializer);
+            let api_token = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::jellyfin::jellyfin_auth_header(
+                    api_client,
+                    api_version,
+                    api_device_id,
+                    api_token,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__jellyfin_server_support_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "jellyfin_server_support",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_version = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::jellyfin::jellyfin_server_support(api_version),
+                )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__jellyfin_url_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "jellyfin_url",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_base_url = <String>::sse_decode(&mut deserializer);
+            let api_segments = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_params =
+                <Vec<crate::api::jellyfin::JellyfinParam>>::sse_decode(&mut deserializer);
+            let api_websocket = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::jellyfin::jellyfin_url(
+                    api_base_url,
+                    api_segments,
+                    api_params,
+                    api_websocket,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__judge_jellyfin_status_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "judge_jellyfin_status",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_call = <crate::api::jellyfin::JellyfinCall>::sse_decode(&mut deserializer);
+            let api_status = <u16>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::jellyfin::judge_jellyfin_status(
+                    api_call, api_status,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__judge_jellyfin_stream_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "judge_jellyfin_stream",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_status = <u16>::sse_decode(&mut deserializer);
+            let api_content_type = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::jellyfin::judge_jellyfin_stream(
+                    api_status,
+                    api_content_type,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__subsonic__judge_subsonic_stream_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -612,6 +1031,37 @@ fn wire__crate__api__subsonic__judge_subsonic_stream_impl(
                     api_status,
                     api_content_type,
                 ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__parse_jellyfin_version_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "parse_jellyfin_version",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_raw = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::jellyfin::parse_jellyfin_version(api_raw))?;
                 Ok(output_ok)
             })())
         },
@@ -745,6 +1195,37 @@ fn wire__crate__api__jellyfin__read_jellyfin_impl(
             transform_result_sse::<_, ()>((move || {
                 let output_ok =
                     Result::<_, ()>::Ok(crate::api::jellyfin::read_jellyfin(api_body, api_what))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__jellyfin__read_jellyfin_message_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_jellyfin_message",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_raw = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::jellyfin::read_jellyfin_message(api_raw))?;
                 Ok(output_ok)
             })())
         },
@@ -984,6 +1465,9 @@ fn wire__crate__api__scan__walk_folder_impl(
 // Section: related_funcs
 
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>
+);
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>
 );
 
@@ -997,6 +1481,16 @@ impl SseDecode for flutter_rust_bridge::for_generated::anyhow::Error {
     }
 }
 
+impl SseDecode for JellyfinListing {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
 impl SseDecode for SubsonicWalk {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1004,6 +1498,16 @@ impl SseDecode for SubsonicWalk {
             flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>,
         >>::sse_decode(deserializer);
         return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
+impl SseDecode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
     }
 }
 
@@ -1151,6 +1655,19 @@ impl SseDecode for crate::api::jellyfin::JellyfinAuth {
     }
 }
 
+impl SseDecode for crate::api::jellyfin::JellyfinCall {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::jellyfin::JellyfinCall::Plain,
+            1 => crate::api::jellyfin::JellyfinCall::Lyrics,
+            2 => crate::api::jellyfin::JellyfinCall::Browse,
+            _ => unreachable!("Invalid variant for JellyfinCall: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::jellyfin::JellyfinItem {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1185,6 +1702,50 @@ impl SseDecode for crate::api::jellyfin::JellyfinItem {
     }
 }
 
+impl SseDecode for crate::api::jellyfin::JellyfinListingAction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::jellyfin::JellyfinListingAction::Fetch,
+            1 => crate::api::jellyfin::JellyfinListingAction::Read,
+            2 => crate::api::jellyfin::JellyfinListingAction::Fail,
+            3 => crate::api::jellyfin::JellyfinListingAction::Done,
+            _ => unreachable!("Invalid variant for JellyfinListingAction: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::jellyfin::JellyfinListingStep {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_action =
+            <crate::api::jellyfin::JellyfinListingAction>::sse_decode(deserializer);
+        let mut var_start = <u32>::sse_decode(deserializer);
+        let mut var_limit = <u32>::sse_decode(deserializer);
+        let mut var_attempt = <u32>::sse_decode(deserializer);
+        let mut var_waitMs = <Option<u32>>::sse_decode(deserializer);
+        let mut var_problem =
+            <Option<crate::api::jellyfin::JellyfinProblem>>::sse_decode(deserializer);
+        let mut var_problemStatus = <Option<u16>>::sse_decode(deserializer);
+        let mut var_capped = <bool>::sse_decode(deserializer);
+        let mut var_pages = <u32>::sse_decode(deserializer);
+        let mut var_keep = <Vec<bool>>::sse_decode(deserializer);
+        return crate::api::jellyfin::JellyfinListingStep {
+            action: var_action,
+            start: var_start,
+            limit: var_limit,
+            attempt: var_attempt,
+            wait_ms: var_waitMs,
+            problem: var_problem,
+            problem_status: var_problemStatus,
+            capped: var_capped,
+            pages: var_pages,
+            keep: var_keep,
+        };
+    }
+}
+
 impl SseDecode for crate::api::jellyfin::JellyfinLyricLine {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1193,6 +1754,39 @@ impl SseDecode for crate::api::jellyfin::JellyfinLyricLine {
         return crate::api::jellyfin::JellyfinLyricLine {
             text: var_text,
             start_us: var_startUs,
+        };
+    }
+}
+
+impl SseDecode for crate::api::jellyfin::JellyfinMessage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::api::jellyfin::JellyfinMessageKind>::sse_decode(deserializer);
+        let mut var_keepAliveEverySecs = <u32>::sse_decode(deserializer);
+        let mut var_seekUs = <i64>::sse_decode(deserializer);
+        return crate::api::jellyfin::JellyfinMessage {
+            kind: var_kind,
+            keep_alive_every_secs: var_keepAliveEverySecs,
+            seek_us: var_seekUs,
+        };
+    }
+}
+
+impl SseDecode for crate::api::jellyfin::JellyfinMessageKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::jellyfin::JellyfinMessageKind::Ignored,
+            1 => crate::api::jellyfin::JellyfinMessageKind::KeepAlive,
+            2 => crate::api::jellyfin::JellyfinMessageKind::Play,
+            3 => crate::api::jellyfin::JellyfinMessageKind::Pause,
+            4 => crate::api::jellyfin::JellyfinMessageKind::PlayPause,
+            5 => crate::api::jellyfin::JellyfinMessageKind::Stop,
+            6 => crate::api::jellyfin::JellyfinMessageKind::Next,
+            7 => crate::api::jellyfin::JellyfinMessageKind::Previous,
+            8 => crate::api::jellyfin::JellyfinMessageKind::Seek,
+            _ => unreachable!("Invalid variant for JellyfinMessageKind: {}", inner),
         };
     }
 }
@@ -1209,6 +1803,18 @@ impl SseDecode for crate::api::jellyfin::JellyfinNamed {
     }
 }
 
+impl SseDecode for crate::api::jellyfin::JellyfinParam {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_value = <String>::sse_decode(deserializer);
+        return crate::api::jellyfin::JellyfinParam {
+            name: var_name,
+            value: var_value,
+        };
+    }
+}
+
 impl SseDecode for crate::api::jellyfin::JellyfinPlaylistEntryRead {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1217,6 +1823,24 @@ impl SseDecode for crate::api::jellyfin::JellyfinPlaylistEntryRead {
         return crate::api::jellyfin::JellyfinPlaylistEntryRead {
             item_id: var_itemId,
             playlist_item_id: var_playlistItemId,
+        };
+    }
+}
+
+impl SseDecode for crate::api::jellyfin::JellyfinProblem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::jellyfin::JellyfinProblem::Unauthorized,
+            1 => crate::api::jellyfin::JellyfinProblem::NotJellyfin,
+            2 => crate::api::jellyfin::JellyfinProblem::ServerError,
+            3 => crate::api::jellyfin::JellyfinProblem::WebPage,
+            4 => crate::api::jellyfin::JellyfinProblem::NotAudioStream,
+            5 => crate::api::jellyfin::JellyfinProblem::StreamUnavailable,
+            6 => crate::api::jellyfin::JellyfinProblem::UnsupportedResponse,
+            7 => crate::api::jellyfin::JellyfinProblem::NotReachable,
+            _ => unreachable!("Invalid variant for JellyfinProblem: {}", inner),
         };
     }
 }
@@ -1298,6 +1922,49 @@ impl SseDecode for crate::api::jellyfin::JellyfinServerInfo {
     }
 }
 
+impl SseDecode for crate::api::jellyfin::JellyfinSupport {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::jellyfin::JellyfinSupport::Supported,
+            1 => crate::api::jellyfin::JellyfinSupport::NewerUntested,
+            2 => crate::api::jellyfin::JellyfinSupport::Untested,
+            3 => crate::api::jellyfin::JellyfinSupport::Unknown,
+            _ => unreachable!("Invalid variant for JellyfinSupport: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::jellyfin::JellyfinVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_problem =
+            <Option<crate::api::jellyfin::JellyfinProblem>>::sse_decode(deserializer);
+        let mut var_problemStatus = <Option<u16>>::sse_decode(deserializer);
+        let mut var_read = <bool>::sse_decode(deserializer);
+        return crate::api::jellyfin::JellyfinVerdict {
+            problem: var_problem,
+            problem_status: var_problemStatus,
+            read: var_read,
+        };
+    }
+}
+
+impl SseDecode for crate::api::jellyfin::JellyfinVersion {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_major = <i64>::sse_decode(deserializer);
+        let mut var_minor = <i64>::sse_decode(deserializer);
+        let mut var_patch = <i64>::sse_decode(deserializer);
+        return crate::api::jellyfin::JellyfinVersion {
+            major: var_major,
+            minor: var_minor,
+            patch: var_patch,
+        };
+    }
+}
+
 impl SseDecode for Vec<String> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1305,6 +1972,18 @@ impl SseDecode for Vec<String> {
         let mut ans_ = vec![];
         for idx_ in 0..len_ {
             ans_.push(<String>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<bool> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<bool>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -1357,6 +2036,20 @@ impl SseDecode for Vec<crate::api::jellyfin::JellyfinNamed> {
         let mut ans_ = vec![];
         for idx_ in 0..len_ {
             ans_.push(<crate::api::jellyfin::JellyfinNamed>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::jellyfin::JellyfinParam> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::jellyfin::JellyfinParam>::sse_decode(
                 deserializer,
             ));
         }
@@ -1627,11 +2320,37 @@ impl SseDecode for Option<crate::api::jellyfin::JellyfinAuth> {
     }
 }
 
+impl SseDecode for Option<crate::api::jellyfin::JellyfinProblem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::jellyfin::JellyfinProblem>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::jellyfin::JellyfinServerInfo> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::jellyfin::JellyfinServerInfo>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::jellyfin::JellyfinVersion> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::jellyfin::JellyfinVersion>::sse_decode(
                 deserializer,
             ));
         } else {
@@ -2143,14 +2862,14 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        8 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
-        9 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
-        10 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
-        16 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
-        19 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
-        20 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
+        13 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
+        14 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
+        15 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
+        16 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
+        27 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
+        31 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2163,30 +2882,63 @@ fn pde_ffi_dispatcher_sync_impl(
 ) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        1 => wire__crate__api__subsonic__SubsonicWalk_album_read_impl(ptr, rust_vec_len, data_len),
-        2 => wire__crate__api__subsonic__SubsonicWalk_batch_delivered_impl(
+        1 => wire__crate__api__jellyfin__JellyfinListing_answered_impl(ptr, rust_vec_len, data_len),
+        2 => wire__crate__api__jellyfin__JellyfinListing_new_impl(ptr, rust_vec_len, data_len),
+        3 => {
+            wire__crate__api__jellyfin__JellyfinListing_page_read_impl(ptr, rust_vec_len, data_len)
+        }
+        4 => wire__crate__api__jellyfin__JellyfinListing_start_impl(ptr, rust_vec_len, data_len),
+        5 => wire__crate__api__jellyfin__JellyfinListing_transport_failed_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        3 => wire__crate__api__subsonic__SubsonicWalk_failed_impl(ptr, rust_vec_len, data_len),
-        4 => wire__crate__api__subsonic__SubsonicWalk_new_impl(ptr, rust_vec_len, data_len),
-        5 => wire__crate__api__subsonic__SubsonicWalk_page_read_impl(ptr, rust_vec_len, data_len),
-        6 => wire__crate__api__subsonic__SubsonicWalk_pinged_impl(ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__subsonic__SubsonicWalk_start_impl(ptr, rust_vec_len, data_len),
-        12 => wire__crate__api__media__is_media_document_impl(ptr, rust_vec_len, data_len),
-        13 => wire__crate__api__subsonic__judge_subsonic_stream_impl(ptr, rust_vec_len, data_len),
-        14 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
-        15 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
-        17 => wire__crate__api__jellyfin__read_jellyfin_impl(ptr, rust_vec_len, data_len),
-        18 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
-        21 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
-        22 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
+        6 => wire__crate__api__subsonic__SubsonicWalk_album_read_impl(ptr, rust_vec_len, data_len),
+        7 => wire__crate__api__subsonic__SubsonicWalk_batch_delivered_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        8 => wire__crate__api__subsonic__SubsonicWalk_failed_impl(ptr, rust_vec_len, data_len),
+        9 => wire__crate__api__subsonic__SubsonicWalk_new_impl(ptr, rust_vec_len, data_len),
+        10 => wire__crate__api__subsonic__SubsonicWalk_page_read_impl(ptr, rust_vec_len, data_len),
+        11 => wire__crate__api__subsonic__SubsonicWalk_pinged_impl(ptr, rust_vec_len, data_len),
+        12 => wire__crate__api__subsonic__SubsonicWalk_start_impl(ptr, rust_vec_len, data_len),
+        17 => wire__crate__api__media__is_media_document_impl(ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__jellyfin__jellyfin_auth_header_impl(ptr, rust_vec_len, data_len),
+        19 => wire__crate__api__jellyfin__jellyfin_server_support_impl(ptr, rust_vec_len, data_len),
+        20 => wire__crate__api__jellyfin__jellyfin_url_impl(ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__jellyfin__judge_jellyfin_status_impl(ptr, rust_vec_len, data_len),
+        22 => wire__crate__api__jellyfin__judge_jellyfin_stream_impl(ptr, rust_vec_len, data_len),
+        23 => wire__crate__api__subsonic__judge_subsonic_stream_impl(ptr, rust_vec_len, data_len),
+        24 => wire__crate__api__jellyfin__parse_jellyfin_version_impl(ptr, rust_vec_len, data_len),
+        25 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
+        26 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
+        28 => wire__crate__api__jellyfin__read_jellyfin_impl(ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__jellyfin__read_jellyfin_message_impl(ptr, rust_vec_len, data_len),
+        30 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
+        34 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
 
 // Section: rust2dart
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<JellyfinListing> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<JellyfinListing> {}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<JellyfinListing>> for JellyfinListing {
+    fn into_into_dart(self) -> FrbWrapper<JellyfinListing> {
+        self.into()
+    }
+}
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<SubsonicWalk> {
@@ -2322,6 +3074,28 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinAuth>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinCall {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Plain => 0.into_dart(),
+            Self::Lyrics => 1.into_dart(),
+            Self::Browse => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinCall
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinCall>
+    for crate::api::jellyfin::JellyfinCall
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinCall {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinItem {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2354,6 +3128,58 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinItem>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinListingAction {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Fetch => 0.into_dart(),
+            Self::Read => 1.into_dart(),
+            Self::Fail => 2.into_dart(),
+            Self::Done => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinListingAction
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinListingAction>
+    for crate::api::jellyfin::JellyfinListingAction
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinListingAction {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinListingStep {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.action.into_into_dart().into_dart(),
+            self.start.into_into_dart().into_dart(),
+            self.limit.into_into_dart().into_dart(),
+            self.attempt.into_into_dart().into_dart(),
+            self.wait_ms.into_into_dart().into_dart(),
+            self.problem.into_into_dart().into_dart(),
+            self.problem_status.into_into_dart().into_dart(),
+            self.capped.into_into_dart().into_dart(),
+            self.pages.into_into_dart().into_dart(),
+            self.keep.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinListingStep
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinListingStep>
+    for crate::api::jellyfin::JellyfinListingStep
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinListingStep {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinLyricLine {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2371,6 +3197,56 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinLyricLine>
     for crate::api::jellyfin::JellyfinLyricLine
 {
     fn into_into_dart(self) -> crate::api::jellyfin::JellyfinLyricLine {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinMessage {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.keep_alive_every_secs.into_into_dart().into_dart(),
+            self.seek_us.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinMessage
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinMessage>
+    for crate::api::jellyfin::JellyfinMessage
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinMessage {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinMessageKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Ignored => 0.into_dart(),
+            Self::KeepAlive => 1.into_dart(),
+            Self::Play => 2.into_dart(),
+            Self::Pause => 3.into_dart(),
+            Self::PlayPause => 4.into_dart(),
+            Self::Stop => 5.into_dart(),
+            Self::Next => 6.into_dart(),
+            Self::Previous => 7.into_dart(),
+            Self::Seek => 8.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinMessageKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinMessageKind>
+    for crate::api::jellyfin::JellyfinMessageKind
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinMessageKind {
         self
     }
 }
@@ -2396,6 +3272,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinNamed>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinParam {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.name.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinParam
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinParam>
+    for crate::api::jellyfin::JellyfinParam
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinParam {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinPlaylistEntryRead {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -2413,6 +3310,33 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinPlaylistEnt
     for crate::api::jellyfin::JellyfinPlaylistEntryRead
 {
     fn into_into_dart(self) -> crate::api::jellyfin::JellyfinPlaylistEntryRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinProblem {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Unauthorized => 0.into_dart(),
+            Self::NotJellyfin => 1.into_dart(),
+            Self::ServerError => 2.into_dart(),
+            Self::WebPage => 3.into_dart(),
+            Self::NotAudioStream => 4.into_dart(),
+            Self::StreamUnavailable => 5.into_dart(),
+            Self::UnsupportedResponse => 6.into_dart(),
+            Self::NotReachable => 7.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinProblem
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinProblem>
+    for crate::api::jellyfin::JellyfinProblem
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinProblem {
         self
     }
 }
@@ -2499,6 +3423,73 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinServerInfo>
     for crate::api::jellyfin::JellyfinServerInfo
 {
     fn into_into_dart(self) -> crate::api::jellyfin::JellyfinServerInfo {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinSupport {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Supported => 0.into_dart(),
+            Self::NewerUntested => 1.into_dart(),
+            Self::Untested => 2.into_dart(),
+            Self::Unknown => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinSupport
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinSupport>
+    for crate::api::jellyfin::JellyfinSupport
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinSupport {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinVerdict {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.problem.into_into_dart().into_dart(),
+            self.problem_status.into_into_dart().into_dart(),
+            self.read.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinVerdict
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinVerdict>
+    for crate::api::jellyfin::JellyfinVerdict
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinVerdict {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::jellyfin::JellyfinVersion {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.major.into_into_dart().into_dart(),
+            self.minor.into_into_dart().into_dart(),
+            self.patch.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::jellyfin::JellyfinVersion
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinVersion>
+    for crate::api::jellyfin::JellyfinVersion
+{
+    fn into_into_dart(self) -> crate::api::jellyfin::JellyfinVersion {
         self
     }
 }
@@ -2985,10 +3976,28 @@ impl SseEncode for flutter_rust_bridge::for_generated::anyhow::Error {
     }
 }
 
+impl SseEncode for JellyfinListing {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
 impl SseEncode for SubsonicWalk {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
+impl SseEncode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
     }
 }
 
@@ -3112,6 +4121,23 @@ impl SseEncode for crate::api::jellyfin::JellyfinAuth {
     }
 }
 
+impl SseEncode for crate::api::jellyfin::JellyfinCall {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::jellyfin::JellyfinCall::Plain => 0,
+                crate::api::jellyfin::JellyfinCall::Lyrics => 1,
+                crate::api::jellyfin::JellyfinCall::Browse => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::jellyfin::JellyfinItem {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3131,11 +4157,77 @@ impl SseEncode for crate::api::jellyfin::JellyfinItem {
     }
 }
 
+impl SseEncode for crate::api::jellyfin::JellyfinListingAction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::jellyfin::JellyfinListingAction::Fetch => 0,
+                crate::api::jellyfin::JellyfinListingAction::Read => 1,
+                crate::api::jellyfin::JellyfinListingAction::Fail => 2,
+                crate::api::jellyfin::JellyfinListingAction::Done => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::jellyfin::JellyfinListingStep {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::jellyfin::JellyfinListingAction>::sse_encode(self.action, serializer);
+        <u32>::sse_encode(self.start, serializer);
+        <u32>::sse_encode(self.limit, serializer);
+        <u32>::sse_encode(self.attempt, serializer);
+        <Option<u32>>::sse_encode(self.wait_ms, serializer);
+        <Option<crate::api::jellyfin::JellyfinProblem>>::sse_encode(self.problem, serializer);
+        <Option<u16>>::sse_encode(self.problem_status, serializer);
+        <bool>::sse_encode(self.capped, serializer);
+        <u32>::sse_encode(self.pages, serializer);
+        <Vec<bool>>::sse_encode(self.keep, serializer);
+    }
+}
+
 impl SseEncode for crate::api::jellyfin::JellyfinLyricLine {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Vec<u16>>::sse_encode(self.text, serializer);
         <Option<i64>>::sse_encode(self.start_us, serializer);
+    }
+}
+
+impl SseEncode for crate::api::jellyfin::JellyfinMessage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::jellyfin::JellyfinMessageKind>::sse_encode(self.kind, serializer);
+        <u32>::sse_encode(self.keep_alive_every_secs, serializer);
+        <i64>::sse_encode(self.seek_us, serializer);
+    }
+}
+
+impl SseEncode for crate::api::jellyfin::JellyfinMessageKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::jellyfin::JellyfinMessageKind::Ignored => 0,
+                crate::api::jellyfin::JellyfinMessageKind::KeepAlive => 1,
+                crate::api::jellyfin::JellyfinMessageKind::Play => 2,
+                crate::api::jellyfin::JellyfinMessageKind::Pause => 3,
+                crate::api::jellyfin::JellyfinMessageKind::PlayPause => 4,
+                crate::api::jellyfin::JellyfinMessageKind::Stop => 5,
+                crate::api::jellyfin::JellyfinMessageKind::Next => 6,
+                crate::api::jellyfin::JellyfinMessageKind::Previous => 7,
+                crate::api::jellyfin::JellyfinMessageKind::Seek => 8,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 
@@ -3147,11 +4239,41 @@ impl SseEncode for crate::api::jellyfin::JellyfinNamed {
     }
 }
 
+impl SseEncode for crate::api::jellyfin::JellyfinParam {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.name, serializer);
+        <String>::sse_encode(self.value, serializer);
+    }
+}
+
 impl SseEncode for crate::api::jellyfin::JellyfinPlaylistEntryRead {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.item_id, serializer);
         <Option<String>>::sse_encode(self.playlist_item_id, serializer);
+    }
+}
+
+impl SseEncode for crate::api::jellyfin::JellyfinProblem {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::jellyfin::JellyfinProblem::Unauthorized => 0,
+                crate::api::jellyfin::JellyfinProblem::NotJellyfin => 1,
+                crate::api::jellyfin::JellyfinProblem::ServerError => 2,
+                crate::api::jellyfin::JellyfinProblem::WebPage => 3,
+                crate::api::jellyfin::JellyfinProblem::NotAudioStream => 4,
+                crate::api::jellyfin::JellyfinProblem::StreamUnavailable => 5,
+                crate::api::jellyfin::JellyfinProblem::UnsupportedResponse => 6,
+                crate::api::jellyfin::JellyfinProblem::NotReachable => 7,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 
@@ -3216,12 +4338,58 @@ impl SseEncode for crate::api::jellyfin::JellyfinServerInfo {
     }
 }
 
+impl SseEncode for crate::api::jellyfin::JellyfinSupport {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::jellyfin::JellyfinSupport::Supported => 0,
+                crate::api::jellyfin::JellyfinSupport::NewerUntested => 1,
+                crate::api::jellyfin::JellyfinSupport::Untested => 2,
+                crate::api::jellyfin::JellyfinSupport::Unknown => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::jellyfin::JellyfinVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::api::jellyfin::JellyfinProblem>>::sse_encode(self.problem, serializer);
+        <Option<u16>>::sse_encode(self.problem_status, serializer);
+        <bool>::sse_encode(self.read, serializer);
+    }
+}
+
+impl SseEncode for crate::api::jellyfin::JellyfinVersion {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.major, serializer);
+        <i64>::sse_encode(self.minor, serializer);
+        <i64>::sse_encode(self.patch, serializer);
+    }
+}
+
 impl SseEncode for Vec<String> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <String>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<bool> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <bool>::sse_encode(item, serializer);
         }
     }
 }
@@ -3262,6 +4430,16 @@ impl SseEncode for Vec<crate::api::jellyfin::JellyfinNamed> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <crate::api::jellyfin::JellyfinNamed>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::jellyfin::JellyfinParam> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::jellyfin::JellyfinParam>::sse_encode(item, serializer);
         }
     }
 }
@@ -3475,12 +4653,32 @@ impl SseEncode for Option<crate::api::jellyfin::JellyfinAuth> {
     }
 }
 
+impl SseEncode for Option<crate::api::jellyfin::JellyfinProblem> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::jellyfin::JellyfinProblem>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::jellyfin::JellyfinServerInfo> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::jellyfin::JellyfinServerInfo>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::jellyfin::JellyfinVersion> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::jellyfin::JellyfinVersion>::sse_encode(value, serializer);
         }
     }
 }
@@ -3899,6 +5097,7 @@ mod io {
     // Section: imports
 
     use super::*;
+    use crate::api::jellyfin::*;
     use crate::api::subsonic::*;
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
@@ -3909,6 +5108,20 @@ mod io {
     // Section: boilerplate
 
     flutter_rust_bridge::frb_generated_boilerplate_io!();
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>::decrement_strong_count(ptr as _);
+    }
 
     #[unsafe(no_mangle)]
     pub extern "C" fn frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(

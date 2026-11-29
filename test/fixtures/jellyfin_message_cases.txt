@@ -1,0 +1,1540 @@
+{"version":"10.9.0","read":["10.9.0","supported"]}
+{"version":"10.8.13","read":["10.8.13","supported"]}
+{"version":"10.7.7","read":["10.7.7","untested"]}
+{"version":"10.10","read":["10.10.0","supported"]}
+{"version":"10","read":[null,"unknown"]}
+{"version":"11.0.0","read":["11.0.0","newerUntested"]}
+{"version":"9.99.99","read":["9.99.99","untested"]}
+{"version":"10.8","read":["10.8.0","supported"]}
+{"version":" 10.9.1 ","read":["10.9.1","supported"]}
+{"version":"v10.9.0-beta2","read":["10.9.0","supported"]}
+{"version":"10.9.0.1","read":["10.9.0","supported"]}
+{"version":"a1.b2.3","read":["2.3.0","untested"]}
+{"version":"Jellyfin 10.11.2","read":["10.11.2","supported"]}
+{"version":"1.2.3.4","read":["1.2.3","untested"]}
+{"version":"","read":[null,"unknown"]}
+{"version":"   ","read":[null,"unknown"]}
+{"version":"abc","read":[null,"unknown"]}
+{"version":".","read":[null,"unknown"]}
+{"version":"10.","read":[null,"unknown"]}
+{"version":".9","read":[null,"unknown"]}
+{"version":"10..9","read":[null,"unknown"]}
+{"version":"010.08.000","read":["10.8.0","supported"]}
+{"version":"10.8.0x","read":["10.8.0","supported"]}
+{"version":"99999999999999999999.1","read":{"threw":"FormatException"}}
+{"version":"10.99999999999999999999","read":{"threw":"FormatException"}}
+{"version":"10.9.99999999999999999999","read":{"threw":"FormatException"}}
+{"version":"9223372036854775807.0","read":["9223372036854775807.0.0","newerUntested"]}
+{"version":"9223372036854775808.0","read":{"threw":"FormatException"}}
+{"version":"12x3.4","read":["3.4.0","untested"]}
+{"version":"12.x 34.5","read":["34.5.0","newerUntested"]}
+{"version":"١٠.٩","read":[null,"unknown"]}
+{"version":"10 .9","read":[null,"unknown"]}
+{"version":"10.9 (build 5)","read":["10.9.0","supported"]}
+{"message":"","read":"ignored"}
+{"message":"not json","read":"ignored"}
+{"message":"[1]","read":"ignored"}
+{"message":"\"x\"","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"﻿{\"MessageType\":\"ForceKeepAlive\",\"Data\":30}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1000,\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":true}","read":"keepalive 30"}
+{"message":"{\"MessageType\":10,\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":true}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Play\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":true,\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":9223372036854775808}}","read":"RemoteNext"}
+{"message":"{\"Data\":1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"x\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":true,\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":1}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":15.9,\"Data\":1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":10,\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"Data\":1e400}","read":"ignored"}
+{"message":"{\"MessageType\":1e19}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"Data\":11}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":[]}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":121,\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":121}}","read":"seek 12"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"Data\":0}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":10}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":-1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"\",\"Data\":null}","read":"ignored"}
+{"message":"{\"Data\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":1.5}","read":"ignored"}
+{"message":"{\"MessageType\":true,\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":0}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":1000}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":120}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":9,\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":15.9}}","read":"keepalive 30"}
+{"message":"{\"Data\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":-1.5,\"Data\":{\"Command\":{},\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":11}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"SEEK\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":11,\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":11,\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"Data\":9223372036854775807}","read":"ignored"}
+{"message":"{\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Pause\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":1}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":11}}","read":"ignored"}
+{"message":"{\"MessageType\":null,\"Data\":{\"Command\":20000000,\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":-1.5}}","read":"RemotePlay"}
+{"message":"{\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":-1}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":121}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":120,\"Data\":11}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":1.5}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775807}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":true,\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1e400}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":\"pause\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":15.9,\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":true}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":-1}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":10,\"Data\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":1.5,\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":10}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":-1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":\"pause\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"Data\":{\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":null}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":[],\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":1,\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"RemotePlayPause"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":10}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":9}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":2}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":1,\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":11,\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":2,\"Data\":{\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":1}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":20000000}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":11}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"Data\":15.9}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":20000000}}","read":"RemotePrevious"}
+{"message":"{\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":119,\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Stop\"}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":-1}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":121,\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":true,\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":15.9}}","read":"keepalive 30"}
+{"message":"{\"Data\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":9223372036854775807,\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":9,\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":1,\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":2,\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":[],\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":\"pause\"}","read":"ignored"}
+{"message":"{\"MessageType\":1000,\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":20000000}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":\"Play\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1000}}","read":"RemoteNext"}
+{"message":"{\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775808,\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":15.9}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":-1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":9223372036854775807}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":true}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":9,\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":119,\"SeekPositionTicks\":15.9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":-1e400}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":9}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":null}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":true,\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":9223372036854775807,\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":9223372036854775808}}","read":"RemoteNext"}
+{"message":"{\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":2,\"Data\":{\"Command\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":15.9}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":1e19}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":11,\"Data\":{\"Command\":119,\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":120}","read":"ignored"}
+{"message":"{\"MessageType\":2,\"Data\":{\"Command\":121,\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Stop\"}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":[],\"Data\":{\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":121,\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":15.9,\"Data\":119}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Unpause\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":\"x\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":1.5,\"SeekPositionTicks\":11}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":-1,\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Unpause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":20000000}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":119}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":1e19}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":119}","read":"ignored"}
+{"message":"{\"Data\":{\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":1}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":1,\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":20000000,\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"Data\":{\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":9223372036854775807}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":20000000}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":9223372036854775808}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":119}}","read":"RemotePlay"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775808,\"Data\":{\"Command\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":120,\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":\"Play\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Play\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":10,\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":-1.5,\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":1}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":[]}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1.5}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":1,\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":9,\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":120}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":20000000}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"seek\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":1.5,\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":-20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":9223372036854775807}}","read":"ignored"}
+{"message":"{\"MessageType\":9,\"Data\":{\"Command\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":9223372036854775807}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":\"Play\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":-1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":121}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":-20000000}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":1,\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":121}}","read":"RemotePlayPause"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":10,\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":-1,\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":1}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":10}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":0}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":-1.5}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":9}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1.5,\"Data\":{\"Command\":9223372036854775808,\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Stop\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"Data\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Stop\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":119,\"Data\":{\"Command\":120,\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Play\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":9223372036854775808}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":20000000}","read":"keepalive 60"}
+{"message":"{\"MessageType\":1e19,\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":1e400}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":120}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"pause\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":-1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":11}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":120,\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":\"pause\"}","read":"ignored"}
+{"message":"{\"MessageType\":-1,\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1,\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":-1e400}","read":"keepalive 30"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1.5,\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":1000,\"Data\":{\"Command\":9,\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":-20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":9}","read":"ignored"}
+{"message":"{\"MessageType\":9,\"Data\":{\"Command\":true}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":\"x\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":[],\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Unpause\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":120}","read":"keepalive 60"}
+{"message":"{\"MessageType\":121,\"Data\":{\"Command\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":20000000}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":9223372036854775807}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":0,\"SeekPositionTicks\":1e19}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":1.5}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Play\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":[],\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":9223372036854775807}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":120,\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":2,\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":-1,\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":\"x\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Seek\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":9}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":9223372036854775807}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":119}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":null}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":true,\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":9223372036854775807}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775807,\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":20000000}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":9223372036854775807}","read":"keepalive 60"}
+{"message":"{\"MessageType\":1.5,\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":11}}","read":"ignored"}
+{"message":"{\"Data\":-1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":20000000}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1000,\"Data\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":{},\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"SeekPositionTicks\":null}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":11}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":9223372036854775807}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":11}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Rewind\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":121}","read":"keepalive 60"}
+{"message":"{\"MessageType\":null,\"Data\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Stop\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":1e19}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":119}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":9,\"SeekPositionTicks\":11}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":-1e400}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":120,\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":9,\"Data\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":2,\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":10}","read":"keepalive 5"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":{}}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":0}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":121,\"SeekPositionTicks\":\"x\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":121,\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":15.9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":2,\"Data\":11}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":null}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"Data\":\"x\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":0}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":-20000000,\"Data\":{\"Command\":1e19,\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"pause\",\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":null}","read":"ignored"}
+{"message":"{\"MessageType\":-20000000,\"Data\":-1e400}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":10}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"seek\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":121}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":-1e400}}","read":"RemotePlayPause"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":-1e400}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"pause\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"SeekPositionTicks\":1000}}","read":"keepalive 30"}
+{"message":"{\"Data\":\"x\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":9}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"Data\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":-1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":9}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":1e19}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":-1}","read":"ignored"}
+{"message":"{\"Data\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"seek\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":9}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":-20000000}","read":"ignored"}
+{"message":"{\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":0}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Play\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":1.5,\"Data\":{\"Command\":\"pause\",\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":[],\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":[],\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Stop\"}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":1e19,\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":10,\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":2}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Stop\"}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":-1e400,\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":2}}","read":"seek 0"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Play\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Unpause\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"x\",\"Data\":-20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"keepalive 30"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":20000000}}","read":"seek 2000000"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":120}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"x\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Unpause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"pause\",\"Data\":true}","read":"ignored"}
+{"message":"{\"Data\":{\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":20000000}}","read":"ignored"}
+{"message":"{\"Data\":-1e400}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"pause\",\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"pause\",\"Data\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":15.9,\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"Data\":120}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":true,\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":1,\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Stop\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":10,\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"SEEK\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":119,\"Data\":9}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":-1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":9223372036854775807}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775808,\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":119}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Play\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":\"Play\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":{},\"SeekPositionTicks\":15.9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":-1}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":9223372036854775808}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":1e400,\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":-20000000,\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Stop\"}}","read":"RemoteStop"}
+{"message":"{\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":1}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"RemotePlayPause"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":121}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":121}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":120}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":1000,\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":-1,\"Data\":{\"Command\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Unpause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":9}","read":"keepalive 5"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":1e19,\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":\"pause\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":\"pause\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":119}","read":"ignored"}
+{"message":"{\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"Data\":1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":0,\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Pause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":true,\"Data\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":9,\"SeekPositionTicks\":0}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":121}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":1e19,\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":9}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":9223372036854775808}}","read":"seek 922337203685477580"}
+{"message":"{\"MessageType\":10,\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":1}}","read":"seek 0"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":121}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":0}}","read":"seek 0"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":-1e400,\"Data\":{\"Command\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":9223372036854775807,\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":0}","read":"ignored"}
+{"message":"{\"MessageType\":10,\"Data\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":\"Play\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":1e19}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":9223372036854775807,\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"SeekPositionTicks\":9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":9}","read":"keepalive 5"}
+{"message":"{\"MessageType\":\"\",\"Data\":15.9}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":[]}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":1000,\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":119}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":-1}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":-1,\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"SeekPositionTicks\":11}}","read":"ignored"}
+{"message":"{\"MessageType\":1000,\"Data\":{\"Command\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":1,\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":119}","read":"keepalive 59"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1e400}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"seek\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":121,\"Data\":{\"Command\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":15.9}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1e19,\"Data\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":15.9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":120}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"\",\"Data\":null}","read":"ignored"}
+{"message":"{\"MessageType\":-1.5,\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":9223372036854775807,\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":2,\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":11,\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":-20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"SeekPositionTicks\":120}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":11}}","read":"seek 1"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":9223372036854775807}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":{\"Command\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":120}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":11}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":1e400,\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Rewind\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":1e19,\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":119,\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Stop\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1000}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":1.5}","read":"keepalive 30"}
+{"message":"{\"MessageType\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":[],\"SeekPositionTicks\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":1.5,\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":-1.5,\"Data\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":1,\"Data\":1000}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":\"x\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":1e19}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":9}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":15.9}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1000}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":1000}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":0}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":9223372036854775807}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":9223372036854775808}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":121}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":120}","read":"keepalive 60"}
+{"message":"{\"MessageType\":1,\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":\"x\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":\"x\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":[]}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":119,\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":1e19}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775807,\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"Data\":{\"SeekPositionTicks\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":9223372036854775807}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":9223372036854775807,\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":null}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":20000000}}","read":"RemotePlayPause"}
+{"message":"{\"MessageType\":119,\"Data\":9}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"x\",\"Data\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":[],\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":120,\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":0}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":-1,\"SeekPositionTicks\":1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":1e19}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"MessageType\":null,\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":119}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1e19}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Pause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":9}","read":"keepalive 5"}
+{"message":"{\"Data\":{\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1000}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":11}","read":"ignored"}
+{"message":"{\"MessageType\":-20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Unpause\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":1000,\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":119}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":15.9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":null}","read":"keepalive 30"}
+{"message":"{\"Data\":1}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Play\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":1.5,\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"SeekPositionTicks\":20000000}}","read":"keepalive 30"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":1.5,\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"SeekPositionTicks\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":121}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":-1e400}}","read":"RemotePlayPause"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"Data\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":-1e400,\"SeekPositionTicks\":\"pause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":0}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":-1.5}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":[],\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":119}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":10,\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":20000000}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":1e19,\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":9223372036854775807}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":15.9}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":119}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":\"x\"}","read":"ignored"}
+{"message":"{\"MessageType\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":\"pause\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":\"pause\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775807,\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":9223372036854775807}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":-1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":15.9,\"SeekPositionTicks\":20000000}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":1e19}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":-20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":-1.5}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":1e19,\"Data\":{\"Command\":-1e400,\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":11,\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":15.9}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":1e19,\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":1e19}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":20000000}}","read":"keepalive 30"}
+{"message":"{\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":11,\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":121}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":121,\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":9223372036854775807}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":-1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":\"Play\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":1e19}","read":"ignored"}
+{"message":"{\"Data\":0}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":1e19}","read":"ignored"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":-1,\"Data\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":2,\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"x\",\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1.5}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":-1e400}","read":"ignored"}
+{"message":"{\"MessageType\":1e19,\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":1}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":119,\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":1}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":[],\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":9223372036854775807,\"SeekPositionTicks\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Stop\"}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":0}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":-20000000}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":-1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":11}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":119}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":15.9}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":true,\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":11}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":1000,\"Data\":{\"Command\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":120,\"Data\":{\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":1.5,\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Unpause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":-1.5,\"SeekPositionTicks\":121}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":-20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":1e19}","read":"keepalive 30"}
+{"message":"{\"MessageType\":1.5,\"Data\":{\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":0,\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":15.9}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":\"x\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":-1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":9223372036854775807}}","read":"seek 922337203685477580"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"SeekPositionTicks\":-1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":9}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"x\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"pause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":1}}","read":"seek 0"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":120}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"SeekPositionTicks\":0}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":9,\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":10}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":119}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":121}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775807,\"Data\":{\"Command\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":-1e400}}","read":"RemotePlay"}
+{"message":"{\"Data\":-1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":1.5}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":1.5}}","read":"RemotePause"}
+{"message":"{\"MessageType\":1,\"Data\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":15.9}}","read":"seek 1"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":-1.5}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":-20000000,\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Play\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1,\"Data\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":120}","read":"keepalive 60"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":9223372036854775807}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":11}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":1e400}","read":"keepalive 30"}
+{"message":"{\"MessageType\":null,\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"Data\":-1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":-1e400}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":{}}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":9223372036854775807}","read":"keepalive 60"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Stop\"}}","read":"RemoteStop"}
+{"message":"{\"Data\":11}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":1e400}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":-20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":null}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":[]}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":9223372036854775807}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":-1.5,\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":\"Play\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Play\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":-20000000}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":15.9,\"Data\":{\"Command\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":10}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":11,\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Stop\"}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":[]}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":-1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":119}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":20000000,\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":-1e400,\"Data\":[]}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":null}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":0,\"Data\":{\"Command\":-1.5}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":[],\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":2}","read":"ignored"}
+{"message":"{\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":1,\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":15.9}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":9223372036854775808}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":\"Play\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":9223372036854775807,\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1e19}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":null}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":1e400,\"Data\":\"pause\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":1e19}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":120}}","read":"seek 12"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":9223372036854775807,\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":-1}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":2}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":20000000,\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":true}}","read":"ignored"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":15.9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":9,\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1e19}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":2,\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":{},\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"pause\",\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Play\"}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":9,\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":true}","read":"ignored"}
+{"message":"{\"MessageType\":-1,\"Data\":1e400}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"pause\",\"Data\":1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":9223372036854775808}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":15.9}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":9223372036854775808,\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"seek\"}}","read":"keepalive 30"}
+{"message":"{\"Data\":{}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":0}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":-1.5}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":\"Play\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"pause\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":119}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":-1.5,\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Pause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"seek\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"ignored"}
+{"message":"{\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":[]}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Pause\",\"SeekPositionTicks\":20000000}}","read":"RemotePause"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":[]}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":15.9}}","read":"seek 1"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"Command\":\"SEEK\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"SeekPositionTicks\":1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":1000}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1000}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":1000,\"SeekPositionTicks\":\"x\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"RemotePrevious"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"PlayPause\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":0}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"\",\"SeekPositionTicks\":2}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":\"pause\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":1.5,\"Data\":{\"Command\":\"Rewind\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":-20000000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"seek\",\"SeekPositionTicks\":-1}}","read":"ignored"}
+{"message":"{\"MessageType\":2,\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":true}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":\"x\"}","read":"ignored"}
+{"message":"{\"Data\":121}","read":"ignored"}
+{"message":"{\"MessageType\":2,\"Data\":-1}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"SeekPositionTicks\":-1}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Pause\"}}","read":"RemotePause"}
+{"message":"{\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":15.9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"SEEK\"}}","read":"keepalive 30"}
+{"message":"{}","read":"ignored"}
+{"message":"{\"MessageType\":121,\"Data\":{\"Command\":\"Play\",\"SeekPositionTicks\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":9}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":119,\"SeekPositionTicks\":9223372036854775807}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":10}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"SeekPositionTicks\":1000}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"FastForward\",\"SeekPositionTicks\":120}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"Rewind\",\"SeekPositionTicks\":-1e400}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Stop\",\"SeekPositionTicks\":0}}","read":"RemoteStop"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":9223372036854775808}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":120}}","read":"RemotePlay"}
+{"message":"{\"MessageType\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":1.5}}","read":"keepalive 30"}
+{"message":"{\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":20000000}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"SEEK\",\"SeekPositionTicks\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"NextTrack\",\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"Rewind\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":1e19,\"SeekPositionTicks\":119}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"PlayPause\",\"SeekPositionTicks\":1}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"nexttrack\",\"SeekPositionTicks\":15.9}}","read":"RemoteNext"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":1.5}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"PreviousTrack\",\"SeekPositionTicks\":10}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":0,\"SeekPositionTicks\":\"Play\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"PLAYSTATE\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Unpause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\"}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"NextTrack\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":20000000}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{\"Command\":\"FastForward\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Stop\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"ForceKeepAlive\",\"Data\":{\"Command\":\"PreviousTrack\"}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"FastForward\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\"}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":\"Seek\",\"SeekPositionTicks\":121}}","read":"ignored"}
+{"message":"{\"Data\":{\"Command\":1,\"SeekPositionTicks\":null}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":-1,\"Data\":0}","read":"ignored"}
+{"message":"{\"MessageType\":1,\"Data\":{\"Command\":\"Play\"}}","read":"ignored"}
+{"message":"{\"Data\":null}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":\"Play\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"GeneralCommand\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"playstate\",\"Data\":{\"SeekPositionTicks\":2}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{\"Command\":\"nexttrack\"}}","read":"RemoteNext"}
+{"message":"{\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":\"\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\",\"Data\":{\"Command\":10,\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"Data\":120}","read":"ignored"}
+{"message":"{\"MessageType\":\"PLAYSTATE\",\"Data\":{\"Command\":\"Seek\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"forcekeepalive\",\"Data\":{}}","read":"keepalive 30"}
+{"message":"{\"MessageType\":\"Playstate\",\"Data\":{}}","read":"ignored"}
+{"message":"{\"MessageType\":\"\",\"Data\":{\"Command\":[],\"SeekPositionTicks\":\"pause\"}}","read":"ignored"}
+{"message":"{\"MessageType\":\"Play\",\"Data\":{\"Command\":\"Unpause\",\"SeekPositionTicks\":{}}}","read":"ignored"}
+{"message":"{\"MessageType\":\"KeepAlive\"}","read":"ignored"}
+{"message":"{\"MessageType\":\"Playstate\"}","read":"ignored"}

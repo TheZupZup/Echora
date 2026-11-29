@@ -1,0 +1,1510 @@
+{"status":100,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":199,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":200,"call":"serverInfo","result":"S"}
+{"status":201,"call":"serverInfo","result":"S"}
+{"status":204,"call":"serverInfo","result":"S"}
+{"status":299,"call":"serverInfo","result":"S"}
+{"status":300,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":301,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":302,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":304,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":399,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":400,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":401,"call":"serverInfo","result":{"error":"unauthorized","status":401}}
+{"status":402,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":403,"call":"serverInfo","result":{"error":"unauthorized","status":401}}
+{"status":404,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":405,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":408,"call":"serverInfo","result":{"error":"serverError","status":408}}
+{"status":410,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":413,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":418,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":429,"call":"serverInfo","result":{"error":"serverError","status":429}}
+{"status":451,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":499,"call":"serverInfo","result":{"error":"notJellyfin","status":null}}
+{"status":500,"call":"serverInfo","result":{"error":"serverError","status":500}}
+{"status":501,"call":"serverInfo","result":{"error":"serverError","status":501}}
+{"status":502,"call":"serverInfo","result":{"error":"serverError","status":502}}
+{"status":503,"call":"serverInfo","result":{"error":"serverError","status":503}}
+{"status":504,"call":"serverInfo","result":{"error":"serverError","status":504}}
+{"status":599,"call":"serverInfo","result":{"error":"serverError","status":599}}
+{"status":100,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":199,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":200,"call":"lyrics","result":1}
+{"status":201,"call":"lyrics","result":1}
+{"status":204,"call":"lyrics","result":1}
+{"status":299,"call":"lyrics","result":1}
+{"status":300,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":301,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":302,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":304,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":399,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":400,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":401,"call":"lyrics","result":{"error":"unauthorized","status":401}}
+{"status":402,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":403,"call":"lyrics","result":{"error":"unauthorized","status":401}}
+{"status":404,"call":"lyrics","result":null}
+{"status":405,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":408,"call":"lyrics","result":{"error":"serverError","status":408}}
+{"status":410,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":413,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":418,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":429,"call":"lyrics","result":{"error":"serverError","status":429}}
+{"status":451,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":499,"call":"lyrics","result":{"error":"notJellyfin","status":null}}
+{"status":500,"call":"lyrics","result":{"error":"serverError","status":500}}
+{"status":501,"call":"lyrics","result":{"error":"serverError","status":501}}
+{"status":502,"call":"lyrics","result":{"error":"serverError","status":502}}
+{"status":503,"call":"lyrics","result":{"error":"serverError","status":503}}
+{"status":504,"call":"lyrics","result":{"error":"serverError","status":504}}
+{"status":599,"call":"lyrics","result":{"error":"serverError","status":599}}
+{"status":100,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":199,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":200,"call":"items","result":0}
+{"status":201,"call":"items","result":0}
+{"status":204,"call":"items","result":0}
+{"status":299,"call":"items","result":0}
+{"status":300,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":301,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":302,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":304,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":399,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":400,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":401,"call":"items","result":{"error":"unauthorized","status":401}}
+{"status":402,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":403,"call":"items","result":{"error":"unauthorized","status":401}}
+{"status":404,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":405,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":408,"call":"items","result":{"error":"serverError","status":408}}
+{"status":410,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":413,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":418,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":429,"call":"items","result":{"error":"serverError","status":429}}
+{"status":451,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":499,"call":"items","result":{"error":"notJellyfin","status":null}}
+{"status":500,"call":"items","result":{"error":"serverError","status":500}}
+{"status":501,"call":"items","result":{"error":"serverError","status":501}}
+{"status":502,"call":"items","result":{"error":"serverError","status":502}}
+{"status":503,"call":"items","result":{"error":"serverError","status":503}}
+{"status":504,"call":"items","result":{"error":"serverError","status":504}}
+{"status":599,"call":"items","result":{"error":"serverError","status":599}}
+{"status":100,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":199,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":200,"call":"favorite","result":"ok"}
+{"status":201,"call":"favorite","result":"ok"}
+{"status":204,"call":"favorite","result":"ok"}
+{"status":299,"call":"favorite","result":"ok"}
+{"status":300,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":301,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":302,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":304,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":399,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":400,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":401,"call":"favorite","result":{"error":"unauthorized","status":401}}
+{"status":402,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":403,"call":"favorite","result":{"error":"unauthorized","status":401}}
+{"status":404,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":405,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":408,"call":"favorite","result":{"error":"serverError","status":408}}
+{"status":410,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":413,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":418,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":429,"call":"favorite","result":{"error":"serverError","status":429}}
+{"status":451,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":499,"call":"favorite","result":{"error":"notJellyfin","status":null}}
+{"status":500,"call":"favorite","result":{"error":"serverError","status":500}}
+{"status":501,"call":"favorite","result":{"error":"serverError","status":501}}
+{"status":502,"call":"favorite","result":{"error":"serverError","status":502}}
+{"status":503,"call":"favorite","result":{"error":"serverError","status":503}}
+{"status":504,"call":"favorite","result":{"error":"serverError","status":504}}
+{"status":599,"call":"favorite","result":{"error":"serverError","status":599}}
+{"status":100,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":199,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":200,"call":"browse","result":0}
+{"status":201,"call":"browse","result":0}
+{"status":204,"call":"browse","result":0}
+{"status":299,"call":"browse","result":0}
+{"status":300,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":301,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":302,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":304,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":399,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":400,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":401,"call":"browse","result":{"error":"unauthorized","status":401}}
+{"status":402,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":403,"call":"browse","result":{"error":"unauthorized","status":401}}
+{"status":404,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":405,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":408,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":410,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":413,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":418,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":429,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":451,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":499,"call":"browse","result":{"error":"notJellyfin","status":null}}
+{"status":500,"call":"browse","result":{"error":"serverError","status":500}}
+{"status":501,"call":"browse","result":{"error":"serverError","status":501}}
+{"status":502,"call":"browse","result":{"error":"serverError","status":502}}
+{"status":503,"call":"browse","result":{"error":"serverError","status":503}}
+{"status":504,"call":"browse","result":{"error":"serverError","status":504}}
+{"status":599,"call":"browse","result":{"error":"serverError","status":599}}
+{"status":100,"type":null,"probe":{"error":"unsupportedResponse","status":100}}
+{"status":100,"type":"","probe":{"error":"unsupportedResponse","status":100}}
+{"status":100,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":100}}
+{"status":100,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":100}}
+{"status":100,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":100,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":100,"type":"text/plain","probe":{"error":"unsupportedResponse","status":100}}
+{"status":100,"type":"application/json","probe":{"error":"unsupportedResponse","status":100}}
+{"status":100,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":100}}
+{"status":100,"type":"application/xml","probe":{"error":"unsupportedResponse","status":100}}
+{"status":100,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":100}}
+{"status":100,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":199,"type":null,"probe":{"error":"unsupportedResponse","status":199}}
+{"status":199,"type":"","probe":{"error":"unsupportedResponse","status":199}}
+{"status":199,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":199}}
+{"status":199,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":199}}
+{"status":199,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":199,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":199,"type":"text/plain","probe":{"error":"unsupportedResponse","status":199}}
+{"status":199,"type":"application/json","probe":{"error":"unsupportedResponse","status":199}}
+{"status":199,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":199}}
+{"status":199,"type":"application/xml","probe":{"error":"unsupportedResponse","status":199}}
+{"status":199,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":199}}
+{"status":199,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":200,"type":null,"probe":"playable"}
+{"status":200,"type":"","probe":"playable"}
+{"status":200,"type":"audio/flac","probe":"playable"}
+{"status":200,"type":"application/octet-stream","probe":"playable"}
+{"status":200,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":200,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":200,"type":"text/plain","probe":{"error":"notAudioStream","status":null}}
+{"status":200,"type":"application/json","probe":{"error":"notAudioStream","status":null}}
+{"status":200,"type":"application/problem+json","probe":{"error":"notAudioStream","status":null}}
+{"status":200,"type":"application/xml","probe":{"error":"notAudioStream","status":null}}
+{"status":200,"type":"image/jpeg","probe":"playable"}
+{"status":200,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":201,"type":null,"probe":"playable"}
+{"status":201,"type":"","probe":"playable"}
+{"status":201,"type":"audio/flac","probe":"playable"}
+{"status":201,"type":"application/octet-stream","probe":"playable"}
+{"status":201,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":201,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":201,"type":"text/plain","probe":{"error":"notAudioStream","status":null}}
+{"status":201,"type":"application/json","probe":{"error":"notAudioStream","status":null}}
+{"status":201,"type":"application/problem+json","probe":{"error":"notAudioStream","status":null}}
+{"status":201,"type":"application/xml","probe":{"error":"notAudioStream","status":null}}
+{"status":201,"type":"image/jpeg","probe":"playable"}
+{"status":201,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":204,"type":null,"probe":"playable"}
+{"status":204,"type":"","probe":"playable"}
+{"status":204,"type":"audio/flac","probe":"playable"}
+{"status":204,"type":"application/octet-stream","probe":"playable"}
+{"status":204,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":204,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":204,"type":"text/plain","probe":{"error":"notAudioStream","status":null}}
+{"status":204,"type":"application/json","probe":{"error":"notAudioStream","status":null}}
+{"status":204,"type":"application/problem+json","probe":{"error":"notAudioStream","status":null}}
+{"status":204,"type":"application/xml","probe":{"error":"notAudioStream","status":null}}
+{"status":204,"type":"image/jpeg","probe":"playable"}
+{"status":204,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":299,"type":null,"probe":"playable"}
+{"status":299,"type":"","probe":"playable"}
+{"status":299,"type":"audio/flac","probe":"playable"}
+{"status":299,"type":"application/octet-stream","probe":"playable"}
+{"status":299,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":299,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":299,"type":"text/plain","probe":{"error":"notAudioStream","status":null}}
+{"status":299,"type":"application/json","probe":{"error":"notAudioStream","status":null}}
+{"status":299,"type":"application/problem+json","probe":{"error":"notAudioStream","status":null}}
+{"status":299,"type":"application/xml","probe":{"error":"notAudioStream","status":null}}
+{"status":299,"type":"image/jpeg","probe":"playable"}
+{"status":299,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":300,"type":null,"probe":{"error":"unsupportedResponse","status":300}}
+{"status":300,"type":"","probe":{"error":"unsupportedResponse","status":300}}
+{"status":300,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":300}}
+{"status":300,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":300}}
+{"status":300,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":300,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":300,"type":"text/plain","probe":{"error":"unsupportedResponse","status":300}}
+{"status":300,"type":"application/json","probe":{"error":"unsupportedResponse","status":300}}
+{"status":300,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":300}}
+{"status":300,"type":"application/xml","probe":{"error":"unsupportedResponse","status":300}}
+{"status":300,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":300}}
+{"status":300,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":301,"type":null,"probe":{"error":"unsupportedResponse","status":301}}
+{"status":301,"type":"","probe":{"error":"unsupportedResponse","status":301}}
+{"status":301,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":301}}
+{"status":301,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":301}}
+{"status":301,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":301,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":301,"type":"text/plain","probe":{"error":"unsupportedResponse","status":301}}
+{"status":301,"type":"application/json","probe":{"error":"unsupportedResponse","status":301}}
+{"status":301,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":301}}
+{"status":301,"type":"application/xml","probe":{"error":"unsupportedResponse","status":301}}
+{"status":301,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":301}}
+{"status":301,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":302,"type":null,"probe":{"error":"unsupportedResponse","status":302}}
+{"status":302,"type":"","probe":{"error":"unsupportedResponse","status":302}}
+{"status":302,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":302}}
+{"status":302,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":302}}
+{"status":302,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":302,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":302,"type":"text/plain","probe":{"error":"unsupportedResponse","status":302}}
+{"status":302,"type":"application/json","probe":{"error":"unsupportedResponse","status":302}}
+{"status":302,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":302}}
+{"status":302,"type":"application/xml","probe":{"error":"unsupportedResponse","status":302}}
+{"status":302,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":302}}
+{"status":302,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":304,"type":null,"probe":{"error":"unsupportedResponse","status":304}}
+{"status":304,"type":"","probe":{"error":"unsupportedResponse","status":304}}
+{"status":304,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":304}}
+{"status":304,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":304}}
+{"status":304,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":304,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":304,"type":"text/plain","probe":{"error":"unsupportedResponse","status":304}}
+{"status":304,"type":"application/json","probe":{"error":"unsupportedResponse","status":304}}
+{"status":304,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":304}}
+{"status":304,"type":"application/xml","probe":{"error":"unsupportedResponse","status":304}}
+{"status":304,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":304}}
+{"status":304,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":399,"type":null,"probe":{"error":"unsupportedResponse","status":399}}
+{"status":399,"type":"","probe":{"error":"unsupportedResponse","status":399}}
+{"status":399,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":399}}
+{"status":399,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":399}}
+{"status":399,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":399,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":399,"type":"text/plain","probe":{"error":"unsupportedResponse","status":399}}
+{"status":399,"type":"application/json","probe":{"error":"unsupportedResponse","status":399}}
+{"status":399,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":399}}
+{"status":399,"type":"application/xml","probe":{"error":"unsupportedResponse","status":399}}
+{"status":399,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":399}}
+{"status":399,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":400,"type":null,"probe":{"error":"unsupportedResponse","status":400}}
+{"status":400,"type":"","probe":{"error":"unsupportedResponse","status":400}}
+{"status":400,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":400}}
+{"status":400,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":400}}
+{"status":400,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":400,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":400,"type":"text/plain","probe":{"error":"unsupportedResponse","status":400}}
+{"status":400,"type":"application/json","probe":{"error":"unsupportedResponse","status":400}}
+{"status":400,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":400}}
+{"status":400,"type":"application/xml","probe":{"error":"unsupportedResponse","status":400}}
+{"status":400,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":400}}
+{"status":400,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":401,"type":null,"probe":{"error":"unauthorized","status":401}}
+{"status":401,"type":"","probe":{"error":"unauthorized","status":401}}
+{"status":401,"type":"audio/flac","probe":{"error":"unauthorized","status":401}}
+{"status":401,"type":"application/octet-stream","probe":{"error":"unauthorized","status":401}}
+{"status":401,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":401,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":401,"type":"text/plain","probe":{"error":"unauthorized","status":401}}
+{"status":401,"type":"application/json","probe":{"error":"unauthorized","status":401}}
+{"status":401,"type":"application/problem+json","probe":{"error":"unauthorized","status":401}}
+{"status":401,"type":"application/xml","probe":{"error":"unauthorized","status":401}}
+{"status":401,"type":"image/jpeg","probe":{"error":"unauthorized","status":401}}
+{"status":401,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":402,"type":null,"probe":{"error":"unsupportedResponse","status":402}}
+{"status":402,"type":"","probe":{"error":"unsupportedResponse","status":402}}
+{"status":402,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":402}}
+{"status":402,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":402}}
+{"status":402,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":402,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":402,"type":"text/plain","probe":{"error":"unsupportedResponse","status":402}}
+{"status":402,"type":"application/json","probe":{"error":"unsupportedResponse","status":402}}
+{"status":402,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":402}}
+{"status":402,"type":"application/xml","probe":{"error":"unsupportedResponse","status":402}}
+{"status":402,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":402}}
+{"status":402,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":403,"type":null,"probe":{"error":"unauthorized","status":401}}
+{"status":403,"type":"","probe":{"error":"unauthorized","status":401}}
+{"status":403,"type":"audio/flac","probe":{"error":"unauthorized","status":401}}
+{"status":403,"type":"application/octet-stream","probe":{"error":"unauthorized","status":401}}
+{"status":403,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":403,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":403,"type":"text/plain","probe":{"error":"unauthorized","status":401}}
+{"status":403,"type":"application/json","probe":{"error":"unauthorized","status":401}}
+{"status":403,"type":"application/problem+json","probe":{"error":"unauthorized","status":401}}
+{"status":403,"type":"application/xml","probe":{"error":"unauthorized","status":401}}
+{"status":403,"type":"image/jpeg","probe":{"error":"unauthorized","status":401}}
+{"status":403,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":404,"type":null,"probe":{"error":"streamUnavailable","status":404}}
+{"status":404,"type":"","probe":{"error":"streamUnavailable","status":404}}
+{"status":404,"type":"audio/flac","probe":{"error":"streamUnavailable","status":404}}
+{"status":404,"type":"application/octet-stream","probe":{"error":"streamUnavailable","status":404}}
+{"status":404,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":404,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":404,"type":"text/plain","probe":{"error":"streamUnavailable","status":404}}
+{"status":404,"type":"application/json","probe":{"error":"streamUnavailable","status":404}}
+{"status":404,"type":"application/problem+json","probe":{"error":"streamUnavailable","status":404}}
+{"status":404,"type":"application/xml","probe":{"error":"streamUnavailable","status":404}}
+{"status":404,"type":"image/jpeg","probe":{"error":"streamUnavailable","status":404}}
+{"status":404,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":405,"type":null,"probe":{"error":"unsupportedResponse","status":405}}
+{"status":405,"type":"","probe":{"error":"unsupportedResponse","status":405}}
+{"status":405,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":405}}
+{"status":405,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":405}}
+{"status":405,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":405,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":405,"type":"text/plain","probe":{"error":"unsupportedResponse","status":405}}
+{"status":405,"type":"application/json","probe":{"error":"unsupportedResponse","status":405}}
+{"status":405,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":405}}
+{"status":405,"type":"application/xml","probe":{"error":"unsupportedResponse","status":405}}
+{"status":405,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":405}}
+{"status":405,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":408,"type":null,"probe":{"error":"unsupportedResponse","status":408}}
+{"status":408,"type":"","probe":{"error":"unsupportedResponse","status":408}}
+{"status":408,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":408}}
+{"status":408,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":408}}
+{"status":408,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":408,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":408,"type":"text/plain","probe":{"error":"unsupportedResponse","status":408}}
+{"status":408,"type":"application/json","probe":{"error":"unsupportedResponse","status":408}}
+{"status":408,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":408}}
+{"status":408,"type":"application/xml","probe":{"error":"unsupportedResponse","status":408}}
+{"status":408,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":408}}
+{"status":408,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":410,"type":null,"probe":{"error":"unsupportedResponse","status":410}}
+{"status":410,"type":"","probe":{"error":"unsupportedResponse","status":410}}
+{"status":410,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":410}}
+{"status":410,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":410}}
+{"status":410,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":410,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":410,"type":"text/plain","probe":{"error":"unsupportedResponse","status":410}}
+{"status":410,"type":"application/json","probe":{"error":"unsupportedResponse","status":410}}
+{"status":410,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":410}}
+{"status":410,"type":"application/xml","probe":{"error":"unsupportedResponse","status":410}}
+{"status":410,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":410}}
+{"status":410,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":413,"type":null,"probe":{"error":"unsupportedResponse","status":413}}
+{"status":413,"type":"","probe":{"error":"unsupportedResponse","status":413}}
+{"status":413,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":413}}
+{"status":413,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":413}}
+{"status":413,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":413,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":413,"type":"text/plain","probe":{"error":"unsupportedResponse","status":413}}
+{"status":413,"type":"application/json","probe":{"error":"unsupportedResponse","status":413}}
+{"status":413,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":413}}
+{"status":413,"type":"application/xml","probe":{"error":"unsupportedResponse","status":413}}
+{"status":413,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":413}}
+{"status":413,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":418,"type":null,"probe":{"error":"unsupportedResponse","status":418}}
+{"status":418,"type":"","probe":{"error":"unsupportedResponse","status":418}}
+{"status":418,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":418}}
+{"status":418,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":418}}
+{"status":418,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":418,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":418,"type":"text/plain","probe":{"error":"unsupportedResponse","status":418}}
+{"status":418,"type":"application/json","probe":{"error":"unsupportedResponse","status":418}}
+{"status":418,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":418}}
+{"status":418,"type":"application/xml","probe":{"error":"unsupportedResponse","status":418}}
+{"status":418,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":418}}
+{"status":418,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":429,"type":null,"probe":{"error":"unsupportedResponse","status":429}}
+{"status":429,"type":"","probe":{"error":"unsupportedResponse","status":429}}
+{"status":429,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":429}}
+{"status":429,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":429}}
+{"status":429,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":429,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":429,"type":"text/plain","probe":{"error":"unsupportedResponse","status":429}}
+{"status":429,"type":"application/json","probe":{"error":"unsupportedResponse","status":429}}
+{"status":429,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":429}}
+{"status":429,"type":"application/xml","probe":{"error":"unsupportedResponse","status":429}}
+{"status":429,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":429}}
+{"status":429,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":451,"type":null,"probe":{"error":"unsupportedResponse","status":451}}
+{"status":451,"type":"","probe":{"error":"unsupportedResponse","status":451}}
+{"status":451,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":451}}
+{"status":451,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":451}}
+{"status":451,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":451,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":451,"type":"text/plain","probe":{"error":"unsupportedResponse","status":451}}
+{"status":451,"type":"application/json","probe":{"error":"unsupportedResponse","status":451}}
+{"status":451,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":451}}
+{"status":451,"type":"application/xml","probe":{"error":"unsupportedResponse","status":451}}
+{"status":451,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":451}}
+{"status":451,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":499,"type":null,"probe":{"error":"unsupportedResponse","status":499}}
+{"status":499,"type":"","probe":{"error":"unsupportedResponse","status":499}}
+{"status":499,"type":"audio/flac","probe":{"error":"unsupportedResponse","status":499}}
+{"status":499,"type":"application/octet-stream","probe":{"error":"unsupportedResponse","status":499}}
+{"status":499,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":499,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":499,"type":"text/plain","probe":{"error":"unsupportedResponse","status":499}}
+{"status":499,"type":"application/json","probe":{"error":"unsupportedResponse","status":499}}
+{"status":499,"type":"application/problem+json","probe":{"error":"unsupportedResponse","status":499}}
+{"status":499,"type":"application/xml","probe":{"error":"unsupportedResponse","status":499}}
+{"status":499,"type":"image/jpeg","probe":{"error":"unsupportedResponse","status":499}}
+{"status":499,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":500,"type":null,"probe":{"error":"serverError","status":500}}
+{"status":500,"type":"","probe":{"error":"serverError","status":500}}
+{"status":500,"type":"audio/flac","probe":{"error":"serverError","status":500}}
+{"status":500,"type":"application/octet-stream","probe":{"error":"serverError","status":500}}
+{"status":500,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":500,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":500,"type":"text/plain","probe":{"error":"serverError","status":500}}
+{"status":500,"type":"application/json","probe":{"error":"serverError","status":500}}
+{"status":500,"type":"application/problem+json","probe":{"error":"serverError","status":500}}
+{"status":500,"type":"application/xml","probe":{"error":"serverError","status":500}}
+{"status":500,"type":"image/jpeg","probe":{"error":"serverError","status":500}}
+{"status":500,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":501,"type":null,"probe":{"error":"serverError","status":501}}
+{"status":501,"type":"","probe":{"error":"serverError","status":501}}
+{"status":501,"type":"audio/flac","probe":{"error":"serverError","status":501}}
+{"status":501,"type":"application/octet-stream","probe":{"error":"serverError","status":501}}
+{"status":501,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":501,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":501,"type":"text/plain","probe":{"error":"serverError","status":501}}
+{"status":501,"type":"application/json","probe":{"error":"serverError","status":501}}
+{"status":501,"type":"application/problem+json","probe":{"error":"serverError","status":501}}
+{"status":501,"type":"application/xml","probe":{"error":"serverError","status":501}}
+{"status":501,"type":"image/jpeg","probe":{"error":"serverError","status":501}}
+{"status":501,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":502,"type":null,"probe":{"error":"serverError","status":502}}
+{"status":502,"type":"","probe":{"error":"serverError","status":502}}
+{"status":502,"type":"audio/flac","probe":{"error":"serverError","status":502}}
+{"status":502,"type":"application/octet-stream","probe":{"error":"serverError","status":502}}
+{"status":502,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":502,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":502,"type":"text/plain","probe":{"error":"serverError","status":502}}
+{"status":502,"type":"application/json","probe":{"error":"serverError","status":502}}
+{"status":502,"type":"application/problem+json","probe":{"error":"serverError","status":502}}
+{"status":502,"type":"application/xml","probe":{"error":"serverError","status":502}}
+{"status":502,"type":"image/jpeg","probe":{"error":"serverError","status":502}}
+{"status":502,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":503,"type":null,"probe":{"error":"serverError","status":503}}
+{"status":503,"type":"","probe":{"error":"serverError","status":503}}
+{"status":503,"type":"audio/flac","probe":{"error":"serverError","status":503}}
+{"status":503,"type":"application/octet-stream","probe":{"error":"serverError","status":503}}
+{"status":503,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":503,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":503,"type":"text/plain","probe":{"error":"serverError","status":503}}
+{"status":503,"type":"application/json","probe":{"error":"serverError","status":503}}
+{"status":503,"type":"application/problem+json","probe":{"error":"serverError","status":503}}
+{"status":503,"type":"application/xml","probe":{"error":"serverError","status":503}}
+{"status":503,"type":"image/jpeg","probe":{"error":"serverError","status":503}}
+{"status":503,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":504,"type":null,"probe":{"error":"serverError","status":504}}
+{"status":504,"type":"","probe":{"error":"serverError","status":504}}
+{"status":504,"type":"audio/flac","probe":{"error":"serverError","status":504}}
+{"status":504,"type":"application/octet-stream","probe":{"error":"serverError","status":504}}
+{"status":504,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":504,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":504,"type":"text/plain","probe":{"error":"serverError","status":504}}
+{"status":504,"type":"application/json","probe":{"error":"serverError","status":504}}
+{"status":504,"type":"application/problem+json","probe":{"error":"serverError","status":504}}
+{"status":504,"type":"application/xml","probe":{"error":"serverError","status":504}}
+{"status":504,"type":"image/jpeg","probe":{"error":"serverError","status":504}}
+{"status":504,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"status":599,"type":null,"probe":{"error":"serverError","status":599}}
+{"status":599,"type":"","probe":{"error":"serverError","status":599}}
+{"status":599,"type":"audio/flac","probe":{"error":"serverError","status":599}}
+{"status":599,"type":"application/octet-stream","probe":{"error":"serverError","status":599}}
+{"status":599,"type":"text/html","probe":{"error":"webPage","status":null}}
+{"status":599,"type":"TEXT/HTML; charset=utf-8","probe":{"error":"webPage","status":null}}
+{"status":599,"type":"text/plain","probe":{"error":"serverError","status":599}}
+{"status":599,"type":"application/json","probe":{"error":"serverError","status":599}}
+{"status":599,"type":"application/problem+json","probe":{"error":"serverError","status":599}}
+{"status":599,"type":"application/xml","probe":{"error":"serverError","status":599}}
+{"status":599,"type":"image/jpeg","probe":{"error":"serverError","status":599}}
+{"status":599,"type":" text/html ","probe":{"error":"webPage","status":null}}
+{"seed":0,"config":[1,50,2,3],"trace":["get 0+1","get 1+1","  (library grew)","get 2+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":1,"config":[5,50,3,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":2,"config":[4,50,2,2],"trace":["get 0+4","get 2+4","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":3,"config":[2,50,2,1],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":4,"config":[3,50,1,3],"trace":["get 0+3","get 3+3","  -> 429"],"outcome":{"error":"serverError","status":429}}
+{"seed":5,"config":[4,3,3,4],"trace":["get 0+4","  -> socket #0","get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":6,"config":[3,50,2,3],"trace":["get 0+3","get 3+3","get 6+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6"],"skipped":0}}
+{"seed":7,"config":[1,50,3,3],"trace":["get 0+1","  -> 500","get 0+1","  (library shrank)","get 1+1","get 2+1","get 3+1","get 4+1"],"outcome":{"ids":["it-0","it-1","it-2","it-5"],"skipped":1}}
+{"seed":8,"config":[5,50,3,4],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":1}}
+{"seed":9,"config":[2,50,1,3],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":10,"config":[1,50,3,0],"trace":["get 0+1","get 1+1","  (library shrank)","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":0}}
+{"seed":11,"config":[1,50,3,1],"trace":["get 0+1","get 1+1"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":12,"config":[2,3,3,4],"trace":["get 0+2"],"outcome":{"ids":["it-1"],"skipped":1}}
+{"seed":13,"config":[1,4,3,4],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1"],"outcome":{"ids":["it-1","it-3"],"skipped":1}}
+{"seed":14,"config":[5,4,1,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":15,"config":[2,50,2,3],"trace":["get 0+2","  (library shrank)","get 2+2"],"outcome":{"ids":["it-0","it-2","it-3","it-4"],"skipped":0}}
+{"seed":16,"config":[1,50,3,2],"trace":["get 0+1","get 1+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":17,"config":[4,50,3,0],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-2","new-0"],"skipped":1}}
+{"seed":18,"config":[2,50,3,3],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":19,"config":[2,1,3,2],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":20,"config":[3,50,3,0],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":21,"config":[4,3,1,4],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":22,"config":[2,50,3,3],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":23,"config":[2,50,2,2],"trace":["get 0+2","get 2+2","get 3+2","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":24,"config":[3,50,2,4],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-1","it-2"],"skipped":1}}
+{"seed":25,"config":[3,3,2,1],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5"],"skipped":1}}
+{"seed":26,"config":[1,50,1,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":27,"config":[4,2,3,3],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":28,"config":[1,50,1,4],"trace":["get 0+1","get 1+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":29,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":1}}
+{"seed":30,"config":[1,50,1,4],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":31,"config":[2,50,1,0],"trace":["get 0+2","  -> 429"],"outcome":{"error":"serverError","status":429}}
+{"seed":32,"config":[3,50,1,4],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":33,"config":[4,50,1,3],"trace":["get 0+4","get 4+4","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":34,"config":[1,50,1,4],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":35,"config":[1,50,3,4],"trace":["get 0+1","get 1+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":36,"config":[3,50,2,2],"trace":["get 0+3","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":37,"config":[2,50,2,0],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":38,"config":[5,50,2,4],"trace":["get 0+5","get 5+5","  -> 429","get 5+5","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":2}}
+{"seed":39,"config":[3,1,1,2],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":40,"config":[4,50,3,3],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","new-0"],"skipped":0}}
+{"seed":41,"config":[2,50,1,1],"trace":["get 0+2","  (library grew)"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":42,"config":[3,50,1,3],"trace":["get 0+3","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":43,"config":[4,50,2,4],"trace":["get 0+4","  (library grew)"],"outcome":{"ids":["it-0","it-1","new-0"],"skipped":0}}
+{"seed":44,"config":[5,50,2,4],"trace":["get 0+5","  -> socket #0","get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":45,"config":[2,50,3,4],"trace":["get 0+2","get 2+2","get 4+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":46,"config":[4,4,2,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":47,"config":[1,50,3,0],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1","get 3+1","get 4+1","  (library grew)","get 5+1","get 6+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5","it-6"],"skipped":0}}
+{"seed":48,"config":[1,50,2,0],"trace":["get 0+1","get 1+1","get 2+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":49,"config":[3,1,2,0],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":50,"config":[2,50,2,4],"trace":["get 0+2","  (library grew)","get 2+2","get 4+2","get 6+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5"],"skipped":2}}
+{"seed":51,"config":[3,50,2,2],"trace":["get 0+3","get 3+3","get 5+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":52,"config":[5,50,3,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":53,"config":[2,3,2,3],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":54,"config":[2,1,3,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":55,"config":[2,50,2,0],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":56,"config":[5,4,1,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":57,"config":[4,50,1,0],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":58,"config":[5,50,3,1],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":59,"config":[3,50,1,4],"trace":["get 0+3","get 3+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":60,"config":[3,50,2,1],"trace":["get 0+3","get 3+3","  (library shrank)","get 2+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-6","it-4"],"skipped":1}}
+{"seed":61,"config":[5,50,2,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":62,"config":[4,50,3,2],"trace":["get 0+4","get 4+4","  (library shrank)","get 3+4","get 5+4","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":63,"config":[1,50,1,4],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":64,"config":[4,50,3,2],"trace":["get 0+4","get 4+4","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":65,"config":[1,50,1,3],"trace":["get 0+1","  (library grew)","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-2","new-0"],"skipped":1}}
+{"seed":66,"config":[2,50,3,3],"trace":["get 0+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":67,"config":[3,50,2,3],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":0}}
+{"seed":68,"config":[1,50,2,0],"trace":["get 0+1","get 1+1","  (library shrank)","get 2+1","  (library shrank)","get 3+1"],"outcome":{"ids":["it-0","it-1","it-4"],"skipped":0}}
+{"seed":69,"config":[5,50,1,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":70,"config":[1,50,2,0],"trace":["get 0+1","get 1+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":71,"config":[5,4,3,2],"trace":["get 0+5","get 5+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":72,"config":[3,50,3,2],"trace":["get 0+3","  -> 500","get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":73,"config":[2,50,1,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":74,"config":[5,50,3,4],"trace":["get 0+5","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":75,"config":[5,50,2,4],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":76,"config":[4,50,1,0],"trace":["get 0+4","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":77,"config":[3,50,2,3],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":78,"config":[5,50,2,2],"trace":["get 0+5","get 1+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":79,"config":[4,50,3,4],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":80,"config":[5,50,1,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-4"],"skipped":1}}
+{"seed":81,"config":[4,50,2,2],"trace":["get 0+4","get 4+4","  -> 500","get 4+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":82,"config":[5,50,2,2],"trace":["get 0+5","  (library shrank)","get 3+5","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":83,"config":[1,50,1,0],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library grew)","get 4+1"],"outcome":{"ids":["it-1","it-2","new-3"],"skipped":1}}
+{"seed":84,"config":[3,50,1,3],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":85,"config":[2,50,1,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":86,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":87,"config":[3,50,1,1],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":88,"config":[1,50,3,0],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":89,"config":[3,4,3,2],"trace":["get 0+3","get 3+3","  (library shrank)","get 2+3","get 4+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":90,"config":[3,3,3,3],"trace":["get 0+3","get 3+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":91,"config":[1,2,1,3],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":92,"config":[3,50,2,3],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":1}}
+{"seed":93,"config":[3,50,2,2],"trace":["get 0+3","  (library shrank)","get 3+3","  -> socket #1","get 3+3","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":94,"config":[1,3,1,4],"trace":["get 0+1","get 1+1","get 2+1"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":95,"config":[3,3,1,4],"trace":["get 0+3","  -> socket #0"],"outcome":{"error":"notReachable","status":null}}
+{"seed":96,"config":[3,50,1,2],"trace":["get 0+3","get 3+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":97,"config":[5,50,1,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":98,"config":[2,50,2,0],"trace":["get 0+2","  (library grew)","get 2+2"],"outcome":{"ids":["it-0","it-1","new-0"],"skipped":0}}
+{"seed":99,"config":[3,50,1,0],"trace":["get 0+3","get 3+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":100,"config":[4,50,1,4],"trace":["get 0+4","  (library grew)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":101,"config":[4,50,2,3],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":102,"config":[1,1,2,1],"trace":["get 0+1","  (library grew)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":103,"config":[2,1,1,4],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":104,"config":[2,50,2,2],"trace":["get 0+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":105,"config":[2,3,3,3],"trace":["get 0+2","  -> socket #0","get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":106,"config":[3,1,3,0],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":1}}
+{"seed":107,"config":[4,50,3,4],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":108,"config":[1,3,3,2],"trace":["get 0+1","get 1+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":109,"config":[4,50,2,3],"trace":["get 0+4","  -> socket #0","get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-6"],"skipped":1}}
+{"seed":110,"config":[3,50,2,2],"trace":["get 0+3","get 2+3","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":111,"config":[2,50,2,0],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":112,"config":[3,1,3,0],"trace":["get 0+3"],"outcome":{"ids":["it-1","it-2"],"skipped":1}}
+{"seed":113,"config":[4,4,1,3],"trace":["get 0+4","get 4+4","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","new-1"],"skipped":1}}
+{"seed":114,"config":[5,50,1,3],"trace":["get 0+5","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":115,"config":[5,1,2,3],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":0}}
+{"seed":116,"config":[2,2,3,0],"trace":["get 0+2","get 2+2","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-4"],"skipped":0}}
+{"seed":117,"config":[1,50,2,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":118,"config":[5,50,2,2],"trace":["get 0+5","get 4+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":119,"config":[4,2,3,0],"trace":["get 0+4","  (library grew)"],"outcome":{"ids":["it-0","it-1","new-0"],"skipped":0}}
+{"seed":120,"config":[5,50,1,3],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":121,"config":[1,3,1,3],"trace":["get 0+1","get 1+1","get 2+1","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":122,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":123,"config":[2,50,1,2],"trace":["get 0+2","  (library shrank)","get 2+2","get 3+2","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":124,"config":[3,50,1,0],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":125,"config":[4,3,2,1],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-1","it-2","it-3","it-4","it-5","it-6"],"skipped":1}}
+{"seed":126,"config":[2,50,2,4],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":127,"config":[3,50,1,0],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":128,"config":[2,50,1,2],"trace":["get 0+2","  -> socket #0"],"outcome":{"error":"notReachable","status":null}}
+{"seed":129,"config":[3,50,1,0],"trace":["get 0+3","  (library grew)","get 3+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":130,"config":[3,2,1,0],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":131,"config":[4,50,3,3],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6"],"skipped":0}}
+{"seed":132,"config":[3,50,2,2],"trace":["get 0+3","  (library shrank)","get 2+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":133,"config":[5,50,2,0],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6"],"skipped":0}}
+{"seed":134,"config":[4,4,1,0],"trace":["get 0+4","get 4+4","  (library grew)","get 8+4"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5","it-6","it-7","it-8","new-1"],"skipped":1}}
+{"seed":135,"config":[5,50,2,1],"trace":["get 0+5","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":136,"config":[2,50,3,0],"trace":["get 0+2","  (library shrank)","get 2+2"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":0}}
+{"seed":137,"config":[2,50,1,0],"trace":["get 0+2","get 2+2","get 4+2","get 6+2","  (library grew)","get 8+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-6","new-3"],"skipped":2}}
+{"seed":138,"config":[2,2,2,4],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1"],"skipped":1}}
+{"seed":139,"config":[3,3,2,2],"trace":["get 0+3","  (library shrank)","get 3+3","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":140,"config":[3,50,1,3],"trace":["get 0+3","  (library grew)","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","new-0"],"skipped":0}}
+{"seed":141,"config":[5,3,1,0],"trace":["get 0+5","get 5+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":142,"config":[2,3,1,2],"trace":["get 0+2","  (library shrank)","get 2+2","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":143,"config":[1,50,1,0],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":144,"config":[2,50,1,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":145,"config":[4,50,3,3],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-1","it-2"],"skipped":1}}
+{"seed":146,"config":[3,50,3,3],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":147,"config":[4,50,3,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":148,"config":[4,50,1,1],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":149,"config":[4,50,2,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":150,"config":[5,50,2,4],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":151,"config":[5,50,2,4],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-1","it-3","it-4"],"skipped":2}}
+{"seed":152,"config":[4,50,3,0],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":153,"config":[3,50,1,4],"trace":["get 0+3","get 3+3","  (library shrank)","get 2+3","  (library shrank)","get 1+3"],"outcome":{"ids":["it-0","it-1","it-2","it-4"],"skipped":0}}
+{"seed":154,"config":[2,50,3,2],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":155,"config":[1,50,1,2],"trace":["get 0+1","get 1+1","get 2+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":156,"config":[4,50,2,0],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":157,"config":[5,50,1,2],"trace":["get 0+5","get 1+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":158,"config":[4,50,2,1],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":0}}
+{"seed":159,"config":[1,50,3,4],"trace":["get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":160,"config":[1,50,1,2],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":161,"config":[2,50,3,0],"trace":["get 0+2","get 2+2","get 4+2","  (library shrank)","get 6+2"],"outcome":{"ids":["it-0","it-2","it-3","it-4","it-6"],"skipped":1}}
+{"seed":162,"config":[1,50,2,0],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":163,"config":[2,50,2,4],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"ids":["it-1","it-2","it-3","it-4"],"skipped":1}}
+{"seed":164,"config":[3,50,3,1],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":165,"config":[1,2,1,1],"trace":["get 0+1","  (library shrank)","get 1+1"],"outcome":{"ids":["it-0","it-2"],"skipped":0}}
+{"seed":166,"config":[3,50,3,2],"trace":["get 0+3","  (library shrank)","get 3+3","get 6+3","get 7+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":167,"config":[1,4,3,1],"trace":["get 0+1","  (library grew)","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-1","it-2","it-3"],"skipped":1}}
+{"seed":168,"config":[2,1,1,4],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":169,"config":[2,50,3,0],"trace":["get 0+2","get 2+2","  (library grew)","get 4+2","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2","new-1","new-2"],"skipped":0}}
+{"seed":170,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":171,"config":[2,50,2,4],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":172,"config":[3,2,1,3],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5"],"skipped":1}}
+{"seed":173,"config":[3,50,2,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":174,"config":[3,50,1,0],"trace":["get 0+3"],"outcome":{"ids":["it-1"],"skipped":1}}
+{"seed":175,"config":[3,50,1,2],"trace":["get 0+3","get 3+3","get 5+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":176,"config":[3,50,2,1],"trace":["get 0+3","  (library shrank)","get 3+3","  -> 500","get 3+3"],"outcome":{"ids":["it-1","it-2","it-3","it-4","it-6"],"skipped":1}}
+{"seed":177,"config":[3,3,2,2],"trace":["get 0+3","  -> socket #0","get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":178,"config":[3,4,3,3],"trace":["get 0+3","  (library grew)"],"outcome":{"ids":["it-0","new-0"],"skipped":0}}
+{"seed":179,"config":[1,50,2,2],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library grew)","get 4+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":180,"config":[1,50,3,2],"trace":["get 0+1","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":181,"config":[3,50,1,3],"trace":["get 0+3","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":182,"config":[2,3,1,4],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":183,"config":[5,1,1,0],"trace":["get 0+5"],"outcome":{"ids":["it-1","it-2","it-4"],"skipped":2}}
+{"seed":184,"config":[1,50,1,3],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":185,"config":[2,50,1,4],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":186,"config":[1,50,2,4],"trace":["get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":187,"config":[2,50,3,4],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1"],"skipped":1}}
+{"seed":188,"config":[2,1,1,0],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":1}}
+{"seed":189,"config":[4,50,1,2],"trace":["get 0+4","get 3+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":190,"config":[4,1,1,2],"trace":["get 0+4","  (library grew)"],"outcome":{"ids":["it-0","new-0"],"skipped":1}}
+{"seed":191,"config":[4,50,2,4],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":1}}
+{"seed":192,"config":[1,50,1,1],"trace":["get 0+1","get 1+1","get 2+1","  (library grew)","get 3+1","  (library shrank)","get 2+1","get 3+1","  (library grew)","get 4+1","get 5+1","  (library shrank)","get 4+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","new-2","it-6"],"skipped":0}}
+{"seed":193,"config":[1,50,2,4],"trace":["get 0+1","  (library grew)","get 1+1","  (library shrank)"],"outcome":{"ids":[],"skipped":1}}
+{"seed":194,"config":[5,50,1,4],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1"],"skipped":1}}
+{"seed":195,"config":[2,1,3,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":196,"config":[3,50,3,1],"trace":["get 0+3","  (library grew)","get 3+3","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":197,"config":[2,50,3,2],"trace":["get 0+2","get 2+2","get 3+2","  (library grew)","get 4+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":198,"config":[4,50,1,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":199,"config":[4,50,2,2],"trace":["get 0+4","  (library grew)","get 4+4","get 8+4","get 9+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":200,"config":[3,2,2,4],"trace":["get 0+3","get 3+3","  -> 429","get 3+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":201,"config":[4,50,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":1}}
+{"seed":202,"config":[2,50,2,1],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":203,"config":[1,50,2,4],"trace":["get 0+1","get 1+1","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":204,"config":[2,50,1,3],"trace":["get 0+2","  (library grew)","get 2+2","get 4+2","  (library shrank)","get 3+2","get 5+2","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5","new-0","it-4"],"skipped":0}}
+{"seed":205,"config":[3,2,3,3],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":206,"config":[3,50,1,3],"trace":["get 0+3","get 3+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":207,"config":[3,50,2,2],"trace":["get 0+3","get 1+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":208,"config":[4,50,2,3],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":1}}
+{"seed":209,"config":[3,50,3,1],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":0}}
+{"seed":210,"config":[4,50,2,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":211,"config":[1,50,2,2],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":212,"config":[2,50,1,3],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":213,"config":[2,3,2,4],"trace":["get 0+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":214,"config":[3,50,3,1],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":215,"config":[3,50,1,3],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":216,"config":[1,4,3,2],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":217,"config":[2,2,1,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":218,"config":[4,50,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":219,"config":[2,50,2,0],"trace":["get 0+2","  (library shrank)","get 2+2","  (library shrank)"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":220,"config":[5,50,1,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":221,"config":[3,4,1,2],"trace":["get 0+3","get 3+3","get 5+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":222,"config":[5,1,3,3],"trace":["get 0+5","  (library grew)"],"outcome":{"ids":["it-0","it-1","new-0"],"skipped":0}}
+{"seed":223,"config":[2,3,3,3],"trace":["get 0+2","  (library shrank)","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-2","it-3","it-4","it-5","it-6"],"skipped":0}}
+{"seed":224,"config":[5,4,1,0],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-2","it-3","it-4"],"skipped":1}}
+{"seed":225,"config":[5,50,3,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":226,"config":[4,50,2,3],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7"],"skipped":0}}
+{"seed":227,"config":[3,3,2,0],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-0","it-2"],"skipped":0}}
+{"seed":228,"config":[5,2,2,0],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":229,"config":[2,3,2,4],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":230,"config":[1,1,3,2],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":231,"config":[5,50,2,4],"trace":["get 0+5","  -> 429","get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":232,"config":[5,50,3,0],"trace":["get 0+5","  (library grew)","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":1}}
+{"seed":233,"config":[3,50,3,3],"trace":["get 0+3","  (library grew)","get 3+3","  (library shrank)","get 2+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":234,"config":[4,50,2,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":235,"config":[4,50,1,4],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-1"],"skipped":0}}
+{"seed":236,"config":[2,50,2,2],"trace":["get 0+2","  (library grew)","get 2+2","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":237,"config":[3,50,3,2],"trace":["get 0+3","get 3+3","get 4+3","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":238,"config":[4,50,1,2],"trace":["get 0+4","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":239,"config":[1,50,3,0],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","get 6+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":240,"config":[1,50,1,4],"trace":["get 0+1","  (library grew)","get 1+1","get 2+1","get 3+1","get 4+1","  (library shrank)","get 3+1","get 4+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","new-0"],"skipped":0}}
+{"seed":241,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":1}}
+{"seed":242,"config":[4,50,1,3],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":243,"config":[2,50,2,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":244,"config":[4,50,1,3],"trace":["get 0+4","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":245,"config":[3,50,3,2],"trace":["get 0+3","  (library shrank)","get 3+3","get 6+3","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":246,"config":[4,50,2,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":247,"config":[3,50,2,1],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-1"],"skipped":0}}
+{"seed":248,"config":[2,50,1,0],"trace":["get 0+2","get 2+2","  (library shrank)","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":249,"config":[3,50,2,2],"trace":["get 0+3","  (library grew)","get 3+3","  (library shrank)","get 2+3","get 5+3","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":250,"config":[4,50,3,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":251,"config":[4,50,2,4],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":2}}
+{"seed":252,"config":[3,50,3,0],"trace":["get 0+3","get 3+3","get 6+3"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5"],"skipped":1}}
+{"seed":253,"config":[2,3,2,1],"trace":["get 0+2","  -> 429","get 0+2","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":254,"config":[5,50,2,3],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":255,"config":[2,1,3,0],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":256,"config":[2,4,3,4],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":257,"config":[1,50,3,4],"trace":["get 0+1","get 1+1","get 2+1"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":258,"config":[1,50,2,2],"trace":["get 0+1","get 1+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":259,"config":[1,50,2,4],"trace":["get 0+1","get 1+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":260,"config":[1,50,2,1],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":261,"config":[5,50,2,0],"trace":["get 0+5","get 5+5","get 10+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7","it-8","it-9"],"skipped":0}}
+{"seed":262,"config":[2,3,1,2],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":263,"config":[4,50,2,1],"trace":["get 0+4","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":264,"config":[5,3,1,1],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-1"],"skipped":0}}
+{"seed":265,"config":[5,50,2,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":266,"config":[1,50,2,4],"trace":["get 0+1","get 1+1","get 2+1","  (library grew)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":267,"config":[2,3,1,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":268,"config":[2,50,3,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":269,"config":[1,50,1,0],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":270,"config":[3,50,1,0],"trace":["get 0+3","  (library grew)","get 3+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","new-0"],"skipped":0}}
+{"seed":271,"config":[5,50,1,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":272,"config":[3,50,1,3],"trace":["get 0+3","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":273,"config":[4,50,2,0],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":0}}
+{"seed":274,"config":[4,50,2,1],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":0}}
+{"seed":275,"config":[4,50,1,4],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":276,"config":[5,50,2,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":1}}
+{"seed":277,"config":[3,50,2,2],"trace":["get 0+3","get 2+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":278,"config":[4,50,1,1],"trace":["get 0+4","  -> socket #0"],"outcome":{"error":"notReachable","status":null}}
+{"seed":279,"config":[5,50,1,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":280,"config":[5,50,3,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":281,"config":[3,50,3,4],"trace":["get 0+3","  (library grew)","get 3+3","  (library grew)","get 6+3","  (library grew)","get 9+3"],"outcome":{"ids":["it-0","it-1","it-3","it-4","new-0","new-1","new-2"],"skipped":3}}
+{"seed":282,"config":[4,50,3,0],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":283,"config":[1,50,1,2],"trace":["get 0+1","get 1+1","  (library shrank)","get 0+1","  (library shrank)","get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":284,"config":[5,1,2,0],"trace":["get 0+5"],"outcome":{"ids":["it-1","it-2","it-3","it-4"],"skipped":1}}
+{"seed":285,"config":[3,50,2,4],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":286,"config":[5,50,1,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":287,"config":[3,50,2,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":288,"config":[5,50,2,0],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":289,"config":[4,2,2,2],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":290,"config":[5,50,3,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":291,"config":[1,50,3,3],"trace":["get 0+1","  (library shrank)","get 1+1"],"outcome":{"ids":["it-0","it-2"],"skipped":0}}
+{"seed":292,"config":[2,50,1,3],"trace":["get 0+2","get 2+2","  (library shrank)"],"outcome":{"ids":["it-1"],"skipped":1}}
+{"seed":293,"config":[3,50,1,1],"trace":["get 0+3","get 3+3","get 6+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5","it-7","it-8"],"skipped":2}}
+{"seed":294,"config":[4,50,2,2],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":295,"config":[2,50,2,0],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":1}}
+{"seed":296,"config":[2,50,2,3],"trace":["get 0+2","get 2+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":297,"config":[3,4,2,3],"trace":["get 0+3","  (library shrank)","get 3+3","  (library shrank)","get 2+3","  (library shrank)","get 1+3"],"outcome":{"ids":["it-1","it-2","it-3","it-5"],"skipped":2}}
+{"seed":298,"config":[4,50,2,3],"trace":["get 0+4","get 4+4","  -> socket #1","get 4+4","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":299,"config":[1,50,3,3],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":300,"config":[5,50,3,1],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":2}}
+{"seed":301,"config":[3,50,3,1],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":302,"config":[3,50,1,3],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":303,"config":[2,50,1,3],"trace":["get 0+2","get 2+2","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":304,"config":[5,50,1,2],"trace":["get 0+5","get 3+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":305,"config":[5,4,2,3],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-0","it-2","it-3","it-4"],"skipped":0}}
+{"seed":306,"config":[3,50,1,1],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":307,"config":[5,50,3,4],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":308,"config":[3,1,1,2],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":309,"config":[5,50,2,3],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":310,"config":[2,50,2,2],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":311,"config":[3,50,1,4],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":312,"config":[3,50,1,0],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-1","it-2"],"skipped":1}}
+{"seed":313,"config":[2,50,2,1],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":314,"config":[4,3,1,3],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":315,"config":[3,3,3,0],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":316,"config":[1,50,1,2],"trace":["get 0+1","get 1+1","  -> socket #1"],"outcome":{"error":"notReachable","status":null}}
+{"seed":317,"config":[1,1,1,2],"trace":["get 0+1","  (library grew)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":318,"config":[1,50,3,2],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":319,"config":[5,50,1,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-2"],"skipped":1}}
+{"seed":320,"config":[3,50,2,2],"trace":["get 0+3","  -> 429","get 0+3","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":321,"config":[4,50,2,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":322,"config":[1,50,2,4],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":323,"config":[3,2,2,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":324,"config":[4,50,2,0],"trace":["get 0+4","  (library grew)","get 4+4","get 8+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-6","new-0"],"skipped":1}}
+{"seed":325,"config":[3,3,3,1],"trace":["get 0+3","  -> socket #0","get 0+3","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":326,"config":[5,50,1,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":327,"config":[1,50,2,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":328,"config":[3,50,3,3],"trace":["get 0+3","  (library grew)","get 3+3","get 6+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","new-0"],"skipped":1}}
+{"seed":329,"config":[2,3,2,0],"trace":["get 0+2","get 2+2","  (library grew)","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","new-1"],"skipped":0}}
+{"seed":330,"config":[3,50,3,4],"trace":["get 0+3","get 3+3","get 6+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7","it-8"],"skipped":0}}
+{"seed":331,"config":[2,50,1,0],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":1}}
+{"seed":332,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":333,"config":[2,1,3,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":334,"config":[1,2,2,3],"trace":["get 0+1","get 1+1"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":335,"config":[5,50,2,4],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6"],"skipped":0}}
+{"seed":336,"config":[3,50,2,2],"trace":["get 0+3","  (library grew)","get 3+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":337,"config":[5,50,3,2],"trace":["get 0+5","get 2+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":338,"config":[2,4,1,2],"trace":["get 0+2","get 2+2","get 4+2","get 6+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":339,"config":[4,2,2,2],"trace":["get 0+4","get 2+4","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":340,"config":[1,50,1,0],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":341,"config":[4,50,3,4],"trace":["get 0+4","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":342,"config":[1,1,3,3],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":343,"config":[2,50,2,0],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":344,"config":[1,50,2,2],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":345,"config":[5,1,3,0],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":346,"config":[2,50,2,0],"trace":["get 0+2","  (library grew)","get 2+2"],"outcome":{"ids":["it-0","new-0"],"skipped":0}}
+{"seed":347,"config":[4,50,2,0],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":348,"config":[1,50,1,2],"trace":["get 0+1","get 1+1","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":349,"config":[1,50,3,1],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1","get 3+1","  (library shrank)","get 2+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":350,"config":[1,50,2,3],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library shrank)","get 2+1","get 3+1","  (library shrank)","get 2+1","get 3+1","  (library grew)","get 4+1","get 5+1","get 6+1","get 7+1"],"outcome":{"ids":["it-0","it-1","it-2","it-4","it-3","it-5","it-7","it-8","new-7"],"skipped":0}}
+{"seed":351,"config":[1,50,1,0],"trace":["get 0+1","  (library grew)","get 1+1","get 2+1","get 3+1","get 4+1"],"outcome":{"ids":["it-0","it-2","new-0"],"skipped":1}}
+{"seed":352,"config":[5,50,3,2],"trace":["get 0+5","get 5+5","  (library grew)","get 7+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":353,"config":[4,4,2,3],"trace":["get 0+4","  (library shrank)","get 4+4","  (library shrank)","get 3+4"],"outcome":{"ids":["it-0","it-1","it-2","it-4","it-6"],"skipped":0}}
+{"seed":354,"config":[2,50,1,1],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":355,"config":[3,2,3,2],"trace":["get 0+3","  -> 429","get 0+3","  (library shrank)","get 3+3","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":356,"config":[1,50,2,0],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":357,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","  (library shrank)"],"outcome":{"ids":["it-2","it-3","it-4"],"skipped":2}}
+{"seed":358,"config":[5,3,3,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":359,"config":[3,50,2,4],"trace":["get 0+3","  (library grew)"],"outcome":{"ids":["it-0","new-0"],"skipped":0}}
+{"seed":360,"config":[2,50,2,2],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":361,"config":[5,50,2,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":1}}
+{"seed":362,"config":[5,50,2,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":363,"config":[1,2,3,0],"trace":["get 0+1","get 1+1"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":364,"config":[1,3,3,4],"trace":["get 0+1","get 1+1","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":365,"config":[2,1,3,2],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":366,"config":[1,50,1,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":367,"config":[5,50,2,2],"trace":["get 0+5","  (library grew)","get 5+5","get 7+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":368,"config":[5,50,2,4],"trace":["get 0+5"],"outcome":{"ids":["it-1","it-3"],"skipped":2}}
+{"seed":369,"config":[2,1,1,3],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":["it-1","it-2"],"skipped":0}}
+{"seed":370,"config":[5,3,1,0],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":371,"config":[5,50,3,4],"trace":["get 0+5","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2","new-0"],"skipped":0}}
+{"seed":372,"config":[1,4,2,1],"trace":["get 0+1","get 1+1","get 2+1","  (library shrank)","get 1+1"],"outcome":{"ids":["it-1","it-2"],"skipped":1}}
+{"seed":373,"config":[5,50,1,1],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-1","it-2","it-3"],"skipped":0}}
+{"seed":374,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":375,"config":[5,50,3,1],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-1","it-2"],"skipped":0}}
+{"seed":376,"config":[2,50,1,0],"trace":["get 0+2","get 2+2","get 4+2","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":377,"config":[3,50,1,1],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":378,"config":[4,50,1,0],"trace":["get 0+4","  (library shrank)","get 4+4"],"outcome":{"ids":["it-2","it-3","it-4","it-5","it-6"],"skipped":1}}
+{"seed":379,"config":[1,50,2,3],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":380,"config":[2,50,3,2],"trace":["get 0+2","get 2+2","get 3+2","  (library grew)","get 4+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":381,"config":[5,50,3,0],"trace":["get 0+5","get 5+5","get 10+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-6","it-7","it-8","it-9"],"skipped":1}}
+{"seed":382,"config":[4,50,1,2],"trace":["get 0+4","get 4+4","get 8+4","  (library grew)","get 10+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":383,"config":[3,50,2,2],"trace":["get 0+3","  -> 429","get 0+3","get 3+3","get 5+3","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":384,"config":[4,50,1,2],"trace":["get 0+4","get 4+4","get 8+4","get 11+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":385,"config":[3,50,3,2],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":386,"config":[1,50,2,2],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":387,"config":[4,50,2,0],"trace":["get 0+4","get 4+4","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5","it-6","it-7"],"skipped":0}}
+{"seed":388,"config":[3,50,2,4],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":389,"config":[3,50,1,4],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":0}}
+{"seed":390,"config":[1,2,1,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":391,"config":[4,50,3,2],"trace":["get 0+4","get 2+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":392,"config":[3,50,1,4],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":393,"config":[2,50,2,3],"trace":["get 0+2","  (library shrank)","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-2","it-4","it-5"],"skipped":1}}
+{"seed":394,"config":[4,50,1,1],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5","it-6","new-0"],"skipped":1}}
+{"seed":395,"config":[5,50,2,3],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":396,"config":[3,1,2,2],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":397,"config":[1,50,2,3],"trace":["get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":398,"config":[3,50,3,4],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":399,"config":[4,1,1,0],"trace":["get 0+4","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":400,"config":[3,50,2,1],"trace":["get 0+3","get 3+3","  (library shrank)","get 2+3"],"outcome":{"ids":["it-0","it-1","it-2","it-4","it-5","it-3"],"skipped":2}}
+{"seed":401,"config":[4,50,1,1],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":402,"config":[2,50,3,2],"trace":["get 0+2","get 2+2","  (library shrank)","get 1+2","get 3+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":403,"config":[4,2,2,3],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5","it-6"],"skipped":1}}
+{"seed":404,"config":[5,50,2,2],"trace":["get 0+5","get 2+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":405,"config":[5,50,1,3],"trace":["get 0+5","get 5+5","  (library grew)"],"outcome":{"ids":["it-1","it-2","it-4","it-5","new-1"],"skipped":2}}
+{"seed":406,"config":[1,50,3,2],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":407,"config":[4,50,3,3],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5","it-6","new-0"],"skipped":1}}
+{"seed":408,"config":[5,50,3,2],"trace":["get 0+5","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":409,"config":[4,1,1,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":410,"config":[4,50,1,2],"trace":["get 0+4","get 4+4","get 8+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":411,"config":[5,50,1,3],"trace":["get 0+5","  (library grew)","get 5+5","  (library grew)","get 10+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7","it-8","it-9","new-0","new-1"],"skipped":0}}
+{"seed":412,"config":[2,50,3,0],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0"],"skipped":1}}
+{"seed":413,"config":[2,50,1,4],"trace":["get 0+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":414,"config":[2,50,1,4],"trace":["get 0+2","get 2+2","get 4+2","  (library shrank)"],"outcome":{"ids":["it-0","it-2"],"skipped":2}}
+{"seed":415,"config":[4,50,1,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":416,"config":[1,3,2,2],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":417,"config":[4,50,2,2],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":418,"config":[4,50,2,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":419,"config":[2,4,1,2],"trace":["get 0+2","  (library shrank)","get 2+2","get 4+2","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":420,"config":[1,50,3,0],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":421,"config":[1,3,2,3],"trace":["get 0+1","get 1+1","get 2+1"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":422,"config":[4,50,2,3],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":423,"config":[1,50,3,0],"trace":["get 0+1","get 1+1","get 2+1"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":424,"config":[3,50,3,2],"trace":["get 0+3","get 3+3","  (library shrank)","get 2+3","  (library grew)","get 5+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":425,"config":[4,50,1,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":1}}
+{"seed":426,"config":[3,50,3,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":1}}
+{"seed":427,"config":[4,50,2,1],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-1","it-2","it-3","it-4","it-5","it-6"],"skipped":2}}
+{"seed":428,"config":[2,50,1,0],"trace":["get 0+2","get 2+2","  (library grew)","get 4+2","get 6+2","get 8+2","get 10+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7","it-8","new-1"],"skipped":0}}
+{"seed":429,"config":[1,50,2,1],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":430,"config":[5,50,1,0],"trace":["get 0+5","  (library grew)","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7","new-0"],"skipped":0}}
+{"seed":431,"config":[3,50,2,4],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":432,"config":[2,3,2,3],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":433,"config":[1,50,3,3],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":434,"config":[4,50,2,4],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":435,"config":[5,50,1,2],"trace":["get 0+5","get 2+5","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":436,"config":[5,50,1,3],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":437,"config":[4,50,3,0],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":438,"config":[4,4,1,4],"trace":["get 0+4","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":439,"config":[5,50,2,1],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7"],"skipped":0}}
+{"seed":440,"config":[1,50,3,3],"trace":["get 0+1","get 1+1"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":441,"config":[3,50,2,3],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":442,"config":[5,50,1,2],"trace":["get 0+5","get 1+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":443,"config":[5,4,1,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":444,"config":[3,50,3,1],"trace":["get 0+3","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":445,"config":[5,50,1,0],"trace":["get 0+5","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":446,"config":[5,1,1,1],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-1","it-2"],"skipped":0}}
+{"seed":447,"config":[3,1,3,4],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":448,"config":[4,50,3,0],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":1}}
+{"seed":449,"config":[5,50,1,3],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":450,"config":[2,50,1,3],"trace":["get 0+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":451,"config":[4,50,3,1],"trace":["get 0+4","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":452,"config":[2,50,1,2],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":453,"config":[2,50,1,1],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":["it-1","it-2"],"skipped":0}}
+{"seed":454,"config":[1,50,1,1],"trace":["get 0+1","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":455,"config":[3,50,1,1],"trace":["get 0+3","  (library grew)"],"outcome":{"ids":["it-0","it-2"],"skipped":1}}
+{"seed":456,"config":[5,50,3,0],"trace":["get 0+5","  (library grew)","get 5+5","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","new-0","new-1"],"skipped":0}}
+{"seed":457,"config":[5,2,1,4],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5"],"skipped":1}}
+{"seed":458,"config":[5,50,1,3],"trace":["get 0+5","  (library grew)"],"outcome":{"ids":["it-0","new-0"],"skipped":0}}
+{"seed":459,"config":[5,50,3,0],"trace":["get 0+5"],"outcome":{"ids":["it-1","it-2","it-3"],"skipped":1}}
+{"seed":460,"config":[3,50,1,3],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-2"],"skipped":1}}
+{"seed":461,"config":[3,50,1,1],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":462,"config":[1,50,1,1],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":463,"config":[4,50,2,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":464,"config":[5,50,1,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":465,"config":[2,50,1,2],"trace":["get 0+2","  (library shrank)","get 1+2","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":466,"config":[5,50,1,2],"trace":["get 0+5","get 1+5","  -> 429"],"outcome":{"error":"serverError","status":429}}
+{"seed":467,"config":[2,50,1,0],"trace":["get 0+2","  (library grew)","get 2+2","get 4+2","get 6+2","get 8+2"],"outcome":{"ids":["it-1","it-2","it-3","it-4","it-5","new-0"],"skipped":2}}
+{"seed":468,"config":[4,50,2,4],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":469,"config":[2,50,3,3],"trace":["get 0+2","get 2+2","get 4+2","get 6+2","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":470,"config":[1,50,2,0],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":471,"config":[4,2,1,2],"trace":["get 0+4","get 3+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":472,"config":[1,3,3,1],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":473,"config":[1,50,1,0],"trace":["get 0+1","  -> 429"],"outcome":{"error":"serverError","status":429}}
+{"seed":474,"config":[5,3,3,0],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-1","it-2"],"skipped":1}}
+{"seed":475,"config":[1,50,3,2],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","get 6+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":476,"config":[2,50,1,3],"trace":["get 0+2","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":477,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":478,"config":[4,50,2,1],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":479,"config":[1,50,3,0],"trace":["get 0+1","get 1+1","get 2+1","  (library shrank)","get 3+1","get 4+1","  (library grew)","get 5+1","get 6+1","get 7+1","get 8+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-7","new-4"],"skipped":0}}
+{"seed":480,"config":[4,50,1,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":481,"config":[4,50,2,4],"trace":["get 0+4","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":482,"config":[2,50,1,0],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":483,"config":[3,50,2,0],"trace":["get 0+3","  (library shrank)","get 3+3","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":0}}
+{"seed":484,"config":[2,50,2,2],"trace":["get 0+2","get 1+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":485,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":486,"config":[3,50,3,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":487,"config":[2,50,2,2],"trace":["get 0+2","get 2+2","  (library shrank)","get 1+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":488,"config":[3,50,1,0],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-0","it-2"],"skipped":0}}
+{"seed":489,"config":[4,50,3,0],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5","it-6"],"skipped":1}}
+{"seed":490,"config":[5,50,1,2],"trace":["get 0+5","get 1+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":491,"config":[1,50,3,0],"trace":["get 0+1","  (library grew)","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","new-0"],"skipped":0}}
+{"seed":492,"config":[1,50,1,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":493,"config":[1,50,1,3],"trace":["get 0+1","get 1+1","get 2+1","  (library shrank)","get 1+1","get 2+1"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":1}}
+{"seed":494,"config":[1,50,1,0],"trace":["get 0+1","get 1+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":495,"config":[5,50,2,2],"trace":["get 0+5","get 2+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":496,"config":[4,4,2,0],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":497,"config":[3,50,3,0],"trace":["get 0+3","  (library shrank)","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5"],"skipped":0}}
+{"seed":498,"config":[1,50,1,2],"trace":["get 0+1","  (library shrank)","get 1+1","  (library grew)","get 2+1","get 3+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":499,"config":[2,50,2,0],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":500,"config":[5,50,3,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":501,"config":[4,1,3,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":502,"config":[1,50,1,3],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":503,"config":[3,50,3,0],"trace":["get 0+3","  (library shrank)","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-4"],"skipped":0}}
+{"seed":504,"config":[3,50,2,1],"trace":["get 0+3","  (library shrank)","get 3+3","  (library shrank)","get 2+3"],"outcome":{"ids":["it-0","it-1","it-2","it-4","it-5","it-7","it-3"],"skipped":0}}
+{"seed":505,"config":[4,50,3,2],"trace":["get 0+4","  (library shrank)","get 3+4","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":506,"config":[1,50,1,3],"trace":["get 0+1","get 1+1","  (library shrank)","get 0+1","get 1+1","  (library grew)","get 2+1","get 3+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":507,"config":[3,50,1,4],"trace":["get 0+3","  -> socket #0"],"outcome":{"error":"notReachable","status":null}}
+{"seed":508,"config":[4,50,1,0],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":509,"config":[3,50,2,0],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":510,"config":[4,50,1,2],"trace":["get 0+4","  -> socket #0"],"outcome":{"error":"notReachable","status":null}}
+{"seed":511,"config":[4,50,2,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":512,"config":[4,50,2,0],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":513,"config":[1,50,3,4],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":514,"config":[2,50,1,4],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":515,"config":[2,2,3,3],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-1","it-2","it-3"],"skipped":1}}
+{"seed":516,"config":[3,50,1,0],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":517,"config":[5,50,1,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":518,"config":[1,50,2,0],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":519,"config":[2,50,2,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":520,"config":[2,50,1,4],"trace":["get 0+2","  (library grew)","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","new-0"],"skipped":1}}
+{"seed":521,"config":[1,50,3,1],"trace":["get 0+1","  -> 500","get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-1","it-2","it-3"],"skipped":1}}
+{"seed":522,"config":[5,50,1,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":523,"config":[2,2,3,1],"trace":["get 0+2","get 2+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":524,"config":[2,2,1,1],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":1}}
+{"seed":525,"config":[5,1,2,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":526,"config":[1,50,1,1],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":527,"config":[4,50,3,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":528,"config":[4,3,3,1],"trace":["get 0+4","get 4+4","  -> 500","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7"],"skipped":0}}
+{"seed":529,"config":[1,4,2,1],"trace":["get 0+1","  -> socket #0","get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":530,"config":[3,50,1,0],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":531,"config":[2,50,3,1],"trace":["get 0+2","get 2+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":532,"config":[5,50,1,3],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-0","it-2","it-3","it-4"],"skipped":0}}
+{"seed":533,"config":[1,4,2,1],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":534,"config":[1,50,2,0],"trace":["get 0+1","get 1+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":535,"config":[2,50,2,4],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":536,"config":[5,50,2,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":537,"config":[1,50,2,4],"trace":["get 0+1","get 1+1","  (library shrank)","get 0+1","get 1+1"],"outcome":{"ids":["it-0","it-2"],"skipped":0}}
+{"seed":538,"config":[1,50,1,0],"trace":["get 0+1","  (library shrank)","get 1+1","  (library shrank)","get 2+1","  -> 429"],"outcome":{"error":"serverError","status":429}}
+{"seed":539,"config":[3,50,3,4],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":540,"config":[1,50,1,4],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","get 6+1","  (library grew)","get 7+1","  (library shrank)","get 6+1","get 7+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","new-6","it-7"],"skipped":0}}
+{"seed":541,"config":[3,3,1,3],"trace":["get 0+3","get 3+3","  (library grew)","get 6+3"],"outcome":{"ids":["it-0","it-1","it-2","it-4","it-5","it-6","it-7","it-8"],"skipped":1}}
+{"seed":542,"config":[5,2,2,1],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":543,"config":[1,1,3,3],"trace":["get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":544,"config":[2,50,1,3],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":545,"config":[1,50,3,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":546,"config":[3,50,3,1],"trace":["get 0+3","get 3+3","get 6+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-6","it-7","it-8"],"skipped":1}}
+{"seed":547,"config":[4,50,2,3],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-2","it-3","it-4","new-0"],"skipped":1}}
+{"seed":548,"config":[5,50,3,2],"trace":["get 0+5","get 5+5","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":549,"config":[3,50,1,0],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":550,"config":[2,50,2,4],"trace":["get 0+2","  (library grew)","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2","new-0"],"skipped":0}}
+{"seed":551,"config":[4,4,1,4],"trace":["get 0+4","  (library grew)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":552,"config":[3,50,2,3],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":553,"config":[3,2,1,4],"trace":["get 0+3","get 3+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":554,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":555,"config":[3,50,2,4],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":556,"config":[4,2,1,0],"trace":["get 0+4","get 4+4","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","new-1"],"skipped":0}}
+{"seed":557,"config":[4,50,2,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":558,"config":[2,50,3,0],"trace":["get 0+2","get 2+2","  (library grew)","get 4+2"],"outcome":{"ids":["it-0","it-2","it-3","new-1"],"skipped":1}}
+{"seed":559,"config":[3,50,2,2],"trace":["get 0+3","get 3+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":560,"config":[4,50,1,4],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-1"],"skipped":0}}
+{"seed":561,"config":[3,50,1,3],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":562,"config":[5,50,3,4],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":563,"config":[3,50,3,4],"trace":["get 0+3","  (library grew)","get 3+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":564,"config":[3,3,2,2],"trace":["get 0+3","get 2+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":565,"config":[5,3,3,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-2"],"skipped":1}}
+{"seed":566,"config":[5,50,1,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":567,"config":[5,50,1,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":568,"config":[1,50,2,1],"trace":["get 0+1","  (library grew)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":569,"config":[2,2,1,0],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":570,"config":[4,50,1,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":571,"config":[5,50,2,2],"trace":["get 0+5","  (library shrank)","get 5+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":572,"config":[4,50,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":573,"config":[1,1,3,2],"trace":["get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":574,"config":[1,50,3,4],"trace":["get 0+1","get 1+1"],"outcome":{"ids":["it-1"],"skipped":1}}
+{"seed":575,"config":[5,4,3,4],"trace":["get 0+5","  -> 500","get 0+5","  -> socket #1","get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":576,"config":[2,50,3,3],"trace":["get 0+2","get 2+2","get 4+2","  -> 429","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":577,"config":[5,3,3,4],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5"],"skipped":1}}
+{"seed":578,"config":[1,50,3,2],"trace":["get 0+1","  (library shrank)","get 1+1","  (library shrank)","get 0+1"],"outcome":{"ids":["it-0","it-3"],"skipped":0}}
+{"seed":579,"config":[3,50,3,2],"trace":["get 0+3","get 3+3","  -> socket #1","get 3+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":580,"config":[3,50,2,2],"trace":["get 0+3","get 2+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":581,"config":[1,4,2,1],"trace":["get 0+1","get 1+1","  (library grew)","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":582,"config":[2,4,2,3],"trace":["get 0+2","get 2+2","get 4+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":583,"config":[3,50,1,2],"trace":["get 0+3","get 3+3","get 4+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":584,"config":[3,50,1,4],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":585,"config":[3,2,3,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":586,"config":[5,4,1,4],"trace":["get 0+5","  -> socket #0"],"outcome":{"error":"notReachable","status":null}}
+{"seed":587,"config":[5,1,2,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":588,"config":[3,50,3,0],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":589,"config":[4,1,1,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":590,"config":[2,50,3,3],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":591,"config":[4,50,2,0],"trace":["get 0+4","  -> socket #0","get 0+4","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":592,"config":[3,4,2,0],"trace":["get 0+3","get 3+3","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":593,"config":[3,50,3,0],"trace":["get 0+3","get 3+3","  (library grew)","get 6+3"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5","it-6","new-1"],"skipped":1}}
+{"seed":594,"config":[3,50,2,4],"trace":["get 0+3","  -> 429","get 0+3","  (library shrank)"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":0}}
+{"seed":595,"config":[4,50,1,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":596,"config":[4,50,1,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":597,"config":[4,50,1,2],"trace":["get 0+4","get 1+4","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":598,"config":[4,50,1,1],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6"],"skipped":0}}
+{"seed":599,"config":[3,50,3,4],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":600,"config":[5,50,2,2],"trace":["get 0+5","get 5+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":601,"config":[3,50,2,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":602,"config":[5,3,3,3],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-2","it-3","it-4","it-5","it-6"],"skipped":1}}
+{"seed":603,"config":[3,50,3,2],"trace":["get 0+3","get 3+3","get 6+3","  (library grew)","get 8+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":604,"config":[2,50,3,4],"trace":["get 0+2","  (library grew)","get 2+2","  (library shrank)","get 1+2"],"outcome":{"ids":["it-1","new-0","it-2"],"skipped":1}}
+{"seed":605,"config":[2,50,3,2],"trace":["get 0+2","get 2+2","  (library grew)","get 4+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":606,"config":[5,50,1,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":607,"config":[2,50,2,1],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":608,"config":[3,50,1,3],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":1}}
+{"seed":609,"config":[3,50,1,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":610,"config":[3,50,1,1],"trace":["get 0+3","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":611,"config":[5,50,2,2],"trace":["get 0+5","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":612,"config":[4,50,1,4],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":613,"config":[1,50,2,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":614,"config":[4,2,3,2],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5"],"skipped":1}}
+{"seed":615,"config":[2,50,3,0],"trace":["get 0+2","get 2+2","  (library shrank)"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":616,"config":[4,50,3,2],"trace":["get 0+4","get 1+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":617,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":618,"config":[5,50,2,2],"trace":["get 0+5","  (library grew)","get 5+5","get 6+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":619,"config":[5,50,1,3],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7"],"skipped":0}}
+{"seed":620,"config":[1,50,2,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":621,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":622,"config":[1,1,1,0],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":623,"config":[3,50,3,4],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":624,"config":[1,4,2,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":625,"config":[1,50,3,1],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library shrank)","get 2+1"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":2}}
+{"seed":626,"config":[4,4,2,2],"trace":["get 0+4","get 1+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":627,"config":[5,50,2,3],"trace":["get 0+5","get 5+5","  -> 429","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":628,"config":[4,50,2,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":629,"config":[1,50,1,3],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":630,"config":[1,50,1,2],"trace":["get 0+1","get 1+1","get 2+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":631,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":632,"config":[3,4,2,0],"trace":["get 0+3","  (library grew)","get 3+3"],"outcome":{"ids":["it-0","it-2","new-0"],"skipped":1}}
+{"seed":633,"config":[5,50,2,2],"trace":["get 0+5","get 2+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":634,"config":[4,50,2,3],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":635,"config":[4,1,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":636,"config":[3,50,3,1],"trace":["get 0+3","  -> 500","get 0+3","  -> 429","get 0+3","  (library grew)"],"outcome":{"ids":["it-0","it-1","new-2"],"skipped":0}}
+{"seed":637,"config":[1,50,1,4],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":638,"config":[5,50,1,2],"trace":["get 0+5","  -> socket #0"],"outcome":{"error":"notReachable","status":null}}
+{"seed":639,"config":[5,50,2,0],"trace":["get 0+5","  (library grew)","get 5+5"],"outcome":{"ids":["it-0","it-2","it-3","it-4","it-5","new-0"],"skipped":1}}
+{"seed":640,"config":[2,50,2,3],"trace":["get 0+2","get 2+2","  (library shrank)","get 1+2","  (library shrank)","get 0+2"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":1}}
+{"seed":641,"config":[2,50,3,4],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":642,"config":[4,50,1,2],"trace":["get 0+4","get 4+4","  (library shrank)","get 3+4","  (library shrank)","get 2+4","get 4+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":643,"config":[5,50,2,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":644,"config":[3,50,3,0],"trace":["get 0+3","  (library grew)","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","new-0"],"skipped":0}}
+{"seed":645,"config":[2,50,3,0],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":646,"config":[2,50,3,1],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":647,"config":[1,50,1,2],"trace":["get 0+1","  (library grew)","get 1+1","get 2+1","  (library shrank)","get 1+1","  (library grew)","get 2+1","  (library shrank)","get 1+1","get 2+1","  (library grew)","get 3+1","get 4+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":648,"config":[2,50,2,4],"trace":["get 0+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":649,"config":[4,2,3,4],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","new-0"],"skipped":0}}
+{"seed":650,"config":[5,2,1,0],"trace":["get 0+5","  -> 429"],"outcome":{"error":"serverError","status":429}}
+{"seed":651,"config":[5,50,3,0],"trace":["get 0+5","get 5+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":652,"config":[3,50,1,2],"trace":["get 0+3","  (library shrank)","get 2+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":653,"config":[1,2,1,2],"trace":["get 0+1","  (library shrank)","get 1+1"],"outcome":{"ids":["it-0"],"skipped":1}}
+{"seed":654,"config":[2,50,1,4],"trace":["get 0+2","  (library shrank)","get 2+2","get 4+2","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":655,"config":[2,50,1,1],"trace":["get 0+2","get 2+2","  -> socket #1"],"outcome":{"error":"notReachable","status":null}}
+{"seed":656,"config":[5,50,3,3],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":657,"config":[1,50,1,1],"trace":["get 0+1","get 1+1","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":658,"config":[2,50,1,3],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","it-4","it-5"],"skipped":1}}
+{"seed":659,"config":[4,50,1,3],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-2","it-3","it-4","it-5"],"skipped":1}}
+{"seed":660,"config":[2,50,2,2],"trace":["get 0+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":661,"config":[3,50,2,0],"trace":["get 0+3","get 3+3","  (library grew)","get 6+3","get 9+3"],"outcome":{"ids":["it-0","it-3","it-4","it-5","it-7","new-1"],"skipped":3}}
+{"seed":662,"config":[4,50,2,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":663,"config":[3,50,3,2],"trace":["get 0+3","get 3+3","get 5+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":664,"config":[3,1,3,4],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":665,"config":[5,50,3,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":666,"config":[3,50,3,1],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":667,"config":[3,50,3,4],"trace":["get 0+3","  (library grew)","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","new-0"],"skipped":0}}
+{"seed":668,"config":[1,1,2,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":669,"config":[1,50,2,4],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":670,"config":[5,50,3,0],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5"],"skipped":1}}
+{"seed":671,"config":[3,4,3,2],"trace":["get 0+3","get 3+3","get 6+3","get 7+3","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":672,"config":[4,50,1,4],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-1","it-2","it-3","it-4"],"skipped":1}}
+{"seed":673,"config":[5,3,1,1],"trace":["get 0+5","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2","new-0"],"skipped":0}}
+{"seed":674,"config":[3,50,2,0],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":675,"config":[3,50,1,0],"trace":["get 0+3"],"outcome":{"ids":[],"skipped":0}}
+{"seed":676,"config":[5,50,3,0],"trace":["get 0+5","get 5+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":2}}
+{"seed":677,"config":[1,50,3,2],"trace":["get 0+1","get 1+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":678,"config":[4,50,1,3],"trace":["get 0+4","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":679,"config":[4,50,1,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":680,"config":[2,50,3,3],"trace":["get 0+2","get 2+2","get 4+2","get 6+2"],"outcome":{"ids":["it-0","it-1","it-2","it-4","it-5","it-6"],"skipped":1}}
+{"seed":681,"config":[2,50,1,0],"trace":["get 0+2","get 2+2","  (library grew)","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":682,"config":[4,50,3,0],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-2","it-3","it-4","new-0"],"skipped":1}}
+{"seed":683,"config":[2,4,1,2],"trace":["get 0+2","  (library grew)","get 2+2","get 4+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":684,"config":[1,2,1,0],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":685,"config":[3,50,1,4],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":686,"config":[5,50,1,2],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":687,"config":[5,50,2,0],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":688,"config":[5,3,3,1],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-0","it-2","it-3","it-4"],"skipped":0}}
+{"seed":689,"config":[5,50,1,4],"trace":["get 0+5","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":690,"config":[2,50,3,3],"trace":["get 0+2","get 2+2","get 4+2","get 6+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7"],"skipped":0}}
+{"seed":691,"config":[1,50,1,0],"trace":["get 0+1","get 1+1","get 2+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":692,"config":[4,50,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":693,"config":[1,50,1,2],"trace":["get 0+1","get 1+1","  -> socket #1"],"outcome":{"error":"notReachable","status":null}}
+{"seed":694,"config":[2,2,2,1],"trace":["get 0+2","  (library grew)","get 2+2"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":1}}
+{"seed":695,"config":[2,50,3,2],"trace":["get 0+2","  (library grew)","get 1+2","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":696,"config":[4,3,2,4],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":697,"config":[4,50,2,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":698,"config":[4,50,2,2],"trace":["get 0+4","get 2+4","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":699,"config":[3,50,2,3],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-2","it-3","it-4"],"skipped":1}}
+{"seed":700,"config":[3,4,2,0],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":701,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-1"],"skipped":1}}
+{"seed":702,"config":[2,3,1,1],"trace":["get 0+2","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":703,"config":[1,4,2,0],"trace":["get 0+1","get 1+1","  (library shrank)","get 2+1","  (library grew)","get 3+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-5"],"skipped":0}}
+{"seed":704,"config":[3,50,1,2],"trace":["get 0+3","get 2+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":705,"config":[2,50,1,2],"trace":["get 0+2","  (library grew)","get 2+2","get 4+2","  (library shrank)","get 3+2","  (library shrank)","get 2+2","get 4+2","  (library shrank)","get 3+2","  (library grew)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":706,"config":[3,50,2,0],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-1","it-2","it-3"],"skipped":1}}
+{"seed":707,"config":[4,4,1,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":708,"config":[2,1,3,3],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":1}}
+{"seed":709,"config":[2,50,1,4],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":710,"config":[5,1,1,2],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":711,"config":[2,50,2,4],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":712,"config":[1,1,2,0],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":713,"config":[1,50,1,2],"trace":["get 0+1","  (library grew)","get 1+1","get 2+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":714,"config":[2,4,3,2],"trace":["get 0+2","get 2+2","get 3+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":715,"config":[4,4,2,1],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":716,"config":[1,50,2,4],"trace":["get 0+1","get 1+1","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":717,"config":[5,4,3,4],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":718,"config":[5,1,1,2],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":719,"config":[4,2,1,2],"trace":["get 0+4","  (library grew)","get 3+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":720,"config":[2,50,1,2],"trace":["get 0+2","get 1+2","  (library grew)","get 2+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":721,"config":[4,2,2,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":722,"config":[5,50,1,4],"trace":["get 0+5","get 5+5","  (library shrank)","get 4+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-6","it-5"],"skipped":0}}
+{"seed":723,"config":[2,4,2,1],"trace":["get 0+2","get 2+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":724,"config":[3,50,3,3],"trace":["get 0+3","get 3+3","get 6+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-7","it-8"],"skipped":1}}
+{"seed":725,"config":[2,50,2,4],"trace":["get 0+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":726,"config":[4,3,1,0],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":727,"config":[2,50,2,2],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":728,"config":[5,50,3,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":729,"config":[3,3,1,3],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":730,"config":[5,50,2,2],"trace":["get 0+5","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":731,"config":[5,2,3,0],"trace":["get 0+5","  (library grew)"],"outcome":{"ids":["it-0","it-1","new-0"],"skipped":0}}
+{"seed":732,"config":[4,50,2,3],"trace":["get 0+4","get 4+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":733,"config":[4,50,2,4],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":734,"config":[5,50,2,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":735,"config":[5,3,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":736,"config":[4,2,3,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":737,"config":[1,50,3,2],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":738,"config":[2,3,2,0],"trace":["get 0+2","  -> socket #0","get 0+2","get 2+2","get 4+2","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","new-3"],"skipped":0}}
+{"seed":739,"config":[1,3,2,3],"trace":["get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":740,"config":[5,50,1,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":741,"config":[5,50,1,0],"trace":["get 0+5","get 5+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":742,"config":[4,50,2,2],"trace":["get 0+4","get 1+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":743,"config":[1,50,3,0],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":744,"config":[5,50,2,4],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":745,"config":[3,50,2,0],"trace":["get 0+3","  (library shrank)","get 3+3","  -> socket #1","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":746,"config":[4,50,2,4],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":747,"config":[3,50,3,2],"trace":["get 0+3","  (library grew)","get 3+3","get 6+3","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":748,"config":[4,50,3,3],"trace":["get 0+4","get 4+4","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":749,"config":[3,1,3,1],"trace":["get 0+3","  -> socket #0","get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":750,"config":[1,50,2,4],"trace":["get 0+1","get 1+1","get 2+1"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":751,"config":[5,50,2,2],"trace":["get 0+5","get 2+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":752,"config":[4,50,1,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":753,"config":[4,50,2,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":754,"config":[4,3,2,0],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":755,"config":[2,50,2,1],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":756,"config":[4,4,3,0],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":757,"config":[5,50,2,0],"trace":["get 0+5","get 5+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":758,"config":[3,50,1,2],"trace":["get 0+3","  (library grew)","get 3+3","  (library shrank)","get 2+3","  (library shrank)","get 1+3","get 4+3","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":759,"config":[3,3,2,1],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":760,"config":[3,2,3,0],"trace":["get 0+3","  (library shrank)","get 3+3"],"outcome":{"ids":["it-1","it-3","it-4"],"skipped":1}}
+{"seed":761,"config":[1,2,2,1],"trace":["get 0+1","  (library grew)","get 1+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":762,"config":[3,3,3,3],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-3","it-4"],"skipped":1}}
+{"seed":763,"config":[5,50,1,1],"trace":["get 0+5","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-2","new-0"],"skipped":0}}
+{"seed":764,"config":[1,50,3,3],"trace":["get 0+1","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":765,"config":[5,3,1,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":766,"config":[4,50,3,1],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":767,"config":[1,50,1,3],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":768,"config":[5,4,1,4],"trace":["get 0+5","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":769,"config":[1,50,1,2],"trace":["get 0+1","  (library grew)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":770,"config":[1,50,3,3],"trace":["get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":771,"config":[2,2,3,1],"trace":["get 0+2","  (library shrank)","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":772,"config":[5,50,1,4],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":773,"config":[4,50,2,0],"trace":["get 0+4","get 4+4","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":774,"config":[5,3,2,0],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7"],"skipped":0}}
+{"seed":775,"config":[5,4,2,0],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":776,"config":[3,50,3,0],"trace":["get 0+3","  (library grew)","get 3+3"],"outcome":{"ids":["it-0","it-1","new-0"],"skipped":0}}
+{"seed":777,"config":[4,50,1,1],"trace":["get 0+4","  -> socket #0"],"outcome":{"error":"notReachable","status":null}}
+{"seed":778,"config":[4,50,2,4],"trace":["get 0+4","get 4+4","get 8+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7","it-8","it-9"],"skipped":0}}
+{"seed":779,"config":[1,1,1,0],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":780,"config":[1,50,1,0],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library shrank)","get 4+1"],"outcome":{"ids":["it-0","it-1","it-2","it-4"],"skipped":0}}
+{"seed":781,"config":[4,50,1,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":1}}
+{"seed":782,"config":[1,50,3,0],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":783,"config":[5,50,3,4],"trace":["get 0+5","  (library grew)","get 5+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","new-0"],"skipped":0}}
+{"seed":784,"config":[3,50,3,2],"trace":["get 0+3","  (library shrank)","get 3+3","get 5+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":785,"config":[5,50,3,0],"trace":["get 0+5","  -> 500","get 0+5"],"outcome":{"ids":[],"skipped":1}}
+{"seed":786,"config":[3,50,3,0],"trace":["get 0+3","  (library grew)","get 3+3","  (library shrank)"],"outcome":{"ids":["it-0","it-1","new-0"],"skipped":0}}
+{"seed":787,"config":[4,50,2,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":788,"config":[3,2,1,2],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":789,"config":[2,50,2,3],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":790,"config":[1,50,3,4],"trace":["get 0+1","get 1+1"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":791,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":792,"config":[2,50,1,1],"trace":["get 0+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":793,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":794,"config":[5,50,2,2],"trace":["get 0+5","get 5+5","get 8+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":795,"config":[1,50,1,1],"trace":["get 0+1","  (library shrank)","get 1+1","  (library grew)","get 2+1"],"outcome":{"ids":["it-0","it-1"],"skipped":1}}
+{"seed":796,"config":[3,3,1,2],"trace":["get 0+3","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":797,"config":[5,50,3,2],"trace":["get 0+5","  (library grew)","get 5+5","  -> 500","get 5+5","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":798,"config":[3,50,3,4],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":799,"config":[5,50,1,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-2","it-3","it-4"],"skipped":1}}
+{"seed":800,"config":[3,50,3,4],"trace":["get 0+3","  (library shrank)","get 3+3"],"outcome":{"ids":["it-0","it-2","it-3","it-4"],"skipped":0}}
+{"seed":801,"config":[2,50,1,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":802,"config":[1,50,2,4],"trace":["get 0+1","  (library shrank)","get 1+1"],"outcome":{"ids":["it-0","it-2"],"skipped":0}}
+{"seed":803,"config":[5,50,1,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":804,"config":[3,50,3,2],"trace":["get 0+3","get 3+3","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":805,"config":[5,50,2,1],"trace":["get 0+5","  -> 429","get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":806,"config":[4,50,3,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":807,"config":[1,50,1,0],"trace":["get 0+1","  -> 429"],"outcome":{"error":"serverError","status":429}}
+{"seed":808,"config":[4,1,1,2],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":809,"config":[1,50,2,3],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":[],"skipped":1}}
+{"seed":810,"config":[1,4,3,3],"trace":["get 0+1","get 1+1","  (library shrank)","get 0+1","get 1+1","  (library shrank)"],"outcome":{"ids":["it-0","it-2","it-1"],"skipped":0}}
+{"seed":811,"config":[5,50,2,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":812,"config":[1,50,1,2],"trace":["get 0+1","  (library shrank)","get 1+1","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":813,"config":[1,50,2,2],"trace":["get 0+1","  (library grew)","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","get 6+1","get 7+1","get 8+1","get 9+1","  (library grew)","get 10+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":814,"config":[3,50,2,2],"trace":["get 0+3","get 3+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":815,"config":[2,50,2,4],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":816,"config":[4,50,1,4],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":817,"config":[3,50,3,2],"trace":["get 0+3","get 3+3","  -> socket #1","get 3+3","  (library grew)","get 6+3","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":818,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":819,"config":[3,50,1,2],"trace":["get 0+3","get 2+3","  (library grew)","get 3+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":820,"config":[1,50,1,0],"trace":["get 0+1","  (library shrank)","get 1+1","  (library shrank)","get 2+1","get 3+1","get 4+1"],"outcome":{"ids":["it-1","it-2","it-4"],"skipped":1}}
+{"seed":821,"config":[5,50,3,1],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-3","it-4"],"skipped":0}}
+{"seed":822,"config":[3,50,2,3],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":2}}
+{"seed":823,"config":[2,1,1,3],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":824,"config":[3,50,3,3],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":825,"config":[1,50,1,2],"trace":["get 0+1","  -> socket #0"],"outcome":{"error":"notReachable","status":null}}
+{"seed":826,"config":[4,50,2,2],"trace":["get 0+4","  (library shrank)","get 3+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":827,"config":[2,50,1,0],"trace":["get 0+2","get 2+2","get 4+2","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":828,"config":[4,50,3,1],"trace":["get 0+4","  (library grew)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":829,"config":[5,50,2,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":830,"config":[4,50,3,3],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":831,"config":[4,3,3,4],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-1","it-2","it-3"],"skipped":0}}
+{"seed":832,"config":[1,50,1,4],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":833,"config":[1,50,1,3],"trace":["get 0+1","get 1+1","  (library shrank)","get 0+1","get 1+1"],"outcome":{"ids":["it-0","it-2"],"skipped":1}}
+{"seed":834,"config":[1,4,3,1],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":835,"config":[4,50,1,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":836,"config":[3,50,3,3],"trace":["get 0+3","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":837,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","  (library shrank)","get 0+1","  (library shrank)","get 0+1","  (library shrank)","get 0+1","get 1+1","get 2+1"],"outcome":{"ids":["it-1","it-2","it-3","it-5"],"skipped":1}}
+{"seed":838,"config":[4,50,3,2],"trace":["get 0+4","  (library grew)","get 4+4","get 6+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":839,"config":[4,50,2,2],"trace":["get 0+4","get 4+4","get 6+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":840,"config":[4,50,3,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":841,"config":[1,50,1,2],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":842,"config":[5,3,1,1],"trace":["get 0+5"],"outcome":{"ids":[],"skipped":0}}
+{"seed":843,"config":[3,4,2,3],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":844,"config":[1,50,2,4],"trace":["get 0+1","get 1+1","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":845,"config":[3,50,1,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":846,"config":[1,50,1,4],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library shrank)","get 2+1","get 3+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-4"],"skipped":0}}
+{"seed":847,"config":[1,50,2,1],"trace":["get 0+1","  (library grew)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":848,"config":[1,50,2,4],"trace":["get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":849,"config":[4,1,2,4],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":850,"config":[4,50,2,2],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":851,"config":[4,50,1,4],"trace":["get 0+4","get 4+4","  (library grew)"],"outcome":{"ids":["it-0","it-2","it-3","it-5","it-6","new-1"],"skipped":2}}
+{"seed":852,"config":[2,50,3,2],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":853,"config":[3,50,3,2],"trace":["get 0+3","get 1+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":854,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","get 2+1","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":855,"config":[2,2,3,4],"trace":["get 0+2","  (library grew)","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":856,"config":[2,50,2,1],"trace":["get 0+2"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":857,"config":[2,50,3,0],"trace":["get 0+2","get 2+2","  (library grew)","get 4+2"],"outcome":{"ids":["it-0","it-2","it-3","new-1"],"skipped":1}}
+{"seed":858,"config":[3,50,1,3],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":859,"config":[4,50,3,4],"trace":["get 0+4","  -> socket #0","get 0+4","get 4+4","  (library grew)"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5","it-6"],"skipped":2}}
+{"seed":860,"config":[4,50,1,1],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":861,"config":[4,50,3,2],"trace":["get 0+4","get 3+4","  (library grew)","get 4+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":862,"config":[1,50,3,4],"trace":["get 0+1","get 1+1","get 2+1","  (library shrank)","get 1+1","  (library shrank)","get 0+1","get 1+1"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":863,"config":[2,4,2,1],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5"],"skipped":0}}
+{"seed":864,"config":[3,4,2,0],"trace":["get 0+3","get 3+3","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":865,"config":[1,50,2,2],"trace":["get 0+1","get 1+1"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":866,"config":[5,4,2,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":867,"config":[2,50,1,2],"trace":["get 0+2","get 2+2","get 4+2","get 5+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":868,"config":[2,50,1,4],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":1}}
+{"seed":869,"config":[4,50,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":870,"config":[5,50,2,2],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":871,"config":[4,50,2,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":872,"config":[5,50,2,0],"trace":["get 0+5","  (library shrank)","get 5+5"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5","it-6"],"skipped":0}}
+{"seed":873,"config":[4,1,1,0],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":874,"config":[4,50,1,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":875,"config":[4,50,3,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":876,"config":[3,2,3,4],"trace":["get 0+3"],"outcome":{"ids":["it-1"],"skipped":1}}
+{"seed":877,"config":[2,50,1,4],"trace":["get 0+2","  (library shrank)","get 2+2","  (library shrank)"],"outcome":{"ids":["it-1","it-2"],"skipped":0}}
+{"seed":878,"config":[3,50,1,1],"trace":["get 0+3","  (library grew)"],"outcome":{"ids":["it-0","new-0"],"skipped":0}}
+{"seed":879,"config":[4,50,1,1],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":880,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","get 6+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6"],"skipped":0}}
+{"seed":881,"config":[3,50,1,1],"trace":["get 0+3","  (library grew)"],"outcome":{"ids":["it-0","it-1","new-0"],"skipped":0}}
+{"seed":882,"config":[4,50,3,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":883,"config":[2,50,2,2],"trace":["get 0+2","get 2+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":884,"config":[5,50,3,1],"trace":["get 0+5","  (library grew)"],"outcome":{"ids":["it-0","new-0"],"skipped":0}}
+{"seed":885,"config":[1,50,3,0],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","get 6+1","get 7+1","get 8+1","get 9+1","get 10+1","get 11+1"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7","it-8","it-9","it-10"],"skipped":0}}
+{"seed":886,"config":[4,50,3,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":1}}
+{"seed":887,"config":[3,50,1,0],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":888,"config":[5,50,2,2],"trace":["get 0+5","get 5+5","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":889,"config":[2,4,1,1],"trace":["get 0+2","  -> 500"],"outcome":{"error":"serverError","status":500}}
+{"seed":890,"config":[4,50,1,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":891,"config":[5,50,2,2],"trace":["get 0+5","get 5+5","  (library shrank)","get 4+5","  (library shrank)","get 3+5","get 7+5","  (library grew)","get 8+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":892,"config":[4,3,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":893,"config":[4,2,1,2],"trace":["get 0+4","get 1+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":894,"config":[1,50,3,1],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":895,"config":[2,50,2,2],"trace":["get 0+2","get 2+2","get 4+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":896,"config":[2,50,1,2],"trace":["get 0+2","get 2+2","get 4+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":897,"config":[5,2,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":898,"config":[4,1,2,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":899,"config":[2,50,3,3],"trace":["get 0+2","  -> socket #0","get 0+2","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":900,"config":[5,50,3,3],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-4"],"skipped":0}}
+{"seed":901,"config":[1,50,3,0],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1"],"outcome":{"ids":["it-0"],"skipped":1}}
+{"seed":902,"config":[5,50,1,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":903,"config":[1,50,1,4],"trace":["get 0+1","get 1+1","  (library shrank)","get 0+1","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":904,"config":[2,50,1,2],"trace":["get 0+2","  (library shrank)","get 2+2","  (library shrank)","get 1+2","  (library shrank)","get 0+2","get 2+2","get 3+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":905,"config":[2,50,2,1],"trace":["get 0+2","get 2+2","  -> 500","get 2+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":906,"config":[2,50,1,2],"trace":["get 0+2","  (library grew)","get 2+2","get 4+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":907,"config":[4,50,2,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":908,"config":[3,50,2,2],"trace":["get 0+3","get 2+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":909,"config":[1,50,1,4],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":910,"config":[4,50,2,3],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":911,"config":[4,50,1,0],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":912,"config":[4,50,2,0],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","new-0"],"skipped":0}}
+{"seed":913,"config":[3,50,3,4],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":914,"config":[1,1,2,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":915,"config":[2,50,2,0],"trace":["get 0+2","  (library grew)","get 2+2","  (library shrank)","get 4+2"],"outcome":{"ids":["it-0","it-1","it-3","new-0"],"skipped":0}}
+{"seed":916,"config":[5,50,3,3],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-2","it-3"],"skipped":1}}
+{"seed":917,"config":[4,50,2,3],"trace":["get 0+4","  -> 429","get 0+4","  (library shrank)"],"outcome":{"ids":["it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":918,"config":[1,50,1,1],"trace":["get 0+1","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":919,"config":[4,50,3,2],"trace":["get 0+4","  (library grew)","get 4+4","get 6+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":920,"config":[2,50,3,2],"trace":["get 0+2","get 2+2","get 4+2","get 6+2","  (library shrank)","get 5+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":921,"config":[5,50,2,4],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":922,"config":[5,1,3,3],"trace":["get 0+5","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":923,"config":[2,50,2,2],"trace":["get 0+2","get 2+2","get 3+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":924,"config":[4,50,2,1],"trace":["get 0+4","  (library grew)","get 4+4","  -> 500","get 4+4"],"outcome":{"ids":["it-0","it-2","it-3","it-5","new-0"],"skipped":2}}
+{"seed":925,"config":[1,50,2,3],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":1}}
+{"seed":926,"config":[3,50,1,0],"trace":["get 0+3","get 3+3","get 6+3","get 9+3","get 12+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7","it-8","it-9","it-10","it-11"],"skipped":0}}
+{"seed":927,"config":[1,50,2,4],"trace":["get 0+1","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":928,"config":[5,50,2,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-2"],"skipped":1}}
+{"seed":929,"config":[5,50,2,2],"trace":["get 0+5","get 2+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":930,"config":[5,50,1,2],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":931,"config":[5,50,3,2],"trace":["get 0+5","  (library shrank)","get 3+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":932,"config":[4,50,2,0],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","new-0"],"skipped":0}}
+{"seed":933,"config":[3,50,2,4],"trace":["get 0+3","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":934,"config":[4,50,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":935,"config":[3,50,3,1],"trace":["get 0+3","get 3+3","get 6+3","  -> 429","get 6+3","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":936,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":937,"config":[3,50,3,4],"trace":["get 0+3","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":938,"config":[5,50,1,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":939,"config":[4,50,3,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":940,"config":[2,50,3,4],"trace":["get 0+2","get 2+2","  (library shrank)","get 1+2","get 3+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":941,"config":[2,2,1,1],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":942,"config":[3,2,1,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":943,"config":[4,50,2,3],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":944,"config":[4,4,2,3],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-2","it-3","it-6"],"skipped":3}}
+{"seed":945,"config":[3,50,1,4],"trace":["get 0+3","  (library shrank)","get 3+3","  (library shrank)","get 2+3"],"outcome":{"ids":["it-0","it-1","it-2","it-4","it-6"],"skipped":0}}
+{"seed":946,"config":[5,50,1,0],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":947,"config":[4,3,1,0],"trace":["get 0+4"],"outcome":{"ids":[],"skipped":0}}
+{"seed":948,"config":[4,2,1,3],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-4","it-5","it-6","it-7"],"skipped":0}}
+{"seed":949,"config":[2,2,2,1],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":950,"config":[1,50,2,0],"trace":["get 0+1","get 1+1","get 2+1","get 3+1"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":951,"config":[4,2,1,1],"trace":["get 0+4","get 4+4","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":952,"config":[4,50,1,4],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1"],"skipped":0}}
+{"seed":953,"config":[1,4,3,1],"trace":["get 0+1"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":954,"config":[3,50,2,2],"trace":["get 0+3","get 3+3","get 6+3","get 7+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":955,"config":[5,50,2,2],"trace":["get 0+5","get 5+5","get 8+5"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":956,"config":[2,50,3,3],"trace":["get 0+2","get 2+2"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":957,"config":[3,50,1,0],"trace":["get 0+3","  (library shrank)","get 3+3"],"outcome":{"ids":["it-1","it-2","it-3","it-4"],"skipped":0}}
+{"seed":958,"config":[1,50,3,3],"trace":["get 0+1","get 1+1"],"outcome":{"ids":["it-0"],"skipped":1}}
+{"seed":959,"config":[5,4,3,0],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":960,"config":[2,3,1,4],"trace":["get 0+2","  (library shrank)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":961,"config":[1,50,2,1],"trace":["get 0+1","get 1+1","get 2+1","  (library shrank)","get 1+1","get 2+1","  (library shrank)","get 1+1","  -> socket #5","get 1+1","  -> 401"],"outcome":{"error":"unauthorized","status":401}}
+{"seed":962,"config":[2,50,3,0],"trace":["get 0+2","  (library grew)","get 2+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":963,"config":[5,3,3,0],"trace":["get 0+5","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":964,"config":[1,50,3,1],"trace":["get 0+1","  (library grew)","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","get 6+1"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5","it-6"],"skipped":1}}
+{"seed":965,"config":[3,50,2,4],"trace":["get 0+3","  -> garbage"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":966,"config":[3,50,1,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":967,"config":[4,50,2,2],"trace":["get 0+4","  (library grew)","get 2+4"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":968,"config":[5,50,3,1],"trace":["get 0+5"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":969,"config":[2,50,3,2],"trace":["get 0+2","get 2+2","  (library grew)","get 4+2","get 5+2","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":970,"config":[1,50,3,4],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","  (library shrank)","get 2+1","get 3+1","get 4+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-4","it-3"],"skipped":1}}
+{"seed":971,"config":[4,50,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":1}}
+{"seed":972,"config":[4,50,3,1],"trace":["get 0+4"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":973,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","  (library shrank)","get 0+1","get 1+1","get 2+1"],"outcome":{"ids":["it-0","it-1","it-3"],"skipped":0}}
+{"seed":974,"config":[4,50,1,3],"trace":["get 0+4","  (library grew)","get 4+4"],"outcome":{"ids":["it-0","it-1","it-3","it-4","it-5","it-6","new-0"],"skipped":1}}
+{"seed":975,"config":[4,50,3,0],"trace":["get 0+4"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":976,"config":[1,50,3,2],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","get 5+1","  (library grew)","get 6+1","get 7+1","  (library shrank)","get 6+1","get 7+1","get 8+1","get 9+1","  (library shrank)"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":977,"config":[4,50,1,4],"trace":["get 0+4","get 4+4"],"outcome":{"ids":["it-0","it-2","it-3","it-4"],"skipped":1}}
+{"seed":978,"config":[3,4,1,0],"trace":["get 0+3"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":979,"config":[1,50,3,3],"trace":["get 0+1","get 1+1","get 2+1","get 3+1","get 4+1","  (library shrank)"],"outcome":{"ids":["it-0","it-1","it-2","it-3"],"skipped":0}}
+{"seed":980,"config":[1,50,2,0],"trace":["get 0+1","get 1+1","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":981,"config":[3,50,3,4],"trace":["get 0+3","get 3+3","get 6+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","it-5","it-6"],"skipped":1}}
+{"seed":982,"config":[3,1,1,3],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":983,"config":[3,50,1,0],"trace":["get 0+3","  (library grew)","get 3+3"],"outcome":{"ids":["it-0","it-1","it-2","it-3","new-0"],"skipped":0}}
+{"seed":984,"config":[2,50,2,0],"trace":["get 0+2"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":985,"config":[5,50,1,4],"trace":["get 0+5","  (library shrank)"],"outcome":{"ids":["it-1","it-2","it-3"],"skipped":0}}
+{"seed":986,"config":[3,50,2,1],"trace":["get 0+3","  -> 429","get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":987,"config":[2,50,3,2],"trace":["get 0+2","get 2+2","get 4+2","get 5+2"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":988,"config":[3,50,2,4],"trace":["get 0+3","get 3+3"],"outcome":{"error":"unsupportedResponse","status":null}}
+{"seed":989,"config":[1,50,2,4],"trace":["get 0+1"],"outcome":{"ids":[],"skipped":0}}
+{"seed":990,"config":[5,50,2,4],"trace":["get 0+5","  (library grew)"],"outcome":{"ids":["it-0","new-0"],"skipped":0}}
+{"seed":991,"config":[3,50,2,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":992,"config":[5,2,1,4],"trace":["get 0+5","get 5+5"],"outcome":{"ids":["it-2","it-3","it-4","it-5"],"skipped":2}}
+{"seed":993,"config":[2,2,1,2],"trace":["get 0+2"],"outcome":{"ids":[],"skipped":0}}
+{"seed":994,"config":[2,50,3,3],"trace":["get 0+2","get 2+2","  -> 404"],"outcome":{"error":"notJellyfin","status":null}}
+{"seed":995,"config":[1,3,2,3],"trace":["get 0+1","  (library shrank)","get 1+1","get 2+1"],"outcome":{"ids":["it-0","it-2"],"skipped":1}}
+{"seed":996,"config":[4,50,2,0],"trace":["get 0+4","  (library shrank)"],"outcome":{"ids":["it-0"],"skipped":0}}
+{"seed":997,"config":[1,50,1,0],"trace":["get 0+1","  (library grew)"],"outcome":{"ids":[],"skipped":0}}
+{"seed":998,"config":[3,50,2,1],"trace":["get 0+3"],"outcome":{"ids":["it-0","it-1","it-2"],"skipped":0}}
+{"seed":999,"config":[3,50,3,2],"trace":["get 0+3","get 1+3"],"outcome":{"error":"unsupportedResponse","status":null}}

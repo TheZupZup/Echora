@@ -7,7 +7,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `empty`, `item`, `named`, `read`, `utf16`
+// These functions are ignored because they are not marked as `pub`: `empty`, `item`, `listing_failed`, `listing_step`, `named`, `of`, `read`, `unusable`, `utf16`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`
 
 /// Reads `body`, a Jellyfin server's answer, for `what`. A panic while
 /// reading gets the safe answer: not a Jellyfin answer, which Dart reports as
@@ -16,6 +17,78 @@ JellyfinReply readJellyfin(
         {required List<int> body, required JellyfinRead what}) =>
     LinthraBridge.instance.api
         .crateApiJellyfinReadJellyfin(body: body, what: what);
+
+/// A Jellyfin URL (see `jellyfin::request::url`). A panic gets an empty
+/// string: not a URL anything can be fetched from.
+String jellyfinUrl(
+        {required String baseUrl,
+        required List<String> segments,
+        required List<JellyfinParam> params,
+        required bool websocket}) =>
+    LinthraBridge.instance.api.crateApiJellyfinJellyfinUrl(
+        baseUrl: baseUrl,
+        segments: segments,
+        params: params,
+        websocket: websocket);
+
+/// Jellyfin's `Authorization` header (see `jellyfin::request::auth_header`).
+String jellyfinAuthHeader(
+        {required String client,
+        required String version,
+        required String deviceId,
+        String? token}) =>
+    LinthraBridge.instance.api.crateApiJellyfinJellyfinAuthHeader(
+        client: client, version: version, deviceId: deviceId, token: token);
+
+/// What `status` means for `call`.
+JellyfinVerdict judgeJellyfinStatus(
+        {required JellyfinCall call, required int status}) =>
+    LinthraBridge.instance.api
+        .crateApiJellyfinJudgeJellyfinStatus(call: call, status: status);
+
+/// Whether a stream probe's answer can be played.
+JellyfinVerdict judgeJellyfinStream(
+        {required int status, String? contentType}) =>
+    LinthraBridge.instance.api.crateApiJellyfinJudgeJellyfinStream(
+        status: status, contentType: contentType);
+
+/// The first `major.minor(.patch)` in `raw`, or none.
+JellyfinVersion? parseJellyfinVersion({required String raw}) =>
+    LinthraBridge.instance.api.crateApiJellyfinParseJellyfinVersion(raw: raw);
+
+JellyfinSupport jellyfinServerSupport({String? version}) =>
+    LinthraBridge.instance.api
+        .crateApiJellyfinJellyfinServerSupport(version: version);
+
+/// A control socket message. A panic reads as one to ignore.
+JellyfinMessage readJellyfinMessage({required String raw}) =>
+    LinthraBridge.instance.api.crateApiJellyfinReadJellyfinMessage(raw: raw);
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>
+abstract class JellyfinListing implements RustOpaqueInterface {
+  JellyfinListingStep answered({required int status});
+
+  factory JellyfinListing(
+          {required int pageSize,
+          required int maxPages,
+          required int maxAttempts,
+          required int backoffMs}) =>
+      LinthraBridge.instance.api.crateApiJellyfinJellyfinListingNew(
+          pageSize: pageSize,
+          maxPages: maxPages,
+          maxAttempts: maxAttempts,
+          backoffMs: backoffMs);
+
+  JellyfinListingStep pageRead(
+      {required bool listed,
+      required int received,
+      PlatformInt64? total,
+      required List<String> ids});
+
+  JellyfinListingStep start();
+
+  JellyfinListingStep transportFailed();
+}
 
 class JellyfinAuth {
   final String accessToken;
@@ -46,6 +119,14 @@ class JellyfinAuth {
           userId == other.userId &&
           userName == other.userName &&
           serverId == other.serverId;
+}
+
+/// The kind of call a status is for (see `jellyfin::verdict::Call`).
+enum JellyfinCall {
+  plain,
+  lyrics,
+  browse,
+  ;
 }
 
 class JellyfinItem {
@@ -117,6 +198,76 @@ class JellyfinItem {
           primaryImageTag == other.primaryImageTag;
 }
 
+/// What a listing asks for next (see `jellyfin::listing::Step`).
+enum JellyfinListingAction {
+  fetch,
+  read,
+  fail,
+  done,
+  ;
+}
+
+class JellyfinListingStep {
+  final JellyfinListingAction action;
+  final int start;
+  final int limit;
+  final int attempt;
+  final int? waitMs;
+
+  /// For `Fail`.
+  final JellyfinProblem? problem;
+  final int? problemStatus;
+
+  /// For `Done`.
+  final bool capped;
+  final int pages;
+
+  /// For a page read: which of its usable items to keep.
+  final List<bool> keep;
+
+  const JellyfinListingStep({
+    required this.action,
+    required this.start,
+    required this.limit,
+    required this.attempt,
+    this.waitMs,
+    this.problem,
+    this.problemStatus,
+    required this.capped,
+    required this.pages,
+    required this.keep,
+  });
+
+  @override
+  int get hashCode =>
+      action.hashCode ^
+      start.hashCode ^
+      limit.hashCode ^
+      attempt.hashCode ^
+      waitMs.hashCode ^
+      problem.hashCode ^
+      problemStatus.hashCode ^
+      capped.hashCode ^
+      pages.hashCode ^
+      keep.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinListingStep &&
+          runtimeType == other.runtimeType &&
+          action == other.action &&
+          start == other.start &&
+          limit == other.limit &&
+          attempt == other.attempt &&
+          waitMs == other.waitMs &&
+          problem == other.problem &&
+          problemStatus == other.problemStatus &&
+          capped == other.capped &&
+          pages == other.pages &&
+          keep == other.keep;
+}
+
 class JellyfinLyricLine {
   /// As sent, in UTF-16 code units (see [JellyfinReply::ids]).
   final Uint16List text;
@@ -137,6 +288,49 @@ class JellyfinLyricLine {
           runtimeType == other.runtimeType &&
           text == other.text &&
           startUs == other.startUs;
+}
+
+class JellyfinMessage {
+  final JellyfinMessageKind kind;
+
+  /// For a keep-alive: how often to answer.
+  final int keepAliveEverySecs;
+
+  /// For a seek: where to, in microseconds.
+  final PlatformInt64 seekUs;
+
+  const JellyfinMessage({
+    required this.kind,
+    required this.keepAliveEverySecs,
+    required this.seekUs,
+  });
+
+  @override
+  int get hashCode =>
+      kind.hashCode ^ keepAliveEverySecs.hashCode ^ seekUs.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinMessage &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          keepAliveEverySecs == other.keepAliveEverySecs &&
+          seekUs == other.seekUs;
+}
+
+/// What a control socket message asks (see `jellyfin::message::message`).
+enum JellyfinMessageKind {
+  ignored,
+  keepAlive,
+  play,
+  pause,
+  playPause,
+  stop,
+  next,
+  previous,
+  seek,
+  ;
 }
 
 /// A playlist, or a folder of the folder browser.
@@ -161,6 +355,28 @@ class JellyfinNamed {
           name == other.name;
 }
 
+/// One query parameter of a Jellyfin URL, in order.
+class JellyfinParam {
+  final String name;
+  final String value;
+
+  const JellyfinParam({
+    required this.name,
+    required this.value,
+  });
+
+  @override
+  int get hashCode => name.hashCode ^ value.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinParam &&
+          runtimeType == other.runtimeType &&
+          name == other.name &&
+          value == other.value;
+}
+
 class JellyfinPlaylistEntryRead {
   final String itemId;
   final String? playlistItemId;
@@ -180,6 +396,19 @@ class JellyfinPlaylistEntryRead {
           runtimeType == other.runtimeType &&
           itemId == other.itemId &&
           playlistItemId == other.playlistItemId;
+}
+
+/// Why a Jellyfin answer can't be used (see `jellyfin::verdict::Problem`).
+enum JellyfinProblem {
+  unauthorized,
+  notJellyfin,
+  serverError,
+  webPage,
+  notAudioStream,
+  streamUnavailable,
+  unsupportedResponse,
+  notReachable,
+  ;
 }
 
 /// What to read out of an answer, by the request it answers.
@@ -320,4 +549,65 @@ class JellyfinServerInfo {
           id == other.id &&
           productName == other.productName &&
           operatingSystem == other.operatingSystem;
+}
+
+/// How well Linthra expects to work with a server version.
+enum JellyfinSupport {
+  supported,
+  newerUntested,
+  untested,
+  unknown,
+  ;
+}
+
+/// What a status, or a stream probe, means: `problem` when the answer can't
+/// be used, with the status behind it when that was the reason; otherwise
+/// whether there is anything to read.
+class JellyfinVerdict {
+  final JellyfinProblem? problem;
+  final int? problemStatus;
+  final bool read;
+
+  const JellyfinVerdict({
+    this.problem,
+    this.problemStatus,
+    required this.read,
+  });
+
+  @override
+  int get hashCode => problem.hashCode ^ problemStatus.hashCode ^ read.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinVerdict &&
+          runtimeType == other.runtimeType &&
+          problem == other.problem &&
+          problemStatus == other.problemStatus &&
+          read == other.read;
+}
+
+/// A server version (see `jellyfin::message::version`).
+class JellyfinVersion {
+  final PlatformInt64 major;
+  final PlatformInt64 minor;
+  final PlatformInt64 patch;
+
+  const JellyfinVersion({
+    required this.major,
+    required this.minor,
+    required this.patch,
+  });
+
+  @override
+  int get hashCode => major.hashCode ^ minor.hashCode ^ patch.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinVersion &&
+          runtimeType == other.runtimeType &&
+          major == other.major &&
+          minor == other.minor &&
+          patch == other.patch;
 }

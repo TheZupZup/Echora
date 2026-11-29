@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import '../../models/jellyfin_session.dart';
+import '../../native/api/jellyfin.dart' as rust;
 import '../../services/remote_command.dart';
 import '../../services/remote_control_receiver.dart';
 import 'jellyfin_client.dart';
@@ -155,37 +156,25 @@ class JellyfinRemoteControlReceiver implements RemoteControlReceiver {
   }
 
   void _onMessage(String raw) {
-    Object? decoded;
-    try {
-      decoded = jsonDecode(raw);
-    } on FormatException {
-      return;
-    }
-    if (decoded is! Map<String, dynamic>) return;
-
-    final Object? type = decoded['MessageType'];
-    if (type is String && type.toLowerCase() == 'forcekeepalive') {
+    final rust.JellyfinMessage message = JellyfinRemoteCommand.read(raw);
+    if (message.kind == rust.JellyfinMessageKind.keepAlive) {
       _sendKeepAlive();
-      _scheduleKeepAlive(decoded['Data']);
+      _scheduleKeepAlive(message.keepAliveEverySecs);
       return;
     }
-
-    final RemoteCommand? command = JellyfinRemoteCommand.fromMessage(decoded);
+    final RemoteCommand? command = JellyfinRemoteCommand.commandOf(message);
     if (command != null && !_commands.isClosed) {
       _commands.add(command);
     }
   }
 
-  void _scheduleKeepAlive(Object? data) {
+  /// Answers a keep-alive every [seconds]: half the timeout the server gave
+  /// (60 seconds without one), between 5 and 60, as the Rust core works it
+  /// out.
+  void _scheduleKeepAlive(int seconds) {
     _keepAlive?.cancel();
-    // ForceKeepAlive carries the server's timeout (seconds); reply at half that
-    // to stay inside the window. Fall back to 60s, clamped to a sane range.
-    final int timeout = data is int && data > 1 ? data : 60;
-    int every = timeout ~/ 2;
-    if (every < 5) every = 5;
-    if (every > 60) every = 60;
     _keepAlive = Timer.periodic(
-      Duration(seconds: every),
+      Duration(seconds: seconds),
       (_) => _sendKeepAlive(),
     );
   }

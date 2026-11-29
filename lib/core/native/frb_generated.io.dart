@@ -28,6 +28,10 @@ abstract class LinthraBridgeApiImplPlatform
   });
 
   CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_JellyfinListingPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr;
+
+  CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_SubsonicWalkPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalkPtr;
 
@@ -35,13 +39,28 @@ abstract class LinthraBridgeApiImplPlatform
   AnyhowException dco_decode_AnyhowException(dynamic raw);
 
   @protected
+  JellyfinListing
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          dynamic raw);
+
+  @protected
   SubsonicWalk
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           dynamic raw);
 
   @protected
+  JellyfinListing
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          dynamic raw);
+
+  @protected
   SubsonicWalk
       dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          dynamic raw);
+
+  @protected
+  JellyfinListing
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           dynamic raw);
 
   @protected
@@ -80,7 +99,13 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinAuth dco_decode_box_autoadd_jellyfin_auth(dynamic raw);
 
   @protected
+  JellyfinProblem dco_decode_box_autoadd_jellyfin_problem(dynamic raw);
+
+  @protected
   JellyfinServerInfo dco_decode_box_autoadd_jellyfin_server_info(dynamic raw);
+
+  @protected
+  JellyfinVersion dco_decode_box_autoadd_jellyfin_version(dynamic raw);
 
   @protected
   SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw);
@@ -125,17 +150,38 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinAuth dco_decode_jellyfin_auth(dynamic raw);
 
   @protected
+  JellyfinCall dco_decode_jellyfin_call(dynamic raw);
+
+  @protected
   JellyfinItem dco_decode_jellyfin_item(dynamic raw);
+
+  @protected
+  JellyfinListingAction dco_decode_jellyfin_listing_action(dynamic raw);
+
+  @protected
+  JellyfinListingStep dco_decode_jellyfin_listing_step(dynamic raw);
 
   @protected
   JellyfinLyricLine dco_decode_jellyfin_lyric_line(dynamic raw);
 
   @protected
+  JellyfinMessage dco_decode_jellyfin_message(dynamic raw);
+
+  @protected
+  JellyfinMessageKind dco_decode_jellyfin_message_kind(dynamic raw);
+
+  @protected
   JellyfinNamed dco_decode_jellyfin_named(dynamic raw);
+
+  @protected
+  JellyfinParam dco_decode_jellyfin_param(dynamic raw);
 
   @protected
   JellyfinPlaylistEntryRead dco_decode_jellyfin_playlist_entry_read(
       dynamic raw);
+
+  @protected
+  JellyfinProblem dco_decode_jellyfin_problem(dynamic raw);
 
   @protected
   JellyfinRead dco_decode_jellyfin_read(dynamic raw);
@@ -147,7 +193,19 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinServerInfo dco_decode_jellyfin_server_info(dynamic raw);
 
   @protected
+  JellyfinSupport dco_decode_jellyfin_support(dynamic raw);
+
+  @protected
+  JellyfinVerdict dco_decode_jellyfin_verdict(dynamic raw);
+
+  @protected
+  JellyfinVersion dco_decode_jellyfin_version(dynamic raw);
+
+  @protected
   List<String> dco_decode_list_String(dynamic raw);
+
+  @protected
+  List<bool> dco_decode_list_bool(dynamic raw);
 
   @protected
   List<HttpHeader> dco_decode_list_http_header(dynamic raw);
@@ -160,6 +218,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<JellyfinNamed> dco_decode_list_jellyfin_named(dynamic raw);
+
+  @protected
+  List<JellyfinParam> dco_decode_list_jellyfin_param(dynamic raw);
 
   @protected
   List<JellyfinPlaylistEntryRead> dco_decode_list_jellyfin_playlist_entry_read(
@@ -232,8 +293,14 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinAuth? dco_decode_opt_box_autoadd_jellyfin_auth(dynamic raw);
 
   @protected
+  JellyfinProblem? dco_decode_opt_box_autoadd_jellyfin_problem(dynamic raw);
+
+  @protected
   JellyfinServerInfo? dco_decode_opt_box_autoadd_jellyfin_server_info(
       dynamic raw);
+
+  @protected
+  JellyfinVersion? dco_decode_opt_box_autoadd_jellyfin_version(dynamic raw);
 
   @protected
   SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw);
@@ -339,13 +406,28 @@ abstract class LinthraBridgeApiImplPlatform
   AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
 
   @protected
+  JellyfinListing
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          SseDeserializer deserializer);
+
+  @protected
   SubsonicWalk
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SseDeserializer deserializer);
 
   @protected
+  JellyfinListing
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          SseDeserializer deserializer);
+
+  @protected
   SubsonicWalk
       sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SseDeserializer deserializer);
+
+  @protected
+  JellyfinListing
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           SseDeserializer deserializer);
 
   @protected
@@ -387,7 +469,15 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  JellyfinProblem sse_decode_box_autoadd_jellyfin_problem(
+      SseDeserializer deserializer);
+
+  @protected
   JellyfinServerInfo sse_decode_box_autoadd_jellyfin_server_info(
+      SseDeserializer deserializer);
+
+  @protected
+  JellyfinVersion sse_decode_box_autoadd_jellyfin_version(
       SseDeserializer deserializer);
 
   @protected
@@ -436,18 +526,42 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinAuth sse_decode_jellyfin_auth(SseDeserializer deserializer);
 
   @protected
+  JellyfinCall sse_decode_jellyfin_call(SseDeserializer deserializer);
+
+  @protected
   JellyfinItem sse_decode_jellyfin_item(SseDeserializer deserializer);
+
+  @protected
+  JellyfinListingAction sse_decode_jellyfin_listing_action(
+      SseDeserializer deserializer);
+
+  @protected
+  JellyfinListingStep sse_decode_jellyfin_listing_step(
+      SseDeserializer deserializer);
 
   @protected
   JellyfinLyricLine sse_decode_jellyfin_lyric_line(
       SseDeserializer deserializer);
 
   @protected
+  JellyfinMessage sse_decode_jellyfin_message(SseDeserializer deserializer);
+
+  @protected
+  JellyfinMessageKind sse_decode_jellyfin_message_kind(
+      SseDeserializer deserializer);
+
+  @protected
   JellyfinNamed sse_decode_jellyfin_named(SseDeserializer deserializer);
+
+  @protected
+  JellyfinParam sse_decode_jellyfin_param(SseDeserializer deserializer);
 
   @protected
   JellyfinPlaylistEntryRead sse_decode_jellyfin_playlist_entry_read(
       SseDeserializer deserializer);
+
+  @protected
+  JellyfinProblem sse_decode_jellyfin_problem(SseDeserializer deserializer);
 
   @protected
   JellyfinRead sse_decode_jellyfin_read(SseDeserializer deserializer);
@@ -460,7 +574,19 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  JellyfinSupport sse_decode_jellyfin_support(SseDeserializer deserializer);
+
+  @protected
+  JellyfinVerdict sse_decode_jellyfin_verdict(SseDeserializer deserializer);
+
+  @protected
+  JellyfinVersion sse_decode_jellyfin_version(SseDeserializer deserializer);
+
+  @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
+
+  @protected
+  List<bool> sse_decode_list_bool(SseDeserializer deserializer);
 
   @protected
   List<HttpHeader> sse_decode_list_http_header(SseDeserializer deserializer);
@@ -475,6 +601,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<JellyfinNamed> sse_decode_list_jellyfin_named(
+      SseDeserializer deserializer);
+
+  @protected
+  List<JellyfinParam> sse_decode_list_jellyfin_param(
       SseDeserializer deserializer);
 
   @protected
@@ -559,7 +689,15 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  JellyfinProblem? sse_decode_opt_box_autoadd_jellyfin_problem(
+      SseDeserializer deserializer);
+
+  @protected
   JellyfinServerInfo? sse_decode_opt_box_autoadd_jellyfin_server_info(
+      SseDeserializer deserializer);
+
+  @protected
+  JellyfinVersion? sse_decode_opt_box_autoadd_jellyfin_version(
       SseDeserializer deserializer);
 
   @protected
@@ -679,13 +817,28 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          JellyfinListing self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SubsonicWalk self, SseSerializer serializer);
 
   @protected
   void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          JellyfinListing self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SubsonicWalk self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          JellyfinListing self, SseSerializer serializer);
 
   @protected
   void
@@ -729,8 +882,16 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinAuth self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_jellyfin_problem(
+      JellyfinProblem self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_jellyfin_server_info(
       JellyfinServerInfo self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_jellyfin_version(
+      JellyfinVersion self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_subsonic_login(
@@ -779,18 +940,44 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_jellyfin_auth(JellyfinAuth self, SseSerializer serializer);
 
   @protected
+  void sse_encode_jellyfin_call(JellyfinCall self, SseSerializer serializer);
+
+  @protected
   void sse_encode_jellyfin_item(JellyfinItem self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_listing_action(
+      JellyfinListingAction self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_listing_step(
+      JellyfinListingStep self, SseSerializer serializer);
 
   @protected
   void sse_encode_jellyfin_lyric_line(
       JellyfinLyricLine self, SseSerializer serializer);
 
   @protected
+  void sse_encode_jellyfin_message(
+      JellyfinMessage self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_message_kind(
+      JellyfinMessageKind self, SseSerializer serializer);
+
+  @protected
   void sse_encode_jellyfin_named(JellyfinNamed self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_param(JellyfinParam self, SseSerializer serializer);
 
   @protected
   void sse_encode_jellyfin_playlist_entry_read(
       JellyfinPlaylistEntryRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_problem(
+      JellyfinProblem self, SseSerializer serializer);
 
   @protected
   void sse_encode_jellyfin_read(JellyfinRead self, SseSerializer serializer);
@@ -803,7 +990,22 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinServerInfo self, SseSerializer serializer);
 
   @protected
+  void sse_encode_jellyfin_support(
+      JellyfinSupport self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_verdict(
+      JellyfinVerdict self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_jellyfin_version(
+      JellyfinVersion self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_bool(List<bool> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_http_header(
@@ -820,6 +1022,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_list_jellyfin_named(
       List<JellyfinNamed> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_jellyfin_param(
+      List<JellyfinParam> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_jellyfin_playlist_entry_read(
@@ -909,8 +1115,16 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinAuth? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_jellyfin_problem(
+      JellyfinProblem? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_jellyfin_server_info(
       JellyfinServerInfo? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_jellyfin_version(
+      JellyfinVersion? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_subsonic_problem(
@@ -1042,6 +1256,38 @@ class LinthraBridgeWire implements BaseWire {
   /// The symbols are looked up in [dynamicLibrary].
   LinthraBridgeWire(ffi.DynamicLibrary dynamicLibrary)
       : _lookup = dynamicLibrary.lookup;
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void
       rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(

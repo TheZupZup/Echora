@@ -1,10 +1,16 @@
 #![no_main]
 
-use linthra_core::jellyfin::response;
+use linthra_core::jellyfin::{message, response};
 
 libfuzzer_sys::fuzz_target!(|data: &[u8]| {
     // A server's answer as the Jellyfin client reads it: every kind of
     // answer out of the same body.
+    // And as a control socket message or a version string.
+    if let Ok(text) = std::str::from_utf8(data) {
+        let _ = message::message(text);
+        let _ = message::version(text);
+        let _ = message::support(Some(text));
+    }
     let mut slot = None;
     let Some(root) = response::object(data, &mut slot) else {
         return;

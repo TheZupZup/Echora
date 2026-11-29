@@ -1,4 +1,5 @@
 import '../../app_info.dart';
+import '../../native/api/jellyfin.dart' as rust;
 
 /// Builds the value of the `Authorization` header Jellyfin expects.
 ///
@@ -16,23 +17,12 @@ abstract final class JellyfinAuthHeader {
   static String forToken(String deviceId, String token) =>
       _build(deviceId, token);
 
-  static String _build(String deviceId, String? token) {
-    final StringBuffer header = StringBuffer()
-      ..write('MediaBrowser Client="')
-      ..write(AppInfo.name)
-      ..write('", Device="')
-      ..write(AppInfo.name)
-      ..write('", DeviceId="')
-      ..write(deviceId)
-      ..write('", Version="')
-      ..write(AppInfo.version)
-      ..write('"');
-    if (token != null && token.isNotEmpty) {
-      header
-        ..write(', Token="')
-        ..write(token)
-        ..write('"');
-    }
-    return header.toString();
-  }
+  /// Built by the Rust core (native/linthra_core/src/jellyfin/request.rs).
+  static String _build(String deviceId, String? token) =>
+      rust.jellyfinAuthHeader(
+        client: AppInfo.name,
+        version: AppInfo.version,
+        deviceId: deviceId,
+        token: token,
+      );
 }

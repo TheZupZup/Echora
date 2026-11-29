@@ -2,6 +2,7 @@ import '../../models/album.dart';
 import '../../models/artist.dart';
 import '../../models/jellyfin_session.dart';
 import '../../models/track.dart';
+import '../../native/api/jellyfin.dart' as rust;
 import '../../services/music_source.dart';
 import '../../services/playback_diagnostics.dart';
 import 'jellyfin_api.dart';
@@ -9,6 +10,7 @@ import 'jellyfin_client.dart';
 import 'jellyfin_download_source.dart';
 import 'jellyfin_endpoints.dart';
 import 'jellyfin_exception.dart';
+import 'jellyfin_reply.dart';
 import 'jellyfin_stream_source.dart';
 import 'jellyfin_track_mapper.dart';
 
@@ -172,30 +174,16 @@ class JellyfinMusicSource
   /// Order matters: HTML is checked first (a Cloudflare/login/error page is
   /// never audio, whatever its status, and Jellyfin's own auth responses aren't
   /// HTML), then auth, then a missing item (404), then server errors, then any
-  /// other non-2xx, and finally a 2xx whose body isn't audio.
+  /// other non-2xx, and finally a 2xx whose body isn't audio. Judged by the
+  /// Rust core (native/linthra_core/src/jellyfin/verdict.rs).
   void _ensurePlayableAudio(JellyfinStreamProbe probe) {
-    if (probe.isHtml) {
-      throw JellyfinException.webPage();
-    }
-    final int code = probe.statusCode;
-    if (code == 401 || code == 403) {
-      throw JellyfinException.unauthorized();
-    }
-    if (code == 404) {
-      // The stream endpoint answered but the item isn't there — moved, removed,
-      // or a library the token can't see.
-      throw JellyfinException.streamUnavailable();
-    }
-    if (code >= 500) {
-      throw JellyfinException.serverError(code);
-    }
-    if (!probe.isSuccess) {
-      // Any other non-2xx (a 400/429/redirect-that-didn't-resolve): a response
-      // Linthra can't turn into a playable stream.
-      throw JellyfinException.unsupportedResponse(code);
-    }
-    if (!probe.isAudio) {
-      throw JellyfinException.notAudioStream();
+    final rust.JellyfinVerdict verdict = rust.judgeJellyfinStream(
+      status: probe.statusCode,
+      contentType: probe.contentType,
+    );
+    final rust.JellyfinProblem? problem = verdict.problem;
+    if (problem != null) {
+      throw jellyfinExceptionFor(problem, verdict.problemStatus);
     }
   }
 

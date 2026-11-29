@@ -20,6 +20,26 @@ Future<rust.JellyfinReply> readJellyfinAnswer(
   return reply;
 }
 
+/// The friendly error the Rust core's [problem] stands for, with the HTTP
+/// [status] behind it when the status was the reason.
+JellyfinException jellyfinExceptionFor(
+  rust.JellyfinProblem problem,
+  int? status,
+) =>
+    switch (problem) {
+      rust.JellyfinProblem.unauthorized => JellyfinException.unauthorized(),
+      rust.JellyfinProblem.notJellyfin => JellyfinException.notJellyfin(),
+      rust.JellyfinProblem.serverError =>
+        JellyfinException.serverError(status ?? 500),
+      rust.JellyfinProblem.webPage => JellyfinException.webPage(),
+      rust.JellyfinProblem.notAudioStream => JellyfinException.notAudioStream(),
+      rust.JellyfinProblem.streamUnavailable =>
+        JellyfinException.streamUnavailable(),
+      rust.JellyfinProblem.unsupportedResponse =>
+        JellyfinException.unsupportedResponse(status),
+      rust.JellyfinProblem.notReachable => JellyfinException.notReachable(),
+    };
+
 JellyfinServerInfo serverInfoOf(rust.JellyfinServerInfo i) =>
     JellyfinServerInfo(
       serverName: i.name,
