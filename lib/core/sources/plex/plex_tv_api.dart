@@ -1,7 +1,8 @@
 /// Wire models for the plex.tv account API (the PIN sign-in flow).
 ///
 /// These mirror the JSON shapes `https://plex.tv/api/v2` returns when asked for
-/// JSON (`Accept: application/json`) and live behind the `PlexTvClient`;
+/// JSON (`Accept: application/json`), read in the Rust core (see
+/// `plex_reply.dart`), and live behind the `PlexTvClient`;
 /// nothing outside the Plex source should touch them. They are deliberately
 /// separate from `plex_api.dart`: that file models the user's own Plex Media
 /// Server, this one models Plex's account service — two different hosts with
@@ -17,6 +18,8 @@
 ///
 /// Only the fields Linthra uses are kept; the rest of each payload is ignored.
 library;
+
+import '../../native/api/plex.dart' as rust;
 
 /// One sign-in PIN minted by `POST https://plex.tv/api/v2/pins?strong=true`.
 ///
@@ -39,20 +42,6 @@ class PlexPin {
   /// Seconds until plex.tv discards an unapproved PIN, when reported. The
   /// poll loop keeps its own (shorter) cap, so this is informational.
   final int? expiresInSeconds;
-
-  /// Parses a `POST /api/v2/pins` body, or returns `null` when the [id] or
-  /// [code] is missing (so the caller reports "unusable response" instead of
-  /// polling a half-built PIN).
-  static PlexPin? fromJson(Map<String, dynamic> json) {
-    final int? id = _asInt(json['id']);
-    final String? code = _asString(json['code']);
-    if (id == null || code == null || code.isEmpty) return null;
-    return PlexPin(
-      id: id,
-      code: code,
-      expiresInSeconds: _asInt(json['expiresIn']),
-    );
-  }
 
   @override
   String toString() =>
@@ -102,38 +91,7 @@ class PlexResource {
   final List<PlexResourceConnection> connections;
 
   /// Whether this resource is a Plex Media Server (it `provides` "server").
-  bool get providesServer =>
-      provides.split(',').map((String p) => p.trim()).contains('server');
-
-  /// Parses one resource, or returns `null` when it lacks the identity fields
-  /// a picker entry needs, so a single malformed entry can't break the
-  /// listing. Malformed connections are skipped the same way.
-  static PlexResource? fromJson(Map<String, dynamic> json) {
-    final String? name = _asString(json['name']);
-    final String? clientIdentifier = _asString(json['clientIdentifier']);
-    if (clientIdentifier == null || clientIdentifier.isEmpty) return null;
-
-    final Object? rawConnections = json['connections'];
-    final List<PlexResourceConnection> connections = rawConnections is List
-        ? <PlexResourceConnection>[
-            for (final Object? entry in rawConnections)
-              if (entry is Map<String, dynamic>)
-                if (PlexResourceConnection.fromJson(entry)
-                    case final PlexResourceConnection c)
-                  c,
-          ]
-        : const <PlexResourceConnection>[];
-
-    return PlexResource(
-      name: name ?? '',
-      clientIdentifier: clientIdentifier,
-      provides: _asString(json['provides']) ?? '',
-      accessToken: _asString(json['accessToken']),
-      owned: _asBool(json['owned'], fallback: true),
-      productVersion: _asString(json['productVersion']),
-      connections: connections,
-    );
-  }
+  bool get providesServer => rust.plexProvidesServer(provides: provides);
 
   /// Redacts the access token so a resource can be safely interpolated into
   /// logs or error messages without leaking the secret.
@@ -172,18 +130,6 @@ class PlexResourceConnection {
 
   /// `http` / `https`, when reported.
   final String? protocol;
-
-  /// Parses one connection, or returns `null` without a usable [uri].
-  static PlexResourceConnection? fromJson(Map<String, dynamic> json) {
-    final String? uri = _asString(json['uri']);
-    if (uri == null || uri.isEmpty) return null;
-    return PlexResourceConnection(
-      uri: uri,
-      local: _asBool(json['local']),
-      relay: _asBool(json['relay']),
-      protocol: _asString(json['protocol']),
-    );
-  }
 
   @override
   String toString() => 'PlexResourceConnection(uri: $uri, local: $local, '
@@ -234,50 +180,7 @@ class PlexHomeUser {
   /// Whether switching into this profile requires its PIN.
   final bool protected;
 
-  /// Parses one user, or returns `null` when it lacks the [uuid] the switch
-  /// call needs, so a single malformed entry can't break the whole listing.
-  static PlexHomeUser? fromJson(Map<String, dynamic> json) {
-    final String? uuid = _asString(json['uuid']);
-    if (uuid == null || uuid.isEmpty) return null;
-    return PlexHomeUser(
-      uuid: uuid,
-      id: _asInt(json['id']),
-      title: _asString(json['title']) ?? _asString(json['username']) ?? '',
-      admin: _asBool(json['admin']),
-      restricted: _asBool(json['restricted']),
-      protected: _asBool(json['protected']),
-    );
-  }
-
   @override
   String toString() => 'PlexHomeUser(uuid: $uuid, id: $id, title: $title, '
       'admin: $admin, restricted: $restricted, protected: $protected)';
-}
-
-/// Reads a field that plex.tv may report as either a JSON string or a number,
-/// returning a `String?` either way (mirrors `plex_api.dart`).
-String? _asString(Object? value) {
-  if (value is String) return value;
-  if (value is num) return value.toString();
-  return null;
-}
-
-/// Reads an int that may arrive as a number or numeric string.
-int? _asInt(Object? value) {
-  if (value is num) return value.toInt();
-  if (value is String) return int.tryParse(value);
-  return null;
-}
-
-/// Reads a boolean that may arrive as a real bool (api/v2 JSON), a 0/1 number,
-/// or a `"0"`/`"1"`/`"true"`/`"false"` string (older envelopes) — so a quirky
-/// serializer can't flip a connection's `relay`/`local` classification.
-bool _asBool(Object? value, {bool fallback = false}) {
-  if (value is bool) return value;
-  if (value is num) return value != 0;
-  if (value is String) {
-    if (value == '1' || value.toLowerCase() == 'true') return true;
-    if (value == '0' || value.toLowerCase() == 'false') return false;
-  }
-  return fallback;
 }

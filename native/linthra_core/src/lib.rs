@@ -37,7 +37,9 @@ mod lyrics_cases_test;
 pub mod media;
 mod normalize;
 pub mod optical;
+pub mod paging;
 pub mod playback_rules;
+pub mod plex;
 pub mod queue_edits;
 #[cfg(test)]
 mod queue_edits_cases_test;

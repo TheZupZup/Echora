@@ -14,6 +14,7 @@ import 'api/http.dart';
 import 'api/jellyfin.dart';
 import 'api/lyrics.dart';
 import 'api/media.dart';
+import 'api/plex.dart';
 import 'api/scan.dart';
 import 'api/subsonic.dart';
 import 'frb_generated.dart';
@@ -32,6 +33,14 @@ abstract class LinthraBridgeApiImplPlatform
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr;
 
   CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_PlexListingPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListingPtr;
+
+  CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_PlexPinPollPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPollPtr;
+
+  CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_SubsonicWalkPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalkPtr;
 
@@ -41,6 +50,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinListing
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          dynamic raw);
+
+  @protected
+  PlexListing
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+          dynamic raw);
+
+  @protected
+  PlexPinPoll
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
           dynamic raw);
 
   @protected
@@ -54,6 +73,16 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
+  PlexListing
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+          dynamic raw);
+
+  @protected
+  PlexPinPoll
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          dynamic raw);
+
+  @protected
   SubsonicWalk
       dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           dynamic raw);
@@ -61,6 +90,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinListing
       dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          dynamic raw);
+
+  @protected
+  PlexListing
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+          dynamic raw);
+
+  @protected
+  PlexPinPoll
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
           dynamic raw);
 
   @protected
@@ -106,6 +145,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion dco_decode_box_autoadd_jellyfin_version(dynamic raw);
+
+  @protected
+  PlexAddress dco_decode_box_autoadd_plex_address(dynamic raw);
+
+  @protected
+  PlexContainerRead dco_decode_box_autoadd_plex_container_read(dynamic raw);
 
   @protected
   SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw);
@@ -236,6 +281,30 @@ abstract class LinthraBridgeApiImplPlatform
   List<FileStamp?> dco_decode_list_opt_box_autoadd_file_stamp(dynamic raw);
 
   @protected
+  List<PlexConnectionRead> dco_decode_list_plex_connection_read(dynamic raw);
+
+  @protected
+  List<PlexDirectoryRead> dco_decode_list_plex_directory_read(dynamic raw);
+
+  @protected
+  List<PlexHomeUserRead> dco_decode_list_plex_home_user_read(dynamic raw);
+
+  @protected
+  List<PlexLyricLine> dco_decode_list_plex_lyric_line(dynamic raw);
+
+  @protected
+  List<PlexMediaRead> dco_decode_list_plex_media_read(dynamic raw);
+
+  @protected
+  List<PlexMetadataRead> dco_decode_list_plex_metadata_read(dynamic raw);
+
+  @protected
+  List<PlexPartRead> dco_decode_list_plex_part_read(dynamic raw);
+
+  @protected
+  List<PlexResourceRead> dco_decode_list_plex_resource_read(dynamic raw);
+
+  @protected
   Uint16List dco_decode_list_prim_u_16_strict(dynamic raw);
 
   @protected
@@ -303,6 +372,13 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinVersion? dco_decode_opt_box_autoadd_jellyfin_version(dynamic raw);
 
   @protected
+  PlexAddress? dco_decode_opt_box_autoadd_plex_address(dynamic raw);
+
+  @protected
+  PlexContainerRead? dco_decode_opt_box_autoadd_plex_container_read(
+      dynamic raw);
+
+  @protected
   SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw);
 
   @protected
@@ -325,6 +401,12 @@ abstract class LinthraBridgeApiImplPlatform
   List<LyricsLine>? dco_decode_opt_list_lyrics_line(dynamic raw);
 
   @protected
+  List<PlexHomeUserRead>? dco_decode_opt_list_plex_home_user_read(dynamic raw);
+
+  @protected
+  List<PlexResourceRead>? dco_decode_opt_list_plex_resource_read(dynamic raw);
+
+  @protected
   Uint16List? dco_decode_opt_list_prim_u_16_strict(dynamic raw);
 
   @protected
@@ -332,6 +414,60 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<SubsonicLyricLine>? dco_decode_opt_list_subsonic_lyric_line(dynamic raw);
+
+  @protected
+  PlexAddress dco_decode_plex_address(dynamic raw);
+
+  @protected
+  PlexCall dco_decode_plex_call(dynamic raw);
+
+  @protected
+  PlexConnectionRead dco_decode_plex_connection_read(dynamic raw);
+
+  @protected
+  PlexContainerRead dco_decode_plex_container_read(dynamic raw);
+
+  @protected
+  PlexDirectoryRead dco_decode_plex_directory_read(dynamic raw);
+
+  @protected
+  PlexHomeUserRead dco_decode_plex_home_user_read(dynamic raw);
+
+  @protected
+  PlexListingAction dco_decode_plex_listing_action(dynamic raw);
+
+  @protected
+  PlexListingStep dco_decode_plex_listing_step(dynamic raw);
+
+  @protected
+  PlexLyricKind dco_decode_plex_lyric_kind(dynamic raw);
+
+  @protected
+  PlexLyricLine dco_decode_plex_lyric_line(dynamic raw);
+
+  @protected
+  PlexLyrics dco_decode_plex_lyrics(dynamic raw);
+
+  @protected
+  PlexMediaRead dco_decode_plex_media_read(dynamic raw);
+
+  @protected
+  PlexMetadataRead dco_decode_plex_metadata_read(dynamic raw);
+
+  @protected
+  PlexPartRead dco_decode_plex_part_read(dynamic raw);
+
+  @protected
+  PlexRead dco_decode_plex_read(dynamic raw);
+
+  @protected
+  PlexReply dco_decode_plex_reply(dynamic raw);
+
+  @protected
+  PlexResourceRead dco_decode_plex_resource_read(dynamic raw);
+
+  @protected
+  PlexStatus dco_decode_plex_status(dynamic raw);
 
   @protected
   SubsonicAlbum dco_decode_subsonic_album(dynamic raw);
@@ -411,6 +547,16 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  PlexListing
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+          SseDeserializer deserializer);
+
+  @protected
+  PlexPinPoll
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          SseDeserializer deserializer);
+
+  @protected
   SubsonicWalk
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SseDeserializer deserializer);
@@ -421,6 +567,16 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  PlexListing
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+          SseDeserializer deserializer);
+
+  @protected
+  PlexPinPoll
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          SseDeserializer deserializer);
+
+  @protected
   SubsonicWalk
       sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SseDeserializer deserializer);
@@ -428,6 +584,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinListing
       sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          SseDeserializer deserializer);
+
+  @protected
+  PlexListing
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+          SseDeserializer deserializer);
+
+  @protected
+  PlexPinPoll
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
           SseDeserializer deserializer);
 
   @protected
@@ -478,6 +644,13 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion sse_decode_box_autoadd_jellyfin_version(
+      SseDeserializer deserializer);
+
+  @protected
+  PlexAddress sse_decode_box_autoadd_plex_address(SseDeserializer deserializer);
+
+  @protected
+  PlexContainerRead sse_decode_box_autoadd_plex_container_read(
       SseDeserializer deserializer);
 
   @protected
@@ -623,6 +796,38 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<PlexConnectionRead> sse_decode_list_plex_connection_read(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlexDirectoryRead> sse_decode_list_plex_directory_read(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlexHomeUserRead> sse_decode_list_plex_home_user_read(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlexLyricLine> sse_decode_list_plex_lyric_line(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlexMediaRead> sse_decode_list_plex_media_read(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlexMetadataRead> sse_decode_list_plex_metadata_read(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlexPartRead> sse_decode_list_plex_part_read(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlexResourceRead> sse_decode_list_plex_resource_read(
+      SseDeserializer deserializer);
+
+  @protected
   Uint16List sse_decode_list_prim_u_16_strict(SseDeserializer deserializer);
 
   @protected
@@ -701,6 +906,14 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  PlexAddress? sse_decode_opt_box_autoadd_plex_address(
+      SseDeserializer deserializer);
+
+  @protected
+  PlexContainerRead? sse_decode_opt_box_autoadd_plex_container_read(
+      SseDeserializer deserializer);
+
+  @protected
   SubsonicProblem? sse_decode_opt_box_autoadd_subsonic_problem(
       SseDeserializer deserializer);
 
@@ -727,6 +940,14 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<PlexHomeUserRead>? sse_decode_opt_list_plex_home_user_read(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlexResourceRead>? sse_decode_opt_list_plex_resource_read(
+      SseDeserializer deserializer);
+
+  @protected
   Uint16List? sse_decode_opt_list_prim_u_16_strict(
       SseDeserializer deserializer);
 
@@ -736,6 +957,64 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   List<SubsonicLyricLine>? sse_decode_opt_list_subsonic_lyric_line(
       SseDeserializer deserializer);
+
+  @protected
+  PlexAddress sse_decode_plex_address(SseDeserializer deserializer);
+
+  @protected
+  PlexCall sse_decode_plex_call(SseDeserializer deserializer);
+
+  @protected
+  PlexConnectionRead sse_decode_plex_connection_read(
+      SseDeserializer deserializer);
+
+  @protected
+  PlexContainerRead sse_decode_plex_container_read(
+      SseDeserializer deserializer);
+
+  @protected
+  PlexDirectoryRead sse_decode_plex_directory_read(
+      SseDeserializer deserializer);
+
+  @protected
+  PlexHomeUserRead sse_decode_plex_home_user_read(SseDeserializer deserializer);
+
+  @protected
+  PlexListingAction sse_decode_plex_listing_action(
+      SseDeserializer deserializer);
+
+  @protected
+  PlexListingStep sse_decode_plex_listing_step(SseDeserializer deserializer);
+
+  @protected
+  PlexLyricKind sse_decode_plex_lyric_kind(SseDeserializer deserializer);
+
+  @protected
+  PlexLyricLine sse_decode_plex_lyric_line(SseDeserializer deserializer);
+
+  @protected
+  PlexLyrics sse_decode_plex_lyrics(SseDeserializer deserializer);
+
+  @protected
+  PlexMediaRead sse_decode_plex_media_read(SseDeserializer deserializer);
+
+  @protected
+  PlexMetadataRead sse_decode_plex_metadata_read(SseDeserializer deserializer);
+
+  @protected
+  PlexPartRead sse_decode_plex_part_read(SseDeserializer deserializer);
+
+  @protected
+  PlexRead sse_decode_plex_read(SseDeserializer deserializer);
+
+  @protected
+  PlexReply sse_decode_plex_reply(SseDeserializer deserializer);
+
+  @protected
+  PlexResourceRead sse_decode_plex_resource_read(SseDeserializer deserializer);
+
+  @protected
+  PlexStatus sse_decode_plex_status(SseDeserializer deserializer);
 
   @protected
   SubsonicAlbum sse_decode_subsonic_album(SseDeserializer deserializer);
@@ -822,6 +1101,16 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+          PlexListing self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          PlexPinPoll self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SubsonicWalk self, SseSerializer serializer);
 
@@ -832,6 +1121,16 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+          PlexListing self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          PlexPinPoll self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SubsonicWalk self, SseSerializer serializer);
 
@@ -839,6 +1138,16 @@ abstract class LinthraBridgeApiImplPlatform
   void
       sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           JellyfinListing self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+          PlexListing self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          PlexPinPoll self, SseSerializer serializer);
 
   @protected
   void
@@ -892,6 +1201,14 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_jellyfin_version(
       JellyfinVersion self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_plex_address(
+      PlexAddress self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_plex_container_read(
+      PlexContainerRead self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_subsonic_login(
@@ -1044,6 +1361,38 @@ abstract class LinthraBridgeApiImplPlatform
       List<FileStamp?> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_plex_connection_read(
+      List<PlexConnectionRead> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_plex_directory_read(
+      List<PlexDirectoryRead> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_plex_home_user_read(
+      List<PlexHomeUserRead> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_plex_lyric_line(
+      List<PlexLyricLine> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_plex_media_read(
+      List<PlexMediaRead> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_plex_metadata_read(
+      List<PlexMetadataRead> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_plex_part_read(
+      List<PlexPartRead> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_plex_resource_read(
+      List<PlexResourceRead> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_prim_u_16_strict(
       Uint16List self, SseSerializer serializer);
 
@@ -1127,6 +1476,14 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinVersion? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_plex_address(
+      PlexAddress? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_plex_container_read(
+      PlexContainerRead? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_subsonic_problem(
       SubsonicProblem? self, SseSerializer serializer);
 
@@ -1153,6 +1510,14 @@ abstract class LinthraBridgeApiImplPlatform
       List<LyricsLine>? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_list_plex_home_user_read(
+      List<PlexHomeUserRead>? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_list_plex_resource_read(
+      List<PlexResourceRead>? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_list_prim_u_16_strict(
       Uint16List? self, SseSerializer serializer);
 
@@ -1163,6 +1528,68 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_list_subsonic_lyric_line(
       List<SubsonicLyricLine>? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_address(PlexAddress self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_call(PlexCall self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_connection_read(
+      PlexConnectionRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_container_read(
+      PlexContainerRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_directory_read(
+      PlexDirectoryRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_home_user_read(
+      PlexHomeUserRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_listing_action(
+      PlexListingAction self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_listing_step(
+      PlexListingStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_lyric_kind(PlexLyricKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_lyric_line(PlexLyricLine self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_lyrics(PlexLyrics self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_media_read(PlexMediaRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_metadata_read(
+      PlexMetadataRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_part_read(PlexPartRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_read(PlexRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_reply(PlexReply self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_resource_read(
+      PlexResourceRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_plex_status(PlexStatus self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_album(SubsonicAlbum self, SseSerializer serializer);
@@ -1287,6 +1714,70 @@ class LinthraBridgeWire implements BaseWire {
           'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing');
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListingPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListingPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListingPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListingPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPollPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPollPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPollPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPollPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void

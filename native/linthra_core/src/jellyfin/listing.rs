@@ -7,20 +7,13 @@
 //!   a rate limit) is asked for again, after a backoff that doubles each
 //!   time, up to the attempts allowed. Any other failure ends the listing:
 //!   the caller keeps the catalog it has rather than commit part of one.
-//! * The listing stops on the server's own total, or, without one, on a
-//!   short page.
-//! * A library that shrank between two pages (a scan on the server removed
-//!   items) moved everything after them up, so as many items as were removed
-//!   crossed the page boundary unread: the listing steps back over them.
-//!   Read again, an item is listed once.
-//! * A page that comes back empty, or without a list, while the server's
-//!   total says there are more, ends the listing as a failure: returned, the
-//!   part read would replace the whole catalog.
+//! * Where the next page starts, and when the listing is over or cut short,
+//!   is the rule Plex shares ([crate::paging]). A page without a list of
+//!   items reads as an empty one.
 //! * A page cap stops a server that ignores paging from looping forever.
 
-use std::collections::HashSet;
-
 use super::verdict::{self, Call, Problem, Refusal};
+use crate::paging::{Next, Pager};
 
 /// What the listing asks for next.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -45,29 +38,23 @@ pub enum Step {
 /// A listing in progress.
 #[derive(Debug, Clone)]
 pub struct Listing {
-    page_size: u32,
+    pager: Pager,
     max_pages: u32,
     max_attempts: u32,
     backoff_ms: u32,
-    start: u64,
     page: u32,
     attempt: u32,
-    previous_total: Option<i64>,
-    listed: HashSet<String>,
 }
 
 impl Listing {
     pub fn new(page_size: u32, max_pages: u32, max_attempts: u32, backoff_ms: u32) -> Self {
         Listing {
-            page_size: page_size.max(1),
+            pager: Pager::new(page_size),
             max_pages,
             max_attempts: max_attempts.max(1),
             backoff_ms,
-            start: 0,
             page: 0,
             attempt: 1,
-            previous_total: None,
-            listed: HashSet::new(),
         }
     }
 
@@ -109,50 +96,22 @@ impl Listing {
         total: Option<i64>,
         ids: &[String],
     ) -> (Vec<bool>, Step) {
-        let short = self.short(total);
-        if !listed {
-            return (
-                vec![false; ids.len()],
-                short.unwrap_or_else(|| self.done(false)),
-            );
-        }
-        let keep = ids
-            .iter()
-            .map(|id| self.listed.insert(id.clone()))
-            .collect();
-        if received == 0 {
-            return (keep, short.unwrap_or_else(|| self.done(false)));
-        }
-        let page_start = self.start;
-        self.start += received;
-        if let (Some(previous), Some(now)) = (self.previous_total, total) {
-            if now < previous {
-                let removed = u64::try_from(previous - now).unwrap_or(u64::MAX);
-                self.start = page_start.saturating_sub(removed);
-            }
-        }
-        self.previous_total = total.or(self.previous_total);
-        let finished = match total {
-            Some(total) => i64::try_from(self.start).map_or(true, |s| s >= total),
-            None => received < u64::from(self.page_size),
-        };
-        let next = if finished {
-            self.done(false)
+        // A page without a list of items reads as an empty one.
+        let received = if listed {
+            i64::try_from(received).unwrap_or(i64::MAX)
         } else {
-            self.next_page()
+            0
         };
-        (keep, next)
-    }
-
-    /// The failure for a listing that stopped short of the server's own
-    /// total, after part of it was read.
-    fn short(&self, total: Option<i64>) -> Option<Step> {
-        let total = total?;
-        let started = i64::try_from(self.start).ok()?;
-        (self.start > 0 && started < total).then_some(Step::Fail(Refusal {
-            problem: Problem::UnsupportedResponse,
-            status: None,
-        }))
+        let (keep, next) = self.pager.page(received, total, ids);
+        let step = match next {
+            Next::Fetch(_) => self.next_page(),
+            Next::Done => self.done(false),
+            Next::Short => Step::Fail(Refusal {
+                problem: Problem::UnsupportedResponse,
+                status: None,
+            }),
+        };
+        (keep, step)
     }
 
     fn next_page(&mut self) -> Step {
@@ -180,8 +139,8 @@ impl Listing {
 
     fn fetch(&self, wait_ms: Option<u32>) -> Step {
         Step::Fetch {
-            start: self.start,
-            limit: self.page_size,
+            start: self.pager.start(),
+            limit: self.pager.page_size(),
             attempt: self.attempt,
             wait_ms,
         }

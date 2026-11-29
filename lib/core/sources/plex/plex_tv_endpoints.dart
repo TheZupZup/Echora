@@ -1,3 +1,5 @@
+import '../../native/api/plex.dart' as rust;
+
 /// Every plex.tv (account service) URL Linthra builds, in one place.
 ///
 /// The sibling of `plex_endpoints.dart`, which owns the user's own Plex Media
@@ -56,10 +58,9 @@ abstract final class PlexTvEndpoints {
   /// that is the shape the endpoint expects. The account token still rides in
   /// the `X-Plex-Token` header, so the URL never carries it.
   static Uri switchHomeUser({required String uuid, String? pin}) {
-    final String base =
-        '$plexTvBaseUrl$_homeUsersPath/${Uri.encodeComponent(uuid)}/switch';
-    if (pin == null || pin.isEmpty) return Uri.parse(base);
-    return Uri.parse('$base?pin=${Uri.encodeComponent(pin)}');
+    return Uri.parse(
+      '$plexTvBaseUrl${rust.plexTvSwitchUser(uuid: uuid, pin: pin)}',
+    );
   }
 
   /// The `https://app.plex.tv/auth#?…` page the browser opens so the user can
@@ -78,11 +79,11 @@ abstract final class PlexTvEndpoints {
     required String code,
     required String product,
   }) {
-    final String params = <String>[
-      'clientID=${Uri.encodeComponent(clientIdentifier)}',
-      'code=${Uri.encodeComponent(code)}',
-      'context%5Bdevice%5D%5Bproduct%5D=${Uri.encodeComponent(product)}',
-    ].join('&');
+    final String params = rust.plexTvAuthApp(
+      clientIdentifier: clientIdentifier,
+      code: code,
+      product: product,
+    );
     return Uri.parse('$authAppBaseUrl#?$params');
   }
 }

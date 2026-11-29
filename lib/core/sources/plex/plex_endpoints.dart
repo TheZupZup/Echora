@@ -1,3 +1,4 @@
+import '../../native/api/plex.dart' as rust;
 import 'plex_api.dart';
 
 /// Every Plex Media Server REST path and URL Linthra builds, in one place.
@@ -13,7 +14,9 @@ import 'plex_api.dart';
 ///
 /// All builders are pure: they take a clean base URL (no trailing slash) plus
 /// the ids/params they need and return a [Uri]. Nothing here performs I/O,
-/// holds state, or logs.
+/// holds state, or logs. The paths, queries and token handling are written in
+/// the Rust core (native/linthra_core/src/plex/request.rs); a path is joined
+/// to the base URL and parsed here, a server-given path as the server sent it.
 ///
 /// **Where the token rides (Plex's key difference).** API calls
 /// ([identity], [librarySections], [sectionItems], [metadata]) carry the
@@ -25,18 +28,13 @@ import 'plex_api.dart';
 /// token enters a Plex URL, and [redactToken] is the matching guard for any code
 /// that logs one. See docs/servers/plex.md → Token safety rules.
 abstract final class PlexEndpoints {
-  // --- Path templates: the only place these strings are written. ---
+  // --- Fixed paths. ---
   static const String _identityPath = '/identity';
   static const String _sectionsPath = '/library/sections';
-  static const String _metadataPath = '/library/metadata';
   static const String _timelinePath = '/:/timeline';
 
-  /// PMS's photo transcoder — scales an image to a requested size. Used by
-  /// [coverArt] to mint a small, fast-to-decode cover for the platform media
-  /// session, the Plex analogue of Subsonic's `getCoverArt?size=…` (see there).
-  static const String _photoTranscodePath = '/photo/:/transcode';
-
-  // --- Query-parameter keys, named once so a typo can't split a request. ---
+  // --- Query-parameter keys as they go on the wire (the Rust core writes
+  // the queries; the clients and tests read them by these names). ---
 
   /// The Plex auth token. Carried in the query of **stream/cover-art** URLs only
   /// (the audio/image layers can't set a header); API calls send it as the
@@ -123,13 +121,13 @@ abstract final class PlexEndpoints {
     int? start,
     int? size,
   }) {
-    final Map<String, String> query = <String, String>{
-      typeParam: '${itemType.value}',
-      if (start != null) containerStartParam: '$start',
-      if (size != null) containerSizeParam: '$size',
-    };
-    return _join(baseUrl, '$_sectionsPath/$sectionKey/all')
-        .replace(queryParameters: query);
+    final rust.PlexAddress address = rust.plexSectionItems(
+      sectionKey: sectionKey,
+      itemType: itemType.value,
+      start: start,
+      size: size,
+    );
+    return _join(baseUrl, address.path).replace(query: address.query);
   }
 
   /// `GET /library/metadata/{ratingKey}` — a single item with its `Media`/`Part`
@@ -137,7 +135,7 @@ abstract final class PlexEndpoints {
   /// playable [PlexPart.key], because the Part key differs from the `ratingKey`.
   /// Token-free path; the client adds the `X-Plex-Token` header.
   static Uri metadata(String baseUrl, {required String ratingKey}) =>
-      _join(baseUrl, '$_metadataPath/$ratingKey');
+      _join(baseUrl, rust.plexMetadataPath(ratingKey: ratingKey));
 
   /// `GET {streamKey}` — fetches a track's lyric-stream content, where
   /// [streamKey] is the server-absolute `key` of a `streamType=4` (lyric)
@@ -169,14 +167,12 @@ abstract final class PlexEndpoints {
     int? durationMs,
   }) {
     return _join(baseUrl, _timelinePath).replace(
-      queryParameters: <String, String>{
-        ratingKeyParam: ratingKey,
-        keyParam: '$_metadataPath/$ratingKey',
-        identifierParam: libraryIdentifier,
-        stateParam: state.value,
-        timeParam: '$timeMs',
-        if (durationMs != null) durationParam: '$durationMs',
-      },
+      query: rust.plexTimelineQuery(
+        ratingKey: ratingKey,
+        state: state.value,
+        timeMs: timeMs,
+        durationMs: durationMs,
+      ),
     );
   }
 
@@ -212,7 +208,7 @@ abstract final class PlexEndpoints {
   }) {
     final Uri part = _join(baseUrl, partKey);
     final String query =
-        part.hasQuery ? '${part.query}&$downloadParam=1' : '$downloadParam=1';
+        rust.plexDownloadQuery(query: part.hasQuery ? part.query : null);
     return _withToken(part.replace(query: query), token);
   }
 
@@ -245,30 +241,15 @@ abstract final class PlexEndpoints {
     required String token,
     int? size,
   }) {
-    if (size == null || size <= 0 || _isPhotoTranscode(thumbPath)) {
+    final rust.PlexAddress? transcode =
+        rust.plexCoverArt(thumbPath: thumbPath, size: size);
+    if (transcode == null) {
       return _withToken(_join(baseUrl, thumbPath), token);
     }
-    final Uri transcode = _join(baseUrl, _photoTranscodePath).replace(
-      queryParameters: <String, String>{
-        widthParam: '$size',
-        heightParam: '$size',
-        minSizeParam: '1',
-        upscaleParam: '1',
-        urlParam: thumbPath,
-      },
+    return _withToken(
+      _join(baseUrl, transcode.path).replace(query: transcode.query),
+      token,
     );
-    return _withToken(transcode, token);
-  }
-
-  /// Whether [thumbPath] is itself a photo-transcoder request — a thumb PMS
-  /// reports already sized through `/photo/:/transcode`. Such a path carries its
-  /// own `width`/`url` query, so [coverArt] serves it unchanged rather than
-  /// nesting a second transcode. Only the path identifies the endpoint; any
-  /// query it carries is irrelevant here.
-  static bool _isPhotoTranscode(String thumbPath) {
-    final int query = thumbPath.indexOf('?');
-    final String path = query < 0 ? thumbPath : thumbPath.substring(0, query);
-    return path == _photoTranscodePath;
   }
 
   /// [url] with the live session [token] woven into its query, **preserving**
@@ -287,36 +268,10 @@ abstract final class PlexEndpoints {
   /// dropped first: the live session's token is the only credential allowed
   /// into a minted URL, so a stored path can never smuggle one in (or pin a
   /// stale one) past the "mint on demand, never persist" rule.
-  static Uri _withToken(Uri url, String token) {
-    final StringBuffer query = StringBuffer();
-    for (final String pair in url.query.split('&')) {
-      if (pair.isEmpty || _namesToken(pair)) continue;
-      if (query.isNotEmpty) query.write('&');
-      query.write(pair);
-    }
-    if (query.isNotEmpty) query.write('&');
-    query.write('$tokenParam=${Uri.encodeQueryComponent(token)}');
-    return url.replace(query: query.toString());
-  }
-
-  /// Whether a raw `key=value` query [pair] names the token parameter, however
-  /// the key is cased or percent-encoded — so a smuggled credential can't dodge
-  /// [_withToken]'s filter by encoding a letter of its name. A key that fails
-  /// to decode (not producible by a parsed [Uri], which normalizes invalid
-  /// escapes) is kept as an ordinary pair: it can't *be* the token name.
-  static bool _namesToken(String pair) {
-    final int equals = pair.indexOf('=');
-    final String rawKey = equals < 0 ? pair : pair.substring(0, equals);
-    try {
-      return Uri.decodeQueryComponent(rawKey).toLowerCase() ==
-          tokenParam.toLowerCase();
-    } on ArgumentError {
-      // decodeQueryComponent rejects an invalid escape with an ArgumentError.
-      return false;
-    } on FormatException {
-      return false;
-    }
-  }
+  ///
+  /// Written in the Rust core (native/linthra_core/src/plex/request.rs).
+  static Uri _withToken(Uri url, String token) =>
+      url.replace(query: rust.plexWithToken(query: url.query, token: token));
 
   /// Replaces every `X-Plex-Token=<value>` in [text] with
   /// `X-Plex-Token=<redacted>`, so a stream/art URL (or any line carrying one)
@@ -328,10 +283,7 @@ abstract final class PlexEndpoints {
   /// the parameter name; the value runs up to the next `&`, `#`, whitespace, or
   /// end of string.
   static String redactToken(String text) =>
-      text.replaceAll(_tokenPattern, '$tokenParam=<redacted>');
-
-  static final RegExp _tokenPattern =
-      RegExp('$tokenParam=[^&#\\s]*', caseSensitive: false);
+      String.fromCharCodes(rust.plexRedactToken(text: text));
 
   static Uri _join(String baseUrl, String path) => Uri.parse('$baseUrl$path');
 }

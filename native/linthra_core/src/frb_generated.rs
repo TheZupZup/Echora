@@ -26,6 +26,7 @@
 // Section: imports
 
 use crate::api::jellyfin::*;
+use crate::api::plex::*;
 use crate::api::subsonic::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
 use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
@@ -39,7 +40,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -831989589;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 2145661152;
 
 // Section: executor
 
@@ -284,6 +285,322 @@ fn wire__crate__api__jellyfin__JellyfinListing_transport_failed_impl(
                 let output_ok = Result::<_, ()>::Ok(
                     crate::api::jellyfin::JellyfinListing::transport_failed(&mut *api_that_guard),
                 )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__PlexListing_new_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "PlexListing_new",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_page_size = <u32>::sse_decode(&mut deserializer);
+            let api_max_pages = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::PlexListing::new(
+                    api_page_size,
+                    api_max_pages,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__PlexListing_page_read_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "PlexListing_page_read",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexListing>,
+            >>::sse_decode(&mut deserializer);
+            let api_received = <i64>::sse_decode(&mut deserializer);
+            let api_total = <Option<i64>>::sse_decode(&mut deserializer);
+            let api_ids = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::PlexListing::page_read(
+                    &mut *api_that_guard,
+                    api_received,
+                    api_total,
+                    api_ids,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__PlexListing_start_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "PlexListing_start",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexListing>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::PlexListing::start(
+                    &mut *api_that_guard,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__PlexPinPoll_answered_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "PlexPinPoll_answered",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok({
+                    crate::api::plex::PlexPinPoll::answered(&mut *api_that_guard);
+                })?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__PlexPinPoll_failed_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "PlexPinPoll_failed",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>,
+            >>::sse_decode(&mut deserializer);
+            let api_refused = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::PlexPinPoll::failed(
+                    &mut *api_that_guard,
+                    api_refused,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__PlexPinPoll_new_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "PlexPinPoll_new",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_max_attempts = <u32>::sse_decode(&mut deserializer);
+            let api_max_failures = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::PlexPinPoll::new(
+                    api_max_attempts,
+                    api_max_failures,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__PlexPinPoll_poll_again_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "PlexPinPoll_poll_again",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, true,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref_mut()),
+                        _ => unreachable!(),
+                    }
+                }
+                let mut api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::PlexPinPoll::poll_again(
+                    &mut *api_that_guard,
+                ))?;
                 Ok(output_ok)
             })())
         },
@@ -1129,6 +1446,436 @@ fn wire__crate__api__lyrics__parse_plain_lyrics_impl(
         },
     )
 }
+fn wire__crate__api__plex__plex_connection_order_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_connection_order",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_relay = <Vec<bool>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::plex_connection_order(api_relay))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_cover_art_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_cover_art",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_thumb_path = <String>::sse_decode(&mut deserializer);
+            let api_size = <Option<i64>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::plex_cover_art(
+                    api_thumb_path,
+                    api_size,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_download_query_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_download_query",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_query = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::plex_download_query(api_query))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_metadata_path_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_metadata_path",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_rating_key = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::plex_metadata_path(api_rating_key))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_provides_server_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_provides_server",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_provides = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::plex_provides_server(api_provides))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_redact_token_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_redact_token",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::plex_redact_token(api_text))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_section_items_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_section_items",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_section_key = <String>::sse_decode(&mut deserializer);
+            let api_item_type = <i64>::sse_decode(&mut deserializer);
+            let api_start = <Option<i64>>::sse_decode(&mut deserializer);
+            let api_size = <Option<i64>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::plex_section_items(
+                    api_section_key,
+                    api_item_type,
+                    api_start,
+                    api_size,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_server_order_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_server_order",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_provides = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_owned = <Vec<bool>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::plex_server_order(
+                    api_provides,
+                    api_owned,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_status_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_status",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_call = <crate::api::plex::PlexCall>::sse_decode(&mut deserializer);
+            let api_code = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::plex_status(api_call, api_code))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_timeline_query_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_timeline_query",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_rating_key = <String>::sse_decode(&mut deserializer);
+            let api_state = <String>::sse_decode(&mut deserializer);
+            let api_time_ms = <i64>::sse_decode(&mut deserializer);
+            let api_duration_ms = <Option<i64>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::plex_timeline_query(
+                    api_rating_key,
+                    api_state,
+                    api_time_ms,
+                    api_duration_ms,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_tv_auth_app_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_tv_auth_app",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_client_identifier = <String>::sse_decode(&mut deserializer);
+            let api_code = <String>::sse_decode(&mut deserializer);
+            let api_product = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::plex::plex_tv_auth_app(
+                    api_client_identifier,
+                    api_code,
+                    api_product,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_tv_switch_user_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_tv_switch_user",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_uuid = <String>::sse_decode(&mut deserializer);
+            let api_pin = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::plex_tv_switch_user(api_uuid, api_pin))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__plex_with_token_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "plex_with_token",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_query = <String>::sse_decode(&mut deserializer);
+            let api_token = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::plex_with_token(api_query, api_token))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__scan__read_file_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1226,6 +1973,136 @@ fn wire__crate__api__jellyfin__read_jellyfin_message_impl(
             transform_result_sse::<_, ()>((move || {
                 let output_ok =
                     Result::<_, ()>::Ok(crate::api::jellyfin::read_jellyfin_message(api_raw))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__read_plex_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_plex",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_what = <crate::api::plex::PlexRead>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::read_plex(api_body, api_what))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__read_plex_container_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_plex_container",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::read_plex_container(api_body))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__plex__read_plex_container_in_background_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_plex_container_in_background",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Result::<_, ()>::Ok(
+                        crate::api::plex::read_plex_container_in_background(api_body),
+                    )?;
+                    Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__crate__api__plex__read_plex_lyrics_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_plex_lyrics",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_format = <Option<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::plex::read_plex_lyrics(api_body, api_format))?;
                 Ok(output_ok)
             })())
         },
@@ -1468,6 +2345,12 @@ flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexListing>
+);
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>
+);
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>
 );
 
@@ -1491,6 +2374,26 @@ impl SseDecode for JellyfinListing {
     }
 }
 
+impl SseDecode for PlexListing {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexListing>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
+impl SseDecode for PlexPinPoll {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
 impl SseDecode for SubsonicWalk {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -1503,6 +2406,26 @@ impl SseDecode for SubsonicWalk {
 
 impl SseDecode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
+    }
+}
+
+impl SseDecode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexListing>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
+    }
+}
+
+impl SseDecode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2107,6 +3030,112 @@ impl SseDecode for Vec<Option<crate::api::scan::FileStamp>> {
     }
 }
 
+impl SseDecode for Vec<crate::api::plex::PlexConnectionRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plex::PlexConnectionRead>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::plex::PlexDirectoryRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plex::PlexDirectoryRead>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::plex::PlexHomeUserRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plex::PlexHomeUserRead>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::plex::PlexLyricLine> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plex::PlexLyricLine>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::plex::PlexMediaRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plex::PlexMediaRead>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::plex::PlexMetadataRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plex::PlexMetadataRead>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::plex::PlexPartRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plex::PlexPartRead>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::plex::PlexResourceRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::plex::PlexResourceRead>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<u16> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2359,6 +3388,30 @@ impl SseDecode for Option<crate::api::jellyfin::JellyfinVersion> {
     }
 }
 
+impl SseDecode for Option<crate::api::plex::PlexAddress> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::plex::PlexAddress>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::plex::PlexContainerRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::plex::PlexContainerRead>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::subsonic::SubsonicProblem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2444,6 +3497,32 @@ impl SseDecode for Option<Vec<crate::api::lyrics::LyricsLine>> {
     }
 }
 
+impl SseDecode for Option<Vec<crate::api::plex::PlexHomeUserRead>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<Vec<crate::api::plex::PlexHomeUserRead>>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::api::plex::PlexResourceRead>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<Vec<crate::api::plex::PlexResourceRead>>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<Vec<u16>> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2476,6 +3555,330 @@ impl SseDecode for Option<Vec<crate::api::subsonic::SubsonicLyricLine>> {
         } else {
             return None;
         }
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexAddress {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_path = <String>::sse_decode(deserializer);
+        let mut var_query = <String>::sse_decode(deserializer);
+        return crate::api::plex::PlexAddress {
+            path: var_path,
+            query: var_query,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexCall {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::plex::PlexCall::Server,
+            1 => crate::api::plex::PlexCall::Lyric,
+            2 => crate::api::plex::PlexCall::Tv,
+            3 => crate::api::plex::PlexCall::TvPin,
+            _ => unreachable!("Invalid variant for PlexCall: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexConnectionRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_uri = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_local = <bool>::sse_decode(deserializer);
+        let mut var_relay = <bool>::sse_decode(deserializer);
+        let mut var_protocol = <Option<Vec<u16>>>::sse_decode(deserializer);
+        return crate::api::plex::PlexConnectionRead {
+            uri: var_uri,
+            local: var_local,
+            relay: var_relay,
+            protocol: var_protocol,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexContainerRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_size = <Option<i64>>::sse_decode(deserializer);
+        let mut var_totalSize = <Option<i64>>::sse_decode(deserializer);
+        let mut var_offset = <Option<i64>>::sse_decode(deserializer);
+        let mut var_directories =
+            <Vec<crate::api::plex::PlexDirectoryRead>>::sse_decode(deserializer);
+        let mut var_metadata = <Vec<crate::api::plex::PlexMetadataRead>>::sse_decode(deserializer);
+        return crate::api::plex::PlexContainerRead {
+            size: var_size,
+            total_size: var_totalSize,
+            offset: var_offset,
+            directories: var_directories,
+            metadata: var_metadata,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexDirectoryRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_key = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_title = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_kind = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_uuid = <Option<Vec<u16>>>::sse_decode(deserializer);
+        return crate::api::plex::PlexDirectoryRead {
+            key: var_key,
+            title: var_title,
+            kind: var_kind,
+            uuid: var_uuid,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexHomeUserRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_uuid = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_id = <Option<i64>>::sse_decode(deserializer);
+        let mut var_title = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_admin = <bool>::sse_decode(deserializer);
+        let mut var_restricted = <bool>::sse_decode(deserializer);
+        let mut var_protected = <bool>::sse_decode(deserializer);
+        return crate::api::plex::PlexHomeUserRead {
+            uuid: var_uuid,
+            id: var_id,
+            title: var_title,
+            admin: var_admin,
+            restricted: var_restricted,
+            protected: var_protected,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexListingAction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::plex::PlexListingAction::Fetch,
+            1 => crate::api::plex::PlexListingAction::Done,
+            2 => crate::api::plex::PlexListingAction::Short,
+            _ => unreachable!("Invalid variant for PlexListingAction: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexListingStep {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_action = <crate::api::plex::PlexListingAction>::sse_decode(deserializer);
+        let mut var_start = <u32>::sse_decode(deserializer);
+        let mut var_size = <u32>::sse_decode(deserializer);
+        let mut var_keep = <Vec<bool>>::sse_decode(deserializer);
+        return crate::api::plex::PlexListingStep {
+            action: var_action,
+            start: var_start,
+            size: var_size,
+            keep: var_keep,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexLyricKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::plex::PlexLyricKind::Timed,
+            1 => crate::api::plex::PlexLyricKind::Plain,
+            2 => crate::api::plex::PlexLyricKind::Empty,
+            3 => crate::api::plex::PlexLyricKind::Lrc,
+            4 => crate::api::plex::PlexLyricKind::Txt,
+            _ => unreachable!("Invalid variant for PlexLyricKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexLyricLine {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_text = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_startMs = <i64>::sse_decode(deserializer);
+        return crate::api::plex::PlexLyricLine {
+            text: var_text,
+            start_ms: var_startMs,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexLyrics {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::api::plex::PlexLyricKind>::sse_decode(deserializer);
+        let mut var_lines = <Vec<crate::api::plex::PlexLyricLine>>::sse_decode(deserializer);
+        let mut var_text = <Vec<u16>>::sse_decode(deserializer);
+        return crate::api::plex::PlexLyrics {
+            kind: var_kind,
+            lines: var_lines,
+            text: var_text,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexMediaRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_container = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_parts = <Vec<crate::api::plex::PlexPartRead>>::sse_decode(deserializer);
+        return crate::api::plex::PlexMediaRead {
+            container: var_container,
+            parts: var_parts,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexMetadataRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_ratingKey = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_kind = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_title = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_parentRatingKey = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_grandparentRatingKey = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_parentTitle = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_grandparentTitle = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_originalTitle = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_thumb = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_parentThumb = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_duration = <Option<i64>>::sse_decode(deserializer);
+        let mut var_index = <Option<i64>>::sse_decode(deserializer);
+        let mut var_year = <Option<i64>>::sse_decode(deserializer);
+        let mut var_leafCount = <Option<i64>>::sse_decode(deserializer);
+        let mut var_media = <Vec<crate::api::plex::PlexMediaRead>>::sse_decode(deserializer);
+        return crate::api::plex::PlexMetadataRead {
+            rating_key: var_ratingKey,
+            kind: var_kind,
+            title: var_title,
+            parent_rating_key: var_parentRatingKey,
+            grandparent_rating_key: var_grandparentRatingKey,
+            parent_title: var_parentTitle,
+            grandparent_title: var_grandparentTitle,
+            original_title: var_originalTitle,
+            thumb: var_thumb,
+            parent_thumb: var_parentThumb,
+            duration: var_duration,
+            index: var_index,
+            year: var_year,
+            leaf_count: var_leafCount,
+            media: var_media,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexPartRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_key = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_container = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_duration = <Option<i64>>::sse_decode(deserializer);
+        return crate::api::plex::PlexPartRead {
+            key: var_key,
+            container: var_container,
+            duration: var_duration,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::plex::PlexRead::Identity,
+            1 => crate::api::plex::PlexRead::LyricStream,
+            2 => crate::api::plex::PlexRead::Pin,
+            3 => crate::api::plex::PlexRead::AuthToken,
+            4 => crate::api::plex::PlexRead::Resources,
+            5 => crate::api::plex::PlexRead::HomeUsers,
+            _ => unreachable!("Invalid variant for PlexRead: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_isJson = <bool>::sse_decode(deserializer);
+        let mut var_isObject = <bool>::sse_decode(deserializer);
+        let mut var_machineIdentifier = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_version = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_streamKey = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_streamFormat = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_pinId = <Option<i64>>::sse_decode(deserializer);
+        let mut var_pinCode = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_pinExpiresIn = <Option<i64>>::sse_decode(deserializer);
+        let mut var_authToken = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_resources =
+            <Option<Vec<crate::api::plex::PlexResourceRead>>>::sse_decode(deserializer);
+        let mut var_homeUsers =
+            <Option<Vec<crate::api::plex::PlexHomeUserRead>>>::sse_decode(deserializer);
+        return crate::api::plex::PlexReply {
+            is_json: var_isJson,
+            is_object: var_isObject,
+            machine_identifier: var_machineIdentifier,
+            version: var_version,
+            stream_key: var_streamKey,
+            stream_format: var_streamFormat,
+            pin_id: var_pinId,
+            pin_code: var_pinCode,
+            pin_expires_in: var_pinExpiresIn,
+            auth_token: var_authToken,
+            resources: var_resources,
+            home_users: var_homeUsers,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexResourceRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_name = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_clientIdentifier = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_provides = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_accessToken = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_owned = <bool>::sse_decode(deserializer);
+        let mut var_productVersion = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_connections =
+            <Vec<crate::api::plex::PlexConnectionRead>>::sse_decode(deserializer);
+        return crate::api::plex::PlexResourceRead {
+            name: var_name,
+            client_identifier: var_clientIdentifier,
+            provides: var_provides,
+            access_token: var_accessToken,
+            owned: var_owned,
+            product_version: var_productVersion,
+            connections: var_connections,
+        };
+    }
+}
+
+impl SseDecode for crate::api::plex::PlexStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::plex::PlexStatus::Ok,
+            1 => crate::api::plex::PlexStatus::Missing,
+            2 => crate::api::plex::PlexStatus::Unauthorized,
+            3 => crate::api::plex::PlexStatus::NotFound,
+            4 => crate::api::plex::PlexStatus::ServerError,
+            5 => crate::api::plex::PlexStatus::NotPlex,
+            6 => crate::api::plex::PlexStatus::SignInRejected,
+            7 => crate::api::plex::PlexStatus::SignInExpired,
+            8 => crate::api::plex::PlexStatus::PlexTvError,
+            9 => crate::api::plex::PlexStatus::PlexTvUnexpected,
+            _ => unreachable!("Invalid variant for PlexStatus: {}", inner),
+        };
     }
 }
 
@@ -2862,14 +4265,20 @@ fn pde_ffi_dispatcher_primary_impl(
 ) {
     // Codec=Pde (Serialization + dispatch), see doc to use other codecs
     match func_id {
-        13 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
-        14 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
-        15 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
-        16 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
-        31 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
-        32 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
-        35 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
+        20 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
+        21 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
+        22 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
+        23 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
+        47 => wire__crate__api__scan__read_file_impl(port, ptr, rust_vec_len, data_len),
+        52 => wire__crate__api__plex__read_plex_container_in_background_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        55 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
+        56 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2893,32 +4302,55 @@ fn pde_ffi_dispatcher_sync_impl(
             rust_vec_len,
             data_len,
         ),
-        6 => wire__crate__api__subsonic__SubsonicWalk_album_read_impl(ptr, rust_vec_len, data_len),
-        7 => wire__crate__api__subsonic__SubsonicWalk_batch_delivered_impl(
+        6 => wire__crate__api__plex__PlexListing_new_impl(ptr, rust_vec_len, data_len),
+        7 => wire__crate__api__plex__PlexListing_page_read_impl(ptr, rust_vec_len, data_len),
+        8 => wire__crate__api__plex__PlexListing_start_impl(ptr, rust_vec_len, data_len),
+        9 => wire__crate__api__plex__PlexPinPoll_answered_impl(ptr, rust_vec_len, data_len),
+        10 => wire__crate__api__plex__PlexPinPoll_failed_impl(ptr, rust_vec_len, data_len),
+        11 => wire__crate__api__plex__PlexPinPoll_new_impl(ptr, rust_vec_len, data_len),
+        12 => wire__crate__api__plex__PlexPinPoll_poll_again_impl(ptr, rust_vec_len, data_len),
+        13 => wire__crate__api__subsonic__SubsonicWalk_album_read_impl(ptr, rust_vec_len, data_len),
+        14 => wire__crate__api__subsonic__SubsonicWalk_batch_delivered_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        8 => wire__crate__api__subsonic__SubsonicWalk_failed_impl(ptr, rust_vec_len, data_len),
-        9 => wire__crate__api__subsonic__SubsonicWalk_new_impl(ptr, rust_vec_len, data_len),
-        10 => wire__crate__api__subsonic__SubsonicWalk_page_read_impl(ptr, rust_vec_len, data_len),
-        11 => wire__crate__api__subsonic__SubsonicWalk_pinged_impl(ptr, rust_vec_len, data_len),
-        12 => wire__crate__api__subsonic__SubsonicWalk_start_impl(ptr, rust_vec_len, data_len),
-        17 => wire__crate__api__media__is_media_document_impl(ptr, rust_vec_len, data_len),
-        18 => wire__crate__api__jellyfin__jellyfin_auth_header_impl(ptr, rust_vec_len, data_len),
-        19 => wire__crate__api__jellyfin__jellyfin_server_support_impl(ptr, rust_vec_len, data_len),
-        20 => wire__crate__api__jellyfin__jellyfin_url_impl(ptr, rust_vec_len, data_len),
-        21 => wire__crate__api__jellyfin__judge_jellyfin_status_impl(ptr, rust_vec_len, data_len),
-        22 => wire__crate__api__jellyfin__judge_jellyfin_stream_impl(ptr, rust_vec_len, data_len),
-        23 => wire__crate__api__subsonic__judge_subsonic_stream_impl(ptr, rust_vec_len, data_len),
-        24 => wire__crate__api__jellyfin__parse_jellyfin_version_impl(ptr, rust_vec_len, data_len),
-        25 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
-        26 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
-        28 => wire__crate__api__jellyfin__read_jellyfin_impl(ptr, rust_vec_len, data_len),
-        29 => wire__crate__api__jellyfin__read_jellyfin_message_impl(ptr, rust_vec_len, data_len),
-        30 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
-        33 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
-        34 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
+        15 => wire__crate__api__subsonic__SubsonicWalk_failed_impl(ptr, rust_vec_len, data_len),
+        16 => wire__crate__api__subsonic__SubsonicWalk_new_impl(ptr, rust_vec_len, data_len),
+        17 => wire__crate__api__subsonic__SubsonicWalk_page_read_impl(ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__subsonic__SubsonicWalk_pinged_impl(ptr, rust_vec_len, data_len),
+        19 => wire__crate__api__subsonic__SubsonicWalk_start_impl(ptr, rust_vec_len, data_len),
+        24 => wire__crate__api__media__is_media_document_impl(ptr, rust_vec_len, data_len),
+        25 => wire__crate__api__jellyfin__jellyfin_auth_header_impl(ptr, rust_vec_len, data_len),
+        26 => wire__crate__api__jellyfin__jellyfin_server_support_impl(ptr, rust_vec_len, data_len),
+        27 => wire__crate__api__jellyfin__jellyfin_url_impl(ptr, rust_vec_len, data_len),
+        28 => wire__crate__api__jellyfin__judge_jellyfin_status_impl(ptr, rust_vec_len, data_len),
+        29 => wire__crate__api__jellyfin__judge_jellyfin_stream_impl(ptr, rust_vec_len, data_len),
+        30 => wire__crate__api__subsonic__judge_subsonic_stream_impl(ptr, rust_vec_len, data_len),
+        31 => wire__crate__api__jellyfin__parse_jellyfin_version_impl(ptr, rust_vec_len, data_len),
+        32 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
+        33 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
+        34 => wire__crate__api__plex__plex_connection_order_impl(ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__plex__plex_cover_art_impl(ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__plex__plex_download_query_impl(ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__plex__plex_metadata_path_impl(ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__plex__plex_provides_server_impl(ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__plex__plex_redact_token_impl(ptr, rust_vec_len, data_len),
+        40 => wire__crate__api__plex__plex_section_items_impl(ptr, rust_vec_len, data_len),
+        41 => wire__crate__api__plex__plex_server_order_impl(ptr, rust_vec_len, data_len),
+        42 => wire__crate__api__plex__plex_status_impl(ptr, rust_vec_len, data_len),
+        43 => wire__crate__api__plex__plex_timeline_query_impl(ptr, rust_vec_len, data_len),
+        44 => wire__crate__api__plex__plex_tv_auth_app_impl(ptr, rust_vec_len, data_len),
+        45 => wire__crate__api__plex__plex_tv_switch_user_impl(ptr, rust_vec_len, data_len),
+        46 => wire__crate__api__plex__plex_with_token_impl(ptr, rust_vec_len, data_len),
+        48 => wire__crate__api__jellyfin__read_jellyfin_impl(ptr, rust_vec_len, data_len),
+        49 => wire__crate__api__jellyfin__read_jellyfin_message_impl(ptr, rust_vec_len, data_len),
+        50 => wire__crate__api__plex__read_plex_impl(ptr, rust_vec_len, data_len),
+        51 => wire__crate__api__plex__read_plex_container_impl(ptr, rust_vec_len, data_len),
+        53 => wire__crate__api__plex__read_plex_lyrics_impl(ptr, rust_vec_len, data_len),
+        54 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
+        57 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
+        58 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -2936,6 +4368,36 @@ impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<
 
 impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<JellyfinListing>> for JellyfinListing {
     fn into_into_dart(self) -> FrbWrapper<JellyfinListing> {
+        self.into()
+    }
+}
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<PlexListing> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<PlexListing> {}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<PlexListing>> for PlexListing {
+    fn into_into_dart(self) -> FrbWrapper<PlexListing> {
+        self.into()
+    }
+}
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<PlexPinPoll> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<PlexPinPoll> {}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<PlexPinPoll>> for PlexPinPoll {
+    fn into_into_dart(self) -> FrbWrapper<PlexPinPoll> {
         self.into()
     }
 }
@@ -3516,6 +4978,423 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::lyrics::LyricsLine>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexAddress {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.path.into_into_dart().into_dart(),
+            self.query.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::plex::PlexAddress {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexAddress>
+    for crate::api::plex::PlexAddress
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexAddress {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexCall {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Server => 0.into_dart(),
+            Self::Lyric => 1.into_dart(),
+            Self::Tv => 2.into_dart(),
+            Self::TvPin => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::plex::PlexCall {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexCall> for crate::api::plex::PlexCall {
+    fn into_into_dart(self) -> crate::api::plex::PlexCall {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexConnectionRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.uri.into_into_dart().into_dart(),
+            self.local.into_into_dart().into_dart(),
+            self.relay.into_into_dart().into_dart(),
+            self.protocol.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexConnectionRead
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexConnectionRead>
+    for crate::api::plex::PlexConnectionRead
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexConnectionRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexContainerRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.size.into_into_dart().into_dart(),
+            self.total_size.into_into_dart().into_dart(),
+            self.offset.into_into_dart().into_dart(),
+            self.directories.into_into_dart().into_dart(),
+            self.metadata.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexContainerRead
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexContainerRead>
+    for crate::api::plex::PlexContainerRead
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexContainerRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexDirectoryRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.key.into_into_dart().into_dart(),
+            self.title.into_into_dart().into_dart(),
+            self.kind.into_into_dart().into_dart(),
+            self.uuid.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexDirectoryRead
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexDirectoryRead>
+    for crate::api::plex::PlexDirectoryRead
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexDirectoryRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexHomeUserRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.uuid.into_into_dart().into_dart(),
+            self.id.into_into_dart().into_dart(),
+            self.title.into_into_dart().into_dart(),
+            self.admin.into_into_dart().into_dart(),
+            self.restricted.into_into_dart().into_dart(),
+            self.protected.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexHomeUserRead
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexHomeUserRead>
+    for crate::api::plex::PlexHomeUserRead
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexHomeUserRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexListingAction {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Fetch => 0.into_dart(),
+            Self::Done => 1.into_dart(),
+            Self::Short => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexListingAction
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexListingAction>
+    for crate::api::plex::PlexListingAction
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexListingAction {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexListingStep {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.action.into_into_dart().into_dart(),
+            self.start.into_into_dart().into_dart(),
+            self.size.into_into_dart().into_dart(),
+            self.keep.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexListingStep
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexListingStep>
+    for crate::api::plex::PlexListingStep
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexListingStep {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexLyricKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Timed => 0.into_dart(),
+            Self::Plain => 1.into_dart(),
+            Self::Empty => 2.into_dart(),
+            Self::Lrc => 3.into_dart(),
+            Self::Txt => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexLyricKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexLyricKind>
+    for crate::api::plex::PlexLyricKind
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexLyricKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexLyricLine {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.text.into_into_dart().into_dart(),
+            self.start_ms.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexLyricLine
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexLyricLine>
+    for crate::api::plex::PlexLyricLine
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexLyricLine {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexLyrics {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.lines.into_into_dart().into_dart(),
+            self.text.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::plex::PlexLyrics {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexLyrics>
+    for crate::api::plex::PlexLyrics
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexLyrics {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexMediaRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.container.into_into_dart().into_dart(),
+            self.parts.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexMediaRead
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexMediaRead>
+    for crate::api::plex::PlexMediaRead
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexMediaRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexMetadataRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.rating_key.into_into_dart().into_dart(),
+            self.kind.into_into_dart().into_dart(),
+            self.title.into_into_dart().into_dart(),
+            self.parent_rating_key.into_into_dart().into_dart(),
+            self.grandparent_rating_key.into_into_dart().into_dart(),
+            self.parent_title.into_into_dart().into_dart(),
+            self.grandparent_title.into_into_dart().into_dart(),
+            self.original_title.into_into_dart().into_dart(),
+            self.thumb.into_into_dart().into_dart(),
+            self.parent_thumb.into_into_dart().into_dart(),
+            self.duration.into_into_dart().into_dart(),
+            self.index.into_into_dart().into_dart(),
+            self.year.into_into_dart().into_dart(),
+            self.leaf_count.into_into_dart().into_dart(),
+            self.media.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexMetadataRead
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexMetadataRead>
+    for crate::api::plex::PlexMetadataRead
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexMetadataRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexPartRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.key.into_into_dart().into_dart(),
+            self.container.into_into_dart().into_dart(),
+            self.duration.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexPartRead
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexPartRead>
+    for crate::api::plex::PlexPartRead
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexPartRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Identity => 0.into_dart(),
+            Self::LyricStream => 1.into_dart(),
+            Self::Pin => 2.into_dart(),
+            Self::AuthToken => 3.into_dart(),
+            Self::Resources => 4.into_dart(),
+            Self::HomeUsers => 5.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::plex::PlexRead {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexRead> for crate::api::plex::PlexRead {
+    fn into_into_dart(self) -> crate::api::plex::PlexRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexReply {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.is_json.into_into_dart().into_dart(),
+            self.is_object.into_into_dart().into_dart(),
+            self.machine_identifier.into_into_dart().into_dart(),
+            self.version.into_into_dart().into_dart(),
+            self.stream_key.into_into_dart().into_dart(),
+            self.stream_format.into_into_dart().into_dart(),
+            self.pin_id.into_into_dart().into_dart(),
+            self.pin_code.into_into_dart().into_dart(),
+            self.pin_expires_in.into_into_dart().into_dart(),
+            self.auth_token.into_into_dart().into_dart(),
+            self.resources.into_into_dart().into_dart(),
+            self.home_users.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::plex::PlexReply {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexReply>
+    for crate::api::plex::PlexReply
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexReply {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexResourceRead {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.name.into_into_dart().into_dart(),
+            self.client_identifier.into_into_dart().into_dart(),
+            self.provides.into_into_dart().into_dart(),
+            self.access_token.into_into_dart().into_dart(),
+            self.owned.into_into_dart().into_dart(),
+            self.product_version.into_into_dart().into_dart(),
+            self.connections.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::plex::PlexResourceRead
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexResourceRead>
+    for crate::api::plex::PlexResourceRead
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexResourceRead {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::plex::PlexStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Ok => 0.into_dart(),
+            Self::Missing => 1.into_dart(),
+            Self::Unauthorized => 2.into_dart(),
+            Self::NotFound => 3.into_dart(),
+            Self::ServerError => 4.into_dart(),
+            Self::NotPlex => 5.into_dart(),
+            Self::SignInRejected => 6.into_dart(),
+            Self::SignInExpired => 7.into_dart(),
+            Self::PlexTvError => 8.into_dart(),
+            Self::PlexTvUnexpected => 9.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::plex::PlexStatus {}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::plex::PlexStatus>
+    for crate::api::plex::PlexStatus
+{
+    fn into_into_dart(self) -> crate::api::plex::PlexStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicAlbum {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -3983,6 +5862,20 @@ impl SseEncode for JellyfinListing {
     }
 }
 
+impl SseEncode for PlexListing {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexListing>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
+impl SseEncode for PlexPinPoll {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
 impl SseEncode for SubsonicWalk {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -3992,6 +5885,28 @@ impl SseEncode for SubsonicWalk {
 
 impl SseEncode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
+    }
+}
+
+impl SseEncode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexListing>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
+    }
+}
+
+impl SseEncode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4484,6 +6399,86 @@ impl SseEncode for Vec<Option<crate::api::scan::FileStamp>> {
     }
 }
 
+impl SseEncode for Vec<crate::api::plex::PlexConnectionRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plex::PlexConnectionRead>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::plex::PlexDirectoryRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plex::PlexDirectoryRead>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::plex::PlexHomeUserRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plex::PlexHomeUserRead>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::plex::PlexLyricLine> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plex::PlexLyricLine>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::plex::PlexMediaRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plex::PlexMediaRead>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::plex::PlexMetadataRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plex::PlexMetadataRead>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::plex::PlexPartRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plex::PlexPartRead>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::plex::PlexResourceRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::plex::PlexResourceRead>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<u16> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4683,6 +6678,26 @@ impl SseEncode for Option<crate::api::jellyfin::JellyfinVersion> {
     }
 }
 
+impl SseEncode for Option<crate::api::plex::PlexAddress> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::plex::PlexAddress>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::plex::PlexContainerRead> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::plex::PlexContainerRead>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::subsonic::SubsonicProblem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4753,6 +6768,26 @@ impl SseEncode for Option<Vec<crate::api::lyrics::LyricsLine>> {
     }
 }
 
+impl SseEncode for Option<Vec<crate::api::plex::PlexHomeUserRead>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::api::plex::PlexHomeUserRead>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::api::plex::PlexResourceRead>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::api::plex::PlexResourceRead>>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<Vec<u16>> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -4780,6 +6815,251 @@ impl SseEncode for Option<Vec<crate::api::subsonic::SubsonicLyricLine>> {
         if let Some(value) = self {
             <Vec<crate::api::subsonic::SubsonicLyricLine>>::sse_encode(value, serializer);
         }
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexAddress {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.path, serializer);
+        <String>::sse_encode(self.query, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexCall {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::plex::PlexCall::Server => 0,
+                crate::api::plex::PlexCall::Lyric => 1,
+                crate::api::plex::PlexCall::Tv => 2,
+                crate::api::plex::PlexCall::TvPin => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexConnectionRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u16>>::sse_encode(self.uri, serializer);
+        <bool>::sse_encode(self.local, serializer);
+        <bool>::sse_encode(self.relay, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.protocol, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexContainerRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<i64>>::sse_encode(self.size, serializer);
+        <Option<i64>>::sse_encode(self.total_size, serializer);
+        <Option<i64>>::sse_encode(self.offset, serializer);
+        <Vec<crate::api::plex::PlexDirectoryRead>>::sse_encode(self.directories, serializer);
+        <Vec<crate::api::plex::PlexMetadataRead>>::sse_encode(self.metadata, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexDirectoryRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u16>>::sse_encode(self.key, serializer);
+        <Vec<u16>>::sse_encode(self.title, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.kind, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.uuid, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexHomeUserRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u16>>::sse_encode(self.uuid, serializer);
+        <Option<i64>>::sse_encode(self.id, serializer);
+        <Vec<u16>>::sse_encode(self.title, serializer);
+        <bool>::sse_encode(self.admin, serializer);
+        <bool>::sse_encode(self.restricted, serializer);
+        <bool>::sse_encode(self.protected, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexListingAction {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::plex::PlexListingAction::Fetch => 0,
+                crate::api::plex::PlexListingAction::Done => 1,
+                crate::api::plex::PlexListingAction::Short => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexListingStep {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::plex::PlexListingAction>::sse_encode(self.action, serializer);
+        <u32>::sse_encode(self.start, serializer);
+        <u32>::sse_encode(self.size, serializer);
+        <Vec<bool>>::sse_encode(self.keep, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexLyricKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::plex::PlexLyricKind::Timed => 0,
+                crate::api::plex::PlexLyricKind::Plain => 1,
+                crate::api::plex::PlexLyricKind::Empty => 2,
+                crate::api::plex::PlexLyricKind::Lrc => 3,
+                crate::api::plex::PlexLyricKind::Txt => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexLyricLine {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u16>>::sse_encode(self.text, serializer);
+        <i64>::sse_encode(self.start_ms, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexLyrics {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::plex::PlexLyricKind>::sse_encode(self.kind, serializer);
+        <Vec<crate::api::plex::PlexLyricLine>>::sse_encode(self.lines, serializer);
+        <Vec<u16>>::sse_encode(self.text, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexMediaRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<Vec<u16>>>::sse_encode(self.container, serializer);
+        <Vec<crate::api::plex::PlexPartRead>>::sse_encode(self.parts, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexMetadataRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u16>>::sse_encode(self.rating_key, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.kind, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.title, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.parent_rating_key, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.grandparent_rating_key, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.parent_title, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.grandparent_title, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.original_title, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.thumb, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.parent_thumb, serializer);
+        <Option<i64>>::sse_encode(self.duration, serializer);
+        <Option<i64>>::sse_encode(self.index, serializer);
+        <Option<i64>>::sse_encode(self.year, serializer);
+        <Option<i64>>::sse_encode(self.leaf_count, serializer);
+        <Vec<crate::api::plex::PlexMediaRead>>::sse_encode(self.media, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexPartRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u16>>::sse_encode(self.key, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.container, serializer);
+        <Option<i64>>::sse_encode(self.duration, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::plex::PlexRead::Identity => 0,
+                crate::api::plex::PlexRead::LyricStream => 1,
+                crate::api::plex::PlexRead::Pin => 2,
+                crate::api::plex::PlexRead::AuthToken => 3,
+                crate::api::plex::PlexRead::Resources => 4,
+                crate::api::plex::PlexRead::HomeUsers => 5,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_json, serializer);
+        <bool>::sse_encode(self.is_object, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.machine_identifier, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.version, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.stream_key, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.stream_format, serializer);
+        <Option<i64>>::sse_encode(self.pin_id, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.pin_code, serializer);
+        <Option<i64>>::sse_encode(self.pin_expires_in, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.auth_token, serializer);
+        <Option<Vec<crate::api::plex::PlexResourceRead>>>::sse_encode(self.resources, serializer);
+        <Option<Vec<crate::api::plex::PlexHomeUserRead>>>::sse_encode(self.home_users, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexResourceRead {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u16>>::sse_encode(self.name, serializer);
+        <Vec<u16>>::sse_encode(self.client_identifier, serializer);
+        <Vec<u16>>::sse_encode(self.provides, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.access_token, serializer);
+        <bool>::sse_encode(self.owned, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.product_version, serializer);
+        <Vec<crate::api::plex::PlexConnectionRead>>::sse_encode(self.connections, serializer);
+    }
+}
+
+impl SseEncode for crate::api::plex::PlexStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::plex::PlexStatus::Ok => 0,
+                crate::api::plex::PlexStatus::Missing => 1,
+                crate::api::plex::PlexStatus::Unauthorized => 2,
+                crate::api::plex::PlexStatus::NotFound => 3,
+                crate::api::plex::PlexStatus::ServerError => 4,
+                crate::api::plex::PlexStatus::NotPlex => 5,
+                crate::api::plex::PlexStatus::SignInRejected => 6,
+                crate::api::plex::PlexStatus::SignInExpired => 7,
+                crate::api::plex::PlexStatus::PlexTvError => 8,
+                crate::api::plex::PlexStatus::PlexTvUnexpected => 9,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 
@@ -5098,6 +7378,7 @@ mod io {
 
     use super::*;
     use crate::api::jellyfin::*;
+    use crate::api::plex::*;
     use crate::api::subsonic::*;
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
@@ -5121,6 +7402,34 @@ mod io {
         ptr: *const std::ffi::c_void,
     ) {
         MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>::decrement_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexListing>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexListing>>::decrement_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>>::decrement_strong_count(ptr as _);
     }
 
     #[unsafe(no_mangle)]
