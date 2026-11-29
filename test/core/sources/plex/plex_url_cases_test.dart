@@ -6,6 +6,8 @@ import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_endpoints.dart';
 import 'package:linthra/core/sources/plex/plex_tv_endpoints.dart';
 
+import 'plex_url_cases.dart';
+
 /// Replays test/fixtures/plex_url_cases.txt: every URL the Plex clients
 /// build (a section's page, an item, a lyric stream, a playback report, a
 /// stream, a download, a cover, sized or not, a home user switch, the
@@ -16,7 +18,7 @@ import 'package:linthra/core/sources/plex/plex_tv_endpoints.dart';
 /// the paths, queries and token moved to the Rust core.
 Object? _run(Uri Function() build) {
   try {
-    return build().toString();
+    return recordedUrl(build());
   } catch (e) {
     return <String, Object?>{'threw': e.runtimeType.toString()};
   }
@@ -35,11 +37,11 @@ Object? _replay(Map<String, Object?> c) {
   switch (c['call']) {
     case 'fixed':
       return <Object?>[
-        PlexTvEndpoints.pins().toString(),
-        PlexTvEndpoints.resources().toString(),
-        PlexTvEndpoints.homeUsers().toString(),
-        PlexEndpoints.identity('https://h').toString(),
-        PlexEndpoints.librarySections('https://h').toString(),
+        recordedUrl(PlexTvEndpoints.pins()),
+        recordedUrl(PlexTvEndpoints.resources()),
+        recordedUrl(PlexTvEndpoints.homeUsers()),
+        recordedUrl(PlexEndpoints.identity('https://h')),
+        recordedUrl(PlexEndpoints.librarySections('https://h')),
       ];
     case 'sectionItems':
       return _run(() => PlexEndpoints.sectionItems(
