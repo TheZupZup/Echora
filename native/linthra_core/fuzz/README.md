@@ -17,6 +17,7 @@ unreadable, so every one found is a bug to fix, with a regression test.
 | `tags_picture` | a FLAC picture block |
 | `audiobookshelf_response` | an Audiobookshelf server's answer, read as every kind of answer, and as a library id a URL is built from |
 | `cue_sheet` | a sheet's bytes, decoded and parsed |
+| `download_records` | a saved download records document, read record by record |
 | `jellyfin_response` | a Jellyfin server's answer, read as every kind of answer, and as a control socket message and a version |
 | `plex_response` | a Plex server's or plex.tv's answer, read as every kind of answer and as a lyric stream, and as text the URLs and the token redaction are built from |
 | `offline_file_names` | a track id and an extension, named as an offline file: the name must never leave the folder |

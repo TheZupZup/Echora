@@ -137,25 +137,8 @@ class SharedPreferencesDownloadStore
   /// that was all of it. A corrupt document reads as "nothing downloaded"
   /// rather than crashing.
   static (List<CachedTrack>, bool) _decode(String raw) {
-    Object? decoded;
-    try {
-      decoded = jsonDecode(raw);
-    } on FormatException {
-      return (const <CachedTrack>[], false);
-    }
-    if (decoded is! List) return (const <CachedTrack>[], false);
-
-    final List<CachedTrack> downloads = <CachedTrack>[];
-    bool readable = true;
-    for (final Object? entry in decoded) {
-      final CachedTrack? cached =
-          entry is Map<String, dynamic> ? CachedTrack.fromJson(entry) : null;
-      if (cached == null) {
-        readable = false;
-      } else {
-        downloads.add(cached);
-      }
-    }
-    return (downloads, readable);
+    final ({List<CachedTrack> records, bool readable}) read =
+        readDownloadRecords(raw);
+    return (read.records, read.readable);
   }
 }

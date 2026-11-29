@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 
 import '../../core/models/download_progress.dart';
 import '../../core/models/track.dart';
+import '../../core/native/api/downloads.dart' as rust;
 import '../../core/repositories/download_preferences.dart';
 import '../../core/repositories/download_repository.dart';
 import '../../core/repositories/download_store.dart';
@@ -1505,20 +1506,14 @@ class CacheDownloadRepository
   /// in-memory scan.
   int _precacheRoom(int maxBytes, Set<String> protectKeys) {
     final String? protectKey = _protectKey();
-    int used = 0;
-    int reclaimable = 0;
-    for (final CachedTrack c in _allCopies) {
-      used += c.sizeBytes;
-      if (CacheEvictionPolicy.isEvictable(
-        c,
-        protectKey: protectKey,
-        protectKeys: protectKeys,
-        onlyPreloaded: true,
-      )) {
-        reclaimable += c.sizeBytes;
-      }
-    }
-    return maxBytes - used + reclaimable;
+    return rust.precacheRoom(
+      entries: <rust.CacheEntry>[
+        for (final CachedTrack c in _allCopies)
+          CacheEvictionPolicy.cacheEntryOf(c),
+      ],
+      protect: <String>[...protectKeys, if (protectKey != null) protectKey],
+      maxBytes: maxBytes,
+    );
   }
 
   /// Asks one of a pre-cache's checks. A missing check passes; one that throws

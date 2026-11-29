@@ -4,6 +4,7 @@
 
 pub mod audiobookshelf;
 pub mod core;
+pub mod downloads;
 pub mod favorites;
 pub mod http;
 pub mod jellyfin;
