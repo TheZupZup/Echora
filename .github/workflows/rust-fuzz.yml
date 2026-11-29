@@ -46,6 +46,7 @@ jobs:
       matrix:
         target:
           - audiobookshelf_response
+          - cache_index
           - cue_sheet
           - download_records
           - jellyfin_response

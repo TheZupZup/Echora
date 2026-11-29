@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import '../../native/api/caches.dart' as rust;
 import 'remote_cache_entry.dart';
 import 'remote_cache_key.dart';
 
@@ -72,30 +75,14 @@ class RemoteCacheRecord {
         'expiresAt': expiresAt.millisecondsSinceEpoch,
       };
 
-  /// Rebuilds a record from [toJson] output, or returns `null` when the entry is
-  /// unusable — a missing key, or a key that is not a safe credential-free
-  /// remote id (local, `content://`, or tokenized). Re-validating through
-  /// [RemoteCacheKey.forUri] is the load-side half of the security boundary: a
-  /// tampered manifest line can never reintroduce a tokenized key, so one bad
-  /// record is simply skipped rather than trusted.
+  /// The record [json] (one entry of the saved index) holds, or `null` when
+  /// its key is missing or isn't a credential-free remote key: read in the
+  /// Rust core, the same reader the saved index goes through
+  /// ([readRemoteCacheIndex]).
   static RemoteCacheRecord? fromJson(Map<String, dynamic> json) {
-    final String? rawKey = json['key'] as String?;
-    if (rawKey == null || rawKey.isEmpty) return null;
-    final RemoteCacheKey? key = RemoteCacheKey.forUri(rawKey);
-    if (key == null) return null;
-    return RemoteCacheRecord(
-      key: key,
-      recordedAt: _asDate(json['recordedAt']),
-      expiresAt: _asDate(json['expiresAt']),
-    );
-  }
-
-  /// A millisecond-epoch int back to a [DateTime]; the epoch (treated as long
-  /// expired) for a missing or malformed value, so a record with no usable
-  /// timestamp is swept rather than kept forever.
-  static DateTime _asDate(Object? value) {
-    if (value is int) return DateTime.fromMillisecondsSinceEpoch(value);
-    return DateTime.fromMillisecondsSinceEpoch(0);
+    final List<RemoteCacheRecord> read =
+        readRemoteCacheIndex(jsonEncode(<Object?>[json]));
+    return read.isEmpty ? null : read.single;
   }
 
   @override
@@ -115,3 +102,20 @@ class RemoteCacheRecord {
   String toString() =>
       'remote-cache-record[$key exp=${expiresAt.toIso8601String()}]';
 }
+
+/// The records in the remote cache's saved index, read in the Rust core
+/// (native/linthra_core/src/remote_cache.rs): an entry whose key isn't a
+/// credential-free remote key is left out, a time that isn't a whole number
+/// reads as the epoch (long expired), and an index the reader can't make
+/// sense of reads as empty, a cold index.
+List<RemoteCacheRecord> readRemoteCacheIndex(String raw) => <RemoteCacheRecord>[
+      for (final rust.RemoteCacheIndexRecord r
+          in rust.readRemoteCacheIndex(raw: raw))
+        if (RemoteCacheKey.forUri(String.fromCharCodes(r.key))
+            case final RemoteCacheKey key)
+          RemoteCacheRecord(
+            key: key,
+            recordedAt: DateTime.fromMillisecondsSinceEpoch(r.recordedMs),
+            expiresAt: DateTime.fromMillisecondsSinceEpoch(r.expiresMs),
+          ),
+    ];

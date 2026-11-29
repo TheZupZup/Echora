@@ -3,6 +3,7 @@
 //! `flutter_rust_bridge_codegen generate` after changing anything here.
 
 pub mod audiobookshelf;
+pub mod caches;
 pub mod core;
 pub mod downloads;
 pub mod favorites;
