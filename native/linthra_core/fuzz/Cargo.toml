@@ -138,3 +138,10 @@ path = "fuzz_targets/audiobookshelf_response.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "offline_file_names"
+path = "fuzz_targets/offline_file_names.rs"
+test = false
+doc = false
+bench = false

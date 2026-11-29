@@ -16,6 +16,7 @@ import 'api/http.dart';
 import 'api/jellyfin.dart';
 import 'api/lyrics.dart';
 import 'api/media.dart';
+import 'api/offline_files.dart';
 import 'api/playlists.dart';
 import 'api/plex.dart';
 import 'api/scan.dart';
@@ -40,6 +41,10 @@ abstract class LinthraBridgeApiImplPlatform
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr;
 
   CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_OfflineDraftPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraftPtr;
+
+  CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_PlexListingPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListingPtr;
 
@@ -62,6 +67,11 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinListing
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          dynamic raw);
+
+  @protected
+  OfflineDraft
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           dynamic raw);
 
   @protected
@@ -90,6 +100,11 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
+  OfflineDraft
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          dynamic raw);
+
+  @protected
   PlexListing
       dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
           dynamic raw);
@@ -110,6 +125,11 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
+  OfflineDraft
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          dynamic raw);
+
+  @protected
   FavoritesSync
       dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           dynamic raw);
@@ -117,6 +137,11 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinListing
       dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          dynamic raw);
+
+  @protected
+  OfflineDraft
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           dynamic raw);
 
   @protected
@@ -211,6 +236,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion dco_decode_box_autoadd_jellyfin_version(dynamic raw);
+
+  @protected
+  OfflineFaults dco_decode_box_autoadd_offline_faults(dynamic raw);
 
   @protected
   PlSource dco_decode_box_autoadd_pl_source(dynamic raw);
@@ -477,6 +505,15 @@ abstract class LinthraBridgeApiImplPlatform
   LyricsLine dco_decode_lyrics_line(dynamic raw);
 
   @protected
+  OfflineFaults dco_decode_offline_faults(dynamic raw);
+
+  @protected
+  OfflineFileError dco_decode_offline_file_error(dynamic raw);
+
+  @protected
+  OfflineFileErrorKind dco_decode_offline_file_error_kind(dynamic raw);
+
+  @protected
   String? dco_decode_opt_String(dynamic raw);
 
   @protected
@@ -518,6 +555,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion? dco_decode_opt_box_autoadd_jellyfin_version(dynamic raw);
+
+  @protected
+  OfflineFaults? dco_decode_opt_box_autoadd_offline_faults(dynamic raw);
 
   @protected
   PlSource? dco_decode_opt_box_autoadd_pl_source(dynamic raw);
@@ -748,6 +788,11 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  OfflineDraft
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          SseDeserializer deserializer);
+
+  @protected
   PlexListing
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
           SseDeserializer deserializer);
@@ -773,6 +818,11 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  OfflineDraft
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          SseDeserializer deserializer);
+
+  @protected
   PlexListing
       sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
           SseDeserializer deserializer);
@@ -793,6 +843,11 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  OfflineDraft
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          SseDeserializer deserializer);
+
+  @protected
   FavoritesSync
       sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           SseDeserializer deserializer);
@@ -800,6 +855,11 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinListing
       sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          SseDeserializer deserializer);
+
+  @protected
+  OfflineDraft
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           SseDeserializer deserializer);
 
   @protected
@@ -900,6 +960,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion sse_decode_box_autoadd_jellyfin_version(
+      SseDeserializer deserializer);
+
+  @protected
+  OfflineFaults sse_decode_box_autoadd_offline_faults(
       SseDeserializer deserializer);
 
   @protected
@@ -1197,6 +1261,16 @@ abstract class LinthraBridgeApiImplPlatform
   LyricsLine sse_decode_lyrics_line(SseDeserializer deserializer);
 
   @protected
+  OfflineFaults sse_decode_offline_faults(SseDeserializer deserializer);
+
+  @protected
+  OfflineFileError sse_decode_offline_file_error(SseDeserializer deserializer);
+
+  @protected
+  OfflineFileErrorKind sse_decode_offline_file_error_kind(
+      SseDeserializer deserializer);
+
+  @protected
   String? sse_decode_opt_String(SseDeserializer deserializer);
 
   @protected
@@ -1244,6 +1318,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion? sse_decode_opt_box_autoadd_jellyfin_version(
+      SseDeserializer deserializer);
+
+  @protected
+  OfflineFaults? sse_decode_opt_box_autoadd_offline_faults(
       SseDeserializer deserializer);
 
   @protected
@@ -1497,6 +1575,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          OfflineDraft self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
           PlexListing self, SseSerializer serializer);
 
@@ -1522,6 +1605,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          OfflineDraft self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
           PlexListing self, SseSerializer serializer);
 
@@ -1542,6 +1630,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          OfflineDraft self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           FavoritesSync self, SseSerializer serializer);
 
@@ -1549,6 +1642,11 @@ abstract class LinthraBridgeApiImplPlatform
   void
       sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           JellyfinListing self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          OfflineDraft self, SseSerializer serializer);
 
   @protected
   void
@@ -1653,6 +1751,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_jellyfin_version(
       JellyfinVersion self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_offline_faults(
+      OfflineFaults self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_pl_source(
@@ -1970,6 +2072,17 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_lyrics_line(LyricsLine self, SseSerializer serializer);
 
   @protected
+  void sse_encode_offline_faults(OfflineFaults self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_offline_file_error(
+      OfflineFileError self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_offline_file_error_kind(
+      OfflineFileErrorKind self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_String(String? self, SseSerializer serializer);
 
   @protected
@@ -2021,6 +2134,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_jellyfin_version(
       JellyfinVersion? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_offline_faults(
+      OfflineFaults? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_pl_source(
@@ -2344,6 +2461,38 @@ class LinthraBridgeWire implements BaseWire {
           'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing');
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraftPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraftPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraftPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraftPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void

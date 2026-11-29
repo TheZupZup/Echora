@@ -9,7 +9,7 @@
 // disk just ran out of, and no record may say the song is downloaded.
 //
 // Staged with the real file store over a temp folder, failing the disk through
-// its `openDraft` seam.
+// its test-only faults.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -24,79 +24,6 @@ import 'package:linthra/data/repositories/in_memory_download_preferences.dart';
 import 'package:linthra/data/repositories/in_memory_download_store.dart';
 
 import '../../support/offline_file_writes.dart';
-
-const FileSystemException _noSpace = FileSystemException(
-  'No space left on device',
-  null,
-  OSError('No space left on device', 28),
-);
-
-/// An open file that keeps only the first half of every write yet reports it
-/// done, the way a disk that filled up mid-write can leave a short write.
-class _ShortWrites implements RandomAccessFile {
-  _ShortWrites(this._inner);
-
-  final RandomAccessFile _inner;
-
-  @override
-  Future<RandomAccessFile> writeFrom(
-    List<int> buffer, [
-    int start = 0,
-    int? end,
-  ]) async {
-    final int stop = end ?? buffer.length;
-    await _inner.writeFrom(buffer, start, start + (stop - start) ~/ 2);
-    return this;
-  }
-
-  @override
-  Future<RandomAccessFile> flush() async {
-    await _inner.flush();
-    return this;
-  }
-
-  @override
-  Future<void> close() => _inner.close();
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
-
-/// An open file that takes its first write and fails every one after it, the
-/// way the disk does once it is full.
-class _FullAfterFirstWrite implements RandomAccessFile {
-  _FullAfterFirstWrite(this._inner);
-
-  final RandomAccessFile _inner;
-  int writes = 0;
-  bool closed = false;
-
-  @override
-  Future<RandomAccessFile> writeFrom(
-    List<int> buffer, [
-    int start = 0,
-    int? end,
-  ]) async {
-    if (++writes > 1) throw _noSpace;
-    await _inner.writeFrom(buffer, start, end);
-    return this;
-  }
-
-  @override
-  Future<RandomAccessFile> flush() async {
-    await _inner.flush();
-    return this;
-  }
-
-  @override
-  Future<void> close() async {
-    closed = true;
-    await _inner.close();
-  }
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
-}
 
 class _Wifi implements ConnectivityService {
   @override
@@ -149,8 +76,7 @@ void main() {
     setUp(() {
       store = FileSystemOfflineFileStore(
         directory: () async => dir,
-        openDraft: (File temp) async =>
-            _ShortWrites(await temp.open(mode: FileMode.writeOnly)),
+        faults: const OfflineFaults(shortWrites: true, failFlush: false),
       );
     });
 
@@ -201,7 +127,7 @@ void main() {
     test(
         'fails the download, saves no record and leaves no temp file in the '
         'offline folder', () async {
-      late _FullAfterFirstWrite opened;
+      final int openBefore = FileSystemOfflineFileStore.openDrafts;
       final InMemoryDownloadStore records = InMemoryDownloadStore();
       final _StreamingDownloader downloader = _StreamingDownloader(
         <List<int>>[
@@ -214,8 +140,11 @@ void main() {
         store: records,
         files: FileSystemOfflineFileStore(
           directory: () async => dir,
-          openDraft: (File temp) async => opened =
-              _FullAfterFirstWrite(await temp.open(mode: FileMode.writeOnly)),
+          faults: const OfflineFaults(
+            shortWrites: false,
+            failAfterWrites: 1,
+            failFlush: false,
+          ),
         ),
         downloader: downloader,
         connectivity: _Wifi(),
@@ -229,7 +158,11 @@ void main() {
       expect(await repository.statusFor('j1'), DownloadStatus.failed);
       expect(await records.loadDownloads(), isEmpty);
       expect(namesOnDisk(), isEmpty, reason: 'a .part temp was left behind');
-      expect(opened.closed, isTrue, reason: 'the temp file was left open');
+      expect(
+        FileSystemOfflineFileStore.openDrafts,
+        openBefore,
+        reason: 'the temp file was left open',
+      );
       expect((await repository.cacheSnapshot()).usedBytes, 0);
     });
   });

@@ -19,6 +19,7 @@ unreadable, so every one found is a bug to fix, with a regression test.
 | `cue_sheet` | a sheet's bytes, decoded and parsed |
 | `jellyfin_response` | a Jellyfin server's answer, read as every kind of answer, and as a control socket message and a version |
 | `plex_response` | a Plex server's or plex.tv's answer, read as every kind of answer and as a lyric stream, and as text the URLs and the token redaction are built from |
+| `offline_file_names` | a track id and an extension, named as an offline file: the name must never leave the folder |
 | `lyrics` | lyrics text, as `.lrc` and as plain text: every line a slice of the input |
 | `subsonic_response` | a server's answer: the envelope, then every list read out of it |
 
