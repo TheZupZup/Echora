@@ -1,3 +1,4 @@
+import '../native/api/downloads.dart' as rust;
 import '../native/native_cache_eviction.dart';
 import '../repositories/download_store.dart';
 
@@ -91,10 +92,20 @@ class CacheEvictionPolicy {
     Set<String> protectKeys = const <String>{},
     bool onlyPreloaded = false,
   }) =>
-      track.isManaged &&
-      track.sizeBytes > 0 &&
-      !track.pinned &&
-      (!onlyPreloaded || track.preloaded) &&
-      track.cacheKey != protectKey &&
-      !protectKeys.contains(track.cacheKey);
+      // Decided in the Rust core (native/linthra_core/src/cache_eviction.rs),
+      // by the same rule its plans use.
+      rust.cacheEntryEvictable(
+        e: cacheEntryOf(track),
+        protect: <String>[...protectKeys, if (protectKey != null) protectKey],
+        onlyPreloaded: onlyPreloaded,
+      );
+
+  /// [track] as the cache's rules in the Rust core see it.
+  static rust.CacheEntry cacheEntryOf(CachedTrack track) => rust.CacheEntry(
+        key: track.cacheKey,
+        managed: track.isManaged,
+        sizeBytes: track.sizeBytes,
+        pinned: track.pinned,
+        preloaded: track.preloaded,
+      );
 }

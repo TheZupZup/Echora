@@ -29,3 +29,4 @@ seed jellyfin_response seeds/jellyfin_response/*
 seed plex_response seeds/plex_response/*
 seed audiobookshelf_response seeds/audiobookshelf_response/*
 seed offline_file_names seeds/offline_file_names/*
+seed download_records seeds/download_records/*

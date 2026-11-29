@@ -11,6 +11,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
 import 'api/audiobookshelf.dart';
 import 'api/core.dart';
+import 'api/downloads.dart';
 import 'api/favorites.dart';
 import 'api/http.dart';
 import 'api/jellyfin.dart';
@@ -208,6 +209,9 @@ abstract class LinthraBridgeApiImplPlatform
   bool dco_decode_box_autoadd_bool(dynamic raw);
 
   @protected
+  CacheEntry dco_decode_box_autoadd_cache_entry(dynamic raw);
+
+  @protected
   FavGateway dco_decode_box_autoadd_fav_gateway(dynamic raw);
 
   @protected
@@ -266,6 +270,15 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   WalkFault dco_decode_box_autoadd_walk_fault(dynamic raw);
+
+  @protected
+  CacheEntry dco_decode_cache_entry(dynamic raw);
+
+  @protected
+  DownloadRecord dco_decode_download_record(dynamic raw);
+
+  @protected
+  DownloadRecords dco_decode_download_records(dynamic raw);
 
   @protected
   FavAdopt dco_decode_fav_adopt(dynamic raw);
@@ -372,6 +385,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<bool> dco_decode_list_bool(dynamic raw);
+
+  @protected
+  List<CacheEntry> dco_decode_list_cache_entry(dynamic raw);
+
+  @protected
+  List<DownloadRecord> dco_decode_list_download_record(dynamic raw);
 
   @protected
   List<FavAnswer> dco_decode_list_fav_answer(dynamic raw);
@@ -929,6 +948,9 @@ abstract class LinthraBridgeApiImplPlatform
   bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
 
   @protected
+  CacheEntry sse_decode_box_autoadd_cache_entry(SseDeserializer deserializer);
+
+  @protected
   FavGateway sse_decode_box_autoadd_fav_gateway(SseDeserializer deserializer);
 
   @protected
@@ -996,6 +1018,15 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   WalkFault sse_decode_box_autoadd_walk_fault(SseDeserializer deserializer);
+
+  @protected
+  CacheEntry sse_decode_cache_entry(SseDeserializer deserializer);
+
+  @protected
+  DownloadRecord sse_decode_download_record(SseDeserializer deserializer);
+
+  @protected
+  DownloadRecords sse_decode_download_records(SseDeserializer deserializer);
 
   @protected
   FavAdopt sse_decode_fav_adopt(SseDeserializer deserializer);
@@ -1107,6 +1138,13 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<bool> sse_decode_list_bool(SseDeserializer deserializer);
+
+  @protected
+  List<CacheEntry> sse_decode_list_cache_entry(SseDeserializer deserializer);
+
+  @protected
+  List<DownloadRecord> sse_decode_list_download_record(
+      SseDeserializer deserializer);
 
   @protected
   List<FavAnswer> sse_decode_list_fav_answer(SseDeserializer deserializer);
@@ -1715,6 +1753,10 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_cache_entry(
+      CacheEntry self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_fav_gateway(
       FavGateway self, SseSerializer serializer);
 
@@ -1789,6 +1831,17 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_walk_fault(
       WalkFault self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_cache_entry(CacheEntry self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_download_record(
+      DownloadRecord self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_download_records(
+      DownloadRecords self, SseSerializer serializer);
 
   @protected
   void sse_encode_fav_adopt(FavAdopt self, SseSerializer serializer);
@@ -1907,6 +1960,14 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_list_bool(List<bool> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_cache_entry(
+      List<CacheEntry> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_download_record(
+      List<DownloadRecord> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_fav_answer(

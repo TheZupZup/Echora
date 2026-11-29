@@ -1,4 +1,8 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import '../models/track.dart';
+import '../native/api/downloads.dart' as rust;
 
 /// A reference to a single offline-cached track: which track it is, the file
 /// that holds its downloaded bytes (when there is one), and the small bits of
@@ -160,41 +164,13 @@ class CachedTrack {
   /// string can't say which track or file the record is for, so the record is
   /// dropped like one with no id. A date that isn't one (out of [DateTime]'s
   /// range) only loses the date.
+  ///
+  /// Read in the Rust core (native/linthra_core/src/download_records.rs),
+  /// the same reader the saved document goes through.
   static CachedTrack? fromJson(Map<String, dynamic> json) {
-    final Object? trackId = json['trackId'];
-    if (trackId is! String || trackId.isEmpty) return null;
-    final Object? fileName = json['fileName'];
-    final Object? sourceType = json['sourceType'];
-    if (fileName != null && fileName is! String) return null;
-    if (sourceType != null && sourceType is! String) return null;
-    final Object? origin = json['origin'];
-    return CachedTrack(
-      trackId: trackId,
-      fileName: (fileName is String && fileName.isNotEmpty) ? fileName : null,
-      sourceType:
-          (sourceType is String && sourceType.isNotEmpty) ? sourceType : null,
-      sizeBytes: _asInt(json['sizeBytes']),
-      cachedAt: _asDate(json['cachedAt']),
-      lastAccessedAt: _asDate(json['lastAccessedAt']),
-      pinned: json['pinned'] == true,
-      preloaded: json['preloaded'] == true,
-      origin: (origin is String && origin.isNotEmpty) ? origin : null,
-    );
-  }
-
-  static int _asInt(Object? value) {
-    if (value is int) return value < 0 ? 0 : value;
-    return 0;
-  }
-
-  /// The furthest [DateTime] reaches either side of the epoch.
-  static const int _maxEpochMs = 8640000000000000;
-
-  static DateTime? _asDate(Object? value) {
-    if (value is int && value.abs() <= _maxEpochMs) {
-      return DateTime.fromMillisecondsSinceEpoch(value);
-    }
-    return null;
+    final List<CachedTrack> read =
+        readDownloadRecords(jsonEncode(<Object?>[json])).records;
+    return read.isEmpty ? null : read.single;
   }
 
   @override
@@ -278,3 +254,36 @@ class DownloadStoreWriteException implements Exception {
   @override
   String toString() => 'The offline download records could not be saved.';
 }
+
+/// The records in a saved records document, and whether every entry in it
+/// was one: read in the Rust core (native/linthra_core/src/download_records.rs).
+/// One bad record can't break loading, it is left out; a document that isn't
+/// a JSON list reads as no records, and not readable.
+({List<CachedTrack> records, bool readable}) readDownloadRecords(String raw) {
+  final rust.DownloadRecords read = rust.readDownloadRecords(raw: raw);
+  return (
+    records: <CachedTrack>[
+      for (final rust.DownloadRecord r in read.records)
+        CachedTrack(
+          trackId: _text(r.trackId),
+          fileName: _optText(r.fileName),
+          sourceType: _optText(r.sourceType),
+          sizeBytes: r.sizeBytes,
+          cachedAt: _date(r.cachedAtMs),
+          lastAccessedAt: _date(r.lastAccessedMs),
+          pinned: r.pinned,
+          preloaded: r.preloaded,
+          origin: _optText(r.origin),
+        ),
+    ],
+    readable: read.readable,
+  );
+}
+
+String _text(Uint16List units) => String.fromCharCodes(units);
+
+String? _optText(Uint16List? units) =>
+    units == null ? null : String.fromCharCodes(units);
+
+DateTime? _date(int? ms) =>
+    ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);

@@ -145,3 +145,10 @@ path = "fuzz_targets/offline_file_names.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "download_records"
+path = "fuzz_targets/download_records.rs"
+test = false
+doc = false
+bench = false

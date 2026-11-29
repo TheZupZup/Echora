@@ -47,6 +47,7 @@ jobs:
         target:
           - audiobookshelf_response
           - cue_sheet
+          - download_records
           - jellyfin_response
           - lyrics
           - offline_file_names
