@@ -25,6 +25,7 @@ mod download_held_cases_test;
 #[cfg(test)]
 mod download_settle_cases_test;
 pub mod download_state;
+pub mod favorites;
 pub mod ffi;
 /// flutter_rust_bridge's glue for [api], generated: do not edit.
 mod frb_generated;
@@ -38,6 +39,7 @@ mod lyrics_cases_test;
 pub mod media;
 mod normalize;
 pub mod optical;
+pub mod ordered;
 pub mod paging;
 pub mod playback_rules;
 pub mod plex;

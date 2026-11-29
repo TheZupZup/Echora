@@ -11,6 +11,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
 import 'api/audiobookshelf.dart';
 import 'api/core.dart';
+import 'api/favorites.dart';
 import 'api/http.dart';
 import 'api/jellyfin.dart';
 import 'api/lyrics.dart';
@@ -30,6 +31,10 @@ abstract class LinthraBridgeApiImplPlatform
   });
 
   CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_FavoritesSyncPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSyncPtr;
+
+  CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_JellyfinListingPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr;
 
@@ -47,6 +52,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw);
+
+  @protected
+  FavoritesSync
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          dynamic raw);
 
   @protected
   JellyfinListing
@@ -69,6 +79,11 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
+  FavoritesSync
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          dynamic raw);
+
+  @protected
   JellyfinListing
       dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           dynamic raw);
@@ -86,6 +101,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   SubsonicWalk
       dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          dynamic raw);
+
+  @protected
+  FavoritesSync
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          dynamic raw);
+
+  @protected
+  FavoritesSync
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           dynamic raw);
 
   @protected
@@ -157,6 +182,12 @@ abstract class LinthraBridgeApiImplPlatform
   bool dco_decode_box_autoadd_bool(dynamic raw);
 
   @protected
+  FavGateway dco_decode_box_autoadd_fav_gateway(dynamic raw);
+
+  @protected
+  FavSave dco_decode_box_autoadd_fav_save(dynamic raw);
+
+  @protected
   FileStamp dco_decode_box_autoadd_file_stamp(dynamic raw);
 
   @protected
@@ -203,6 +234,24 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   WalkFault dco_decode_box_autoadd_walk_fault(dynamic raw);
+
+  @protected
+  FavAdopt dco_decode_fav_adopt(dynamic raw);
+
+  @protected
+  FavAnswer dco_decode_fav_answer(dynamic raw);
+
+  @protected
+  FavClears dco_decode_fav_clears(dynamic raw);
+
+  @protected
+  FavGateway dco_decode_fav_gateway(dynamic raw);
+
+  @protected
+  FavOutcomeKind dco_decode_fav_outcome_kind(dynamic raw);
+
+  @protected
+  FavSave dco_decode_fav_save(dynamic raw);
 
   @protected
   FileStamp dco_decode_file_stamp(dynamic raw);
@@ -293,6 +342,15 @@ abstract class LinthraBridgeApiImplPlatform
   List<bool> dco_decode_list_bool(dynamic raw);
 
   @protected
+  List<FavAnswer> dco_decode_list_fav_answer(dynamic raw);
+
+  @protected
+  List<FavClears> dco_decode_list_fav_clears(dynamic raw);
+
+  @protected
+  List<FavGateway> dco_decode_list_fav_gateway(dynamic raw);
+
+  @protected
   List<HttpHeader> dco_decode_list_http_header(dynamic raw);
 
   @protected
@@ -345,6 +403,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<PlexResourceRead> dco_decode_list_plex_resource_read(dynamic raw);
 
   @protected
+  List<int> dco_decode_list_prim_u_16_loose(dynamic raw);
+
+  @protected
   Uint16List dco_decode_list_prim_u_16_strict(dynamic raw);
 
   @protected
@@ -391,6 +452,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
+
+  @protected
+  FavGateway? dco_decode_opt_box_autoadd_fav_gateway(dynamic raw);
+
+  @protected
+  FavSave? dco_decode_opt_box_autoadd_fav_save(dynamic raw);
 
   @protected
   FileStamp? dco_decode_opt_box_autoadd_file_stamp(dynamic raw);
@@ -588,6 +655,11 @@ abstract class LinthraBridgeApiImplPlatform
   AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
 
   @protected
+  FavoritesSync
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          SseDeserializer deserializer);
+
+  @protected
   JellyfinListing
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           SseDeserializer deserializer);
@@ -608,6 +680,11 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  FavoritesSync
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          SseDeserializer deserializer);
+
+  @protected
   JellyfinListing
       sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           SseDeserializer deserializer);
@@ -625,6 +702,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   SubsonicWalk
       sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
+          SseDeserializer deserializer);
+
+  @protected
+  FavoritesSync
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          SseDeserializer deserializer);
+
+  @protected
+  FavoritesSync
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           SseDeserializer deserializer);
 
   @protected
@@ -699,6 +786,12 @@ abstract class LinthraBridgeApiImplPlatform
   bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
 
   @protected
+  FavGateway sse_decode_box_autoadd_fav_gateway(SseDeserializer deserializer);
+
+  @protected
+  FavSave sse_decode_box_autoadd_fav_save(SseDeserializer deserializer);
+
+  @protected
   FileStamp sse_decode_box_autoadd_file_stamp(SseDeserializer deserializer);
 
   @protected
@@ -753,6 +846,24 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   WalkFault sse_decode_box_autoadd_walk_fault(SseDeserializer deserializer);
+
+  @protected
+  FavAdopt sse_decode_fav_adopt(SseDeserializer deserializer);
+
+  @protected
+  FavAnswer sse_decode_fav_answer(SseDeserializer deserializer);
+
+  @protected
+  FavClears sse_decode_fav_clears(SseDeserializer deserializer);
+
+  @protected
+  FavGateway sse_decode_fav_gateway(SseDeserializer deserializer);
+
+  @protected
+  FavOutcomeKind sse_decode_fav_outcome_kind(SseDeserializer deserializer);
+
+  @protected
+  FavSave sse_decode_fav_save(SseDeserializer deserializer);
 
   @protected
   FileStamp sse_decode_file_stamp(SseDeserializer deserializer);
@@ -848,6 +959,15 @@ abstract class LinthraBridgeApiImplPlatform
   List<bool> sse_decode_list_bool(SseDeserializer deserializer);
 
   @protected
+  List<FavAnswer> sse_decode_list_fav_answer(SseDeserializer deserializer);
+
+  @protected
+  List<FavClears> sse_decode_list_fav_clears(SseDeserializer deserializer);
+
+  @protected
+  List<FavGateway> sse_decode_list_fav_gateway(SseDeserializer deserializer);
+
+  @protected
   List<HttpHeader> sse_decode_list_http_header(SseDeserializer deserializer);
 
   @protected
@@ -914,6 +1034,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<int> sse_decode_list_prim_u_16_loose(SseDeserializer deserializer);
+
+  @protected
   Uint16List sse_decode_list_prim_u_16_strict(SseDeserializer deserializer);
 
   @protected
@@ -967,6 +1090,13 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
+  FavGateway? sse_decode_opt_box_autoadd_fav_gateway(
+      SseDeserializer deserializer);
+
+  @protected
+  FavSave? sse_decode_opt_box_autoadd_fav_save(SseDeserializer deserializer);
 
   @protected
   FileStamp? sse_decode_opt_box_autoadd_file_stamp(
@@ -1189,6 +1319,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          FavoritesSync self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           JellyfinListing self, SseSerializer serializer);
 
@@ -1209,6 +1344,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          FavoritesSync self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           JellyfinListing self, SseSerializer serializer);
 
@@ -1226,6 +1366,16 @@ abstract class LinthraBridgeApiImplPlatform
   void
       sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SubsonicWalk self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          FavoritesSync self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+          FavoritesSync self, SseSerializer serializer);
 
   @protected
   void
@@ -1299,6 +1449,13 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_fav_gateway(
+      FavGateway self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_fav_save(FavSave self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_file_stamp(
       FileStamp self, SseSerializer serializer);
 
@@ -1358,6 +1515,25 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_walk_fault(
       WalkFault self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fav_adopt(FavAdopt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fav_answer(FavAnswer self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fav_clears(FavClears self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fav_gateway(FavGateway self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fav_outcome_kind(
+      FavOutcomeKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_fav_save(FavSave self, SseSerializer serializer);
 
   @protected
   void sse_encode_file_stamp(FileStamp self, SseSerializer serializer);
@@ -1459,6 +1635,18 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_list_bool(List<bool> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_fav_answer(
+      List<FavAnswer> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_fav_clears(
+      List<FavClears> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_fav_gateway(
+      List<FavGateway> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_http_header(
       List<HttpHeader> self, SseSerializer serializer);
 
@@ -1527,6 +1715,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<PlexResourceRead> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_prim_u_16_loose(
+      List<int> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_prim_u_16_strict(
       Uint16List self, SseSerializer serializer);
 
@@ -1585,6 +1777,14 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_fav_gateway(
+      FavGateway? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_fav_save(
+      FavSave? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_file_stamp(
@@ -1825,6 +2025,38 @@ class LinthraBridgeWire implements BaseWire {
   /// The symbols are looked up in [dynamicLibrary].
   LinthraBridgeWire(ffi.DynamicLibrary dynamicLibrary)
       : _lookup = dynamicLibrary.lookup;
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSyncPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSyncPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSyncPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSyncPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void
       rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
