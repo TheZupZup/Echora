@@ -16,6 +16,7 @@ import 'api/http.dart';
 import 'api/jellyfin.dart';
 import 'api/lyrics.dart';
 import 'api/media.dart';
+import 'api/playlists.dart';
 import 'api/plex.dart';
 import 'api/scan.dart';
 import 'api/subsonic.dart';
@@ -212,6 +213,9 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinVersion dco_decode_box_autoadd_jellyfin_version(dynamic raw);
 
   @protected
+  PlSource dco_decode_box_autoadd_pl_source(dynamic raw);
+
+  @protected
   PlexAddress dco_decode_box_autoadd_plex_address(dynamic raw);
 
   @protected
@@ -379,6 +383,37 @@ abstract class LinthraBridgeApiImplPlatform
   List<FileStamp?> dco_decode_list_opt_box_autoadd_file_stamp(dynamic raw);
 
   @protected
+  List<List<Uint16List>?> dco_decode_list_opt_list_list_prim_u_16_strict(
+      dynamic raw);
+
+  @protected
+  List<PlAction> dco_decode_list_pl_action(dynamic raw);
+
+  @protected
+  List<PlActionKind> dco_decode_list_pl_action_kind(dynamic raw);
+
+  @protected
+  List<PlAt> dco_decode_list_pl_at(dynamic raw);
+
+  @protected
+  List<PlBefore> dco_decode_list_pl_before(dynamic raw);
+
+  @protected
+  List<PlClear> dco_decode_list_pl_clear(dynamic raw);
+
+  @protected
+  List<PlDelete> dco_decode_list_pl_delete(dynamic raw);
+
+  @protected
+  List<PlEntry> dco_decode_list_pl_entry(dynamic raw);
+
+  @protected
+  List<PlMigrate> dco_decode_list_pl_migrate(dynamic raw);
+
+  @protected
+  List<PlRemote> dco_decode_list_pl_remote(dynamic raw);
+
+  @protected
   List<PlexConnectionRead> dco_decode_list_plex_connection_read(dynamic raw);
 
   @protected
@@ -485,6 +520,9 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinVersion? dco_decode_opt_box_autoadd_jellyfin_version(dynamic raw);
 
   @protected
+  PlSource? dco_decode_opt_box_autoadd_pl_source(dynamic raw);
+
+  @protected
   PlexAddress? dco_decode_opt_box_autoadd_plex_address(dynamic raw);
 
   @protected
@@ -511,7 +549,13 @@ abstract class LinthraBridgeApiImplPlatform
   List<JellyfinLyricLine>? dco_decode_opt_list_jellyfin_lyric_line(dynamic raw);
 
   @protected
+  List<Uint16List>? dco_decode_opt_list_list_prim_u_16_strict(dynamic raw);
+
+  @protected
   List<LyricsLine>? dco_decode_opt_list_lyrics_line(dynamic raw);
+
+  @protected
+  List<PlActionKind>? dco_decode_opt_list_pl_action_kind(dynamic raw);
 
   @protected
   List<PlexHomeUserRead>? dco_decode_opt_list_plex_home_user_read(dynamic raw);
@@ -527,6 +571,45 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<SubsonicLyricLine>? dco_decode_opt_list_subsonic_lyric_line(dynamic raw);
+
+  @protected
+  PlAction dco_decode_pl_action(dynamic raw);
+
+  @protected
+  PlActionKind dco_decode_pl_action_kind(dynamic raw);
+
+  @protected
+  PlAdded dco_decode_pl_added(dynamic raw);
+
+  @protected
+  PlAt dco_decode_pl_at(dynamic raw);
+
+  @protected
+  PlBefore dco_decode_pl_before(dynamic raw);
+
+  @protected
+  PlClear dco_decode_pl_clear(dynamic raw);
+
+  @protected
+  PlDelete dco_decode_pl_delete(dynamic raw);
+
+  @protected
+  PlEntry dco_decode_pl_entry(dynamic raw);
+
+  @protected
+  PlMergePlan dco_decode_pl_merge_plan(dynamic raw);
+
+  @protected
+  PlMigrate dco_decode_pl_migrate(dynamic raw);
+
+  @protected
+  PlRemote dco_decode_pl_remote(dynamic raw);
+
+  @protected
+  PlRemoved dco_decode_pl_removed(dynamic raw);
+
+  @protected
+  PlSource dco_decode_pl_source(dynamic raw);
 
   @protected
   PlexAddress dco_decode_plex_address(dynamic raw);
@@ -820,6 +903,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  PlSource sse_decode_box_autoadd_pl_source(SseDeserializer deserializer);
+
+  @protected
   PlexAddress sse_decode_box_autoadd_plex_address(SseDeserializer deserializer);
 
   @protected
@@ -1002,6 +1088,38 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<List<Uint16List>?> sse_decode_list_opt_list_list_prim_u_16_strict(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlAction> sse_decode_list_pl_action(SseDeserializer deserializer);
+
+  @protected
+  List<PlActionKind> sse_decode_list_pl_action_kind(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlAt> sse_decode_list_pl_at(SseDeserializer deserializer);
+
+  @protected
+  List<PlBefore> sse_decode_list_pl_before(SseDeserializer deserializer);
+
+  @protected
+  List<PlClear> sse_decode_list_pl_clear(SseDeserializer deserializer);
+
+  @protected
+  List<PlDelete> sse_decode_list_pl_delete(SseDeserializer deserializer);
+
+  @protected
+  List<PlEntry> sse_decode_list_pl_entry(SseDeserializer deserializer);
+
+  @protected
+  List<PlMigrate> sse_decode_list_pl_migrate(SseDeserializer deserializer);
+
+  @protected
+  List<PlRemote> sse_decode_list_pl_remote(SseDeserializer deserializer);
+
+  @protected
   List<PlexConnectionRead> sse_decode_list_plex_connection_read(
       SseDeserializer deserializer);
 
@@ -1129,6 +1247,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  PlSource? sse_decode_opt_box_autoadd_pl_source(SseDeserializer deserializer);
+
+  @protected
   PlexAddress? sse_decode_opt_box_autoadd_plex_address(
       SseDeserializer deserializer);
 
@@ -1159,7 +1280,15 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<Uint16List>? sse_decode_opt_list_list_prim_u_16_strict(
+      SseDeserializer deserializer);
+
+  @protected
   List<LyricsLine>? sse_decode_opt_list_lyrics_line(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PlActionKind>? sse_decode_opt_list_pl_action_kind(
       SseDeserializer deserializer);
 
   @protected
@@ -1180,6 +1309,45 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   List<SubsonicLyricLine>? sse_decode_opt_list_subsonic_lyric_line(
       SseDeserializer deserializer);
+
+  @protected
+  PlAction sse_decode_pl_action(SseDeserializer deserializer);
+
+  @protected
+  PlActionKind sse_decode_pl_action_kind(SseDeserializer deserializer);
+
+  @protected
+  PlAdded sse_decode_pl_added(SseDeserializer deserializer);
+
+  @protected
+  PlAt sse_decode_pl_at(SseDeserializer deserializer);
+
+  @protected
+  PlBefore sse_decode_pl_before(SseDeserializer deserializer);
+
+  @protected
+  PlClear sse_decode_pl_clear(SseDeserializer deserializer);
+
+  @protected
+  PlDelete sse_decode_pl_delete(SseDeserializer deserializer);
+
+  @protected
+  PlEntry sse_decode_pl_entry(SseDeserializer deserializer);
+
+  @protected
+  PlMergePlan sse_decode_pl_merge_plan(SseDeserializer deserializer);
+
+  @protected
+  PlMigrate sse_decode_pl_migrate(SseDeserializer deserializer);
+
+  @protected
+  PlRemote sse_decode_pl_remote(SseDeserializer deserializer);
+
+  @protected
+  PlRemoved sse_decode_pl_removed(SseDeserializer deserializer);
+
+  @protected
+  PlSource sse_decode_pl_source(SseDeserializer deserializer);
 
   @protected
   PlexAddress sse_decode_plex_address(SseDeserializer deserializer);
@@ -1487,6 +1655,10 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinVersion self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_pl_source(
+      PlSource self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_plex_address(
       PlexAddress self, SseSerializer serializer);
 
@@ -1683,6 +1855,39 @@ abstract class LinthraBridgeApiImplPlatform
       List<FileStamp?> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_opt_list_list_prim_u_16_strict(
+      List<List<Uint16List>?> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_pl_action(List<PlAction> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_pl_action_kind(
+      List<PlActionKind> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_pl_at(List<PlAt> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_pl_before(List<PlBefore> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_pl_clear(List<PlClear> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_pl_delete(List<PlDelete> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_pl_entry(List<PlEntry> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_pl_migrate(
+      List<PlMigrate> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_pl_remote(List<PlRemote> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_plex_connection_read(
       List<PlexConnectionRead> self, SseSerializer serializer);
 
@@ -1818,6 +2023,10 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinVersion? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_pl_source(
+      PlSource? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_plex_address(
       PlexAddress? self, SseSerializer serializer);
 
@@ -1848,8 +2057,16 @@ abstract class LinthraBridgeApiImplPlatform
       List<JellyfinLyricLine>? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_list_list_prim_u_16_strict(
+      List<Uint16List>? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_list_lyrics_line(
       List<LyricsLine>? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_list_pl_action_kind(
+      List<PlActionKind>? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_list_plex_home_user_read(
@@ -1870,6 +2087,45 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_list_subsonic_lyric_line(
       List<SubsonicLyricLine>? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_action(PlAction self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_action_kind(PlActionKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_added(PlAdded self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_at(PlAt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_before(PlBefore self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_clear(PlClear self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_delete(PlDelete self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_entry(PlEntry self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_merge_plan(PlMergePlan self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_migrate(PlMigrate self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_remote(PlRemote self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_removed(PlRemoved self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_pl_source(PlSource self, SseSerializer serializer);
 
   @protected
   void sse_encode_plex_address(PlexAddress self, SseSerializer serializer);

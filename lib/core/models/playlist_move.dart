@@ -1,3 +1,7 @@
+import 'dart:typed_data';
+
+import '../native/api/playlists.dart' as rust;
+
 /// A playlist's track uris ([stored]) with one song moved, by identity rather
 /// than position: the song [shown] at [from] goes right after the song shown
 /// before it once it is at [to], wherever both are in [stored] now.
@@ -21,62 +25,29 @@ List<String>? playlistWithMove(
   required List<String> shown,
   required int from,
   required int to,
-}) {
-  if (from < 0 || from >= shown.length) return null;
-  final String moved = shown[from];
-  final List<String> after = List<String>.of(shown)..removeAt(from);
-  final int slot = to.clamp(0, after.length);
-  after.insert(slot, moved);
-
-  final List<String> ids = List<String>.of(stored);
-  final int at = _indexOfCopy(ids, moved, _copiesBefore(shown, from));
-  if (at < 0) return null;
-  ids.removeAt(at);
-
-  int insertAt = -1;
-  if (slot > 0) {
-    final String before = after[slot - 1];
-    final int index = _indexOfCopy(ids, before, _copiesBefore(after, slot - 1));
-    if (index >= 0) insertAt = index + 1;
-  } else {
-    insertAt = 0;
-  }
-  if (insertAt < 0 && slot + 1 < after.length) {
-    final String next = after[slot + 1];
-    // Counted in [after] without the moved song, as [ids] now is.
-    final List<String> rest = List<String>.of(after)..removeAt(slot);
-    insertAt = _indexOfCopy(ids, next, _copiesBefore(rest, slot));
-  }
-  if (insertAt < 0) insertAt = slot.clamp(0, ids.length);
-  ids.insert(insertAt, moved);
-  return ids;
-}
+}) =>
+    // Decided in the Rust core (native/linthra_core/src/playlists.rs).
+    rust
+        .playlistWithMove(
+          stored: _keys(stored),
+          shown: _keys(shown),
+          from: from,
+          to: to,
+        )
+        ?.map(String.fromCharCodes)
+        .toList();
 
 /// Where the song [shown] at [index] is in [songs], counting copies the way
 /// [playlistWithMove] does, or -1 when it isn't there.
-int indexOfShownSong(List<String> songs, List<String> shown, int index) =>
-    _indexOfCopy(songs, shown[index], _copiesBefore(shown, index));
-
-/// How many copies of `songs[index]` come before [index].
-int _copiesBefore(List<String> songs, int index) {
-  int copies = 0;
-  for (int i = 0; i < index; i++) {
-    if (songs[i] == songs[index]) copies++;
-  }
-  return copies;
+int indexOfShownSong(List<String> songs, List<String> shown, int index) {
+  RangeError.checkValidIndex(index, shown);
+  return rust.playlistIndexOfShown(
+    songs: _keys(songs),
+    shown: _keys(shown),
+    index: index,
+  );
 }
 
-/// Where the copy of [song] numbered [copy] (from 0, from the top) is in
-/// [songs]: that copy when there are enough of them, the last one otherwise,
-/// and -1 when there is none.
-int _indexOfCopy(List<String> songs, String song, int copy) {
-  int seen = 0;
-  int last = -1;
-  for (int i = 0; i < songs.length; i++) {
-    if (songs[i] != song) continue;
-    if (seen == copy) return i;
-    seen++;
-    last = i;
-  }
-  return last;
-}
+List<Uint16List> _keys(List<String> songs) => <Uint16List>[
+      for (final String s in songs) Uint16List.fromList(s.codeUnits)
+    ];
