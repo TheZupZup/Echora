@@ -134,6 +134,9 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinNamed dco_decode_jellyfin_named(dynamic raw);
 
   @protected
+  JellyfinParam dco_decode_jellyfin_param(dynamic raw);
+
+  @protected
   JellyfinPlaylistEntryRead dco_decode_jellyfin_playlist_entry_read(
       dynamic raw);
 
@@ -160,6 +163,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<JellyfinNamed> dco_decode_list_jellyfin_named(dynamic raw);
+
+  @protected
+  List<JellyfinParam> dco_decode_list_jellyfin_param(dynamic raw);
 
   @protected
   List<JellyfinPlaylistEntryRead> dco_decode_list_jellyfin_playlist_entry_read(
@@ -446,6 +452,9 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinNamed sse_decode_jellyfin_named(SseDeserializer deserializer);
 
   @protected
+  JellyfinParam sse_decode_jellyfin_param(SseDeserializer deserializer);
+
+  @protected
   JellyfinPlaylistEntryRead sse_decode_jellyfin_playlist_entry_read(
       SseDeserializer deserializer);
 
@@ -475,6 +484,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<JellyfinNamed> sse_decode_list_jellyfin_named(
+      SseDeserializer deserializer);
+
+  @protected
+  List<JellyfinParam> sse_decode_list_jellyfin_param(
       SseDeserializer deserializer);
 
   @protected
@@ -789,6 +802,9 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_jellyfin_named(JellyfinNamed self, SseSerializer serializer);
 
   @protected
+  void sse_encode_jellyfin_param(JellyfinParam self, SseSerializer serializer);
+
+  @protected
   void sse_encode_jellyfin_playlist_entry_read(
       JellyfinPlaylistEntryRead self, SseSerializer serializer);
 
@@ -820,6 +836,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_list_jellyfin_named(
       List<JellyfinNamed> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_jellyfin_param(
+      List<JellyfinParam> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_jellyfin_playlist_entry_read(

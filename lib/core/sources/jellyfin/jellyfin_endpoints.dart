@@ -1,3 +1,4 @@
+import '../../native/api/jellyfin.dart' as rust;
 import 'jellyfin_api.dart';
 
 /// Every Jellyfin REST path and URL Linthra builds, in one place.
@@ -20,17 +21,36 @@ import 'jellyfin_api.dart';
 /// note it in the compatibility doc.
 abstract final class JellyfinEndpoints {
   // --- Path templates: the only place these strings are written. ---
-  static const String _serverInfoPath = '/System/Info/Public';
-  static const String _authenticateByNamePath = '/Users/AuthenticateByName';
-  static const String _currentUserPath = '/Users/Me';
-  static const String _itemsPath = '/Items';
-  static const String _artistsPath = '/Artists';
-  static const String _playlistsPath = '/Playlists';
-  static const String _playingPath = '/Sessions/Playing';
-  static const String _playingProgressPath = '/Sessions/Playing/Progress';
-  static const String _playingStoppedPath = '/Sessions/Playing/Stopped';
-  static const String _capabilitiesFullPath = '/Sessions/Capabilities/Full';
-  static const String _socketPath = '/socket';
+  static const List<String> _serverInfoPath = <String>[
+    'System',
+    'Info',
+    'Public'
+  ];
+  static const List<String> _authenticateByNamePath = <String>[
+    'Users',
+    'AuthenticateByName'
+  ];
+  static const List<String> _currentUserPath = <String>['Users', 'Me'];
+  static const List<String> _itemsPath = <String>['Items'];
+  static const List<String> _artistsPath = <String>['Artists'];
+  static const List<String> _playlistsPath = <String>['Playlists'];
+  static const List<String> _playingPath = <String>['Sessions', 'Playing'];
+  static const List<String> _playingProgressPath = <String>[
+    'Sessions',
+    'Playing',
+    'Progress'
+  ];
+  static const List<String> _playingStoppedPath = <String>[
+    'Sessions',
+    'Playing',
+    'Stopped'
+  ];
+  static const List<String> _capabilitiesFullPath = <String>[
+    'Sessions',
+    'Capabilities',
+    'Full'
+  ];
+  static const List<String> _socketPath = <String>['socket'];
 
   // --- Query-parameter keys, named once so a typo can't split a request. ---
 
@@ -57,16 +77,16 @@ abstract final class JellyfinEndpoints {
 
   /// `GET /System/Info/Public` — public server info. No credentials required;
   /// backs "Test connection" and the version/capability read.
-  static Uri serverInfo(String baseUrl) => _join(baseUrl, _serverInfoPath);
+  static Uri serverInfo(String baseUrl) => _url(baseUrl, _serverInfoPath);
 
   /// `POST /Users/AuthenticateByName` — exchange a username + password for an
   /// access token.
   static Uri authenticateByName(String baseUrl) =>
-      _join(baseUrl, _authenticateByNamePath);
+      _url(baseUrl, _authenticateByNamePath);
 
   /// `GET /Users/Me` — the tiny authenticated call used to verify a session is
   /// still accepted (a 401 means the token expired).
-  static Uri currentUser(String baseUrl) => _join(baseUrl, _currentUserPath);
+  static Uri currentUser(String baseUrl) => _url(baseUrl, _currentUserPath);
 
   /// The library-listing URL for one [kind] and [userId].
   ///
@@ -85,59 +105,51 @@ abstract final class JellyfinEndpoints {
     int? startIndex,
     int? limit,
   }) {
-    final Map<String, String> paging = <String, String>{
-      if (startIndex != null) 'StartIndex': '$startIndex',
-      if (limit != null) 'Limit': '$limit',
-    };
+    final List<_Param> paging = <_Param>[
+      if (startIndex != null) ('StartIndex', '$startIndex'),
+      if (limit != null) ('Limit', '$limit'),
+    ];
     switch (kind) {
       case JellyfinItemKind.audio:
-        return _join(baseUrl, _itemsPath).replace(
-          queryParameters: <String, String>{
-            userIdParam: userId,
-            'Recursive': 'true',
-            'IncludeItemTypes': 'Audio',
-            'SortBy': 'AlbumArtist,Album,IndexNumber,SortName',
-            'SortOrder': 'Ascending',
-            'Fields': 'RunTimeTicks,DateCreated',
-            ...paging,
-          },
-        );
+        return _url(baseUrl, _itemsPath, <_Param>[
+          (userIdParam, userId),
+          ('Recursive', 'true'),
+          ('IncludeItemTypes', 'Audio'),
+          ('SortBy', 'AlbumArtist,Album,IndexNumber,SortName'),
+          ('SortOrder', 'Ascending'),
+          ('Fields', 'RunTimeTicks,DateCreated'),
+          ...paging,
+        ]);
       case JellyfinItemKind.album:
-        return _join(baseUrl, _itemsPath).replace(
-          queryParameters: <String, String>{
-            userIdParam: userId,
-            'Recursive': 'true',
-            'IncludeItemTypes': 'MusicAlbum',
-            'SortBy': 'AlbumArtist,SortName',
-            'SortOrder': 'Ascending',
-            'Fields': 'ProductionYear,ChildCount,DateCreated',
-            ...paging,
-          },
-        );
+        return _url(baseUrl, _itemsPath, <_Param>[
+          (userIdParam, userId),
+          ('Recursive', 'true'),
+          ('IncludeItemTypes', 'MusicAlbum'),
+          ('SortBy', 'AlbumArtist,SortName'),
+          ('SortOrder', 'Ascending'),
+          ('Fields', 'ProductionYear,ChildCount,DateCreated'),
+          ...paging,
+        ]);
       case JellyfinItemKind.artist:
-        return _join(baseUrl, _artistsPath).replace(
-          queryParameters: <String, String>{
-            userIdParam: userId,
-            'SortBy': 'SortName',
-            'SortOrder': 'Ascending',
-            ...paging,
-          },
-        );
+        return _url(baseUrl, _artistsPath, <_Param>[
+          (userIdParam, userId),
+          ('SortBy', 'SortName'),
+          ('SortOrder', 'Ascending'),
+          ...paging,
+        ]);
     }
   }
 
   /// `GET /Items?…&Filters=IsFavorite` — the favourite audio item ids for
   /// [userId]. Images are disabled to keep the payload small.
   static Uri favoriteAudioItems(String baseUrl, {required String userId}) =>
-      _join(baseUrl, _itemsPath).replace(
-        queryParameters: <String, String>{
-          userIdParam: userId,
-          'Recursive': 'true',
-          'IncludeItemTypes': 'Audio',
-          'Filters': 'IsFavorite',
-          'EnableImages': 'false',
-        },
-      );
+      _url(baseUrl, _itemsPath, <_Param>[
+        (userIdParam, userId),
+        ('Recursive', 'true'),
+        ('IncludeItemTypes', 'Audio'),
+        ('Filters', 'IsFavorite'),
+        ('EnableImages', 'false'),
+      ]);
 
   /// `/Users/<userId>/FavoriteItems/<itemId>` — `POST` to mark, `DELETE` to
   /// clear a favourite.
@@ -146,21 +158,19 @@ abstract final class JellyfinEndpoints {
     required String userId,
     required String itemId,
   }) =>
-      _join(baseUrl, '/Users/$userId/FavoriteItems/$itemId');
+      _url(baseUrl, <String>['Users', userId, 'FavoriteItems', itemId]);
 
   /// `GET /Items?…&IncludeItemTypes=Playlist` — the user's playlists. Images are
   /// disabled to keep the payload small; only id + name are mapped.
   static Uri playlists(String baseUrl, {required String userId}) =>
-      _join(baseUrl, _itemsPath).replace(
-        queryParameters: <String, String>{
-          userIdParam: userId,
-          'Recursive': 'true',
-          'IncludeItemTypes': 'Playlist',
-          'SortBy': 'SortName',
-          'SortOrder': 'Ascending',
-          'EnableImages': 'false',
-        },
-      );
+      _url(baseUrl, _itemsPath, <_Param>[
+        (userIdParam, userId),
+        ('Recursive', 'true'),
+        ('IncludeItemTypes', 'Playlist'),
+        ('SortBy', 'SortName'),
+        ('SortOrder', 'Ascending'),
+        ('EnableImages', 'false'),
+      ]);
 
   /// `GET /Playlists/<playlistId>/Items` — the ordered entries of one playlist.
   /// Each entry carries both the media `Id` and the playlist-scoped
@@ -170,12 +180,14 @@ abstract final class JellyfinEndpoints {
     required String playlistId,
     required String userId,
   }) =>
-      _join(baseUrl, '$_playlistsPath/$playlistId/Items').replace(
-        queryParameters: <String, String>{
-          userIdParam: userId,
-          'Fields': 'ItemCounts',
-        },
-      );
+      _url(baseUrl, <String>[
+        ..._playlistsPath,
+        playlistId,
+        'Items'
+      ], <_Param>[
+        (userIdParam, userId),
+        ('Fields', 'ItemCounts'),
+      ]);
 
   /// `POST /Playlists?Name=…&Ids=…&UserId=…` — create a playlist (optionally
   /// seeded with audio item [itemIds]). Returns `{ "Id": "<playlistId>" }`.
@@ -185,15 +197,12 @@ abstract final class JellyfinEndpoints {
     required String userId,
     List<String> itemIds = const <String>[],
   }) {
-    final Map<String, String> query = <String, String>{
-      'Name': name,
-      userIdParam: userId,
-      'MediaType': 'Audio',
-    };
-    if (itemIds.isNotEmpty) {
-      query['Ids'] = itemIds.join(',');
-    }
-    return _join(baseUrl, _playlistsPath).replace(queryParameters: query);
+    return _url(baseUrl, _playlistsPath, <_Param>[
+      ('Name', name),
+      (userIdParam, userId),
+      ('MediaType', 'Audio'),
+      if (itemIds.isNotEmpty) ('Ids', itemIds.join(',')),
+    ]);
   }
 
   /// `POST /Playlists/<playlistId>/Items?Ids=…&UserId=…` — append audio
@@ -204,12 +213,14 @@ abstract final class JellyfinEndpoints {
     required String userId,
     required List<String> itemIds,
   }) =>
-      _join(baseUrl, '$_playlistsPath/$playlistId/Items').replace(
-        queryParameters: <String, String>{
-          'Ids': itemIds.join(','),
-          userIdParam: userId,
-        },
-      );
+      _url(baseUrl, <String>[
+        ..._playlistsPath,
+        playlistId,
+        'Items'
+      ], <_Param>[
+        ('Ids', itemIds.join(',')),
+        (userIdParam, userId),
+      ]);
 
   /// `DELETE /Playlists/<playlistId>/Items?EntryIds=…` — remove entries by their
   /// playlist-scoped entry ids (the `PlaylistItemId`s, not the media ids).
@@ -218,33 +229,35 @@ abstract final class JellyfinEndpoints {
     required String playlistId,
     required List<String> entryIds,
   }) =>
-      _join(baseUrl, '$_playlistsPath/$playlistId/Items').replace(
-        queryParameters: <String, String>{
-          'EntryIds': entryIds.join(','),
-        },
-      );
+      _url(baseUrl, <String>[
+        ..._playlistsPath,
+        playlistId,
+        'Items'
+      ], <_Param>[
+        ('EntryIds', entryIds.join(',')),
+      ]);
 
   /// `DELETE /Items/<itemId>` — delete a library item. Used to delete a playlist
   /// (a playlist is an item); requires the user to have delete permission, so a
   /// 401/403 is mapped to a friendly "couldn't delete" rather than retried.
   static Uri deleteItem(String baseUrl, {required String itemId}) =>
-      _join(baseUrl, '$_itemsPath/$itemId');
+      _url(baseUrl, <String>[..._itemsPath, itemId]);
 
   /// `POST /Sessions/Playing` — report that playback of an item started. The
   /// item and position ride in the JSON body; the session this player shows up
   /// as on the server's dashboard is keyed off the `Authorization` header's
   /// client/device identity, so the URL itself carries nothing.
-  static Uri playbackStarted(String baseUrl) => _join(baseUrl, _playingPath);
+  static Uri playbackStarted(String baseUrl) => _url(baseUrl, _playingPath);
 
   /// `POST /Sessions/Playing/Progress` — report position (and the
   /// paused/playing flag) for the item already reported via [playbackStarted].
   static Uri playbackProgress(String baseUrl) =>
-      _join(baseUrl, _playingProgressPath);
+      _url(baseUrl, _playingProgressPath);
 
   /// `POST /Sessions/Playing/Stopped` — report that playback of an item ended,
   /// settling the server's session and play state for it.
   static Uri playbackStopped(String baseUrl) =>
-      _join(baseUrl, _playingStoppedPath);
+      _url(baseUrl, _playingStoppedPath);
 
   /// `POST /Sessions/Capabilities/Full` — declares this client's session
   /// capabilities, so other Jellyfin apps list it as a controllable player.
@@ -252,7 +265,7 @@ abstract final class JellyfinEndpoints {
   /// (Playstate) commands over the control socket; the token rides in the
   /// `Authorization` header, so this URL is token-free.
   static Uri capabilitiesFull(String baseUrl) =>
-      _join(baseUrl, _capabilitiesFullPath);
+      _url(baseUrl, _capabilitiesFullPath);
 
   /// The session control WebSocket: `{ws|wss}://<host>/socket?ApiKey=…&deviceId=…`.
   ///
@@ -266,21 +279,18 @@ abstract final class JellyfinEndpoints {
     required String accessToken,
     required String deviceId,
   }) {
-    final Uri http = Uri.parse('$baseUrl$_socketPath');
-    final String wsScheme = http.scheme == 'https' ? 'wss' : 'ws';
-    return http.replace(
-      scheme: wsScheme,
-      queryParameters: <String, String>{
-        apiKeyParam: accessToken,
-        'deviceId': deviceId,
-      },
+    return _build(
+      baseUrl,
+      _socketPath,
+      <_Param>[(apiKeyParam, accessToken), ('deviceId', deviceId)],
+      websocket: true,
     );
   }
 
   /// `GET /Audio/<itemId>/Lyrics` — time-synced or plain lyrics (a 404 just
   /// means the server has none).
   static Uri lyrics(String baseUrl, {required String itemId}) =>
-      _join(baseUrl, '/Audio/$itemId/Lyrics');
+      _url(baseUrl, <String>['Audio', itemId, 'Lyrics']);
 
   /// `GET /Items/<itemId>/Images/Primary` — the token-free cover-art URL. Needs
   /// no auth, so it is safe to persist on a track and cache.
@@ -295,13 +305,16 @@ abstract final class JellyfinEndpoints {
     required String itemId,
     String? tag,
   }) =>
-      _join(baseUrl, '/Items/$itemId/Images/Primary').replace(
-        queryParameters: <String, String>{
-          if (tag != null && tag.isNotEmpty) 'tag': tag,
-          'maxWidth': '$coverMaxExtent',
-          'maxHeight': '$coverMaxExtent',
-        },
-      );
+      _url(baseUrl, <String>[
+        'Items',
+        itemId,
+        'Images',
+        'Primary'
+      ], <_Param>[
+        if (tag != null && tag.isNotEmpty) ('tag', tag),
+        ('maxWidth', '$coverMaxExtent'),
+        ('maxHeight', '$coverMaxExtent'),
+      ]);
 
   /// The largest cover asked for, per side. Matches `maxArtworkDecodeExtent`,
   /// the bound every cover is decoded at.
@@ -321,14 +334,16 @@ abstract final class JellyfinEndpoints {
     required String userId,
     required String deviceId,
   }) =>
-      _join(baseUrl, '/Audio/$itemId/stream').replace(
-        queryParameters: <String, String>{
-          staticParam: 'true',
-          apiKeyParam: accessToken,
-          userIdParam: userId,
-          deviceIdParam: deviceId,
-        },
-      );
+      _url(baseUrl, <String>[
+        'Audio',
+        itemId,
+        'stream'
+      ], <_Param>[
+        (staticParam, 'true'),
+        (apiKeyParam, accessToken),
+        (userIdParam, userId),
+        (deviceIdParam, deviceId),
+      ]);
 
   /// The original-file download URL: `/Items/<id>/Download?ApiKey=…`, used so
   /// the offline copy is the real source file rather than a transcode. Like
@@ -338,11 +353,40 @@ abstract final class JellyfinEndpoints {
     required String itemId,
     required String accessToken,
   }) =>
-      _join(baseUrl, '/Items/$itemId/Download').replace(
-        queryParameters: <String, String>{
-          apiKeyParam: accessToken,
-        },
-      );
+      _url(baseUrl, <String>[
+        'Items',
+        itemId,
+        'Download'
+      ], <_Param>[
+        (apiKeyParam, accessToken),
+      ]);
 
-  static Uri _join(String baseUrl, String path) => Uri.parse('$baseUrl$path');
+  /// `[baseUrl]/[segments]?[params]`, built by the Rust core
+  /// (native/linthra_core/src/jellyfin/request.rs): each segment one path
+  /// segment, so an id with a `/` in it can't reach another endpoint.
+  static Uri _url(
+    String baseUrl,
+    List<String> segments, [
+    List<_Param> params = const <_Param>[],
+  ]) =>
+      _build(baseUrl, segments, params, websocket: false);
+
+  static Uri _build(
+    String baseUrl,
+    List<String> segments,
+    List<_Param> params, {
+    required bool websocket,
+  }) =>
+      Uri.parse(rust.jellyfinUrl(
+        baseUrl: baseUrl,
+        segments: segments,
+        params: <rust.JellyfinParam>[
+          for (final (String name, String value) in params)
+            rust.JellyfinParam(name: name, value: value),
+        ],
+        websocket: websocket,
+      ));
 }
+
+/// A query parameter: name and value.
+typedef _Param = (String, String);

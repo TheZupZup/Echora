@@ -4,7 +4,7 @@
 
 use flutter_rust_bridge::frb;
 
-use crate::jellyfin::response;
+use crate::jellyfin::{request, response};
 
 /// What to read out of an answer, by the request it answers.
 pub enum JellyfinRead {
@@ -240,4 +240,46 @@ fn item(i: response::Item) -> JellyfinItem {
         has_primary_image: i.has_primary_image,
         primary_image_tag: i.primary_image_tag,
     }
+}
+
+/// One query parameter of a Jellyfin URL, in order.
+pub struct JellyfinParam {
+    pub name: String,
+    pub value: String,
+}
+
+/// A Jellyfin URL (see `jellyfin::request::url`). A panic gets an empty
+/// string: not a URL anything can be fetched from.
+#[frb(sync)]
+pub fn jellyfin_url(
+    base_url: String,
+    segments: Vec<String>,
+    params: Vec<JellyfinParam>,
+    websocket: bool,
+) -> String {
+    crate::ffi::fail_safe(
+        || {
+            let segments: Vec<&str> = segments.iter().map(String::as_str).collect();
+            let params: Vec<(&str, &str)> = params
+                .iter()
+                .map(|p| (p.name.as_str(), p.value.as_str()))
+                .collect();
+            request::url(&base_url, &segments, &params, websocket)
+        },
+        String::new,
+    )
+}
+
+/// Jellyfin's `Authorization` header (see `jellyfin::request::auth_header`).
+#[frb(sync)]
+pub fn jellyfin_auth_header(
+    client: String,
+    version: String,
+    device_id: String,
+    token: Option<String>,
+) -> String {
+    crate::ffi::fail_safe(
+        || request::auth_header(&client, &version, &device_id, token.as_deref()),
+        String::new,
+    )
 }

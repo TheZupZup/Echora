@@ -65,6 +65,7 @@ pub mod track_end;
 mod track_end_cases_test;
 pub mod track_unifier;
 pub mod typos;
+mod url;
 
 use normalize::normalized_tokens;
 

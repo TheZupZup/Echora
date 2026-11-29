@@ -15,6 +15,8 @@
 
 use md5::{Digest, Md5};
 
+use crate::url::Query;
+
 /// The Subsonic API version Linthra speaks: 1.16.1 covers token auth and the
 /// ID3 browsing calls.
 pub const API_VERSION: &str = "1.16.1";
@@ -58,7 +60,7 @@ pub fn url(
     for (name, value) in params {
         query.add(name, value);
     }
-    format!("{base}/rest/{method}.view?{}", query.0)
+    format!("{base}/rest/{method}.view?{}", query.as_str())
 }
 
 /// `md5(password + salt)` in lowercase hex: what the server works out from
@@ -86,43 +88,6 @@ fn hex(bytes: &[u8]) -> String {
         out.push(char::from(DIGITS[usize::from(b & 0xf)]));
     }
     out
-}
-
-/// A query being written.
-#[derive(Default)]
-struct Query(String);
-
-impl Query {
-    /// `name=value`, or the name alone for an empty value, as Dart writes it.
-    fn add(&mut self, name: &str, value: &str) {
-        if !self.0.is_empty() {
-            self.0.push('&');
-        }
-        encode(&mut self.0, name);
-        if !value.is_empty() {
-            self.0.push('=');
-            encode(&mut self.0, value);
-        }
-    }
-}
-
-/// Appends `text` as a query component: ASCII letters, digits and `-._~` as
-/// they are, a space as `+`, every other UTF-8 byte as `%XX`.
-fn encode(out: &mut String, text: &str) {
-    const DIGITS: &[u8; 16] = b"0123456789ABCDEF";
-    for b in text.bytes() {
-        match b {
-            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' | b'~' => {
-                out.push(char::from(b))
-            }
-            b' ' => out.push('+'),
-            _ => {
-                out.push('%');
-                out.push(char::from(DIGITS[usize::from(b >> 4)]));
-                out.push(char::from(DIGITS[usize::from(b & 0xf)]));
-            }
-        }
-    }
 }
 
 #[cfg(test)]
@@ -168,7 +133,7 @@ mod tests {
     #[test]
     fn only_unreserved_bytes_stay_as_they_are() {
         let mut out = String::new();
-        encode(&mut out, "Az09-._~ !*'()+%/?#&=\u{0}\u{7f}\u{80}\u{10FFFF}");
+        crate::url::query_component(&mut out, "Az09-._~ !*'()+%/?#&=\u{0}\u{7f}\u{80}\u{10FFFF}");
         assert_eq!(
             out,
             "Az09-._~+%21%2A%27%28%29%2B%25%2F%3F%23%26%3D%00%7F%C2%80%F4%8F%BF%BF"

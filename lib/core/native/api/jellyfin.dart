@@ -17,6 +17,28 @@ JellyfinReply readJellyfin(
     LinthraBridge.instance.api
         .crateApiJellyfinReadJellyfin(body: body, what: what);
 
+/// A Jellyfin URL (see `jellyfin::request::url`). A panic gets an empty
+/// string: not a URL anything can be fetched from.
+String jellyfinUrl(
+        {required String baseUrl,
+        required List<String> segments,
+        required List<JellyfinParam> params,
+        required bool websocket}) =>
+    LinthraBridge.instance.api.crateApiJellyfinJellyfinUrl(
+        baseUrl: baseUrl,
+        segments: segments,
+        params: params,
+        websocket: websocket);
+
+/// Jellyfin's `Authorization` header (see `jellyfin::request::auth_header`).
+String jellyfinAuthHeader(
+        {required String client,
+        required String version,
+        required String deviceId,
+        String? token}) =>
+    LinthraBridge.instance.api.crateApiJellyfinJellyfinAuthHeader(
+        client: client, version: version, deviceId: deviceId, token: token);
+
 class JellyfinAuth {
   final String accessToken;
   final String userId;
@@ -159,6 +181,28 @@ class JellyfinNamed {
           runtimeType == other.runtimeType &&
           id == other.id &&
           name == other.name;
+}
+
+/// One query parameter of a Jellyfin URL, in order.
+class JellyfinParam {
+  final String name;
+  final String value;
+
+  const JellyfinParam({
+    required this.name,
+    required this.value,
+  });
+
+  @override
+  int get hashCode => name.hashCode ^ value.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinParam &&
+          runtimeType == other.runtimeType &&
+          name == other.name &&
+          value == other.value;
 }
 
 class JellyfinPlaylistEntryRead {
