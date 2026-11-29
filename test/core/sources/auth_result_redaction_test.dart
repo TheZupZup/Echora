@@ -1,5 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_api.dart';
+import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_reply.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
 
 import 'jellyfin/jellyfin_read.dart';
@@ -68,14 +71,17 @@ void main() {
     test('a legacy server token, parsed as the access token, stays hidden',
         () async {
       // Servers before 2.26.0 send only `token`, which never expires.
-      final AudiobookshelfAuthResult result = AudiobookshelfAuthResult.fromJson(
-        <String, dynamic>{
-          'user': <String, dynamic>{
-            'id': 'user-1',
-            'username': 'alice',
-            'token': _absAccessToken,
-          },
-        },
+      final AudiobookshelfAuthResult result = authResultOf(
+        await readAudiobookshelfAnswer(
+          utf8.encode(jsonEncode(<String, dynamic>{
+            'user': <String, dynamic>{
+              'id': 'user-1',
+              'username': 'alice',
+              'token': _absAccessToken,
+            },
+          })),
+          AbsRead.auth,
+        ),
       )!;
 
       expect(result.accessToken, _absAccessToken);
