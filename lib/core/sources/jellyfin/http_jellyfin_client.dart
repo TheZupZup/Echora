@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import '../../models/jellyfin_session.dart';
 import '../../models/lyrics.dart';
 import '../../native/api/jellyfin.dart' as rust;
+import '../../native/linthra_bridge.dart';
 import 'jellyfin_api.dart';
 import 'jellyfin_auth_header.dart';
 import 'jellyfin_client.dart';
@@ -131,112 +132,95 @@ class HttpJellyfinClient implements JellyfinClient {
     JellyfinSession session, {
     required JellyfinItemKind kind,
   }) async {
-    final List<JellyfinItemDto> items = <JellyfinItemDto>[];
-    // An item read again after a step back (see below) is listed once.
-    final Set<String> listedIds = <String>{};
-    int skipped = 0;
-    int startIndex = 0;
-    int page = 0;
-    int? previousTotal;
-
-    // Page through the whole library in bounded chunks. A page-level transient
-    // failure is retried inside `_sendRetrying`; if it ultimately fails it
-    // *throws* here — so the caller keeps the previous catalog rather than
-    // committing a truncated one — while a single unparseable *item* is skipped
-    // (counted, never thrown) so one bad track can't fail the whole sync.
-    while (true) {
-      // Absolute backstop: stop (and flag the truncation) if a broken server
-      // ignores paging and would otherwise loop forever. A real server always
-      // advances or reports a total, so this never fires in practice.
-      if (page >= _maxItemPages) {
-        JellyfinSyncDiagnostics.capped(kind: kind, pages: page);
-        break;
-      }
-      page++;
-
-      final Uri uri = JellyfinEndpoints.items(
-        session.baseUrl,
-        userId: session.userId,
-        kind: kind,
-        startIndex: startIndex,
-        limit: _itemPageSize,
-      );
-      final http.Response response = await _sendRetrying(
-        () => _client.get(uri, headers: <String, String>{
-          'Accept': 'application/json',
-          'Authorization': JellyfinAuthHeader.forToken(
-              session.deviceId, session.accessToken),
-        }),
-        kind: kind,
-      );
-      _checkStatus(response);
-
-      final JellyfinReply reply =
-          await readJellyfinAnswer(response.bodyBytes, JellyfinRead.itemPage);
-      final int? total = reply.total;
-      if (!reply.listed) {
-        // A valid but empty library, or a shape we don't recognize, stops here
-        // rather than being treated as an error. Unless it comes after part of
-        // the library, which the server's own total says is not all of it.
-        _failIfShort(startIndex, total);
-        break;
-      }
-
-      // Entries too broken to use (not an object, no id or name) are
-      // skipped by the Rust core and counted here.
-      skipped += reply.skipped;
-      for (final rust.JellyfinItem item in reply.items) {
-        if (listedIds.add(item.id)) items.add(itemDto(item));
-      }
-
-      final int received = reply.received;
-      if (received == 0) {
-        _failIfShort(startIndex, total);
-        break;
-      }
-      final int pageStart = startIndex;
-      startIndex += received;
-
-      // The library shrank since the previous page (a scan on the server
-      // removed items). Items removed ahead of this page moved everything
-      // after them up, so as many items as were removed crossed the page
-      // boundary unread. Step back over them: read again, an item is listed
-      // once, while left unread it would be gone from the catalog the walk
-      // replaces.
-      if (previousTotal != null && total != null && total < previousTotal) {
-        final int stepBack = pageStart - (previousTotal - total);
-        startIndex = stepBack < 0 ? 0 : stepBack;
-      }
-      previousTotal = total ?? previousTotal;
-
-      // Stop on the server's own total, or, when it gives none, on a short
-      // (final) page. With a total, a short page only means the server pages
-      // in smaller chunks than asked, and the total says what is left. (A
-      // server that returns a *full* page forever is caught by the page-count
-      // backstop at the top of the loop instead.)
-      if (total != null ? startIndex >= total : received < _itemPageSize) {
-        break;
-      }
-
-      await _pageDelay();
-    }
-
-    JellyfinSyncDiagnostics.skipped(
-      kind: kind,
-      skipped: skipped,
-      kept: items.length,
+    // Paged by the Rust core (native/linthra_core/src/jellyfin/listing.rs):
+    // which page to ask for next, a page that failed in passing asked for
+    // again after a backoff, the step back over items a shrinking library
+    // moved across a page boundary, the page cap, and a listing that stopped
+    // short of the server's own total failing rather than replacing the
+    // catalog with part of it. A single unusable item is skipped and counted,
+    // never thrown.
+    await LinthraBridgeLoader.ensureReady();
+    final rust.JellyfinListing listing = rust.JellyfinListing(
+      pageSize: _itemPageSize,
+      maxPages: _maxItemPages,
+      maxAttempts: _maxItemFetchAttempts,
+      backoffMs: _retryBackoff.inMilliseconds,
     );
-    return JellyfinItemListing(items: items, skippedCount: skipped);
-  }
-
-  /// Throws when a page came back with nothing after [startIndex] items were
-  /// read, while the server's [total] says there are more: returned, the part
-  /// read so far would replace the whole catalog, and the rest of the library
-  /// would be gone from it until a later sync. Thrown, the caller keeps the
-  /// catalog it has, as for a page that failed.
-  static void _failIfShort(int startIndex, int? total) {
-    if (startIndex > 0 && total != null && startIndex < total) {
-      throw JellyfinException.unsupportedResponse();
+    try {
+      final List<JellyfinItemDto> items = <JellyfinItemDto>[];
+      int skipped = 0;
+      int pages = 0;
+      rust.JellyfinListingStep step = listing.start();
+      while (true) {
+        switch (step.action) {
+          case rust.JellyfinListingAction.fetch:
+            if (step.attempt > 1) {
+              JellyfinSyncDiagnostics.retry(
+                kind: kind,
+                attempt: step.attempt,
+                maxAttempts: _maxItemFetchAttempts,
+              );
+            } else if (pages++ > 0) {
+              // A brief yield between pages, not before a page's retry.
+              await _pageDelay();
+            }
+            final int? wait = step.waitMs;
+            if (wait != null) {
+              await Future<void>.delayed(Duration(milliseconds: wait));
+            }
+            final Uri uri = JellyfinEndpoints.items(
+              session.baseUrl,
+              userId: session.userId,
+              kind: kind,
+              startIndex: step.start,
+              limit: step.limit,
+            );
+            final http.Response response;
+            try {
+              response = await _client.get(uri, headers: <String, String>{
+                'Accept': 'application/json',
+                'Authorization': JellyfinAuthHeader.forToken(
+                    session.deviceId, session.accessToken),
+              }).timeout(_timeout);
+            } on Exception {
+              // A timeout, a dropped connection: never the low-level text.
+              step = listing.transportFailed();
+              continue;
+            }
+            step = listing.answered(status: response.statusCode);
+            if (step.action != rust.JellyfinListingAction.read) continue;
+            final JellyfinReply reply = await readJellyfinAnswer(
+                response.bodyBytes, JellyfinRead.itemPage);
+            skipped += reply.skipped;
+            step = listing.pageRead(
+              listed: reply.listed,
+              received: reply.received,
+              total: reply.total,
+              ids: <String>[
+                for (final rust.JellyfinItem item in reply.items) item.id,
+              ],
+            );
+            for (int i = 0; i < reply.items.length; i++) {
+              if (step.keep[i]) items.add(itemDto(reply.items[i]));
+            }
+          case rust.JellyfinListingAction.read:
+            throw StateError('the listing asked to read without an answer');
+          case rust.JellyfinListingAction.fail:
+            throw jellyfinExceptionFor(step.problem!, step.problemStatus);
+          case rust.JellyfinListingAction.done:
+            if (step.capped) {
+              JellyfinSyncDiagnostics.capped(kind: kind, pages: step.pages);
+            }
+            JellyfinSyncDiagnostics.skipped(
+              kind: kind,
+              skipped: skipped,
+              kept: items.length,
+            );
+            return JellyfinItemListing(items: items, skippedCount: skipped);
+        }
+      }
+    } finally {
+      listing.dispose();
     }
   }
 
@@ -307,9 +291,8 @@ class HttpJellyfinClient implements JellyfinClient {
     final http.Response response = await _send(
       () => _client.get(uri, headers: _authHeaders(session)),
     );
-    // No lyrics on the server is a normal outcome, not an error.
-    if (response.statusCode == 404) return null;
-    _checkStatus(response);
+    // No lyrics on the server (a 404) is a normal outcome, not an error.
+    if (!_checkStatus(response, rust.JellyfinCall.lyrics)) return null;
     final List<rust.JellyfinLyricLine>? lines =
         (await readJellyfinAnswer(response.bodyBytes, JellyfinRead.lyrics))
             .lyrics;
@@ -610,69 +593,6 @@ class HttpJellyfinClient implements JellyfinClient {
     }
   }
 
-  /// Like [_send] but bounded-retries *transient* failures — a timeout, a
-  /// dropped connection, or a retryable server status (5xx / 408 / 429) — with
-  /// exponential backoff, for the idempotent paged reads [fetchItems] makes.
-  ///
-  /// Auth (401/403) and other client errors are returned unretried for
-  /// [_checkStatus] to map (retrying them is pointless and could lock an
-  /// account out). Non-idempotent writes deliberately keep using single-shot
-  /// [_send] so a retried POST can't double-apply. After the last attempt a
-  /// retryable status is returned as-is so [_checkStatus] still maps it to a
-  /// friendly error; a transient transport failure throws "not reachable".
-  Future<http.Response> _sendRetrying(
-    Future<http.Response> Function() request, {
-    required JellyfinItemKind kind,
-  }) async {
-    JellyfinException lastTransport = JellyfinException.notReachable();
-    for (int attempt = 1; attempt <= _maxItemFetchAttempts; attempt++) {
-      if (attempt > 1) {
-        JellyfinSyncDiagnostics.retry(
-          kind: kind,
-          attempt: attempt,
-          maxAttempts: _maxItemFetchAttempts,
-        );
-        await _backoff(attempt);
-      }
-      final http.Response response;
-      try {
-        response = await request().timeout(_timeout);
-      } on TimeoutException {
-        lastTransport = JellyfinException.notReachable();
-        continue;
-      } on http.ClientException {
-        lastTransport = JellyfinException.notReachable();
-        continue;
-      } on Exception {
-        lastTransport = JellyfinException.notReachable();
-        continue;
-      }
-      final bool canRetryAgain = attempt < _maxItemFetchAttempts;
-      if (canRetryAgain && _isRetryableStatus(response.statusCode)) {
-        continue;
-      }
-      return response;
-    }
-    throw lastTransport;
-  }
-
-  /// Whether an HTTP status is worth retrying: a server-side 5xx, a request
-  /// timeout (408), or a rate-limit (429). A 4xx like 401/403/404 is the
-  /// server's settled answer and is never retried.
-  static bool _isRetryableStatus(int code) =>
-      code >= 500 || code == 408 || code == 429;
-
-  /// Exponential backoff before a page retry: base, 2×, 4× … per attempt. A
-  /// `Duration.zero` base (tests) waits not at all, keeping the retry path fast
-  /// to cover.
-  Future<void> _backoff(int attempt) {
-    if (_retryBackoff == Duration.zero) return Future<void>.value();
-    // `attempt` is >= 2 here (attempt 1 never backs off), so the factor is
-    // 1, 2, 4, … for attempts 2, 3, 4 …
-    final int factor = 1 << (attempt - 2);
-    return Future<void>.delayed(_retryBackoff * factor);
-  }
-
   /// A brief yield between library pages (see [_pageGap]). Zero-cost when the
   /// gap is `Duration.zero` (tests).
   Future<void> _pageDelay() {
@@ -680,32 +600,22 @@ class HttpJellyfinClient implements JellyfinClient {
     return Future<void>.delayed(_pageGap);
   }
 
-  /// Maps an HTTP status to a [JellyfinException]. 2xx passes; everything else
-  /// throws before the body is parsed, so error handling never depends on
-  /// response content (and never echoes it).
-  void _checkStatus(http.Response response) {
-    final int code = response.statusCode;
-    if (code >= 200 && code < 300) {
-      return;
+  /// Maps an HTTP status to a [JellyfinException], as the Rust core judges
+  /// it (native/linthra_core/src/jellyfin/verdict.rs). 2xx passes; everything
+  /// else throws before the body is parsed, so error handling never depends
+  /// on response content (and never echoes it). Returns false for [call]'s
+  /// "nothing here" (a lyrics lookup's 404).
+  bool _checkStatus(
+    http.Response response, [
+    rust.JellyfinCall call = rust.JellyfinCall.plain,
+  ]) {
+    final rust.JellyfinVerdict verdict =
+        rust.judgeJellyfinStatus(call: call, status: response.statusCode);
+    final rust.JellyfinProblem? problem = verdict.problem;
+    if (problem != null) {
+      throw jellyfinExceptionFor(problem, verdict.problemStatus);
     }
-    if (code == 401 || code == 403) {
-      throw JellyfinException.unauthorized();
-    }
-    if (code >= 500) {
-      throw JellyfinException.serverError(code);
-    }
-    if (code == 408 || code == 429) {
-      // A request timeout or a rate-limit (often a Cloudflare/reverse-proxy
-      // 429) is *transient*, not a wrong address — surface it as a server error
-      // so the sync's calm "try again in a moment" path is taken rather than the
-      // misleading "doesn't look like a Jellyfin server". Matches the retryable
-      // set in `_isRetryableStatus`, so a persistent one that outlived its
-      // retries still reads honestly.
-      throw JellyfinException.serverError(code);
-    }
-    // Other 4xx (wrong path, Cloudflare 4xx, …) usually mean the address isn't
-    // really a Jellyfin API root.
-    throw JellyfinException.notJellyfin();
+    return verdict.read;
   }
 
   /// An answer that lists a whole set (favourites, playlists, a playlist's

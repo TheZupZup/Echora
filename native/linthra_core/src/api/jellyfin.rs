@@ -4,6 +4,8 @@
 
 use flutter_rust_bridge::frb;
 
+use crate::jellyfin::listing::{Listing, Step as ListingStep};
+use crate::jellyfin::verdict::{self, Problem};
 use crate::jellyfin::{request, response};
 
 /// What to read out of an answer, by the request it answers.
@@ -282,4 +284,222 @@ pub fn jellyfin_auth_header(
         || request::auth_header(&client, &version, &device_id, token.as_deref()),
         String::new,
     )
+}
+
+/// Why a Jellyfin answer can't be used (see `jellyfin::verdict::Problem`).
+pub enum JellyfinProblem {
+    Unauthorized,
+    NotJellyfin,
+    ServerError,
+    WebPage,
+    NotAudioStream,
+    StreamUnavailable,
+    UnsupportedResponse,
+    NotReachable,
+}
+
+/// The kind of call a status is for (see `jellyfin::verdict::Call`).
+pub enum JellyfinCall {
+    Plain,
+    Lyrics,
+    Browse,
+}
+
+/// What a status, or a stream probe, means: `problem` when the answer can't
+/// be used, with the status behind it when that was the reason; otherwise
+/// whether there is anything to read.
+pub struct JellyfinVerdict {
+    pub problem: Option<JellyfinProblem>,
+    pub problem_status: Option<u16>,
+    pub read: bool,
+}
+
+impl JellyfinVerdict {
+    fn of(result: Result<bool, verdict::Refusal>) -> Self {
+        match result {
+            Ok(read) => JellyfinVerdict {
+                problem: None,
+                problem_status: None,
+                read,
+            },
+            Err(r) => JellyfinVerdict {
+                problem: Some(r.problem.into()),
+                problem_status: r.status,
+                read: false,
+            },
+        }
+    }
+
+    /// The safe answer when judging panicked: an answer Linthra can't use.
+    fn unusable() -> Self {
+        JellyfinVerdict::of(Err(verdict::Refusal {
+            problem: Problem::UnsupportedResponse,
+            status: None,
+        }))
+    }
+}
+
+/// What `status` means for `call`.
+#[frb(sync)]
+pub fn judge_jellyfin_status(call: JellyfinCall, status: u16) -> JellyfinVerdict {
+    let call = match call {
+        JellyfinCall::Plain => verdict::Call::Plain,
+        JellyfinCall::Lyrics => verdict::Call::Lyrics,
+        JellyfinCall::Browse => verdict::Call::Browse,
+    };
+    crate::ffi::fail_safe(
+        || JellyfinVerdict::of(verdict::status(call, status)),
+        JellyfinVerdict::unusable,
+    )
+}
+
+/// Whether a stream probe's answer can be played.
+#[frb(sync)]
+pub fn judge_jellyfin_stream(status: u16, content_type: Option<String>) -> JellyfinVerdict {
+    crate::ffi::fail_safe(
+        || JellyfinVerdict::of(verdict::stream(status, content_type.as_deref()).map(|()| true)),
+        JellyfinVerdict::unusable,
+    )
+}
+
+/// What a listing asks for next (see `jellyfin::listing::Step`).
+pub enum JellyfinListingAction {
+    Fetch,
+    Read,
+    Fail,
+    Done,
+}
+
+pub struct JellyfinListingStep {
+    pub action: JellyfinListingAction,
+    pub start: u32,
+    pub limit: u32,
+    pub attempt: u32,
+    pub wait_ms: Option<u32>,
+    /// For `Fail`.
+    pub problem: Option<JellyfinProblem>,
+    pub problem_status: Option<u16>,
+    /// For `Done`.
+    pub capped: bool,
+    pub pages: u32,
+    /// For a page read: which of its usable items to keep.
+    pub keep: Vec<bool>,
+}
+
+/// An item listing in progress (see `jellyfin::listing`). A panic ends it
+/// as an answer Linthra can't use.
+#[frb(opaque)]
+pub struct JellyfinListing(Listing);
+
+impl JellyfinListing {
+    #[frb(sync)]
+    pub fn new(page_size: u32, max_pages: u32, max_attempts: u32, backoff_ms: u32) -> Self {
+        JellyfinListing(Listing::new(page_size, max_pages, max_attempts, backoff_ms))
+    }
+
+    #[frb(sync)]
+    pub fn start(&mut self) -> JellyfinListingStep {
+        let l = &mut self.0;
+        listing_step(
+            crate::ffi::fail_safe(|| l.start(), listing_failed),
+            Vec::new(),
+        )
+    }
+
+    #[frb(sync)]
+    pub fn transport_failed(&mut self) -> JellyfinListingStep {
+        let l = &mut self.0;
+        listing_step(
+            crate::ffi::fail_safe(|| l.transport_failed(), listing_failed),
+            Vec::new(),
+        )
+    }
+
+    #[frb(sync)]
+    pub fn answered(&mut self, status: u16) -> JellyfinListingStep {
+        let l = &mut self.0;
+        listing_step(
+            crate::ffi::fail_safe(|| l.answered(status), listing_failed),
+            Vec::new(),
+        )
+    }
+
+    #[frb(sync)]
+    pub fn page_read(
+        &mut self,
+        listed: bool,
+        received: u32,
+        total: Option<i64>,
+        ids: Vec<String>,
+    ) -> JellyfinListingStep {
+        let l = &mut self.0;
+        let (keep, step) = crate::ffi::fail_safe(
+            || l.page_read(listed, u64::from(received), total, &ids),
+            || (Vec::new(), listing_failed()),
+        );
+        listing_step(step, keep)
+    }
+}
+
+fn listing_failed() -> ListingStep {
+    ListingStep::Fail(verdict::Refusal {
+        problem: Problem::UnsupportedResponse,
+        status: None,
+    })
+}
+
+fn listing_step(step: ListingStep, keep: Vec<bool>) -> JellyfinListingStep {
+    let mut out = JellyfinListingStep {
+        action: JellyfinListingAction::Read,
+        start: 0,
+        limit: 0,
+        attempt: 0,
+        wait_ms: None,
+        problem: None,
+        problem_status: None,
+        capped: false,
+        pages: 0,
+        keep,
+    };
+    match step {
+        ListingStep::Fetch {
+            start,
+            limit,
+            attempt,
+            wait_ms,
+        } => {
+            out.action = JellyfinListingAction::Fetch;
+            out.start = u32::try_from(start).unwrap_or(u32::MAX);
+            out.limit = limit;
+            out.attempt = attempt;
+            out.wait_ms = wait_ms;
+        }
+        ListingStep::Read => {}
+        ListingStep::Fail(r) => {
+            out.action = JellyfinListingAction::Fail;
+            out.problem = Some(r.problem.into());
+            out.problem_status = r.status;
+        }
+        ListingStep::Done { capped, pages } => {
+            out.action = JellyfinListingAction::Done;
+            out.capped = capped;
+            out.pages = pages;
+        }
+    }
+    out
+}
+
+impl From<Problem> for JellyfinProblem {
+    fn from(problem: Problem) -> Self {
+        match problem {
+            Problem::Unauthorized => JellyfinProblem::Unauthorized,
+            Problem::NotJellyfin => JellyfinProblem::NotJellyfin,
+            Problem::ServerError => JellyfinProblem::ServerError,
+            Problem::WebPage => JellyfinProblem::WebPage,
+            Problem::NotAudioStream => JellyfinProblem::NotAudioStream,
+            Problem::StreamUnavailable => JellyfinProblem::StreamUnavailable,
+            Problem::UnsupportedResponse => JellyfinProblem::UnsupportedResponse,
+            Problem::NotReachable => JellyfinProblem::NotReachable,
+        }
+    }
 }

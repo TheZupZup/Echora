@@ -7,7 +7,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `empty`, `item`, `named`, `read`, `utf16`
+// These functions are ignored because they are not marked as `pub`: `empty`, `item`, `listing_failed`, `listing_step`, `named`, `of`, `read`, `unusable`, `utf16`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`
 
 /// Reads `body`, a Jellyfin server's answer, for `what`. A panic while
 /// reading gets the safe answer: not a Jellyfin answer, which Dart reports as
@@ -39,6 +40,44 @@ String jellyfinAuthHeader(
     LinthraBridge.instance.api.crateApiJellyfinJellyfinAuthHeader(
         client: client, version: version, deviceId: deviceId, token: token);
 
+/// What `status` means for `call`.
+JellyfinVerdict judgeJellyfinStatus(
+        {required JellyfinCall call, required int status}) =>
+    LinthraBridge.instance.api
+        .crateApiJellyfinJudgeJellyfinStatus(call: call, status: status);
+
+/// Whether a stream probe's answer can be played.
+JellyfinVerdict judgeJellyfinStream(
+        {required int status, String? contentType}) =>
+    LinthraBridge.instance.api.crateApiJellyfinJudgeJellyfinStream(
+        status: status, contentType: contentType);
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<JellyfinListing>>
+abstract class JellyfinListing implements RustOpaqueInterface {
+  JellyfinListingStep answered({required int status});
+
+  factory JellyfinListing(
+          {required int pageSize,
+          required int maxPages,
+          required int maxAttempts,
+          required int backoffMs}) =>
+      LinthraBridge.instance.api.crateApiJellyfinJellyfinListingNew(
+          pageSize: pageSize,
+          maxPages: maxPages,
+          maxAttempts: maxAttempts,
+          backoffMs: backoffMs);
+
+  JellyfinListingStep pageRead(
+      {required bool listed,
+      required int received,
+      PlatformInt64? total,
+      required List<String> ids});
+
+  JellyfinListingStep start();
+
+  JellyfinListingStep transportFailed();
+}
+
 class JellyfinAuth {
   final String accessToken;
   final String userId;
@@ -68,6 +107,14 @@ class JellyfinAuth {
           userId == other.userId &&
           userName == other.userName &&
           serverId == other.serverId;
+}
+
+/// The kind of call a status is for (see `jellyfin::verdict::Call`).
+enum JellyfinCall {
+  plain,
+  lyrics,
+  browse,
+  ;
 }
 
 class JellyfinItem {
@@ -137,6 +184,76 @@ class JellyfinItem {
           childCount == other.childCount &&
           hasPrimaryImage == other.hasPrimaryImage &&
           primaryImageTag == other.primaryImageTag;
+}
+
+/// What a listing asks for next (see `jellyfin::listing::Step`).
+enum JellyfinListingAction {
+  fetch,
+  read,
+  fail,
+  done,
+  ;
+}
+
+class JellyfinListingStep {
+  final JellyfinListingAction action;
+  final int start;
+  final int limit;
+  final int attempt;
+  final int? waitMs;
+
+  /// For `Fail`.
+  final JellyfinProblem? problem;
+  final int? problemStatus;
+
+  /// For `Done`.
+  final bool capped;
+  final int pages;
+
+  /// For a page read: which of its usable items to keep.
+  final List<bool> keep;
+
+  const JellyfinListingStep({
+    required this.action,
+    required this.start,
+    required this.limit,
+    required this.attempt,
+    this.waitMs,
+    this.problem,
+    this.problemStatus,
+    required this.capped,
+    required this.pages,
+    required this.keep,
+  });
+
+  @override
+  int get hashCode =>
+      action.hashCode ^
+      start.hashCode ^
+      limit.hashCode ^
+      attempt.hashCode ^
+      waitMs.hashCode ^
+      problem.hashCode ^
+      problemStatus.hashCode ^
+      capped.hashCode ^
+      pages.hashCode ^
+      keep.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinListingStep &&
+          runtimeType == other.runtimeType &&
+          action == other.action &&
+          start == other.start &&
+          limit == other.limit &&
+          attempt == other.attempt &&
+          waitMs == other.waitMs &&
+          problem == other.problem &&
+          problemStatus == other.problemStatus &&
+          capped == other.capped &&
+          pages == other.pages &&
+          keep == other.keep;
 }
 
 class JellyfinLyricLine {
@@ -224,6 +341,19 @@ class JellyfinPlaylistEntryRead {
           runtimeType == other.runtimeType &&
           itemId == other.itemId &&
           playlistItemId == other.playlistItemId;
+}
+
+/// Why a Jellyfin answer can't be used (see `jellyfin::verdict::Problem`).
+enum JellyfinProblem {
+  unauthorized,
+  notJellyfin,
+  serverError,
+  webPage,
+  notAudioStream,
+  streamUnavailable,
+  unsupportedResponse,
+  notReachable,
+  ;
 }
 
 /// What to read out of an answer, by the request it answers.
@@ -364,4 +494,31 @@ class JellyfinServerInfo {
           id == other.id &&
           productName == other.productName &&
           operatingSystem == other.operatingSystem;
+}
+
+/// What a status, or a stream probe, means: `problem` when the answer can't
+/// be used, with the status behind it when that was the reason; otherwise
+/// whether there is anything to read.
+class JellyfinVerdict {
+  final JellyfinProblem? problem;
+  final int? problemStatus;
+  final bool read;
+
+  const JellyfinVerdict({
+    this.problem,
+    this.problemStatus,
+    required this.read,
+  });
+
+  @override
+  int get hashCode => problem.hashCode ^ problemStatus.hashCode ^ read.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is JellyfinVerdict &&
+          runtimeType == other.runtimeType &&
+          problem == other.problem &&
+          problemStatus == other.problemStatus &&
+          read == other.read;
 }

@@ -101,15 +101,13 @@ class JellyfinFolderBrowserSource implements FolderBrowsableMusicSource {
       throw JellyfinException.notReachable();
     }
 
-    final int status = response.statusCode;
-    if (status == 401 || status == 403) {
-      throw JellyfinException.unauthorized();
-    }
-    if (status >= 500) {
-      throw JellyfinException.serverError(status);
-    }
-    if (status < 200 || status >= 300) {
-      throw JellyfinException.notJellyfin();
+    final rust.JellyfinVerdict verdict = rust.judgeJellyfinStatus(
+      call: rust.JellyfinCall.browse,
+      status: response.statusCode,
+    );
+    final rust.JellyfinProblem? problem = verdict.problem;
+    if (problem != null) {
+      throw jellyfinExceptionFor(problem, verdict.problemStatus);
     }
 
     return readJellyfinAnswer(response.bodyBytes, what);
