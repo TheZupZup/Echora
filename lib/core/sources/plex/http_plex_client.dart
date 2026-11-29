@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 import '../../models/lyrics.dart';
 import '../../native/api/plex.dart' as rust;
+import '../../native/linthra_bridge.dart';
 import 'plex_api.dart';
 import 'plex_client.dart';
 import 'plex_endpoints.dart';
@@ -18,10 +19,9 @@ import 'plex_reply.dart';
 /// the `Accept: application/json` header (Plex defaults to XML — see
 /// docs/servers/plex.md → Risks), the `X-Plex-Token` header, the [PlexClientIdentity]
 /// headers, and hands each body to the Rust core to read (`plex_reply.dart`).
-/// The token-bearing
-/// stream/art URLs are built elsewhere ([PlexEndpoints]); the API calls here
-/// keep the token in a header, so the URLs they build are token-free and safe to
-/// log.
+/// The token-bearing stream/art URLs are built elsewhere ([PlexEndpoints]);
+/// the API calls here keep the token in a header, so the URLs they build are
+/// token-free and safe to log.
 ///
 /// Large `MediaContainer` listings are read **off the UI isolate**: reading a
 /// big library page is the heaviest synchronous step in the whole flow, and
@@ -118,6 +118,7 @@ class HttpPlexClient implements PlexClient {
     // decides each next page (`MediaContainer.totalSize` is the authoritative
     // total; a step back when the section shrank between pages; an item read
     // again listed once), up to [_maxPages] pages.
+    await LinthraBridgeLoader.ensureReady();
     final rust.PlexListing listing =
         rust.PlexListing(pageSize: _pageSize, maxPages: _maxPages);
     rust.PlexListingStep step = listing.start();
