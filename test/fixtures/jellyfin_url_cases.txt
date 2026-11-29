@@ -1793,7 +1793,7 @@
 {"call":"audioStream","args":{"base":"http://localhost:8096","id":"[]","token":"a&b=c","user":"🎵","device":"%2"},"url":"http://localhost:8096/Audio/%5B%5D/stream?static=true&ApiKey=a%26b%3Dc&UserId=%F0%9F%8E%B5&DeviceId=%252"}
 {"call":"download","args":{"base":"http://localhost:8096","id":"[]","token":"a&b=c"},"url":"http://localhost:8096/Items/%5B%5D/Download?ApiKey=a%26b%3Dc"}
 {"call":"authHeader","args":{"device":"a1b2c3d4e5f60718293a4b5c6d7e8f90"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a1b2c3d4e5f60718293a4b5c6d7e8f90\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"a1b2c3d4e5f60718293a4b5c6d7e8f90","token":"a1b2c3d4e5f60718293a4b5c6d7e8f90"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a1b2c3d4e5f60718293a4b5c6d7e8f90\", Version=\"0.2.13\", Token=\"a1b2c3d4e5f60718293a4b5c6d7e8f90\""}
+{"call":"authHeader","args":{"device":"a1b2c3d4e5f60718293a4b5c6d7e8f90","token":"placeholder-token"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a1b2c3d4e5f60718293a4b5c6d7e8f90\", Version=\"0.2.13\", Token=\"placeholder-token\""}
 {"call":"authHeader","args":{"device":"id-1"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"id-1\", Version=\"0.2.13\""}
 {"call":"authHeader","args":{"device":"id-1","token":"{}"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"id-1\", Version=\"0.2.13\", Token=\"{}\""}
 {"call":"authHeader","args":{"device":"abc DEF"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"abc DEF\", Version=\"0.2.13\""}
@@ -1839,4 +1839,4 @@
 {"call":"authHeader","args":{"device":"tab\tx"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"tab\tx\", Version=\"0.2.13\""}
 {"call":"authHeader","args":{"device":"tab\tx","token":"!$&'()*,;="},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"tab\tx\", Version=\"0.2.13\", Token=\"!$&'()*,;=\""}
 {"call":"authHeader","args":{"device":"line\nbreak"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"line\nbreak\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"line\nbreak","token":"a1b2c3d4e5f60718293a4b5c6d7e8f90"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"line\nbreak\", Version=\"0.2.13\", Token=\"a1b2c3d4e5f60718293a4b5c6d7e8f90\""}
+{"call":"authHeader","args":{"device":"line\nbreak","token":"placeholder-token"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"line\nbreak\", Version=\"0.2.13\", Token=\"placeholder-token\""}
