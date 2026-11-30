@@ -101,7 +101,7 @@ Then read the diff. A pin change you did not expect is the finding, not noise.
 | What you changed | Also do |
 | --- | --- |
 | `.flutter-version` | Regenerate. Update the `commit` on the template's Flutter source to the one the new tag resolves to (`git ls-remote --tags https://github.com/flutter/flutter.git refs/tags/<version>`); the generated module records it too, and the check holds the two together |
-| `pubspec.lock` | Regenerate. Expect one archive plus one hosted-hash entry per moved package. A moved plugin with a native download (`sqlite3_flutter_libs`, `media_kit_libs_linux`) also moves a generated patch, which is the case worth reading closely |
+| `pubspec.lock` | Regenerate. Expect one archive plus one hosted-hash entry per moved package. A moved plugin with a native download (`media_kit_libs_linux`) also moves the input predeclared for it, which is the case worth reading closely |
 | `.rust-version` | Rename the template's `generated/modules/rustup-<version>.json` entry to the new version, then regenerate |
 | `native/linthra_core/Cargo.lock` | Regenerate. Expect one crate archive per moved crate in `cargo.json` |
 | A native module in the template | Regenerate, so the committed manifest matches the template. Verify the new SHA-256 yourself (`curl -L <url> \| sha256sum`) rather than trusting a bump |

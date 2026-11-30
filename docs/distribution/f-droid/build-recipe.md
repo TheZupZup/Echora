@@ -83,8 +83,8 @@ Linthra is a Flutter (Dart) application targeting Android.
 | Kotlin Gradle plugin | **2.4.21**, declared in `android/settings.gradle`. |
 | Android SDK | `compileSdk` and `targetSdk` are **37** (Android 17), set explicitly in `android/app/build.gradle` because the pinned Flutter still defaults both to 36; the build needs the `platforms;android-37` SDK package. `minSdk`, `versionCode` and `versionName` come from Flutter (`flutter.*`). |
 | Gradle wrapper committed? | **Partly.** `gradle-wrapper.properties` is committed; **`gradle-wrapper.jar` is _not_ committed.** F-Droid's build server can regenerate/restore the wrapper jar, but the recipe must account for this (e.g. `gradle` build type, or a prebuild that runs `flutter build` which provisions the wrapper). Worth re-checking before submission. |
-| Generated files committed? | **Yes for Drift.** `lib/data/database/linthra_database.g.dart` is committed. This means `build_runner` is **not** required during the F-Droid build (see §4). |
-| Native components | `sqlite3_flutter_libs` ships a native SQLite engine built from source, and `third_party/media3_decoder_flac` builds `libflacJNI.so` from the vendored libFLAC source (#674); no prebuilt closed blobs. |
+| Generated files committed? | **No code generator to run.** There is no `build_runner` step: the music catalog is SQLite in the Rust core (`native/linthra_core/src/catalog/`), with no generated database code. |
+| Native components | The Rust core compiles SQLite into `liblinthra_core.so` from the amalgamation `libsqlite3-sys` ships, and `third_party/media3_decoder_flac` builds `libflacJNI.so` from the vendored libFLAC source (#674); no prebuilt closed blobs. |
 
 **Build commands** (what the recipe effectively performs):
 
@@ -110,46 +110,29 @@ paths share one source of truth: the universal APK stays at the base
 `versionCode` from `pubspec.yaml`, and the per-ABI APKs match the
 `VercodeOperation` block in `metadata/io.github.thezupzup.linthra.yml`.
 
-Because the Drift output is committed, **no `dart run build_runner build`
-prebuild step is required** as long as the committed `*.g.dart` is in sync with
-the schema at the tagged commit (§4).
-
 ## 4. Reproducibility notes
 
-1. **Generated Drift files must be committed before release tags.** The
-   `*.g.dart` output (currently `lib/data/database/linthra_database.g.dart`)
-   must be regenerated and committed on the exact commit that gets tagged. If
-   the schema changes without regenerating, the committed file drifts out of
-   sync and the F-Droid build either fails to compile or builds stale code.
-   Use the `generate-drift.yml` workflow (or local `dart run build_runner build
-   --delete-conflicting-outputs`) and commit the result _before_ tagging.
-2. **`build_runner` should not be needed by F-Droid.** Because generated files
-   are committed, the recipe does not need a codegen prebuild. This is the
-   preferred posture — it removes a non-trivial, network-dependent prebuild
-   step from the reproducible build. If we ever stop committing generated
-   files, the recipe would need a `prebuild`/`build` step running
-   `build_runner`, which is more fragile; avoid that.
-3. **Lockfile policy.** `pubspec.lock` is currently **gitignored** (CI resolves
+1. **Lockfile policy.** `pubspec.lock` is currently **gitignored** (CI resolves
    dependencies fresh on each run). F-Droid reproducibility benefits from a
    committed lockfile so dependency versions are pinned at the tagged commit.
    **Recommendation:** before the first release tag, decide whether to commit
    `pubspec.lock` for releases. Committing it makes the dependency set
    deterministic for the F-Droid build; this is a policy change to make
    deliberately (it is out of scope for this documentation PR).
-4. **Dependency source review.** Every runtime dependency must be free software
+2. **Dependency source review.** Every runtime dependency must be free software
    and buildable from source on F-Droid's infrastructure — no Google Play
    Services, Firebase, or proprietary blobs. The per-package licenses and the
    native/bundled-component review are in
    [Dependency & license audit](../../audits/dependency-licenses.md): all direct deps
    are permissive (MIT/BSD-3-Clause). A mechanical **transitive** audit is still
    an open blocker (§6).
-5. **Toolchain pinning.** Reproducibility depends on the F-Droid build using the
+3. **Toolchain pinning.** Reproducibility depends on the F-Droid build using the
    same Flutter (3.47.5), Dart (3.13.x), JDK (17), and Gradle (9.3.1) versions the
    project builds with. The CI side of each pin lives in one file
    (`.flutter-version`, `.java-version`, `gradle-wrapper.properties`); keep any
    recipe-side pin in sync with those. A Flutter bump may also require
-   reformatting (`dart format`) and regenerating Drift output.
-6. **Native code built from source has no GNU build ID.** `libflacJNI.so` is
+   reformatting (`dart format`).
+4. **Native code built from source has no GNU build ID.** `libflacJNI.so` is
    compiled by the NDK on both sides, so the same source and NDK give the same
    code, but by default the linker also stamps a build ID hashed over the
    *unstripped* library. Its debug info records where the NDK is installed and
@@ -190,7 +173,6 @@ process (and the GitHub-Release flow) is in
    `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` for each
    release (e.g. `100030.txt` for `0.1.0-alpha.30+100030`). If GitHub Releases are
    also published, the `Changelog` metadata field (§2) can point there.
-5. Ensure committed generated files (§4.1) are current on the tagged commit.
 
 ## 6. Known blockers
 

@@ -117,7 +117,7 @@ Notes for the form:
 
 For verifying "no analytics / no ads" at submission time, the shipped runtime
 dependencies (from `pubspec.yaml`) are: `flutter_riverpod`, `go_router`, `path`,
-`drift`, `sqlite3_flutter_libs`, `path_provider`, `just_audio`, `audio_service`,
+`path_provider`, `just_audio`, `audio_service`,
 `file_picker`, `shared_preferences`, `http`, `crypto`, `permission_handler`,
 `flutter_secure_storage`, `cast`, `bonsoir`, `url_launcher`. **None** is an ads,
 analytics, telemetry, or crash-reporting SDK. Two are worth a one-line note for

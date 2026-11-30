@@ -70,44 +70,6 @@ set_target_properties(${BINARY_NAME}
 )
 
 
-# === Bundled SQLite, without a build-time download ===
-#
-# `sqlite3_flutter_libs` compiles the SQLite amalgamation into the app so the
-# Drift catalog runs on the same engine, with the same compile flags (FTS5,
-# math functions, session/preupdate hooks), that Android already uses. On Linux
-# its own CMake pulls that amalgamation from sqlite.org with FetchContent at
-# *configure* time.
-#
-# That download is harmless on a developer machine with a network, and it is a
-# problem everywhere else: a sandboxed CI runner, an air-gapped build, and —
-# the one that matters for where Linthra is going — flatpak-builder, which runs
-# the build with networking disabled. Flathub expects every source to be
-# declared in the manifest and fetched up front.
-#
-# LINTHRA_SQLITE3_SOURCE_DIR is the seam for that. Point it at an already
-# unpacked amalgamation (a directory containing `sqlite3.c`) and the fetch is
-# satisfied locally. It works through CMake's own
-# FETCHCONTENT_SOURCE_DIR_<NAME> hook, so the plugin is never patched or
-# vendored: leave the variable unset and the build is byte-for-byte the
-# upstream one. See docs/linux/desktop.md.
-set(LINTHRA_SQLITE3_SOURCE_DIR "$ENV{LINTHRA_SQLITE3_SOURCE_DIR}" CACHE PATH
-  "Directory holding an already-unpacked SQLite amalgamation (sqlite3.c). \
-Set this to build without fetching SQLite from sqlite.org.")
-if(LINTHRA_SQLITE3_SOURCE_DIR)
-  if(NOT EXISTS "${LINTHRA_SQLITE3_SOURCE_DIR}/sqlite3.c")
-    message(FATAL_ERROR
-      "LINTHRA_SQLITE3_SOURCE_DIR is set to '${LINTHRA_SQLITE3_SOURCE_DIR}' "
-      "but there is no sqlite3.c there. It must point at an unpacked SQLite "
-      "amalgamation.")
-  endif()
-  # FORCE: the plugin's FetchContent_Declare runs later in this same configure,
-  # and only a cache entry that is already set wins over it.
-  set(FETCHCONTENT_SOURCE_DIR_SQLITE3 "${LINTHRA_SQLITE3_SOURCE_DIR}"
-    CACHE PATH "SQLite source supplied by Linthra." FORCE)
-  message(STATUS
-    "Linthra: using pre-fetched SQLite from ${LINTHRA_SQLITE3_SOURCE_DIR}")
-endif()
-
 # media_kit_libs_linux otherwise downloads and compiles mimalloc while CMake is
 # building the app. Linthra does not need the optional allocator override, and
 # flatpak-builder is network-isolated, so disable it before generated plugin
