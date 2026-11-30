@@ -70,9 +70,11 @@ void main() {
       await controller.play();
       await controller.pause();
       await controller.seek(const Duration(seconds: 5));
+      await controller.stop();
 
       expect(local.playCount, 1);
       expect(local.pauseCount, 1);
+      expect(local.stopCount, 1);
       expect(local.seeks, const <Duration>[Duration(seconds: 5)]);
       // Nothing was sent to the (idle) cast service.
       expect(cast.playCount, 0);
@@ -183,6 +185,24 @@ void main() {
       // The local engine was never told to play/seek while casting.
       expect(local.playCount, localPlaysBefore);
       expect(local.seeks, isEmpty);
+    });
+
+    test('stop reaches the receiver, not the suspended local engine (#880)',
+        () async {
+      final controller = build();
+      addTearDown(controller.dispose);
+
+      cast.emit(_casting());
+      await _waitFor(controller,
+          (_) => controller.activeOutput == ActivePlaybackOutput.cast);
+
+      final int localStopsBefore = local.stopCount;
+      await controller.stop();
+
+      expect(cast.pauseCount, 1, reason: 'the receiver stops playing');
+      expect(local.stopCount, localStopsBefore,
+          reason: 'the local engine is parked, and stopping it clears the '
+              'queue the cast session still uses');
     });
 
     test('merged state follows the cast position/status, keeping the track',
