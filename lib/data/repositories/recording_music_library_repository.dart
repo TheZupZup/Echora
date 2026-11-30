@@ -107,7 +107,7 @@ class RecordingMusicLibraryRepository
   }
 
   /// Passes through when the wrapped repository can store stamps (the
-  /// production Drift one can), so an incremental local scan keeps working
+  /// production catalog one can), so an incremental local scan keeps working
   /// through this decorator.
   ///
   /// A wrapped repository that can read a source's slice but cannot store

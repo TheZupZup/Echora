@@ -68,12 +68,6 @@ project(runner LANGUAGES CXX)
 set(BINARY_NAME "{binary}")
 set(APPLICATION_ID "{app_id}")
 
-set(LINTHRA_SQLITE3_SOURCE_DIR "$ENV{{LINTHRA_SQLITE3_SOURCE_DIR}}" CACHE PATH "")
-if(LINTHRA_SQLITE3_SOURCE_DIR)
-  set(FETCHCONTENT_SOURCE_DIR_SQLITE3 "${{LINTHRA_SQLITE3_SOURCE_DIR}}"
-    CACHE PATH "" FORCE)
-endif()
-
 include(flutter/generated_plugins.cmake)
 
 if(TARGET flutter_secure_storage_linux_plugin AND
@@ -2463,34 +2457,6 @@ class WindowLifecycleChannelTest(CheckoutCase):
         )
         build_checkout(self.root, my_application=runner)
         self.assertEqual(checker.check(self.root), [])
-
-
-class OfflineBuildSeamTest(CheckoutCase):
-    def test_losing_the_sqlite_seam_is_caught(self) -> None:
-        # This is the check that matters for packaging: without the seam the
-        # build still succeeds anywhere with a network, so nothing else notices.
-        build_checkout(
-            self.root,
-            cmakelists='set(BINARY_NAME "exampleapp")\nset(APPLICATION_ID "io.example.app")\n',
-        )
-        problems = checker.check(self.root)
-        self.assertEqual(len(problems), 2)
-        self.assertIn("LINTHRA_SQLITE3_SOURCE_DIR", problems[0])
-
-    def test_a_seam_that_is_never_forwarded_is_caught(self) -> None:
-        # Declaring the variable and not wiring it to FetchContent would look
-        # right in a diff and do nothing.
-        build_checkout(
-            self.root,
-            cmakelists=(
-                'set(BINARY_NAME "exampleapp")\n'
-                'set(APPLICATION_ID "io.example.app")\n'
-                'set(LINTHRA_SQLITE3_SOURCE_DIR "" CACHE PATH "")\n'
-            ),
-        )
-        problems = checker.check(self.root)
-        self.assertEqual(len(problems), 2)
-        self.assertIn("never forwards it", problems[0])
 
 
 class SecureStorageWarningScopeTest(CheckoutCase):

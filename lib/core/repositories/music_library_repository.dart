@@ -9,9 +9,8 @@ import '../models/track.dart';
 /// the repository on demand. This is what makes Linthra work fully offline and
 /// keeps remote latency out of the render path.
 ///
-/// The concrete implementation (e.g. a `drift`-backed one) is added when the
-/// library feature lands; until then this contract lets the rest of the app be
-/// built and tested against fakes.
+/// The app's implementation is `CatalogMusicLibraryRepository`; the contract
+/// lets the rest of the app be built and tested against fakes.
 abstract interface class MusicLibraryRepository {
   Future<List<Track>> getAllTracks();
   Future<List<Album>> getAllAlbums();

@@ -72,8 +72,6 @@ what it is called:
   * the temporary Clang exception for flutter_secure_storage_linux stays
     PRIVATE to that plugin target, so the legacy bundled header builds without
     weakening -Werror for Linthra or any other plugin;
-  * the SQLite pre-fetch seam (LINTHRA_SQLITE3_SOURCE_DIR) is still there, so a
-    network-isolated build — flatpak-builder included — stays possible;
   * nothing under linux/ hardcodes an absolute host path, which would make the
     build depend on one machine's filesystem.
 
@@ -231,10 +229,6 @@ EXTERNAL_REFERENCE_PATTERN = re.compile(
 REQUIRED_CATEGORIES = ("AudioVideo", "Audio", "Player")
 
 DESKTOP_ENTRY_GROUP = "Desktop Entry"
-
-# The CMake variable linux/CMakeLists.txt uses to accept an already-unpacked
-# SQLite amalgamation instead of downloading one. See docs/linux/desktop.md.
-SQLITE_SOURCE_VARIABLE = "LINTHRA_SQLITE3_SOURCE_DIR"
 
 # The folder-picker channel (#438): one name on each side of the same wire,
 # plus the method the two agree on.
@@ -2193,20 +2187,7 @@ def check(root: Path) -> list[str]:
     if minimum_width <= 0 or minimum_height <= 0:
         problems.append("minimum window size must be positive")
 
-    # The offline-build seam. Losing it does not break any build that has a
-    # network, which is exactly why it needs a guard.
     cmakelists = _read(root, CMAKELISTS)
-    if SQLITE_SOURCE_VARIABLE not in cmakelists:
-        problems.append(
-            f"{CMAKELISTS} no longer honours {SQLITE_SOURCE_VARIABLE}, so the "
-            "Linux build cannot be made to skip the SQLite download "
-            "(see docs/linux/desktop.md)"
-        )
-    elif "FETCHCONTENT_SOURCE_DIR_SQLITE3" not in cmakelists:
-        problems.append(
-            f"{CMAKELISTS} sets {SQLITE_SOURCE_VARIABLE} but never forwards it "
-            "to FETCHCONTENT_SOURCE_DIR_SQLITE3, so it has no effect"
-        )
 
     # Clang 22 diagnoses the old json.hpp bundled by
     # flutter_secure_storage_linux 1.2.3. The exception must remain both unique

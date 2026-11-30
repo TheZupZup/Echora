@@ -120,8 +120,6 @@ published archive (§2).
 | `flutter_riverpod`       | `^2.6.1`     | (rrousselGit)       | MIT            | State management. |
 | `go_router`              | `^14.6.2`    | flutter.dev         | BSD-3-Clause   | Navigation/routing. |
 | `path`                   | `^1.9.0`     | dart.dev            | BSD-3-Clause   | Path parsing for the scanner. |
-| `drift`                  | `^2.18.0`    | simonbinder.eu      | MIT            | Typed SQLite query layer. |
-| `sqlite3_flutter_libs`   | `^0.5.20`    | simonbinder.eu      | MIT            | Bundles the native SQLite engine (see §5). |
 | `path_provider`          | `^2.1.4`     | flutter.dev         | BSD-3-Clause   | Locates the on-device DB file. |
 | `just_audio`             | 0.9.46 (vendored) | ryanheise.com  | MIT (+ ExoPlayer's Apache-2.0 notice) | Local audio playback engine. Vendored with a small Android patch for #674 (§5.3). Its `LICENSE` is MIT and carries the Apache-2.0 notice of the ExoPlayer it bundles, which is why pub.dev reports Apache-2.0. |
 | `audio_service`          | `^0.18.15`   | ryanheise.com       | MIT            | Background playback / media session. |
@@ -199,10 +197,8 @@ listed for completeness.
 | --------------- | ------------ | --------- | -------------- | ------- |
 | `flutter_lints` | `^5.0.0`     | flutter.dev | BSD-3-Clause | Lint rule set. |
 | `flutter_test`  | (SDK)        | flutter.dev | BSD-3-Clause | Test framework. |
-| `drift_dev`     | `^2.18.0`    | simonbinder.eu | MIT       | Drift code generation. |
-| `build_runner`  | `^2.4.13`    | dart.dev  | BSD-3-Clause   | Runs the code generators. |
 | `audio_service_platform_interface` | `^0.1.3` | ryanheise.com | MIT | Test-only: the Android media-session boundary test. Already in the graph under `audio_service`. |
-| `analyzer` | `^7.7.1` | dart.dev | BSD-3-Clause | Test-only: the desktop-neutrality guardrail parses `lib/` with it. Already in the graph under `drift_dev` and `build_runner`. |
+| `analyzer` | `^8.1.0` | dart.dev | BSD-3-Clause | Test-only: the desktop-neutrality guardrail parses `lib/` with it. |
 
 ## 5. Native / bundled components
 
@@ -228,7 +224,6 @@ media binary is shipped.
 | **GnuTLS** | runtime-provided (`org.gnome.Sdk//51`, 3.8.x) | **LGPL-2.1-or-later** | TLS backend for FFmpeg's `https://`. Chosen over OpenSSL specifically to avoid OpenSSL's historical GPL-linking caveats. |
 | **jinja / markupsafe** | `3.1.6` / `3.0.3` | **BSD-3-Clause** | libplacebo build-time shader-template generation. |
 | **glad** | `v2.0.8` | **MIT** (generator; emits public-domain/MIT loader code) | libplacebo GL/Vulkan loader generation. |
-| **SQLite amalgamation** | `3.52.0` | **Public domain** | Compiled from source via `sqlite3_flutter_libs`; hash-pinned by a committed patch. |
 | **mimalloc** | `v2.1.2` | **MIT** | **Disabled in Linthra's build** — see below. |
 
 **The `-Dgpl=false` caveat, checked rather than assumed.** mpv's own guidance is
@@ -352,9 +347,9 @@ The same applies to every other third-party notice in the tree.
 
 ### 5.4 Android native components
 
-- **SQLite** (via `sqlite3_flutter_libs`): the SQLite amalgamation is in the
-  **public domain** and is compiled from source as part of the build — not a
-  prebuilt closed binary. The Dart wrapper packages are MIT.
+- **SQLite**, built into the Rust core (§5.2): the amalgamation `libsqlite3-sys`
+  ships is in the **public domain** and is compiled from source as part of the
+  build, not a prebuilt closed binary.
 - **libFLAC 1.5.0** (via the vendored Media3 FLAC module, #674):
   **BSD-3-Clause**, compiled **from vendored source** with the NDK + CMake into
   `libflacJNI.so` for armeabi-v7a, arm64-v8a and x86_64. Decoder subset only,

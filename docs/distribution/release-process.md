@@ -406,27 +406,21 @@ the canonical source of truth for what the bump must contain.
    stable release leaves the attribute off. This is the version
    GNOME Software, KDE Discover and Flathub show for the installed app. Verify
    the whole set agrees with `python3 scripts/check_release_metadata_sync.py`.
-5. **Regenerate committed generated files** (Drift `*.g.dart`) so they match the
-   schema at the tagged commit — run the
-   [Generate Drift files workflow](../../README.md#generating-drift-files-in-ci) or
-   `dart run build_runner build --delete-conflicting-outputs` locally, and commit
-   the result. The committed output means the F-Droid build needs no `build_runner`
-   prebuild (see [F-Droid build recipe planning & reproducible-build notes §4](f-droid/build-recipe.md#4-reproducibility-notes)).
-6. **Open the version-bump PR and wait for CI green**
+5. **Open the version-bump PR and wait for CI green**
    (`flutter analyze`, `flutter test`, formatting) — this includes the
    version-drift test from step 2.
-7. **Confirm licensing** is still accurate if dependencies changed — re-run the
+6. **Confirm licensing** is still accurate if dependencies changed — re-run the
    [dependency & license audit](../audits/dependency-licenses.md).
-8. **Merge the version-bump PR.** Do **not** tag yet — see the warning box
+7. **Merge the version-bump PR.** Do **not** tag yet — see the warning box
    below.
-9. **Pull latest `main` locally** so the tag points at the merged bump:
+8. **Pull latest `main` locally** so the tag points at the merged bump:
 
    ```sh
    git checkout main
    git pull origin main
    ```
 
-10. **Run the release preflight script** — the same script the GitHub release
+9. **Run the release preflight script** — the same script the GitHub release
     workflow runs, so any mismatch fails locally with the same wording instead
     of wasting a tag:
 
@@ -445,7 +439,7 @@ the canonical source of truth for what the bump must contain.
     covers it) `AppInfo._devVersionName`. On any mismatch it prints the
     pushed tag, the expected `pubspec.yaml` version, the actual `pubspec.yaml`
     version, and the exact fix; nothing is tagged.
-11. **Create the annotated tag (§2)** — `vX.Y.Z(-suffix.N)` must equal the
+10. **Create the annotated tag (§2)** — `vX.Y.Z(-suffix.N)` must equal the
     `versionName` you set in `pubspec.yaml` (step 2). The tag build re-verifies
     the match (§4) and fails fast if they diverge.
 
@@ -454,11 +448,11 @@ the canonical source of truth for what the bump must contain.
     git push origin v0.1.0-alpha.31
     ```
 
-12. **Watch GitHub Actions.** The Android Release Build workflow runs
+11. **Watch GitHub Actions.** The Android Release Build workflow runs
     automatically on a `v*` tag push, re-verifies `pubspec.yaml` matches the
     tag (§4), builds the APK/AAB, and attaches them to a Release (pre-release
     for alpha/beta/rc; existing Release only for stable).
-13. **Install the APK and smoke-test** the build before announcing.
+12. **Install the APK and smoke-test** the build before announcing.
 
 > **Warnings (the "lost-tag" failure mode).**
 >
@@ -896,14 +890,13 @@ consume our signed artifacts:
 | Release APK/AAB build | **Manual** (`workflow_dispatch`) **and automatic on `v*` tags** (`android-release-build.yml`). |
 | GitHub Sponsor APK build | **Automatic with every release build** (`android-release-build.yml` ▸ `build-sponsor`, which calls `github-sponsor-apk.yml`). Same run, same commit, same signing decision as the canonical artifacts; attached to the Release by the same `attach-release` job. Needs the `LINTHRA_GITHUB_OAUTH_CLIENT_ID` repository variable. `github-sponsor-apk.yml` is still dispatchable on its own for development, and a manual run only produces a workflow artifact. See [SUPPORT.md](../SUPPORT.md#github-release-apk). |
 | Preparing the version-bump PR (pubspec, in-app mirror, Fastlane changelog, F-Droid `CurrentVersion`, AppStream `<release>`) | **Manual** (`workflow_dispatch`, `prepare-release-bump.yml`); opens a draft PR but never tags, builds, or publishes. The same edits are reproducible locally with `scripts/prepare_release_bump.py`. |
-| Verifying the tag matches `pubspec.yaml` (versionName/versionCode) | **Automatic** on a `v*` tag build (`scripts/release_preflight.sh`, encoding-checked against `tool/version_from_tag.dart`); fails fast on a mismatch and the workflow summary explicitly says "Version mismatch: release was not built." so it is not confused with an APK build failure. The same script is intended to be run locally before tagging (§3 step 10). Both manual and tag builds take the version from `pubspec.yaml`. |
+| Verifying the tag matches `pubspec.yaml` (versionName/versionCode) | **Automatic** on a `v*` tag build (`scripts/release_preflight.sh`, encoding-checked against `tool/version_from_tag.dart`); fails fast on a mismatch and the workflow summary explicitly says "Version mismatch: release was not built." so it is not confused with an APK build failure. The same script is intended to be run locally before tagging (§3 step 9). Both manual and tag builds take the version from `pubspec.yaml`. |
 | Verifying the shipped artifacts carry the Cast containment | **Automatic**: on every release build (`android-release-build.yml`, `github-sponsor-apk.yml`, `linux-desktop-build.yml` and `flatpak-build.yml`, before each artifact is uploaded) and again on the published assets during a stable publication (`publish-stable-release.yml`, which records every SHA-256 in the job summary). Local twin: `python3 scripts/verify_release_containment.py dist/*.apk dist/*.aab`. See [release-artifact-verification.md](release-artifact-verification.md). |
 | Attaching APK/AAB to a Release | **Automatic** on a `v*` tag build. Alpha/beta/rc tags attach (debug- or release-signed) to a **pre-release**; stable tags attach **release-signed** assets to an existing Release only. The `linthra-<tag>-github-sponsor.apk` rides along in the same upload when its build succeeded; a failed Sponsor build reddens the run and still lets the canonical assets attach, except on a rerun of a tag whose Release already carries a Sponsor APK, where the attach stops rather than refresh five assets around a sixth this run did not build (nothing is uploaded and nothing is deleted). |
 | Linux `.tar.gz` build + attach to a Release | **Automatic**, via `workflow_dispatch` (`linux-desktop-build.yml` `release_tag` input, job `package-linux-release`) — see §4a. `publish-stable-release.yml` dispatches it for every stable release; `android-release-build.yml`'s `attach-release` job dispatches it for a directly-pushed alpha/beta/rc tag. Not wired to `push: tags` or `release: published` — a `GITHUB_TOKEN`-authored tag push/Release doesn't reliably start either. |
 | Linux `.flatpak` bundle build + attach to a Release | **Automatic** for stable releases, via `workflow_dispatch` (`flatpak-build.yml` `release_tag` input, job `package-flatpak-release`) — see §4b. `publish-stable-release.yml` dispatches it and waits for it. A directly-pushed alpha/beta/rc tag does not get one automatically. |
 | Creating a GitHub **pre-release** (alpha/beta/rc) | **Automatic** on the tag build if no Release exists yet (placeholder notes; edit afterwards). |
 | Creating a stable GitHub Release | **Manual** (operator, §4); never auto-created. |
-| Drift code generation | **Manual only** (`generate-drift.yml`, `workflow_dispatch`). |
 | Creating a git tag | **Manual** (operator runs `git tag`, or creates a Release on a new tag). |
 | Writing production release notes | **Manual** (operator, §4). |
 | Publishing to a store / F-Droid | **Not done by this repo.** |
@@ -929,7 +922,6 @@ Release, writes production notes, signs a store build, or submits to F-Droid.
 | `flatpak-build.yml` · `build-flatpak` — build, install and launch the Flatpak | ✅ (packaging paths) | ✅ (packaging paths) | — | ✅ (`release_tag` set: checks out that exact tag and exports the `.flatpak`; empty: normal manual build) |
 | `flatpak-build.yml` · `package-flatpak-release` — verify the `.flatpak`, attach to Release | — | — | — | ✅ (only when `release_tag` is set and its Release exists) |
 | `prepare-release-bump.yml` — open the version-bump PR | — | — | — | ✅ |
-| `generate-drift.yml` — regenerate `*.g.dart` | — | — | — | ✅ |
 
 `android-release-build.yml`'s `attach-release` job and `publish-stable-release.yml`
 are the two places that dispatch `linux-desktop-build.yml` with `release_tag`
@@ -950,7 +942,7 @@ checks (`test/core/app_info_version_test.dart`); the cross-file F-Droid
 invariants — monotonic `versionCode`, per-ABI `base*10 + rank`, stable release
 asset names, tracked `pubspec.lock` (`test/tooling/fdroid_release_guardrails_test.dart`);
 and the tag↔`pubspec.yaml` preflight (`scripts/release_preflight.sh`, run on a
-`v*` tag and locally before tagging — §3 step 10, §4).
+`v*` tag and locally before tagging — §3 step 9, §4).
 
 - **Lockfile drift** — `flutter pub get --enforce-lockfile` (CI `flutter` job;
   also in `scripts/verify_android.sh` and `android-debug-apk.yml`). Fails if a

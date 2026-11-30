@@ -351,16 +351,6 @@ CI pins the Ruff version for the same reason it pins Flutter: a new release can
 add rules or change formatter output, and that should land as its own reviewable
 bump rather than turning an unrelated PR red.
 
-### Generating Drift files in CI
-
-Drift/SQLite persistence relies on `build_runner` code generation, which can be
-unreliable to run locally. The **Generate Drift files** workflow
-(`.github/workflows/generate-drift.yml`) runs that generation in CI and commits
-the result back to the chosen branch. It is **manual only**
-(`workflow_dispatch`). Run it on your **PR branch** (not `main`): Actions →
-**Generate Drift files** → **Run workflow** → choose the branch, then let the bot
-push the generated commit before normal CI runs.
-
 ## Android identity & permissions
 
 The app ships with a stable application ID **`io.github.thezupzup.linthra`** (also

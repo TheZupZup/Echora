@@ -62,12 +62,12 @@ pinned and matches CI (`.github/workflows/ci.yml`, `android-debug-apk.yml`).
 | **Flutter version required?** | **Flutter 3.47.5**, `stable` channel — pinned in [`.flutter-version`](../../../.flutter-version), which the CI workflows and `scripts/setup_flutter.sh` both read. |
 | **Dart SDK?** | `>=3.6.0 <4.0.0` (`pubspec.yaml`); satisfied by Flutter 3.47.5 (Dart 3.13.4). |
 | **JDK / Gradle?** | JDK 17 (Temurin in CI, pinned in [`.java-version`](../../../.java-version)), Gradle 9.3.1, Android Gradle Plugin 9.1.1, Kotlin 2.4.21. |
-| **Android SDK required?** | **Yes.** A standard Android SDK (`platform-tools`, `platforms;android-37`, `build-tools;36.0.0`) plus the NDK + CMake are needed to compile the native components (SQLite and the libFLAC fallback decoder, below). `compileSdk`/`targetSdk` are set to 37 (Android 17) in `android/app/build.gradle`, since Flutter 3.47.5 still defaults to 36; `minSdk` 24 comes from Flutter. An SDK without `android-37` no longer configures the build. |
+| **Android SDK required?** | **Yes.** A standard Android SDK (`platform-tools`, `platforms;android-37`, `build-tools;36.0.0`) plus the NDK + CMake are needed to compile the native components (the Rust core, with SQLite built in, and the libFLAC fallback decoder, below). `compileSdk`/`targetSdk` are set to 37 (Android 17) in `android/app/build.gradle`, since Flutter 3.47.5 still defaults to 36; `minSdk` 24 comes from Flutter. An SDK without `android-37` no longer configures the build. |
 | **Signing keys required to build?** | **No.** A from-source build needs no signing material; F-Droid signs its own builds. Linthra's release signing is optional and supplied at build time via env vars / `android/key.properties`, falling back to the debug key when absent (see [release-signing.md](../release-signing.md)). No keystore or secret is committed. |
 | **Build commands** | `flutter pub get` then `flutter build apk --release` (or `--debug`; split-per-ABI is fine — appbundle is for Play, not F-Droid). |
-| **Generated files: committed or generated?** | **Committed.** The Drift output `lib/data/database/linthra_database.g.dart` is committed, so **no `build_runner`/codegen prebuild step is required** for the F-Droid build. It must be kept in sync with the schema on the tagged commit (regenerate with the `generate-drift.yml` workflow or `dart run build_runner build`). |
+| **Generated files: committed or generated?** | **No code generator to run.** There is no `build_runner` step: the music catalog is SQLite in the Rust core, with no generated database code. |
 | **How version tags work** | A `v*` git tag is the source of truth; `tool/version_from_tag.dart` derives `versionName`/`versionCode` for GitHub-Release builds. F-Droid builds from source and runs a plain `flutter build`, which takes the version from `pubspec.yaml` — see §6 for the reconciliation caveat. |
-| **Native components** | SQLite, via `sqlite3_flutter_libs` — compiled **from source** (the SQLite amalgamation is public domain) using the NDK + CMake; and `libflacJNI.so`, Media3's FLAC decoder built from the vendored `third_party/libflac` (BSD-3-Clause) and `third_party/media3_decoder_flac` (Apache-2.0) sources with the same NDK + CMake (#674). No prebuilt closed blob. The playback engine is AndroidX Media3 (Apache-2.0 Maven AAR), not GMS. |
+| **Native components** | The Rust core (see [rust.md](rust.md)), which compiles SQLite **from source** (the amalgamation `libsqlite3-sys` ships, public domain); and `libflacJNI.so`, Media3's FLAC decoder built from the vendored `third_party/libflac` (BSD-3-Clause) and `third_party/media3_decoder_flac` (Apache-2.0) sources with the same NDK + CMake (#674). No prebuilt closed blob. The playback engine is AndroidX Media3 (Apache-2.0 Maven AAR), not GMS. |
 | **F-Droid build-server constraint** | All dependencies must be free software and buildable from source (no proprietary SDKs, no Google/Firebase binaries, no prebuilt closed blobs). The dependency/license audit confirms this for the full resolved tree — see §4. |
 
 **Repository & build hygiene** (audited for this pass):
@@ -95,8 +95,6 @@ accepted on F-Droid:
 | `flutter_riverpod`       | State management                         | MIT | OK |
 | `go_router`              | Navigation                               | BSD-3-Clause | OK |
 | `path`                   | Cross-platform path parsing              | BSD-3-Clause | OK |
-| `drift`                  | Typed SQLite query layer                 | MIT | OK (codegen) |
-| `sqlite3_flutter_libs`   | Native SQLite engine                     | MIT | OK (native build; SQLite is public domain) |
 | `path_provider`          | Locates on-device DB file                | BSD-3-Clause | OK |
 | `just_audio`             | Local audio playback engine              | MIT | OK |
 | `audio_service`          | Background playback / media session      | MIT | OK |
@@ -109,8 +107,8 @@ accepted on F-Droid:
 | `bonsoir`                | mDNS discovery used by `cast`            | MIT | OK — Android side is AOSP `NsdManager`, not GMS; pinned to 5.x for Dart 3.6 |
 | `url_launcher`           | Opens the browser for "Report a bug" → "Open GitHub issue" | BSD-3-Clause | OK — official Flutter plugin; AOSP `ACTION_VIEW` intent, no GMS; fired only on an explicit user tap. See [audit §7 (Reporting a bug)](../../audits/dependency-licenses.md#reporting-a-bug-browser-hand-off-no-auto-send) |
 
-Dev-only dependencies (`flutter_lints`, `flutter_test`, `drift_dev`,
-`build_runner`) are not shipped in the APK.
+Dev-only dependencies (`flutter_lints`, `flutter_test`, `analyzer`) are not
+shipped in the APK.
 
 The full per-package license breakdown, the native/bundled-component review, and
 the methodology live in [docs/audits/dependency-licenses.md](../../audits/dependency-licenses.md).
@@ -132,8 +130,8 @@ source. Full results and methodology in
 
 **Action items:**
 - Verify each plugin builds cleanly on the F-Droid build server (some Flutter
-  plugins need specific recipe tweaks); confirm the NDK/CMake native build of
-  `sqlite3_flutter_libs` works there.
+  plugins need specific recipe tweaks); confirm the NDK native builds (the Rust
+  core and `libflacJNI.so`) work there.
 - Decide the `pubspec.lock` policy (still git-ignored) so the audited set is
   pinned at the tagged commit (see [build-recipe §4](build-recipe.md#4-reproducibility-notes)).
 
@@ -289,8 +287,8 @@ What each one shows, plus the privacy review and the still-optional extras, is i
    built by `android-release-build.yml`. This preparation pass could only
    validate the **metadata YAML** (no Flutter/Android SDK / fdroidserver in the
    environment). Before submitting, re-confirm a clean from-source
-   `flutter build apk --release` (incl. the NDK/CMake native build of
-   `sqlite3_flutter_libs`) on an SDK-equipped machine, and run `fdroid lint` +
+   `flutter build apk --release` (incl. the NDK native builds of the Rust core
+   and `libflacJNI.so`) on an SDK-equipped machine, and run `fdroid lint` +
    `fdroid build -l` in an fdroiddata checkout (commands in
    [docs/distribution/f-droid/submission.md §7](submission.md)).
 2. **Toolchain provisioning in the recipe** must be matched to fdroiddata's
@@ -326,8 +324,7 @@ What each one shows, plus the privacy review and the still-optional extras, is i
 - **Fastlane description refreshed** to match the current alpha, with the
   "unofficial / not affiliated" framing (§7).
 - Full transitive dependency/license audit complete (§4 — 160 lockfile entries,
-  all AGPL-compatible, no GMS); Drift generated files committed so no codegen prebuild is
-  needed; full permission set documented (§5).
+  all AGPL-compatible, no GMS); no codegen prebuild is needed; full permission set documented (§5).
 
 ## 9. Submission checklist (suggested order)
 

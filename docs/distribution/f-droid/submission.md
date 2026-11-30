@@ -102,11 +102,9 @@ What makes it a good fit for building from source:
   secret is committed.
 - The toolchain is pinned: Flutter `3.47.5` (stable), Dart `3.13.x`, JDK 17,
   Gradle 9.3.1 — CI reads the same `.flutter-version` and `.java-version` files.
-- No codegen step: the Drift output
-  `lib/data/database/linthra_database.g.dart` is committed, so there's no
-  `build_runner` to run.
-- One native component, SQLite via `sqlite3_flutter_libs`, built from source
-  (public domain). No prebuilt closed blobs, and no Google Play Services or
+- No codegen step: there's no `build_runner` to run.
+- Native code is built from source: the Rust core (SQLite compiled in, public
+  domain) and `libflacJNI.so`. No prebuilt closed blobs, and no Google Play Services or
   Firebase anywhere in the resolved tree (160 lockfile entries, all audited).
 - No GitHub Actions secrets or Play signing are involved in the from-source
   build.
@@ -119,8 +117,8 @@ A few things still need checking against fdroiddata before submitting:
    (3.47.5) in `prebuild`. No Flutter submodule is added upstream and no SDK is
    cloned by hand. Flutter's engine artifacts are fetched at the pinned version,
    which is normal for Flutter on F-Droid and stays pinned and reproducible.
-2. Native toolchain. The only native component is SQLite (`sqlite3_flutter_libs`,
-   built from source). If `fdroid build -l` reports a missing NDK/CMake, pin the
+2. Native toolchain. The native components (the Rust core and `libflacJNI.so`)
+   are built from source. If `fdroid build -l` reports a missing NDK/CMake, pin the
    build server's NDK with an `ndk:` field and/or install CMake in `prebuild`
    (`sudo sdkmanager 'cmake;<version>'`), as some Flutter recipes do.
 3. The output path. F-Droid now builds **per-ABI APKs** (armeabi-v7a / arm64-v8a

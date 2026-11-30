@@ -124,27 +124,11 @@ still the Android twin.
 
 ### Building without a network
 
-`sqlite3_flutter_libs` compiles SQLite into the app so the Drift catalog runs on
-the same engine and the same compile flags Android uses. On Linux its CMake
-downloads the SQLite amalgamation from `sqlite.org` while *configuring* the
-build. That is fine on a normal machine and impossible in a sandboxed or
-air-gapped build — including `flatpak-builder`, which builds with networking
-disabled.
-
-`linux/CMakeLists.txt` therefore honours `LINTHRA_SQLITE3_SOURCE_DIR`: point it
-at an already-unpacked amalgamation (a directory containing `sqlite3.c`) and
-nothing is downloaded.
-
-```bash
-LINTHRA_SQLITE3_SOURCE_DIR=/path/to/sqlite-autoconf-XXXXXXX \
-  flutter build linux --release
-```
-
-It works through CMake's own `FETCHCONTENT_SOURCE_DIR_<NAME>` hook, so the
-plugin is neither patched nor vendored — leave the variable unset and the build
-is byte-for-byte the upstream one. `scripts/check_linux_runner.py` fails if the
-seam is ever removed, because losing it breaks nothing on a machine with a
-network and would only surface at packaging time.
+Nothing in the Linux build downloads at configure time. The music catalog's
+SQLite is compiled into the Rust core from the amalgamation `libsqlite3-sys`
+ships, so it comes with the crate sources (`flatpak/generated/sources/cargo.json`
+for the Flatpak), and `media_kit_libs_linux`'s optional mimalloc download is
+switched off in `linux/CMakeLists.txt`.
 
 ## Secure storage
 
