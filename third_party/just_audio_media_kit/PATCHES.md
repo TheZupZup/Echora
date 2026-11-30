@@ -32,7 +32,7 @@ this package resolves deterministically.
 
 ## The patch
 
-Five additions, in two files, no deletions.
+Six additions, in two files, no deletions.
 
 **1. `mpvProperties` — extra libmpv options at player creation.**
 
@@ -81,6 +81,17 @@ Five additions, in two files, no deletions.
   listener prints the line through it. The listener and its format are
   otherwise unchanged.
 
+**6. A load settled by a report that landed during `open`.**
+
+- `lib/mediakit_player.dart` adds `_settleAfterOpen`, called by `load` right
+  after `open` returns, which completes the pending load from the player's
+  state when it is ready already (`MediaKitPlayer.readyAfterOpen`: not
+  buffering, a duration, and for a clipped source a buffer past its start),
+  or fails it as an unrecognized format (`MediaKitPlayer.failsAfterOpen`).
+- `_failPendingLoad` no longer drops `Failed to recognize file format.` while
+  `open` is running: it records it (`_formatErrorDuringOpen`) when the file
+  that failed started after `open`'s stop, for `_settleAfterOpen` to apply.
+
 Nothing else changes: no new dependency, no new I/O, no new process or library
 loading, and no call into libmpv that upstream does not already make. With the
 map left empty and neither the registry nor the signal read, the generated
@@ -128,6 +139,17 @@ recovery. Failing the load hands Linthra a normal engine load failure, which it
 already classifies (a missing or unreadable on-device file, a stream that
 couldn't start, a format it can't play) and recovers from. The fixed messages
 are what keep that classification from ever reading a URL.
+
+**A report that landed during `open`.** The listeners only settle a load
+once its `open` has returned, since before that a report can still be about
+the source being replaced. But for a small local file libmpv can be ready, or
+fail to recognize it, before `open` returns, and that report is the only one
+(media_kit's streams are `distinct`), so the load never settled: playback sat
+on "Loading" until Linthra's 30 second open timeout called a perfectly good
+file unreadable, and the Linux audio smoke hung on it in CI. The player's state
+still says how the load went once `open` returns: its stop reset the duration
+and `buffering`, so a duration there is this load's file loaded, and a file
+that started after the stop and failed is this load's failure.
 
 **Redacted log lines.** Upstream prints every libmpv log line at the
 configured level (`error` by default) to stdout, and libmpv names the source in
