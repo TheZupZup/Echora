@@ -227,8 +227,12 @@ class ActivePlaybackController implements PlaybackController {
   Future<void> seek(Duration position) =>
       _casting ? _cast.seek(position) : _local.seek(position);
 
+  /// Stop goes where the other transport commands go. The local engine is
+  /// suspended while casting, so stopping it left the receiver playing (#880).
+  /// The receiver has no stop of its own to send; pausing it is what Stop
+  /// means there, and the queue stays as it is for the session that goes on.
   @override
-  Future<void> stop() => _local.stop();
+  Future<void> stop() => _casting ? _cast.pause() : _local.stop();
 
   // Volume is this *device's* level, so it always goes to the local engine —
   // even while casting, where it is retained and applied again when the engine
