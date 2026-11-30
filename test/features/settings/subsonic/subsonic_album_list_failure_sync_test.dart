@@ -11,8 +11,7 @@
 // resume tries again.
 //
 // Drives the real controller and HttpSubsonicClient against a synthetic
-// Navidrome, over the production Recording(Drift) repository stack.
-import 'package:drift/native.dart';
+// Navidrome, over the production Recording(catalog) repository stack.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
@@ -23,8 +22,8 @@ import 'package:linthra/core/repositories/catalog_track_counter.dart';
 import 'package:linthra/core/repositories/music_library_repository.dart';
 import 'package:linthra/core/repositories/reconciling_catalog_writer.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_account_fingerprint.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:linthra/data/repositories/in_memory_library_added_store.dart';
 import 'package:linthra/data/repositories/in_memory_remote_catalog_owner_store.dart';
 import 'package:linthra/data/repositories/in_memory_subsonic_auto_sync_store.dart';
@@ -122,14 +121,14 @@ class _SpyRepository
 class _App {
   _App(
     this.server, {
-    LinthraDatabase? db,
+    CatalogDatabase? db,
     InMemorySubsonicSyncPendingStore? pending,
     InMemoryRemoteCatalogOwnerStore? owners,
   })  : db = db ?? _openDatabase(),
         pending = pending ?? InMemorySubsonicSyncPendingStore(),
         owners = owners ?? InMemoryRemoteCatalogOwnerStore() {
     repository = _SpyRepository(RecordingMusicLibraryRepository(
-      delegate: DriftMusicLibraryRepository(this.db),
+      delegate: CatalogMusicLibraryRepository(this.db),
       addedStore: InMemoryLibraryAddedStore(),
     ));
     container = ProviderContainer(overrides: <Override>[
@@ -150,7 +149,7 @@ class _App {
   }
 
   final SyntheticNavidrome server;
-  final LinthraDatabase db;
+  final CatalogDatabase db;
   final InMemorySubsonicSyncPendingStore pending;
   final InMemoryRemoteCatalogOwnerStore owners;
   late final _SpyRepository repository;
@@ -179,9 +178,8 @@ class _App {
 }
 
 /// A fresh in-memory catalog, closed when the test ends.
-LinthraDatabase _openDatabase() {
-  final LinthraDatabase db =
-      LinthraDatabase.forTesting(NativeDatabase.memory());
+CatalogDatabase _openDatabase() {
+  final CatalogDatabase db = CatalogDatabase.memory();
   addTearDown(db.close);
   return db;
 }

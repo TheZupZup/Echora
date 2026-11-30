@@ -19,7 +19,7 @@ Linthra is a layered Flutter app. Four directories, one rule:
 lib/
   app/        wiring: router, theme, design tokens
   core/       the domain layer — framework-free. models, interfaces, source impls
-  data/       concrete storage: the Drift database, repository implementations
+  data/       concrete storage: the SQLite catalog, repository implementations
   features/   one folder per screen (library, player, settings, …)
   shared/     a few reusable widgets
 ```
@@ -187,7 +187,7 @@ providers.
 
 **The sync seam:** a source's job is to fetch tracks and hand them to
 `MusicLibraryRepository.upsertCatalog(...)`, which writes them into the local
-SQLite cache (`lib/data/database/`, Drift). The library/sync controllers in
+SQLite cache (`lib/data/database/`, kept by the Rust core). The library/sync controllers in
 `features/` drive that. The UI then reads the catalog, never the server. More:
 [Music providers](../servers/overview.md), [jellyfin.md](../servers/jellyfin.md),
 [streaming.md](../features/streaming.md).

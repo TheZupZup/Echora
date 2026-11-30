@@ -2,13 +2,12 @@
 // sync held the whole library until the last of ~8,000 requests and lost all
 // of it on any interruption. These tests drive the real controller, the real
 // HttpSubsonicClient (against a synthetic Navidrome) and the production
-// Recording(Drift) repository stack, and pin down the reconciling behaviour:
+// Recording(catalog) repository stack, and pin down the reconciling behaviour:
 // batches are saved as they arrive, stale rows are pruned only after a provably
 // complete walk, and an unfinished sync is resumed on the next launch/resume.
 
 import 'dart:async';
 
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/app_diagnostics.dart';
@@ -20,8 +19,8 @@ import 'package:linthra/core/repositories/catalog_track_counter.dart';
 import 'package:linthra/core/repositories/music_library_repository.dart';
 import 'package:linthra/core/repositories/reconciling_catalog_writer.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_account_fingerprint.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:linthra/data/repositories/in_memory_library_added_store.dart';
 import 'package:linthra/data/repositories/in_memory_remote_catalog_owner_store.dart';
 import 'package:linthra/data/repositories/in_memory_subsonic_auto_sync_store.dart';
@@ -149,7 +148,7 @@ class _FlakyOwners extends InMemoryRemoteCatalogOwnerStore {
 class _App {
   _App(
     this.server, {
-    LinthraDatabase? db,
+    CatalogDatabase? db,
     InMemorySubsonicSyncPendingStore? pending,
     InMemorySubsonicAutoSyncStore? autoSync,
     InMemoryRemoteCatalogOwnerStore? owners,
@@ -163,7 +162,7 @@ class _App {
         autoSync =
             autoSync ?? InMemorySubsonicAutoSyncStore(_account('alice')) {
     repository = _SpyRepository(RecordingMusicLibraryRepository(
-      delegate: DriftMusicLibraryRepository(this.db),
+      delegate: CatalogMusicLibraryRepository(this.db),
       addedStore: InMemoryLibraryAddedStore(),
     ));
     container = ProviderContainer(overrides: <Override>[
@@ -185,7 +184,7 @@ class _App {
   }
 
   final SyntheticNavidrome server;
-  final LinthraDatabase db;
+  final CatalogDatabase db;
   final InMemorySubsonicSyncPendingStore pending;
   final InMemorySubsonicAutoSyncStore autoSync;
   final InMemoryRemoteCatalogOwnerStore owners;
@@ -252,9 +251,8 @@ void _expectSameSet(Set<String> actual, Set<String> expected) {
 }
 
 /// A fresh in-memory catalog, closed when the test ends.
-LinthraDatabase _openDatabase() {
-  final LinthraDatabase db =
-      LinthraDatabase.forTesting(NativeDatabase.memory());
+CatalogDatabase _openDatabase() {
+  final CatalogDatabase db = CatalogDatabase.memory();
   addTearDown(db.close);
   return db;
 }
@@ -562,10 +560,14 @@ void main() {
       final int aliceWrites = app.repository.upserts.length;
       expect(aliceWrites, greaterThan(0));
 
-      // Bob's first sign-in asks for an auto-sync while alice's still runs.
+      // Bob's first sign-in asks for an auto-sync. It clears alice's rows
+      // from the catalog first, so whether it lands while alice's walk still
+      // runs (and is queued behind it) or just after depends on when the
+      // catalog answers: wait for whichever sync is bob's to finish.
       await app.signIn('bob');
       server.releaseStall();
       await running;
+      await app.settled();
 
       // Nothing of alice's was written after the switch...
       final Iterable<Track> laterWrites =

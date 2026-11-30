@@ -10,14 +10,13 @@
 // sweep keeps the covers those rows still point at.
 //
 // Staged on a real disk with the production walk, stat reader, tag reader and
-// artwork cache (all in the Rust core) and the real Drift catalog. The unplug
+// artwork cache (all in the Rust core) and the real SQLite catalog. The unplug
 // is the drive's folder renamed away the moment the walk has answered, so
 // every read after it meets a drive that is really gone.
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/track.dart';
@@ -28,7 +27,8 @@ import 'package:linthra/core/sources/local/filesystem_local_metadata_reader.dart
 import 'package:linthra/core/sources/local/local_scan_diagnostics.dart';
 import 'package:linthra/core/sources/local/native_audio_file_scanner.dart';
 import 'package:linthra/core/sources/local/native_file_reads.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
 import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/data/repositories/in_memory_selected_music_folder_repository.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
@@ -128,9 +128,9 @@ void main() {
           InMemorySelectedMusicFolderRepository(
               initialFolders: <String>[music]),
         ),
-        linthraDatabaseExecutorProvider
-            .overrideWithValue(NativeDatabase.memory()),
-        driftMusicLibraryRepositoryOverride,
+        catalogDatabaseFactoryProvider
+            .overrideWithValue(CatalogDatabase.memory),
+        catalogMusicLibraryRepositoryOverride,
         audioFileScannerProvider.overrideWithValue(drive),
         localMetadataReaderProvider.overrideWithValue(reader),
         localFileStatReaderProvider

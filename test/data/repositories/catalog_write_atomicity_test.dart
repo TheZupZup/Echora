@@ -8,14 +8,13 @@
 // sync controllers' tests only assume the repository rolls back, with fakes;
 // these stage the failure in real SQLite, with a trigger that refuses one row
 // the way the disk would, and check what is left afterwards.
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
 import 'package:linthra/core/models/track.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 
 Track _track(String uri, {int durationMs = 1000}) => Track(
       id: uri.substring(uri.indexOf(':') + 1),
@@ -39,26 +38,26 @@ final Matcher _throwsInjectedFailure = throwsA(
 );
 
 void main() {
-  late LinthraDatabase db;
-  late DriftMusicLibraryRepository repository;
+  late CatalogDatabase db;
+  late CatalogMusicLibraryRepository repository;
 
   setUp(() {
-    db = LinthraDatabase.forTesting(NativeDatabase.memory());
-    repository = DriftMusicLibraryRepository(db);
+    db = CatalogDatabase.memory();
+    repository = CatalogMusicLibraryRepository(db);
   });
 
   tearDown(() => db.close());
 
   /// Has SQLite refuse the insert of [uri] mid-statement, the way a full disk
   /// or an I/O error refuses one row of a batch.
-  Future<void> failInsertOf(String uri) => db.customStatement(
-        'CREATE TRIGGER fail_insert BEFORE INSERT ON tracks '
-        "WHEN NEW.uri = '$uri' "
-        "BEGIN SELECT RAISE(ABORT, 'disk I/O error'); END;",
-      );
+  Future<void> failInsertOf(String uri) => db.run((s) => s.executeForTesting(
+        sql: 'CREATE TRIGGER fail_insert BEFORE INSERT ON tracks '
+            "WHEN NEW.uri = '$uri' "
+            "BEGIN SELECT RAISE(ABORT, 'disk I/O error'); END;",
+      ));
 
   Future<void> diskRecovers() =>
-      db.customStatement('DROP TRIGGER fail_insert;');
+      db.run((s) => s.executeForTesting(sql: 'DROP TRIGGER fail_insert;'));
 
   /// Each stored row of [sourceId] by uri, with its duration, so a rolled-back
   /// update is caught as well as a missing or extra row.
@@ -263,15 +262,17 @@ void main() {
       );
       // Counts every row deleted, and fails the delete that would be the
       // 601st: in the second chunk, after the first has gone through.
-      await db.customStatement('CREATE TABLE deletes_seen (n INTEGER);');
-      await db.customStatement('INSERT INTO deletes_seen VALUES (0);');
-      await db.customStatement(
-        'CREATE TRIGGER fail_delete BEFORE DELETE ON tracks BEGIN '
-        'UPDATE deletes_seen SET n = n + 1; '
-        "SELECT RAISE(ABORT, 'disk I/O error') "
-        'WHERE (SELECT n FROM deletes_seen) > 600; '
-        'END;',
-      );
+      await db.run((s) =>
+          s.executeForTesting(sql: 'CREATE TABLE deletes_seen (n INTEGER);'));
+      await db.run((s) =>
+          s.executeForTesting(sql: 'INSERT INTO deletes_seen VALUES (0);'));
+      await db.run((s) => s.executeForTesting(
+            sql: 'CREATE TRIGGER fail_delete BEFORE DELETE ON tracks BEGIN '
+                'UPDATE deletes_seen SET n = n + 1; '
+                "SELECT RAISE(ABORT, 'disk I/O error') "
+                'WHERE (SELECT n FROM deletes_seen) > 600; '
+                'END;',
+          ));
     });
 
     test('deletes nothing, and a re-run once the disk recovers prunes it all',
@@ -287,7 +288,8 @@ void main() {
       expect(await repository.countTracks(sourceId: 'subsonic'), seeded);
       expect(await repository.countTracks(sourceId: 'jellyfin'), 1);
 
-      await db.customStatement('DROP TRIGGER fail_delete;');
+      await db
+          .run((s) => s.executeForTesting(sql: 'DROP TRIGGER fail_delete;'));
       final List<String> removed = await repository.removeTracksNotIn(
         sourceId: 'subsonic',
         keepUris: <String>{'subsonic:7'},

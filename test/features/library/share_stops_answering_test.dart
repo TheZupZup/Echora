@@ -5,7 +5,7 @@
 // rescan into such a share never returned, so the Local music card stayed busy
 // and the library watcher stopped refreshing every folder.
 //
-// Staged over a temp folder with the real tag reader and the real Drift
+// Staged over a temp folder with the real tag reader and the real SQLite
 // catalog. The walk and the stat reader read the share in the Rust core,
 // past any IOOverrides, so the dead share is staged in front of them: a walk
 // that answers, after its stall limit, the way the Rust walk does for a
@@ -15,7 +15,6 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
@@ -30,7 +29,8 @@ import 'package:linthra/core/sources/local/local_scan_diagnostics.dart';
 import 'package:linthra/core/sources/local/local_scan_report.dart';
 import 'package:linthra/core/sources/local/native_audio_file_scanner.dart';
 import 'package:linthra/core/sources/local/native_file_reads.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
 import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/data/repositories/in_memory_selected_music_folder_repository.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
@@ -189,9 +189,9 @@ void main() {
           InMemorySelectedMusicFolderRepository(
               initialFolders: <String>[music]),
         ),
-        linthraDatabaseExecutorProvider
-            .overrideWithValue(NativeDatabase.memory()),
-        driftMusicLibraryRepositoryOverride,
+        catalogDatabaseFactoryProvider
+            .overrideWithValue(CatalogDatabase.memory),
+        catalogMusicLibraryRepositoryOverride,
         audioFileScannerProvider.overrideWithValue(walk),
         localMetadataReaderProvider.overrideWithValue(reader),
         localFileStatReaderProvider.overrideWithValue(stats),

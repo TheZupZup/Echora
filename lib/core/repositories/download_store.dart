@@ -208,7 +208,7 @@ class CachedTrack {
 /// states — only which tracks are cached and the metadata the cache manager
 /// cleans up by (file, size, timestamps, pinned). Splitting it out keeps the
 /// download lifecycle (policy) in one place while letting the backing store
-/// swap freely (in-memory for tests, key/value in the app, a SQLite/Drift
+/// swap freely (in-memory for tests, key/value in the app, a SQLite
 /// table once downloads also track byte progress).
 abstract interface class DownloadStore {
   /// The tracks currently cached for offline use.

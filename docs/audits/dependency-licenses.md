@@ -277,22 +277,24 @@ relicensing it is unambiguous.
 Since the backend started moving to Rust (`docs/development/rust-backend.md`),
 it builds against third-party crates, pinned with their checksums in
 `native/linthra_core/Cargo.lock`. Today that is `flutter_rust_bridge` 2.11.1,
-and for HTTP `ureq` 3.5.2 with `rustls` (ring as its crypto) and
-`rustls-platform-verifier` 0.7.1, with their dependencies: 135 crates in the
+for HTTP `ureq` 3.5.2 with `rustls` (ring as its crypto) and
+`rustls-platform-verifier` 0.7.1, and for the music catalog `rusqlite` 0.41.1,
+with their dependencies: 146 crates in the
 lockfile (some only for platforms Linthra does not build, such as Windows,
 macOS or the web). Every one is under a permissive licence that is
 compatible with AGPL-3.0-or-later:
 
 | Licence (as declared) | Crates |
 | --- | --- |
-| MIT and/or Apache-2.0 (dual, either order) | 103 |
-| MIT | 13 |
+| MIT and/or Apache-2.0 (dual, either order) | 109 |
+| MIT | 17 |
 | Unlicense OR MIT | 6 |
 | Zlib OR Apache-2.0 OR MIT (either order) | 2 |
 | Apache-2.0 OR ISC OR MIT (`rustls`, `rustls-native-certs`) | 2 |
 | ISC (`rustls-webpki`, `untrusted`) | 2 |
 | Apache-2.0 AND ISC (`ring`) | 1 |
 | BSD-3-Clause (`subtle`) | 1 |
+| Zlib (`foldhash`) | 1 |
 | 0BSD OR MIT OR Apache-2.0 | 1 |
 | (MIT OR Apache-2.0) AND Unicode-3.0 (`unicode-ident`) | 1 |
 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT (`wasi`, WebAssembly only, not built) | 1 |
@@ -302,6 +304,11 @@ compatible with AGPL-3.0-or-later:
 `webpki-root-certs` is a bundled root list the platform verifier uses only
 on WebAssembly; Linux and Android builds never compile it, and verify against
 the system's trust store instead.
+
+`rusqlite` builds SQLite into the library (`libsqlite3-sys` 0.39.1 with its
+`bundled` feature compiles the SQLite 3.54.1 amalgamation it ships, which is
+in the public domain), so every platform runs the same engine.
+`sqlite-wasm-rs` and `rsqlite-vfs` are for WebAssembly only and are not built.
 
 The Kotlin half of `rustls-platform-verifier` is built from source in the
 Android app (`android/app/src/main/kotlin/org/rustls/platformverifier/`,

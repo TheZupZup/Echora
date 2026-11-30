@@ -13,7 +13,7 @@
 //   small  1,000 tracks   an ordinary personal collection
 //   large  20,000 tracks  a collection large enough to change the shape
 //
-// Each is a real on-disk SQLite catalog in the production Drift schema, read
+// Each is a real on-disk SQLite catalog in the production schema, read
 // back through the production repository binding, so the measured startup pays
 // the real database open, the real query and the real row-to-model mapping at
 // that size. Nothing here needs a Jellyfin, Plex or Navidrome server, and
@@ -59,7 +59,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -69,9 +68,9 @@ import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/repositories/music_library_repository.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:linthra/data/repositories/library_added_store_provider.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
 import 'package:linthra/data/repositories/recording_music_library_repository.dart';
@@ -295,11 +294,10 @@ List<Track> _buildTracks(int count) {
 /// folded in.
 Future<File> _buildFixture(Directory dir, _Workload workload) async {
   final File file = File('${dir.path}/${workload.name}.sqlite');
-  final LinthraDatabase db =
-      LinthraDatabase.forTesting(NativeDatabase(file, logStatements: false));
+  final CatalogDatabase db = CatalogDatabase.file(file.path);
   try {
     if (workload.tracks > 0) {
-      await DriftMusicLibraryRepository(db).upsertCatalog(
+      await CatalogMusicLibraryRepository(db).upsertCatalog(
         sourceId: _sourceId,
         tracks: _buildTracks(workload.tracks),
         albums: const <Album>[],
@@ -317,7 +315,7 @@ Future<File> _buildFixture(Directory dir, _Workload workload) async {
       // cost is out of scope for a startup number that has to be comparable
       // between runs (it is paid once per install, not once per launch), and
       // the README lists it under what this does not measure.
-      await db.select(db.tracks).get();
+      await db.run((s) => s.count());
     }
   } finally {
     await db.close();
@@ -327,42 +325,34 @@ Future<File> _buildFixture(Directory dir, _Workload workload) async {
 
 /// The production catalog binding, over [file].
 ///
-/// `recordingDriftMusicLibraryRepositoryOverride` is what `main()` applies, so
+/// `recordingCatalogMusicLibraryRepositoryOverride` is what `main()` applies, so
 /// this is the same repository stack the app really starts with; only the
 /// database file is the harness's. With the canary armed, the same stack is
 /// wrapped so reads are slow.
 ///
-/// **The one place this is not production's shape**: production opens SQLite
-/// with `NativeDatabase.createInBackground` (see `linthra_database.dart`),
-/// which runs the database on its own isolate; this opens it in-process.
-/// That is forced rather than chosen. `createInBackground` waits on a message
-/// from that isolate, and the widget-test binding drives the clock and the
-/// event loop itself, so under `testWidgets` the open never completes and the
-/// test hangs until it times out (`TimeoutException ...
-/// _RawReceivePort._handleMessage`) rather than measuring anything.
+/// The catalog answers from the Rust core's own threads, as in production. Its
+/// answers reach Dart as real events, which `testWidgets`' fake clock does not
+/// deliver on its own, so [_launch] gives the real event loop a turn between
+/// frames (see [_deliverRealEvents]). That wait is real time the stopwatch
+/// sees, as a user would.
 ///
-/// What it costs the measurement, in both directions:
-///  * the isolate spawn and the message round-trip per query are real startup
-///    costs a user pays and this does not measure;
-///  * the query itself runs on the UI isolate here and off it in production,
-///    so the catalog's share of the number is a conservative *upper* bound.
-///
-/// It is why this benchmark compares a commit against a commit rather than
-/// predicting what a user sees. A number for the real thing needs a profile
-/// build and a clock outside the process; see tools/startup/README.md.
+/// It is still a debug build on the test binding, which is why this benchmark
+/// compares a commit against a commit rather than predicting what a user sees.
+/// A number for the real thing needs a profile build and a clock outside the
+/// process; see tools/startup/README.md.
 List<Override> _overrides(File file) {
   return <Override>[
     ...completedOnboardingOverrides(),
-    linthraDatabaseExecutorProvider
-        .overrideWith((Ref ref) => NativeDatabase(file, logStatements: false)),
+    catalogDatabaseFactoryProvider
+        .overrideWithValue(() => CatalogDatabase.file(file.path)),
     if (_slowCatalogMs <= 0)
-      recordingDriftMusicLibraryRepositoryOverride
+      recordingCatalogMusicLibraryRepositoryOverride
     else
       musicLibraryRepositoryProvider.overrideWith(
         (Ref ref) => _SlowCatalog(
           RecordingMusicLibraryRepository(
-            delegate:
-                DriftMusicLibraryRepository(ref.watch(linthraDatabaseProvider)),
+            delegate: CatalogMusicLibraryRepository(
+                ref.watch(catalogDatabaseProvider)),
             addedStore: ref.watch(libraryAddedStoreProvider),
           ),
           Duration(milliseconds: _slowCatalogMs),
@@ -393,6 +383,23 @@ bool _usable(_Workload workload) {
     return find.text(_emptyStateTitle).evaluate().isNotEmpty;
   }
   return find.byType(TrackTile).evaluate().isNotEmpty;
+}
+
+/// Lets the real event loop run once, so whatever the Rust core has answered
+/// since the last frame reaches the app.
+Future<void> _deliverRealEvents(WidgetTester tester) =>
+    tester.runAsync(() => Future<void>.delayed(Duration.zero));
+
+/// Pumps frames and real events until [work] (started in the test's zone,
+/// so it needs both) is done.
+Future<void> _untilDone(WidgetTester tester, Future<void> work) async {
+  bool done = false;
+  work.whenComplete(() => done = true).ignore();
+  while (!done) {
+    await tester.pump();
+    await _deliverRealEvents(tester);
+  }
+  await work;
 }
 
 /// One launch, from `runApp` to the first usable frame.
@@ -429,6 +436,7 @@ Future<_Launch> _launch(
       );
     }
     await tester.pump(const Duration(milliseconds: _pumpIntervalMs));
+    await _deliverRealEvents(tester);
     frames++;
   }
   final int usableUs = clock.elapsedMicroseconds;
@@ -438,7 +446,7 @@ Future<_Launch> _launch(
 
   // Every launch opens the same SQLite file, so the previous connection has to
   // be *closed*, not merely told to close, before the next one opens it. That
-  // is the race `linthraDatabaseProvider` registers its close with
+  // is the race `catalogDatabaseProvider` registers its close with
   // `onDisposeAsync` to avoid: `ProviderContainer.dispose()` runs the callback
   // and returns, leaving `db.close()` in flight. Pumping does not help, because
   // `tester.pump()` advances the fake clock rather than waiting on real work.
@@ -449,7 +457,7 @@ Future<_Launch> _launch(
     asyncDisposalRegistryProvider,
   );
   container.dispose();
-  await disposals.settle();
+  await _untilDone(tester, disposals.settle());
 
   return _Launch(
     iteration: iteration,
@@ -513,7 +521,8 @@ void main() {
 
     for (final _Workload workload in workloads) {
       final Stopwatch setup = Stopwatch()..start();
-      final File file = await _buildFixture(fixtures, workload);
+      final File file =
+          (await tester.runAsync(() => _buildFixture(fixtures, workload)))!;
       setup.stop();
 
       final List<_Launch> launches = <_Launch>[

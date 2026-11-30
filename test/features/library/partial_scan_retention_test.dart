@@ -1,6 +1,6 @@
 // A walk that could not read part of a selected folder, wired the way the app
 // wires it: the Settings rescan (the folder watcher makes the same call), the
-// scan, the real Drift catalog that stores the stamps, and the artwork sweep
+// scan, the real SQLite catalog that stores the stamps, and the artwork sweep
 // that follows every write.
 //
 // Such a walk may add and update tracks, but it must never conclude that a
@@ -9,7 +9,6 @@
 // mount inside the music folder went stale); on Android it is a subtree of the
 // SAF folder the content resolver could not list. The merge rules themselves
 // are covered in test/core/sources/local/local_library_scanner_test.dart.
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
@@ -24,7 +23,8 @@ import 'package:linthra/core/sources/local/local_file_stat.dart';
 import 'package:linthra/core/sources/local/local_metadata_reader.dart';
 import 'package:linthra/core/sources/local/local_scan_diagnostics.dart';
 import 'package:linthra/core/sources/local/saf_document_lister.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
 import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/data/repositories/in_memory_music_library_repository.dart';
 import 'package:linthra/data/repositories/in_memory_selected_music_folder_repository.dart';
@@ -145,7 +145,7 @@ void main() {
     late _TagReader tags;
     late _FakeStatReader stats;
 
-    /// The real Drift catalog over in-memory SQLite, so the stamps make an
+    /// The real SQLite catalog over in-memory SQLite, so the stamps make an
     /// actual round trip, unless [repository] stands in for it.
     ProviderContainer container({MusicLibraryRepository? repository}) {
       final ProviderContainer c = ProviderContainer(
@@ -160,10 +160,9 @@ void main() {
           if (repository != null)
             musicLibraryRepositoryProvider.overrideWithValue(repository)
           else ...<Override>[
-            linthraDatabaseExecutorProvider.overrideWithValue(
-              NativeDatabase.memory(),
-            ),
-            driftMusicLibraryRepositoryOverride,
+            catalogDatabaseFactoryProvider
+                .overrideWithValue(CatalogDatabase.memory),
+            catalogMusicLibraryRepositoryOverride,
           ],
           audioFileScannerProvider.overrideWithValue(files),
           localMetadataReaderProvider.overrideWithValue(tags),

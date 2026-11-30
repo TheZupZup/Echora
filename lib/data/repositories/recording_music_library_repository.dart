@@ -41,7 +41,7 @@ import '../../core/sources/music_provider.dart';
 /// Incremental writes ([beginCatalogReplacement] / [appendToCatalog]) stamp each
 /// streamed batch the same way [upsertCatalog] does, so a progressively-synced
 /// library still feeds "Recently added" correctly; they delegate to the wrapped
-/// repository's [IncrementalCatalogWriter] when it has one (the production Drift
+/// repository's [IncrementalCatalogWriter] when it has one (the production catalog
 /// repository does) and otherwise fall back to a whole-slice write.
 ///
 /// Reconciling writes ([upsertTracks] / [removeTracksNotIn]) and
@@ -49,7 +49,7 @@ import '../../core/sources/music_provider.dart';
 /// [ReconcilingCatalogWriter] / [CatalogTrackCounter]. They have no safe
 /// fallback (an append is not an upsert, and a prune must never guess), so a
 /// wrapped repository without them fails loudly with [UnsupportedError]. The
-/// production Drift repository has both.
+/// production catalog repository has both.
 class RecordingMusicLibraryRepository
     implements
         MusicLibraryRepository,
@@ -91,7 +91,7 @@ class RecordingMusicLibraryRepository
   Future<List<Track>> getAllTracks() => _delegate.getAllTracks();
 
   /// Passes through to the wrapped repository when it can read a source's
-  /// slice (the production Drift one can). Throws otherwise rather than
+  /// slice (the production catalog one can). Throws otherwise rather than
   /// returning an empty list: callers use this to decide whether overwriting a
   /// catalog slice is safe, and a wrong "there is nothing stored" would let
   /// them delete music.

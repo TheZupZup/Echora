@@ -27,7 +27,7 @@ const SubsonicSession _alice = SubsonicSession(
 
 /// #680: a Navidrome sync that Android killed partway must pick up again on
 /// the next launch, not wait for the user to find the Sync button. This walks
-/// the real `bootstrapApplication` graph (with the real Drift repository), so
+/// the real `bootstrapApplication` graph (with the real catalog repository), so
 /// it only passes if bootstrap actually wires the resume.
 void main() {
   final TestWidgetsFlutterBinding binding =

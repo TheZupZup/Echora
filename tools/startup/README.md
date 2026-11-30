@@ -42,10 +42,10 @@ The Library shows its tabs and its song list in the same frame, so the frame
 holding the first `TrackTile` is the first frame you could scroll or tap.
 
 Everything between those two points is real work in real production code: the
-Riverpod graph, the app shell, the router, the Drift database open, the
+Riverpod graph, the app shell, the router, the catalog's open, the
 `SELECT` over the `tracks` table, the row-to-model mapping, the de-duplication
 and grouping the Library reads through, and building the widgets. The
-repository binding is `recordingDriftMusicLibraryRepositoryOverride`, the same
+repository binding is `recordingCatalogMusicLibraryRepositoryOverride`, the same
 one `main()` applies, over a real on-disk SQLite file in the production
 schema.
 
@@ -87,15 +87,12 @@ Worth reading before quoting a number at anybody.
   Dart VM, the Flutter engine, the GTK window, the GPU surface and font loading
   are all already up before the clock starts. A real `linthra` launch pays all
   of that first. This measures the app, not the platform.
-- **The database's background isolate.** Production opens SQLite with
-  `NativeDatabase.createInBackground`, which runs it on its own isolate; the
-  harness opens the same file in-process. That is forced, not chosen:
-  `createInBackground` waits on a message from that isolate, and the
-  widget-test binding owns the clock and the event loop, so under `testWidgets`
-  the open never completes and the test hangs until it times out. The isolate
-  spawn and the per-query message round-trip are therefore missing, and the
-  query runs on the UI isolate here rather than off it, which makes the
-  catalog's share of the number a conservative *upper* bound.
+- **The catalog's answers are not a frame's work.** The catalog runs on the
+  Rust core's threads, as in production, and its answers reach Dart as real
+  events. The widget-test binding owns the clock and does not deliver those on
+  its own, so the harness gives the real event loop a turn between frames. The
+  wait is real time the stopwatch sees, but it is spread over frames by the
+  pump loop rather than landing where a real event loop would put it.
 - **A release build.** `flutter test` is the JIT VM, so these are debug
   numbers: several times slower than what a user of a `--release` build sees,
   and slower in a way that is not a constant factor. The build mode is recorded
@@ -129,7 +126,7 @@ Worth reading before quoting a number at anybody.
 | `small` | 1,000 | an ordinary personal collection |
 | `large` | 20,000 | a collection big enough to change the shape |
 
-Each is a real SQLite file in the production Drift schema, 12 tracks to an
+Each is a real SQLite file in the production schema, 12 tracks to an
 album and 8 albums to an artist, so grouping does the work it would really do.
 Titles are zero-padded, which keeps the alphabetical order (and therefore
 which rows the first usable frame builds) identical on every launch.
@@ -309,7 +306,7 @@ completeness check. It times nothing and asserts no duration.
 
 It runs on every pull request, with no path filter. The harness walks the app
 shell, the router, the Library screen, `TrackTile`, the library controller and
-providers, the Drift repository and the database (not `main()`, which it does
+providers, the catalog repository and the database (not `main()`, which it does
 not run: see *What is not measured*), so an
 allowlist of those paths is a list that has to stay correct forever and the
 first thing it misses is the first thing that retires the check. A rename of

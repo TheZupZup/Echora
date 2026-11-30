@@ -15,9 +15,9 @@ import 'package:linthra/core/repositories/playback_session_store.dart';
 import 'package:linthra/core/services/linux_playback_controller.dart';
 import 'package:linthra/core/services/remote_command.dart';
 import 'package:linthra/core/services/remote_control_receiver.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
 import 'package:linthra/data/repositories/playback_session_store_provider.dart';
 import 'package:linthra/features/player/player_providers.dart';
@@ -65,8 +65,8 @@ void main() {
       );
 
       final ApplicationHandle firstHandle = await _bootstrap(firstContainer);
-      final LinthraDatabase firstDb =
-          firstContainer.read(linthraDatabaseProvider);
+      final CatalogDatabase firstDb =
+          firstContainer.read(catalogDatabaseProvider);
       await openDatabase(firstDb);
 
       await firstContainer.read(playbackControllerProvider).playTrack(
@@ -98,9 +98,9 @@ void main() {
       );
       // Nothing the first container owned reaches the second one: its database
       // opens and answers queries even though the first one's is closed.
-      await openDatabase(secondContainer.read(linthraDatabaseProvider));
+      await openDatabase(secondContainer.read(catalogDatabaseProvider));
       expect(
-        await isDatabaseOpen(secondContainer.read(linthraDatabaseProvider)),
+        await isDatabaseOpen(secondContainer.read(catalogDatabaseProvider)),
         isTrue,
       );
       await secondContainer.read(playbackControllerProvider).playTrack(
@@ -283,7 +283,7 @@ void main() {
       );
 
       final ApplicationHandle handle = await _bootstrap(container);
-      final LinthraDatabase database = container.read(linthraDatabaseProvider);
+      final CatalogDatabase database = container.read(catalogDatabaseProvider);
       await openDatabase(database);
       expect(await isDatabaseOpen(database), isTrue);
 
@@ -461,11 +461,11 @@ void main() {
 
       expect(
         freshContainer.read(musicLibraryRepositoryProvider),
-        isA<DriftMusicLibraryRepository>(),
+        isA<CatalogMusicLibraryRepository>(),
       );
-      await openDatabase(freshContainer.read(linthraDatabaseProvider));
+      await openDatabase(freshContainer.read(catalogDatabaseProvider));
       expect(
-        await isDatabaseOpen(freshContainer.read(linthraDatabaseProvider)),
+        await isDatabaseOpen(freshContainer.read(catalogDatabaseProvider)),
         isTrue,
       );
     });

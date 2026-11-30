@@ -11,7 +11,7 @@ import 'shared_preferences_write.dart';
 /// references, so a key/value store is the right weight here — the same
 /// reasoning the selected music folder follows. The references are kept as a
 /// single JSON document (track id + cache file name); when downloads also need
-/// byte progress, this is the seam that graduates to a Drift/SQLite table
+/// byte progress, this is the seam that graduates to a SQLite table
 /// without the policy in `CacheDownloadRepository` changing.
 ///
 /// Security: only the non-secret track id and a track-id-derived file name are

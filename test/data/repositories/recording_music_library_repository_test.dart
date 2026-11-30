@@ -1,12 +1,11 @@
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/repositories/music_library_repository.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:linthra/data/repositories/in_memory_library_added_store.dart';
 import 'package:linthra/data/repositories/in_memory_music_library_repository.dart';
 import 'package:linthra/data/repositories/recording_music_library_repository.dart';
@@ -174,7 +173,7 @@ void main() {
 
     test('a source slice read passes through to the wrapped repository',
         () async {
-      // Production wraps the Drift repository, and the local library asks the
+      // Production wraps the catalog repository, and the local library asks the
       // wrapper for its slice when a music folder is offline.
       final repo = build();
       await sync(repo, <Track>[_t('1')], sourceId: 'local');
@@ -202,14 +201,14 @@ void main() {
     });
 
     group('reconciling writes and counting (#680)', () {
-      late LinthraDatabase db;
+      late CatalogDatabase db;
       late RecordingMusicLibraryRepository repo;
       final DateTime now = DateTime(2026, 9, 28, 12);
 
       setUp(() {
-        db = LinthraDatabase.forTesting(NativeDatabase.memory());
+        db = CatalogDatabase.memory();
         repo = RecordingMusicLibraryRepository(
-          delegate: DriftMusicLibraryRepository(db),
+          delegate: CatalogMusicLibraryRepository(db),
           addedStore: addedStore,
           now: () => now,
         );

@@ -7,12 +7,11 @@
 // ended in "Couldn't scan that folder", every Subsonic or Plex sync in
 // "Something went wrong saving your library", and Recently added stopped
 // taking anything new, on every launch.
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
 import 'package:linthra/core/models/track.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:linthra/data/repositories/recording_music_library_repository.dart';
 import 'package:linthra/data/repositories/shared_preferences_library_added_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -37,7 +36,7 @@ const Track _remote =
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late LinthraDatabase db;
+  late CatalogDatabase db;
   late RecordingMusicLibraryRepository repository;
 
   setUp(() {
@@ -45,9 +44,9 @@ void main() {
       _key: '{"/music/Holocene.flac":1700000000000,'
           '"/music/Gone.flac":9000000000000000}',
     });
-    db = LinthraDatabase.forTesting(NativeDatabase.memory());
+    db = CatalogDatabase.memory();
     repository = RecordingMusicLibraryRepository(
-      delegate: DriftMusicLibraryRepository(db),
+      delegate: CatalogMusicLibraryRepository(db),
       addedStore: const SharedPreferencesLibraryAddedStore(),
       now: () => DateTime.utc(2026, 10, 6),
     );

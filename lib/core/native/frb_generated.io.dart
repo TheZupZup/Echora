@@ -11,6 +11,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
 import 'api/audiobookshelf.dart';
 import 'api/caches.dart';
+import 'api/catalog.dart';
 import 'api/core.dart';
 import 'api/downloads.dart';
 import 'api/favorites.dart';
@@ -33,6 +34,10 @@ abstract class LinthraBridgeApiImplPlatform
     required super.generalizedFrbRustBinding,
     required super.portManager,
   });
+
+  CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_CatalogStorePtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStorePtr;
 
   CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_FavoritesSyncPtr => wire
@@ -60,6 +65,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   AnyhowException dco_decode_AnyhowException(dynamic raw);
+
+  @protected
+  CatalogStore
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+          dynamic raw);
 
   @protected
   FavoritesSync
@@ -122,6 +132,11 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
+  CatalogStore
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+          dynamic raw);
+
+  @protected
   FavoritesSync
       dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           dynamic raw);
@@ -129,6 +144,11 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   OfflineDraft
       dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          dynamic raw);
+
+  @protected
+  CatalogStore
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
           dynamic raw);
 
   @protected
@@ -222,6 +242,9 @@ abstract class LinthraBridgeApiImplPlatform
   CacheEntry dco_decode_box_autoadd_cache_entry(dynamic raw);
 
   @protected
+  CatalogRow dco_decode_box_autoadd_catalog_row(dynamic raw);
+
+  @protected
   FavGateway dco_decode_box_autoadd_fav_gateway(dynamic raw);
 
   @protected
@@ -283,6 +306,15 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   CacheEntry dco_decode_cache_entry(dynamic raw);
+
+  @protected
+  CatalogError dco_decode_catalog_error(dynamic raw);
+
+  @protected
+  CatalogNewRow dco_decode_catalog_new_row(dynamic raw);
+
+  @protected
+  CatalogRow dco_decode_catalog_row(dynamic raw);
 
   @protected
   DownloadRecord dco_decode_download_record(dynamic raw);
@@ -401,6 +433,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<CacheEntry> dco_decode_list_cache_entry(dynamic raw);
+
+  @protected
+  List<CatalogNewRow> dco_decode_list_catalog_new_row(dynamic raw);
+
+  @protected
+  List<CatalogRow> dco_decode_list_catalog_row(dynamic raw);
 
   @protected
   List<DownloadRecord> dco_decode_list_download_record(dynamic raw);
@@ -563,6 +601,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
+
+  @protected
+  CatalogRow? dco_decode_opt_box_autoadd_catalog_row(dynamic raw);
 
   @protected
   FavGateway? dco_decode_opt_box_autoadd_fav_gateway(dynamic raw);
@@ -820,6 +861,11 @@ abstract class LinthraBridgeApiImplPlatform
   AnyhowException sse_decode_AnyhowException(SseDeserializer deserializer);
 
   @protected
+  CatalogStore
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+          SseDeserializer deserializer);
+
+  @protected
   FavoritesSync
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           SseDeserializer deserializer);
@@ -880,6 +926,11 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  CatalogStore
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+          SseDeserializer deserializer);
+
+  @protected
   FavoritesSync
       sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           SseDeserializer deserializer);
@@ -887,6 +938,11 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   OfflineDraft
       sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
+          SseDeserializer deserializer);
+
+  @protected
+  CatalogStore
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
           SseDeserializer deserializer);
 
   @protected
@@ -983,6 +1039,9 @@ abstract class LinthraBridgeApiImplPlatform
   CacheEntry sse_decode_box_autoadd_cache_entry(SseDeserializer deserializer);
 
   @protected
+  CatalogRow sse_decode_box_autoadd_catalog_row(SseDeserializer deserializer);
+
+  @protected
   FavGateway sse_decode_box_autoadd_fav_gateway(SseDeserializer deserializer);
 
   @protected
@@ -1053,6 +1112,15 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   CacheEntry sse_decode_cache_entry(SseDeserializer deserializer);
+
+  @protected
+  CatalogError sse_decode_catalog_error(SseDeserializer deserializer);
+
+  @protected
+  CatalogNewRow sse_decode_catalog_new_row(SseDeserializer deserializer);
+
+  @protected
+  CatalogRow sse_decode_catalog_row(SseDeserializer deserializer);
 
   @protected
   DownloadRecord sse_decode_download_record(SseDeserializer deserializer);
@@ -1177,6 +1245,13 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<CacheEntry> sse_decode_list_cache_entry(SseDeserializer deserializer);
+
+  @protected
+  List<CatalogNewRow> sse_decode_list_catalog_new_row(
+      SseDeserializer deserializer);
+
+  @protected
+  List<CatalogRow> sse_decode_list_catalog_row(SseDeserializer deserializer);
 
   @protected
   List<DownloadRecord> sse_decode_list_download_record(
@@ -1364,6 +1439,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   bool? sse_decode_opt_box_autoadd_bool(SseDeserializer deserializer);
+
+  @protected
+  CatalogRow? sse_decode_opt_box_autoadd_catalog_row(
+      SseDeserializer deserializer);
 
   @protected
   FavGateway? sse_decode_opt_box_autoadd_fav_gateway(
@@ -1651,6 +1730,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+          CatalogStore self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           FavoritesSync self, SseSerializer serializer);
 
@@ -1711,6 +1795,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+          CatalogStore self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(
           FavoritesSync self, SseSerializer serializer);
 
@@ -1718,6 +1807,11 @@ abstract class LinthraBridgeApiImplPlatform
   void
       sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           OfflineDraft self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+          CatalogStore self, SseSerializer serializer);
 
   @protected
   void
@@ -1815,6 +1909,10 @@ abstract class LinthraBridgeApiImplPlatform
       CacheEntry self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_catalog_row(
+      CatalogRow self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_fav_gateway(
       FavGateway self, SseSerializer serializer);
 
@@ -1892,6 +1990,15 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_cache_entry(CacheEntry self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_catalog_error(CatalogError self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_catalog_new_row(CatalogNewRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_catalog_row(CatalogRow self, SseSerializer serializer);
 
   @protected
   void sse_encode_download_record(
@@ -2026,6 +2133,14 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_list_cache_entry(
       List<CacheEntry> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_catalog_new_row(
+      List<CatalogNewRow> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_catalog_row(
+      List<CatalogRow> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_download_record(
@@ -2226,6 +2341,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_catalog_row(
+      CatalogRow? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_fav_gateway(
@@ -2533,6 +2652,38 @@ class LinthraBridgeWire implements BaseWire {
   /// The symbols are looked up in [dynamicLibrary].
   LinthraBridgeWire(ffi.DynamicLibrary dynamicLibrary)
       : _lookup = dynamicLibrary.lookup;
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStorePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStorePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStorePtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStorePtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void
       rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerFavoritesSync(

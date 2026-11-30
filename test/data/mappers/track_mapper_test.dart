@@ -1,7 +1,30 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/track.dart';
-import 'package:linthra/data/database/linthra_database.dart';
+import 'package:linthra/core/native/api/catalog.dart';
 import 'package:linthra/data/mappers/track_mapper.dart';
+
+/// [row] as the catalog stores and reads it back: the date in whole seconds.
+CatalogRow _stored(CatalogNewRow row) => CatalogRow(
+      id: row.id,
+      title: row.title,
+      uri: row.uri,
+      artistName: row.artistName,
+      albumName: row.albumName,
+      albumId: row.albumId,
+      albumArtistName: row.albumArtistName,
+      durationMs: row.durationMs,
+      trackNumber: row.trackNumber,
+      cueStartMs: row.cueStartMs,
+      cueEndMs: row.cueEndMs,
+      cueSheetSizeBytes: row.cueSheetSizeBytes,
+      cueSheetModifiedAtMs: row.cueSheetModifiedAtMs,
+      artworkUri: row.artworkUri,
+      fileSizeBytes: row.fileSizeBytes,
+      fileModifiedAtMs: row.fileModifiedAtMs,
+      serverAddedAtMs: row.serverAddedAtMs == null
+          ? null
+          : row.serverAddedAtMs! ~/ 1000 * 1000,
+    );
 
 /// The persisted `artworkUri` is what lets the UI reuse an extracted local cover
 /// on the next launch *without* re-extracting it — and what keeps a Jellyfin
@@ -20,56 +43,29 @@ void main() {
       );
 
       // Flattened to a primitive string for storage...
-      final companion = trackToCompanion(track, 'local');
-      expect(companion.artworkUri.value, art.toString());
+      final CatalogNewRow row = trackToRow(track);
+      expect(String.fromCharCodes(row.artworkUri!), art.toString());
 
       // ...and rebuilt as the same Uri on read, so launch reuses the cover.
-      final TrackRow row = TrackRow(
-        id: track.id,
-        sourceId: 'local',
-        title: track.title,
-        uri: track.uri,
-        durationMs: 0,
-        artworkUri: companion.artworkUri.value,
-      );
-      expect(trackFromRow(row).artworkUri, art);
+      expect(trackFromRow(_stored(row)).artworkUri, art);
     });
 
     test('a Jellyfin http(s) cover URL round-trips unchanged', () {
       final Uri art =
           Uri.parse('https://music.example.com/Items/1/Images/Primary');
-      final companion = trackToCompanion(
+      final CatalogNewRow row = trackToRow(
         Track(id: 'jellyfin:1', title: 'X', uri: 'jellyfin:1', artworkUri: art),
-        'jellyfin',
       );
-      expect(companion.artworkUri.value, art.toString());
-
-      final TrackRow row = TrackRow(
-        id: 'jellyfin:1',
-        sourceId: 'jellyfin',
-        title: 'X',
-        uri: 'jellyfin:1',
-        durationMs: 0,
-        artworkUri: companion.artworkUri.value,
-      );
-      expect(trackFromRow(row).artworkUri, art);
+      expect(String.fromCharCodes(row.artworkUri!), art.toString());
+      expect(trackFromRow(_stored(row)).artworkUri, art);
     });
 
     test('a track with no cover stores and reads back a null artworkUri', () {
-      final companion = trackToCompanion(
+      final CatalogNewRow row = trackToRow(
         const Track(id: 'subsonic:1', title: 'X', uri: 'subsonic:1'),
-        'subsonic',
       );
-      expect(companion.artworkUri.value, isNull);
-
-      const TrackRow row = TrackRow(
-        id: 'subsonic:1',
-        sourceId: 'subsonic',
-        title: 'X',
-        uri: 'subsonic:1',
-        durationMs: 0,
-      );
-      expect(trackFromRow(row).artworkUri, isNull);
+      expect(row.artworkUri, isNull);
+      expect(trackFromRow(_stored(row)).artworkUri, isNull);
     });
   });
 
@@ -87,23 +83,7 @@ void main() {
         albumArtistName: 'Main Artist',
       );
 
-      final companion = trackToCompanion(track, 'jellyfin');
-      expect(companion.albumId.value, 'jellyfin:al-1');
-      expect(companion.albumArtistName.value, 'Main Artist');
-
-      final TrackRow row = TrackRow(
-        id: track.id,
-        sourceId: 'jellyfin',
-        title: track.title,
-        uri: track.uri,
-        artistName: track.artistName,
-        albumName: track.albumName,
-        albumId: companion.albumId.value,
-        albumArtistName: companion.albumArtistName.value,
-        durationMs: 0,
-      );
-
-      final Track restored = trackFromRow(row);
+      final Track restored = trackFromRow(_stored(trackToRow(track)));
       expect(restored.albumId, 'jellyfin:al-1');
       expect(restored.albumArtistName, 'Main Artist');
       // The per-track artist stays distinct from the album artist.
@@ -123,21 +103,7 @@ void main() {
         cueSheetModifiedAtMs: 1700000000000,
       );
 
-      final TracksCompanion companion = trackToCompanion(track, 'local');
-      final TrackRow row = TrackRow(
-        id: track.id,
-        sourceId: 'local',
-        title: track.title,
-        uri: track.uri,
-        durationMs: track.duration.inMilliseconds,
-        trackNumber: track.trackNumber,
-        cueStartMs: companion.cueStartMs.value,
-        cueEndMs: companion.cueEndMs.value,
-        cueSheetSizeBytes: companion.cueSheetSizeBytes.value,
-        cueSheetModifiedAtMs: companion.cueSheetModifiedAtMs.value,
-      );
-
-      final Track restored = trackFromRow(row);
+      final Track restored = trackFromRow(_stored(trackToRow(track)));
 
       expect(restored.cueStart, track.cueStart);
       expect(restored.cueEnd, track.cueEnd);
@@ -146,22 +112,13 @@ void main() {
     });
 
     test('a track with neither field stores and reads back nulls', () {
-      final companion = trackToCompanion(
+      final CatalogNewRow row = trackToRow(
         const Track(id: '/music/a.mp3', title: 'A', uri: '/music/a.mp3'),
-        'local',
       );
-      expect(companion.albumId.value, isNull);
-      expect(companion.albumArtistName.value, isNull);
-
-      const TrackRow row = TrackRow(
-        id: '/music/a.mp3',
-        sourceId: 'local',
-        title: 'A',
-        uri: '/music/a.mp3',
-        durationMs: 0,
-      );
-      expect(trackFromRow(row).albumId, isNull);
-      expect(trackFromRow(row).albumArtistName, isNull);
+      expect(row.albumId, isNull);
+      expect(row.albumArtistName, isNull);
+      expect(trackFromRow(_stored(row)).albumId, isNull);
+      expect(trackFromRow(_stored(row)).albumArtistName, isNull);
     });
   });
 
@@ -181,19 +138,12 @@ void main() {
       serverAddedAt: addedAt,
     );
 
-    final companion = trackToCompanion(track, 'subsonic');
+    final CatalogNewRow row = trackToRow(track);
 
-    expect(companion.serverAddedAt.value, addedAt);
-
-    final row = TrackRow(
-      id: track.id,
-      sourceId: 'subsonic',
-      title: track.title,
-      uri: track.uri,
-      durationMs: 0,
-      serverAddedAt: companion.serverAddedAt.value,
-    );
-
-    expect(trackFromRow(row).serverAddedAt, addedAt);
+    expect(row.serverAddedAtMs, addedAt.millisecondsSinceEpoch);
+    // Read back in local time, as drift read it: the same moment.
+    final DateTime restored = trackFromRow(_stored(row)).serverAddedAt!;
+    expect(restored.isAtSameMomentAs(addedAt), isTrue);
+    expect(restored.isUtc, isFalse);
   });
 }

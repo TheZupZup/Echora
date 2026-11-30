@@ -1,24 +1,37 @@
-import 'package:drift/drift.dart';
+import 'dart:typed_data';
 
 import '../../core/models/local_file_stamp.dart';
 import '../../core/models/track.dart';
-import '../database/linthra_database.dart';
+import '../../core/native/api/catalog.dart';
 
-/// Explicit, one-way conversions between the [Track] domain model and its
-/// persisted form. Kept tiny and dumb on purpose: no IO, no defaults beyond
-/// what the schema guarantees, so the domain and database shapes can drift
-/// apart (pun intended) without leaking either into the other.
+/// Explicit, one-way conversions between the [Track] domain model and the
+/// rows the catalog stores (native/linthra_core/src/catalog/). Kept tiny and
+/// dumb on purpose: no IO, no defaults beyond what the schema guarantees, so
+/// the domain and storage shapes can change apart without leaking either into
+/// the other.
+///
+/// Text crosses as UTF-16 code units, so it comes back exactly as stored.
+
+Uint16List _units(String text) => Uint16List.fromList(text.codeUnits);
+
+Uint16List? _maybeUnits(String? text) => text == null ? null : _units(text);
+
+String _text(Uint16List units) => String.fromCharCodes(units);
+
+String? _maybeText(Uint16List? units) =>
+    units == null ? null : String.fromCharCodes(units);
 
 /// Rebuilds a domain [Track] from a stored row.
-Track trackFromRow(TrackRow row) {
+Track trackFromRow(CatalogRow row) {
+  final String? artworkUri = _maybeText(row.artworkUri);
   return Track(
-    id: row.id,
-    title: row.title,
-    uri: row.uri,
-    artistName: row.artistName,
-    albumName: row.albumName,
-    albumId: row.albumId,
-    albumArtistName: row.albumArtistName,
+    id: _text(row.id),
+    title: _text(row.title),
+    uri: _text(row.uri),
+    artistName: _maybeText(row.artistName),
+    albumName: _maybeText(row.albumName),
+    albumId: _maybeText(row.albumId),
+    albumArtistName: _maybeText(row.albumArtistName),
     duration: Duration(milliseconds: row.durationMs),
     trackNumber: row.trackNumber,
     cueStart:
@@ -26,8 +39,11 @@ Track trackFromRow(TrackRow row) {
     cueEnd: row.cueEndMs == null ? null : Duration(milliseconds: row.cueEndMs!),
     cueSheetSizeBytes: row.cueSheetSizeBytes,
     cueSheetModifiedAtMs: row.cueSheetModifiedAtMs,
-    serverAddedAt: row.serverAddedAt,
-    artworkUri: row.artworkUri == null ? null : Uri.tryParse(row.artworkUri!),
+    // Stored as whole seconds and read back in local time, as drift did.
+    serverAddedAt: row.serverAddedAtMs == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(row.serverAddedAtMs!),
+    artworkUri: artworkUri == null ? null : Uri.tryParse(artworkUri),
   );
 }
 
@@ -37,7 +53,7 @@ Track trackFromRow(TrackRow row) {
 ///
 /// Both halves have to be present to mean anything, so a row with only one is
 /// treated as having none rather than as a stamp with a zero in it.
-LocalFileStamp? fileStampFromRow(TrackRow row) {
+LocalFileStamp? fileStampFromRow(CatalogRow row) {
   final int? size = row.fileSizeBytes;
   final int? modified = row.fileModifiedAtMs;
   if (size == null || modified == null) return null;
@@ -45,40 +61,36 @@ LocalFileStamp? fileStampFromRow(TrackRow row) {
 }
 
 /// Rebuilds a stored row as the track plus the stamp it was parsed with.
-StampedTrack stampedTrackFromRow(TrackRow row) => StampedTrack(
+StampedTrack stampedTrackFromRow(CatalogRow row) => StampedTrack(
       track: trackFromRow(row),
       stamp: fileStampFromRow(row),
     );
 
-/// Builds an insertable companion for [track], tagged with the [sourceId] it
-/// belongs to. `durationMs`/`artworkUri` are flattened to primitives here.
+/// The row to store for [track]. `duration`, `serverAddedAt` and `artworkUri`
+/// are flattened to primitives here; the catalog keeps whole seconds of the
+/// date.
 ///
 /// [stamp] records what the source file looked like when its tags were parsed,
 /// for the sources that have one (local files); omitting it stores nulls, which
 /// simply means the next scan re-parses that file.
-TracksCompanion trackToCompanion(
-  Track track,
-  String sourceId, {
-  LocalFileStamp? stamp,
-}) {
-  return TracksCompanion(
-    id: Value(track.id),
-    sourceId: Value(sourceId),
-    title: Value(track.title),
-    uri: Value(track.uri),
-    artistName: Value(track.artistName),
-    albumName: Value(track.albumName),
-    albumId: Value(track.albumId),
-    albumArtistName: Value(track.albumArtistName),
-    durationMs: Value(track.duration.inMilliseconds),
-    trackNumber: Value(track.trackNumber),
-    cueStartMs: Value(track.cueStart?.inMilliseconds),
-    cueEndMs: Value(track.cueEnd?.inMilliseconds),
-    cueSheetSizeBytes: Value(track.cueSheetSizeBytes),
-    cueSheetModifiedAtMs: Value(track.cueSheetModifiedAtMs),
-    artworkUri: Value(track.artworkUri?.toString()),
-    fileSizeBytes: Value(stamp?.sizeBytes),
-    fileModifiedAtMs: Value(stamp?.modifiedAtMs),
-    serverAddedAt: Value(track.serverAddedAt),
+CatalogNewRow trackToRow(Track track, {LocalFileStamp? stamp}) {
+  return CatalogNewRow(
+    id: _units(track.id),
+    title: _units(track.title),
+    uri: _units(track.uri),
+    artistName: _maybeUnits(track.artistName),
+    albumName: _maybeUnits(track.albumName),
+    albumId: _maybeUnits(track.albumId),
+    albumArtistName: _maybeUnits(track.albumArtistName),
+    durationMs: track.duration.inMilliseconds,
+    trackNumber: track.trackNumber,
+    cueStartMs: track.cueStart?.inMilliseconds,
+    cueEndMs: track.cueEnd?.inMilliseconds,
+    cueSheetSizeBytes: track.cueSheetSizeBytes,
+    cueSheetModifiedAtMs: track.cueSheetModifiedAtMs,
+    artworkUri: _maybeUnits(track.artworkUri?.toString()),
+    fileSizeBytes: stamp?.sizeBytes,
+    fileModifiedAtMs: stamp?.modifiedAtMs,
+    serverAddedAtMs: track.serverAddedAt?.millisecondsSinceEpoch,
   );
 }

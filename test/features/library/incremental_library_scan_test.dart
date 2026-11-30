@@ -1,18 +1,18 @@
 // The incremental scan wired the way the app wires it (#411): the Settings
-// rescan action, the scan, and the real Drift catalog storing the stamps.
+// rescan action, the scan, and the real SQLite catalog storing the stamps.
 //
 // The single-source rules live in
 // test/core/sources/local/local_incremental_scan_test.dart. This is about the
 // round trip: stamps written by one scan are what the next scan reads back.
 import 'dart:async';
 
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
 import 'package:linthra/core/models/track.dart';
+import 'package:linthra/core/native/api/catalog.dart';
 import 'package:linthra/core/platform/host_platform.dart';
 import 'package:linthra/core/repositories/music_library_repository.dart';
 import 'package:linthra/core/repositories/source_catalog_reader.dart';
@@ -23,9 +23,9 @@ import 'package:linthra/core/sources/local/local_audio_metadata.dart';
 import 'package:linthra/core/sources/local/local_file_stat.dart';
 import 'package:linthra/core/sources/local/local_metadata_reader.dart';
 import 'package:linthra/core/sources/local/local_scan_diagnostics.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/data/repositories/in_memory_local_tag_revision_store.dart';
 import 'package:linthra/data/repositories/in_memory_selected_music_folder_repository.dart';
@@ -135,7 +135,7 @@ class _HeldWrites
         StampedCatalogWriter {
   _HeldWrites(this._inner);
 
-  final DriftMusicLibraryRepository _inner;
+  final CatalogMusicLibraryRepository _inner;
   Completer<void>? _gate;
   Completer<void>? _reached;
 
@@ -267,20 +267,19 @@ void main() {
         selectedMusicFolderRepositoryProvider.overrideWithValue(
           InMemorySelectedMusicFolderRepository(initialFolders: roots),
         ),
-        // The real Drift repository over an in-memory SQLite instance: the
+        // The real catalog repository over an in-memory SQLite catalog: the
         // stamps have to survive an actual round trip through the schema, not
         // just through a fake that remembers whatever it was handed.
-        linthraDatabaseExecutorProvider.overrideWithValue(
-          NativeDatabase.memory(),
-        ),
+        catalogDatabaseFactoryProvider
+            .overrideWithValue(CatalogDatabase.memory),
         if (holdWrites)
           musicLibraryRepositoryProvider.overrideWith(
             (ref) => _HeldWrites(
-              DriftMusicLibraryRepository(ref.watch(linthraDatabaseProvider)),
+              CatalogMusicLibraryRepository(ref.watch(catalogDatabaseProvider)),
             ),
           )
         else
-          driftMusicLibraryRepositoryOverride,
+          catalogMusicLibraryRepositoryOverride,
         audioFileScannerProvider.overrideWithValue(files),
         localMetadataReaderProvider.overrideWithValue(tags),
         localFileStatReaderProvider.overrideWithValue(stats),
@@ -350,11 +349,11 @@ void main() {
       await c.read(selectedFolderControllerProvider.future);
       await c.read(localMusicControllerProvider.notifier).rescan();
 
-      final LinthraDatabase db = c.read(linthraDatabaseProvider);
-      final List<TrackRow> rows = await db.select(db.tracks).get();
+      final CatalogDatabase db = c.read(catalogDatabaseProvider);
+      final List<CatalogRow> rows = await db.run((s) => s.allTracks());
 
       expect(rows, hasLength(2));
-      for (final TrackRow row in rows) {
+      for (final CatalogRow row in rows) {
         expect(row.fileSizeBytes, isNotNull);
         expect(row.fileModifiedAtMs, isNotNull);
       }

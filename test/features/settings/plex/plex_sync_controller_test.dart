@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
@@ -13,8 +12,8 @@ import 'package:linthra/core/repositories/plex_sync_cache_store.dart';
 import 'package:linthra/core/repositories/reconciling_catalog_writer.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:linthra/data/repositories/in_memory_music_library_repository.dart';
 import 'package:linthra/data/repositories/in_memory_plex_session_store.dart';
 import 'package:linthra/data/repositories/in_memory_plex_sync_cache_store.dart';
@@ -763,9 +762,9 @@ void main() {
     // is what brings them back: an unchanged server must not hide that.
     test('a sync puts back Plex rows removed from the catalog', () async {
       // The real catalog, which counts a source's rows without loading them.
-      final db = LinthraDatabase.forTesting(NativeDatabase.memory());
+      final db = CatalogDatabase.memory();
       addTearDown(db.close);
-      final repo = DriftMusicLibraryRepository(db);
+      final repo = CatalogMusicLibraryRepository(db);
       final container = _container(session: _session, repository: repo);
       await container
           .read(plexSettingsControllerProvider.notifier)

@@ -68,8 +68,8 @@ Future<void> main(List<String> arguments) async {
   // MusicLibraryRepository instances drive both the UI (through providers) and
   // the platform media session: Android Auto browses the real catalog and the
   // notification / lock screen reflect the real controller. The production
-  // bindings it applies — the Drift catalog, the shared_preferences stores, the
-  // encrypted session storage, the real downloader/share/lyrics/cast services —
+  // bindings it applies (the SQLite catalog, the shared_preferences stores, the
+  // encrypted session storage, the real downloader/share/lyrics/cast services)
   // each carry their reasoning in [productionApplicationOverrides]. Tests keep
   // the in-memory defaults unless they opt into these bindings.
   final container = ProviderContainer(

@@ -9,10 +9,9 @@
 // same way.
 //
 // The prune cases run the real controller, the real HttpSubsonicClient and
-// the production Recording(Drift) repository stack.
+// the production Recording(catalog) repository stack.
 import 'dart:convert';
 
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -22,8 +21,8 @@ import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/sources/subsonic/http_subsonic_client.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_account_fingerprint.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_api.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:linthra/data/repositories/in_memory_library_added_store.dart';
 import 'package:linthra/data/repositories/in_memory_remote_catalog_owner_store.dart';
 import 'package:linthra/data/repositories/in_memory_subsonic_auto_sync_store.dart';
@@ -89,7 +88,7 @@ class _LegacyJsonNavidrome extends SyntheticNavidrome {
 }
 
 /// Syncs [server]'s library as alice into [db], from a restored session.
-Future<void> _sync(SyntheticNavidrome server, LinthraDatabase db) async {
+Future<void> _sync(SyntheticNavidrome server, CatalogDatabase db) async {
   final ProviderContainer container = ProviderContainer(overrides: <Override>[
     subsonicClientProvider.overrideWithValue(server.client()),
     subsonicSessionStoreProvider.overrideWithValue(
@@ -112,20 +111,19 @@ Future<void> _sync(SyntheticNavidrome server, LinthraDatabase db) async {
   await container.read(subsonicSyncControllerProvider.notifier).sync();
 }
 
-RecordingMusicLibraryRepository _repository(LinthraDatabase db) =>
+RecordingMusicLibraryRepository _repository(CatalogDatabase db) =>
     RecordingMusicLibraryRepository(
-      delegate: DriftMusicLibraryRepository(db),
+      delegate: CatalogMusicLibraryRepository(db),
       addedStore: InMemoryLibraryAddedStore(),
     );
 
-Future<Set<String>> _subsonicUris(LinthraDatabase db) async => <String>{
+Future<Set<String>> _subsonicUris(CatalogDatabase db) async => <String>{
       for (final Track t in await _repository(db).getAllTracks())
         if (t.uri.startsWith('subsonic:')) t.uri,
     };
 
-LinthraDatabase _openDatabase() {
-  final LinthraDatabase db =
-      LinthraDatabase.forTesting(NativeDatabase.memory());
+CatalogDatabase _openDatabase() {
+  final CatalogDatabase db = CatalogDatabase.memory();
   addTearDown(db.close);
   return db;
 }
@@ -222,7 +220,7 @@ void main() {
   });
 
   test("a re-sync keeps the song of an album that is down to one", () async {
-    final LinthraDatabase db = _openDatabase();
+    final CatalogDatabase db = _openDatabase();
     await _sync(SyntheticNavidrome(albums: 5, songsPerAlbum: 2), db);
     expect(await _subsonicUris(db), hasLength(10));
 
@@ -239,7 +237,7 @@ void main() {
 
   test('a re-sync keeps the album alone on the last album-list page', () async {
     // 501 albums: the second list page holds just album 500.
-    final LinthraDatabase db = _openDatabase();
+    final CatalogDatabase db = _openDatabase();
     await _sync(SyntheticNavidrome(albums: 501, songsPerAlbum: 1), db);
     expect(await _subsonicUris(db), hasLength(501));
 

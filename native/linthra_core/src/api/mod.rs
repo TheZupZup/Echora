@@ -4,6 +4,7 @@
 
 pub mod audiobookshelf;
 pub mod caches;
+pub mod catalog;
 pub mod core;
 pub mod downloads;
 pub mod favorites;

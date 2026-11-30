@@ -1,10 +1,10 @@
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/lifecycle/async_disposal_registry.dart';
 import 'package:linthra/core/platform/host_platform.dart';
 import 'package:linthra/core/services/remote_control_receiver.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
 import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/data/repositories/in_memory_playback_session_store.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
@@ -15,21 +15,36 @@ import 'counting_audio_player.dart';
 import 'fake_local_file_presence.dart';
 import 'recording_remote_control_receiver.dart';
 
-/// Opens [database]'s connection (drift opens lazily on the first query), so a
+/// Opens [database]'s connection (it opens lazily on the first query), so a
 /// later "is it closed?" assertion is about a connection that was really open.
-Future<void> openDatabase(LinthraDatabase database) async {
-  await database.customSelect('SELECT 1').get();
+Future<void> openDatabase(CatalogDatabase database) async {
+  await database.run((s) => s.count());
 }
 
 /// Whether [database] still answers queries. After `ApplicationHandle.shutdown()`
 /// has completed this must be false: the connection is closed, not closing.
-Future<bool> isDatabaseOpen(LinthraDatabase database) async {
+Future<bool> isDatabaseOpen(CatalogDatabase database) async {
   try {
-    await database.customSelect('SELECT 1').get();
+    await database.run((s) => s.count());
     return true;
   } catch (_) {
     return false;
   }
+}
+
+/// [WidgetTester.pumpAndSettle] for a widget test over this graph. The catalog
+/// answers from the Rust core's threads, and those answers reach the app as
+/// real events, which a widget test's fake clock does not deliver on its own:
+/// give the real event loop a turn between frames until the app has its
+/// library, then settle.
+Future<void> pumpAndSettleWithCatalog(WidgetTester tester) async {
+  for (int frame = 0; frame < 50; frame++) {
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 2)),
+    );
+  }
+  await tester.pumpAndSettle();
 }
 
 /// The Linux startup graph `main()` wires, with every seam that would reach a
@@ -37,7 +52,7 @@ Future<bool> isDatabaseOpen(LinthraDatabase database) async {
 ///
 /// Deliberately close to production: the container still builds the real
 /// [ActivePlaybackController], [LinuxPlaybackController], remote-control
-/// service/activator and Drift repositories, so a shutdown test exercises the
+/// service/activator and catalog repositories, so a shutdown test exercises the
 /// same teardown graph the app has.
 List<Override> linuxLifecycleOverrides({
   required CountingAudioPlayer audioPlayer,
@@ -54,8 +69,8 @@ List<Override> linuxLifecycleOverrides({
     localFilePresenceProvider.overrideWithValue(FakeLocalFilePresence.all()),
     // The real database provider, over an in-memory executor: its close is the
     // asynchronous teardown the lifecycle has to wait for.
-    linthraDatabaseExecutorProvider.overrideWithValue(NativeDatabase.memory()),
-    driftMusicLibraryRepositoryOverride,
+    catalogDatabaseFactoryProvider.overrideWithValue(CatalogDatabase.memory),
+    catalogMusicLibraryRepositoryOverride,
     playbackSessionStoreProvider
         .overrideWithValue(InMemoryPlaybackSessionStore()),
     if (remoteControlReceiver != null)

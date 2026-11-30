@@ -31,3 +31,4 @@ seed audiobookshelf_response seeds/audiobookshelf_response/*
 seed offline_file_names seeds/offline_file_names/*
 seed download_records seeds/download_records/*
 seed cache_index seeds/cache_index/*
+seed catalog_file seeds/catalog_file/*

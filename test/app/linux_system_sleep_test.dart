@@ -68,7 +68,7 @@ Future<(_RecordingPlayer, PlaybackController)> _pumpPlaying(
       child: const LinthraApp(),
     ),
   );
-  await tester.pumpAndSettle();
+  await pumpAndSettleWithCatalog(tester);
   final ProviderContainer container =
       ProviderScope.containerOf(tester.element(find.byType(LinthraApp)));
   (container.read(localPlaybackControllerProvider)
