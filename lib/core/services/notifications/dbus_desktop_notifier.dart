@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:dbus/dbus.dart';
 
 import '../../app_info.dart';
+import '../../native/api/mpris.dart';
 import 'desktop_notifier.dart';
 
 /// Which of the two D-Bus ways to show a notification is being used.
@@ -56,8 +57,9 @@ enum _SendOutcome { delivered, refused, timedOut }
 /// portal takes a serialized icon, and only accepted the `bytes` form from
 /// version 2 of its interface, so the cover is attached there only when the
 /// running portal says it is that new, and then as bytes read from Linthra's
-/// own cache, bounded by [maxImageBytes], rather than as a path the sandbox
-/// and the host would disagree about.
+/// own cache, bounded at 512 KiB (`MAX_IMAGE_BYTES` in the Rust core: a
+/// megabyte of image per track change does not belong on the session bus),
+/// rather than as a path the sandbox and the host would disagree about.
 class DBusDesktopNotifier implements DesktopNotifier {
   DBusDesktopNotifier({
     DBusClient Function() clientFactory = DBusClient.session,
@@ -77,16 +79,6 @@ class DBusDesktopNotifier implements DesktopNotifier {
   /// route. Fixed on purpose: the portal replaces a notification that reuses
   /// an id, which is exactly the behaviour wanted here.
   static const String notificationId = 'now-playing';
-
-  /// The largest cover worth sending as bytes, in bytes.
-  ///
-  /// Covers in Linthra's caches are bounded already (the media-session copy is
-  /// requested small, and embedded local art is capped at 1024 px), so this is
-  /// the backstop for an unexpectedly large one rather than the normal case: a
-  /// megabyte of image per track change does not belong on the session bus,
-  /// and a notification without a cover is a much smaller loss than a stalled
-  /// call.
-  static const int maxImageBytes = 512 * 1024;
 
   /// How long the spec route asks the daemon to keep the notification up.
   ///
@@ -123,20 +115,16 @@ class DBusDesktopNotifier implements DesktopNotifier {
 
   /// The route that last worked, or null while it is still unknown (or has
   /// just stopped working).
-  NotificationTransport? _transport;
+  /// Which route worked last, the portal's version and the id each new
+  /// notification replaces, kept in the Rust core (`Delivery` in
+  /// native/linthra_core/src/desktop_notify.rs).
+  final NotificationDelivery _delivery = NotificationDelivery();
 
-  /// The portal's interface version, once read successfully. Cached only on
-  /// success: a failed read must not pin the portal as unusable for the rest
-  /// of the session.
-  int? _portalVersion;
-
-  /// The id the daemon gave the last notification, passed back as
-  /// `replaces_id` so the next one takes its place instead of stacking.
-  int _replacesId = 0;
-
-  /// Which route was last used, for diagnostics and tests. Null until a
-  /// notification has actually been delivered.
-  NotificationTransport? get transport => _transport;
+  NotificationTransport? get transport => switch (_delivery.transport()) {
+        null => null,
+        NotificationRoute.portal => NotificationTransport.portal,
+        NotificationRoute.freedesktop => NotificationTransport.freedesktop,
+      };
 
   @override
   bool get isSupported => true;
@@ -147,39 +135,26 @@ class DBusDesktopNotifier implements DesktopNotifier {
     final DBusClient? client = _connect();
     if (client == null) return;
 
-    for (final NotificationTransport route in _routes) {
-      switch (await _send(client, route, notification)) {
-        case _SendOutcome.delivered:
-          _transport = route;
-          return;
-        case _SendOutcome.refused:
-          // Not on the bus, or it said no. Try the other route on the same
-          // connection.
-          continue;
-        case _SendOutcome.timedOut:
-          // A service that took the call and went quiet. The call is still
-          // outstanding, so give up the connection it is on rather than
-          // leaving it to land a stale notification later, and stop here: a
-          // second call to something that is not answering buys nothing.
-          await _discardClient();
-          _transport = null;
-          return;
+    for (final NotificationRoute route in _delivery.routes()) {
+      final _SendOutcome outcome = await _send(client, route, notification);
+      final bool tryNext = _delivery.attempted(
+        route: route,
+        outcome: switch (outcome) {
+          _SendOutcome.delivered => NotificationOutcome.delivered,
+          _SendOutcome.refused => NotificationOutcome.refused,
+          _SendOutcome.timedOut => NotificationOutcome.timedOut,
+        },
+      );
+      if (outcome == _SendOutcome.timedOut) {
+        // A call that never answers means a wedged bus, not a refusal:
+        // start over on a fresh connection next time.
+        await _discardClient();
       }
+      if (!tryNext) return;
     }
     // Nothing answered. Forget the route rather than pinning one that is not
     // there, so a daemon that shows up later is found on the next track.
-    _transport = null;
-  }
-
-  /// The routes to try, in order: whichever worked last, then the rest.
-  Iterable<NotificationTransport> get _routes {
-    final NotificationTransport? known = _transport;
-    if (known == null) return NotificationTransport.values;
-    return <NotificationTransport>[
-      known,
-      for (final NotificationTransport route in NotificationTransport.values)
-        if (route != known) route,
-    ];
+    _delivery.exhausted();
   }
 
   /// The bus connection, opened on first use.
@@ -198,16 +173,16 @@ class DBusDesktopNotifier implements DesktopNotifier {
 
   Future<_SendOutcome> _send(
     DBusClient client,
-    NotificationTransport route,
+    NotificationRoute route,
     DesktopNotification notification,
   ) async {
     try {
       final bool delivered;
       switch (route) {
-        case NotificationTransport.portal:
+        case NotificationRoute.portal:
           delivered =
               await _sendPortal(client, notification).timeout(callDeadline);
-        case NotificationTransport.freedesktop:
+        case NotificationRoute.freedesktop:
           delivered = await _sendFreedesktop(client, notification)
               .timeout(callDeadline);
       }
@@ -243,9 +218,11 @@ class DBusDesktopNotifier implements DesktopNotifier {
     DBusClient client,
     DesktopNotification notification,
   ) async {
-    final int version = await _readPortalVersion(client);
+    final PortalTakes takes = NotificationDelivery.portalTakes(
+      version: await _readPortalVersion(client),
+    );
     // No readable version means no portal to talk to.
-    if (version < 1) return false;
+    if (!takes.notification) return false;
 
     final Map<String, DBusValue> body = <String, DBusValue>{
       'title': DBusString(notification.title),
@@ -254,7 +231,7 @@ class DBusDesktopNotifier implements DesktopNotifier {
       // do-not-disturb break-through on the desktops that honour priorities.
       'priority': const DBusString('low'),
     };
-    if (version >= 2) {
+    if (takes.icon) {
       final Uint8List? bytes = await _imageBytes(notification.image);
       if (bytes != null) {
         // The `g_icon_serialize` form for a GBytesIcon: ('bytes', <ay>).
@@ -280,7 +257,7 @@ class DBusDesktopNotifier implements DesktopNotifier {
 
   /// The portal's `version` property, or 0 when there is no portal to ask.
   Future<int> _readPortalVersion(DBusClient client) async {
-    final int? known = _portalVersion;
+    final int? known = _delivery.portalVersion();
     if (known != null) return known;
     try {
       final DBusMethodSuccessResponse reply = await client.callMethod(
@@ -297,12 +274,13 @@ class DBusDesktopNotifier implements DesktopNotifier {
           reply.returnValues.isEmpty ? null : reply.returnValues.first;
       final DBusValue? value =
           returned is DBusVariant ? returned.value : returned;
-      if (value is! DBusUint32) return 0;
-      return _portalVersion = value.value;
+      return _delivery.readPortalVersion(
+        version: value is DBusUint32 ? value.value : null,
+      );
     } catch (_) {
-      // Not cached: a portal that is merely slow or restarting must still get
+      // Not kept: a portal that is merely slow or restarting must still get
       // another chance on the next track.
-      return 0;
+      return _delivery.readPortalVersion();
     }
   }
 
@@ -327,12 +305,14 @@ class DBusDesktopNotifier implements DesktopNotifier {
       name: 'Notify',
       values: <DBusValue>[
         const DBusString(AppInfo.name),
-        DBusUint32(_replacesId),
+        DBusUint32(_delivery.replacesId()),
         // An icon-theme name, not a path: the same one the installed desktop
         // entry's `Icon=` resolves through.
         const DBusString(desktopEntry),
         DBusString(notification.title),
-        DBusString(_escapeBodyMarkup(notification.body)),
+        DBusString(String.fromCharCodes(notificationBodyMarkup(
+          body: Uint16List.fromList(notification.body.codeUnits),
+        ))),
         // No actions. A notification with buttons would be a second transport
         // control, and the shell already has the MPRIS one.
         DBusArray.string(const <String>[]),
@@ -342,7 +322,7 @@ class DBusDesktopNotifier implements DesktopNotifier {
     );
     final DBusValue? id =
         reply.returnValues.isEmpty ? null : reply.returnValues.first;
-    if (id is DBusUint32) _replacesId = id.value;
+    _delivery.notified(id: id is DBusUint32 ? id.value : null);
     return true;
   }
 
@@ -362,13 +342,8 @@ class DBusDesktopNotifier implements DesktopNotifier {
   /// send), so escaping there would put a visible `&amp;` in a song's title.
   /// The spec's `summary` is not markup either and is left alone for the same
   /// reason.
-  static String _escapeBodyMarkup(String body) => body
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;');
-
   /// The cover's bytes, or null when there is no cover, it cannot be read, or
-  /// it is larger than [maxImageBytes].
+  /// it is larger than the Rust core lets through inline.
   Future<Uint8List?> _imageBytes(Uri? image) async {
     if (image == null || !image.isScheme('file')) return null;
     try {
@@ -383,7 +358,7 @@ class DBusDesktopNotifier implements DesktopNotifier {
   static Future<Uint8List?> _readImageFile(Uri image) async {
     final File file = File(image.toFilePath());
     if (!await file.exists()) return null;
-    if (await file.length() > maxImageBytes) return null;
+    if (!notificationImageFits(size: await file.length())) return null;
     return file.readAsBytes();
   }
 

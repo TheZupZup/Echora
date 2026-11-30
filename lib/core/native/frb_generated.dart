@@ -18,6 +18,7 @@ import 'api/http.dart';
 import 'api/jellyfin.dart';
 import 'api/lyrics.dart';
 import 'api/media.dart';
+import 'api/mpris.dart';
 import 'api/offline_files.dart';
 import 'api/playlists.dart';
 import 'api/plex.dart';
@@ -85,7 +86,7 @@ class LinthraBridge extends BaseEntrypoint<LinthraBridgeApi,
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => -1297936239;
+  int get rustContentHash => 1801519845;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -242,6 +243,84 @@ abstract class LinthraBridgeApi extends BaseApi {
   JellyfinListingStep crateApiJellyfinJellyfinListingTransportFailed(
       {required JellyfinListing that});
 
+  void crateApiMprisMprisPlayerAnnounced(
+      {required MprisPlayer that,
+      required MprisState state,
+      required PlatformInt64 positionUs});
+
+  MprisPlayer crateApiMprisMprisPlayerNew();
+
+  bool crateApiMprisMprisPlayerPlayPausePauses(
+      {required MprisPlayer that, required MprisState state});
+
+  MprisProperties crateApiMprisMprisPlayerProperties(
+      {required MprisPlayer that, required MprisState state});
+
+  MprisSeek crateApiMprisMprisPlayerSeek(
+      {required MprisPlayer that,
+      required MprisState state,
+      required PlatformInt64 offsetUs});
+
+  MprisSeek crateApiMprisMprisPlayerSetPosition(
+      {required MprisPlayer that,
+      required MprisState state,
+      required String trackId,
+      required PlatformInt64 positionUs});
+
+  PlatformInt64? crateApiMprisMprisPlayerSyncSeek(
+      {required MprisPlayer that, required MprisState state});
+
+  bool crateApiMprisNotificationDeliveryAttempted(
+      {required NotificationDelivery that,
+      required NotificationRoute route,
+      required NotificationOutcome outcome});
+
+  void crateApiMprisNotificationDeliveryExhausted(
+      {required NotificationDelivery that});
+
+  NotificationDelivery crateApiMprisNotificationDeliveryNew();
+
+  void crateApiMprisNotificationDeliveryNotified(
+      {required NotificationDelivery that, int? id});
+
+  PortalTakes crateApiMprisNotificationDeliveryPortalTakes(
+      {required int version});
+
+  int? crateApiMprisNotificationDeliveryPortalVersion(
+      {required NotificationDelivery that});
+
+  int crateApiMprisNotificationDeliveryReadPortalVersion(
+      {required NotificationDelivery that, int? version});
+
+  int crateApiMprisNotificationDeliveryReplacesId(
+      {required NotificationDelivery that});
+
+  List<NotificationRoute> crateApiMprisNotificationDeliveryRoutes(
+      {required NotificationDelivery that});
+
+  NotificationRoute? crateApiMprisNotificationDeliveryTransport(
+      {required NotificationDelivery that});
+
+  PacerStep crateApiMprisNotificationPacerDispose(
+      {required NotificationPacer that});
+
+  NotificationPacer crateApiMprisNotificationPacerNew(
+      {required PlatformInt64 minIntervalUs});
+
+  PacerStep crateApiMprisNotificationPacerOnState(
+      {required NotificationPacer that,
+      required bool supported,
+      MprisTrack? track,
+      required PlatformInt64 token,
+      required bool playing,
+      required bool enabled,
+      required PlatformInt64 nowUs});
+
+  PacerStep crateApiMprisNotificationPacerOnTimer(
+      {required NotificationPacer that,
+      required bool enabled,
+      required PlatformInt64 nowUs});
+
   Future<void> crateApiOfflineFilesOfflineDraftAdd(
       {required OfflineDraft that, required List<int> chunk});
 
@@ -370,6 +449,27 @@ abstract class LinthraBridgeApi extends BaseApi {
 
   Future<List<ArtworkCover>> crateApiCachesListArtworkCovers(
       {required String dir});
+
+  List<String> crateApiMprisMprisBusNames(
+      {required PlatformInt64 processId, required List<int> random});
+
+  MprisCall crateApiMprisMprisCall(
+      {required String iface, required String name, required String signature});
+
+  MprisSetProperty crateApiMprisMprisSetProperty(
+      {required String iface,
+      required String name,
+      required String signature,
+      String? loopStatus});
+
+  Uint16List crateApiMprisNotificationBodyMarkup({required List<int> body});
+
+  NotificationImage crateApiMprisNotificationImage({required String scheme});
+
+  bool crateApiMprisNotificationImageFits({required PlatformInt64 size});
+
+  NowPlayingContent crateApiMprisNowPlayingContent(
+      {required List<int> title, Uint16List? artist, Uint16List? album});
 
   String crateApiOfflineFilesOfflineFileName(
       {required List<int> trackId, Uint16List? extension_});
@@ -582,6 +682,32 @@ abstract class LinthraBridgeApi extends BaseApi {
 
   CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_JellyfinListingPtr;
+
+  RustArcIncrementStrongCountFnType
+      get rust_arc_increment_strong_count_MprisPlayer;
+
+  RustArcDecrementStrongCountFnType
+      get rust_arc_decrement_strong_count_MprisPlayer;
+
+  CrossPlatformFinalizerArg get rust_arc_decrement_strong_count_MprisPlayerPtr;
+
+  RustArcIncrementStrongCountFnType
+      get rust_arc_increment_strong_count_NotificationDelivery;
+
+  RustArcDecrementStrongCountFnType
+      get rust_arc_decrement_strong_count_NotificationDelivery;
+
+  CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_NotificationDeliveryPtr;
+
+  RustArcIncrementStrongCountFnType
+      get rust_arc_increment_strong_count_NotificationPacer;
+
+  RustArcDecrementStrongCountFnType
+      get rust_arc_decrement_strong_count_NotificationPacer;
+
+  CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_NotificationPacerPtr;
 
   RustArcIncrementStrongCountFnType
       get rust_arc_increment_strong_count_OfflineDraft;
@@ -1757,6 +1883,595 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  void crateApiMprisMprisPlayerAnnounced(
+      {required MprisPlayer that,
+      required MprisState state,
+      required PlatformInt64 positionUs}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+            that, serializer);
+        sse_encode_box_autoadd_mpris_state(state, serializer);
+        sse_encode_i_64(positionUs, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 41)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_unit,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisPlayerAnnouncedConstMeta,
+      argValues: [that, state, positionUs],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisPlayerAnnouncedConstMeta =>
+      const TaskConstMeta(
+        debugName: "MprisPlayer_announced",
+        argNames: ["that", "state", "positionUs"],
+      );
+
+  @override
+  MprisPlayer crateApiMprisMprisPlayerNew() {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 42)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData:
+            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisPlayerNewConstMeta,
+      argValues: [],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisPlayerNewConstMeta =>
+      const TaskConstMeta(
+        debugName: "MprisPlayer_new",
+        argNames: [],
+      );
+
+  @override
+  bool crateApiMprisMprisPlayerPlayPausePauses(
+      {required MprisPlayer that, required MprisState state}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+            that, serializer);
+        sse_encode_box_autoadd_mpris_state(state, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 43)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_bool,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisPlayerPlayPausePausesConstMeta,
+      argValues: [that, state],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisPlayerPlayPausePausesConstMeta =>
+      const TaskConstMeta(
+        debugName: "MprisPlayer_play_pause_pauses",
+        argNames: ["that", "state"],
+      );
+
+  @override
+  MprisProperties crateApiMprisMprisPlayerProperties(
+      {required MprisPlayer that, required MprisState state}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+            that, serializer);
+        sse_encode_box_autoadd_mpris_state(state, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 44)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_mpris_properties,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisPlayerPropertiesConstMeta,
+      argValues: [that, state],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisPlayerPropertiesConstMeta =>
+      const TaskConstMeta(
+        debugName: "MprisPlayer_properties",
+        argNames: ["that", "state"],
+      );
+
+  @override
+  MprisSeek crateApiMprisMprisPlayerSeek(
+      {required MprisPlayer that,
+      required MprisState state,
+      required PlatformInt64 offsetUs}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+            that, serializer);
+        sse_encode_box_autoadd_mpris_state(state, serializer);
+        sse_encode_i_64(offsetUs, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 45)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_mpris_seek,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisPlayerSeekConstMeta,
+      argValues: [that, state, offsetUs],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisPlayerSeekConstMeta =>
+      const TaskConstMeta(
+        debugName: "MprisPlayer_seek",
+        argNames: ["that", "state", "offsetUs"],
+      );
+
+  @override
+  MprisSeek crateApiMprisMprisPlayerSetPosition(
+      {required MprisPlayer that,
+      required MprisState state,
+      required String trackId,
+      required PlatformInt64 positionUs}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+            that, serializer);
+        sse_encode_box_autoadd_mpris_state(state, serializer);
+        sse_encode_String(trackId, serializer);
+        sse_encode_i_64(positionUs, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 46)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_mpris_seek,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisPlayerSetPositionConstMeta,
+      argValues: [that, state, trackId, positionUs],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisPlayerSetPositionConstMeta =>
+      const TaskConstMeta(
+        debugName: "MprisPlayer_set_position",
+        argNames: ["that", "state", "trackId", "positionUs"],
+      );
+
+  @override
+  PlatformInt64? crateApiMprisMprisPlayerSyncSeek(
+      {required MprisPlayer that, required MprisState state}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+            that, serializer);
+        sse_encode_box_autoadd_mpris_state(state, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 47)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_opt_box_autoadd_i_64,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisPlayerSyncSeekConstMeta,
+      argValues: [that, state],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisPlayerSyncSeekConstMeta =>
+      const TaskConstMeta(
+        debugName: "MprisPlayer_sync_seek",
+        argNames: ["that", "state"],
+      );
+
+  @override
+  bool crateApiMprisNotificationDeliveryAttempted(
+      {required NotificationDelivery that,
+      required NotificationRoute route,
+      required NotificationOutcome outcome}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+            that, serializer);
+        sse_encode_notification_route(route, serializer);
+        sse_encode_notification_outcome(outcome, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 48)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_bool,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryAttemptedConstMeta,
+      argValues: [that, route, outcome],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationDeliveryAttemptedConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationDelivery_attempted",
+        argNames: ["that", "route", "outcome"],
+      );
+
+  @override
+  void crateApiMprisNotificationDeliveryExhausted(
+      {required NotificationDelivery that}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+            that, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 49)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_unit,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryExhaustedConstMeta,
+      argValues: [that],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationDeliveryExhaustedConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationDelivery_exhausted",
+        argNames: ["that"],
+      );
+
+  @override
+  NotificationDelivery crateApiMprisNotificationDeliveryNew() {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 50)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData:
+            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryNewConstMeta,
+      argValues: [],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationDeliveryNewConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationDelivery_new",
+        argNames: [],
+      );
+
+  @override
+  void crateApiMprisNotificationDeliveryNotified(
+      {required NotificationDelivery that, int? id}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+            that, serializer);
+        sse_encode_opt_box_autoadd_u_32(id, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 51)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_unit,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryNotifiedConstMeta,
+      argValues: [that, id],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationDeliveryNotifiedConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationDelivery_notified",
+        argNames: ["that", "id"],
+      );
+
+  @override
+  PortalTakes crateApiMprisNotificationDeliveryPortalTakes(
+      {required int version}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_u_32(version, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 52)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_portal_takes,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryPortalTakesConstMeta,
+      argValues: [version],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationDeliveryPortalTakesConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationDelivery_portal_takes",
+        argNames: ["version"],
+      );
+
+  @override
+  int? crateApiMprisNotificationDeliveryPortalVersion(
+      {required NotificationDelivery that}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+            that, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 53)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_opt_box_autoadd_u_32,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryPortalVersionConstMeta,
+      argValues: [that],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationDeliveryPortalVersionConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationDelivery_portal_version",
+        argNames: ["that"],
+      );
+
+  @override
+  int crateApiMprisNotificationDeliveryReadPortalVersion(
+      {required NotificationDelivery that, int? version}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+            that, serializer);
+        sse_encode_opt_box_autoadd_u_32(version, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 54)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_u_32,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryReadPortalVersionConstMeta,
+      argValues: [that, version],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta
+      get kCrateApiMprisNotificationDeliveryReadPortalVersionConstMeta =>
+          const TaskConstMeta(
+            debugName: "NotificationDelivery_read_portal_version",
+            argNames: ["that", "version"],
+          );
+
+  @override
+  int crateApiMprisNotificationDeliveryReplacesId(
+      {required NotificationDelivery that}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+            that, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 55)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_u_32,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryReplacesIdConstMeta,
+      argValues: [that],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationDeliveryReplacesIdConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationDelivery_replaces_id",
+        argNames: ["that"],
+      );
+
+  @override
+  List<NotificationRoute> crateApiMprisNotificationDeliveryRoutes(
+      {required NotificationDelivery that}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+            that, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 56)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_list_notification_route,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryRoutesConstMeta,
+      argValues: [that],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationDeliveryRoutesConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationDelivery_routes",
+        argNames: ["that"],
+      );
+
+  @override
+  NotificationRoute? crateApiMprisNotificationDeliveryTransport(
+      {required NotificationDelivery that}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+            that, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 57)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_opt_box_autoadd_notification_route,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationDeliveryTransportConstMeta,
+      argValues: [that],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationDeliveryTransportConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationDelivery_transport",
+        argNames: ["that"],
+      );
+
+  @override
+  PacerStep crateApiMprisNotificationPacerDispose(
+      {required NotificationPacer that}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+            that, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 58)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_pacer_step,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationPacerDisposeConstMeta,
+      argValues: [that],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationPacerDisposeConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationPacer_dispose",
+        argNames: ["that"],
+      );
+
+  @override
+  NotificationPacer crateApiMprisNotificationPacerNew(
+      {required PlatformInt64 minIntervalUs}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_i_64(minIntervalUs, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 59)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData:
+            sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationPacerNewConstMeta,
+      argValues: [minIntervalUs],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationPacerNewConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationPacer_new",
+        argNames: ["minIntervalUs"],
+      );
+
+  @override
+  PacerStep crateApiMprisNotificationPacerOnState(
+      {required NotificationPacer that,
+      required bool supported,
+      MprisTrack? track,
+      required PlatformInt64 token,
+      required bool playing,
+      required bool enabled,
+      required PlatformInt64 nowUs}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+            that, serializer);
+        sse_encode_bool(supported, serializer);
+        sse_encode_opt_box_autoadd_mpris_track(track, serializer);
+        sse_encode_i_64(token, serializer);
+        sse_encode_bool(playing, serializer);
+        sse_encode_bool(enabled, serializer);
+        sse_encode_i_64(nowUs, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 60)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_pacer_step,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationPacerOnStateConstMeta,
+      argValues: [that, supported, track, token, playing, enabled, nowUs],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationPacerOnStateConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationPacer_on_state",
+        argNames: [
+          "that",
+          "supported",
+          "track",
+          "token",
+          "playing",
+          "enabled",
+          "nowUs"
+        ],
+      );
+
+  @override
+  PacerStep crateApiMprisNotificationPacerOnTimer(
+      {required NotificationPacer that,
+      required bool enabled,
+      required PlatformInt64 nowUs}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+            that, serializer);
+        sse_encode_bool(enabled, serializer);
+        sse_encode_i_64(nowUs, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 61)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_pacer_step,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationPacerOnTimerConstMeta,
+      argValues: [that, enabled, nowUs],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationPacerOnTimerConstMeta =>
+      const TaskConstMeta(
+        debugName: "NotificationPacer_on_timer",
+        argNames: ["that", "enabled", "nowUs"],
+      );
+
+  @override
   Future<void> crateApiOfflineFilesOfflineDraftAdd(
       {required OfflineDraft that, required List<int> chunk}) {
     return handler.executeNormal(NormalTask(
@@ -1766,7 +2481,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
             that, serializer);
         sse_encode_list_prim_u_8_loose(chunk, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 41, port: port_);
+            funcId: 62, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -1793,7 +2508,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
             that, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 42, port: port_);
+            funcId: 63, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -1819,7 +2534,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
             that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 43)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 64)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_i_64,
@@ -1847,7 +2562,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
             that, serializer);
         sse_encode_opt_list_prim_u_16_strict(extension_, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 44, port: port_);
+            funcId: 65, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -1873,7 +2588,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_u_32(pageSize, serializer);
         sse_encode_u_32(maxPages, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 45)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 66)!;
       },
       codec: SseCodec(
         decodeSuccessData:
@@ -1905,7 +2620,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_i_64(received, serializer);
         sse_encode_opt_box_autoadd_i_64(total, serializer);
         sse_encode_list_String(ids, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 46)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 67)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_plex_listing_step,
@@ -1930,7 +2645,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexListing(
             that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 47)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 68)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_plex_listing_step,
@@ -1955,7 +2670,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
             that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 48)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 69)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -1982,7 +2697,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
             that, serializer);
         sse_encode_bool(refused, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 49)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 70)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -2008,7 +2723,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_u_32(maxAttempts, serializer);
         sse_encode_u_32(maxFailures, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 50)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 71)!;
       },
       codec: SseCodec(
         decodeSuccessData:
@@ -2033,7 +2748,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
             that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 51)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 72)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -2060,7 +2775,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
             that, serializer);
         sse_encode_u_32(songCount, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 52)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 73)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_walk_step,
@@ -2087,7 +2802,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
             that, serializer);
         sse_encode_bool(keepGoing, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 53)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 74)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_walk_step,
@@ -2114,7 +2829,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
             that, serializer);
         sse_encode_subsonic_failure_kind(kind, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 54)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 75)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_walk_step,
@@ -2145,7 +2860,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_u_32(maxPages, serializer);
         sse_encode_u_32(batchSize, serializer);
         sse_encode_list_prim_u_32_loose(retryMs, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 55)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 76)!;
       },
       codec: SseCodec(
         decodeSuccessData:
@@ -2176,7 +2891,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
             that, serializer);
         sse_encode_list_String(albumIds, serializer);
         sse_encode_u_32(entryCount, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 56)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 77)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_walk_step,
@@ -2202,7 +2917,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
             that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 57)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 78)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_walk_step,
@@ -2228,7 +2943,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
             that, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 58)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 79)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_walk_step,
@@ -2252,7 +2967,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_8_loose(head, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 59)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 80)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -2281,7 +2996,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_i_64(rawCount, serializer);
         sse_encode_i_64(rawRead, serializer);
         sse_encode_i_64(total, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 60)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 81)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -2310,7 +3025,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(libraryId, serializer);
         sse_encode_i_64(limit, serializer);
         sse_encode_i_64(page, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 61)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 82)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_abs_address,
@@ -2334,7 +3049,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     return handler.executeSync(SyncTask(
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 62)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 83)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_abs_paths,
@@ -2359,7 +3074,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_i_64(code, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 63)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 84)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_abs_status,
@@ -2383,7 +3098,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: (port_) {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 64, port: port_);
+            funcId: 85, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_u_32,
@@ -2410,7 +3125,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_u_32(to, serializer);
         sse_encode_StreamSink_u_32_Sse(sink, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 65, port: port_);
+            funcId: 86, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -2439,7 +3154,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_box_autoadd_cache_entry(e, serializer);
         sse_encode_list_String(protect, serializer);
         sse_encode_bool(onlyPreloaded, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 66)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 87)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -2469,7 +3184,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_prim_u_16_loose(trackId, serializer);
         sse_encode_opt_box_autoadd_offline_faults(faults, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 67, port: port_);
+            funcId: 88, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData:
@@ -2497,7 +3212,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(dir, serializer);
         sse_encode_String(name, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 68, port: port_);
+            funcId: 89, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -2533,7 +3248,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_bool(followRedirects, serializer);
         sse_encode_StreamSink_http_part_Sse(sink, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 69, port: port_);
+            funcId: 90, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -2568,7 +3283,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(root, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 70, port: port_);
+            funcId: 91, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -2591,7 +3306,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_opt_String(contentType, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 71)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 92)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -2622,7 +3337,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(version, serializer);
         sse_encode_String(deviceId, serializer);
         sse_encode_opt_String(token, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 72)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 93)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -2646,7 +3361,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_opt_String(version, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 73)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 94)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_jellyfin_support,
@@ -2677,7 +3392,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_String(segments, serializer);
         sse_encode_list_jellyfin_param(params, serializer);
         sse_encode_bool(websocket, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 74)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 95)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -2703,7 +3418,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_jellyfin_call(call, serializer);
         sse_encode_u_16(status, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 75)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 96)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_jellyfin_verdict,
@@ -2729,7 +3444,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_u_16(status, serializer);
         sse_encode_opt_String(contentType, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 76)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 97)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_jellyfin_verdict,
@@ -2755,7 +3470,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_u_16(status, serializer);
         sse_encode_opt_String(contentType, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 77)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 98)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_stream_verdict,
@@ -2781,7 +3496,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(dir, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 78, port: port_);
+            funcId: 99, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_artwork_cover,
@@ -2800,6 +3515,189 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  List<String> crateApiMprisMprisBusNames(
+      {required PlatformInt64 processId, required List<int> random}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_i_64(processId, serializer);
+        sse_encode_list_prim_u_32_loose(random, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 100)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_list_String,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisBusNamesConstMeta,
+      argValues: [processId, random],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisBusNamesConstMeta => const TaskConstMeta(
+        debugName: "mpris_bus_names",
+        argNames: ["processId", "random"],
+      );
+
+  @override
+  MprisCall crateApiMprisMprisCall(
+      {required String iface,
+      required String name,
+      required String signature}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(iface, serializer);
+        sse_encode_String(name, serializer);
+        sse_encode_String(signature, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 101)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_mpris_call,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisCallConstMeta,
+      argValues: [iface, name, signature],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisCallConstMeta => const TaskConstMeta(
+        debugName: "mpris_call",
+        argNames: ["iface", "name", "signature"],
+      );
+
+  @override
+  MprisSetProperty crateApiMprisMprisSetProperty(
+      {required String iface,
+      required String name,
+      required String signature,
+      String? loopStatus}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(iface, serializer);
+        sse_encode_String(name, serializer);
+        sse_encode_String(signature, serializer);
+        sse_encode_opt_String(loopStatus, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 102)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_mpris_set_property,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisMprisSetPropertyConstMeta,
+      argValues: [iface, name, signature, loopStatus],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisMprisSetPropertyConstMeta =>
+      const TaskConstMeta(
+        debugName: "mpris_set_property",
+        argNames: ["iface", "name", "signature", "loopStatus"],
+      );
+
+  @override
+  Uint16List crateApiMprisNotificationBodyMarkup({required List<int> body}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_list_prim_u_16_loose(body, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 103)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_list_prim_u_16_strict,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationBodyMarkupConstMeta,
+      argValues: [body],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationBodyMarkupConstMeta =>
+      const TaskConstMeta(
+        debugName: "notification_body_markup",
+        argNames: ["body"],
+      );
+
+  @override
+  NotificationImage crateApiMprisNotificationImage({required String scheme}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(scheme, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 104)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_notification_image,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationImageConstMeta,
+      argValues: [scheme],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationImageConstMeta =>
+      const TaskConstMeta(
+        debugName: "notification_image",
+        argNames: ["scheme"],
+      );
+
+  @override
+  bool crateApiMprisNotificationImageFits({required PlatformInt64 size}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_i_64(size, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 105)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_bool,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNotificationImageFitsConstMeta,
+      argValues: [size],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNotificationImageFitsConstMeta =>
+      const TaskConstMeta(
+        debugName: "notification_image_fits",
+        argNames: ["size"],
+      );
+
+  @override
+  NowPlayingContent crateApiMprisNowPlayingContent(
+      {required List<int> title, Uint16List? artist, Uint16List? album}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_list_prim_u_16_loose(title, serializer);
+        sse_encode_opt_list_prim_u_16_strict(artist, serializer);
+        sse_encode_opt_list_prim_u_16_strict(album, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 106)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_now_playing_content,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiMprisNowPlayingContentConstMeta,
+      argValues: [title, artist, album],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiMprisNowPlayingContentConstMeta =>
+      const TaskConstMeta(
+        debugName: "now_playing_content",
+        argNames: ["title", "artist", "album"],
+      );
+
+  @override
   String crateApiOfflineFilesOfflineFileName(
       {required List<int> trackId, Uint16List? extension_}) {
     return handler.executeSync(SyncTask(
@@ -2807,7 +3705,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_16_loose(trackId, serializer);
         sse_encode_opt_list_prim_u_16_strict(extension_, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 79)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 107)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -2831,7 +3729,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(name, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 80)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 108)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -2858,7 +3756,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(dir, serializer);
         sse_encode_String(name, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 81, port: port_);
+            funcId: 109, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_String,
@@ -2885,7 +3783,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(dir, serializer);
         sse_encode_String(name, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 82, port: port_);
+            funcId: 110, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_i_64,
@@ -2908,7 +3806,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     return handler.executeSync(SyncTask(
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 83)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 111)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_i_64,
@@ -2932,7 +3830,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(raw, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 84)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 112)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_jellyfin_version,
@@ -2956,7 +3854,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(text, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 85)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 113)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_lyrics_line,
@@ -2980,7 +3878,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(text, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 86)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 114)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_lyrics_line,
@@ -3006,7 +3904,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_artwork_cover(covers, serializer);
         sse_encode_i_64(maxBytes, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 87)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 115)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_artwork_trim,
@@ -3032,7 +3930,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_pl_clear(current, serializer);
         sse_encode_opt_box_autoadd_pl_source(source, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 88)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 116)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_pl_action_kind,
@@ -3073,7 +3971,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_i_64(fetch, serializer);
         sse_encode_bool(creating, serializer);
         sse_encode_list_pl_delete(deletes, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 89)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 117)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_pl_merge_plan,
@@ -3119,7 +4017,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_list_prim_u_16_strict(tracks, serializer);
         sse_encode_list_list_prim_u_16_strict(uris, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 90)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 118)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_pl_added,
@@ -3148,7 +4046,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_list_prim_u_16_strict(songs, serializer);
         sse_encode_list_list_prim_u_16_strict(shown, serializer);
         sse_encode_u_32(index, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 91)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 119)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_i_64,
@@ -3179,7 +4077,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_list_prim_u_16_strict(schemes, serializer);
         sse_encode_list_list_prim_u_16_strict(catalogIds, serializer);
         sse_encode_list_list_prim_u_16_strict(catalogUris, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 92)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 120)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_opt_list_list_prim_u_16_strict,
@@ -3205,7 +4103,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_list_prim_u_16_strict(tracks, serializer);
         sse_encode_list_prim_u_16_loose(uri, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 93)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 121)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_pl_removed,
@@ -3236,7 +4134,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_i_64(oldIndex, serializer);
         sse_encode_i_64(newIndex, serializer);
         sse_encode_opt_list_list_prim_u_16_strict(shown, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 94)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 122)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_list_prim_u_16_strict,
@@ -3265,7 +4163,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_list_prim_u_16_strict(tracks, serializer);
         sse_encode_list_prim_u_16_loose(from, serializer);
         sse_encode_list_prim_u_16_loose(to, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 95)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 123)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_list_prim_u_16_strict,
@@ -3294,7 +4192,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_list_prim_u_16_strict(tracks, serializer);
         sse_encode_list_prim_u_16_loose(uri, serializer);
         sse_encode_list_pl_at(positions, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 96)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 124)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_list_prim_u_16_strict,
@@ -3325,7 +4223,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_list_prim_u_16_strict(shown, serializer);
         sse_encode_i_64(from, serializer);
         sse_encode_i_64(to, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 97)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 125)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_list_prim_u_16_strict,
@@ -3349,7 +4247,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_bool(relay, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 98)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 126)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_prim_u_32_strict,
@@ -3375,7 +4273,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(thumbPath, serializer);
         sse_encode_opt_box_autoadd_i_64(size, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 99)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 127)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_plex_address,
@@ -3398,7 +4296,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_opt_String(query, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 100)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 128)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -3422,7 +4320,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(ratingKey, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 101)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 129)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -3446,7 +4344,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(provides, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 102)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 130)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_bool,
@@ -3470,7 +4368,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(text, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 103)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 131)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_prim_u_16_strict,
@@ -3501,7 +4399,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_i_64(itemType, serializer);
         sse_encode_opt_box_autoadd_i_64(start, serializer);
         sse_encode_opt_box_autoadd_i_64(size, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 104)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 132)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_plex_address,
@@ -3527,7 +4425,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_String(provides, serializer);
         sse_encode_list_bool(owned, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 105)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 133)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_prim_u_32_strict,
@@ -3553,7 +4451,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_plex_call(call, serializer);
         sse_encode_i_64(code, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 106)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 134)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_plex_status,
@@ -3583,7 +4481,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(state, serializer);
         sse_encode_i_64(timeMs, serializer);
         sse_encode_opt_box_autoadd_i_64(durationMs, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 107)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 135)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -3612,7 +4510,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(clientIdentifier, serializer);
         sse_encode_String(code, serializer);
         sse_encode_String(product, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 108)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 136)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -3636,7 +4534,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(uuid, serializer);
         sse_encode_opt_String(pin, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 109)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 137)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -3662,7 +4560,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(query, serializer);
         sse_encode_String(token, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 110)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 138)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -3690,7 +4588,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_cache_entry(entries, serializer);
         sse_encode_list_String(protect, serializer);
         sse_encode_i_64(maxBytes, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 111)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 139)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_i_64,
@@ -3719,7 +4617,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_abs_read(what, serializer);
         sse_encode_i_64(requestedPage, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 112)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 140)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_abs_reply,
@@ -3743,7 +4641,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(raw, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 113)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 141)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_download_records,
@@ -3770,7 +4668,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(path, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 114, port: port_);
+            funcId: 142, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_list_prim_u_8_strict,
@@ -3795,7 +4693,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_jellyfin_read(what, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 115)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 143)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_jellyfin_reply,
@@ -3819,7 +4717,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(raw, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 116)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 144)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_jellyfin_message,
@@ -3845,7 +4743,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_plex_read(what, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 117)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 145)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_plex_reply,
@@ -3868,7 +4766,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_8_loose(body, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 118)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 146)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_plex_container_read,
@@ -3894,7 +4792,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_8_loose(body, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 119, port: port_);
+            funcId: 147, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_plex_container_read,
@@ -3920,7 +4818,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_opt_String(format, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 120)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 148)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_plex_lyrics,
@@ -3944,7 +4842,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(raw, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 121)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 149)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_remote_cache_index_record,
@@ -3977,7 +4875,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_subsonic_call(call, serializer);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_subsonic_read(what, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 122)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 150)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_reply,
@@ -4001,7 +4899,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_16_loose(uri, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 123)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 151)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_String,
@@ -4033,7 +4931,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_bool(temporaryOnly, serializer);
         sse_encode_i_64(cutoffMicros, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 124, port: port_);
+            funcId: 152, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -4060,7 +4958,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(path, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 125, port: port_);
+            funcId: 153, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_file_stamp,
@@ -4086,7 +4984,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_String(paths, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 126, port: port_);
+            funcId: 154, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_opt_box_autoadd_file_stamp,
@@ -4111,7 +5009,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(password, serializer);
         sse_encode_String(salt, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 127)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 155)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -4142,7 +5040,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(method, serializer);
         sse_encode_box_autoadd_subsonic_login(login, serializer);
         sse_encode_list_subsonic_param(params, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 128)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 156)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -4169,7 +5067,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(folder, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 129, port: port_);
+            funcId: 157, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_folder_walk,
@@ -4196,7 +5094,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(name, serializer);
         sse_encode_list_prim_u_8_loose(bytes, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 130, port: port_);
+            funcId: 158, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -4237,6 +5135,30 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   RustArcDecrementStrongCountFnType
       get rust_arc_decrement_strong_count_JellyfinListing => wire
           .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing;
+
+  RustArcIncrementStrongCountFnType
+      get rust_arc_increment_strong_count_MprisPlayer => wire
+          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer;
+
+  RustArcDecrementStrongCountFnType
+      get rust_arc_decrement_strong_count_MprisPlayer => wire
+          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer;
+
+  RustArcIncrementStrongCountFnType
+      get rust_arc_increment_strong_count_NotificationDelivery => wire
+          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery;
+
+  RustArcDecrementStrongCountFnType
+      get rust_arc_decrement_strong_count_NotificationDelivery => wire
+          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery;
+
+  RustArcIncrementStrongCountFnType
+      get rust_arc_increment_strong_count_NotificationPacer => wire
+          .rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer;
+
+  RustArcDecrementStrongCountFnType
+      get rust_arc_decrement_strong_count_NotificationPacer => wire
+          .rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer;
 
   RustArcIncrementStrongCountFnType
       get rust_arc_increment_strong_count_OfflineDraft => wire
@@ -4301,6 +5223,30 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisPlayer
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MprisPlayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NotificationDelivery
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationDeliveryImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NotificationPacer
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationPacerImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
   OfflineDraft
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           dynamic raw) {
@@ -4346,6 +5292,30 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
           dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return JellyfinListingImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  MprisPlayer
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MprisPlayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NotificationDelivery
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationDeliveryImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NotificationPacer
+      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationPacerImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -4397,6 +5367,22 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisPlayer
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MprisPlayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NotificationDelivery
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationDeliveryImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
   OfflineDraft
       dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           dynamic raw) {
@@ -4426,6 +5412,30 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
           dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return JellyfinListingImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  MprisPlayer
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MprisPlayerImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NotificationDelivery
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationDeliveryImpl.frbInternalDcoDecode(raw as List<dynamic>);
+  }
+
+  @protected
+  NotificationPacer
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+          dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationPacerImpl.frbInternalDcoDecode(raw as List<dynamic>);
   }
 
   @protected
@@ -4721,6 +5731,24 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisState dco_decode_box_autoadd_mpris_state(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_mpris_state(raw);
+  }
+
+  @protected
+  MprisTrack dco_decode_box_autoadd_mpris_track(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_mpris_track(raw);
+  }
+
+  @protected
+  NotificationRoute dco_decode_box_autoadd_notification_route(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_notification_route(raw);
+  }
+
+  @protected
   OfflineFaults dco_decode_box_autoadd_offline_faults(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_offline_faults(raw);
@@ -4890,6 +5918,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       records: dco_decode_list_download_record(arr[0]),
       readable: dco_decode_bool(arr[1]),
     );
+  }
+
+  @protected
+  double dco_decode_f_64(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as double;
   }
 
   @protected
@@ -5381,6 +6415,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  List<NotificationRoute> dco_decode_list_notification_route(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_notification_route).toList();
+  }
+
+  @protected
   List<FileStamp?> dco_decode_list_opt_box_autoadd_file_stamp(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>)
@@ -5594,6 +6634,132 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisCall dco_decode_mpris_call(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MprisCall.values[raw as int];
+  }
+
+  @protected
+  MprisProperties dco_decode_mpris_properties(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 12)
+      throw Exception('unexpected arr length: expect 12 but see ${arr.length}');
+    return MprisProperties(
+      playbackStatus: dco_decode_String(arr[0]),
+      loopStatus: dco_decode_String(arr[1]),
+      shuffle: dco_decode_bool(arr[2]),
+      volume: dco_decode_f_64(arr[3]),
+      positionUs: dco_decode_i_64(arr[4]),
+      canGoNext: dco_decode_bool(arr[5]),
+      canGoPrevious: dco_decode_bool(arr[6]),
+      canPlay: dco_decode_bool(arr[7]),
+      canPause: dco_decode_bool(arr[8]),
+      canSeek: dco_decode_bool(arr[9]),
+      trackId: dco_decode_opt_String(arr[10]),
+      lengthUs: dco_decode_opt_box_autoadd_i_64(arr[11]),
+    );
+  }
+
+  @protected
+  MprisRepeat dco_decode_mpris_repeat(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MprisRepeat.values[raw as int];
+  }
+
+  @protected
+  MprisSeek dco_decode_mpris_seek(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return MprisSeek(
+      next: dco_decode_bool(arr[0]),
+      positionUs: dco_decode_opt_box_autoadd_i_64(arr[1]),
+    );
+  }
+
+  @protected
+  MprisSetProperty dco_decode_mpris_set_property(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MprisSetProperty.values[raw as int];
+  }
+
+  @protected
+  MprisState dco_decode_mpris_state(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return MprisState(
+      status: dco_decode_mpris_status(arr[0]),
+      playWhenReady: dco_decode_bool(arr[1]),
+      repeat: dco_decode_mpris_repeat(arr[2]),
+      shuffle: dco_decode_bool(arr[3]),
+      volume: dco_decode_f_64(arr[4]),
+      muted: dco_decode_bool(arr[5]),
+      positionUs: dco_decode_i_64(arr[6]),
+      durationUs: dco_decode_i_64(arr[7]),
+      hasNext: dco_decode_bool(arr[8]),
+      hasPrevious: dco_decode_bool(arr[9]),
+      track: dco_decode_opt_box_autoadd_mpris_track(arr[10]),
+    );
+  }
+
+  @protected
+  MprisStatus dco_decode_mpris_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return MprisStatus.values[raw as int];
+  }
+
+  @protected
+  MprisTrack dco_decode_mpris_track(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return MprisTrack(
+      uri: dco_decode_String(arr[0]),
+      source: dco_decode_String(arr[1]),
+      title: dco_decode_String(arr[2]),
+      artist: dco_decode_String(arr[3]),
+      album: dco_decode_String(arr[4]),
+      durationSecs: dco_decode_i_64(arr[5]),
+      trackNumber: dco_decode_opt_box_autoadd_i_64(arr[6]),
+    );
+  }
+
+  @protected
+  NotificationImage dco_decode_notification_image(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationImage.values[raw as int];
+  }
+
+  @protected
+  NotificationOutcome dco_decode_notification_outcome(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationOutcome.values[raw as int];
+  }
+
+  @protected
+  NotificationRoute dco_decode_notification_route(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NotificationRoute.values[raw as int];
+  }
+
+  @protected
+  NowPlayingContent dco_decode_now_playing_content(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return NowPlayingContent(
+      title: dco_decode_list_prim_u_16_strict(arr[0]),
+      body: dco_decode_list_prim_u_16_strict(arr[1]),
+    );
+  }
+
+  @protected
   OfflineFaults dco_decode_offline_faults(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -5726,6 +6892,19 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisTrack? dco_decode_opt_box_autoadd_mpris_track(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_mpris_track(raw);
+  }
+
+  @protected
+  NotificationRoute? dco_decode_opt_box_autoadd_notification_route(
+      dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_notification_route(raw);
+  }
+
+  @protected
   OfflineFaults? dco_decode_opt_box_autoadd_offline_faults(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_offline_faults(raw);
@@ -5837,6 +7016,19 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_list_subsonic_lyric_line(raw);
+  }
+
+  @protected
+  PacerStep dco_decode_pacer_step(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return PacerStep(
+      announce: dco_decode_opt_box_autoadd_i_64(arr[0]),
+      cancelTimer: dco_decode_bool(arr[1]),
+      armTimerUs: dco_decode_opt_box_autoadd_i_64(arr[2]),
+    );
   }
 
   @protected
@@ -6223,6 +7415,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  PortalTakes dco_decode_portal_takes(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return PortalTakes(
+      notification: dco_decode_bool(arr[0]),
+      icon: dco_decode_bool(arr[1]),
+    );
+  }
+
+  @protected
   RemoteCacheIndexRecord dco_decode_remote_cache_index_record(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -6524,6 +7728,33 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisPlayer
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return MprisPlayerImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  NotificationDelivery
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NotificationDeliveryImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  NotificationPacer
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NotificationPacerImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
   OfflineDraft
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           SseDeserializer deserializer) {
@@ -6574,6 +7805,33 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
           SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return JellyfinListingImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  MprisPlayer
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return MprisPlayerImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  NotificationDelivery
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NotificationDeliveryImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  NotificationPacer
+      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NotificationPacerImpl.frbInternalSseDecode(
         sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
@@ -6632,6 +7890,24 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisPlayer
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return MprisPlayerImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  NotificationDelivery
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NotificationDeliveryImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
   OfflineDraft
       sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           SseDeserializer deserializer) {
@@ -6664,6 +7940,33 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
           SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return JellyfinListingImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  MprisPlayer
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return MprisPlayerImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  NotificationDelivery
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NotificationDeliveryImpl.frbInternalSseDecode(
+        sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
+  }
+
+  @protected
+  NotificationPacer
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+          SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return NotificationPacerImpl.frbInternalSseDecode(
         sse_decode_usize(deserializer), sse_decode_i_32(deserializer));
   }
 
@@ -6968,6 +8271,25 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisState sse_decode_box_autoadd_mpris_state(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_mpris_state(deserializer));
+  }
+
+  @protected
+  MprisTrack sse_decode_box_autoadd_mpris_track(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_mpris_track(deserializer));
+  }
+
+  @protected
+  NotificationRoute sse_decode_box_autoadd_notification_route(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_notification_route(deserializer));
+  }
+
+  @protected
   OfflineFaults sse_decode_box_autoadd_offline_faults(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -7170,6 +8492,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     final var_records = sse_decode_list_download_record(deserializer);
     final var_readable = sse_decode_bool(deserializer);
     return DownloadRecords(records: var_records, readable: var_readable);
+  }
+
+  @protected
+  double sse_decode_f_64(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return deserializer.buffer.getFloat64();
   }
 
   @protected
@@ -7787,6 +9115,19 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  List<NotificationRoute> sse_decode_list_notification_route(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    final len_ = sse_decode_i_32(deserializer);
+    final ans_ = <NotificationRoute>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_notification_route(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<FileStamp?> sse_decode_list_opt_box_autoadd_file_stamp(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -8168,6 +9509,153 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisCall sse_decode_mpris_call(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return MprisCall.values[inner];
+  }
+
+  @protected
+  MprisProperties sse_decode_mpris_properties(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_playbackStatus = sse_decode_String(deserializer);
+    final var_loopStatus = sse_decode_String(deserializer);
+    final var_shuffle = sse_decode_bool(deserializer);
+    final var_volume = sse_decode_f_64(deserializer);
+    final var_positionUs = sse_decode_i_64(deserializer);
+    final var_canGoNext = sse_decode_bool(deserializer);
+    final var_canGoPrevious = sse_decode_bool(deserializer);
+    final var_canPlay = sse_decode_bool(deserializer);
+    final var_canPause = sse_decode_bool(deserializer);
+    final var_canSeek = sse_decode_bool(deserializer);
+    final var_trackId = sse_decode_opt_String(deserializer);
+    final var_lengthUs = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return MprisProperties(
+        playbackStatus: var_playbackStatus,
+        loopStatus: var_loopStatus,
+        shuffle: var_shuffle,
+        volume: var_volume,
+        positionUs: var_positionUs,
+        canGoNext: var_canGoNext,
+        canGoPrevious: var_canGoPrevious,
+        canPlay: var_canPlay,
+        canPause: var_canPause,
+        canSeek: var_canSeek,
+        trackId: var_trackId,
+        lengthUs: var_lengthUs);
+  }
+
+  @protected
+  MprisRepeat sse_decode_mpris_repeat(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return MprisRepeat.values[inner];
+  }
+
+  @protected
+  MprisSeek sse_decode_mpris_seek(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_next = sse_decode_bool(deserializer);
+    final var_positionUs = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return MprisSeek(next: var_next, positionUs: var_positionUs);
+  }
+
+  @protected
+  MprisSetProperty sse_decode_mpris_set_property(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return MprisSetProperty.values[inner];
+  }
+
+  @protected
+  MprisState sse_decode_mpris_state(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_status = sse_decode_mpris_status(deserializer);
+    final var_playWhenReady = sse_decode_bool(deserializer);
+    final var_repeat = sse_decode_mpris_repeat(deserializer);
+    final var_shuffle = sse_decode_bool(deserializer);
+    final var_volume = sse_decode_f_64(deserializer);
+    final var_muted = sse_decode_bool(deserializer);
+    final var_positionUs = sse_decode_i_64(deserializer);
+    final var_durationUs = sse_decode_i_64(deserializer);
+    final var_hasNext = sse_decode_bool(deserializer);
+    final var_hasPrevious = sse_decode_bool(deserializer);
+    final var_track = sse_decode_opt_box_autoadd_mpris_track(deserializer);
+    return MprisState(
+        status: var_status,
+        playWhenReady: var_playWhenReady,
+        repeat: var_repeat,
+        shuffle: var_shuffle,
+        volume: var_volume,
+        muted: var_muted,
+        positionUs: var_positionUs,
+        durationUs: var_durationUs,
+        hasNext: var_hasNext,
+        hasPrevious: var_hasPrevious,
+        track: var_track);
+  }
+
+  @protected
+  MprisStatus sse_decode_mpris_status(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return MprisStatus.values[inner];
+  }
+
+  @protected
+  MprisTrack sse_decode_mpris_track(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_uri = sse_decode_String(deserializer);
+    final var_source = sse_decode_String(deserializer);
+    final var_title = sse_decode_String(deserializer);
+    final var_artist = sse_decode_String(deserializer);
+    final var_album = sse_decode_String(deserializer);
+    final var_durationSecs = sse_decode_i_64(deserializer);
+    final var_trackNumber = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return MprisTrack(
+        uri: var_uri,
+        source: var_source,
+        title: var_title,
+        artist: var_artist,
+        album: var_album,
+        durationSecs: var_durationSecs,
+        trackNumber: var_trackNumber);
+  }
+
+  @protected
+  NotificationImage sse_decode_notification_image(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return NotificationImage.values[inner];
+  }
+
+  @protected
+  NotificationOutcome sse_decode_notification_outcome(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return NotificationOutcome.values[inner];
+  }
+
+  @protected
+  NotificationRoute sse_decode_notification_route(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return NotificationRoute.values[inner];
+  }
+
+  @protected
+  NowPlayingContent sse_decode_now_playing_content(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_title = sse_decode_list_prim_u_16_strict(deserializer);
+    final var_body = sse_decode_list_prim_u_16_strict(deserializer);
+    return NowPlayingContent(title: var_title, body: var_body);
+  }
+
+  @protected
   OfflineFaults sse_decode_offline_faults(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final var_shortWrites = sse_decode_bool(deserializer);
@@ -8388,6 +9876,30 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  MprisTrack? sse_decode_opt_box_autoadd_mpris_track(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_mpris_track(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  NotificationRoute? sse_decode_opt_box_autoadd_notification_route(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_notification_route(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   OfflineFaults? sse_decode_opt_box_autoadd_offline_faults(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -8597,6 +10109,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     } else {
       return null;
     }
+  }
+
+  @protected
+  PacerStep sse_decode_pacer_step(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_announce = sse_decode_opt_box_autoadd_i_64(deserializer);
+    final var_cancelTimer = sse_decode_bool(deserializer);
+    final var_armTimerUs = sse_decode_opt_box_autoadd_i_64(deserializer);
+    return PacerStep(
+        announce: var_announce,
+        cancelTimer: var_cancelTimer,
+        armTimerUs: var_armTimerUs);
   }
 
   @protected
@@ -8968,6 +10492,14 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  PortalTakes sse_decode_portal_takes(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_notification = sse_decode_bool(deserializer);
+    final var_icon = sse_decode_bool(deserializer);
+    return PortalTakes(notification: var_notification, icon: var_icon);
+  }
+
+  @protected
   RemoteCacheIndexRecord sse_decode_remote_cache_index_record(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -9297,6 +10829,35 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          MprisPlayer self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as MprisPlayerImpl).frbInternalSseEncode(move: true), serializer);
+  }
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          NotificationDelivery self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as NotificationDeliveryImpl).frbInternalSseEncode(move: true),
+        serializer);
+  }
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+          NotificationPacer self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as NotificationPacerImpl).frbInternalSseEncode(move: true),
+        serializer);
+  }
+
+  @protected
+  void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           OfflineDraft self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -9350,6 +10911,36 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
         (self as JellyfinListingImpl).frbInternalSseEncode(move: false),
+        serializer);
+  }
+
+  @protected
+  void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          MprisPlayer self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as MprisPlayerImpl).frbInternalSseEncode(move: false),
+        serializer);
+  }
+
+  @protected
+  void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          NotificationDelivery self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as NotificationDeliveryImpl).frbInternalSseEncode(move: false),
+        serializer);
+  }
+
+  @protected
+  void
+      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+          NotificationPacer self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as NotificationPacerImpl).frbInternalSseEncode(move: false),
         serializer);
   }
 
@@ -9415,6 +11006,26 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          MprisPlayer self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as MprisPlayerImpl).frbInternalSseEncode(move: false),
+        serializer);
+  }
+
+  @protected
+  void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          NotificationDelivery self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as NotificationDeliveryImpl).frbInternalSseEncode(move: false),
+        serializer);
+  }
+
+  @protected
+  void
       sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           OfflineDraft self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -9450,6 +11061,35 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_usize(
         (self as JellyfinListingImpl).frbInternalSseEncode(move: null),
+        serializer);
+  }
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
+          MprisPlayer self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as MprisPlayerImpl).frbInternalSseEncode(move: null), serializer);
+  }
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
+          NotificationDelivery self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as NotificationDeliveryImpl).frbInternalSseEncode(move: null),
+        serializer);
+  }
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
+          NotificationPacer self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_usize(
+        (self as NotificationPacerImpl).frbInternalSseEncode(move: null),
         serializer);
   }
 
@@ -9733,6 +11373,27 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_box_autoadd_mpris_state(
+      MprisState self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_mpris_state(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_mpris_track(
+      MprisTrack self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_mpris_track(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_notification_route(
+      NotificationRoute self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_notification_route(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_offline_faults(
       OfflineFaults self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -9882,6 +11543,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_download_record(self.records, serializer);
     sse_encode_bool(self.readable, serializer);
+  }
+
+  @protected
+  void sse_encode_f_64(double self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    serializer.buffer.putFloat64(self);
   }
 
   @protected
@@ -10352,6 +12019,16 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_list_notification_route(
+      List<NotificationRoute> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_notification_route(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_opt_box_autoadd_file_stamp(
       List<FileStamp?> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -10668,6 +12345,113 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_mpris_call(MprisCall self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_mpris_properties(
+      MprisProperties self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.playbackStatus, serializer);
+    sse_encode_String(self.loopStatus, serializer);
+    sse_encode_bool(self.shuffle, serializer);
+    sse_encode_f_64(self.volume, serializer);
+    sse_encode_i_64(self.positionUs, serializer);
+    sse_encode_bool(self.canGoNext, serializer);
+    sse_encode_bool(self.canGoPrevious, serializer);
+    sse_encode_bool(self.canPlay, serializer);
+    sse_encode_bool(self.canPause, serializer);
+    sse_encode_bool(self.canSeek, serializer);
+    sse_encode_opt_String(self.trackId, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.lengthUs, serializer);
+  }
+
+  @protected
+  void sse_encode_mpris_repeat(MprisRepeat self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_mpris_seek(MprisSeek self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self.next, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.positionUs, serializer);
+  }
+
+  @protected
+  void sse_encode_mpris_set_property(
+      MprisSetProperty self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_mpris_state(MprisState self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_mpris_status(self.status, serializer);
+    sse_encode_bool(self.playWhenReady, serializer);
+    sse_encode_mpris_repeat(self.repeat, serializer);
+    sse_encode_bool(self.shuffle, serializer);
+    sse_encode_f_64(self.volume, serializer);
+    sse_encode_bool(self.muted, serializer);
+    sse_encode_i_64(self.positionUs, serializer);
+    sse_encode_i_64(self.durationUs, serializer);
+    sse_encode_bool(self.hasNext, serializer);
+    sse_encode_bool(self.hasPrevious, serializer);
+    sse_encode_opt_box_autoadd_mpris_track(self.track, serializer);
+  }
+
+  @protected
+  void sse_encode_mpris_status(MprisStatus self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_mpris_track(MprisTrack self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.uri, serializer);
+    sse_encode_String(self.source, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_String(self.artist, serializer);
+    sse_encode_String(self.album, serializer);
+    sse_encode_i_64(self.durationSecs, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.trackNumber, serializer);
+  }
+
+  @protected
+  void sse_encode_notification_image(
+      NotificationImage self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_notification_outcome(
+      NotificationOutcome self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_notification_route(
+      NotificationRoute self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_now_playing_content(
+      NowPlayingContent self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_16_strict(self.title, serializer);
+    sse_encode_list_prim_u_16_strict(self.body, serializer);
+  }
+
+  @protected
   void sse_encode_offline_faults(OfflineFaults self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_bool(self.shortWrites, serializer);
@@ -10866,6 +12650,28 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_mpris_track(
+      MprisTrack? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_mpris_track(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_notification_route(
+      NotificationRoute? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_notification_route(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_offline_faults(
       OfflineFaults? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -11059,6 +12865,14 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     if (self != null) {
       sse_encode_list_subsonic_lyric_line(self, serializer);
     }
+  }
+
+  @protected
+  void sse_encode_pacer_step(PacerStep self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_opt_box_autoadd_i_64(self.announce, serializer);
+    sse_encode_bool(self.cancelTimer, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.armTimerUs, serializer);
   }
 
   @protected
@@ -11333,6 +13147,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   void sse_encode_plex_status(PlexStatus self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_portal_takes(PortalTakes self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_bool(self.notification, serializer);
+    sse_encode_bool(self.icon, serializer);
   }
 
   @protected
@@ -11800,6 +13621,175 @@ class JellyfinListingImpl extends RustOpaque implements JellyfinListing {
       LinthraBridge.instance.api.crateApiJellyfinJellyfinListingTransportFailed(
         that: this,
       );
+}
+
+@sealed
+class MprisPlayerImpl extends RustOpaque implements MprisPlayer {
+  // Not to be used by end users
+  MprisPlayerImpl.frbInternalDcoDecode(List<dynamic> wire)
+      : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  MprisPlayerImpl.frbInternalSseDecode(BigInt ptr, int externalSizeOnNative)
+      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount:
+        LinthraBridge.instance.api.rust_arc_increment_strong_count_MprisPlayer,
+    rustArcDecrementStrongCount:
+        LinthraBridge.instance.api.rust_arc_decrement_strong_count_MprisPlayer,
+    rustArcDecrementStrongCountPtr: LinthraBridge
+        .instance.api.rust_arc_decrement_strong_count_MprisPlayerPtr,
+  );
+
+  /// A `Seeked` to `position_us` is going out.
+  void announced(
+          {required MprisState state, required PlatformInt64 positionUs}) =>
+      LinthraBridge.instance.api.crateApiMprisMprisPlayerAnnounced(
+          that: this, state: state, positionUs: positionUs);
+
+  /// Whether a shell's `PlayPause` pauses (else it plays).
+  bool playPausePauses({required MprisState state}) =>
+      LinthraBridge.instance.api
+          .crateApiMprisMprisPlayerPlayPausePauses(that: this, state: state);
+
+  /// The changing properties. A panic reads as a stopped player with no
+  /// track, which a shell shows as nothing playing.
+  MprisProperties properties({required MprisState state}) =>
+      LinthraBridge.instance.api
+          .crateApiMprisMprisPlayerProperties(that: this, state: state);
+
+  /// `Seek(offset_us)`. A panic seeks nowhere.
+  MprisSeek seek(
+          {required MprisState state, required PlatformInt64 offsetUs}) =>
+      LinthraBridge.instance.api.crateApiMprisMprisPlayerSeek(
+          that: this, state: state, offsetUs: offsetUs);
+
+  /// `SetPosition(track_id, position_us)`. A panic seeks nowhere.
+  MprisSeek setPosition(
+          {required MprisState state,
+          required String trackId,
+          required PlatformInt64 positionUs}) =>
+      LinthraBridge.instance.api.crateApiMprisMprisPlayerSetPosition(
+          that: this, state: state, trackId: trackId, positionUs: positionUs);
+
+  /// The position to announce as `Seeked` after this state, if any. A
+  /// panic announces nothing.
+  PlatformInt64? syncSeek({required MprisState state}) =>
+      LinthraBridge.instance.api
+          .crateApiMprisMprisPlayerSyncSeek(that: this, state: state);
+}
+
+@sealed
+class NotificationDeliveryImpl extends RustOpaque
+    implements NotificationDelivery {
+  // Not to be used by end users
+  NotificationDeliveryImpl.frbInternalDcoDecode(List<dynamic> wire)
+      : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  NotificationDeliveryImpl.frbInternalSseDecode(
+      BigInt ptr, int externalSizeOnNative)
+      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount: LinthraBridge
+        .instance.api.rust_arc_increment_strong_count_NotificationDelivery,
+    rustArcDecrementStrongCount: LinthraBridge
+        .instance.api.rust_arc_decrement_strong_count_NotificationDelivery,
+    rustArcDecrementStrongCountPtr: LinthraBridge
+        .instance.api.rust_arc_decrement_strong_count_NotificationDeliveryPtr,
+  );
+
+  /// How one attempt went; whether to try the next route.
+  bool attempted(
+          {required NotificationRoute route,
+          required NotificationOutcome outcome}) =>
+      LinthraBridge.instance.api.crateApiMprisNotificationDeliveryAttempted(
+          that: this, route: route, outcome: outcome);
+
+  void exhausted() =>
+      LinthraBridge.instance.api.crateApiMprisNotificationDeliveryExhausted(
+        that: this,
+      );
+
+  void notified({int? id}) => LinthraBridge.instance.api
+      .crateApiMprisNotificationDeliveryNotified(that: this, id: id);
+
+  int? portalVersion() =>
+      LinthraBridge.instance.api.crateApiMprisNotificationDeliveryPortalVersion(
+        that: this,
+      );
+
+  /// The version the portal answered (None: no version), and what it
+  /// comes to.
+  int readPortalVersion({int? version}) => LinthraBridge.instance.api
+      .crateApiMprisNotificationDeliveryReadPortalVersion(
+          that: this, version: version);
+
+  int replacesId() =>
+      LinthraBridge.instance.api.crateApiMprisNotificationDeliveryReplacesId(
+        that: this,
+      );
+
+  /// The routes to try, in order. A panic tries both, the portal first.
+  List<NotificationRoute> routes() =>
+      LinthraBridge.instance.api.crateApiMprisNotificationDeliveryRoutes(
+        that: this,
+      );
+
+  NotificationRoute? transport() =>
+      LinthraBridge.instance.api.crateApiMprisNotificationDeliveryTransport(
+        that: this,
+      );
+}
+
+@sealed
+class NotificationPacerImpl extends RustOpaque implements NotificationPacer {
+  // Not to be used by end users
+  NotificationPacerImpl.frbInternalDcoDecode(List<dynamic> wire)
+      : super.frbInternalDcoDecode(wire, _kStaticData);
+
+  // Not to be used by end users
+  NotificationPacerImpl.frbInternalSseDecode(
+      BigInt ptr, int externalSizeOnNative)
+      : super.frbInternalSseDecode(ptr, externalSizeOnNative, _kStaticData);
+
+  static final _kStaticData = RustArcStaticData(
+    rustArcIncrementStrongCount: LinthraBridge
+        .instance.api.rust_arc_increment_strong_count_NotificationPacer,
+    rustArcDecrementStrongCount: LinthraBridge
+        .instance.api.rust_arc_decrement_strong_count_NotificationPacer,
+    rustArcDecrementStrongCountPtr: LinthraBridge
+        .instance.api.rust_arc_decrement_strong_count_NotificationPacerPtr,
+  );
+
+  PacerStep dispose() =>
+      LinthraBridge.instance.api.crateApiMprisNotificationPacerDispose(
+        that: this,
+      );
+
+  /// A playback state. `token` names `track` for Dart. A panic sends
+  /// nothing.
+  PacerStep onState(
+          {required bool supported,
+          MprisTrack? track,
+          required PlatformInt64 token,
+          required bool playing,
+          required bool enabled,
+          required PlatformInt64 nowUs}) =>
+      LinthraBridge.instance.api.crateApiMprisNotificationPacerOnState(
+          that: this,
+          supported: supported,
+          track: track,
+          token: token,
+          playing: playing,
+          enabled: enabled,
+          nowUs: nowUs);
+
+  PacerStep onTimer({required bool enabled, required PlatformInt64 nowUs}) =>
+      LinthraBridge.instance.api.crateApiMprisNotificationPacerOnTimer(
+          that: this, enabled: enabled, nowUs: nowUs);
 }
 
 @sealed

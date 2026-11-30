@@ -3,13 +3,14 @@ import 'dart:async';
 import 'package:dbus/dbus.dart';
 
 import '../../app_info.dart';
-import '../../catalog/now_playing_match.dart';
 import '../../models/playback_state.dart';
 import '../../models/repeat_mode.dart';
 import '../../models/track.dart';
+import '../../native/api/mpris.dart';
 import '../desktop_application_actions.dart';
 import '../media_artwork_source.dart';
 import '../playback_controller.dart';
+import 'mpris_rust.dart';
 
 /// The D-Bus object every Linux desktop shell talks to: `/org/mpris/MediaPlayer2`.
 ///
@@ -18,10 +19,12 @@ import '../playback_controller.dart';
 /// it is what makes Linthra a real desktop music player rather than a window
 /// that happens to make sound.
 ///
-/// Everything here is a pure translation between the spec's properties/methods
-/// and [PlaybackController]. Nothing owns a bus connection, a name, or a
-/// subscription — [MprisMediaSession] does — so the whole mapping can be driven
-/// and asserted in a unit test with no session bus in sight.
+/// Everything here translates between the spec's properties/methods and
+/// [PlaybackController]; what each one means is decided in the Rust core
+/// (native/linthra_core/src/mpris.rs), which also keeps the track id and the
+/// seek bookkeeping. Nothing owns a bus connection, a name, or a subscription
+/// ([MprisMediaSession] does), so the whole mapping can be driven and asserted
+/// in a unit test with no session bus in sight.
 ///
 /// **What is deliberately not published.** `xesam:url` is part of the spec and
 /// is omitted on purpose: for a remote track it is an authenticated stream URL,
@@ -57,14 +60,9 @@ class MprisPlayerObject extends DBusObject {
   /// the spec asks of a player that cannot perform them.
   final DesktopApplicationActions? _application;
 
-  /// A counter behind `mpris:trackid`.
-  ///
-  /// The spec wants an object path, and a track's own id is arbitrary text (a
-  /// file path, a Jellyfin GUID) that cannot be escaped into one safely. A
-  /// counter is a valid path, is stable for as long as a track stays current,
-  /// and — the useful part — leaks nothing about the library.
-  int _trackSerial = 0;
-  Track? _trackForSerial;
+  /// The track id (a counter: a valid object path that says nothing about the
+  /// library) and the seek bookkeeping, kept in the Rust core.
+  final MprisPlayer _player = MprisPlayer();
 
   PlaybackState get _state => _controller.state;
 
@@ -167,154 +165,76 @@ class MprisPlayerObject extends DBusObject {
 
   @override
   Future<DBusMethodResponse> handleMethodCall(DBusMethodCall methodCall) async {
-    if (methodCall.interface == rootInterface) {
-      switch (methodCall.name) {
-        // Both are accepted whether or not this build can act on them: the
-        // spec says a player that cannot perform one should simply do
-        // nothing, which is what a null [_application] means here.
-        case 'Raise':
-          // Bring the window back. In background mode this is a
-          // listener's way home from the shell's media widget when Linthra has
-          // no window on screen at all.
-          _startApplicationAction((actions) => actions.raise());
-          return DBusMethodSuccessResponse();
-        case 'Quit':
-          // Not awaited on purpose: quitting releases the bus connection this
-          // very call came in on, so the reply has to be sent first. The
-          // shutdown it starts is the same one an in-app Quit runs.
-          _startApplicationAction((actions) => actions.quit());
-          return DBusMethodSuccessResponse();
-        default:
-          return DBusMethodErrorResponse.unknownMethod();
-      }
-    }
-    if (methodCall.interface != playerInterface) {
-      return DBusMethodErrorResponse.unknownInterface();
-    }
-
-    switch (methodCall.name) {
-      case 'Play':
+    switch (mprisCall(
+      iface: methodCall.interface ?? '',
+      name: methodCall.name,
+      signature: methodCall.signature.value,
+    )) {
+      case MprisCall.raise:
+        // Bring the window back: in background mode, a listener's way home
+        // from the shell's media widget when Linthra has no window at all.
+        _startApplicationAction((actions) => actions.raise());
+        return DBusMethodSuccessResponse();
+      case MprisCall.quit:
+        // Not awaited on purpose: quitting releases the bus connection this
+        // very call came in on, so the reply has to be sent first.
+        _startApplicationAction((actions) => actions.quit());
+        return DBusMethodSuccessResponse();
+      case MprisCall.play:
         await _controller.play();
-        return DBusMethodSuccessResponse();
-      case 'Pause':
+      case MprisCall.pause:
         await _controller.pause();
-        return DBusMethodSuccessResponse();
-      case 'PlayPause':
-        // Same test the in-app transport uses (playback_controls.dart): a
-        // buffering or reconnecting player is working toward sound, so the
-        // toggle has to stop it. Testing `status == playing` made playerctl
-        // play-pause call play() mid-buffer, which cannot cancel anything and
-        // lets the audio arrive anyway. One the listener already paused plays.
-        if (_state.isPlayingOrStalled) {
+      case MprisCall.playPause:
+        if (_player.playPausePauses(state: mprisState(_state))) {
           await _controller.pause();
         } else {
           await _controller.play();
         }
-        return DBusMethodSuccessResponse();
-      case 'Stop':
+      case MprisCall.stop:
         await _controller.stop();
-        return DBusMethodSuccessResponse();
-      case 'Next':
+      case MprisCall.next:
         await _controller.skipToNext();
-        return DBusMethodSuccessResponse();
-      case 'Previous':
+      case MprisCall.previous:
         await _controller.skipToPrevious();
-        return DBusMethodSuccessResponse();
-      case 'Seek':
-        return _seek(methodCall);
-      case 'SetPosition':
-        return _setPosition(methodCall);
-      case 'OpenUri':
-        // Linthra plays what is in its own library; SupportedUriSchemes is
-        // empty, so nothing should call this.
+      case MprisCall.seek:
+        final int offset = (methodCall.values.first as DBusInt64).value;
+        await _go(_player.seek(state: mprisState(_state), offsetUs: offset));
+      case MprisCall.setPosition:
+        await _go(_player.setPosition(
+          state: mprisState(_state),
+          trackId: (methodCall.values[0] as DBusObjectPath).value,
+          positionUs: (methodCall.values[1] as DBusInt64).value,
+        ));
+      case MprisCall.notSupported:
         return DBusMethodErrorResponse.notSupported();
-      default:
+      case MprisCall.invalidArgs:
+        return DBusMethodErrorResponse.invalidArgs();
+      case MprisCall.unknownMethod:
         return DBusMethodErrorResponse.unknownMethod();
+      case MprisCall.unknownInterface:
+        return DBusMethodErrorResponse.unknownInterface();
     }
+    return DBusMethodSuccessResponse();
   }
 
-  /// `Seek(x)` — a *relative* jump in microseconds, clamped into the track.
-  ///
-  /// Whether the current track can be seeked, which is what `CanSeek`
-  /// advertises and what both seek methods honour.
-  ///
-  /// A track with no known duration is still loading (or is a stream), and has
-  /// no timeline to seek within.
-  bool get _canSeek => _state.duration > Duration.zero;
-
-  /// The spec is explicit that seeking past the end means skipping to the next
-  /// track, and that a negative result clamps to zero rather than going back a
-  /// track.
-  Future<DBusMethodResponse> _seek(DBusMethodCall methodCall) async {
-    if (methodCall.signature != DBusSignature('x')) {
-      return DBusMethodErrorResponse.invalidArgs();
-    }
-    // CanSeek is false for a track with no known duration (still loading, or a
-    // stream). Seeking one anyway is not just meaningless: on the Linux
-    // controller a seek supersedes the in-flight load, so a `playerctl
-    // position` against a loading track strands it with no playback at all.
-    if (!_canSeek) return DBusMethodSuccessResponse();
-
-    final int offset = (methodCall.values.first as DBusInt64).value;
-    final PlaybackState state = _state;
-    final Duration target = state.position + Duration(microseconds: offset);
-
-    if (state.duration > Duration.zero && target >= state.duration) {
+  /// Carries out a seek the Rust core decided on: the next track, a position,
+  /// or nothing.
+  Future<void> _go(MprisSeek seek) async {
+    if (seek.next) {
       await _controller.skipToNext();
-      return DBusMethodSuccessResponse();
+      return;
     }
-    await _seekTo(target < Duration.zero ? Duration.zero : target);
-    return DBusMethodSuccessResponse();
-  }
-
-  /// `SetPosition(o, x)` — an *absolute* seek, guarded by the track id.
-  ///
-  /// The track-id guard is the point of the method: it stops a stale shell
-  /// (one that drew a progress bar for the previous track) from seeking the
-  /// track that replaced it. A mismatch is a silent no-op, per the spec.
-  Future<DBusMethodResponse> _setPosition(DBusMethodCall methodCall) async {
-    if (methodCall.signature != DBusSignature('ox')) {
-      return DBusMethodErrorResponse.invalidArgs();
-    }
-    if (!_canSeek) return DBusMethodSuccessResponse();
-
-    final DBusObjectPath trackId = methodCall.values[0] as DBusObjectPath;
-    final int position = (methodCall.values[1] as DBusInt64).value;
-
-    if (trackId.value != _currentTrackId().value) {
-      return DBusMethodSuccessResponse();
-    }
-    final PlaybackState state = _state;
-    if (position < 0 ||
-        (state.duration > Duration.zero &&
-            position > state.duration.inMicroseconds)) {
-      return DBusMethodSuccessResponse();
-    }
-    await _seekTo(Duration(microseconds: position));
-    return DBusMethodSuccessResponse();
-  }
-
-  /// Seeks and tells the bus about it.
-  ///
-  /// `Position` deliberately has no `PropertiesChanged` in the spec — it would
-  /// be a signal per tick — so a shell tracks it by extrapolating and listening
-  /// for `Seeked`. Without this emission a seek from the shell leaves its
-  /// progress bar showing the old position until the next track change.
-  Future<void> _seekTo(Duration position) async {
-    await _controller.seek(position);
+    final int? position = seek.positionUs;
+    if (position == null) return;
+    // `Position` has no change signal (it would be one per tick): a shell
+    // extrapolates it and listens for `Seeked`, so a seek from the shell is
+    // announced, or its progress bar keeps the old position.
+    await _controller.seek(Duration(microseconds: position));
     await _announceSeek(position);
   }
 
-  /// Tolerance for calling a position change a seek rather than playback.
-  ///
-  /// The state stream ticks position while playing, so a small forward step is
-  /// ordinary progress. Anything past this did not come from time passing.
-  /// Generous on purpose: missing a two-second nudge costs a shell nothing (it
-  /// is inside its own extrapolation error), while a false positive would put a
-  /// Seeked on the bus every tick.
-  static const Duration _seekTolerance = Duration(seconds: 2);
-
-  /// Emits `Seeked` when the position moved in a way playback cannot explain.
+  /// Emits `Seeked` when the position moved in a way playback cannot explain,
+  /// or a stall ended (see `Player::sync_seek` in the Rust core).
   ///
   /// A seek made in Linthra's own UI calls [PlaybackController.seek] directly
   /// and reaches this object only as a changed position on the state stream.
@@ -322,54 +242,20 @@ class MprisPlayerObject extends DBusObject {
   /// track changes, so its progress bar silently disagrees with the app.
   /// Called by [MprisMediaSession] on every state.
   Future<void> syncSeek() async {
-    final Duration position = _state.position;
-    final Track? track = _state.currentTrack;
-    final Duration? last = _lastPosition;
-    final Track? lastTrack = _lastPositionTrack;
-    final bool wasStalled = _wasStalled;
-    _lastPosition = position;
-    _lastPositionTrack = track;
-    _wasStalled = _state.isBuffering;
-
-    // A new track restarts the timeline; that is not a seek.
-    if (last == null ||
-        track == null ||
-        lastTrack == null ||
-        !isCurrentPlaybackTrack(lastTrack, track)) {
-      return;
-    }
-
-    // Coming out of a stall. PlaybackStatus stays Playing through buffering and
-    // reconnecting (so the card does not flicker, and so the toggle pauses),
-    // which means shells kept extrapolating Position the whole time the engine
-    // was frozen. Their bar is now ahead by the length of the stall, and the
-    // ticks resuming afterwards are ordinary steps that the tolerance below
-    // would never notice. Announcing the real position is the only thing that
-    // pulls them back.
-    if (wasStalled && !_state.isBuffering) {
-      await _announceSeek(position);
-      return;
-    }
-
-    if ((position - last).abs() <= _seekTolerance) return;
-    await _announceSeek(position);
+    final int? position = _player.syncSeek(state: mprisState(_state));
+    if (position == null) return;
+    await _emitSeeked(position);
   }
 
-  Future<void> _announceSeek(Duration position) async {
+  Future<void> _announceSeek(int position) async {
     // Recorded so the state tick that follows a seek made from the bus does not
     // read as a second, separate seek.
-    _lastPosition = position;
-    _lastPositionTrack = _state.currentTrack;
-    await emitSignal(playerInterface, 'Seeked',
-        <DBusValue>[DBusInt64(position.inMicroseconds)]);
+    _player.announced(state: mprisState(_state), positionUs: position);
+    await _emitSeeked(position);
   }
 
-  Duration? _lastPosition;
-  Track? _lastPositionTrack;
-
-  /// Whether the last state seen was buffering or reconnecting, so the return
-  /// to playing can be recognised as the end of a stall.
-  bool _wasStalled = false;
+  Future<void> _emitSeeked(int position) =>
+      emitSignal(playerInterface, 'Seeked', <DBusValue>[DBusInt64(position)]);
 
   // ---------------------------------------------------------------- properties
 
@@ -391,42 +277,34 @@ class MprisPlayerObject extends DBusObject {
     String name,
     DBusValue value,
   ) async {
-    if (interface != playerInterface) {
-      return DBusMethodErrorResponse.unknownProperty();
-    }
-    switch (name) {
-      case 'LoopStatus':
-        if (value.signature != DBusSignature('s')) {
-          return DBusMethodErrorResponse.invalidArgs();
-        }
-        final RepeatMode? mode = _repeatModeFor((value as DBusString).value);
-        if (mode == null) return DBusMethodErrorResponse.invalidArgs();
-        _controller.setRepeatMode(mode);
-        return DBusMethodSuccessResponse();
-      case 'Shuffle':
-        if (value.signature != DBusSignature('b')) {
-          return DBusMethodErrorResponse.invalidArgs();
-        }
+    switch (mprisSetProperty(
+      iface: interface,
+      name: name,
+      signature: value.signature.value,
+      loopStatus: value is DBusString ? value.value : null,
+    )) {
+      case MprisSetProperty.loopOff:
+        _controller.setRepeatMode(RepeatMode.off);
+      case MprisSetProperty.loopOne:
+        _controller.setRepeatMode(RepeatMode.one);
+      case MprisSetProperty.loopAll:
+        _controller.setRepeatMode(RepeatMode.all);
+      case MprisSetProperty.shuffle:
         _controller.setShuffleEnabled((value as DBusBoolean).value);
-        return DBusMethodSuccessResponse();
-      case 'Volume':
-        if (value.signature != DBusSignature('d')) {
-          return DBusMethodErrorResponse.invalidArgs();
-        }
-        // The spec's own advice for a value outside 0.0–1.0 is to clamp it, and
-        // a shell's slider can hand over a hair above 1.0 through floating
-        // point alone. Setting it above zero unmutes, the same as dragging
-        // Linthra's own slider up.
+      case MprisSetProperty.volume:
+        // A shell's slider can hand over a hair above 1.0 through floating
+        // point alone; the controller clamps it, and a level above zero
+        // unmutes, the same as dragging Linthra's own slider up.
         _controller.setVolume((value as DBusDouble).value);
-        return DBusMethodSuccessResponse();
-      case 'Rate':
-        // Read/write in the spec and read-only here: Linthra's playback seam
-        // exposes no playback rate. Saying so is better than accepting a value
-        // and silently not applying it.
+      case MprisSetProperty.invalidArgs:
+        return DBusMethodErrorResponse.invalidArgs();
+      case MprisSetProperty.readOnly:
+        // Read/write in the spec, but Linthra can't change the playback rate.
         return DBusMethodErrorResponse.propertyReadOnly();
-      default:
+      case MprisSetProperty.unknown:
         return DBusMethodErrorResponse.unknownProperty();
     }
+    return DBusMethodSuccessResponse();
   }
 
   /// Every property of [interface], as the bus sees them right now.
@@ -451,24 +329,24 @@ class MprisPlayerObject extends DBusObject {
     }
     if (interface != playerInterface) return const <String, DBusValue>{};
 
-    final PlaybackState state = _state;
+    final MprisProperties p = _player.properties(state: mprisState(_state));
     return <String, DBusValue>{
-      'PlaybackStatus': DBusString(_playbackStatus(state)),
-      'LoopStatus': DBusString(_loopStatus(state.repeatMode)),
+      'PlaybackStatus': DBusString(p.playbackStatus),
+      'LoopStatus': DBusString(p.loopStatus),
       'Rate': const DBusDouble(1.0),
-      'Shuffle': DBusBoolean(state.shuffleEnabled),
-      'Metadata': DBusDict.stringVariant(metadata()),
+      'Shuffle': DBusBoolean(p.shuffle),
+      'Metadata': DBusDict.stringVariant(_metadata(p)),
       // The level actually heard, so a mute in Linthra reads as zero on the bus
       // rather than as an unchanged slider in the shell.
-      'Volume': DBusDouble(state.effectiveVolume),
-      'Position': DBusInt64(state.position.inMicroseconds),
+      'Volume': DBusDouble(p.volume),
+      'Position': DBusInt64(p.positionUs),
       'MinimumRate': const DBusDouble(1.0),
       'MaximumRate': const DBusDouble(1.0),
-      'CanGoNext': DBusBoolean(state.upNext.isNotEmpty),
-      'CanGoPrevious': DBusBoolean(state.hasPrevious),
-      'CanPlay': DBusBoolean(state.currentTrack != null),
-      'CanPause': DBusBoolean(state.currentTrack != null),
-      'CanSeek': DBusBoolean(_canSeek),
+      'CanGoNext': DBusBoolean(p.canGoNext),
+      'CanGoPrevious': DBusBoolean(p.canGoPrevious),
+      'CanPlay': DBusBoolean(p.canPlay),
+      'CanPause': DBusBoolean(p.canPause),
+      'CanSeek': DBusBoolean(p.canSeek),
       'CanControl': const DBusBoolean(true),
     };
   }
@@ -476,20 +354,24 @@ class MprisPlayerObject extends DBusObject {
   DBusValue? _property(String interface, String name) =>
       properties(interface)[name];
 
-  /// `Metadata` — the now-playing card a shell draws.
+  /// `Metadata`: the now-playing card a shell draws.
   ///
   /// Only fields the catalog actually knows are included: an absent artist is a
   /// missing key, not an empty string, so a shell renders its own layout
   /// instead of a blank line.
-  Map<String, DBusValue> metadata() {
+  Map<String, DBusValue> metadata() =>
+      _metadata(_player.properties(state: mprisState(_state)));
+
+  Map<String, DBusValue> _metadata(MprisProperties p) {
     final Track? track = _state.currentTrack;
-    if (track == null) return const <String, DBusValue>{};
+    final String? trackId = p.trackId;
+    if (track == null || trackId == null) return const <String, DBusValue>{};
 
     final Uri? art = _artUrl(track.artworkUri);
+    final int? length = p.lengthUs;
     return <String, DBusValue>{
-      'mpris:trackid': _currentTrackId(),
-      if (_state.duration > Duration.zero)
-        'mpris:length': DBusInt64(_state.duration.inMicroseconds),
+      'mpris:trackid': DBusObjectPath(trackId),
+      if (length != null) 'mpris:length': DBusInt64(length),
       if (art != null) 'mpris:artUrl': DBusString(art.toString()),
       'xesam:title': DBusString(track.title),
       if (track.artistName != null)
@@ -519,73 +401,5 @@ class MprisPlayerObject extends DBusObject {
     if (artworkUri.isScheme('content')) return null;
     if (isPlatformLoadableArtwork(artworkUri)) return artworkUri;
     return _artwork?.cachedFileUri(artworkUri);
-  }
-
-  /// A stable object path for the current track, renewed when the track changes.
-  DBusObjectPath _currentTrackId() {
-    final Track? track = _state.currentTrack;
-    if (track == null) {
-      // The spec's reserved "no track" path.
-      return DBusObjectPath('/org/mpris/MediaPlayer2/TrackList/NoTrack');
-    }
-    final Track? previous = _trackForSerial;
-    if (previous == null || !isCurrentPlaybackTrack(previous, track)) {
-      _trackSerial++;
-    }
-    // A fallback can replace the provider copy without replacing the song.
-    // Keep the newest copy for the next comparison, but keep the same serial.
-    _trackForSerial = track;
-    return DBusObjectPath('/io/github/thezupzup/linthra/track/$_trackSerial');
-  }
-
-  static String _playbackStatus(PlaybackState state) {
-    switch (state.status) {
-      case PlaybackStatus.playing:
-        return 'Playing';
-      case PlaybackStatus.buffering:
-      case PlaybackStatus.reconnecting:
-        // Still Playing: MPRIS has no buffering state, and a player waiting on
-        // data is working toward sound rather than stopped by the user. Unless
-        // the listener paused it, which the Android session reports as paused
-        // too. The same call every toggle makes
-        // ([PlaybackState.isPlayingOrStalled]), and it has to agree with
-        // PlayPause above, or a shell would draw a play button for a state
-        // whose toggle pauses.
-        return state.isPlayingOrStalled ? 'Playing' : 'Paused';
-      case PlaybackStatus.paused:
-      case PlaybackStatus.loading:
-        // Loading is "on this track, nothing coming out yet" and settles into
-        // playing or paused on its own. Never Stopped for any of these: that
-        // would make the card disappear and come back like a crash.
-        return 'Paused';
-      case PlaybackStatus.idle:
-      case PlaybackStatus.completed:
-      case PlaybackStatus.error:
-        return 'Stopped';
-    }
-  }
-
-  static String _loopStatus(RepeatMode mode) {
-    switch (mode) {
-      case RepeatMode.off:
-        return 'None';
-      case RepeatMode.one:
-        return 'Track';
-      case RepeatMode.all:
-        return 'Playlist';
-    }
-  }
-
-  static RepeatMode? _repeatModeFor(String loopStatus) {
-    switch (loopStatus) {
-      case 'None':
-        return RepeatMode.off;
-      case 'Track':
-        return RepeatMode.one;
-      case 'Playlist':
-        return RepeatMode.all;
-      default:
-        return null;
-    }
   }
 }
