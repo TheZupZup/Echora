@@ -28,7 +28,7 @@ name: Linux startup benchmark
 # The harness mounts the real widget tree and finds the milestone with ordinary
 # test finders, so what breaks it is a change to any of the code it walks
 # through: the app shell, the router, the Library screen, `TrackTile`, the
-# library controller and providers, the Drift repository and database, the
+# library controller and providers, the catalog repository and database, the
 # Track model. An allowlist of those paths is a list that has to be kept
 # correct forever, and the first thing it misses is the first thing that
 # retires the check: a rename of `TrackTile` makes `_usable()` time out, and

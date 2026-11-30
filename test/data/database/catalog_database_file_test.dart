@@ -1,10 +1,10 @@
 import 'dart:io';
 
-import 'package:drift/drift.dart' show Value;
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/core/models/track.dart';
+import 'package:linthra/data/database/catalog_database.dart';
 import 'package:linthra/data/database/catalog_database_file.dart';
-import 'package:linthra/data/database/linthra_database.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -82,25 +82,27 @@ void main() {
   });
 
   test('a moved catalog opens with the library it had', () async {
-    final LinthraDatabase before =
-        LinthraDatabase.forTesting(NativeDatabase(inDocuments()));
-    await before.into(before.tracks).insert(
-          TracksCompanion.insert(
-            id: '/music/one.mp3',
-            sourceId: 'local',
-            title: 'One',
-            uri: '/music/one.mp3',
-            albumId: const Value('album-1'),
-          ),
-        );
+    final CatalogDatabase before = CatalogDatabase.file(inDocuments().path);
+    await CatalogMusicLibraryRepository(before).upsertTracks(
+      sourceId: 'local',
+      tracks: const <Track>[
+        Track(
+          id: '/music/one.mp3',
+          title: 'One',
+          uri: '/music/one.mp3',
+          albumId: 'album-1',
+        ),
+      ],
+    );
     await before.close();
 
-    final LinthraDatabase after =
-        LinthraDatabase.forTesting(NativeDatabase(await resolve()));
+    final CatalogDatabase after = CatalogDatabase.file((await resolve()).path);
     addTearDown(after.close);
 
-    final List<TrackRow> tracks = await after.select(after.tracks).get();
+    final List<Track> tracks =
+        await CatalogMusicLibraryRepository(after).getAllTracks();
     expect(tracks.single.title, 'One');
+    expect(tracks.single.albumId, 'album-1');
   });
 
   test('a catalog already in the support directory wins', () async {

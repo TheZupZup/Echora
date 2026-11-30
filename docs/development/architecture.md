@@ -40,7 +40,7 @@ the same value for provider-level selection.
 | Framework        | Flutter                                           |
 | State management | Riverpod                                          |
 | Navigation       | go_router (`StatefulShellRoute` for bottom nav)   |
-| Local metadata   | SQLite via `drift`                                |
+| Local metadata   | SQLite, read and written in the Rust core         |
 | Playback         | `just_audio` + `audio_service` (behind interface) |
 | Remote sources   | `http` (behind `JellyfinClient` / Subsonic client)|
 | Secrets at rest  | `flutter_secure_storage` (session tokens)         |
@@ -64,8 +64,8 @@ lib/
     sources/                concrete MusicSource implementations:
                             local/, jellyfin/, subsonic/
   data/                     concrete repository implementations + storage
-    database/               LinthraDatabase (Drift) + tables/
-    mappers/                domain <-> Drift row conversion
+    database/               CatalogDatabase (SQLite in the Rust core)
+    mappers/                domain <-> catalog row conversion
     repositories/           persistent + in-memory implementations
   features/                 one folder per screen/feature
     library/ player/ playlists/ downloads/ settings/ favorites/ shell/

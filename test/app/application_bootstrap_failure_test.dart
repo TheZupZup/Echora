@@ -11,8 +11,8 @@ import 'package:linthra/core/models/playback_state.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/services/playback_session_persistence.dart';
 import 'package:linthra/core/services/smart_precache_service.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
 import 'package:linthra/data/repositories/playback_session_store_provider.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/shared/widgets/artwork_image.dart';
@@ -78,7 +78,7 @@ void main() {
           extra: <Override>[_failEarly(failure)],
         ),
       );
-      final LinthraDatabase database = container.read(linthraDatabaseProvider);
+      final CatalogDatabase database = container.read(catalogDatabaseProvider);
       await openDatabase(database);
       final RecordingMediaSession session = RecordingMediaSession();
 
@@ -204,8 +204,8 @@ void main() {
           extra: <Override>[_failEarly(failure)],
         ),
       );
-      final LinthraDatabase firstDatabase =
-          firstContainer.read(linthraDatabaseProvider);
+      final CatalogDatabase firstDatabase =
+          firstContainer.read(catalogDatabaseProvider);
       await openDatabase(firstDatabase);
 
       await expectLater(
@@ -229,9 +229,9 @@ void main() {
       );
 
       expect(await isDatabaseOpen(firstDatabase), isFalse);
-      await openDatabase(secondContainer.read(linthraDatabaseProvider));
+      await openDatabase(secondContainer.read(catalogDatabaseProvider));
       expect(
-        await isDatabaseOpen(secondContainer.read(linthraDatabaseProvider)),
+        await isDatabaseOpen(secondContainer.read(catalogDatabaseProvider)),
         isTrue,
       );
 

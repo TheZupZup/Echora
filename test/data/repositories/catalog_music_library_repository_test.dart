@@ -1,12 +1,11 @@
 import 'dart:io';
 
-import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/core/models/track.dart';
-import 'package:linthra/data/database/linthra_database.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 
 Track _track(String id, {int durationMs = 0, String? artworkUri}) => Track(
       id: id,
@@ -39,13 +38,13 @@ Track _providerTrack(
     );
 
 void main() {
-  group('DriftMusicLibraryRepository', () {
-    late LinthraDatabase db;
-    late DriftMusicLibraryRepository repository;
+  group('CatalogMusicLibraryRepository', () {
+    late CatalogDatabase db;
+    late CatalogMusicLibraryRepository repository;
 
     setUp(() {
-      db = LinthraDatabase.forTesting(NativeDatabase.memory());
-      repository = DriftMusicLibraryRepository(db);
+      db = CatalogDatabase.memory();
+      repository = CatalogMusicLibraryRepository(db);
     });
 
     tearDown(() async {
@@ -395,7 +394,7 @@ void main() {
     });
   });
 
-  group('LinthraDatabase v1 -> v2 migration (tracks re-keyed id -> uri)', () {
+  group('CatalogDatabase v1 -> v2 migration (tracks re-keyed id -> uri)', () {
     late Directory tempDir;
     late File dbFile;
 
@@ -410,37 +409,38 @@ void main() {
 
     /// Builds the v1-shaped `tracks` table (primary key on the bare `id`) on
     /// [dbFile], seeds it with [rows], and stamps `user_version = 1` so the next
-    /// open of [LinthraDatabase] (schemaVersion 2) runs the real upgrade.
+    /// open of [CatalogDatabase] runs the real upgrade.
     Future<void> seedV1(List<Map<String, Object?>> rows) async {
-      final LinthraDatabase setup =
-          LinthraDatabase.forTesting(NativeDatabase(dbFile));
-      await setup.customStatement('DROP TABLE tracks;');
-      await setup.customStatement(
-        'CREATE TABLE tracks ('
-        'id TEXT NOT NULL, source_id TEXT NOT NULL, title TEXT NOT NULL, '
-        'uri TEXT NOT NULL, artist_name TEXT, album_name TEXT, '
-        'duration_ms INTEGER NOT NULL DEFAULT 0, track_number INTEGER, '
-        'artwork_uri TEXT, PRIMARY KEY (id));',
+      String literal(Object? v) => switch (v) {
+            null => 'NULL',
+            final String text => "'${text.replaceAll("'", "''")}'",
+            _ => '$v',
+          };
+      final CatalogDatabase setup = CatalogDatabase.file(dbFile.path);
+      await setup.run(
+        (s) => s.executeForTesting(
+          sql: 'DROP TABLE tracks;'
+              'CREATE TABLE tracks ('
+              'id TEXT NOT NULL, source_id TEXT NOT NULL, title TEXT NOT NULL, '
+              'uri TEXT NOT NULL, artist_name TEXT, album_name TEXT, '
+              'duration_ms INTEGER NOT NULL DEFAULT 0, track_number INTEGER, '
+              'artwork_uri TEXT, PRIMARY KEY (id));'
+              '${rows.map((Map<String, Object?> r) => 'INSERT INTO tracks '
+                  '(id, source_id, title, uri, artist_name, album_name, '
+                  'duration_ms, track_number, artwork_uri) VALUES (${<Object?>[
+                    r['id'],
+                    r['source_id'],
+                    r['title'],
+                    r['uri'],
+                    r['artist_name'],
+                    r['album_name'],
+                    r['duration_ms'],
+                    r['track_number'],
+                    r['artwork_uri'],
+                  ].map(literal).join(', ')});').join()}'
+              'PRAGMA user_version = 1;',
+        ),
       );
-      for (final Map<String, Object?> r in rows) {
-        await setup.customStatement(
-          'INSERT INTO tracks (id, source_id, title, uri, artist_name, '
-          'album_name, duration_ms, track_number, artwork_uri) '
-          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?);',
-          <Object?>[
-            r['id'],
-            r['source_id'],
-            r['title'],
-            r['uri'],
-            r['artist_name'],
-            r['album_name'],
-            r['duration_ms'],
-            r['track_number'],
-            r['artwork_uri'],
-          ],
-        );
-      }
-      await setup.customStatement('PRAGMA user_version = 1;');
       await setup.close();
     }
 
@@ -470,11 +470,10 @@ void main() {
         },
       ]);
 
-      // Opening at schemaVersion 2 over a user_version-1 file runs the upgrade.
-      final LinthraDatabase db =
-          LinthraDatabase.forTesting(NativeDatabase(dbFile));
+      // Opening a user_version-1 file runs the upgrade.
+      final CatalogDatabase db = CatalogDatabase.file(dbFile.path);
       addTearDown(db.close);
-      final repository = DriftMusicLibraryRepository(db);
+      final repository = CatalogMusicLibraryRepository(db);
 
       final List<Track> all = await repository.getAllTracks();
       expect(all, hasLength(2));
@@ -509,10 +508,9 @@ void main() {
         },
       ]);
 
-      final LinthraDatabase db =
-          LinthraDatabase.forTesting(NativeDatabase(dbFile));
+      final CatalogDatabase db = CatalogDatabase.file(dbFile.path);
       addTearDown(db.close);
-      final repository = DriftMusicLibraryRepository(db);
+      final repository = CatalogMusicLibraryRepository(db);
 
       // The migrated Jellyfin 101 and a freshly-synced Plex 101 coexist.
       await repository.upsertCatalog(

@@ -553,7 +553,7 @@ Small, incremental, each independently reviewable:
       wasted work.
     - **Batched, progressive writes.** Results are written in chunks via a new
       optional `IncrementalCatalogWriter` capability (implemented by the
-      Drift/in-memory/recording repositories), refreshing after the first chunk
+      catalog/in-memory/recording repositories), refreshing after the first chunk
       so the library fills as it goes instead of after one monolithic write.
     - **Skip unchanged.** A credential-free content signature of the last
       successful sync lets a re-sync that finds the same library skip the

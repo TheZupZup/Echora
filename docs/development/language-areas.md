@@ -10,7 +10,7 @@ Linthra is a Flutter app, but the project is deliberately becoming polyglot wher
 | C++ | realtime audio DSP, EQ/limiting, future audio analysis and SIMD work | `native/linthra_audio/` |
 | C++ / CMake (GTK) | the native Linux desktop runner: window identity and metadata, GTK application setup, native build configuration | `linux/` |
 | Python | release tooling, large-library fixtures, benchmarks, validation | `scripts/`, `tool/`, `tools/` |
-| SQL | SQLite schema/index/query performance for very large catalogs | `tools/large_library/schema.sql` and Drift/database work |
+| SQL | SQLite schema/index/query performance for very large catalogs | `tools/large_library/schema.sql` and `native/linthra_core/src/catalog/` |
 
 ## Dart / Flutter
 

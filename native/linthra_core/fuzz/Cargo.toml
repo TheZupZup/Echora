@@ -159,3 +159,10 @@ path = "fuzz_targets/cache_index.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "catalog_file"
+path = "fuzz_targets/catalog_file.rs"
+test = false
+doc = false
+bench = false

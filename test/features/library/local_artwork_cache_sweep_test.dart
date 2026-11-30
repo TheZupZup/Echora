@@ -11,7 +11,6 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/track.dart';
@@ -22,7 +21,8 @@ import 'package:linthra/core/sources/local/local_audio_metadata.dart';
 import 'package:linthra/core/sources/local/local_metadata_reader.dart';
 import 'package:linthra/core/sources/local/local_scan_diagnostics.dart';
 import 'package:linthra/core/sources/local/mp4_box_guard.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
 import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/data/repositories/in_memory_music_library_repository.dart';
 import 'package:linthra/data/repositories/in_memory_selected_music_folder_repository.dart';
@@ -245,7 +245,7 @@ void main() {
     // file's row as it is, cover included, so without asking the cache which
     // covers are gone, every one of them stayed a placeholder for good.
     // Staged with the real walk, stat, tag reader and artwork cache, and the
-    // real Drift catalog.
+    // real SQLite catalog.
     final Directory sandbox =
         await Directory.systemTemp.createTemp('linthra_reclaimed_covers_');
     addTearDown(() => sandbox.delete(recursive: true));
@@ -277,9 +277,9 @@ void main() {
             initialFolders: <String>[music],
           ),
         ),
-        linthraDatabaseExecutorProvider
-            .overrideWithValue(NativeDatabase.memory()),
-        driftMusicLibraryRepositoryOverride,
+        catalogDatabaseFactoryProvider
+            .overrideWithValue(CatalogDatabase.memory),
+        catalogMusicLibraryRepositoryOverride,
         localMetadataReaderProvider.overrideWithValue(tagReader),
         hostPlatformProvider.overrideWithValue(HostPlatform.linux),
       ],
@@ -319,7 +319,7 @@ void main() {
     // or a network share answering with an I/O error, a read that runs out of
     // time): the song's tags are no less there for it, and its unchanged file
     // is never read again afterwards. Staged with the real walk, stat, tag
-    // reader and artwork cache, and the real Drift catalog. The failing read
+    // reader and artwork cache, and the real SQLite catalog. The failing read
     // is the reader's own guard, which reads the file on the parse isolate
     // right before the parse, getting the I/O error the drive gives.
     final Directory sandbox =
@@ -356,9 +356,9 @@ void main() {
             initialFolders: <String>[music],
           ),
         ),
-        linthraDatabaseExecutorProvider
-            .overrideWithValue(NativeDatabase.memory()),
-        driftMusicLibraryRepositoryOverride,
+        catalogDatabaseFactoryProvider
+            .overrideWithValue(CatalogDatabase.memory),
+        catalogMusicLibraryRepositoryOverride,
         localMetadataReaderProvider.overrideWithValue(tagReader),
         hostPlatformProvider.overrideWithValue(HostPlatform.linux),
       ],

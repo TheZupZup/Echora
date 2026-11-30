@@ -7,19 +7,21 @@
 // real file by accident, and that file's changed tags would never be read
 // again. The mapper has to treat it as no stamp at all, so the file is
 // re-parsed.
-import 'package:drift/drift.dart' show Value;
-import 'package:drift/native.dart';
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
-import 'package:linthra/data/database/linthra_database.dart';
+import 'package:linthra/core/native/api/catalog.dart';
+import 'package:linthra/data/database/catalog_database.dart';
 import 'package:linthra/data/mappers/track_mapper.dart';
-import 'package:linthra/data/repositories/drift_music_library_repository.dart';
+import 'package:linthra/data/repositories/catalog_music_library_repository.dart';
 
-TrackRow _row({int? size, int? modified}) => TrackRow(
-      id: '/music/a.flac',
-      sourceId: 'local',
-      title: 'A',
-      uri: '/music/a.flac',
+Uint16List _units(String text) => Uint16List.fromList(text.codeUnits);
+
+CatalogRow _row({int? size, int? modified}) => CatalogRow(
+      id: _units('/music/a.flac'),
+      title: _units('A'),
+      uri: _units('/music/a.flac'),
       durationMs: 0,
       fileSizeBytes: size,
       fileModifiedAtMs: modified,
@@ -65,29 +67,20 @@ void main() {
 
   test('a half-stamped row stored in the catalog reads back unstamped',
       () async {
-    final LinthraDatabase db =
-        LinthraDatabase.forTesting(NativeDatabase.memory());
+    final CatalogDatabase db = CatalogDatabase.memory();
     addTearDown(db.close);
-    await db.into(db.tracks).insert(
-          TracksCompanion.insert(
-            id: '/music/size-only.flac',
-            sourceId: 'local',
-            title: 'Size only',
-            uri: '/music/size-only.flac',
-            fileSizeBytes: const Value(4096),
-          ),
-        );
-    await db.into(db.tracks).insert(
-          TracksCompanion.insert(
-            id: '/music/mtime-only.flac',
-            sourceId: 'local',
-            title: 'Modified time only',
-            uri: '/music/mtime-only.flac',
-            fileModifiedAtMs: const Value(1700000000000),
-          ),
-        );
+    await db.run(
+      (s) => s.executeForTesting(
+        sql: 'INSERT INTO tracks (id, source_id, title, uri, file_size_bytes) '
+            "VALUES ('/music/size-only.flac', 'local', 'Size only', "
+            "'/music/size-only.flac', 4096);"
+            'INSERT INTO tracks (id, source_id, title, uri, file_modified_at_ms) '
+            "VALUES ('/music/mtime-only.flac', 'local', 'Modified time only', "
+            "'/music/mtime-only.flac', 1700000000000);",
+      ),
+    );
 
-    final List<StampedTrack> read = await DriftMusicLibraryRepository(db)
+    final List<StampedTrack> read = await CatalogMusicLibraryRepository(db)
         .getStampedTracksForSource('local');
 
     expect(read, hasLength(2));

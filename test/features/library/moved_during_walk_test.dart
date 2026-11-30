@@ -10,13 +10,12 @@
 // already indexed, with nothing to match it to.
 //
 // Staged on a real disk with the production walk, stat reader, tag reader and
-// artwork cache (in the Rust core), the production Recording-over-Drift
+// artwork cache (in the Rust core), the production Recording-over-catalog
 // catalog, and the real favourites and play-history repositories. The only
 // staged part is *when* the user's move happens: right after the music folder
 // itself has been listed, before the folders in it are walked.
 import 'dart:io';
 
-import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
@@ -34,7 +33,8 @@ import 'package:linthra/core/sources/local/local_metadata_reader.dart';
 import 'package:linthra/core/sources/local/local_scan_diagnostics.dart';
 import 'package:linthra/core/sources/local/native_audio_file_scanner.dart';
 import 'package:linthra/core/sources/local/native_file_reads.dart';
-import 'package:linthra/data/database/linthra_database_provider.dart';
+import 'package:linthra/data/database/catalog_database.dart';
+import 'package:linthra/data/database/catalog_database_provider.dart';
 import 'package:linthra/data/repositories/favorites_repository_provider.dart';
 import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/data/repositories/in_memory_favorites_store.dart';
@@ -176,10 +176,10 @@ void main() {
             initialFolders: <String>[music],
           ),
         ),
-        linthraDatabaseExecutorProvider
-            .overrideWithValue(NativeDatabase.memory()),
+        catalogDatabaseFactoryProvider
+            .overrideWithValue(CatalogDatabase.memory),
         libraryAddedStoreProvider.overrideWithValue(addedStore),
-        recordingDriftMusicLibraryRepositoryOverride,
+        recordingCatalogMusicLibraryRepositoryOverride,
         favoritesStoreProvider.overrideWithValue(favoritesStore),
         playHistoryStoreProvider.overrideWithValue(historyStore),
         audioFileScannerProvider.overrideWithValue(walk),

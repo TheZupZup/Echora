@@ -35,7 +35,7 @@ These notes are intentionally short. They are here to help future maintainers av
 ### Main layers
 - `lib/app/`: startup, routing, and theme wiring.
 - `lib/core/`: domain logic, interfaces, services, and provider sources.
-- `lib/data/`: storage, Drift database, and repository implementations.
+- `lib/data/`: storage, the SQLite catalog, and repository implementations.
 - `lib/features/`: user-facing screens and feature-specific UI.
 - `lib/shared/`: reusable widgets and shared UI helpers.
 

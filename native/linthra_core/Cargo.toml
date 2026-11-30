@@ -37,6 +37,10 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 rustls-platform-verifier = "=0.7.1"
 # The Subsonic token, md5(password + salt) (src/subsonic/request.rs).
 md-5 = "0.10"
+# The music catalog's SQLite file (src/catalog/), read and written as drift
+# did. SQLite is compiled in ("bundled"), so every platform runs the same
+# engine, whatever its system has or lacks.
+rusqlite = { version = "=0.41.1", features = ["bundled"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 # The JNI handles rustls-platform-verifier needs to reach Android's trust

@@ -7,10 +7,10 @@ import '../../core/repositories/source_catalog_reader.dart';
 
 /// An in-memory [MusicLibraryRepository] for development and tests.
 ///
-/// A temporary stand-in for the planned Drift/SQLite implementation. The
-/// whole catalog lives in plain maps on the heap, so nothing is persisted —
-/// data is lost when the instance is dropped. That is fine for unit tests
-/// and for running the app before storage code generation is in place.
+/// The app itself keeps its catalog in SQLite
+/// (`CatalogMusicLibraryRepository`). Here the whole catalog lives in plain
+/// maps on the heap, so nothing is persisted: data is lost when the instance
+/// is dropped. That is fine for unit tests.
 ///
 /// Items are grouped by `sourceId`. Each [upsertCatalog] call fully replaces
 /// the catalog for that one source, leaving every other source untouched.

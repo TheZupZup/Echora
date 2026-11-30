@@ -67,7 +67,7 @@ List<Override> productionApplicationOverrides({
 }) {
   final HostPlatform resolvedHost = host ?? HostPlatform.current;
   return <Override>[
-    recordingDriftMusicLibraryRepositoryOverride,
+    recordingCatalogMusicLibraryRepositoryOverride,
     sharedPreferencesLibraryAddedStoreOverride,
     sharedPreferencesPendingTrackMoveStoreOverride,
     sharedPreferencesLocalTagRevisionStoreOverride,
