@@ -574,10 +574,16 @@ void main() {
       await repo.refreshFromRemote();
       await repo.addTracks(mix, <String>['subsonic:9']);
 
+      // The playlist whose create never got through is created now that its
+      // account is back, instead of staying "Sync failed" for good.
       expect(world[_alice].writes, <String>[
+        'create srv-1',
         'songs srv-a [subsonic:1, subsonic:2, subsonic:9]',
       ]);
       expect((await repo.getPlaylistById(mix))!.owner, _alice);
+      final Playlist sent = (await repo.getPlaylistById('unsent'))!;
+      expect(sent.remoteId, 'srv-1');
+      expect(sent.syncState, PlaylistSyncState.synced);
     });
 
     test('the same user name on another server is another account', () async {

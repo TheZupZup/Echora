@@ -9152,6 +9152,7 @@ impl SseDecode for crate::api::playlists::PlActionKind {
             1 => crate::api::playlists::PlActionKind::Drop,
             2 => crate::api::playlists::PlActionKind::AsDevice,
             3 => crate::api::playlists::PlActionKind::Adopt,
+            4 => crate::api::playlists::PlActionKind::Retry,
             _ => unreachable!("Invalid variant for PlActionKind: {}", inner),
         };
     }
@@ -9227,6 +9228,7 @@ impl SseDecode for crate::api::playlists::PlEntry {
         let mut var_name = <Vec<u16>>::sse_decode(deserializer);
         let mut var_tracks = <Vec<Vec<u16>>>::sse_decode(deserializer);
         let mut var_clean = <bool>::sse_decode(deserializer);
+        let mut var_failedCreate = <bool>::sse_decode(deserializer);
         return crate::api::playlists::PlEntry {
             source: var_source,
             owner: var_owner,
@@ -9237,6 +9239,7 @@ impl SseDecode for crate::api::playlists::PlEntry {
             name: var_name,
             tracks: var_tracks,
             clean: var_clean,
+            failed_create: var_failedCreate,
         };
     }
 }
@@ -12101,6 +12104,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::playlists::PlActionKind {
             Self::Drop => 1.into_dart(),
             Self::AsDevice => 2.into_dart(),
             Self::Adopt => 3.into_dart(),
+            Self::Retry => 4.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -12228,6 +12232,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::playlists::PlEntry {
             self.name.into_into_dart().into_dart(),
             self.tracks.into_into_dart().into_dart(),
             self.clean.into_into_dart().into_dart(),
+            self.failed_create.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -15240,6 +15245,7 @@ impl SseEncode for crate::api::playlists::PlActionKind {
                 crate::api::playlists::PlActionKind::Drop => 1,
                 crate::api::playlists::PlActionKind::AsDevice => 2,
                 crate::api::playlists::PlActionKind::Adopt => 3,
+                crate::api::playlists::PlActionKind::Retry => 4,
                 _ => {
                     unimplemented!("");
                 }
@@ -15301,6 +15307,7 @@ impl SseEncode for crate::api::playlists::PlEntry {
         <Vec<u16>>::sse_encode(self.name, serializer);
         <Vec<Vec<u16>>>::sse_encode(self.tracks, serializer);
         <bool>::sse_encode(self.clean, serializer);
+        <bool>::sse_encode(self.failed_create, serializer);
     }
 }
 

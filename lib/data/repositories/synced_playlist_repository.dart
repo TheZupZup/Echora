@@ -670,6 +670,55 @@ class SyncedPlaylistRepository
     );
   }
 
+  /// Sends again the create of each playlist in [ids], whose earlier one
+  /// failed (or never answered) and which the server does not list.
+  ///
+  /// Without this a playlist made while the server could not be reached
+  /// stayed "Sync failed" for good: nothing retried it, and later edits
+  /// skipped it for having no server id. Each goes out the way a first
+  /// create does, so the refresh that follows can't import its copy as a
+  /// second playlist while it is out.
+  Future<void> _retryCreates(List<String> ids) async {
+    for (final String id in ids) {
+      final Playlist? failed = _byId(id);
+      if (failed == null ||
+          failed.remoteId != null ||
+          failed.syncState != PlaylistSyncState.syncFailed) {
+        continue;
+      }
+      final RemotePlaylistGateway? gateway = _gatewayFor(failed);
+      if (gateway == null) continue;
+      final ({PlaylistSource source, int clears, String? account}) create = (
+        source: failed.source,
+        clears: _clearsOf(failed.source),
+        account: failed.owner,
+      );
+      _createsOut.add(create);
+      try {
+        await _pushInOrder(id, () async {
+          final Playlist? pending = await _record(
+            id,
+            (Playlist p) => p.remoteId != null ||
+                    p.syncState != PlaylistSyncState.syncFailed
+                ? p
+                : p.copyWith(
+                    syncState: PlaylistSyncState.pendingCreate,
+                    lastSyncError: () => null,
+                  ),
+          );
+          if (pending == null ||
+              pending.remoteId != null ||
+              pending.syncState != PlaylistSyncState.pendingCreate) {
+            return;
+          }
+          await _pushCreate(pending, gateway);
+        });
+      } finally {
+        _createsOut.remove(create);
+      }
+    }
+  }
+
   /// Merges every provider's answer in [fetched] (see [_mergeRemote]) and
   /// saves the result. A save the disk refuses throws, and the refresh reports
   /// it failed, with the playlists left as they were. Called in turn.
@@ -682,6 +731,8 @@ class SyncedPlaylistRepository
     int failures,
   ) async {
     List<Playlist> next = _playlists;
+    // The playlists whose create is to be sent again once this turn is over.
+    final List<String> retries = <String>[];
     final List<({Playlist playlist, int fetch})> merged =
         <({Playlist playlist, int fetch})>[];
     int total = 0;
@@ -716,6 +767,7 @@ class SyncedPlaylistRepository
         before,
         entry.value.fetch,
         merged,
+        retries,
       );
     }
 
@@ -726,6 +778,10 @@ class SyncedPlaylistRepository
         _mergedBy[m.playlist.id] = m;
       }
     }
+    // A create is a push, and a push records its outcome in turn, so it can
+    // only start after this one. The refresh doesn't wait for it: it reports
+    // what it fetched, and the create settles its playlist when it lands.
+    if (retries.isNotEmpty) unawaited(_retryCreates(retries));
     if (complete == 0) {
       return failures > 0
           ? const PlaylistSyncResult.failed()
@@ -775,6 +831,7 @@ class SyncedPlaylistRepository
     Map<String, Playlist> before,
     int fetch,
     List<({Playlist playlist, int fetch})> merged,
+    List<String> retries,
   ) {
     final List<RemotePlaylistData> remote = listing.playlists;
     // A create still out may already be on the server, and in this answer,
@@ -804,6 +861,9 @@ class SyncedPlaylistRepository
             tracks: _keys(p.trackIds),
             clean: p.syncState == PlaylistSyncState.synced &&
                 p.lastSyncError == null,
+            failedCreate: p.remoteId == null &&
+                p.isRemote &&
+                p.syncState == PlaylistSyncState.syncFailed,
           ),
       ],
       source: _sourceOf(source),
@@ -846,6 +906,9 @@ class SyncedPlaylistRepository
           break;
         case rust.PlActionKind.asDevice:
           next.add(_asDevicePlaylist(p));
+        case rust.PlActionKind.retry:
+          next.add(p);
+          retries.add(p.id);
         case rust.PlActionKind.adopt:
           final Playlist adopted = action.changed
               ? _serverCopy(p, remote[action.remote], account)
@@ -895,6 +958,9 @@ class SyncedPlaylistRepository
         lastSyncError: () => null,
         updatedAt: _now(),
         owner: () => account,
+        // A create that landed after all (its answer never came back) has no
+        // id here yet: the copy found is that create, so it binds to it.
+        remoteId: p.remoteId == null ? () => dto.remoteId : null,
       );
 
   /// [p], a synced playlist that never reached a server, as the device

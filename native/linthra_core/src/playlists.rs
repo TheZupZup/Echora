@@ -39,6 +39,8 @@ pub struct Entry {
     pub tracks: Vec<Key>,
     /// Synced, with no error kept.
     pub clean: bool,
+    /// Its create failed (or never answered), so it has no server id.
+    pub failed_create: bool,
 }
 
 /// A server playlist in an answer.
@@ -62,6 +64,8 @@ pub enum Action {
         remote: usize,
         changed: bool,
     },
+    /// Kept, and its failed create is sent again.
+    Retry,
 }
 
 /// A merge's plan: an action for each playlist in order, then the answer's
@@ -103,6 +107,12 @@ pub struct Merge<'a> {
 /// while a create is out (it may be this answer's copy of it), nor one this
 /// source had when the fetch went out (deleted during it), nor one deleted
 /// here that the answer may predate.
+///
+/// A playlist whose create failed is created again, unless the server lists
+/// a playlist nothing here is bound to with its name and exactly its songs:
+/// that is the create, which landed after all (its answer timed out), and
+/// it is adopted rather than imported as a second copy. One that differs in
+/// any way may be a playlist of the server's own, so it is never taken.
 pub fn plan_merge(current: &[Entry], m: &Merge) -> MergePlan {
     let server: HashMap<&Key, usize> = m
         .answer
@@ -121,6 +131,15 @@ pub fn plan_merge(current: &[Entry], m: &Merge) -> MergePlan {
         .filter_map(|(_, remote_id, _)| remote_id.clone())
         .collect();
     let unread: HashSet<&Key> = m.unread.iter().collect();
+    // Bound here already, even if only since the fetch went out: never the
+    // copy of a failed create. Another account's are about to go, and say
+    // nothing of this account's server.
+    let mut taken: HashSet<&Key> = current
+        .iter()
+        .filter(|p| p.source == m.source)
+        .filter(|p| p.owner.as_ref().is_none_or(|o| o == m.account))
+        .filter_map(|p| p.remote_id.as_ref())
+        .collect();
     let mut changed = false;
     let mut actions = Vec::with_capacity(current.len());
     for p in current {
@@ -139,7 +158,10 @@ pub fn plan_merge(current: &[Entry], m: &Merge) -> MergePlan {
             continue;
         }
         let Some(remote_id) = &p.remote_id else {
-            actions.push(Action::Keep);
+            actions.push(failed_create(p, m, &known, &mut taken));
+            if matches!(actions.last(), Some(Action::Adopt { .. })) {
+                changed = true;
+            }
             continue;
         };
         known.insert(remote_id.clone());
@@ -181,7 +203,7 @@ pub fn plan_merge(current: &[Entry], m: &Merge) -> MergePlan {
     }
     let mut imports = Vec::new();
     for (i, r) in m.answer.iter().enumerate() {
-        if m.creating || !known.insert(r.remote_id.clone()) {
+        if m.creating || taken.contains(&r.remote_id) || !known.insert(r.remote_id.clone()) {
             continue;
         }
         let deleted = m.deletes.iter().find(|(id, _)| *id == r.remote_id);
@@ -197,6 +219,37 @@ pub fn plan_merge(current: &[Entry], m: &Merge) -> MergePlan {
         actions,
         imports,
         changed,
+    }
+}
+
+/// What becomes of `p`, one of this account's playlists with no server id:
+/// kept, unless its create failed and nothing is in the way of settling it.
+/// Not while a create is out (it may be that one), a push is queued for it,
+/// or it changed since the fetch went out (the answer may predate it).
+fn failed_create<'a>(
+    p: &Entry,
+    m: &Merge<'a>,
+    known: &HashSet<Key>,
+    taken: &mut HashSet<&'a Key>,
+) -> Action {
+    if !p.failed_create || m.creating || p.pushing || p.edited {
+        return Action::Keep;
+    }
+    let landed = m.answer.iter().position(|r| {
+        r.name == p.name
+            && r.tracks == p.tracks
+            && !known.contains(&r.remote_id)
+            && !taken.contains(&r.remote_id)
+    });
+    match landed {
+        Some(i) => {
+            taken.insert(&m.answer[i].remote_id);
+            Action::Adopt {
+                remote: i,
+                changed: true,
+            }
+        }
+        None => Action::Retry,
     }
 }
 
@@ -512,6 +565,7 @@ mod tests {
             name: k("n"),
             tracks: vec![],
             clean: true,
+            failed_create: false,
         };
         let account = k("a");
         let answer = vec![Remote {
@@ -562,6 +616,7 @@ mod tests {
             name: k(name),
             tracks: vec![],
             clean,
+            failed_create: false,
         }
     }
 
@@ -604,6 +659,199 @@ mod tests {
             merge_one(synced("n", true, Some(4)), 3).actions,
             vec![Action::Keep]
         );
+    }
+
+    fn failed(name: &str, tracks: &[&str]) -> Entry {
+        Entry {
+            source: Source::Subsonic,
+            owner: Some(k("a")),
+            remote_id: None,
+            pushing: false,
+            merged_by: None,
+            edited: false,
+            name: k(name),
+            tracks: ks(tracks),
+            clean: false,
+            failed_create: true,
+        }
+    }
+
+    fn remote(id: &str, name: &str, tracks: &[&str]) -> Remote {
+        Remote {
+            remote_id: k(id),
+            name: k(name),
+            tracks: ks(tracks),
+        }
+    }
+
+    fn merge_with(current: &[Entry], answer: &[Remote], creating: bool) -> MergePlan {
+        let account = k("a");
+        plan_merge(
+            current,
+            &Merge {
+                source: Source::Subsonic,
+                account: &account,
+                answer,
+                unread: &[],
+                before: &[],
+                fetch: 1,
+                creating,
+                deletes: &[],
+            },
+        )
+    }
+
+    #[test]
+    fn a_failed_create_is_sent_again() {
+        let plan = merge_with(&[failed("Mix", &["x"])], &[], false);
+        assert_eq!(plan.actions, vec![Action::Retry]);
+        assert!(!plan.changed);
+    }
+
+    #[test]
+    fn a_create_that_landed_is_adopted_not_imported() {
+        // The server made it but its answer timed out: same name, same songs,
+        // and no id here yet.
+        let plan = merge_with(
+            &[failed("Mix", &["x", "y"])],
+            &[remote("s9", "Mix", &["x", "y"])],
+            false,
+        );
+        assert_eq!(
+            plan.actions,
+            vec![Action::Adopt {
+                remote: 0,
+                changed: true
+            }]
+        );
+        assert!(plan.imports.is_empty());
+        assert!(plan.changed);
+    }
+
+    #[test]
+    fn a_server_playlist_that_differs_is_never_taken() {
+        // Same name, other songs: it may be the server's own playlist.
+        let plan = merge_with(
+            &[failed("Mix", &["x", "y"])],
+            &[
+                remote("s9", "Mix", &["x"]),
+                remote("s8", "mix", &["x", "y"]),
+            ],
+            false,
+        );
+        assert_eq!(plan.actions, vec![Action::Retry]);
+        assert_eq!(plan.imports, vec![0, 1]);
+    }
+
+    #[test]
+    fn a_server_playlist_is_taken_once() {
+        let plan = merge_with(
+            &[failed("Mix", &["x"]), failed("Mix", &["x"])],
+            &[remote("s9", "Mix", &["x"])],
+            false,
+        );
+        assert_eq!(
+            plan.actions,
+            vec![
+                Action::Adopt {
+                    remote: 0,
+                    changed: true
+                },
+                Action::Retry
+            ]
+        );
+        assert!(plan.imports.is_empty());
+    }
+
+    #[test]
+    fn a_playlist_already_bound_is_not_the_copy_of_a_failed_create() {
+        let mut bound = synced("Mix", true, None);
+        bound.remote_id = Some(k("s9"));
+        bound.edited = false;
+        bound.tracks = ks(&["x"]);
+        let plan = merge_with(
+            &[failed("Mix", &["x"]), bound],
+            &[remote("s9", "Mix", &["x"])],
+            false,
+        );
+        assert_eq!(plan.actions[0], Action::Retry);
+        assert_eq!(
+            plan.actions[1],
+            Action::Adopt {
+                remote: 0,
+                changed: false
+            }
+        );
+    }
+
+    #[test]
+    fn another_account_s_server_id_does_not_hold_back_an_import() {
+        // Bob's server uses the id Alice's playlist had, and Alice's goes.
+        let mut alices = synced("Mix", true, None);
+        alices.owner = Some(k("b"));
+        alices.edited = false;
+        let plan = merge_with(&[alices], &[remote("s1", "Bob's", &[])], false);
+        assert_eq!(plan.actions, vec![Action::Drop]);
+        assert_eq!(plan.imports, vec![0]);
+    }
+
+    #[test]
+    fn a_playlist_already_bound_is_not_imported_again() {
+        let mut bound = synced("Mix", true, None);
+        bound.edited = false;
+        let plan = merge_with(&[bound], &[remote("s1", "n", &[])], false);
+        assert!(plan.imports.is_empty());
+    }
+
+    #[test]
+    fn a_playlist_deleted_since_the_fetch_is_not_the_copy_of_a_failed_create() {
+        // s9 was bound here when the fetch went out and is gone now: the
+        // answer's copy of it is that playlist's, not the failed create's.
+        let account = k("a");
+        let before = vec![(Source::Subsonic, Some(k("s9")), Some(k("a")))];
+        let answer = vec![remote("s9", "Mix", &["x"])];
+        let plan = plan_merge(
+            &[failed("Mix", &["x"])],
+            &Merge {
+                source: Source::Subsonic,
+                account: &account,
+                answer: &answer,
+                unread: &[],
+                before: &before,
+                fetch: 1,
+                creating: false,
+                deletes: &[],
+            },
+        );
+        assert_eq!(plan.actions, vec![Action::Retry]);
+        assert!(plan.imports.is_empty());
+    }
+
+    #[test]
+    fn a_failed_create_waits_while_anything_could_still_settle_it() {
+        let answer = [remote("s9", "Mix", &["x"])];
+        // A create is out: the answer may hold its copy.
+        let plan = merge_with(&[failed("Mix", &["x"])], &answer, true);
+        assert_eq!(plan.actions, vec![Action::Keep]);
+        // A push is queued for it, or it changed since the fetch went out.
+        for change in [
+            |e: &mut Entry| e.pushing = true,
+            |e: &mut Entry| e.edited = true,
+        ] {
+            let mut entry = failed("Mix", &["x"]);
+            change(&mut entry);
+            let plan = merge_with(&[entry], &answer, false);
+            assert_eq!(plan.actions, vec![Action::Keep]);
+        }
+    }
+
+    #[test]
+    fn a_playlist_with_no_id_that_did_not_fail_is_left_alone() {
+        let mut entry = failed("Mix", &["x"]);
+        entry.failed_create = false;
+        let plan = merge_with(&[entry], &[remote("s9", "Mix", &["x"])], false);
+        assert_eq!(plan.actions, vec![Action::Keep]);
+        assert_eq!(plan.imports, vec![0]);
     }
 
     #[test]

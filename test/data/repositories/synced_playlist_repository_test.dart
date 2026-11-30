@@ -504,6 +504,90 @@ void main() {
       expect(created.lastSyncError, isNot(contains(_token)));
     });
 
+    group('a create that did not go through (#874)', () {
+      Future<Playlist> failedCreate() async {
+        client.playlistError = JellyfinException.notReachable();
+        final Playlist created = await repository.createPlaylist(
+          'Server Mix',
+          source: PlaylistSource.jellyfin,
+        );
+        expect(created.syncState, PlaylistSyncState.syncFailed);
+        client.playlistError = null;
+        return created;
+      }
+
+      test('is sent again by the next refresh', () async {
+        final Playlist created = await failedCreate();
+        client.createdPlaylistId = 'srv-5';
+
+        await repository.refreshFromRemote();
+        await pumpEventQueue();
+
+        final Playlist sent = (await repository.getPlaylistById(created.id))!;
+        expect(sent.remoteId, 'srv-5');
+        expect(sent.syncState, PlaylistSyncState.synced);
+        expect(sent.lastSyncError, isNull);
+        expect(client.createPlaylistCalls.map((c) => c.name), <String>[
+          'Server Mix',
+        ]);
+        expect(await repository.getAllPlaylists(), hasLength(1));
+      });
+
+      test('is not sent a second time by the refresh after that', () async {
+        await failedCreate();
+        await repository.refreshFromRemote();
+        await pumpEventQueue();
+        await repository.refreshFromRemote();
+        await pumpEventQueue();
+
+        expect(client.createPlaylistCalls, hasLength(1));
+        expect(await repository.getAllPlaylists(), hasLength(1));
+      });
+
+      test('that landed on the server after all is adopted, not imported again',
+          () async {
+        // The server made it, but its answer never reached the app.
+        final Playlist created = await failedCreate();
+        client.playlists = const <JellyfinPlaylistDto>[
+          JellyfinPlaylistDto(id: 'srv-8', name: 'Server Mix'),
+        ];
+
+        await repository.refreshFromRemote();
+        await pumpEventQueue();
+
+        final List<Playlist> all = await repository.getAllPlaylists();
+        expect(all, hasLength(1));
+        expect(all.single.id, created.id);
+        expect(all.single.remoteId, 'srv-8');
+        expect(all.single.syncState, PlaylistSyncState.synced);
+        expect(client.createPlaylistCalls, isEmpty);
+      });
+
+      test('is not mistaken for a server playlist with other songs', () async {
+        final Playlist created = await failedCreate();
+        client.playlists = const <JellyfinPlaylistDto>[
+          JellyfinPlaylistDto(id: 'srv-8', name: 'Server Mix'),
+        ];
+        client.playlistEntries['srv-8'] = const <JellyfinPlaylistEntry>[
+          JellyfinPlaylistEntry(itemId: 'a', playlistItemId: 'e-a'),
+        ];
+        client.createdPlaylistId = 'srv-9';
+
+        await repository.refreshFromRemote();
+        await pumpEventQueue();
+
+        final List<Playlist> all = await repository.getAllPlaylists();
+        expect(all.map((Playlist p) => p.remoteId).toSet(), <String?>{
+          'srv-8',
+          'srv-9',
+        });
+        expect(
+          all.singleWhere((Playlist p) => p.id == created.id).remoteId,
+          'srv-9',
+        );
+      });
+    });
+
     test('a failed membership push never throws and flags syncFailed',
         () async {
       client.createdPlaylistId = 'srv-2';

@@ -144,6 +144,7 @@ enum PlActionKind {
   drop,
   asDevice,
   adopt,
+  retry,
   ;
 }
 
@@ -268,6 +269,7 @@ class PlEntry {
   final Uint16List name;
   final List<Uint16List> tracks;
   final bool clean;
+  final bool failedCreate;
 
   const PlEntry({
     required this.source,
@@ -279,6 +281,7 @@ class PlEntry {
     required this.name,
     required this.tracks,
     required this.clean,
+    required this.failedCreate,
   });
 
   @override
@@ -291,7 +294,8 @@ class PlEntry {
       edited.hashCode ^
       name.hashCode ^
       tracks.hashCode ^
-      clean.hashCode;
+      clean.hashCode ^
+      failedCreate.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -306,7 +310,8 @@ class PlEntry {
           edited == other.edited &&
           name == other.name &&
           tracks == other.tracks &&
-          clean == other.clean;
+          clean == other.clean &&
+          failedCreate == other.failedCreate;
 }
 
 class PlMergePlan {

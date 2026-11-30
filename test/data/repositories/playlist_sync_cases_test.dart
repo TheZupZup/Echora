@@ -12,7 +12,10 @@ import 'playlist_sync_cases.dart';
 /// in and out and moving files meanwhile, old bare ids to re-key, and the
 /// disk refusing writes. Each with every save, emit, server call and
 /// outcome the Dart repository produced before its decisions moved to the
-/// Rust core.
+/// Rust core. Six runs (seeds 201, 288, 293, 314, 422 and 703) were recorded
+/// again when a create that failed began to be sent again by the next
+/// refresh (#874): they differ from the Dart repository's only in that
+/// create, and in the playlist it leaves synced instead of failed.
 void main() {
   test('every recorded run goes the same', timeout: Timeout.none, () async {
     final List<String> lines =
