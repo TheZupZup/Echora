@@ -44,6 +44,11 @@ class MediaKitPlayer extends AudioPlayerPlatform {
   /// it replaced.
   Set<String> _loadingUris = const <String>{};
 
+  /// Whether libmpv said it can't recognize a file that started after the
+  /// load in progress stopped the one it replaced, while that load was still
+  /// in `open`.
+  bool _formatErrorDuringOpen = false;
+
   /// The index that's currently playing
   int _currentIndex = 0;
 
@@ -272,8 +277,14 @@ class MediaKitPlayer extends AudioPlayerPlatform {
     final String message;
     if (failedUri != null && _loadingUris.contains(failedUri)) {
       message = 'Source error';
-    } else if (error == 'Failed to recognize file format.' && _mediaOpened) {
-      message = 'Unsupported audio: the file format was not recognized';
+    } else if (error == 'Failed to recognize file format.') {
+      if (!_mediaOpened) {
+        // `open`'s stop resets `buffering` to false and the start of the new
+        // file sets it again, so a file still starting is this load's.
+        _formatErrorDuringOpen = _player.state.buffering;
+        return;
+      }
+      message = _unrecognizedFormat;
     } else {
       return;
     }
@@ -282,10 +293,69 @@ class MediaKitPlayer extends AudioPlayerPlatform {
     );
   }
 
+  static const String _unrecognizedFormat =
+      'Unsupported audio: the file format was not recognized';
+
+  /// Settles the load in progress from the player's state, once its `open`
+  /// has returned.
+  ///
+  /// The report that settles a load (`buffering` back to false, a format
+  /// error) can land while `open` is still running, and the listeners drop
+  /// it then, since it could be about the source being replaced. For a small
+  /// local file it is the only report, so the load waited forever. What it
+  /// said is still in the player's state, read here once nothing older can
+  /// write to it.
+  void _settleAfterOpen() {
+    final Completer<Duration?>? pending = _loadCompleter;
+    if (pending == null || pending.isCompleted) return;
+    final PlayerState state = _player.state;
+    if (failsAfterOpen(
+      formatErrorDuringOpen: _formatErrorDuringOpen,
+      duration: state.duration,
+    )) {
+      pending.completeError(
+        PlatformException(code: '$kErrorCode', message: _unrecognizedFormat),
+      );
+    } else if (readyAfterOpen(
+      buffering: state.buffering,
+      duration: state.duration,
+      start: _currentMedia?.start,
+      buffered: _bufferedPosition,
+    )) {
+      _processingState = ProcessingStateMessage.ready;
+      pending.complete(_duration);
+    }
+  }
+
+  /// Whether a load whose `open` just returned is ready already.
+  ///
+  /// `open` stops the source it replaces first, which resets the duration to
+  /// zero, so a duration is this load's file, loaded. A clipped source is
+  /// ready once the buffer is past its start, as the buffer listener has it.
+  static bool readyAfterOpen({
+    required bool buffering,
+    required Duration duration,
+    required Duration? start,
+    required Duration buffered,
+  }) =>
+      !buffering &&
+      duration > Duration.zero &&
+      (start == null || buffered > start);
+
+  /// Whether a load whose `open` just returned failed on a format error that
+  /// landed during the open, about a file that started after the stop: it
+  /// failed unless a file has loaded since (a duration).
+  static bool failsAfterOpen({
+    required bool formatErrorDuringOpen,
+    required Duration duration,
+  }) =>
+      formatErrorDuringOpen && duration == Duration.zero;
+
   @override
   Future<LoadResponse> load(LoadRequest request) async {
     _logger.finest('load(${request.toMap()})');
     _mediaOpened = false;
+    _formatErrorDuringOpen = false;
     _loadCompleter = Completer();
     // A failure can land while open() is still running, before anything
     // awaits the completer; it is still delivered to the await below.
@@ -316,6 +386,7 @@ class MediaKitPlayer extends AudioPlayerPlatform {
       await _player.open(playable, play: _playing);
     }
     _mediaOpened = true;
+    _settleAfterOpen();
 
     if (request.initialPosition != null) {
       _setPosition = _position = request.initialPosition!;
