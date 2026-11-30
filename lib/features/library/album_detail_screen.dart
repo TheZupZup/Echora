@@ -176,13 +176,15 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
       ),
     );
 
-    if (!_selecting) return scaffold;
     // Back leaves the selection on a phone; Escape is the desktop's Back, and
     // the rows here take Ctrl and Shift clicks just like the songs list does.
+    // The wrapper is there in both modes: returning the bare scaffold outside
+    // a selection changed the root widget, so starting or ending one unmounted
+    // the list and put it back at the top (#878).
     return PopScope(
-      canPop: false,
+      canPop: !_selecting,
       onPopInvokedWithResult: (bool didPop, _) {
-        if (!didPop) _exitSelection();
+        if (!didPop && _selecting) _exitSelection();
       },
       child: SelectionEscapeScope(
         selecting: _selecting,
