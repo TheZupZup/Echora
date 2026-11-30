@@ -10,6 +10,7 @@ import 'dart:ffi' as ffi;
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
 import 'api/audiobookshelf.dart';
+import 'api/caches.dart';
 import 'api/core.dart';
 import 'api/downloads.dart';
 import 'api/favorites.dart';
@@ -197,6 +198,12 @@ abstract class LinthraBridgeApiImplPlatform
   AbsStatus dco_decode_abs_status(dynamic raw);
 
   @protected
+  ArtworkCover dco_decode_artwork_cover(dynamic raw);
+
+  @protected
+  ArtworkTrim dco_decode_artwork_trim(dynamic raw);
+
+  @protected
   bool dco_decode_bool(dynamic raw);
 
   @protected
@@ -204,6 +211,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   AbsItemsPage dco_decode_box_autoadd_abs_items_page(dynamic raw);
+
+  @protected
+  ArtworkTrim dco_decode_box_autoadd_artwork_trim(dynamic raw);
 
   @protected
   bool dco_decode_box_autoadd_bool(dynamic raw);
@@ -384,6 +394,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<AbsLibrary> dco_decode_list_abs_library(dynamic raw);
 
   @protected
+  List<ArtworkCover> dco_decode_list_artwork_cover(dynamic raw);
+
+  @protected
   List<bool> dco_decode_list_bool(dynamic raw);
 
   @protected
@@ -503,6 +516,10 @@ abstract class LinthraBridgeApiImplPlatform
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
+  List<RemoteCacheIndexRecord> dco_decode_list_remote_cache_index_record(
+      dynamic raw);
+
+  @protected
   List<SubsonicAlbum> dco_decode_list_subsonic_album(dynamic raw);
 
   @protected
@@ -540,6 +557,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   AbsItemsPage? dco_decode_opt_box_autoadd_abs_items_page(dynamic raw);
+
+  @protected
+  ArtworkTrim? dco_decode_opt_box_autoadd_artwork_trim(dynamic raw);
 
   @protected
   bool? dco_decode_opt_box_autoadd_bool(dynamic raw);
@@ -723,6 +743,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   PlexStatus dco_decode_plex_status(dynamic raw);
+
+  @protected
+  RemoteCacheIndexRecord dco_decode_remote_cache_index_record(dynamic raw);
 
   @protected
   SubsonicAlbum dco_decode_subsonic_album(dynamic raw);
@@ -935,6 +958,12 @@ abstract class LinthraBridgeApiImplPlatform
   AbsStatus sse_decode_abs_status(SseDeserializer deserializer);
 
   @protected
+  ArtworkCover sse_decode_artwork_cover(SseDeserializer deserializer);
+
+  @protected
+  ArtworkTrim sse_decode_artwork_trim(SseDeserializer deserializer);
+
+  @protected
   bool sse_decode_bool(SseDeserializer deserializer);
 
   @protected
@@ -943,6 +972,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   AbsItemsPage sse_decode_box_autoadd_abs_items_page(
       SseDeserializer deserializer);
+
+  @protected
+  ArtworkTrim sse_decode_box_autoadd_artwork_trim(SseDeserializer deserializer);
 
   @protected
   bool sse_decode_box_autoadd_bool(SseDeserializer deserializer);
@@ -1137,6 +1169,10 @@ abstract class LinthraBridgeApiImplPlatform
   List<AbsLibrary> sse_decode_list_abs_library(SseDeserializer deserializer);
 
   @protected
+  List<ArtworkCover> sse_decode_list_artwork_cover(
+      SseDeserializer deserializer);
+
+  @protected
   List<bool> sse_decode_list_bool(SseDeserializer deserializer);
 
   @protected
@@ -1272,6 +1308,10 @@ abstract class LinthraBridgeApiImplPlatform
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
+  List<RemoteCacheIndexRecord> sse_decode_list_remote_cache_index_record(
+      SseDeserializer deserializer);
+
+  @protected
   List<SubsonicAlbum> sse_decode_list_subsonic_album(
       SseDeserializer deserializer);
 
@@ -1316,6 +1356,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   AbsItemsPage? sse_decode_opt_box_autoadd_abs_items_page(
+      SseDeserializer deserializer);
+
+  @protected
+  ArtworkTrim? sse_decode_opt_box_autoadd_artwork_trim(
       SseDeserializer deserializer);
 
   @protected
@@ -1522,6 +1566,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   PlexStatus sse_decode_plex_status(SseDeserializer deserializer);
+
+  @protected
+  RemoteCacheIndexRecord sse_decode_remote_cache_index_record(
+      SseDeserializer deserializer);
 
   @protected
   SubsonicAlbum sse_decode_subsonic_album(SseDeserializer deserializer);
@@ -1740,6 +1788,12 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_abs_status(AbsStatus self, SseSerializer serializer);
 
   @protected
+  void sse_encode_artwork_cover(ArtworkCover self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_artwork_trim(ArtworkTrim self, SseSerializer serializer);
+
+  @protected
   void sse_encode_bool(bool self, SseSerializer serializer);
 
   @protected
@@ -1748,6 +1802,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_abs_items_page(
       AbsItemsPage self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_artwork_trim(
+      ArtworkTrim self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_bool(bool self, SseSerializer serializer);
@@ -1959,6 +2017,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<AbsLibrary> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_artwork_cover(
+      List<ArtworkCover> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_bool(List<bool> self, SseSerializer serializer);
 
   @protected
@@ -2106,6 +2168,10 @@ abstract class LinthraBridgeApiImplPlatform
       Uint8List self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_remote_cache_index_record(
+      List<RemoteCacheIndexRecord> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_subsonic_album(
       List<SubsonicAlbum> self, SseSerializer serializer);
 
@@ -2153,6 +2219,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_abs_items_page(
       AbsItemsPage? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_artwork_trim(
+      ArtworkTrim? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_bool(bool? self, SseSerializer serializer);
@@ -2366,6 +2436,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_plex_status(PlexStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_remote_cache_index_record(
+      RemoteCacheIndexRecord self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_album(SubsonicAlbum self, SseSerializer serializer);

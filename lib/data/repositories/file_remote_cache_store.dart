@@ -79,22 +79,6 @@ class FileRemoteCacheStore implements RemoteCacheStore {
 
   /// Decodes a manifest string into records, dropping any corrupt or
   /// non-credential-free entry rather than failing the whole load.
-  static List<RemoteCacheRecord> _decode(String raw) {
-    if (raw.isEmpty) return const <RemoteCacheRecord>[];
-    Object? decoded;
-    try {
-      decoded = jsonDecode(raw);
-    } on FormatException {
-      return const <RemoteCacheRecord>[];
-    }
-    if (decoded is! List) return const <RemoteCacheRecord>[];
-    final List<RemoteCacheRecord> records = <RemoteCacheRecord>[];
-    for (final Object? entry in decoded) {
-      if (entry is Map<String, dynamic>) {
-        final RemoteCacheRecord? record = RemoteCacheRecord.fromJson(entry);
-        if (record != null) records.add(record);
-      }
-    }
-    return records;
-  }
+  static List<RemoteCacheRecord> _decode(String raw) =>
+      readRemoteCacheIndex(raw);
 }

@@ -1,12 +1,14 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../native/api/caches.dart' as rust;
 import 'artwork_fetch.dart';
 
 /// Persists remote artwork bytes to a small, Linthra-managed disk cache keyed
@@ -275,14 +277,14 @@ class ArtworkDiskCache {
       }
       final List<int>? bytes = await _fetch(url);
       if (bytes == null || bytes.isEmpty || !looksLikeImage(bytes)) return;
-      if (!await _directory.exists()) {
-        await _directory.create(recursive: true);
-      }
-      // Write to a temp sibling then rename, so a crash mid-write can't leave a
-      // truncated image that would fail to decode until evicted.
-      final File tmp = File('${file.path}.tmp');
-      await tmp.writeAsBytes(bytes, flush: true);
-      await tmp.rename(file.path);
+      // Written to a temp sibling then renamed (in the Rust core), so a crash
+      // mid-write can't leave a truncated image that would fail to decode
+      // until evicted.
+      await rust.writeArtworkCover(
+        dir: _directory.path,
+        name: p.basename(file.path),
+        bytes: Uint8List.fromList(bytes),
+      );
       _wrote();
     } catch (_) {
       // Best-effort: leave it to retry on a later render.
@@ -337,24 +339,19 @@ class ArtworkDiskCache {
     _trimmedAtFirstUse = true;
     try {
       if (!await _directory.exists()) return;
-      final List<(File, FileStat)> covers = <(File, FileStat)>[];
-      int total = 0;
-      await for (final FileSystemEntity entity in _directory.list()) {
-        if (entity is! File || !entity.path.endsWith('.img')) continue;
-        final FileStat stat = await entity.stat();
-        if (stat.type != FileSystemEntityType.file) continue;
-        covers.add((entity, stat));
-        total += stat.size;
-      }
-      if (total <= maxBytes) return;
-      covers.sort(
-        ((File, FileStat) a, (File, FileStat) b) =>
-            a.$2.modified.compareTo(b.$2.modified),
-      );
-      final int target = maxBytes - maxBytes ~/ 10;
-      for (final (File file, FileStat stat) in covers) {
-        if (total <= target) break;
-        final String hash = p.basenameWithoutExtension(file.path);
+      // Listed and planned in the Rust core
+      // (native/linthra_core/src/artwork_cache.rs): the least recently
+      // written first, down to a tenth under the limit.
+      final List<rust.ArtworkCover> covers =
+          await rust.listArtworkCovers(dir: _directory.path);
+      final rust.ArtworkTrim? plan =
+          rust.planArtworkTrim(covers: covers, maxBytes: maxBytes);
+      if (plan == null) return;
+      int total = plan.total;
+      for (final int i in plan.order) {
+        if (total <= plan.target) break;
+        final rust.ArtworkCover cover = covers[i];
+        final String hash = p.basenameWithoutExtension(cover.name);
         // One being fetched again right now is left to its warm, and one
         // handed out lately to the image reading it (see [_handedOutAt]).
         if (_warming.containsKey(hash) || _handedOutLately(hash)) continue;
@@ -362,8 +359,8 @@ class ArtworkDiskCache {
         // vanish under the image.
         _trimmingAway.add(hash);
         try {
-          await file.delete();
-          total -= stat.size;
+          await File(p.join(_directory.path, cover.name)).delete();
+          total -= cover.size;
         } on FileSystemException {
           // Gone already, or not ours to delete: leave it.
         } finally {
@@ -380,30 +377,10 @@ class ArtworkDiskCache {
   /// Not a full decode (this runs where no image codec is available), but
   /// enough to keep a body that only claimed to be an image, such as an error
   /// page sent with `image/jpeg`, out of the cache.
-  static bool looksLikeImage(List<int> bytes) {
-    bool startsWith(List<int> prefix, [int offset = 0]) {
-      if (bytes.length < offset + prefix.length) return false;
-      for (int i = 0; i < prefix.length; i++) {
-        if (bytes[offset + i] != prefix[i]) return false;
-      }
-      return true;
-    }
+  static bool looksLikeImage(List<int> bytes) => rust.artworkLooksLikeImage(
+        head: Uint8List.fromList(bytes.take(12).toList()),
+      );
 
-    return startsWith(const <int>[0xFF, 0xD8, 0xFF]) || // JPEG
-        startsWith(const <int>[0x89, 0x50, 0x4E, 0x47]) || // \x89PNG
-        startsWith(const <int>[0x47, 0x49, 0x46, 0x38]) || // GIF8
-        (startsWith(const <int>[0x52, 0x49, 0x46, 0x46]) && // RIFF....WEBP
-            startsWith(const <int>[0x57, 0x45, 0x42, 0x50], 8)) ||
-        startsWith(const <int>[0x42, 0x4D]); // BMP
-  }
-
-  /// A credential-free, filename-safe cache key: the SHA-256 of [key]'s string
-  /// form, after the identity of its [server] when it has one. Neither carries
-  /// a token (see class docs), so the hash doesn't either. Hashing also keeps
-  /// an odd reference from escaping the cache directory.
-  ///
-  /// A key with no server ('') hashes as it always did, so a URL's cover keeps
-  /// the file it had before servers were told apart.
   static String _hash(Uri key, String server) => sha256
       .convert(utf8.encode(
         server.isEmpty ? key.toString() : '$server\u0000$key',

@@ -9,6 +9,7 @@
 use std::collections::{BTreeMap, HashSet};
 
 pub mod api;
+pub mod artwork_cache;
 pub mod audio_focus;
 pub mod audiobookshelf;
 pub mod cache_eviction;
@@ -52,6 +53,7 @@ mod queue_edits_cases_test;
 pub mod queue_moves;
 #[cfg(test)]
 mod queue_moves_cases_test;
+pub mod remote_cache;
 pub mod scan;
 pub mod search_rank;
 #[cfg(test)]

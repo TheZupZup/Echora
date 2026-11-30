@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import '../../models/track.dart';
+import '../../native/api/caches.dart' as rust;
 
 /// A **credential-free** identity for a remote track in the remote playback
 /// cache.
@@ -45,49 +48,25 @@ class RemoteCacheKey {
     sourceIdPlex,
   };
 
-  /// Substrings that must never appear in a key. A credential-free remote id is
-  /// `scheme:<opaque-id>` with no query and no secret; if any of these is
-  /// present the input is treated as unsafe and refused (yields `null`), so a
-  /// token can never reach a cache filename or metadata via this seam.
-  static const List<String> _forbiddenMarkers = <String>[
-    '?',
-    'token',
-    'api_key',
-    'apikey',
-    'x-plex-token',
-    'x-emby-token',
-    'access_token',
-    'password',
-    'authorization',
-    'salt=',
-    '&t=',
-  ];
-
   /// The key for [track], or `null` when the track is not a cacheable remote
   /// stream (a local file, a `content://` document, or anything tokenized).
   static RemoteCacheKey? forTrack(Track track) => forUri(track.uri);
 
-  /// The key for a raw [uri], or `null` when it is not a safe remote id.
+  /// The key for a raw [uri], or `null` when it is not a safe remote id: one
+  /// of [remoteSchemes], with nothing in it that could be a credential (a
+  /// query, a token, an api key, a password, an authorization, a salt).
   static RemoteCacheKey? forUri(String uri) {
-    final String? scheme = _schemeOf(uri);
-    if (scheme == null || !remoteSchemes.contains(scheme)) return null;
-    final String lower = uri.toLowerCase();
-    for (final String marker in _forbiddenMarkers) {
-      if (lower.contains(marker)) return null;
-    }
-    return RemoteCacheKey._(scheme, uri);
+    // Decided in the Rust core (native/linthra_core/src/remote_cache.rs).
+    final String? source = rust.remoteCacheKeySource(
+      uri: Uint16List.fromList(uri.codeUnits),
+    );
+    return source == null ? null : RemoteCacheKey._(source, uri);
   }
 
   /// Whether [track] is a cacheable remote stream (the inverse of "local /
   /// `content://` / tokenized"). A convenience for policy code that doesn't need
   /// the key itself.
   static bool isRemote(Track track) => forTrack(track) != null;
-
-  static String? _schemeOf(String uri) {
-    final int colon = uri.indexOf(':');
-    if (colon <= 0) return null;
-    return uri.substring(0, colon).toLowerCase();
-  }
 
   /// A filesystem-safe, bounded name derived from this (already credential-free)
   /// key, for the **future** on-disk prebuffer/cache. The value carries no
