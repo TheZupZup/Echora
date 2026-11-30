@@ -17,11 +17,10 @@ import '../features/playlists/playlist_detail_screen.dart';
 import '../features/playlists/playlists_screen.dart';
 import '../features/settings/bug_report/bug_report_screen.dart';
 import '../features/settings/hub/about_screen.dart';
-import '../features/settings/hub/cache_and_data_screen.dart';
 import '../features/settings/hub/connections_settings_screen.dart';
 import '../features/settings/hub/diagnostics_support_screen.dart';
+import '../features/settings/hub/downloads_storage_screen.dart';
 import '../features/settings/hub/music_and_playback_screen.dart';
-import '../features/settings/hub/offline_downloads_screen.dart';
 import '../features/settings/settings_panes.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/home_shell.dart';
@@ -185,13 +184,9 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                             const MusicAndPlaybackScreen(),
                       ),
                       GoRoute(
-                        path: 'cache',
-                        builder: (context, state) => const CacheAndDataScreen(),
-                      ),
-                      GoRoute(
-                        path: 'downloads',
+                        path: 'storage',
                         builder: (context, state) =>
-                            const OfflineDownloadsScreen(),
+                            const DownloadsStorageScreen(),
                       ),
                       GoRoute(
                         path: 'appearance',
