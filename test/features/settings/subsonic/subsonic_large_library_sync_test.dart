@@ -232,6 +232,18 @@ class _App {
 
   Future<int> subsonicRows() => repository.countTracks(sourceId: 'subsonic');
 
+  /// Waits for the songs a sign-out takes out of the catalog (#939) to be
+  /// gone. The sign-out starts that removal and doesn't wait for it, and the
+  /// catalog writes on the Rust core's threads, so a number of event-queue
+  /// turns is not a wait for it. Gives up after a few seconds, leaving the
+  /// assertion that follows to fail.
+  Future<void> signedOutSongsGone() async {
+    for (int i = 0; i < 1000; i++) {
+      if (await subsonicRows() == 0) return;
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+  }
+
   /// Writes rows straight into the catalog, as an earlier sync would have.
   Future<void> seed(String sourceId, List<String> uris) =>
       repository.upsertTracks(sourceId: sourceId, tracks: <Track>[
@@ -534,7 +546,7 @@ void main() {
       await app.signOut();
       server.releaseStall();
       await running;
-      await pumpEventQueue(times: 50);
+      await app.signedOutSongsGone();
 
       // The walk wrote nothing more, and pruned nothing on its own.
       expect(app.repository.upserts, hasLength(writesBeforeSignOut));
@@ -858,7 +870,7 @@ void main() {
       await app.sync.sync();
       expect(await app.subsonicRows(), 300);
       await app.signOut();
-      await pumpEventQueue(times: 50);
+      await app.signedOutSongsGone();
       // Signing out takes her songs out (#939); bob still never sees any.
       expect(await app.subsonicRows(), 0);
 
