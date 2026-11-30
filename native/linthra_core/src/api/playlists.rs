@@ -37,6 +37,7 @@ pub struct PlEntry {
     pub name: Vec<u16>,
     pub tracks: Vec<Vec<u16>>,
     pub clean: bool,
+    pub failed_create: bool,
 }
 
 /// A server playlist in an answer.
@@ -65,6 +66,7 @@ pub enum PlActionKind {
     Drop,
     AsDevice,
     Adopt,
+    Retry,
 }
 
 /// What becomes of a playlist; for `Adopt`, the answer's playlist adopted
@@ -91,6 +93,7 @@ fn action(a: Action) -> PlAction {
         Action::Drop => (PlActionKind::Drop, 0, false),
         Action::AsDevice => (PlActionKind::AsDevice, 0, false),
         Action::Adopt { remote, changed } => (PlActionKind::Adopt, index(remote), changed),
+        Action::Retry => (PlActionKind::Retry, 0, false),
     };
     PlAction {
         kind,
@@ -129,6 +132,7 @@ pub fn plan_playlist_merge(
                     name: p.name,
                     tracks: p.tracks,
                     clean: p.clean,
+                    failed_create: p.failed_create,
                 })
                 .collect();
             let answer: Vec<Remote> = answer

@@ -170,6 +170,13 @@ server write never throws out of an edit — the local change stands and the
 playlist's sync state flips to `syncFailed` so you can see it didn't reach the
 server.
 
+A playlist whose *create* failed (offline, server down, no answer in time) is
+created again by the next refresh, and edits made meanwhile go with it. If the
+server did make it and only its answer was lost, the refresh finds it by its
+name and exactly its songs and binds the playlist to it, rather than importing
+a second copy. A server playlist with the same name and other songs is left
+alone, as it may be one of the server's own.
+
 Only same-provider tracks can be added to a synced playlist (a Jellyfin playlist
 holds only Jellyfin tracks, a Navidrome playlist only Navidrome tracks); adding a
 different-source track is declined with a friendly message so a synced playlist

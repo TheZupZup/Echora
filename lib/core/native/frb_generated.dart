@@ -7114,8 +7114,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   PlEntry dco_decode_pl_entry(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 9)
-      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    if (arr.length != 10)
+      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
     return PlEntry(
       source: dco_decode_pl_source(arr[0]),
       owner: dco_decode_opt_list_prim_u_16_strict(arr[1]),
@@ -7126,6 +7126,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       name: dco_decode_list_prim_u_16_strict(arr[6]),
       tracks: dco_decode_list_list_prim_u_16_strict(arr[7]),
       clean: dco_decode_bool(arr[8]),
+      failedCreate: dco_decode_bool(arr[9]),
     );
   }
 
@@ -10192,6 +10193,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     final var_name = sse_decode_list_prim_u_16_strict(deserializer);
     final var_tracks = sse_decode_list_list_prim_u_16_strict(deserializer);
     final var_clean = sse_decode_bool(deserializer);
+    final var_failedCreate = sse_decode_bool(deserializer);
     return PlEntry(
         source: var_source,
         owner: var_owner,
@@ -10201,7 +10203,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         edited: var_edited,
         name: var_name,
         tracks: var_tracks,
-        clean: var_clean);
+        clean: var_clean,
+        failedCreate: var_failedCreate);
   }
 
   @protected
@@ -12936,6 +12939,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_list_prim_u_16_strict(self.name, serializer);
     sse_encode_list_list_prim_u_16_strict(self.tracks, serializer);
     sse_encode_bool(self.clean, serializer);
+    sse_encode_bool(self.failedCreate, serializer);
   }
 
   @protected
