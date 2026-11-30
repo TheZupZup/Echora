@@ -1,10 +1,12 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:dbus/dbus.dart';
 
 import '../../models/playback_state.dart';
+import '../../native/api/mpris.dart';
 import '../../repositories/download_repository.dart';
 import '../../repositories/favorites_repository.dart';
 import '../../repositories/music_library_repository.dart';
@@ -42,8 +44,6 @@ class MprisMediaSession implements MediaSession {
   /// missing from the shell's card for the whole pause.
   final StreamSubscription<Uri>? _coverReady;
   bool _detached = false;
-
-  static const String _baseName = 'org.mpris.MediaPlayer2.linthra';
 
   /// Connects, claims a name, exports the player object and starts mirroring
   /// [controller]. Returns null when there is no usable session bus.
@@ -108,7 +108,8 @@ class MprisMediaSession implements MediaSession {
     }
   }
 
-  /// Claims [_baseName], falling back to the spec's per-instance form.
+  /// Claims `org.mpris.MediaPlayer2.linthra`, falling back to the spec's
+  /// per-instance form (the names come from the Rust core's `bus_names`).
   ///
   /// MPRIS says a player that cannot take the plain name should append
   /// `.instance<pid>`, so a second Linthra window is still individually
@@ -124,12 +125,12 @@ class MprisMediaSession implements MediaSession {
   /// controls at all, which is what the random suffixes that follow are for.
   static Future<String?> _claimName(DBusClient client, int processId) async {
     final Random random = Random();
-    for (final String candidate in <String>[
-      _baseName,
-      '$_baseName.instance$processId',
-      for (int i = 0; i < 8; i++)
-        '$_baseName.instance$processId-${random.nextInt(1 << 32)}',
-    ]) {
+    for (final String candidate in mprisBusNames(
+      processId: processId,
+      random: Uint32List.fromList(
+        <int>[for (int i = 0; i < 8; i++) random.nextInt(1 << 32)],
+      ),
+    )) {
       final DBusRequestNameReply reply = await client.requestName(
         candidate,
         flags: <DBusRequestNameFlag>{DBusRequestNameFlag.doNotQueue},

@@ -1,16 +1,14 @@
+import 'dart:typed_data';
+
 import '../../models/track.dart';
+import '../../native/api/mpris.dart';
 import '../media_artwork_source.dart';
 import 'desktop_notifier.dart';
 
-/// The heading used when a track carries no title at all.
-///
-/// A file with no tags still has a path, and the path is exactly what must
-/// never be shown: a notification is drawn by another process and, on most
-/// desktops, kept in a tray the whole session. "Unknown track" says as much as
-/// can be said safely.
-const String kUnknownTrackNotificationTitle = 'Unknown track';
-
-/// Builds the "now playing" notification for [track].
+/// Builds the "now playing" notification for [track]. The text is decided in
+/// the Rust core (`content` in native/linthra_core/src/desktop_notify.rs),
+/// including "Unknown track" for a track with no title: a file with no tags
+/// still has a path, and a path is exactly what must never be shown.
 ///
 /// This is the whole of what Linthra is willing to tell a notification daemon,
 /// and it is deliberately a pure function: everything that decides what may
@@ -48,10 +46,16 @@ DesktopNotification nowPlayingNotification(
   Track track, {
   MediaArtworkSource? artwork,
 }) {
-  final String title = track.title.trim();
+  Uint16List? units(String? text) =>
+      text == null ? null : Uint16List.fromList(text.codeUnits);
+  final NowPlayingContent content = nowPlayingContent(
+    title: units(track.title)!,
+    artist: units(track.artistName),
+    album: units(track.albumName),
+  );
   return DesktopNotification(
-    title: title.isEmpty ? kUnknownTrackNotificationTitle : title,
-    body: track.artistAlbumLabel,
+    title: String.fromCharCodes(content.title),
+    body: String.fromCharCodes(content.body),
     image: safeNotificationImage(track.artworkUri, artwork: artwork),
   );
 }
@@ -68,11 +72,13 @@ Uri? safeNotificationImage(
   MediaArtworkSource? artwork,
 }) {
   if (artworkUri == null) return null;
-  if (artworkUri.isScheme('file')) return artworkUri;
-  if (artworkUri.isScheme('content') ||
-      artworkUri.isScheme('http') ||
-      artworkUri.isScheme('https')) {
-    return null;
+  switch (notificationImage(scheme: artworkUri.scheme)) {
+    case NotificationImage.use:
+      return artworkUri;
+    case NotificationImage.refuse:
+      return null;
+    case NotificationImage.cached:
+      break;
   }
   // An app-internal reference: publish it only once its credential-free copy
   // is on disk. `cachedFileUri` is synchronous and starts no fetch, so a cover

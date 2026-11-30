@@ -19,6 +19,7 @@ pub mod catalog;
 pub mod cue_sheet;
 mod dart_num;
 mod dart_str;
+pub mod desktop_notify;
 pub mod download_gate;
 #[cfg(test)]
 mod download_gate_cases_test;
@@ -40,6 +41,7 @@ pub mod lyrics;
 #[cfg(test)]
 mod lyrics_cases_test;
 pub mod media;
+pub mod mpris;
 mod normalize;
 pub mod offline_files;
 pub mod optical;

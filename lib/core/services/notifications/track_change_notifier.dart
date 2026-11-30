@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import '../../catalog/now_playing_match.dart';
 import '../../models/playback_state.dart';
 import '../../models/track.dart';
+import '../../native/api/mpris.dart';
+import '../mpris/mpris_rust.dart';
 import 'desktop_notifier.dart';
 
 /// Turns a track into the notification that announces it. Injected so the
@@ -104,19 +105,16 @@ class TrackChangeNotifier {
 
   StreamSubscription<PlaybackState>? _subscription;
 
-  /// The identity of the track the listener has already been told about.
-  ///
-  /// Updated even while the preference is off, so switching notifications on
-  /// mid-track stays quiet until the *next* real change instead of announcing
-  /// a song that has been playing for two minutes.
-  Track? _announced;
+  /// Which track was announced, when, and which one waits: kept in the Rust
+  /// core (`Pacer` in native/linthra_core/src/desktop_notify.rs). It names a
+  /// track by the token of the state that carried it.
+  late final NotificationPacer _pacer =
+      NotificationPacer(minIntervalUs: _minInterval.inMicroseconds);
 
-  /// The reading of [_elapsed] when the last notification was handed to the
-  /// notifier.
-  Duration? _lastAt;
-
-  /// The newest eligible track seen inside the rate-limit window.
-  Track? _pending;
+  /// The newest state's track and its token: the only one the pacer can ask
+  /// to announce, since a waiting track always follows the newest state.
+  Track? _latest;
+  int _latestToken = 0;
   Timer? _timer;
 
   static Timer _scheduleTimer(Duration delay, void Function() callback) =>
@@ -137,133 +135,56 @@ class TrackChangeNotifier {
   /// Feeds one state in. Public so the transition and rate-limit rules can be
   /// exercised without a stream, and used by [start] as the listener.
   void onState(PlaybackState state) {
-    // Nothing to talk to (every platform but Linux): no state to keep either.
-    if (!_notifier.isSupported) return;
-
-    // Before any of the rules below can return early, this state is the newest
-    // truth about what is playing, and a waiting announcement it contradicts
-    // has to go.
-    _dropStalePending(state);
-
     final Track? track = state.currentTrack;
-    if (track == null) return;
-    if (!_isPlayingSomething(state)) return;
-    if (_announced != null && isCurrentPlaybackTrack(_announced!, track)) {
-      _announced = track;
-      return;
-    }
-
-    if (!_enabled()) {
-      _announced = track;
-      return;
-    }
-
-    final Duration at = _elapsed();
-    final Duration? last = _lastAt;
-    // A reading behind the last one is treated as a window that has passed,
-    // not as a negative gap. [_elapsed] is monotonic, so this cannot happen
-    // from the default source; the guard is here so that a source which does
-    // go backwards costs an early notification rather than a silent one
-    // delayed by the whole jump.
-    final Duration since = last == null || at < last ? _minInterval : at - last;
-    if (since >= _minInterval) {
-      _announce(track, at);
-      return;
-    }
-
-    // Inside the window. Remember the newest track and let the one armed timer
-    // announce whatever is newest when the window closes.
-    _pending = track;
-    _timer ??= _createTimer(_minInterval - since, _announcePending);
+    _latest = track;
+    _latestToken++;
+    _apply(_pacer.onState(
+      supported: _notifier.isSupported,
+      track: track == null ? null : mprisTrack(track),
+      token: _latestToken,
+      playing: state.isPlayingOrStalled,
+      enabled: _enabled(),
+      nowUs: _elapsed().inMicroseconds,
+    ));
   }
 
-  /// Whether [state] is a claim that audio is on this track.
-  ///
-  /// Buffering and reconnecting count: both mean the engine is working toward
-  /// sound on the current track, and both are what `PlaybackStatus` reports
-  /// mid-stream rather than a reason to stay silent. Unless the listener
-  /// paused it: a reconnect keeps its status through a pause, and
-  /// announcing it then would say "now playing" for a song they just paused.
-  /// The same call every toggle and MPRIS make. Loading, paused, idle,
-  /// completed and error do not count.
-  static bool _isPlayingSomething(PlaybackState state) =>
-      state.isPlayingOrStalled;
-
-  /// Forgets a pending announcement that [state] has made untrue.
-  ///
-  /// A track waiting out the rate limit is only worth announcing while it is
-  /// still the one playing. Skip to it and straight back, or pause inside that
-  /// window, and the waiting announcement now describes a track the listener
-  /// has left: announcing it would name the song they skipped away from, or
-  /// claim something is playing when nothing is.
-  ///
-  /// The timer is deliberately left armed. It is what closes the window for
-  /// whatever the burst lands on next, and firing with nothing pending does
-  /// nothing, so one timer still covers a whole burst instead of being
-  /// cancelled and re-armed per skip.
-  void _dropStalePending(PlaybackState state) {
-    final Track? pending = _pending;
-    if (pending == null) return;
-    final Track? current = state.currentTrack;
-    if (current != null &&
-        isCurrentPlaybackTrack(pending, current) &&
-        _isPlayingSomething(state)) {
-      // Keep the latest provider copy so another fallback is compared with the
-      // track that is actually playing now, while the pending notification
-      // remains one logical song.
-      _pending = current;
-      return;
-    }
-    _pending = null;
-  }
-
-  void _announce(Track track, Duration at) {
-    _announced = track;
-    _lastAt = at;
-    _pending = null;
-    _timer?.cancel();
+  void _onTimer() {
     _timer = null;
-    unawaited(_deliver(track));
+    _apply(_pacer.onTimer(
+      enabled: _enabled(),
+      nowUs: _elapsed().inMicroseconds,
+    ));
   }
 
-  /// Announces whatever the burst landed on, if it is still worth announcing.
-  void _announcePending() {
-    _timer = null;
-    final Track? track = _pending;
-    _pending = null;
-    if (track == null) return;
-    // Already announced by something else while the window ran.
-    if (_announced != null && isCurrentPlaybackTrack(_announced!, track)) {
-      _announced = track;
-      return;
+  void _apply(PacerStep step) {
+    if (step.cancelTimer) {
+      _timer?.cancel();
+      _timer = null;
     }
-    if (!_enabled()) {
-      // Turned off while the window ran. Recorded as observed anyway, exactly
-      // as the disabled path in [onState] does: the track was playing while
-      // the preference was off, so switching it back on has to stay quiet
-      // until the next real change rather than announce a song that has been
-      // playing for two minutes.
-      _announced = track;
-      return;
+    final int? delay = step.armTimerUs;
+    if (delay != null) {
+      _timer = _createTimer(Duration(microseconds: delay), _onTimer);
     }
-    _announce(track, _elapsed());
+    final Track? track = _latest;
+    if (step.announce == _latestToken && track != null) {
+      unawaited(_deliver(track));
+    }
   }
 
+  /// Hands the notification over, never letting a failure escape: a missing
+  /// daemon or a bus that went away costs one absent toast and nothing else.
   Future<void> _deliver(Track track) async {
     try {
       await _notifier.show(_build(track));
     } catch (_) {
-      // Best-effort by contract. A notification backend that throws (a daemon
-      // that vanished, a bus that refused the call) must never surface as an
-      // unhandled error on the playback stream's listener.
+      // Best-effort by design.
     }
   }
 
-  /// Stops observing and drops a pending announcement. Idempotent.
   Future<void> dispose() async {
+    _apply(_pacer.dispose());
     _timer?.cancel();
     _timer = null;
-    _pending = null;
     final StreamSubscription<PlaybackState>? subscription = _subscription;
     _subscription = null;
     await subscription?.cancel();

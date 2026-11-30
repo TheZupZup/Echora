@@ -71,7 +71,7 @@ void main() {
         _track(title: '   ', uri: '/home/dana/Music/Secret Project/01.flac'),
       );
 
-      expect(notification.title, kUnknownTrackNotificationTitle);
+      expect(notification.title, 'Unknown track');
       expect(notification.body, 'Cat Power • Moon Pix');
     });
 
