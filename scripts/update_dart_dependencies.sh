@@ -32,7 +32,7 @@
 #
 # Transitive packages are a deliberate exception: pubspec.yaml does not
 # constrain them, so a lockfile refresh can and does move them across major
-# versions (the analyzer/build/source_gen chain behind drift_dev, for example).
+# versions (the packages under the test-only analyzer, for example).
 # That is what a lockfile refresh is. It is bounded by the pinned SDK and by
 # what the direct constraints admit, and it is exactly why this ends in a
 # reviewed PR that runs the normal checks instead of a silent commit.
@@ -59,15 +59,11 @@ LOCKFILE="pubspec.lock"
 # Packages worth calling out by name when they move. Not a resolution rule —
 # pub already resolves the graph as one consistent set, so nothing here needs
 # artificial grouping. These are the ones whose bump CI cannot fully judge:
-# native/plugin code that only a real Android build exercises, the code
-# generator behind the committed *.g.dart files, and the SQLite engine the
-# reproducible F-Droid build ships.
+# native/plugin code that only a real Android build exercises.
 WATCHED=(
   just_audio just_audio_platform_interface
   audio_service audio_service_platform_interface
   audio_session
-  drift drift_dev sqlparser
-  sqlite3 sqlite3_flutter_libs
   flutter_secure_storage
   permission_handler
   file_picker
@@ -227,9 +223,8 @@ if [ -n "$output_dir" ]; then
     if [ "${#watched_hits[@]}" -gt 0 ]; then
       echo "### Needs a closer look"
       echo
-      echo "These moved, and the Flutter checks job cannot fully judge them — it"
-      echo "does not build an APK, and it does not regenerate the committed Drift"
-      echo "output:"
+      echo "These moved, and the Flutter checks job cannot fully judge them (it"
+      echo "does not build an APK):"
       echo
       for pkg in "${watched_hits[@]}"; do
         echo "- \`$pkg\`"

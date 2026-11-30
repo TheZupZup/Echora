@@ -83,37 +83,9 @@ modules include FFmpeg, libplacebo and its build helpers, libass, and mpv. Each
 remote archive/file source that supports content hashing carries a SHA-256.
 Generated Flutter SDK archives are checked by the same rule.
 
-Two Flutter plugins deserve special attention because their upstream Linux
-builds can otherwise fetch native code from CMake:
-
-### sqlite3_flutter_libs
-
-The plugin normally obtains the SQLite amalgamation with `FetchContent`.
-Linthra's `linux/CMakeLists.txt` provides `LINTHRA_SQLITE3_SOURCE_DIR` and sets
-`FETCHCONTENT_SOURCE_DIR_SQLITE3` before generated plugin CMake is included.
-The Flatpak source generator also predeclares the exact SQLite archive used by
-the locked plugin version.
-
-Predeclaring it is only half the job: the archive has to land where
-`FetchContent` looks for it, or an uncached download-disabled build still tries
-to reach sqlite.org. That location is CMake's own download directory for the
-declaration, under the Flutter release build directory:
-
-```text
-./build/linux/<arch>/release/_deps/sqlite3-subbuild/sqlite3-populate-prefix/src
-```
-
-The regression guard reads the archive URL and SHA-256 out of the committed
-`sqlite3_flutter_libs` CMake patch (the input the locked plugin actually
-builds against), then requires a generated source with that exact URL and hash
-staged at that path for **every** architecture the *Flutter SDK module*
-declares, currently `x86_64` and `aarch64`. That list deliberately comes from
-the SDK module rather than from the native inputs being audited: derived from
-the inputs themselves it would shrink whenever both architectures' entries
-disappeared together, passing over the very gap it exists to catch. A
-regenerated source set that keeps the hashed archive but moves, drops or
-single-architectures its destination fails CI instead of failing much later
-inside a sandboxed build.
+One Flutter plugin deserves special attention because its upstream Linux build
+can otherwise fetch native code from CMake. (SQLite used to be the other: it is
+now compiled into the Rust core from the crate sources, see `cargo.json`.)
 
 ### media_kit_libs_linux
 

@@ -29,12 +29,6 @@ typedef _HostedPackage = ({String version, String sha256});
 /// One block-sequence mapping: the 1-based line it starts on, and its lines.
 typedef _YamlMapping = ({int line, List<String> lines});
 
-typedef _FetchContentDeclaration = ({
-  String name,
-  String url,
-  String sha256,
-});
-
 String _read(String path) => File(path).readAsStringSync();
 
 bool _isRemoteUrl(Object? value) {
@@ -310,49 +304,6 @@ String _flutterReleaseDirectory(String arch) {
 /// whole point of predeclaring the archive as a Flatpak source.
 String _fetchContentDownloadDir(String releaseDirectory, String name) {
   return '$releaseDirectory/_deps/$name-subbuild/$name-populate-prefix/src';
-}
-
-/// Reads the `FetchContent_Declare` the locked plugin actually builds with,
-/// out of the committed patch applied to its `CMakeLists.txt`. Deriving the
-/// name, URL and hash from there means the guard follows a plugin bump instead
-/// of pinning a copy of it that can silently go stale.
-_FetchContentDeclaration _fetchContentDeclarationFromPatch(String patch) {
-  bool inDeclaration = false;
-  String? name;
-  String? url;
-  String? sha256;
-
-  for (final String line in const LineSplitter().convert(patch)) {
-    // Drop the unified-diff marker so context and added lines read alike.
-    final String trimmed = (line.isEmpty ? line : line.substring(1)).trim();
-
-    if (trimmed == 'FetchContent_Declare(') {
-      inDeclaration = true;
-      name = null;
-      url = null;
-      sha256 = null;
-      continue;
-    }
-    if (!inDeclaration) continue;
-    if (trimmed == ')') {
-      inDeclaration = false;
-      continue;
-    }
-
-    if (trimmed.startsWith('URL_HASH SHA256=')) {
-      sha256 = trimmed.substring('URL_HASH SHA256='.length).trim();
-    } else if (trimmed.startsWith('URL ')) {
-      url = trimmed.substring('URL '.length).trim();
-    } else {
-      name ??= trimmed;
-    }
-
-    if (name != null && url != null && sha256 != null) {
-      return (name: name, url: url, sha256: sha256);
-    }
-  }
-
-  fail('The patched plugin CMake declares no hashed FetchContent source');
 }
 
 /// Assert that a native archive the build fetches for itself is predeclared as
@@ -781,8 +732,8 @@ void main() {
       );
     }
 
-    // Native plugin inputs. Both plugins fetch these themselves from CMake, so
-    // a hashed source that lands in the wrong place leaves the uncached,
+    // Native plugin inputs. media_kit_libs_linux fetches its own from CMake,
+    // so a hashed source that lands in the wrong place leaves the uncached,
     // download-disabled build reaching upstream anyway.
     // Derived from the Flutter SDK module, which is what says the build is
     // provisioned for these architectures, not from the native inputs being
@@ -794,48 +745,6 @@ void main() {
       nativeArches,
       isNotEmpty,
       reason: 'The generated Flutter SDK module declares no architectures',
-    );
-
-    // sqlite3_flutter_libs: take the SQLite archive the locked plugin build
-    // actually asks for from the committed patch to its CMakeLists.txt, then
-    // require that exact archive to be staged in FetchContent's own download
-    // directory for every architecture the generated sources cover.
-    final List<Map<String, dynamic>> sqlitePatches = pubSourceMaps
-        .where(
-          (Map<String, dynamic> source) =>
-              source['type'] == 'patch' &&
-              '${source['dest']}'.contains('/sqlite3_flutter_libs-'),
-        )
-        .toList();
-    expect(
-      sqlitePatches,
-      hasLength(1),
-      reason: 'sqlite3_flutter_libs has no generated CMake patch',
-    );
-
-    final _FetchContentDeclaration sqlite = _fetchContentDeclarationFromPatch(
-      _read('flatpak/${sqlitePatches.single['path']}'),
-    );
-    expect(
-      sqlite.url.split('/').last,
-      matches(RegExp(r'^sqlite-autoconf-\d+\.tar\.gz$')),
-      reason: 'The locked plugin no longer fetches a SQLite amalgamation',
-    );
-    expect(
-      cmake,
-      contains('FETCHCONTENT_SOURCE_DIR_${sqlite.name.toUpperCase()}'),
-    );
-
-    _expectPreFetchedNativeInput(
-      sources: pubSourceMaps,
-      url: sqlite.url,
-      sha256: sqlite.sha256,
-      destination: (String arch) =>
-          _fetchContentDownloadDir(_flutterReleaseDirectory(arch), sqlite.name),
-      filename: sqlite.url.split('/').last,
-      requiredArches: nativeArches,
-      label: 'SQLite',
-      context: pubSourcesPath,
     );
 
     // media_kit_libs_linux: the allocator fetch is switched off in CMake, and

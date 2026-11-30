@@ -298,9 +298,8 @@ void main() {
 
   group('a native build hook is a reviewed decision (#681)', () {
     // A package with a `hook/build.dart` runs it on every build, and the hook
-    // may fetch or compile native code of its own. sqlite3 3.x, which drift
-    // 2.32 needs, downloads a precompiled SQLite from GitHub unless told
-    // otherwise. The Flatpak builds with the network off and F-Droid builds
+    // may fetch or compile native code of its own. sqlite3 3.x, for one,
+    // downloads a precompiled SQLite from GitHub unless told otherwise. The Flatpak builds with the network off and F-Droid builds
     // from source, and a lockfile refresh that brings a hook in changes
     // nothing but pubspec.lock, so none of the updater's file guards see it.
     // It fails here instead, and a human PR that brings one in names it here,
