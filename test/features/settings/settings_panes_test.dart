@@ -117,8 +117,7 @@ GoRouter _router({String initialLocation = AppRoutes.settings}) {
                       ),
                       leaf('audiobooks', 'Audiobooks'),
                       leaf('playback', 'Music & playback'),
-                      leaf('cache', 'Cache & data'),
-                      leaf('downloads', 'Offline & downloads'),
+                      leaf('storage', 'Downloads & storage'),
                       leaf('appearance', 'App icon & branding'),
                       leaf('diagnostics', 'Diagnostics & support'),
                       leaf(
@@ -209,10 +208,10 @@ void main() {
       expect(_sidebar, findsNothing);
       expect(find.text('Connections'), findsOneWidget);
 
-      await tester.tap(find.text('Cache & data'));
+      await tester.tap(find.text('Downloads & storage'));
       await tester.pumpAndSettle();
 
-      expect(_openPage(tester), 'Cache & data');
+      expect(_openPage(tester), 'Downloads & storage');
       expect(find.text('Connections'), findsNothing);
       // Back is there, and leads to the hub.
       await tester.tap(find.byType(BackButton));
@@ -253,8 +252,7 @@ void main() {
       for (final String title in <String>[
         'Connections',
         'Music & playback',
-        'Cache & data',
-        'Offline & downloads',
+        'Downloads & storage',
         'Appearance',
         'Diagnostics & support',
         'About',
@@ -279,12 +277,12 @@ void main() {
         (tester) async {
       await _pump(tester);
 
-      await tester.tap(_inSidebar('Cache & data'));
+      await tester.tap(_inSidebar('Downloads & storage'));
       await tester.pumpAndSettle();
 
       expect(_sidebar, findsOneWidget);
-      expect(_openPage(tester), 'Cache & data');
-      expect(_selected(tester), 'Cache & data');
+      expect(_openPage(tester), 'Downloads & storage');
+      expect(_selected(tester), 'Downloads & storage');
       // The sidebar is the way back to every category, so the page itself
       // offers no Back.
       expect(find.byType(BackButton), findsNothing);
@@ -294,7 +292,7 @@ void main() {
         (tester) async {
       final GoRouter router = await _pump(tester);
 
-      await tester.tap(_inSidebar('Cache & data'));
+      await tester.tap(_inSidebar('Downloads & storage'));
       await tester.pumpAndSettle();
       await tester.tap(_inSidebar('About'));
       await tester.pumpAndSettle();
@@ -306,7 +304,7 @@ void main() {
         AppRoutes.settingsAbout,
       );
 
-      // One Back leaves the category for the hub, not for Cache & data.
+      // One Back leaves the category for the hub, not for Downloads & storage.
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.text('Pick a category to see its settings.'), findsOneWidget);
@@ -424,7 +422,7 @@ void main() {
       await _resize(tester, _narrow);
 
       expect(find.text('Pick a category to see its settings.'), findsNothing);
-      expect(find.text('Cache & data'), findsOneWidget);
+      expect(find.text('Downloads & storage'), findsOneWidget);
     });
   });
 
@@ -568,8 +566,8 @@ void main() {
 
       expect(pick(<String>[AppRoutes.settings]), isNull);
       expect(
-        pick(<String>[AppRoutes.settings, AppRoutes.settingsCache]),
-        'Cache & data',
+        pick(<String>[AppRoutes.settings, AppRoutes.settingsStorage]),
+        'Downloads & storage',
       );
       // Support from the theme card stays under Appearance.
       expect(

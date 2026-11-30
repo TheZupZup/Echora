@@ -67,18 +67,11 @@ List<SettingsCategory> settingsCategories(
       route: AppRoutes.settingsPlayback,
       section: SettingsSection.musicLibrary,
     ),
-    const SettingsCategory(
-      icon: Icons.sd_storage_outlined,
-      title: 'Cache & data',
-      subtitle: 'Smart pre-cache and cache size',
-      route: AppRoutes.settingsCache,
-      section: SettingsSection.storageOffline,
-    ),
     SettingsCategory(
       icon: Icons.download_outlined,
-      title: 'Offline & downloads',
+      title: 'Downloads & storage',
       subtitle: MeteredNetworkWording.of(context).hubSubtitle,
-      route: AppRoutes.settingsDownloads,
+      route: AppRoutes.settingsStorage,
       section: SettingsSection.storageOffline,
     ),
     const SettingsCategory(

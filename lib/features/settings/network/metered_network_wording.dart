@@ -40,8 +40,8 @@ class MeteredNetworkWording {
 
   /// The Settings hub's summary of the page the setting lives on.
   String get hubSubtitle => _desktop
-      ? 'Metered connections and offline downloads'
-      : 'Mobile data and offline downloads';
+      ? 'Offline downloads, cache and metered connections'
+      : 'Offline downloads, cache and mobile data';
 
   /// The name of [profile].
   String label(MobileDataProfile profile) => switch (profile) {

@@ -23,8 +23,7 @@ GoRouter _router() {
       ),
       leaf(AppRoutes.settingsConnections, 'CONNECTIONS_PAGE'),
       leaf(AppRoutes.settingsPlayback, 'PLAYBACK_PAGE'),
-      leaf(AppRoutes.settingsCache, 'CACHE_PAGE'),
-      leaf(AppRoutes.settingsDownloads, 'DOWNLOADS_PAGE'),
+      leaf(AppRoutes.settingsStorage, 'STORAGE_PAGE'),
       leaf(AppRoutes.settingsAppearance, 'APPEARANCE_PAGE'),
       leaf(AppRoutes.settingsDiagnostics, 'DIAGNOSTICS_PAGE'),
       leaf(AppRoutes.settingsAbout, 'ABOUT_PAGE'),
@@ -55,11 +54,12 @@ void main() {
     testWidgets('downloads are summed up in the platform\'s own words',
         (tester) async {
       await _pump(tester);
-      expect(find.text('Mobile data and offline downloads'), findsOneWidget);
+      expect(find.text('Offline downloads, cache and mobile data'),
+          findsOneWidget);
 
       await _pump(tester, platform: TargetPlatform.linux);
       expect(
-        find.text('Metered connections and offline downloads'),
+        find.text('Offline downloads, cache and metered connections'),
         findsOneWidget,
       );
       expect(find.textContaining('Mobile data'), findsNothing);
@@ -72,11 +72,12 @@ void main() {
       expect(find.text(AppInfo.name), findsOneWidget);
       expect(find.text(AppInfo.tagline), findsOneWidget);
 
-      // The seven categories of the Master Settings Hub.
+      // The categories of the Master Settings Hub.
       expect(find.text('Connections'), findsOneWidget);
       expect(find.text('Music & playback'), findsOneWidget);
-      expect(find.text('Cache & data'), findsOneWidget);
-      expect(find.text('Offline & downloads'), findsOneWidget);
+      expect(find.text('Downloads & storage'), findsOneWidget);
+      expect(find.text('Cache & data'), findsNothing);
+      expect(find.text('Offline & downloads'), findsNothing);
       expect(find.text('Appearance'), findsOneWidget);
       expect(find.text('Diagnostics & support'), findsOneWidget);
       expect(find.text('About'), findsOneWidget);
@@ -86,8 +87,7 @@ void main() {
       const cases = <(String, String)>[
         ('Connections', 'CONNECTIONS_PAGE'),
         ('Music & playback', 'PLAYBACK_PAGE'),
-        ('Cache & data', 'CACHE_PAGE'),
-        ('Offline & downloads', 'DOWNLOADS_PAGE'),
+        ('Downloads & storage', 'STORAGE_PAGE'),
         ('Appearance', 'APPEARANCE_PAGE'),
         ('Diagnostics & support', 'DIAGNOSTICS_PAGE'),
         ('About', 'ABOUT_PAGE'),

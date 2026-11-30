@@ -76,13 +76,9 @@ abstract final class AppRoutes {
   /// [settings].
   static const String settingsPlayback = '/settings/playback';
 
-  /// "Cache & data" — smart pre-cache and the on-device cache limit. A child of
-  /// [settings].
-  static const String settingsCache = '/settings/cache';
-
-  /// "Offline & downloads" — the Wi-Fi / mobile-data download policy. A child of
-  /// [settings].
-  static const String settingsDownloads = '/settings/downloads';
+  /// "Downloads & storage" — the on-device cache limit, smart pre-cache and the
+  /// Wi-Fi / mobile-data download policy. A child of [settings].
+  static const String settingsStorage = '/settings/storage';
 
   /// "Appearance" — pick an in-app branding variant for the Linthra mark. Purely
   /// cosmetic; a child of [settings].
