@@ -1,7 +1,4 @@
-import 'dart:convert';
-
-import 'package:crypto/crypto.dart';
-
+import '../../../core/native/native_hash.dart';
 import '../../models/jellyfin_session.dart';
 
 /// An opaque, non-secret fingerprint identifying a Jellyfin **server + account**.
@@ -19,5 +16,5 @@ import '../../models/jellyfin_session.dart';
 String jellyfinAccountFingerprint(JellyfinSession session) {
   // A NUL separator keeps e.g. ("ab","c") distinct from ("a","bc").
   final String material = '${session.baseUrl}\u0000${session.userId}';
-  return sha256.convert(utf8.encode(material)).toString();
+  return sha256Hex(material);
 }

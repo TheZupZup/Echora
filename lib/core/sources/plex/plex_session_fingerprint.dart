@@ -1,7 +1,4 @@
-import 'dart:convert';
-
-import 'package:crypto/crypto.dart';
-
+import '../../../core/native/native_hash.dart';
 import '../../models/plex_session.dart';
 
 /// An opaque fingerprint of the Plex server **and profile** a session acts as.
@@ -21,5 +18,5 @@ String plexSessionFingerprint(PlexSession session) {
   final String separator = String.fromCharCode(0);
   final String material =
       '${session.machineIdentifier}$separator${session.token}';
-  return sha256.convert(utf8.encode(material)).toString();
+  return sha256Hex(material);
 }

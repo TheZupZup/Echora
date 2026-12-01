@@ -1162,3 +1162,13 @@ external int linthraMappedNumber(
   isLeaf: true,
 )
 external void linthraMappedFree(Pointer<LinthraMappedTrack> mapped);
+
+@Native<Bool Function(Pointer<Uint8>, Size, Pointer<Uint8>)>(
+  symbol: 'linthra_sha256_hex',
+  isLeaf: true,
+)
+external bool linthraSha256Hex(
+  Pointer<Uint8> bytes,
+  int length,
+  Pointer<Uint8> out,
+);

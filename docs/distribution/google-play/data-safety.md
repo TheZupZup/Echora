@@ -118,14 +118,14 @@ Notes for the form:
 For verifying "no analytics / no ads" at submission time, the shipped runtime
 dependencies (from `pubspec.yaml`) are: `flutter_riverpod`, `go_router`, `path`,
 `path_provider`, `just_audio`, `audio_service`,
-`file_picker`, `shared_preferences`, `http`, `crypto`, `permission_handler`,
+`file_picker`, `shared_preferences`, `http`, `permission_handler`,
 `flutter_secure_storage`, `cast`, `bonsoir`, `url_launcher`. **None** is an ads,
 analytics, telemetry, or crash-reporting SDK. Two are worth a one-line note for
 reviewers:
 
-- `crypto` computes the Subsonic/Navidrome `md5(password + salt)` token
-  **locally on the device** — it has no network access of its own and sends
-  nothing anywhere.
+- The Subsonic/Navidrome `md5(password + salt)` token is computed
+  **locally on the device**, in the Rust core's hashing code, which does no
+  networking of its own and sends nothing anywhere.
 - `url_launcher` only opens an **external browser**, and only when the user
   explicitly taps "Open GitHub issue" in the bug-report flow. It collects
   nothing and auto-opens nothing.

@@ -127,7 +127,6 @@ published archive (§2).
 | `shared_preferences`     | `^2.3.3`     | flutter.dev         | BSD-3-Clause   | Persists the selected folder. |
 | `shared_preferences_platform_interface` | `^2.4.1` | flutter.dev | BSD-3-Clause | The store interface `LinuxSharedPreferencesStore` implements, so a save on Linux replaces the preferences file atomically. Already in the tree transitively (via `shared_preferences`); now declared directly. |
 | `http`                   | `^1.2.0`     | dart.dev            | BSD-3-Clause   | HTTP client for the optional self-hosted sources — Jellyfin and Navidrome/Subsonic (§7). |
-| `crypto`                 | `^3.0.3`     | dart.dev            | BSD-3-Clause   | MD5 hashing for the Subsonic/Navidrome `token = md5(password + salt)` auth scheme, so only the derived `(salt, token)` is stored — never the plaintext password (§7). Also pulled in transitively by `just_audio`. |
 | `flutter_secure_storage` | `^9.2.2`     | (juliansteenbakker) | BSD-3-Clause   | Encrypted store for the Jellyfin/Subsonic session token (§7). |
 | `cast`                   | `^2.1.0`     | (johnvuko)          | MIT            | Pure-Dart Google Cast v2 protocol for real Chromecast — **no** Google Play Services / proprietary Cast SDK. See §5 (Casting). |
 | `bonsoir`                | `^5.1.11`    | (Skyost)            | MIT            | mDNS/Bonjour service discovery used by `cast`; Android side is AOSP `NsdManager`, not GMS. Pinned to 5.x for Dart 3.6 (6.x+ needs Dart ≥3.8). See §5 (Casting). |
@@ -199,6 +198,7 @@ listed for completeness.
 | `flutter_test`  | (SDK)        | flutter.dev | BSD-3-Clause | Test framework. |
 | `audio_service_platform_interface` | `^0.1.3` | ryanheise.com | MIT | Test-only: the Android media-session boundary test. Already in the graph under `audio_service`. |
 | `analyzer` | `^8.1.0` | dart.dev | BSD-3-Clause | Test-only: the desktop-neutrality guardrail parses `lib/` with it. |
+| `crypto` | `^3.0.3` | dart.dev | BSD-3-Clause | Test-only: the tests name expected cache files and keys with a hash that is not the app's own. The app hashes in the Rust core (`ring`, `native/linthra_core/src/hash.rs`). Still in the tree transitively (via `just_audio`). |
 
 ## 5. Native / bundled components
 
@@ -431,7 +431,7 @@ Mapped to F-Droid's [anti-features](https://f-droid.org/docs/Anti-Features/):
 Linthra is **local-first**: the core (folder selection, scanning, the persisted
 catalog) works with **no network access at all**. Optional self-hosted sources —
 **Jellyfin** and **Navidrome / Subsonic** — let the user stream from a server
-they run themselves. These are the reason `http`, `crypto`, and
+they run themselves. These are the reason `http` and
 `flutter_secure_storage` are dependencies. The production
 `AndroidManifest.xml` now declares the `INTERNET` permission (so release builds
 can reach the user's server); this is a normal, expected permission for a
@@ -445,7 +445,7 @@ implications:
 - **The servers are free software.** Jellyfin, Navidrome, and the Subsonic API
   ecosystem are themselves free/open-source. Linthra only speaks plain HTTP(S)
   to them via the permissive `http` package; the Subsonic/Navidrome
-  `token = md5(password + salt)` scheme is computed locally with `crypto`.
+  `token = md5(password + salt)` scheme is computed locally, in the Rust core.
 - **Anti-feature judgement (`NonFreeNet`):** because every non-local source is
   optional, user-supplied, and points at free software the user hosts, it does
   **not** warrant the `NonFreeNet` anti-feature. This should still be **reviewed

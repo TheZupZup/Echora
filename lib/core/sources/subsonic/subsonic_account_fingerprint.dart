@@ -1,7 +1,4 @@
-import 'dart:convert';
-
-import 'package:crypto/crypto.dart';
-
+import '../../../core/native/native_hash.dart';
 import '../../models/subsonic_session.dart';
 
 /// An opaque, non-secret fingerprint identifying a Subsonic/Navidrome
@@ -20,7 +17,7 @@ String subsonicAccountFingerprint(SubsonicSession session) {
   // e.g. ("ab","c") distinct from ("a","bc").
   final String separator = String.fromCharCode(0);
   final String material = '${session.baseUrl}$separator${session.username}';
-  return sha256.convert(utf8.encode(material)).toString();
+  return sha256Hex(material);
 }
 
 /// An opaque, non-secret fingerprint of the Subsonic/Navidrome **server**
@@ -33,4 +30,4 @@ String subsonicAccountFingerprint(SubsonicSession session) {
 /// ids come from file paths, and another installation can have another file
 /// at the same path.
 String subsonicServerFingerprint(SubsonicSession session) =>
-    sha256.convert(utf8.encode(session.baseUrl)).toString();
+    sha256Hex(session.baseUrl);

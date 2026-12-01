@@ -1,13 +1,12 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/native/native_hash.dart';
 import '../native/api/caches.dart' as rust;
 import 'artwork_fetch.dart';
 
@@ -381,11 +380,8 @@ class ArtworkDiskCache {
         head: Uint8List.fromList(bytes.take(12).toList()),
       );
 
-  static String _hash(Uri key, String server) => sha256
-      .convert(utf8.encode(
-        server.isEmpty ? key.toString() : '$server\u0000$key',
-      ))
-      .toString();
+  static String _hash(Uri key, String server) =>
+      sha256Hex(server.isEmpty ? key.toString() : '$server\u0000$key');
 
   static Uri _identity(Uri key) => key;
 

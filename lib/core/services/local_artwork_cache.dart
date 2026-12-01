@@ -1,12 +1,11 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/native/native_hash.dart';
 import '../models/local_file_stamp.dart';
 
 /// Persists a local file's embedded cover art (ID3 `APIC`, a FLAC `PICTURE`
@@ -246,13 +245,8 @@ class LocalArtworkCache {
   ///
   /// The three parts are joined with NUL, which cannot occur in a path, so no
   /// two distinct (path, size, mtime) triples can spell the same input.
-  static String _key(String path, LocalFileStamp stamp) => sha256
-      .convert(
-        utf8.encode(
-          '$path\u0000${stamp.sizeBytes}\u0000${stamp.modifiedAtMs}',
-        ),
-      )
-      .toString();
+  static String _key(String path, LocalFileStamp stamp) =>
+      sha256Hex('$path\u0000${stamp.sizeBytes}\u0000${stamp.modifiedAtMs}');
 
   /// Compares cache paths the way the filesystem does, so an entry is not
   /// swept merely because the live URI spelled the same file differently.

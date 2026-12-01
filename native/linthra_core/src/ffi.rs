@@ -34,6 +34,7 @@ pub mod audio_focus;
 pub mod cache_eviction;
 pub mod cue_sheet;
 pub mod downloads;
+pub mod hash;
 pub mod library_grouping;
 pub mod local_reconcile;
 pub mod local_track;
@@ -50,7 +51,7 @@ pub mod track_end;
 pub mod track_unifier;
 
 /// Version of this C ABI. Dart checks it before calling anything else.
-pub const ABI_VERSION: u32 = 22;
+pub const ABI_VERSION: u32 = 23;
 
 /// The call did what it was asked.
 pub const STATUS_OK: i32 = 0;

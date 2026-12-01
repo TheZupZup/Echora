@@ -82,12 +82,6 @@ dependencies:
   # the rest of the app depends on the JellyfinClient interface, never on http
   # directly. The Dart-team package, so it stays small and dependency-light.
   http: ^1.2.0
-  # MD5 hashing for the Subsonic/Navidrome token+salt auth scheme
-  # (token = md5(password + salt)). Used only by SubsonicAuth so a Subsonic
-  # session can authenticate every request without ever persisting the
-  # plaintext password — only the derived (salt, token) is stored, encrypted.
-  # A Dart-team package (BSD-3, MIT-compatible), small and dependency-light.
-  crypto: ^3.0.3
   # Runtime permission requests. Used only by
   # PermissionHandlerNotificationPermission to ask for POST_NOTIFICATIONS on
   # Android 13+ so the audio_service media notification can appear; the rest of
@@ -168,6 +162,11 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   flutter_test:
     sdk: flutter
+  # Test-only. The hash the tests name expected cache files and keys with. The
+  # app computes its own in the Rust core (native/linthra_core/src/hash.rs);
+  # a test that builds a name with a different implementation is what keeps
+  # the two from agreeing by being the same code.
+  crypto: ^3.0.3
   # Test-only. audio_service's platform seam, already in the graph as one of its
   # own dependencies. The Android media-session boundary test needs it directly
   # to install the *Android* AudioServicePlatform on a Linux test host and to
