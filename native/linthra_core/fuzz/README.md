@@ -20,6 +20,7 @@ unreadable, so every one found is a bug to fix, with a regression test.
 | `catalog_file` | a music catalog file as a disk can leave it, opened (and migrated) and read |
 | `cue_sheet` | a sheet's bytes, decoded and parsed |
 | `download_records` | a saved download records document, read record by record |
+| `playback_session` | a saved playback session record, read with every answer to "can this play now", and the same text as a track uri and a cover reference |
 | `jellyfin_response` | a Jellyfin server's answer, read as every kind of answer, and as a control socket message and a version |
 | `plex_response` | a Plex server's or plex.tv's answer, read as every kind of answer and as a lyric stream, and as text the URLs and the token redaction are built from |
 | `offline_file_names` | a track id and an extension, named as an offline file: the name must never leave the folder |

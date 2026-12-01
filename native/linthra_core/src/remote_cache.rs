@@ -7,6 +7,7 @@
 //! like a credential (a query, a token, a password, a salt) is refused, so
 //! a secret can never be written to the index on disk.
 
+use crate::dart_str::dart_lower;
 use crate::subsonic::json::{self, Value};
 
 /// The servers whose tracks are cached.
@@ -29,22 +30,6 @@ const FORBIDDEN: [&str; 11] = [
 
 /// Dart's `DateTime` range, in milliseconds either side of the epoch.
 const MAX_EPOCH_MS: i64 = 8_640_000_000_000_000;
-
-/// `text` in lower case as Dart's `toLowerCase` writes it: character by
-/// character, so a dotted capital I is a plain `i` (Unicode's full mapping
-/// adds a combining dot after it, which would let `AUTHOR\u{130}ZATION` slip
-/// past a marker Dart caught).
-fn dart_lower(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for c in text.chars() {
-        if c == '\u{130}' {
-            out.push('i');
-        } else {
-            out.extend(c.to_lowercase());
-        }
-    }
-    out
-}
 
 /// The server a track uri (UTF-16 code units) keys the cache for, or none
 /// when it isn't a cached server's, or carries anything like a credential.

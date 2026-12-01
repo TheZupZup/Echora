@@ -32,3 +32,19 @@ pub fn trim(text: &str) -> &str {
 pub fn trim_end(text: &str) -> &str {
     text.trim_end_matches(is_space)
 }
+
+/// `text` in lower case as Dart's `toLowerCase` writes it: character by
+/// character, so a dotted capital I is a plain `i` (Unicode's full mapping
+/// adds a combining dot after it, which would let `AUTHOR\u{130}ZATION` slip
+/// past a marker Dart caught).
+pub fn dart_lower(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    for c in text.chars() {
+        if c == '\u{130}' {
+            out.push('i');
+        } else {
+            out.extend(c.to_lowercase());
+        }
+    }
+    out
+}

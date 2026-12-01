@@ -24,6 +24,7 @@ import 'api/offline_files.dart';
 import 'api/playlists.dart';
 import 'api/plex.dart';
 import 'api/scan.dart';
+import 'api/session.dart';
 import 'api/subsonic.dart';
 import 'frb_generated.dart';
 
@@ -364,6 +365,15 @@ abstract class LinthraBridgeApiImplPlatform
   PlexContainerRead dco_decode_box_autoadd_plex_container_read(dynamic raw);
 
   @protected
+  SessionCandidates dco_decode_box_autoadd_session_candidates(dynamic raw);
+
+  @protected
+  SessionData dco_decode_box_autoadd_session_data(dynamic raw);
+
+  @protected
+  SessionTrackData dco_decode_box_autoadd_session_track_data(dynamic raw);
+
+  @protected
   SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw);
 
   @protected
@@ -641,6 +651,12 @@ abstract class LinthraBridgeApiImplPlatform
       dynamic raw);
 
   @protected
+  List<SessionOwner> dco_decode_list_session_owner(dynamic raw);
+
+  @protected
+  List<SessionTrackData> dco_decode_list_session_track_data(dynamic raw);
+
+  @protected
   List<SubsonicAlbum> dco_decode_list_subsonic_album(dynamic raw);
 
   @protected
@@ -775,6 +791,15 @@ abstract class LinthraBridgeApiImplPlatform
       dynamic raw);
 
   @protected
+  SessionCandidates? dco_decode_opt_box_autoadd_session_candidates(dynamic raw);
+
+  @protected
+  SessionData? dco_decode_opt_box_autoadd_session_data(dynamic raw);
+
+  @protected
+  SessionTrackData? dco_decode_opt_box_autoadd_session_track_data(dynamic raw);
+
+  @protected
   SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw);
 
   @protected
@@ -789,6 +814,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   WalkFault? dco_decode_opt_box_autoadd_walk_fault(dynamic raw);
+
+  @protected
+  List<bool>? dco_decode_opt_list_bool(dynamic raw);
 
   @protected
   List<JellyfinLyricLine>? dco_decode_opt_list_jellyfin_lyric_line(dynamic raw);
@@ -813,6 +841,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<SessionOwner>? dco_decode_opt_list_session_owner(dynamic raw);
+
+  @protected
+  List<SessionTrackData>? dco_decode_opt_list_session_track_data(dynamic raw);
 
   @protected
   List<SubsonicLyricLine>? dco_decode_opt_list_subsonic_lyric_line(dynamic raw);
@@ -918,6 +952,18 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   RemoteCacheIndexRecord dco_decode_remote_cache_index_record(dynamic raw);
+
+  @protected
+  SessionCandidates dco_decode_session_candidates(dynamic raw);
+
+  @protected
+  SessionData dco_decode_session_data(dynamic raw);
+
+  @protected
+  SessionOwner dco_decode_session_owner(dynamic raw);
+
+  @protected
+  SessionTrackData dco_decode_session_track_data(dynamic raw);
 
   @protected
   SubsonicAlbum dco_decode_subsonic_album(dynamic raw);
@@ -1286,6 +1332,17 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  SessionCandidates sse_decode_box_autoadd_session_candidates(
+      SseDeserializer deserializer);
+
+  @protected
+  SessionData sse_decode_box_autoadd_session_data(SseDeserializer deserializer);
+
+  @protected
+  SessionTrackData sse_decode_box_autoadd_session_track_data(
+      SseDeserializer deserializer);
+
+  @protected
   SubsonicLogin sse_decode_box_autoadd_subsonic_login(
       SseDeserializer deserializer);
 
@@ -1590,6 +1647,14 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<SessionOwner> sse_decode_list_session_owner(
+      SseDeserializer deserializer);
+
+  @protected
+  List<SessionTrackData> sse_decode_list_session_track_data(
+      SseDeserializer deserializer);
+
+  @protected
   List<SubsonicAlbum> sse_decode_list_subsonic_album(
       SseDeserializer deserializer);
 
@@ -1746,6 +1811,18 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  SessionCandidates? sse_decode_opt_box_autoadd_session_candidates(
+      SseDeserializer deserializer);
+
+  @protected
+  SessionData? sse_decode_opt_box_autoadd_session_data(
+      SseDeserializer deserializer);
+
+  @protected
+  SessionTrackData? sse_decode_opt_box_autoadd_session_track_data(
+      SseDeserializer deserializer);
+
+  @protected
   SubsonicProblem? sse_decode_opt_box_autoadd_subsonic_problem(
       SseDeserializer deserializer);
 
@@ -1762,6 +1839,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   WalkFault? sse_decode_opt_box_autoadd_walk_fault(
       SseDeserializer deserializer);
+
+  @protected
+  List<bool>? sse_decode_opt_list_bool(SseDeserializer deserializer);
 
   @protected
   List<JellyfinLyricLine>? sse_decode_opt_list_jellyfin_lyric_line(
@@ -1793,6 +1873,14 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   Uint8List? sse_decode_opt_list_prim_u_8_strict(SseDeserializer deserializer);
+
+  @protected
+  List<SessionOwner>? sse_decode_opt_list_session_owner(
+      SseDeserializer deserializer);
+
+  @protected
+  List<SessionTrackData>? sse_decode_opt_list_session_track_data(
+      SseDeserializer deserializer);
 
   @protected
   List<SubsonicLyricLine>? sse_decode_opt_list_subsonic_lyric_line(
@@ -1904,6 +1992,18 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   RemoteCacheIndexRecord sse_decode_remote_cache_index_record(
       SseDeserializer deserializer);
+
+  @protected
+  SessionCandidates sse_decode_session_candidates(SseDeserializer deserializer);
+
+  @protected
+  SessionData sse_decode_session_data(SseDeserializer deserializer);
+
+  @protected
+  SessionOwner sse_decode_session_owner(SseDeserializer deserializer);
+
+  @protected
+  SessionTrackData sse_decode_session_track_data(SseDeserializer deserializer);
 
   @protected
   SubsonicAlbum sse_decode_subsonic_album(SseDeserializer deserializer);
@@ -2289,6 +2389,18 @@ abstract class LinthraBridgeApiImplPlatform
       PlexContainerRead self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_session_candidates(
+      SessionCandidates self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_session_data(
+      SessionData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_session_track_data(
+      SessionTrackData self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_subsonic_login(
       SubsonicLogin self, SseSerializer serializer);
 
@@ -2616,6 +2728,14 @@ abstract class LinthraBridgeApiImplPlatform
       List<RemoteCacheIndexRecord> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_session_owner(
+      List<SessionOwner> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_session_track_data(
+      List<SessionTrackData> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_subsonic_album(
       List<SubsonicAlbum> self, SseSerializer serializer);
 
@@ -2781,6 +2901,18 @@ abstract class LinthraBridgeApiImplPlatform
       PlexContainerRead? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_session_candidates(
+      SessionCandidates? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_session_data(
+      SessionData? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_session_track_data(
+      SessionTrackData? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_subsonic_problem(
       SubsonicProblem? self, SseSerializer serializer);
 
@@ -2797,6 +2929,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_walk_fault(
       WalkFault? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_list_bool(List<bool>? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_list_jellyfin_lyric_line(
@@ -2829,6 +2964,14 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_list_prim_u_8_strict(
       Uint8List? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_list_session_owner(
+      List<SessionOwner>? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_list_session_track_data(
+      List<SessionTrackData>? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_list_subsonic_lyric_line(
@@ -2944,6 +3087,20 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_remote_cache_index_record(
       RemoteCacheIndexRecord self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_session_candidates(
+      SessionCandidates self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_session_data(SessionData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_session_owner(SessionOwner self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_session_track_data(
+      SessionTrackData self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_album(SubsonicAlbum self, SseSerializer serializer);

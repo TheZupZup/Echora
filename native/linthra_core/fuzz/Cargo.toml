@@ -154,6 +154,13 @@ doc = false
 bench = false
 
 [[bin]]
+name = "playback_session"
+path = "fuzz_targets/playback_session.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "cache_index"
 path = "fuzz_targets/cache_index.rs"
 test = false
