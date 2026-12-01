@@ -64,21 +64,26 @@ void main() {
     expect(status.login, 'music-fan');
   });
 
-  test('Play can verify a Gihub sponsor without unlocking Pro', () async {
-    final ProviderContainer container = createContainer(
-      distribution: SupportDistribution.play,
-      storedToken: 'saved-token',
-      active: true,
-    );
+  test('every distribution verifies a GitHub sponsor and unlocks the palette',
+      () async {
+    for (final SupportDistribution distribution in SupportDistribution.values) {
+      final ProviderContainer container = createContainer(
+        distribution: distribution,
+        storedToken: 'saved-token',
+        active: true,
+      );
 
-    final GitHubSponsorStatus status =
-        await container.read(githubSponsorControllerProvider.future);
+      final GitHubSponsorStatus status =
+          await container.read(githubSponsorControllerProvider.future);
 
-    expect(status.access, GitHubSponsorAccess.active);
-    expect(
-      container.read(supporterEntitlementProvider),
-      SupporterEntitlement.locked,
-    );
+      expect(status.access, GitHubSponsorAccess.active,
+          reason: '$distribution');
+      expect(
+        container.read(supporterEntitlementProvider),
+        SupporterEntitlement.unlocked,
+        reason: '$distribution',
+      );
+    }
   });
 
   test('completed device flow stores token and unlocks active sponsor',
@@ -367,7 +372,7 @@ void main() {
     );
   });
 
-  test('non-GitHub distributions never start Sponsor revalidation', () async {
+  test('the ordinary build revalidates a stale sponsorship too', () async {
     final _FakeGitHubSponsorClient client =
         _FakeGitHubSponsorClient(active: true);
     final ProviderContainer container = ProviderContainer(
@@ -390,8 +395,8 @@ void main() {
         await container.read(githubSponsorControllerProvider.future);
     await Future<void>.delayed(const Duration(milliseconds: 20));
 
-    expect(status.access, GitHubSponsorAccess.unavailable);
-    expect(client.verificationCalls, 0);
+    expect(status.access, GitHubSponsorAccess.active);
+    expect(client.verificationCalls, greaterThan(0));
   });
 
   test('a failed launch-time check is an error status, not a provider error',

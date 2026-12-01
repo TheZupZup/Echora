@@ -5,10 +5,12 @@ helps fund development, testing devices, distribution costs, and long-term
 maintenance.
 
 > **Packager summary:** core music features and every built-in icon theme remain
-> free. F-Droid and the canonical reproducible APKs do not expose the supporter
-> palette or GitHub sign-in. A separate APK attached to GitHub Releases can
-> require an active GitHub sponsorship of at least **$3 USD per month** to unlock
-> that one cosmetic palette.
+> free. The supporter palette is offered by every build that carries the public
+> GitHub OAuth client id (the GitHub Release APK, the universal release APK and
+> the Google Play bundle) and unlocks with an active GitHub sponsorship of at
+> least **$3 USD per month**. The per-ABI APKs F-Droid rebuilds, F-Droid's own
+> build and Flatpak carry no client id: they show no palette card and never
+> contact GitHub.
 
 ## Principles
 
@@ -17,13 +19,13 @@ maintenance.
   behaviour never depend on supporter status.
 - **Built-in appearance stays free.** Classic, Neon, Gold, and Black & White are
   available to everyone, including their in-app and Android launcher icons.
-- **The paid reward is cosmetic only.** The dedicated GitHub Sponsor APK locks
-  the custom two-color palette until an active GitHub sponsorship of at least
-  $3 USD per month is verified.
+- **The paid reward is cosmetic only.** The custom two-color palette stays
+  locked until an active GitHub sponsorship of at least $3 USD per month is
+  verified.
 - **No ads or tracking.** Support does not introduce either.
 - **F-Droid remains complete.** Every music feature and every built-in icon theme
-  remain available without a GitHub account. The optional supporter palette is
-  not part of that distribution.
+  remain available without a GitHub account. F-Droid's own build carries no
+  OAuth client id, so it shows no supporter palette and never contacts GitHub.
 - **The lock is not DRM.** Linthra is open source; this is a respectful supporter
   benefit, not an attempt to prevent modified builds.
 
@@ -39,11 +41,14 @@ maintenance.
 
 The default is `fdroid`.
 
-| Distribution | Custom palette |
+The distribution picks which support links are shown and whether a simulation
+define is honored (only `github` honors one). Whether a build offers the custom
+palette depends only on whether it carries the OAuth client id:
+
+| Build | Custom palette |
 | --- | --- |
-| `fdroid` | Not offered; no GitHub sign-in |
-| `github` | Requires an active GitHub sponsorship of at least $3 USD/month |
-| `play` | Not offered until a separate Play Billing integration exists |
+| Has `LINTHRA_GITHUB_OAUTH_CLIENT_ID` (GitHub Release APK, universal APK, Play bundle) | Offered; requires an active GitHub sponsorship of at least $3 USD/month |
+| No client id (F-Droid's build, the per-ABI reference APKs, Flatpak, local builds) | No card, no GitHub sign-in |
 
 The support-link kill switch remains available:
 
@@ -98,10 +103,12 @@ The sponsorable login defaults to `TheZupZup`. A fork may override it with:
 
 ## GitHub Release APK
 
-The release workflow keeps the existing canonical APKs unchanged because their
-per-ABI files are reproducible-build references for F-Droid. Those builds use the
-`fdroid` distribution behaviour: built-in themes only, no custom palette and no
-GitHub sign-in. Alongside them, the same release run additionally builds:
+The release workflow keeps the per-ABI APKs unchanged because they are
+reproducible-build references for F-Droid: they carry no client id, so built-in
+themes only, no custom palette and no GitHub sign-in. The universal APK and the
+AAB are built with the public client id (`--dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID=...`,
+from the same repository variable) and offer the palette. Alongside them, the
+same release run additionally builds:
 
 ```text
 linthra-<tag>-github-sponsor.apk
@@ -133,7 +140,8 @@ touches a Release.
 ## Custom palette architecture
 
 The Appearance screen always keeps the free icon-theme picker. It adds the
-**Custom color palette** card only when the build distribution is `github`.
+**Custom color palette** card when the build can verify a sponsorship: the
+`github` distribution always, any other one when it carries the OAuth client id.
 
 The palette stores three non-secret preferences:
 
@@ -149,9 +157,10 @@ tones from the two selected colors.
 storage, sponsorship verification, refresh, and disconnect. The theme controller
 never sees the OAuth token.
 
-The root application also checks the distribution and entitlement before
-applying persisted custom colors. A stale preference therefore cannot activate
-the supporter palette in F-Droid, canonical APKs, or Play builds.
+The root application also checks the entitlement before applying persisted
+custom colors, and the entitlement is `unlocked` only after GitHub verified an
+active sponsorship (or in a `github` simulation build). A stale preference
+therefore cannot activate the supporter palette without one.
 
 ## Internal testing
 
@@ -173,7 +182,8 @@ and:
 These APKs do not contact GitHub Sponsors and need no OAuth client ID. The
 workflow verifies each APK exists, then deletes it without uploading an artifact.
 The GitHub Sponsor release build never passes the simulation define.
-F-Droid ignores the simulation path and does not expose the custom palette.
+Only the `github` distribution honors the simulation define: every other build
+ignores it and follows the real verification.
 
 ## Future Play Billing integration
 
@@ -193,5 +203,5 @@ Relevant coverage lives in:
 - `test/features/appearance/custom_theme_controller_test.dart`
 
 The central contract is enforced throughout: sponsorship may unlock one optional
-color palette in the dedicated GitHub Sponsor APK, but never restricts Linthra's
-music features or its built-in icon themes.
+color palette, but never restricts Linthra's music features or its built-in icon
+themes.

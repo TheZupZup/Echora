@@ -98,10 +98,13 @@ name: Android Release Build
 #     the canonical assets above: `linthra-<tag>-github-sponsor.apk` on a tag
 #     build, `linthra-github-sponsor-<signing>.apk` on a manual one. It is the
 #     only artifact of this workflow built for the `github` distribution
-#     (`--dart-define=LINTHRA_DISTRIBUTION=github`); the universal APK/AAB, the
-#     per-ABI APKs and the F-Droid build keep the default `fdroid` distribution
-#     and never offer the sponsor-only palette. F-Droid resolves none of the
-#     Sponsor names, so adding it cannot affect the F-Droid build.
+#     (`--dart-define=LINTHRA_DISTRIBUTION=github`). The universal APK and the
+#     AAB keep the default `fdroid` distribution but carry the public GitHub
+#     OAuth client id, so they offer the custom palette to active monthly
+#     sponsors too. The per-ABI APKs and the F-Droid build carry no client id,
+#     so they stay byte-for-byte what F-Droid rebuilds and show no palette card.
+#     F-Droid resolves none of the Sponsor names, so adding it cannot affect the
+#     F-Droid build.
 #
 # Version derivation (tag builds):
 #
@@ -394,8 +397,18 @@ jobs:
       # The per-ABI APKs are uploaded to the GitHub Release so F-Droid can use
       # them as reproducible upstream binaries (`binary:` URL per Build entry).
       # See the "Artifact naming" comment block at the top of this file.
+      # The universal APK carries the public GitHub OAuth client id (it is a
+      # public identifier, never a secret), so it can unlock the custom palette
+      # for a verified GitHub sponsor. Empty when the repository variable is not
+      # set: the build then shows no palette card rather than a dead one. The
+      # per-ABI APKs below do not get it: they are F-Droid's reproducible
+      # references and stay exactly what F-Droid builds.
       - name: Build release APK (universal)
-        run: flutter build apk --release
+        env:
+          LINTHRA_GITHUB_OAUTH_CLIENT_ID: ${{ vars.LINTHRA_GITHUB_OAUTH_CLIENT_ID }}
+        run: >-
+          flutter build apk --release
+          --dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID="$LINTHRA_GITHUB_OAUTH_CLIENT_ID"
 
       # Stash the universal APK immediately — the next `flutter build apk` run
       # uses the same gradle output directory and could clobber it.
@@ -469,8 +482,14 @@ jobs:
       - name: Verify every APK carries the Rust core
         run: python3 scripts/check_apk_rust_core.py dist/*.apk
 
+      # Same public client id as the universal APK, so the AAB offers the
+      # custom palette to verified GitHub sponsors.
       - name: Build release AAB
-        run: flutter build appbundle --release
+        env:
+          LINTHRA_GITHUB_OAUTH_CLIENT_ID: ${{ vars.LINTHRA_GITHUB_OAUTH_CLIENT_ID }}
+        run: >-
+          flutter build appbundle --release
+          --dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID="$LINTHRA_GITHUB_OAUTH_CLIENT_ID"
 
       - name: Stash AAB
         run: |

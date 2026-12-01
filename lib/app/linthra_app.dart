@@ -25,7 +25,6 @@ import '../features/player/player_providers.dart';
 import '../features/settings/jellyfin/jellyfin_availability_controller.dart';
 import '../features/settings/subsonic/subsonic_sync_controller.dart';
 import '../features/support/github_sponsor_controller.dart';
-import '../features/support/support_actions_provider.dart';
 import '../features/support/supporter_entitlement.dart';
 import '../shared/scroll/app_scroll_behavior.dart';
 import 'application_lifecycle.dart';
@@ -152,13 +151,9 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
       // can suspend Dart timers while the app is backgrounded, so a GitHub
       // Sponsor build catches up here if its last successful verification is
       // older than the controller's revalidation interval.
-      if (ref.read(supportDistributionProvider).supportsGithubSponsors) {
-        unawaited(
-          ref
-              .read(githubSponsorControllerProvider.notifier)
-              .revalidateIfStale(),
-        );
-      }
+      unawaited(
+        ref.read(githubSponsorControllerProvider.notifier).revalidateIfStale(),
+      );
     }
     if (state == AppLifecycleState.detached) {
       // Desktop only. On Android `detached` also fires when the Activity is
@@ -203,14 +198,12 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
     final themeMode = ref.watch(themeModeControllerProvider);
     final variant = ref.watch(appIconControllerProvider);
     final customTheme = ref.watch(customThemeControllerProvider);
-    final distribution = ref.watch(supportDistributionProvider);
     final supporterEntitlement = ref.watch(supporterEntitlementProvider);
     final onboardingBootstrap = ref.watch(onboardingBootstrapProvider);
 
     BrandPalette paletteFor(Brightness brightness) {
-      final bool mayApplyCustomPalette = distribution.offersCustomPalette &&
-          supporterEntitlement.allowsCosmetics &&
-          customTheme.enabled;
+      final bool mayApplyCustomPalette =
+          supporterEntitlement.allowsCosmetics && customTheme.enabled;
       if (mayApplyCustomPalette) {
         return customBrandPalette(customTheme, brightness: brightness);
       }

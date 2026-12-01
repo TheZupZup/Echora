@@ -92,7 +92,7 @@
             <li>Self-hosted server settings, such as server URL, selected library, and connection state.</li>
             <li>Authentication tokens or session details for user-configured music services such as Jellyfin, Plex, Subsonic/Navidrome, or Audiobookshelf.</li>
             <li>For a Subsonic-compatible server, only if the user turns on legacy sign-in (off by default, for servers such as Nextcloud Music that refuse token sign-in): the server password itself.</li>
-            <li>In the GitHub Sponsor APK only, and only if the user chooses to connect GitHub: a GitHub access token, used to check sponsorship.</li>
+            <li>In builds that include GitHub sign-in, and only if the user chooses to connect GitHub: a GitHub access token, used to check sponsorship.</li>
             <li>Diagnostic information generated locally when the user chooses to report a problem.</li>
           </ul>
 
@@ -138,14 +138,16 @@
               does not use plex.tv at all.
             </li>
             <li>
-              <strong>GitHub Sponsors check (GitHub Sponsor APK only).</strong>
-              The APK attached to GitHub Releases for sponsors can unlock
-              supporter extras. If you choose "Connect GitHub", Linthra uses
+              <strong>GitHub Sponsors check (builds with GitHub sign-in only).</strong>
+              The APK attached to GitHub Releases, the universal release APK
+              and the Google Play bundle can unlock a supporter color palette.
+              If you choose "Connect GitHub", Linthra uses
               GitHub's device sign-in (github.com) and then asks GitHub's API
               (api.github.com) whether your account sponsors the project. Once
               you have signed in, that check runs again each time the app starts,
-              until you disconnect. The F-Droid, Google Play, Flatpak and other
-              builds do not contain this and never contact GitHub on their own.
+              until you disconnect. The F-Droid, Flatpak and per-architecture
+              APK builds do not include GitHub sign-in and never contact GitHub
+              on their own; neither does any build until you choose to connect.
             </li>
           </ul>
           <p>
@@ -176,13 +178,13 @@
             can be revoked there).
           </p>
           <p>
-            In the GitHub Sponsor APK, if the user connects GitHub, Linthra also
-            stores the GitHub access token that GitHub issues for it. The token is
+            In builds that include GitHub sign-in, if the user connects GitHub,
+            Linthra also stores the GitHub access token that GitHub issues for it. The token is
             limited to reading the user's GitHub profile (the
             <code>read:user</code> scope). Linthra sends it only to GitHub's API
             (api.github.com), only to check whether the account sponsors the
-            project, and deletes it when the user disconnects GitHub. No other
-            build stores a GitHub token.
+            project, and deletes it when the user disconnects GitHub. Builds
+            without GitHub sign-in store no GitHub token.
           </p>
           <p>
             Linthra is designed to avoid storing tokenized stream URLs in

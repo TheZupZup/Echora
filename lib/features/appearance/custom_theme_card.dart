@@ -9,7 +9,6 @@ import '../../core/models/github_device_authorization.dart';
 import '../../core/models/github_sponsor_status.dart';
 import '../support/github_sponsor_controller.dart';
 import '../support/github_sponsor_unlock_dialog.dart';
-import '../support/support_actions_provider.dart';
 import '../support/supporter_entitlement.dart';
 import 'custom_theme_controller.dart';
 
@@ -23,8 +22,6 @@ class CustomThemeCard extends ConsumerWidget {
         ref.watch(customThemeControllerProvider);
     final SupporterEntitlement entitlement =
         ref.watch(supporterEntitlementProvider);
-    final SupportDistribution distribution =
-        ref.watch(supportDistributionProvider);
     final CustomThemeController controller =
         ref.read(customThemeControllerProvider.notifier);
     final bool canCustomize = entitlement.allowsCosmetics;
@@ -35,10 +32,7 @@ class CustomThemeCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            _Header(
-              entitlement: entitlement,
-              distribution: distribution,
-            ),
+            _Header(entitlement: entitlement),
             const SizedBox(height: AppSpacing.sm),
             Text(
               'Choose separate colors for Linthra’s identity and playback '
@@ -52,10 +46,9 @@ class CustomThemeCard extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             if (!canCustomize)
-              _LockedContent(distribution: distribution)
+              const _GitHubSponsorLockedContent()
             else ...<Widget>[
-              if (distribution == SupportDistribution.githubRelease)
-                const _VerifiedGitHubSponsorRow(),
+              const _VerifiedGitHubSponsorRow(),
               SwitchListTile(
                 key: const Key('custom-theme-enabled'),
                 contentPadding: EdgeInsets.zero,
@@ -109,27 +102,17 @@ class CustomThemeCard extends ConsumerWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({
-    required this.entitlement,
-    required this.distribution,
-  });
+  const _Header({required this.entitlement});
 
   final SupporterEntitlement entitlement;
-  final SupportDistribution distribution;
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final String badge = switch (entitlement) {
       SupporterEntitlement.included => 'Included',
-      SupporterEntitlement.unlocked
-          when distribution == SupportDistribution.githubRelease =>
-        'GitHub Sponsor',
-      SupporterEntitlement.unlocked => 'Supporter',
-      SupporterEntitlement.locked
-          when distribution == SupportDistribution.githubRelease =>
-        'Monthly sponsor',
-      SupporterEntitlement.locked => 'Supporter',
+      SupporterEntitlement.unlocked => 'GitHub Sponsor',
+      SupporterEntitlement.locked => 'Monthly sponsor',
     };
 
     return Row(
@@ -166,20 +149,6 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _LockedContent extends StatelessWidget {
-  const _LockedContent({required this.distribution});
-
-  final SupportDistribution distribution;
-
-  @override
-  Widget build(BuildContext context) {
-    if (distribution == SupportDistribution.githubRelease) {
-      return const _GitHubSponsorLockedContent();
-    }
-    return const _GenericLockedContent();
-  }
-}
-
 class _GitHubSponsorLockedContent extends ConsumerWidget {
   const _GitHubSponsorLockedContent();
 
@@ -201,9 +170,9 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
         const _PalettePreview(),
         const SizedBox(height: AppSpacing.md),
         const _LockExplanation(
-          text: 'The GitHub Release APK unlocks custom colors for active '
-              'monthly GitHub Sponsors. Every built-in icon theme and every '
-              'core music feature remain free.',
+          text: 'Custom colors unlock for active monthly GitHub Sponsors. '
+              'Every built-in icon theme and every core music feature remain '
+              'free.',
         ),
         if (message != null) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
@@ -356,36 +325,6 @@ class _VerifiedGitHubSponsorRow extends ConsumerWidget {
             ref.read(githubSponsorControllerProvider.notifier).disconnect(),
         child: const Text('Disconnect'),
       ),
-    );
-  }
-}
-
-class _GenericLockedContent extends StatelessWidget {
-  const _GenericLockedContent();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        const _PalettePreview(),
-        const SizedBox(height: AppSpacing.md),
-        const _LockExplanation(
-          text: 'Custom palettes are an optional visual supporter reward. '
-              'Every built-in icon theme and every core music feature remain '
-              'free.',
-        ),
-        const SizedBox(height: AppSpacing.md),
-        SizedBox(
-          width: double.infinity,
-          child: FilledButton.icon(
-            key: const Key('custom-theme-support-options'),
-            onPressed: () => context.push(AppRoutes.settingsSupport),
-            icon: const Icon(Icons.favorite_outline),
-            label: const Text('View supporter options'),
-          ),
-        ),
-      ],
     );
   }
 }

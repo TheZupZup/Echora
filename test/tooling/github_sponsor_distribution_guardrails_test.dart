@@ -46,6 +46,37 @@ void main() {
     });
   });
 
+  group('the custom palette in the canonical builds', () {
+    // A step's text: from its `- name:` line to the next one.
+    String step(String name) {
+      final int start = canonicalWorkflow.indexOf('- name: $name');
+      expect(start, isNonNegative, reason: 'no step named $name');
+      final int next = canonicalWorkflow.indexOf('\n      - name:', start + 1);
+      return canonicalWorkflow.substring(start, next == -1 ? null : next);
+    }
+
+    const String define = '--dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID=';
+
+    test('the universal APK and the AAB carry the public client id', () {
+      expect(step('Build release APK (universal)'), contains(define));
+      expect(step('Build release AAB'), contains(define));
+    });
+
+    test('the per-ABI APKs stay what F-Droid rebuilds', () {
+      // They are F-Droid's reproducible references: no define may change them.
+      expect(
+        step('Build per-ABI release APKs (isolated, matching F-Droid)'),
+        isNot(contains('--dart-define')),
+      );
+    });
+
+    test('the client id is never a secret', () {
+      expect(canonicalWorkflow, isNot(contains('secrets.LINTHRA_GITHUB')));
+      expect(canonicalWorkflow,
+          contains(r'${{ vars.LINTHRA_GITHUB_OAUTH_CLIENT_ID }}'));
+    });
+  });
+
   group('Sponsor simulation isolation', () {
     test('simulation workflow exercises both locked and unlocked states', () {
       expect(simulationWorkflow, contains('- locked'));

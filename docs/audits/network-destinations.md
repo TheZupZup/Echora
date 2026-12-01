@@ -28,8 +28,8 @@ Hosts Linthra's own code connects to:
 | Host | When | Builds |
 | --- | --- | --- |
 | `plex.tv` | Only during **Connect with Plex**: create a sign-in PIN, poll it until you approve, list your servers and Plex Home users | all |
-| `github.com` | Only after you tap **Connect GitHub**: GitHub's device sign-in | GitHub Sponsor APK only |
-| `api.github.com` | Checks whether your GitHub account sponsors the project. After you have connected GitHub, this runs again at each launch until you disconnect | GitHub Sponsor APK only |
+| `github.com` | Only after you tap **Connect GitHub**: GitHub's device sign-in | all, but only a build with GitHub sign-in shows Connect GitHub |
+| `api.github.com` | Checks whether your GitHub account sponsors the project. After you have connected GitHub, this runs again at each launch until you disconnect | all, but only a build with GitHub sign-in shows Connect GitHub |
 
 Hosts that are only handed to your browser or mail app when you tap a link
 (Linthra never contacts them itself): `github.com` (project, releases, privacy
@@ -47,7 +47,7 @@ The summary the check prints is:
 
 ```text
 Contacted with no user action in any build: none
-Contacted on its own only after the user opted in: api.github.com (github-sponsor build)
+Contacted on its own only after the user opted in: api.github.com
 ```
 
 Two things are deliberately **not** in the inventory, because they are not

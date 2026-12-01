@@ -24,7 +24,7 @@ Depending on how the user chooses to use Linthra, the app may handle the followi
 - Self-hosted server settings, such as server URL, selected library, and connection state.
 - Authentication tokens or session details for user-configured music services such as Jellyfin, Plex, Subsonic/Navidrome, or Audiobookshelf.
 - For a Subsonic-compatible server, only if the user turns on legacy sign-in (off by default, for servers such as Nextcloud Music that refuse token sign-in): the server password itself.
-- In the GitHub Sponsor APK only, and only if the user chooses to connect GitHub: a GitHub access token, used to check sponsorship.
+- In builds that include GitHub sign-in, and only if the user chooses to connect GitHub: a GitHub access token, used to check sponsorship.
 - Diagnostic information generated locally when the user chooses to report a problem.
 
 ## Local music
@@ -44,7 +44,7 @@ These connections are between the user's device and the server or service config
 Apart from the servers you configure, Linthra contacts two outside services, and only in these cases:
 
 - **Plex sign-in (plex.tv).** If you choose "Connect with Plex", Linthra talks to plex.tv, Plex's account service, to create a sign-in code, wait for you to approve it on the Plex page that opens in your browser, and then list the servers and Plex Home users on your account. Nothing contacts plex.tv at startup or in the background. Signing in with a server address and token instead does not use plex.tv at all.
-- **GitHub Sponsors check (GitHub Sponsor APK only).** The APK attached to GitHub Releases for sponsors can unlock supporter extras. If you choose "Connect GitHub", Linthra uses GitHub's device sign-in (github.com) and then asks GitHub's API (api.github.com) whether your account sponsors the project. Once you have signed in, that check runs again each time the app starts, until you disconnect. The F-Droid, Google Play, Flatpak and other builds do not contain this and never contact GitHub on their own.
+- **GitHub Sponsors check (builds with GitHub sign-in only).** The APK attached to GitHub Releases, the universal release APK and the Google Play bundle can unlock a supporter color palette. If you choose "Connect GitHub", Linthra uses GitHub's device sign-in (github.com) and then asks GitHub's API (api.github.com) whether your account sponsors the project. Once you have signed in, that check runs again each time the app starts, until you disconnect. The F-Droid, Flatpak and per-architecture APK builds do not include GitHub sign-in and never contact GitHub on their own; neither does any build until you choose to connect.
 
 Links in the app, such as the project page, the privacy policy or the prefilled bug report, open in your browser when you tap them. Linthra does not fetch them itself.
 
@@ -54,7 +54,7 @@ Authentication tokens and session information are stored locally on the user's d
 
 Server passwords are not stored, with one opt-in exception. Subsonic's legacy sign-in, for servers that refuse token sign-in such as Nextcloud Music, has no token to keep, so when the user turns it on Linthra keeps the password in the same secure storage (Android Keystore-backed on Android, libsecret on Linux) and sends it to the user's own server with every request. It only works with an `https://` address, Linthra's own requests never follow a redirect with it, and signing out deletes it. The server, and any proxy in front of it, may record it in their access logs, so an app password or API key is the better choice where the server offers one (Nextcloud Music asks for an API key from its Music settings, which can be revoked there).
 
-In the GitHub Sponsor APK, if the user connects GitHub, Linthra also stores the GitHub access token that GitHub issues for it. The token is limited to reading the user's GitHub profile (the `read:user` scope). Linthra sends it only to GitHub's API (api.github.com), only to check whether the account sponsors the project, and deletes it when the user disconnects GitHub. No other build stores a GitHub token.
+In builds that include GitHub sign-in, if the user connects GitHub, Linthra also stores the GitHub access token that GitHub issues for it. The token is limited to reading the user's GitHub profile (the `read:user` scope). Linthra sends it only to GitHub's API (api.github.com), only to check whether the account sponsors the project, and deletes it when the user disconnects GitHub. Builds without GitHub sign-in store no GitHub token.
 
 Linthra is designed to avoid storing tokenized stream URLs in long-term storage, logs, diagnostics, or cache metadata.
 
