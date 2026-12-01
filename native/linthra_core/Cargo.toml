@@ -37,6 +37,9 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 rustls-platform-verifier = "=0.7.1"
 # The Subsonic token, md5(password + salt) (src/subsonic/request.rs).
 md-5 = "0.10"
+# SHA-256 for the fingerprints and cache names (src/hash.rs). Already in the
+# build: rustls' ring provider is this very crate, so no new code is compiled.
+ring = "0.17"
 # The music catalog's SQLite file (src/catalog/), read and written as drift
 # did. SQLite is compiled in ("bundled"), so every platform runs the same
 # engine, whatever its system has or lacks.

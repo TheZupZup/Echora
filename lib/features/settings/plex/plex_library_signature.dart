@@ -1,8 +1,7 @@
 import 'dart:convert';
 
-import 'package:crypto/crypto.dart';
-
 import '../../../core/models/track.dart';
+import '../../../core/native/native_hash.dart';
 
 /// A credential-free fingerprint of a Plex sync's outcome: the selected
 /// sections plus every scanned track's catalog fields. Two scans with the same
@@ -26,15 +25,7 @@ String plexLibrarySignature(List<String> sectionKeys, List<Track> tracks) {
   final List<String> rows = <String>[
     for (final Track track in tracks) _canonicalRow(track),
   ]..sort();
-  final _DigestSink digest = _DigestSink();
-  final ByteConversionSink input = sha256.startChunkedConversion(digest);
-  for (final String row in rows) {
-    input
-      ..add(utf8.encode(row))
-      ..add(const <int>[0x0a]);
-  }
-  input.close();
-  return '${sortedSections.join(',')}|${tracks.length}|${digest.value}';
+  return '${sortedSections.join(',')}|${tracks.length}|${sha256HexLines(rows)}';
 }
 
 /// One track as a JSON array: unambiguous whatever its strings contain.
@@ -49,13 +40,3 @@ String _canonicalRow(Track track) => jsonEncode(<Object?>[
       track.trackNumber,
       track.artworkUri?.toString(),
     ]);
-
-class _DigestSink implements Sink<Digest> {
-  late Digest value;
-
-  @override
-  void add(Digest data) => value = data;
-
-  @override
-  void close() {}
-}

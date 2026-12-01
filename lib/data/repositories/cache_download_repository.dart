@@ -1,11 +1,9 @@
 import 'dart:async';
-import 'dart:convert';
-
-import 'package:crypto/crypto.dart';
 
 import '../../core/models/download_progress.dart';
 import '../../core/models/track.dart';
 import '../../core/native/api/downloads.dart' as rust;
+import '../../core/native/native_hash.dart';
 import '../../core/repositories/download_preferences.dart';
 import '../../core/repositories/download_repository.dart';
 import '../../core/repositories/download_store.dart';
@@ -1773,8 +1771,7 @@ class CacheDownloadRepository
   static String _fileBaseName(Track track, String? origin) {
     final String base = '${_sourceTypeOf(track) ?? 'local'}_${track.id}';
     if (origin == null) return base;
-    final String tag =
-        sha256.convert(utf8.encode(origin)).toString().substring(0, 12);
+    final String tag = sha256Hex(origin).substring(0, 12);
     return '${_sourceTypeOf(track)}_${tag}_${track.id}';
   }
 }

@@ -1,8 +1,6 @@
-import 'dart:convert';
-
-import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../core/native/native_hash.dart';
 import '../catalog/library_grouping.dart';
 import '../models/album.dart';
 import '../models/artist.dart';
@@ -97,8 +95,7 @@ abstract final class MediaId {
 
   /// The opaque, collision-free, leak-safe hash of [trackUri] used as the Songs
   /// leaf id. SHA-256 hex; carries no scheme/path/token.
-  static String libraryTrackHash(String trackUri) =>
-      sha256.convert(utf8.encode(trackUri)).toString();
+  static String libraryTrackHash(String trackUri) => sha256Hex(trackUri);
 
   /// A row of the Queue list: [index] counts from the current track (0), and
   /// [trackUri] is the track listed there, carried as its opaque

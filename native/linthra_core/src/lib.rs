@@ -33,6 +33,9 @@ pub mod favorites;
 pub mod ffi;
 /// flutter_rust_bridge's glue for [api], generated: do not edit.
 mod frb_generated;
+pub mod hash;
+#[cfg(test)]
+mod hash_cases_test;
 pub mod http;
 pub mod jellyfin;
 pub mod library_grouping;

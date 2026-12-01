@@ -576,6 +576,7 @@ dependencies = [
  "flutter_rust_bridge",
  "jni",
  "md-5",
+ "ring",
  "rusqlite",
  "rustls",
  "rustls-platform-verifier",

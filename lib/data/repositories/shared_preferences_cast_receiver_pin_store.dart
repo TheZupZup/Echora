@@ -1,8 +1,6 @@
-import 'dart:convert';
-
-import 'package:crypto/crypto.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/native/native_hash.dart';
 import '../../core/services/cast/cast_receiver_pinning.dart';
 
 /// A [CastReceiverPinStore] that remembers which receiver a cast device is
@@ -42,8 +40,7 @@ class SharedPreferencesCastReceiverPinStore implements CastReceiverPinStore {
   /// length and with whatever characters in it, and a fixed-width hex digest
   /// keeps that from deciding what a preference key looks like, including the
   /// case where one id, concatenated onto the prefix, spells another id's key.
-  static String keyFor(String deviceId) =>
-      '$keyPrefix${sha256.convert(utf8.encode(deviceId))}';
+  static String keyFor(String deviceId) => '$keyPrefix${sha256Hex(deviceId)}';
 
   @override
   Future<String?> pinFor(String deviceId) async {

@@ -1,7 +1,4 @@
-import 'dart:convert';
-
-import 'package:crypto/crypto.dart';
-
+import '../../core/native/native_hash.dart';
 import '../models/plex_session.dart';
 import '../models/subsonic_session.dart';
 import '../sources/plex/plex_track_mapper.dart';
@@ -27,8 +24,7 @@ String? artworkServerOf(
 }) {
   if (reference.isScheme(SubsonicArtwork.referenceScheme)) {
     if (subsonic == null) return null;
-    final String address =
-        sha256.convert(utf8.encode(subsonic.baseUrl)).toString();
+    final String address = sha256Hex(subsonic.baseUrl);
     return 'subsonic:$address';
   }
   if (reference.isScheme(PlexTrackMapper.artworkScheme)) {

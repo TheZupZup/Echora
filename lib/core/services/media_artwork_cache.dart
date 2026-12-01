@@ -1,12 +1,11 @@
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/native/native_hash.dart';
 import 'artwork_disk_cache.dart';
 import 'artwork_fetch.dart';
 import 'media_artwork_content_uri.dart';
@@ -237,11 +236,8 @@ class MediaArtworkCache implements MediaArtworkSource {
   /// the identity of the [server] it resolves against. Neither carries a
   /// username, salt, token, server URL, or auth query, so the key doesn't
   /// either. Hashing also keeps an odd id from escaping the cache directory.
-  static String _cacheKey(Uri reference, String server) => sha256
-      .convert(utf8.encode(
-        server.isEmpty ? reference.toString() : '$server\u0000$reference',
-      ))
-      .toString();
+  static String _cacheKey(Uri reference, String server) => sha256Hex(
+      server.isEmpty ? reference.toString() : '$server\u0000$reference');
 
   static String? _anyServer(Uri reference) => '';
 
