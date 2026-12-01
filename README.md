@@ -47,8 +47,7 @@ account, no GitHub sign-in, all the music features, and the built-in themes
 (Classic, Neon, Gold, and Black & White). That's the complete player, and it
 stays free.
 
-The builds from GitHub Releases (the sponsor APK and the universal APK) and the
-Google Play bundle have everything the F-Droid one has, plus the custom colour
+The universal APK from GitHub Releases and the Google Play bundle have everything the F-Droid one has, plus the custom colour
 palette for supporters. It unlocks when you sponsor the project for at least
 $3 USD per month, after you choose to connect your GitHub account.
 

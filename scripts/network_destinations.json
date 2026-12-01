@@ -56,7 +56,7 @@
       "paths": [
         "lib/data/services/http_github_sponsor_client.dart"
       ],
-      "rationale": "GitHub GraphQL call that checks whether the signed-in user sponsors the project. Only in a build compiled with the GitHub OAuth client id (the GitHub Release APK, the universal APK and the Play bundle), and only after the user has signed in with GitHub: from then on it runs at launch with the token they granted. F-Droid, Flatpak and the per-ABI APKs carry no client id and never make it."
+      "rationale": "GitHub GraphQL call that checks whether the signed-in user sponsors the project. Only in a build compiled with the GitHub OAuth client id (the universal APK and the Play bundle), and only after the user has signed in with GitHub: from then on it runs at launch with the token they granted. F-Droid, Flatpak and the per-ABI APKs carry no client id and never make it."
     },
     {
       "host": "app.plex.tv",

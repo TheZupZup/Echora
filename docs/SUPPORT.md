@@ -6,9 +6,8 @@ maintenance.
 
 > **Packager summary:** core music features and every built-in icon theme remain
 > free. The supporter palette is offered by every build that carries the public
-> GitHub OAuth client id (the GitHub Release APK, the universal release APK and
-> the Google Play bundle) and unlocks with an active GitHub sponsorship of at
-> least **$3 USD per month**. The per-ABI APKs F-Droid rebuilds, F-Droid's own
+> GitHub OAuth client id (the universal release APK and the Google Play bundle)
+> and unlocks with an active GitHub sponsorship of at least **$3 USD per month**. The per-ABI APKs F-Droid rebuilds, F-Droid's own
 > build and Flatpak carry no client id: they show no palette card and never
 > contact GitHub.
 
@@ -47,7 +46,7 @@ palette depends only on whether it carries the OAuth client id:
 
 | Build | Custom palette |
 | --- | --- |
-| Has `LINTHRA_GITHUB_OAUTH_CLIENT_ID` (GitHub Release APK, universal APK, Play bundle) | Offered; requires an active GitHub sponsorship of at least $3 USD/month |
+| Has `LINTHRA_GITHUB_OAUTH_CLIENT_ID` (universal APK, Play bundle) | Offered; requires an active GitHub sponsorship of at least $3 USD/month |
 | No client id (F-Droid's build, the per-ABI reference APKs, Flatpak, local builds) | No card, no GitHub sign-in |
 
 The support-link kill switch remains available:
@@ -101,41 +100,18 @@ The sponsorable login defaults to `TheZupZup`. A fork may override it with:
 --dart-define=LINTHRA_GITHUB_SPONSOR_LOGIN=another-account
 ```
 
-## GitHub Release APK
+## Release builds
 
-The release workflow keeps the per-ABI APKs unchanged because they are
-reproducible-build references for F-Droid: they carry no client id, so built-in
-themes only, no custom palette and no GitHub sign-in. The universal APK and the
-AAB are built with the public client id (`--dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID=...`,
-from the same repository variable) and offer the palette. Alongside them, the
-same release run additionally builds:
+The release workflow (`android-release-build.yml`) builds the per-ABI APKs
+unchanged, because they are reproducible-build references for F-Droid: they
+carry no client id, so built-in themes only, no custom palette and no GitHub
+sign-in. The universal APK and the AAB are built with the public client id
+(`--dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID=...`, from the
+`LINTHRA_GITHUB_OAUTH_CLIENT_ID` repository variable) and offer the palette.
 
-```text
-linthra-<tag>-github-sponsor.apk
-```
-
-That separate universal APK is compiled with:
-
-```text
---dart-define=LINTHRA_DISTRIBUTION=github
---dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID=<public client id>
-```
-
-The existing canonical APK, AAB, and per-ABI APK names remain untouched.
-
-It is built by `.github/workflows/github-sponsor-apk.yml`, which
-`android-release-build.yml` calls as its `build-sponsor` job. So the Sponsor APK
-is produced by the same run, from the same commit, with the same signing
-decision as the canonical artifacts, and is attached to the GitHub Release by
-the same `attach-release` job. It needs the `LINTHRA_GITHUB_OAUTH_CLIENT_ID`
-repository variable: without it the Sponsor job fails (visibly, and without
-holding back the canonical assets) rather than shipping an APK that cannot
-verify a sponsorship.
-
-The same workflow is still dispatchable on its own for development (building a
-Sponsor APK from a branch to test an OAuth change, say). A manual run only
-produces a workflow artifact (`linthra-github-sponsor-<signing>.apk`) and never
-touches a Release.
+There is no separate GitHub Sponsor APK any more. A repository without the
+variable still builds: the define is empty, and those builds show no palette
+card rather than one that cannot unlock.
 
 ## Custom palette architecture
 

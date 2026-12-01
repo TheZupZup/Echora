@@ -5,14 +5,10 @@ import 'package:path/path.dart' as p;
 
 void main() {
   final String root = _repoRoot();
-  late String sponsorWorkflow;
   late String simulationWorkflow;
   late String canonicalWorkflow;
 
   setUpAll(() {
-    sponsorWorkflow = _read(
-      p.join(root, '.github', 'workflows', 'github-sponsor-apk.yml'),
-    );
     simulationWorkflow = _read(
       p.join(root, '.github', 'workflows', 'github-sponsor-simulation-apk.yml'),
     );
@@ -22,19 +18,15 @@ void main() {
   });
 
   group('GitHub Sponsor release distribution', () {
-    test('official Sponsor APK uses real GitHub verification', () {
+    test('there is no separate Sponsor APK build any more', () {
       expect(
-        sponsorWorkflow,
-        contains('--dart-define=LINTHRA_DISTRIBUTION=github'),
+        File(p.join(root, '.github', 'workflows', 'github-sponsor-apk.yml'))
+            .existsSync(),
+        isFalse,
       );
-      expect(
-        sponsorWorkflow,
-        contains('--dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID='),
-      );
-      expect(
-        sponsorWorkflow,
-        isNot(contains('LINTHRA_GITHUB_SPONSOR_SIMULATION=')),
-      );
+      expect(canonicalWorkflow, isNot(contains('github-sponsor-apk')));
+      expect(canonicalWorkflow, isNot(contains('build-sponsor')));
+      expect(canonicalWorkflow, isNot(contains('LINTHRA_DISTRIBUTION=github')));
     });
 
     test('canonical release assets never receive the Sponsor simulation flag',

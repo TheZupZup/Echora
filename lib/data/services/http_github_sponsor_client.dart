@@ -8,7 +8,7 @@ import '../../core/models/github_sponsor_verification.dart';
 import '../../core/services/github_sponsor_client.dart';
 import '../../features/support/github_sponsor_config.dart';
 
-/// GitHub OAuth device-flow and GraphQL client used by the GitHub Release APK.
+/// GitHub OAuth device-flow and GraphQL client used by the builds that carry the GitHub OAuth client id.
 class HttpGitHubSponsorClient implements GitHubSponsorClient {
   HttpGitHubSponsorClient({
     required http.Client httpClient,
