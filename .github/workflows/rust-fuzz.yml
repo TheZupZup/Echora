@@ -50,6 +50,7 @@ jobs:
           - catalog_file
           - cue_sheet
           - download_records
+          - playback_session
           - jellyfin_response
           - lyrics
           - offline_file_names
