@@ -5,14 +5,10 @@ import 'package:path/path.dart' as p;
 
 void main() {
   final String root = _repoRoot();
-  late String sponsorWorkflow;
   late String simulationWorkflow;
   late String canonicalWorkflow;
 
   setUpAll(() {
-    sponsorWorkflow = _read(
-      p.join(root, '.github', 'workflows', 'github-sponsor-apk.yml'),
-    );
     simulationWorkflow = _read(
       p.join(root, '.github', 'workflows', 'github-sponsor-simulation-apk.yml'),
     );
@@ -22,19 +18,15 @@ void main() {
   });
 
   group('GitHub Sponsor release distribution', () {
-    test('official Sponsor APK uses real GitHub verification', () {
+    test('there is no separate Sponsor APK build any more', () {
       expect(
-        sponsorWorkflow,
-        contains('--dart-define=LINTHRA_DISTRIBUTION=github'),
+        File(p.join(root, '.github', 'workflows', 'github-sponsor-apk.yml'))
+            .existsSync(),
+        isFalse,
       );
-      expect(
-        sponsorWorkflow,
-        contains('--dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID='),
-      );
-      expect(
-        sponsorWorkflow,
-        isNot(contains('LINTHRA_GITHUB_SPONSOR_SIMULATION=')),
-      );
+      expect(canonicalWorkflow, isNot(contains('github-sponsor-apk')));
+      expect(canonicalWorkflow, isNot(contains('build-sponsor')));
+      expect(canonicalWorkflow, isNot(contains('LINTHRA_DISTRIBUTION=github')));
     });
 
     test('canonical release assets never receive the Sponsor simulation flag',
@@ -43,6 +35,37 @@ void main() {
         canonicalWorkflow,
         isNot(contains('LINTHRA_GITHUB_SPONSOR_SIMULATION=')),
       );
+    });
+  });
+
+  group('the custom palette in the canonical builds', () {
+    // A step's text: from its `- name:` line to the next one.
+    String step(String name) {
+      final int start = canonicalWorkflow.indexOf('- name: $name');
+      expect(start, isNonNegative, reason: 'no step named $name');
+      final int next = canonicalWorkflow.indexOf('\n      - name:', start + 1);
+      return canonicalWorkflow.substring(start, next == -1 ? null : next);
+    }
+
+    const String define = '--dart-define=LINTHRA_GITHUB_OAUTH_CLIENT_ID=';
+
+    test('the universal APK and the AAB carry the public client id', () {
+      expect(step('Build release APK (universal)'), contains(define));
+      expect(step('Build release AAB'), contains(define));
+    });
+
+    test('the per-ABI APKs stay what F-Droid rebuilds', () {
+      // They are F-Droid's reproducible references: no define may change them.
+      expect(
+        step('Build per-ABI release APKs (isolated, matching F-Droid)'),
+        isNot(contains('--dart-define')),
+      );
+    });
+
+    test('the client id is never a secret', () {
+      expect(canonicalWorkflow, isNot(contains('secrets.LINTHRA_GITHUB')));
+      expect(canonicalWorkflow,
+          contains(r'${{ vars.LINTHRA_GITHUB_OAUTH_CLIENT_ID }}'));
     });
   });
 

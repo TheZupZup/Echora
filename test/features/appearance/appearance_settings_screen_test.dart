@@ -27,9 +27,44 @@ import 'package:linthra/features/appearance/custom_theme_controller.dart';
 import 'package:linthra/features/appearance/linthra_logo_mark.dart';
 import 'package:linthra/features/appearance/theme_mode_controller.dart';
 import 'package:linthra/features/settings/hub/about_screen.dart';
+import 'package:linthra/features/support/github_sponsor_config.dart';
 import 'package:linthra/features/support/github_sponsor_controller.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
 import 'package:linthra/features/support/supporter_entitlement.dart';
+
+/// A build that carries the public GitHub OAuth client id, with nobody signed
+/// in and no network.
+final List<Override> _configured = <Override>[
+  githubSponsorConfigProvider.overrideWithValue(
+    const GitHubSponsorConfig(
+      oauthClientId: 'test-client-id',
+      sponsorableLogin: 'TheZupZup',
+    ),
+  ),
+  githubSponsorClientProvider.overrideWithValue(_OfflineSponsorClient()),
+  githubSponsorTokenStoreProvider
+      .overrideWithValue(InMemoryGitHubSponsorTokenStore()),
+];
+
+class _OfflineSponsorClient implements GitHubSponsorClient {
+  @override
+  bool get isConfigured => true;
+
+  @override
+  Future<GitHubDeviceAuthorization> requestDeviceAuthorization() =>
+      throw UnimplementedError();
+
+  @override
+  Future<String> pollForAccessToken(
+    GitHubDeviceAuthorization authorization, {
+    bool Function()? isCancelled,
+  }) =>
+      throw UnimplementedError();
+
+  @override
+  Future<GitHubSponsorVerification> verifySponsorship(String accessToken) =>
+      throw UnimplementedError();
+}
 
 void main() {
   group('AppearanceSettingsScreen', () {
@@ -83,8 +118,10 @@ void main() {
       expect(find.text('Preview'), findsNothing);
     });
 
-    testWidgets('F-Droid does not render the supporter palette',
+    testWidgets('a build with no GitHub sign-in shows no palette card',
         (tester) async {
+      // F-Droid's build server compiles no OAuth client id: a card that can
+      // never unlock would only be noise.
       await pump(
         tester,
         entitlement: SupporterEntitlement.unlocked,
@@ -94,6 +131,23 @@ void main() {
       expect(find.text('Custom color palette'), findsNothing);
       expect(find.byKey(const Key('custom-theme-enabled')), findsNothing);
       expect(find.textContaining('optional custom palette'), findsNothing);
+    });
+
+    testWidgets(
+        'the ordinary build offers the palette once GitHub sign-in '
+        'is set up', (tester) async {
+      await pump(
+        tester,
+        entitlement: SupporterEntitlement.locked,
+        distribution: SupportDistribution.fdroid,
+        extraOverrides: _configured,
+      );
+
+      expect(find.text('Custom color palette'), findsOneWidget);
+      expect(find.text('Monthly sponsor'), findsOneWidget);
+      expect(
+          find.byKey(const Key('custom-theme-connect-github')), findsOneWidget);
+      expect(find.byKey(const Key('custom-theme-enabled')), findsNothing);
     });
 
     testWidgets('tapping Gold selects and persists it for free',
@@ -131,7 +185,21 @@ void main() {
       expect(await themeStore.read(), expected);
     });
 
-    testWidgets('Play hides the palette until billing exists', (tester) async {
+    testWidgets('Play offers the palette once GitHub sign-in is set up',
+        (tester) async {
+      await pump(
+        tester,
+        entitlement: SupporterEntitlement.unlocked,
+        distribution: SupportDistribution.play,
+        extraOverrides: _configured,
+      );
+
+      expect(find.text('Custom color palette'), findsOneWidget);
+      expect(find.text('GitHub Sponsor'), findsOneWidget);
+      expect(find.byKey(const Key('custom-theme-enabled')), findsOneWidget);
+    });
+
+    testWidgets('Play shows no palette without GitHub sign-in', (tester) async {
       final ProviderContainer container = await pump(
         tester,
         entitlement: SupporterEntitlement.unlocked,

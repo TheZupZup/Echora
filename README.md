@@ -43,15 +43,15 @@ Each of these has its own page in [the docs](./docs/README.md).
 ## Two builds
 
 Linthra comes in two flavours. The F-Droid build is fully free and open: no
-account, no proprietary unlock code, all the music features, and the built-in
-themes (Classic, Neon, Gold, and Black & White). That's the complete player,
-and it stays free.
+account, no GitHub sign-in, all the music features, and the built-in themes
+(Classic, Neon, Gold, and Black & White). That's the complete player, and it
+stays free.
 
-The GitHub Sponsor build has everything the F-Droid one has, plus the custom
-colour palette for supporters. You get it from GitHub Releases, and it unlocks
-when you sponsor the project for at least $3 USD per month.
+The universal APK from GitHub Releases and the Google Play bundle have everything the F-Droid one has, plus the custom colour
+palette for supporters. It unlocks when you sponsor the project for at least
+$3 USD per month, after you choose to connect your GitHub account.
 
-**Why isn't the palette on F-Droid, even as a paid option?** Because I want the F-Droid build to stay fully libre: no paywalled features, no code that phones a proprietary service like GitHub. That's what an F-Droid build should be, and I'd rather keep it clean than bend it. So the F-Droid build gives you the complete player for free, and the custom palette lives in the GitHub build for supporters.
+**Why isn't the palette on F-Droid, even as a paid option?** Because I want the F-Droid build to stay fully libre: no paywalled features, no code that phones a proprietary service like GitHub. That's what an F-Droid build should be, and I'd rather keep it clean than bend it. So the F-Droid build gives you the complete player for free, and the custom palette lives in the GitHub and Google Play builds for supporters.
 
 And it's not DRM. Linthra is open source. If you really want the palette, you
 can clone the repo and build it yourself. The $3 isn't locking you out; it's a

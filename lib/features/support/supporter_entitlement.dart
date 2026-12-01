@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/github_sponsor_status.dart';
+import 'github_sponsor_config.dart';
 import 'github_sponsor_controller.dart';
 import 'github_sponsor_simulation.dart';
 import 'support_actions_provider.dart';
@@ -34,7 +35,7 @@ SupporterEntitlement supporterEntitlementFor({
   required SupportDistribution distribution,
   required String accessDefine,
 }) {
-  if (!distribution.offersCustomPalette) {
+  if (distribution != SupportDistribution.githubRelease) {
     return SupporterEntitlement.locked;
   }
 
@@ -56,19 +57,19 @@ SupporterEntitlement supporterEntitlementFor({
 
 /// The cosmetic supporter entitlement for this build.
 ///
-/// GitHub Release APKs are locked by default and become unlocked only when the
+/// Every build is locked by default and becomes unlocked only when the
 /// signed-in account has an active monthly sponsorship at the required tier.
-/// Dedicated simulation APKs can force locked/unlocked without contacting
-/// GitHub. F-Droid, ordinary builds, and Play never expose this entitlement.
+/// Dedicated simulation APKs (the `github` distribution) can force
+/// locked/unlocked without contacting GitHub; no other build honors that
+/// define, stale or not.
 final supporterEntitlementProvider = Provider<SupporterEntitlement>((ref) {
   final SupportDistribution distribution =
       ref.watch(supportDistributionProvider);
-  if (!distribution.offersCustomPalette) {
-    return SupporterEntitlement.locked;
-  }
 
   final GitHubSponsorSimulation simulation =
-      ref.watch(githubSponsorSimulationProvider);
+      distribution == SupportDistribution.githubRelease
+          ? ref.watch(githubSponsorSimulationProvider)
+          : GitHubSponsorSimulation.real;
   switch (simulation) {
     case GitHubSponsorSimulation.locked:
       return SupporterEntitlement.locked;
@@ -88,4 +89,18 @@ final supporterEntitlementProvider = Provider<SupporterEntitlement>((ref) {
           ? SupporterEntitlement.unlocked
           : SupporterEntitlement.locked;
   }
+});
+
+/// Whether this build shows the custom palette card at all.
+///
+/// Every distribution offers the palette, but one compiled without the GitHub
+/// OAuth client id has no way to verify a sponsorship, so it would show a card
+/// that can never unlock. It shows none. The GitHub Sponsor build always shows
+/// it: its release build refuses to ship without the id, and a development
+/// build says it isn't set up.
+final customPaletteOfferedProvider = Provider<bool>((ref) {
+  final SupportDistribution distribution =
+      ref.watch(supportDistributionProvider);
+  if (distribution == SupportDistribution.githubRelease) return true;
+  return ref.watch(githubSponsorConfigProvider).isConfigured;
 });

@@ -96,7 +96,7 @@ void main() {
     );
 
     expect(
-      find.text('GitHub sponsor verification is not configured in this APK.'),
+      find.text('GitHub sponsor verification is not configured in this build.'),
       findsOneWidget,
     );
   });
@@ -194,14 +194,15 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.textContaining('do not include the supporter palette'),
+        find.textContaining('works without a GitHub account'),
         findsOneWidget,
       );
       expect(
         find.textContaining('built-in icon themes stay free and unlocked'),
         findsOneWidget,
       );
-      expect(find.textContaining('GitHub Sponsor APK only'), findsOneWidget);
+      expect(find.textContaining('never change how the app plays'),
+          findsOneWidget);
     });
 
     testWidgets('does not show the old personal support message',

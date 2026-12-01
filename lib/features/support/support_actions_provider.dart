@@ -12,26 +12,22 @@ import 'support_action.dart';
 /// and never a proprietary billing path.
 enum SupportDistribution {
   /// F-Droid, ordinary development builds, and the canonical reproducible APKs.
-  /// The supporter-only custom palette is not offered in this distribution.
   fdroid,
 
-  /// APK distributed directly through GitHub Releases. The custom palette is
-  /// unlocked only after GitHub verifies an active monthly sponsorship of the
-  /// maintainer account.
+  /// APK distributed directly through GitHub Releases, and the dedicated
+  /// sponsor simulation builds.
   githubRelease,
 
-  /// A future Play-Store-only build. Google Play Billing remains a separate,
-  /// Play-only concern and the custom palette stays unavailable until that
-  /// integration exists.
+  /// The Play Store build. Google Play Billing remains a separate, Play-only
+  /// concern.
   play;
 
-  /// Whether this distribution may expose the supporter-only custom palette.
-  bool get offersCustomPalette => this == SupportDistribution.githubRelease;
-
-  /// Whether this build can verify  an active Github sponsorship.
-  bool get supportsGithubSponsors =>
-      this == SupportDistribution.githubRelease ||
-      this == SupportDistribution.play;
+  // Every distribution offers the supporter-only custom palette, unlocked only
+  // after GitHub verifies an active monthly sponsorship of the maintainer
+  // account. A build that carries no OAuth client id can't verify one, and
+  // shows no palette card (see `customPaletteOfferedProvider`). The
+  // distribution still decides which support links are shown and whether a
+  // simulation define is honored.
 
   /// The channel this build was compiled for, from the dart-define (default
   /// [fdroid]).

@@ -9,7 +9,6 @@ import '../../core/repositories/github_sponsor_token_store.dart';
 import '../../core/services/github_sponsor_client.dart';
 import '../../data/repositories/github_sponsor_token_store_provider.dart';
 import '../../data/services/github_sponsor_client_provider.dart';
-import 'support_actions_provider.dart';
 
 /// How long a successful GitHub Sponsor verification may stay trusted without
 /// another check.
@@ -52,17 +51,11 @@ class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
       _pendingAuthorization = null;
     });
 
-    final SupportDistribution distribution =
-        ref.watch(supportDistributionProvider);
-    if (!distribution.supportsGithubSponsors) {
-      return GitHubSponsorStatus.unavailable;
-    }
-
     final GitHubSponsorClient client = ref.watch(githubSponsorClientProvider);
     if (!client.isConfigured) {
       return const GitHubSponsorStatus(
         access: GitHubSponsorAccess.unavailable,
-        message: 'GitHub sponsor verification is not configured in this APK.',
+        message: 'GitHub sponsor verification is not configured in this build.',
       );
     }
 
@@ -258,9 +251,6 @@ class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
   /// The periodic timer normally does this. The app also calls this on resume
   /// because Android may suspend Dart timers while Linthra is backgrounded.
   Future<void> revalidateIfStale({DateTime? now}) async {
-    if (!ref.read(supportDistributionProvider).supportsGithubSponsors) {
-      return;
-    }
     if (state.valueOrNull?.hasActiveMonthlySponsorship != true) {
       return;
     }

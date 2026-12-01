@@ -1,4 +1,6 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/features/support/github_sponsor_config.dart';
 import 'package:linthra/features/support/github_sponsor_simulation.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
 import 'package:linthra/features/support/supporter_entitlement.dart';
@@ -51,6 +53,99 @@ void main() {
       expect(SupporterEntitlement.included.allowsCosmetics, isTrue);
       expect(SupporterEntitlement.unlocked.allowsCosmetics, isTrue);
       expect(SupporterEntitlement.locked.allowsCosmetics, isFalse);
+    });
+  });
+
+  group('the custom palette in every build', () {
+    const GitHubSponsorConfig configured = GitHubSponsorConfig(
+      oauthClientId: 'test-client-id',
+      sponsorableLogin: 'TheZupZup',
+    );
+    const GitHubSponsorConfig unconfigured = GitHubSponsorConfig(
+      oauthClientId: '',
+      sponsorableLogin: 'TheZupZup',
+    );
+
+    ProviderContainer containerFor(
+      SupportDistribution distribution, {
+      GitHubSponsorConfig config = unconfigured,
+      GitHubSponsorSimulation simulation = GitHubSponsorSimulation.real,
+    }) {
+      final ProviderContainer container = ProviderContainer(
+        overrides: <Override>[
+          supportDistributionProvider.overrideWithValue(distribution),
+          githubSponsorConfigProvider.overrideWithValue(config),
+          githubSponsorSimulationProvider.overrideWithValue(simulation),
+        ],
+      );
+      addTearDown(container.dispose);
+      return container;
+    }
+
+    test('every distribution offers it once it can verify a sponsorship', () {
+      for (final SupportDistribution distribution
+          in SupportDistribution.values) {
+        expect(
+          containerFor(distribution, config: configured)
+              .read(customPaletteOfferedProvider),
+          isTrue,
+          reason: '$distribution',
+        );
+      }
+    });
+
+    test('a build with no OAuth client id offers none, except the GitHub one',
+        () {
+      expect(
+        containerFor(SupportDistribution.fdroid)
+            .read(customPaletteOfferedProvider),
+        isFalse,
+      );
+      expect(
+        containerFor(SupportDistribution.play)
+            .read(customPaletteOfferedProvider),
+        isFalse,
+      );
+      expect(
+        containerFor(SupportDistribution.githubRelease)
+            .read(customPaletteOfferedProvider),
+        isTrue,
+      );
+    });
+
+    test('only the GitHub build honors a simulation define', () {
+      for (final SupportDistribution distribution in <SupportDistribution>[
+        SupportDistribution.fdroid,
+        SupportDistribution.play,
+      ]) {
+        expect(
+          containerFor(
+            distribution,
+            config: configured,
+            simulation: GitHubSponsorSimulation.unlocked,
+          ).read(supporterEntitlementProvider),
+          SupporterEntitlement.locked,
+          reason: '$distribution',
+        );
+      }
+      expect(
+        containerFor(
+          SupportDistribution.githubRelease,
+          simulation: GitHubSponsorSimulation.unlocked,
+        ).read(supporterEntitlementProvider),
+        SupporterEntitlement.unlocked,
+      );
+    });
+
+    test('a build that cannot verify a sponsorship stays locked', () {
+      for (final SupportDistribution distribution
+          in SupportDistribution.values) {
+        expect(
+          containerFor(distribution).read(supporterEntitlementProvider),
+          SupporterEntitlement.locked,
+          reason: '$distribution',
+        );
+      }
     });
   });
 

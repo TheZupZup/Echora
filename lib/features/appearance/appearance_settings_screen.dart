@@ -6,7 +6,7 @@ import '../../app/dimens.dart';
 import '../../data/repositories/host_platform_provider.dart';
 import '../../data/repositories/launcher_icon_service_provider.dart';
 import '../settings/settings_panes.dart';
-import '../support/support_actions_provider.dart';
+import '../support/supporter_entitlement.dart';
 import 'app_icon_controller.dart';
 import 'app_icon_variant.dart';
 import 'custom_theme_card.dart';
@@ -17,7 +17,7 @@ import 'theme_mode_card.dart';
 /// "App icon & branding" — reached from Settings → Appearance.
 ///
 /// Every built-in icon theme remains free. The separate custom-palette card is
-/// offered only by the dedicated GitHub Sponsor distribution and never affects
+/// unlocked by a verified GitHub sponsorship and never affects
 /// music functionality.
 class AppearanceSettingsScreen extends ConsumerWidget {
   const AppearanceSettingsScreen({super.key});
@@ -27,9 +27,7 @@ class AppearanceSettingsScreen extends ConsumerWidget {
     final List<AppIconVariant> variants =
         ref.watch(availableAppIconVariantsProvider);
     final AppIconVariant selected = ref.watch(appIconControllerProvider);
-    final SupportDistribution distribution =
-        ref.watch(supportDistributionProvider);
-    final bool showCustomPalette = distribution.offersCustomPalette;
+    final bool showCustomPalette = ref.watch(customPaletteOfferedProvider);
     // Only Android can switch the real launcher icon; elsewhere the picker
     // changes the in-app mark only, so we skip the home-screen hint there.
     final bool launcherSwitchSupported =
