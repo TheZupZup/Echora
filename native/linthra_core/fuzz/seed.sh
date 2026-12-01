@@ -30,5 +30,6 @@ seed plex_response seeds/plex_response/*
 seed audiobookshelf_response seeds/audiobookshelf_response/*
 seed offline_file_names seeds/offline_file_names/*
 seed download_records seeds/download_records/*
+seed playback_session seeds/playback_session/*
 seed cache_index seeds/cache_index/*
 seed catalog_file seeds/catalog_file/*

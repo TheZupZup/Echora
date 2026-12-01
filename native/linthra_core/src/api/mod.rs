@@ -17,4 +17,5 @@ pub mod offline_files;
 pub mod playlists;
 pub mod plex;
 pub mod scan;
+pub mod session;
 pub mod subsonic;

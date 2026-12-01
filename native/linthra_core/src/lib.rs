@@ -51,6 +51,9 @@ pub mod optical;
 pub mod ordered;
 pub mod paging;
 pub mod playback_rules;
+pub mod playback_session;
+#[cfg(test)]
+mod playback_session_cases_test;
 pub mod playlists;
 pub mod plex;
 pub mod queue_edits;

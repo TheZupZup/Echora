@@ -23,6 +23,7 @@ import 'api/offline_files.dart';
 import 'api/playlists.dart';
 import 'api/plex.dart';
 import 'api/scan.dart';
+import 'api/session.dart';
 import 'api/subsonic.dart';
 import 'frb_generated.dart';
 import 'frb_generated.io.dart'
@@ -86,7 +87,7 @@ class LinthraBridge extends BaseEntrypoint<LinthraBridgeApi,
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => 1801519845;
+  int get rustContentHash => -244658852;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -621,6 +622,11 @@ abstract class LinthraBridgeApi extends BaseApi {
   List<RemoteCacheIndexRecord> crateApiCachesReadRemoteCacheIndex(
       {required String raw});
 
+  SessionData? crateApiSessionReadSession(
+      {required String json, List<bool>? tracksOk, List<bool>? orderOk});
+
+  SessionTrackData? crateApiSessionReadSessionTrack({required String json});
+
   SubsonicReply crateApiSubsonicReadSubsonic(
       {required int status,
       required bool carriesPassword,
@@ -635,6 +641,16 @@ abstract class LinthraBridgeApi extends BaseApi {
       required List<String> referenced,
       required bool temporaryOnly,
       required PlatformInt64 cutoffMicros});
+
+  bool crateApiSessionSessionArtworkIsPersistable(
+      {required String text, required String userInfo, required String query});
+
+  SessionCandidates? crateApiSessionSessionCandidates({required String json});
+
+  List<SessionOwner> crateApiSessionSessionSafeOwners(
+      {required List<SessionOwner> owners});
+
+  bool crateApiSessionSessionUriIsLogical({required String uri});
 
   Future<FileStamp?> crateApiScanStampFile(
       {required String path, required int stallLimitMs});
@@ -4861,6 +4877,56 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  SessionData? crateApiSessionReadSession(
+      {required String json, List<bool>? tracksOk, List<bool>? orderOk}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(json, serializer);
+        sse_encode_opt_list_bool(tracksOk, serializer);
+        sse_encode_opt_list_bool(orderOk, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 150)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_opt_box_autoadd_session_data,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSessionReadSessionConstMeta,
+      argValues: [json, tracksOk, orderOk],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSessionReadSessionConstMeta => const TaskConstMeta(
+        debugName: "read_session",
+        argNames: ["json", "tracksOk", "orderOk"],
+      );
+
+  @override
+  SessionTrackData? crateApiSessionReadSessionTrack({required String json}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(json, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 151)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_opt_box_autoadd_session_track_data,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSessionReadSessionTrackConstMeta,
+      argValues: [json],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSessionReadSessionTrackConstMeta =>
+      const TaskConstMeta(
+        debugName: "read_session_track",
+        argNames: ["json"],
+      );
+
+  @override
   SubsonicReply crateApiSubsonicReadSubsonic(
       {required int status,
       required bool carriesPassword,
@@ -4875,7 +4941,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_subsonic_call(call, serializer);
         sse_encode_list_prim_u_8_loose(body, serializer);
         sse_encode_subsonic_read(what, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 150)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 152)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_subsonic_reply,
@@ -4899,7 +4965,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_list_prim_u_16_loose(uri, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 151)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 153)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_String,
@@ -4931,7 +4997,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_bool(temporaryOnly, serializer);
         sse_encode_i_64(cutoffMicros, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 152, port: port_);
+            funcId: 154, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -4950,6 +5016,106 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  bool crateApiSessionSessionArtworkIsPersistable(
+      {required String text, required String userInfo, required String query}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(text, serializer);
+        sse_encode_String(userInfo, serializer);
+        sse_encode_String(query, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 155)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_bool,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSessionSessionArtworkIsPersistableConstMeta,
+      argValues: [text, userInfo, query],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSessionSessionArtworkIsPersistableConstMeta =>
+      const TaskConstMeta(
+        debugName: "session_artwork_is_persistable",
+        argNames: ["text", "userInfo", "query"],
+      );
+
+  @override
+  SessionCandidates? crateApiSessionSessionCandidates({required String json}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(json, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 156)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_opt_box_autoadd_session_candidates,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSessionSessionCandidatesConstMeta,
+      argValues: [json],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSessionSessionCandidatesConstMeta =>
+      const TaskConstMeta(
+        debugName: "session_candidates",
+        argNames: ["json"],
+      );
+
+  @override
+  List<SessionOwner> crateApiSessionSessionSafeOwners(
+      {required List<SessionOwner> owners}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_list_session_owner(owners, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 157)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_list_session_owner,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSessionSessionSafeOwnersConstMeta,
+      argValues: [owners],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSessionSessionSafeOwnersConstMeta =>
+      const TaskConstMeta(
+        debugName: "session_safe_owners",
+        argNames: ["owners"],
+      );
+
+  @override
+  bool crateApiSessionSessionUriIsLogical({required String uri}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_String(uri, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 158)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_bool,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiSessionSessionUriIsLogicalConstMeta,
+      argValues: [uri],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiSessionSessionUriIsLogicalConstMeta =>
+      const TaskConstMeta(
+        debugName: "session_uri_is_logical",
+        argNames: ["uri"],
+      );
+
+  @override
   Future<FileStamp?> crateApiScanStampFile(
       {required String path, required int stallLimitMs}) {
     return handler.executeNormal(NormalTask(
@@ -4958,7 +5124,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(path, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 153, port: port_);
+            funcId: 159, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_file_stamp,
@@ -4984,7 +5150,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_String(paths, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 154, port: port_);
+            funcId: 160, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_opt_box_autoadd_file_stamp,
@@ -5009,7 +5175,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_String(password, serializer);
         sse_encode_String(salt, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 155)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 161)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -5040,7 +5206,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(method, serializer);
         sse_encode_box_autoadd_subsonic_login(login, serializer);
         sse_encode_list_subsonic_param(params, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 156)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 162)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -5067,7 +5233,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(folder, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 157, port: port_);
+            funcId: 163, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_folder_walk,
@@ -5094,7 +5260,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(name, serializer);
         sse_encode_list_prim_u_8_loose(bytes, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 158, port: port_);
+            funcId: 164, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -5770,6 +5936,24 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   PlexContainerRead dco_decode_box_autoadd_plex_container_read(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_plex_container_read(raw);
+  }
+
+  @protected
+  SessionCandidates dco_decode_box_autoadd_session_candidates(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_session_candidates(raw);
+  }
+
+  @protected
+  SessionData dco_decode_box_autoadd_session_data(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_session_data(raw);
+  }
+
+  @protected
+  SessionTrackData dco_decode_box_autoadd_session_track_data(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_session_track_data(raw);
   }
 
   @protected
@@ -6585,6 +6769,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  List<SessionOwner> dco_decode_list_session_owner(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_session_owner).toList();
+  }
+
+  @protected
+  List<SessionTrackData> dco_decode_list_session_track_data(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_session_track_data).toList();
+  }
+
+  @protected
   List<SubsonicAlbum> dco_decode_list_subsonic_album(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_subsonic_album).toList();
@@ -6930,6 +7126,25 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SessionCandidates? dco_decode_opt_box_autoadd_session_candidates(
+      dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_session_candidates(raw);
+  }
+
+  @protected
+  SessionData? dco_decode_opt_box_autoadd_session_data(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_session_data(raw);
+  }
+
+  @protected
+  SessionTrackData? dco_decode_opt_box_autoadd_session_track_data(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_session_track_data(raw);
+  }
+
+  @protected
   SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_subsonic_problem(raw);
@@ -6960,6 +7175,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   WalkFault? dco_decode_opt_box_autoadd_walk_fault(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_walk_fault(raw);
+  }
+
+  @protected
+  List<bool>? dco_decode_opt_list_bool(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_bool(raw);
   }
 
   @protected
@@ -7009,6 +7230,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   Uint8List? dco_decode_opt_list_prim_u_8_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_list_prim_u_8_strict(raw);
+  }
+
+  @protected
+  List<SessionOwner>? dco_decode_opt_list_session_owner(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_session_owner(raw);
+  }
+
+  @protected
+  List<SessionTrackData>? dco_decode_opt_list_session_track_data(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_session_track_data(raw);
   }
 
   @protected
@@ -7438,6 +7671,69 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       source: dco_decode_String(arr[1]),
       recordedMs: dco_decode_i_64(arr[2]),
       expiresMs: dco_decode_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  SessionCandidates dco_decode_session_candidates(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return SessionCandidates(
+      tracks: dco_decode_list_session_track_data(arr[0]),
+      order: dco_decode_list_session_track_data(arr[1]),
+    );
+  }
+
+  @protected
+  SessionData dco_decode_session_data(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return SessionData(
+      tracks: dco_decode_list_session_track_data(arr[0]),
+      currentIndex: dco_decode_i_64(arr[1]),
+      positionUs: dco_decode_i_64(arr[2]),
+      shuffle: dco_decode_bool(arr[3]),
+      repeat: dco_decode_u_8(arr[4]),
+      originalOrder: dco_decode_opt_list_session_track_data(arr[5]),
+      owners: dco_decode_opt_list_session_owner(arr[6]),
+    );
+  }
+
+  @protected
+  SessionOwner dco_decode_session_owner(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return SessionOwner(
+      key: dco_decode_list_prim_u_16_strict(arr[0]),
+      value: dco_decode_list_prim_u_16_strict(arr[1]),
+    );
+  }
+
+  @protected
+  SessionTrackData dco_decode_session_track_data(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 12)
+      throw Exception('unexpected arr length: expect 12 but see ${arr.length}');
+    return SessionTrackData(
+      id: dco_decode_list_prim_u_16_strict(arr[0]),
+      title: dco_decode_list_prim_u_16_strict(arr[1]),
+      uri: dco_decode_list_prim_u_16_strict(arr[2]),
+      artist: dco_decode_opt_list_prim_u_16_strict(arr[3]),
+      album: dco_decode_opt_list_prim_u_16_strict(arr[4]),
+      albumId: dco_decode_opt_list_prim_u_16_strict(arr[5]),
+      albumArtist: dco_decode_opt_list_prim_u_16_strict(arr[6]),
+      durationUs: dco_decode_i_64(arr[7]),
+      trackNumber: dco_decode_opt_box_autoadd_i_64(arr[8]),
+      cueStartUs: dco_decode_opt_box_autoadd_i_64(arr[9]),
+      cueEndUs: dco_decode_opt_box_autoadd_i_64(arr[10]),
+      artwork: dco_decode_opt_list_prim_u_16_strict(arr[11]),
     );
   }
 
@@ -8315,6 +8611,27 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_plex_container_read(deserializer));
+  }
+
+  @protected
+  SessionCandidates sse_decode_box_autoadd_session_candidates(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_session_candidates(deserializer));
+  }
+
+  @protected
+  SessionData sse_decode_box_autoadd_session_data(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_session_data(deserializer));
+  }
+
+  @protected
+  SessionTrackData sse_decode_box_autoadd_session_track_data(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_session_track_data(deserializer));
   }
 
   @protected
@@ -9423,6 +9740,32 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  List<SessionOwner> sse_decode_list_session_owner(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    final len_ = sse_decode_i_32(deserializer);
+    final ans_ = <SessionOwner>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_session_owner(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<SessionTrackData> sse_decode_list_session_track_data(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    final len_ = sse_decode_i_32(deserializer);
+    final ans_ = <SessionTrackData>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_session_track_data(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<SubsonicAlbum> sse_decode_list_subsonic_album(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -9948,6 +10291,42 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SessionCandidates? sse_decode_opt_box_autoadd_session_candidates(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_session_candidates(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  SessionData? sse_decode_opt_box_autoadd_session_data(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_session_data(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  SessionTrackData? sse_decode_opt_box_autoadd_session_track_data(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_session_track_data(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   SubsonicProblem? sse_decode_opt_box_autoadd_subsonic_problem(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -10000,6 +10379,17 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_walk_fault(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<bool>? sse_decode_opt_list_bool(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_bool(deserializer));
     } else {
       return null;
     }
@@ -10095,6 +10485,30 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_list_prim_u_8_strict(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<SessionOwner>? sse_decode_opt_list_session_owner(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_session_owner(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  List<SessionTrackData>? sse_decode_opt_list_session_track_data(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_session_track_data(deserializer));
     } else {
       return null;
     }
@@ -10515,6 +10929,74 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         source: var_source,
         recordedMs: var_recordedMs,
         expiresMs: var_expiresMs);
+  }
+
+  @protected
+  SessionCandidates sse_decode_session_candidates(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_tracks = sse_decode_list_session_track_data(deserializer);
+    final var_order = sse_decode_list_session_track_data(deserializer);
+    return SessionCandidates(tracks: var_tracks, order: var_order);
+  }
+
+  @protected
+  SessionData sse_decode_session_data(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_tracks = sse_decode_list_session_track_data(deserializer);
+    final var_currentIndex = sse_decode_i_64(deserializer);
+    final var_positionUs = sse_decode_i_64(deserializer);
+    final var_shuffle = sse_decode_bool(deserializer);
+    final var_repeat = sse_decode_u_8(deserializer);
+    final var_originalOrder =
+        sse_decode_opt_list_session_track_data(deserializer);
+    final var_owners = sse_decode_opt_list_session_owner(deserializer);
+    return SessionData(
+        tracks: var_tracks,
+        currentIndex: var_currentIndex,
+        positionUs: var_positionUs,
+        shuffle: var_shuffle,
+        repeat: var_repeat,
+        originalOrder: var_originalOrder,
+        owners: var_owners);
+  }
+
+  @protected
+  SessionOwner sse_decode_session_owner(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_key = sse_decode_list_prim_u_16_strict(deserializer);
+    final var_value = sse_decode_list_prim_u_16_strict(deserializer);
+    return SessionOwner(key: var_key, value: var_value);
+  }
+
+  @protected
+  SessionTrackData sse_decode_session_track_data(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_id = sse_decode_list_prim_u_16_strict(deserializer);
+    final var_title = sse_decode_list_prim_u_16_strict(deserializer);
+    final var_uri = sse_decode_list_prim_u_16_strict(deserializer);
+    final var_artist = sse_decode_opt_list_prim_u_16_strict(deserializer);
+    final var_album = sse_decode_opt_list_prim_u_16_strict(deserializer);
+    final var_albumId = sse_decode_opt_list_prim_u_16_strict(deserializer);
+    final var_albumArtist = sse_decode_opt_list_prim_u_16_strict(deserializer);
+    final var_durationUs = sse_decode_i_64(deserializer);
+    final var_trackNumber = sse_decode_opt_box_autoadd_i_64(deserializer);
+    final var_cueStartUs = sse_decode_opt_box_autoadd_i_64(deserializer);
+    final var_cueEndUs = sse_decode_opt_box_autoadd_i_64(deserializer);
+    final var_artwork = sse_decode_opt_list_prim_u_16_strict(deserializer);
+    return SessionTrackData(
+        id: var_id,
+        title: var_title,
+        uri: var_uri,
+        artist: var_artist,
+        album: var_album,
+        albumId: var_albumId,
+        albumArtist: var_albumArtist,
+        durationUs: var_durationUs,
+        trackNumber: var_trackNumber,
+        cueStartUs: var_cueStartUs,
+        cueEndUs: var_cueEndUs,
+        artwork: var_artwork);
   }
 
   @protected
@@ -11425,6 +11907,27 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_box_autoadd_session_candidates(
+      SessionCandidates self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_session_candidates(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_session_data(
+      SessionData self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_session_data(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_session_track_data(
+      SessionTrackData self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_session_track_data(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_subsonic_login(
       SubsonicLogin self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -12280,6 +12783,26 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_list_session_owner(
+      List<SessionOwner> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_session_owner(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_session_track_data(
+      List<SessionTrackData> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_session_track_data(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_subsonic_album(
       List<SubsonicAlbum> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -12719,6 +13242,39 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_session_candidates(
+      SessionCandidates? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_session_candidates(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_session_data(
+      SessionData? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_session_data(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_session_track_data(
+      SessionTrackData? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_session_track_data(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_subsonic_problem(
       SubsonicProblem? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -12768,6 +13324,16 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_walk_fault(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_bool(List<bool>? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_bool(self, serializer);
     }
   }
 
@@ -12856,6 +13422,28 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_list_prim_u_8_strict(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_session_owner(
+      List<SessionOwner>? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_session_owner(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_session_track_data(
+      List<SessionTrackData>? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_session_track_data(self, serializer);
     }
   }
 
@@ -13168,6 +13756,51 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_String(self.source, serializer);
     sse_encode_i_64(self.recordedMs, serializer);
     sse_encode_i_64(self.expiresMs, serializer);
+  }
+
+  @protected
+  void sse_encode_session_candidates(
+      SessionCandidates self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_session_track_data(self.tracks, serializer);
+    sse_encode_list_session_track_data(self.order, serializer);
+  }
+
+  @protected
+  void sse_encode_session_data(SessionData self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_session_track_data(self.tracks, serializer);
+    sse_encode_i_64(self.currentIndex, serializer);
+    sse_encode_i_64(self.positionUs, serializer);
+    sse_encode_bool(self.shuffle, serializer);
+    sse_encode_u_8(self.repeat, serializer);
+    sse_encode_opt_list_session_track_data(self.originalOrder, serializer);
+    sse_encode_opt_list_session_owner(self.owners, serializer);
+  }
+
+  @protected
+  void sse_encode_session_owner(SessionOwner self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_16_strict(self.key, serializer);
+    sse_encode_list_prim_u_16_strict(self.value, serializer);
+  }
+
+  @protected
+  void sse_encode_session_track_data(
+      SessionTrackData self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_u_16_strict(self.id, serializer);
+    sse_encode_list_prim_u_16_strict(self.title, serializer);
+    sse_encode_list_prim_u_16_strict(self.uri, serializer);
+    sse_encode_opt_list_prim_u_16_strict(self.artist, serializer);
+    sse_encode_opt_list_prim_u_16_strict(self.album, serializer);
+    sse_encode_opt_list_prim_u_16_strict(self.albumId, serializer);
+    sse_encode_opt_list_prim_u_16_strict(self.albumArtist, serializer);
+    sse_encode_i_64(self.durationUs, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.trackNumber, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.cueStartUs, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.cueEndUs, serializer);
+    sse_encode_opt_list_prim_u_16_strict(self.artwork, serializer);
   }
 
   @protected

@@ -44,7 +44,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1801519845;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -244658852;
 
 // Section: executor
 
@@ -6306,6 +6306,73 @@ fn wire__crate__api__caches__read_remote_cache_index_impl(
         },
     )
 }
+fn wire__crate__api__session__read_session_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_session",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_json = <String>::sse_decode(&mut deserializer);
+            let api_tracks_ok = <Option<Vec<bool>>>::sse_decode(&mut deserializer);
+            let api_order_ok = <Option<Vec<bool>>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::session::read_session(
+                    api_json,
+                    api_tracks_ok,
+                    api_order_ok,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__session__read_session_track_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_session_track",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_json = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::session::read_session_track(api_json))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__subsonic__read_subsonic_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6417,6 +6484,137 @@ fn wire__crate__api__offline_files__remove_abandoned_offline_files_impl(
                     Ok(output_ok)
                 })())
             }
+        },
+    )
+}
+fn wire__crate__api__session__session_artwork_is_persistable_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "session_artwork_is_persistable",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_text = <String>::sse_decode(&mut deserializer);
+            let api_user_info = <String>::sse_decode(&mut deserializer);
+            let api_query = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::session::session_artwork_is_persistable(
+                        api_text,
+                        api_user_info,
+                        api_query,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__session__session_candidates_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "session_candidates",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_json = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::session::session_candidates(api_json))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__session__session_safe_owners_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "session_safe_owners",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_owners =
+                <Vec<crate::api::session::SessionOwner>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::session::session_safe_owners(api_owners))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__session__session_uri_is_logical_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "session_uri_is_logical",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_uri = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::session::session_uri_is_logical(api_uri))?;
+                Ok(output_ok)
+            })())
         },
     )
 }
@@ -8323,6 +8521,34 @@ impl SseDecode for Vec<crate::api::caches::RemoteCacheIndexRecord> {
     }
 }
 
+impl SseDecode for Vec<crate::api::session::SessionOwner> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::session::SessionOwner>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<crate::api::session::SessionTrackData> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::session::SessionTrackData>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::subsonic::SubsonicAlbum> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -8945,6 +9171,43 @@ impl SseDecode for Option<crate::api::plex::PlexContainerRead> {
     }
 }
 
+impl SseDecode for Option<crate::api::session::SessionCandidates> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::session::SessionCandidates>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::session::SessionData> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::session::SessionData>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::session::SessionTrackData> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::session::SessionTrackData>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::subsonic::SubsonicProblem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -8998,6 +9261,17 @@ impl SseDecode for Option<crate::api::scan::WalkFault> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::scan::WalkFault>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<bool>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<Vec<bool>>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -9096,6 +9370,32 @@ impl SseDecode for Option<Vec<u8>> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<Vec<u8>>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::api::session::SessionOwner>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<Vec<crate::api::session::SessionOwner>>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<Vec<crate::api::session::SessionTrackData>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<Vec<crate::api::session::SessionTrackData>>::sse_decode(
+                deserializer,
+            ));
         } else {
             return None;
         }
@@ -9661,6 +9961,86 @@ impl SseDecode for crate::api::caches::RemoteCacheIndexRecord {
     }
 }
 
+impl SseDecode for crate::api::session::SessionCandidates {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_tracks = <Vec<crate::api::session::SessionTrackData>>::sse_decode(deserializer);
+        let mut var_order = <Vec<crate::api::session::SessionTrackData>>::sse_decode(deserializer);
+        return crate::api::session::SessionCandidates {
+            tracks: var_tracks,
+            order: var_order,
+        };
+    }
+}
+
+impl SseDecode for crate::api::session::SessionData {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_tracks = <Vec<crate::api::session::SessionTrackData>>::sse_decode(deserializer);
+        let mut var_currentIndex = <i64>::sse_decode(deserializer);
+        let mut var_positionUs = <i64>::sse_decode(deserializer);
+        let mut var_shuffle = <bool>::sse_decode(deserializer);
+        let mut var_repeat = <u8>::sse_decode(deserializer);
+        let mut var_originalOrder =
+            <Option<Vec<crate::api::session::SessionTrackData>>>::sse_decode(deserializer);
+        let mut var_owners =
+            <Option<Vec<crate::api::session::SessionOwner>>>::sse_decode(deserializer);
+        return crate::api::session::SessionData {
+            tracks: var_tracks,
+            current_index: var_currentIndex,
+            position_us: var_positionUs,
+            shuffle: var_shuffle,
+            repeat: var_repeat,
+            original_order: var_originalOrder,
+            owners: var_owners,
+        };
+    }
+}
+
+impl SseDecode for crate::api::session::SessionOwner {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_key = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_value = <Vec<u16>>::sse_decode(deserializer);
+        return crate::api::session::SessionOwner {
+            key: var_key,
+            value: var_value,
+        };
+    }
+}
+
+impl SseDecode for crate::api::session::SessionTrackData {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_title = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_uri = <Vec<u16>>::sse_decode(deserializer);
+        let mut var_artist = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_album = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_albumId = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_albumArtist = <Option<Vec<u16>>>::sse_decode(deserializer);
+        let mut var_durationUs = <i64>::sse_decode(deserializer);
+        let mut var_trackNumber = <Option<i64>>::sse_decode(deserializer);
+        let mut var_cueStartUs = <Option<i64>>::sse_decode(deserializer);
+        let mut var_cueEndUs = <Option<i64>>::sse_decode(deserializer);
+        let mut var_artwork = <Option<Vec<u16>>>::sse_decode(deserializer);
+        return crate::api::session::SessionTrackData {
+            id: var_id,
+            title: var_title,
+            uri: var_uri,
+            artist: var_artist,
+            album: var_album,
+            album_id: var_albumId,
+            album_artist: var_albumArtist,
+            duration_us: var_durationUs,
+            track_number: var_trackNumber,
+            cue_start_us: var_cueStartUs,
+            cue_end_us: var_cueEndUs,
+            artwork: var_artwork,
+        };
+    }
+}
+
 impl SseDecode for crate::api::subsonic::SubsonicAlbum {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -10145,16 +10525,16 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        152 => wire__crate__api__offline_files__remove_abandoned_offline_files_impl(
+        154 => wire__crate__api__offline_files__remove_abandoned_offline_files_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        153 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
-        154 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
-        157 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
-        158 => {
+        159 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
+        160 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
+        163 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
+        164 => {
             wire__crate__api__caches__write_artwork_cover_impl(port, ptr, rust_vec_len, data_len)
         }
         _ => unreachable!(),
@@ -10424,10 +10804,20 @@ fn pde_ffi_dispatcher_sync_impl(
         146 => wire__crate__api__plex__read_plex_container_impl(ptr, rust_vec_len, data_len),
         148 => wire__crate__api__plex__read_plex_lyrics_impl(ptr, rust_vec_len, data_len),
         149 => wire__crate__api__caches__read_remote_cache_index_impl(ptr, rust_vec_len, data_len),
-        150 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
-        151 => wire__crate__api__caches__remote_cache_key_source_impl(ptr, rust_vec_len, data_len),
-        155 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
-        156 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
+        150 => wire__crate__api__session__read_session_impl(ptr, rust_vec_len, data_len),
+        151 => wire__crate__api__session__read_session_track_impl(ptr, rust_vec_len, data_len),
+        152 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
+        153 => wire__crate__api__caches__remote_cache_key_source_impl(ptr, rust_vec_len, data_len),
+        155 => wire__crate__api__session__session_artwork_is_persistable_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        156 => wire__crate__api__session__session_candidates_impl(ptr, rust_vec_len, data_len),
+        157 => wire__crate__api__session__session_safe_owners_impl(ptr, rust_vec_len, data_len),
+        158 => wire__crate__api__session__session_uri_is_logical_impl(ptr, rust_vec_len, data_len),
+        161 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
+        162 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -12818,6 +13208,105 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::caches::RemoteCacheIndexRecor
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::session::SessionCandidates {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.tracks.into_into_dart().into_dart(),
+            self.order.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::session::SessionCandidates
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::session::SessionCandidates>
+    for crate::api::session::SessionCandidates
+{
+    fn into_into_dart(self) -> crate::api::session::SessionCandidates {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::session::SessionData {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.tracks.into_into_dart().into_dart(),
+            self.current_index.into_into_dart().into_dart(),
+            self.position_us.into_into_dart().into_dart(),
+            self.shuffle.into_into_dart().into_dart(),
+            self.repeat.into_into_dart().into_dart(),
+            self.original_order.into_into_dart().into_dart(),
+            self.owners.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::session::SessionData
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::session::SessionData>
+    for crate::api::session::SessionData
+{
+    fn into_into_dart(self) -> crate::api::session::SessionData {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::session::SessionOwner {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.key.into_into_dart().into_dart(),
+            self.value.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::session::SessionOwner
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::session::SessionOwner>
+    for crate::api::session::SessionOwner
+{
+    fn into_into_dart(self) -> crate::api::session::SessionOwner {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::session::SessionTrackData {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.id.into_into_dart().into_dart(),
+            self.title.into_into_dart().into_dart(),
+            self.uri.into_into_dart().into_dart(),
+            self.artist.into_into_dart().into_dart(),
+            self.album.into_into_dart().into_dart(),
+            self.album_id.into_into_dart().into_dart(),
+            self.album_artist.into_into_dart().into_dart(),
+            self.duration_us.into_into_dart().into_dart(),
+            self.track_number.into_into_dart().into_dart(),
+            self.cue_start_us.into_into_dart().into_dart(),
+            self.cue_end_us.into_into_dart().into_dart(),
+            self.artwork.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::session::SessionTrackData
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::session::SessionTrackData>
+    for crate::api::session::SessionTrackData
+{
+    fn into_into_dart(self) -> crate::api::session::SessionTrackData {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::subsonic::SubsonicAlbum {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -14551,6 +15040,26 @@ impl SseEncode for Vec<crate::api::caches::RemoteCacheIndexRecord> {
     }
 }
 
+impl SseEncode for Vec<crate::api::session::SessionOwner> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::session::SessionOwner>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<crate::api::session::SessionTrackData> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::session::SessionTrackData>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::subsonic::SubsonicAlbum> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -15078,6 +15587,36 @@ impl SseEncode for Option<crate::api::plex::PlexContainerRead> {
     }
 }
 
+impl SseEncode for Option<crate::api::session::SessionCandidates> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::session::SessionCandidates>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::session::SessionData> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::session::SessionData>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::session::SessionTrackData> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::session::SessionTrackData>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::subsonic::SubsonicProblem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -15124,6 +15663,16 @@ impl SseEncode for Option<crate::api::scan::WalkFault> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::scan::WalkFault>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<bool>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<bool>>::sse_encode(value, serializer);
         }
     }
 }
@@ -15204,6 +15753,26 @@ impl SseEncode for Option<Vec<u8>> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <Vec<u8>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::api::session::SessionOwner>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::api::session::SessionOwner>>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<Vec<crate::api::session::SessionTrackData>> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <Vec<crate::api::session::SessionTrackData>>::sse_encode(value, serializer);
         }
     }
 }
@@ -15622,6 +16191,56 @@ impl SseEncode for crate::api::caches::RemoteCacheIndexRecord {
         <String>::sse_encode(self.source, serializer);
         <i64>::sse_encode(self.recorded_ms, serializer);
         <i64>::sse_encode(self.expires_ms, serializer);
+    }
+}
+
+impl SseEncode for crate::api::session::SessionCandidates {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::session::SessionTrackData>>::sse_encode(self.tracks, serializer);
+        <Vec<crate::api::session::SessionTrackData>>::sse_encode(self.order, serializer);
+    }
+}
+
+impl SseEncode for crate::api::session::SessionData {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<crate::api::session::SessionTrackData>>::sse_encode(self.tracks, serializer);
+        <i64>::sse_encode(self.current_index, serializer);
+        <i64>::sse_encode(self.position_us, serializer);
+        <bool>::sse_encode(self.shuffle, serializer);
+        <u8>::sse_encode(self.repeat, serializer);
+        <Option<Vec<crate::api::session::SessionTrackData>>>::sse_encode(
+            self.original_order,
+            serializer,
+        );
+        <Option<Vec<crate::api::session::SessionOwner>>>::sse_encode(self.owners, serializer);
+    }
+}
+
+impl SseEncode for crate::api::session::SessionOwner {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u16>>::sse_encode(self.key, serializer);
+        <Vec<u16>>::sse_encode(self.value, serializer);
+    }
+}
+
+impl SseEncode for crate::api::session::SessionTrackData {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<u16>>::sse_encode(self.id, serializer);
+        <Vec<u16>>::sse_encode(self.title, serializer);
+        <Vec<u16>>::sse_encode(self.uri, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.artist, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.album, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.album_id, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.album_artist, serializer);
+        <i64>::sse_encode(self.duration_us, serializer);
+        <Option<i64>>::sse_encode(self.track_number, serializer);
+        <Option<i64>>::sse_encode(self.cue_start_us, serializer);
+        <Option<i64>>::sse_encode(self.cue_end_us, serializer);
+        <Option<Vec<u16>>>::sse_encode(self.artwork, serializer);
     }
 }
 
