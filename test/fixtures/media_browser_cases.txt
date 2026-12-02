@@ -1,0 +1,1358 @@
+# Shared cases: the ids the Android Auto / media browser tree publishes and
+# reads back, and how it pages a big section.
+#
+# Recorded from the Dart MediaId / MediaBrowseOptions / MediaBrowserTree code
+# before it moved to Rust, and replayed by both sides, so they cannot drift:
+#   - native/linthra_core/src/media_browser_cases_test.rs (Rust)
+#   - test/core/services/media_browser_cases_test.dart (Dart, through the app)
+#
+# One case per line, fields separated by a single TAB. `#` starts a comment.
+# Inside a field `|` separates parts, and `-` stands for "none".
+#
+#   page      <id>  <section|start|end, or null>
+#   listed    <id>  <plain id|track hash>
+#   queue     <id>  <index|track hash>
+#   album, artist, playlist  <leaf id>  <container id|index>
+#   favorite, offline        <id>       <index>
+#   window    <len>  <page>  <page size>  <all | empty | first|count>
+#   plan      <catalog size>  <browse id>  <empty | leaves count first last
+#             | pages count first row last row digest of every row>
+#             (a row is id|title|subtitle; the catalog's song titles come from
+#             title_of in the tests)
+#   label     <title>  <the page row's shortened hint>
+
+page	page/library/0-250	library|0|250
+page	page/library/250-500	library|250|500
+page	page/library/5-3	null
+page	page/library/3-3	null
+page	page/library/-1-5	null
+page	page/library/0--5	null
+page	page/library/1-+5	library|1|5
+page	page/library/0x10-0x20	library|16|32
+page	page/library/a-b	null
+page	page/library/1-	null
+page	page/library/-5	null
+page	page/library/7	null
+page	page/library/	null
+page	page/library/00-05	library|0|5
+page	page/library/9223372036854775807-9223372036854775808	null
+page	page/library/0-9223372036854775807	library|0|9223372036854775807
+page	page/library/1_000-2000	null
+page	page/library/ 1-2	library|1|2
+page	page/library/1 -2	library|1|2
+page	page/library/1-2 	library|1|2
+page	page/library/٣-٥	null
+page	page/library/ 1-　2	library|1|2
+page	page/library/﻿1-2 	library|1|2
+page	page/library/​1-2	null
+page	page/library/1-2	library|1|2
+page	page/library/ 0x10-0x20	library|16|32
+page	page/library/+ 1-2	null
+page	page/library/1-2-3	null
+page	page/albums/0-250	albums|0|250
+page	page/albums/250-500	albums|250|500
+page	page/albums/5-3	null
+page	page/albums/3-3	null
+page	page/albums/-1-5	null
+page	page/albums/0--5	null
+page	page/albums/1-+5	albums|1|5
+page	page/albums/0x10-0x20	albums|16|32
+page	page/albums/a-b	null
+page	page/albums/1-	null
+page	page/albums/-5	null
+page	page/albums/7	null
+page	page/albums/	null
+page	page/albums/00-05	albums|0|5
+page	page/albums/9223372036854775807-9223372036854775808	null
+page	page/albums/0-9223372036854775807	albums|0|9223372036854775807
+page	page/albums/1_000-2000	null
+page	page/albums/ 1-2	albums|1|2
+page	page/albums/1 -2	albums|1|2
+page	page/albums/1-2 	albums|1|2
+page	page/albums/٣-٥	null
+page	page/albums/ 1-　2	albums|1|2
+page	page/albums/﻿1-2 	albums|1|2
+page	page/albums/​1-2	null
+page	page/albums/1-2	albums|1|2
+page	page/albums/ 0x10-0x20	albums|16|32
+page	page/albums/+ 1-2	null
+page	page/albums/1-2-3	null
+page	page/album/x/0-250	album/x|0|250
+page	page/album/x/250-500	album/x|250|500
+page	page/album/x/5-3	null
+page	page/album/x/3-3	null
+page	page/album/x/-1-5	null
+page	page/album/x/0--5	null
+page	page/album/x/1-+5	album/x|1|5
+page	page/album/x/0x10-0x20	album/x|16|32
+page	page/album/x/a-b	null
+page	page/album/x/1-	null
+page	page/album/x/-5	null
+page	page/album/x/7	null
+page	page/album/x/	null
+page	page/album/x/00-05	album/x|0|5
+page	page/album/x/9223372036854775807-9223372036854775808	null
+page	page/album/x/0-9223372036854775807	album/x|0|9223372036854775807
+page	page/album/x/1_000-2000	null
+page	page/album/x/ 1-2	album/x|1|2
+page	page/album/x/1 -2	album/x|1|2
+page	page/album/x/1-2 	album/x|1|2
+page	page/album/x/٣-٥	null
+page	page/album/x/ 1-　2	album/x|1|2
+page	page/album/x/﻿1-2 	album/x|1|2
+page	page/album/x/​1-2	null
+page	page/album/x/1-2	album/x|1|2
+page	page/album/x/ 0x10-0x20	album/x|16|32
+page	page/album/x/+ 1-2	null
+page	page/album/x/1-2-3	null
+page	page/album/a-b_c/0-250	album/a-b_c|0|250
+page	page/album/a-b_c/250-500	album/a-b_c|250|500
+page	page/album/a-b_c/5-3	null
+page	page/album/a-b_c/3-3	null
+page	page/album/a-b_c/-1-5	null
+page	page/album/a-b_c/0--5	null
+page	page/album/a-b_c/1-+5	album/a-b_c|1|5
+page	page/album/a-b_c/0x10-0x20	album/a-b_c|16|32
+page	page/album/a-b_c/a-b	null
+page	page/album/a-b_c/1-	null
+page	page/album/a-b_c/-5	null
+page	page/album/a-b_c/7	null
+page	page/album/a-b_c/	null
+page	page/album/a-b_c/00-05	album/a-b_c|0|5
+page	page/album/a-b_c/9223372036854775807-9223372036854775808	null
+page	page/album/a-b_c/0-9223372036854775807	album/a-b_c|0|9223372036854775807
+page	page/album/a-b_c/1_000-2000	null
+page	page/album/a-b_c/ 1-2	album/a-b_c|1|2
+page	page/album/a-b_c/1 -2	album/a-b_c|1|2
+page	page/album/a-b_c/1-2 	album/a-b_c|1|2
+page	page/album/a-b_c/٣-٥	null
+page	page/album/a-b_c/ 1-　2	album/a-b_c|1|2
+page	page/album/a-b_c/﻿1-2 	album/a-b_c|1|2
+page	page/album/a-b_c/​1-2	null
+page	page/album/a-b_c/1-2	album/a-b_c|1|2
+page	page/album/a-b_c/ 0x10-0x20	album/a-b_c|16|32
+page	page/album/a-b_c/+ 1-2	null
+page	page/album/a-b_c/1-2-3	null
+page	page/artist/1/0-250	artist/1|0|250
+page	page/artist/1/250-500	artist/1|250|500
+page	page/artist/1/5-3	null
+page	page/artist/1/3-3	null
+page	page/artist/1/-1-5	null
+page	page/artist/1/0--5	null
+page	page/artist/1/1-+5	artist/1|1|5
+page	page/artist/1/0x10-0x20	artist/1|16|32
+page	page/artist/1/a-b	null
+page	page/artist/1/1-	null
+page	page/artist/1/-5	null
+page	page/artist/1/7	null
+page	page/artist/1/	null
+page	page/artist/1/00-05	artist/1|0|5
+page	page/artist/1/9223372036854775807-9223372036854775808	null
+page	page/artist/1/0-9223372036854775807	artist/1|0|9223372036854775807
+page	page/artist/1/1_000-2000	null
+page	page/artist/1/ 1-2	artist/1|1|2
+page	page/artist/1/1 -2	artist/1|1|2
+page	page/artist/1/1-2 	artist/1|1|2
+page	page/artist/1/٣-٥	null
+page	page/artist/1/ 1-　2	artist/1|1|2
+page	page/artist/1/﻿1-2 	artist/1|1|2
+page	page/artist/1/​1-2	null
+page	page/artist/1/1-2	artist/1|1|2
+page	page/artist/1/ 0x10-0x20	artist/1|16|32
+page	page/artist/1/+ 1-2	null
+page	page/artist/1/1-2-3	null
+page	page/playlist/p1/0-250	playlist/p1|0|250
+page	page/playlist/p1/250-500	playlist/p1|250|500
+page	page/playlist/p1/5-3	null
+page	page/playlist/p1/3-3	null
+page	page/playlist/p1/-1-5	null
+page	page/playlist/p1/0--5	null
+page	page/playlist/p1/1-+5	playlist/p1|1|5
+page	page/playlist/p1/0x10-0x20	playlist/p1|16|32
+page	page/playlist/p1/a-b	null
+page	page/playlist/p1/1-	null
+page	page/playlist/p1/-5	null
+page	page/playlist/p1/7	null
+page	page/playlist/p1/	null
+page	page/playlist/p1/00-05	playlist/p1|0|5
+page	page/playlist/p1/9223372036854775807-9223372036854775808	null
+page	page/playlist/p1/0-9223372036854775807	playlist/p1|0|9223372036854775807
+page	page/playlist/p1/1_000-2000	null
+page	page/playlist/p1/ 1-2	playlist/p1|1|2
+page	page/playlist/p1/1 -2	playlist/p1|1|2
+page	page/playlist/p1/1-2 	playlist/p1|1|2
+page	page/playlist/p1/٣-٥	null
+page	page/playlist/p1/ 1-　2	playlist/p1|1|2
+page	page/playlist/p1/﻿1-2 	playlist/p1|1|2
+page	page/playlist/p1/​1-2	null
+page	page/playlist/p1/1-2	playlist/p1|1|2
+page	page/playlist/p1/ 0x10-0x20	playlist/p1|16|32
+page	page/playlist/p1/+ 1-2	null
+page	page/playlist/p1/1-2-3	null
+page	page/page/library/0-250/0-250	null
+page	page/page/library/0-250/250-500	null
+page	page/page/library/0-250/5-3	null
+page	page/page/library/0-250/3-3	null
+page	page/page/library/0-250/-1-5	null
+page	page/page/library/0-250/0--5	null
+page	page/page/library/0-250/1-+5	null
+page	page/page/library/0-250/0x10-0x20	null
+page	page/page/library/0-250/a-b	null
+page	page/page/library/0-250/1-	null
+page	page/page/library/0-250/-5	null
+page	page/page/library/0-250/7	null
+page	page/page/library/0-250/	null
+page	page/page/library/0-250/00-05	null
+page	page/page/library/0-250/9223372036854775807-9223372036854775808	null
+page	page/page/library/0-250/0-9223372036854775807	null
+page	page/page/library/0-250/1_000-2000	null
+page	page/page/library/0-250/ 1-2	null
+page	page/page/library/0-250/1 -2	null
+page	page/page/library/0-250/1-2 	null
+page	page/page/library/0-250/٣-٥	null
+page	page/page/library/0-250/ 1-　2	null
+page	page/page/library/0-250/﻿1-2 	null
+page	page/page/library/0-250/​1-2	null
+page	page/page/library/0-250/1-2	null
+page	page/page/library/0-250/ 0x10-0x20	null
+page	page/page/library/0-250/+ 1-2	null
+page	page/page/library/0-250/1-2-3	null
+page	page/a/b/c/0-250	a/b/c|0|250
+page	page/a/b/c/250-500	a/b/c|250|500
+page	page/a/b/c/5-3	null
+page	page/a/b/c/3-3	null
+page	page/a/b/c/-1-5	null
+page	page/a/b/c/0--5	null
+page	page/a/b/c/1-+5	a/b/c|1|5
+page	page/a/b/c/0x10-0x20	a/b/c|16|32
+page	page/a/b/c/a-b	null
+page	page/a/b/c/1-	null
+page	page/a/b/c/-5	null
+page	page/a/b/c/7	null
+page	page/a/b/c/	null
+page	page/a/b/c/00-05	a/b/c|0|5
+page	page/a/b/c/9223372036854775807-9223372036854775808	null
+page	page/a/b/c/0-9223372036854775807	a/b/c|0|9223372036854775807
+page	page/a/b/c/1_000-2000	null
+page	page/a/b/c/ 1-2	a/b/c|1|2
+page	page/a/b/c/1 -2	a/b/c|1|2
+page	page/a/b/c/1-2 	a/b/c|1|2
+page	page/a/b/c/٣-٥	null
+page	page/a/b/c/ 1-　2	a/b/c|1|2
+page	page/a/b/c/﻿1-2 	a/b/c|1|2
+page	page/a/b/c/​1-2	null
+page	page/a/b/c/1-2	a/b/c|1|2
+page	page/a/b/c/ 0x10-0x20	a/b/c|16|32
+page	page/a/b/c/+ 1-2	null
+page	page/a/b/c/1-2-3	null
+page	page//0-250	null
+page	page//250-500	null
+page	page//5-3	null
+page	page//3-3	null
+page	page//-1-5	null
+page	page//0--5	null
+page	page//1-+5	null
+page	page//0x10-0x20	null
+page	page//a-b	null
+page	page//1-	null
+page	page//-5	null
+page	page//7	null
+page	page//	null
+page	page//00-05	null
+page	page//9223372036854775807-9223372036854775808	null
+page	page//0-9223372036854775807	null
+page	page//1_000-2000	null
+page	page// 1-2	null
+page	page//1 -2	null
+page	page//1-2 	null
+page	page//٣-٥	null
+page	page// 1-　2	null
+page	page//﻿1-2 	null
+page	page//​1-2	null
+page	page//1-2	null
+page	page// 0x10-0x20	null
+page	page//+ 1-2	null
+page	page//1-2-3	null
+page	page/ /0-250	 |0|250
+page	page/ /250-500	 |250|500
+page	page/ /5-3	null
+page	page/ /3-3	null
+page	page/ /-1-5	null
+page	page/ /0--5	null
+page	page/ /1-+5	 |1|5
+page	page/ /0x10-0x20	 |16|32
+page	page/ /a-b	null
+page	page/ /1-	null
+page	page/ /-5	null
+page	page/ /7	null
+page	page/ /	null
+page	page/ /00-05	 |0|5
+page	page/ /9223372036854775807-9223372036854775808	null
+page	page/ /0-9223372036854775807	 |0|9223372036854775807
+page	page/ /1_000-2000	null
+page	page/ / 1-2	 |1|2
+page	page/ /1 -2	 |1|2
+page	page/ /1-2 	 |1|2
+page	page/ /٣-٥	null
+page	page/ / 1-　2	 |1|2
+page	page/ /﻿1-2 	 |1|2
+page	page/ /​1-2	null
+page	page/ /1-2	 |1|2
+page	page/ / 0x10-0x20	 |16|32
+page	page/ /+ 1-2	null
+page	page/ /1-2-3	null
+page	page/é/0-250	é|0|250
+page	page/é/250-500	é|250|500
+page	page/é/5-3	null
+page	page/é/3-3	null
+page	page/é/-1-5	null
+page	page/é/0--5	null
+page	page/é/1-+5	é|1|5
+page	page/é/0x10-0x20	é|16|32
+page	page/é/a-b	null
+page	page/é/1-	null
+page	page/é/-5	null
+page	page/é/7	null
+page	page/é/	null
+page	page/é/00-05	é|0|5
+page	page/é/9223372036854775807-9223372036854775808	null
+page	page/é/0-9223372036854775807	é|0|9223372036854775807
+page	page/é/1_000-2000	null
+page	page/é/ 1-2	é|1|2
+page	page/é/1 -2	é|1|2
+page	page/é/1-2 	é|1|2
+page	page/é/٣-٥	null
+page	page/é/ 1-　2	é|1|2
+page	page/é/﻿1-2 	é|1|2
+page	page/é/​1-2	null
+page	page/é/1-2	é|1|2
+page	page/é/ 0x10-0x20	é|16|32
+page	page/é/+ 1-2	null
+page	page/é/1-2-3	null
+page	page/	null
+page	page//0-5	null
+page	page/x	null
+page	page/x/	null
+page	page/x/-	null
+page	pages/x/0-5	null
+page	page/x/0-5/	null
+page	Page/x/0-5	null
+page	library	null
+page	root	null
+page		null
+listed	album/a/1	album/a/1|-
+listed	album/a/1@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a/1|ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+listed	album/a/1@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	album/a/1|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	album/a/1@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	album/a/1@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	album/a/1@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a/1@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	album/a/1@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	album/a/1@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	album/a/1@	album/a/1@|-
+listed	album/a/1@@	album/a/1@@|-
+listed	album/a/1@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	album/a/1@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	album/a/1@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a/1@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	album/a/1@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a/1@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	album/a	album/a|-
+listed	album/a@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	album/a@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	album/a@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	album/a@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	album/a@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	album/a@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	album/a@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	album/a@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	album/a@	album/a@|-
+listed	album/a@@	album/a@@|-
+listed	album/a@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	album/a@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	album/a@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	album/a@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	artist/b/2	artist/b/2|-
+listed	artist/b/2@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	artist/b/2|ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+listed	artist/b/2@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	artist/b/2|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	artist/b/2@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	artist/b/2@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	artist/b/2@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	artist/b/2@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	artist/b/2@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	artist/b/2@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	artist/b/2@	artist/b/2@|-
+listed	artist/b/2@@	artist/b/2@@|-
+listed	artist/b/2@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	artist/b/2@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	artist/b/2@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	artist/b/2@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	artist/b/2@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	artist/b/2@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	playlist/p/0	playlist/p/0|-
+listed	playlist/p/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	playlist/p/0|ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+listed	playlist/p/0@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	playlist/p/0|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	playlist/p/0@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	playlist/p/0@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	playlist/p/0@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	playlist/p/0@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	playlist/p/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	playlist/p/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	playlist/p/0@	playlist/p/0@|-
+listed	playlist/p/0@@	playlist/p/0@@|-
+listed	playlist/p/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	playlist/p/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	playlist/p/0@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	playlist/p/0@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	playlist/p/0@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	playlist/p/0@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	favorite/3	favorite/3|-
+listed	favorite/3@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	favorite/3|ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+listed	favorite/3@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	favorite/3|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	favorite/3@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	favorite/3@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	favorite/3@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	favorite/3@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	favorite/3@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	favorite/3@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	favorite/3@	favorite/3@|-
+listed	favorite/3@@	favorite/3@@|-
+listed	favorite/3@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	favorite/3@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	favorite/3@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	favorite/3@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	favorite/3@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	favorite/3@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	offline/0	offline/0|-
+listed	offline/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	offline/0|ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+listed	offline/0@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	offline/0|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	offline/0@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	offline/0@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	offline/0@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	offline/0@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	offline/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	offline/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	offline/0@	offline/0@|-
+listed	offline/0@@	offline/0@@|-
+listed	offline/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	offline/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	offline/0@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	offline/0@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	offline/0@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	offline/0@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	library/abc	library/abc|-
+listed	library/abc@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	library/abc@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	library/abc@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	library/abc@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	library/abc@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	library/abc@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	library/abc@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	library/abc@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	library/abc@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	library/abc@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	library/abc@	library/abc@|-
+listed	library/abc@@	library/abc@@|-
+listed	library/abc@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	library/abc@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	library/abc@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	library/abc@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	library/abc@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	library/abc@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	queue/0	queue/0|-
+listed	queue/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	queue/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	queue/0@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	queue/0@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	queue/0@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	queue/0@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	queue/0@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	queue/0@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	queue/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	queue/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	queue/0@	queue/0@|-
+listed	queue/0@@	queue/0@@|-
+listed	queue/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	queue/0@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	queue/0@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	queue/0@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	queue/0@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	queue/0@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	queue/1/h	queue/1/h|-
+listed	queue/1/h@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	queue/1/h@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	queue/1/h@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	queue/1/h@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	queue/1/h@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	queue/1/h@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	queue/1/h@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	queue/1/h@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	queue/1/h@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	queue/1/h@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	queue/1/h@	queue/1/h@|-
+listed	queue/1/h@@	queue/1/h@@|-
+listed	queue/1/h@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	queue/1/h@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	queue/1/h@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	queue/1/h@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	queue/1/h@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	queue/1/h@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	page/x/0-5	page/x/0-5|-
+listed	page/x/0-5@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	page/x/0-5@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	page/x/0-5@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	page/x/0-5@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	page/x/0-5@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	page/x/0-5@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	page/x/0-5@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	page/x/0-5@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	page/x/0-5@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	page/x/0-5@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	page/x/0-5@	page/x/0-5@|-
+listed	page/x/0-5@@	page/x/0-5@@|-
+listed	page/x/0-5@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	page/x/0-5@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	page/x/0-5@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	page/x/0-5@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	page/x/0-5@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	page/x/0-5@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	root	root|-
+listed	root@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	root@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	root@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	root@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	root@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	root@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	root@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	root@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	root@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	root@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	root@	root@|-
+listed	root@@	root@@|-
+listed	root@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	root@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	root@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	root@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	root@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	root@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed		|-
+listed	@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	@	@|-
+listed	@@	@@|-
+listed	@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d|-
+listed	@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	album/a/1@x	album/a/1@x|-
+listed	album/a/1@x@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a/1@x|ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+listed	album/a/1@x@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	album/a/1@x|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	album/a/1@x@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	album/a/1@x@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	album/a/1@x@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a/1@x@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	album/a/1@x@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	album/a/1@x@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	album/a/1@x@	album/a/1@x@|-
+listed	album/a/1@x@@	album/a/1@x@@|-
+listed	album/a/1@x@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	album/a/1@x@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	album/a/1@x@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a/1@x@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	album/a/1@x@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	album/a/1@x@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	favorite/	favorite/|-
+listed	favorite/@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	favorite/|ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+listed	favorite/@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	favorite/|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	favorite/@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB	favorite/@CA978112CA1BBDCAFAC231B39A23DC4DA786EFF8147C4E72B9807785AFEE48BB|-
+listed	favorite/@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	favorite/@a978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	favorite/@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0	favorite/@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb0|-
+listed	favorite/@	favorite/@|-
+listed	favorite/@@	favorite/@@|-
+listed	favorite/@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb@3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d	favorite/@ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d
+listed	favorite/@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	favorite/@ ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+listed	favorite/@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	favorite/@ga978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb|-
+queue	queue/0	0|-
+queue	queue/12	12|-
+queue	queue/-1	-1|-
+queue	queue/+3	3|-
+queue	queue/0x2	2|-
+queue	queue/abc	-1|-
+queue	queue/	-1|-
+queue	queue/5/	5|
+queue	queue/5/ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb	5|ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb
+queue	queue/5/a/b	5|a/b
+queue	queue//h	-1|h
+queue	queue/x/y	-1|y
+queue	queue/99999999999999999999	-1|-
+queue	queue/9223372036854775807	9223372036854775807|-
+queue	queue/-9223372036854775808	-9223372036854775808|-
+queue	queue/1 	1|-
+queue	queue/ 1	1|-
+queue	queue/٣	-1|-
+queue	queue/ 1	1|-
+queue	queue/1 	1|-
+queue	queue/1	1|-
+queue	queue/﻿1	1|-
+queue	queue/​1	-1|-
+queue	queue/1	1|-
+queue	queue/　1	1|-
+queue	queue/᠎1	-1|-
+queue	queue/+ 1	-1|-
+album	album/a/1	a|1
+artist	artist/a/1	a|1
+playlist	playlist/a/1	a|1
+album	album/a	a|-1
+artist	artist/a	a|-1
+playlist	playlist/a	a|-1
+album	album/a/b/2	a/b|2
+artist	artist/a/b/2	a/b|2
+playlist	playlist/a/b/2	a/b|2
+album	album//3	|3
+artist	artist//3	|3
+playlist	playlist//3	|3
+album	album/a/	a|-1
+artist	artist/a/	a|-1
+playlist	playlist/a/	a|-1
+album	album/a/-1	a|-1
+artist	artist/a/-1	a|-1
+playlist	playlist/a/-1	a|-1
+album	album/a/+1	a|1
+artist	artist/a/+1	a|1
+playlist	playlist/a/+1	a|1
+album	album/a/0x1	a|1
+artist	artist/a/0x1	a|1
+playlist	playlist/a/0x1	a|1
+album	album/a/x	a|-1
+artist	artist/a/x	a|-1
+playlist	playlist/a/x	a|-1
+album	album/a/ 1	a|1
+artist	artist/a/ 1	a|1
+playlist	playlist/a/ 1	a|1
+album	album/	|-1
+artist	artist/	|-1
+playlist	playlist/	|-1
+album	album//	|-1
+artist	artist//	|-1
+playlist	playlist//	|-1
+album	album/é/4	é|4
+artist	artist/é/4	é|4
+playlist	playlist/é/4	é|4
+favorite	favorite/0	0
+offline	offline/0	0
+favorite	favorite/7	7
+offline	offline/7	7
+favorite	favorite/-2	-2
+offline	offline/-2	-2
+favorite	favorite/+2	2
+offline	offline/+2	2
+favorite	favorite/0x1f	31
+offline	offline/0x1f	31
+favorite	favorite/	-1
+offline	offline/	-1
+favorite	favorite/a	-1
+offline	offline/a	-1
+favorite	favorite/1/2	-1
+offline	offline/1/2	-1
+favorite	favorite/99999999999999999999	-1
+offline	offline/99999999999999999999	-1
+favorite	favorite/1 	1
+offline	offline/1 	1
+favorite	favorite/ 1	1
+offline	offline/ 1	1
+favorite	favorite/ 1 	1
+offline	offline/ 1 	1
+window	0	null	null	all
+window	0	-	-	all
+window	0	-	-3	empty
+window	0	-	-2	empty
+window	0	-	-1	all
+window	0	-	0	empty
+window	0	-	1	empty
+window	0	-	2	empty
+window	0	-	3	empty
+window	0	-	5	empty
+window	0	-	10	empty
+window	0	-	100	empty
+window	0	-3	-	empty
+window	0	-3	-3	empty
+window	0	-3	-2	empty
+window	0	-3	-1	empty
+window	0	-3	0	empty
+window	0	-3	1	empty
+window	0	-3	2	empty
+window	0	-3	3	empty
+window	0	-3	5	empty
+window	0	-3	10	empty
+window	0	-3	100	empty
+window	0	-2	-	empty
+window	0	-2	-3	empty
+window	0	-2	-2	empty
+window	0	-2	-1	empty
+window	0	-2	0	empty
+window	0	-2	1	empty
+window	0	-2	2	empty
+window	0	-2	3	empty
+window	0	-2	5	empty
+window	0	-2	10	empty
+window	0	-2	100	empty
+window	0	-1	-	all
+window	0	-1	-3	empty
+window	0	-1	-2	empty
+window	0	-1	-1	all
+window	0	-1	0	empty
+window	0	-1	1	empty
+window	0	-1	2	empty
+window	0	-1	3	empty
+window	0	-1	5	empty
+window	0	-1	10	empty
+window	0	-1	100	empty
+window	0	0	-	empty
+window	0	0	-3	empty
+window	0	0	-2	empty
+window	0	0	-1	empty
+window	0	0	0	empty
+window	0	0	1	empty
+window	0	0	2	empty
+window	0	0	3	empty
+window	0	0	5	empty
+window	0	0	10	empty
+window	0	0	100	empty
+window	0	1	-	empty
+window	0	1	-3	empty
+window	0	1	-2	empty
+window	0	1	-1	empty
+window	0	1	0	empty
+window	0	1	1	empty
+window	0	1	2	empty
+window	0	1	3	empty
+window	0	1	5	empty
+window	0	1	10	empty
+window	0	1	100	empty
+window	0	2	-	empty
+window	0	2	-3	empty
+window	0	2	-2	empty
+window	0	2	-1	empty
+window	0	2	0	empty
+window	0	2	1	empty
+window	0	2	2	empty
+window	0	2	3	empty
+window	0	2	5	empty
+window	0	2	10	empty
+window	0	2	100	empty
+window	0	3	-	empty
+window	0	3	-3	empty
+window	0	3	-2	empty
+window	0	3	-1	empty
+window	0	3	0	empty
+window	0	3	1	empty
+window	0	3	2	empty
+window	0	3	3	empty
+window	0	3	5	empty
+window	0	3	10	empty
+window	0	3	100	empty
+window	0	5	-	empty
+window	0	5	-3	empty
+window	0	5	-2	empty
+window	0	5	-1	empty
+window	0	5	0	empty
+window	0	5	1	empty
+window	0	5	2	empty
+window	0	5	3	empty
+window	0	5	5	empty
+window	0	5	10	empty
+window	0	5	100	empty
+window	0	10	-	empty
+window	0	10	-3	empty
+window	0	10	-2	empty
+window	0	10	-1	empty
+window	0	10	0	empty
+window	0	10	1	empty
+window	0	10	2	empty
+window	0	10	3	empty
+window	0	10	5	empty
+window	0	10	10	empty
+window	0	10	100	empty
+window	0	100	-	empty
+window	0	100	-3	empty
+window	0	100	-2	empty
+window	0	100	-1	empty
+window	0	100	0	empty
+window	0	100	1	empty
+window	0	100	2	empty
+window	0	100	3	empty
+window	0	100	5	empty
+window	0	100	10	empty
+window	0	100	100	empty
+window	1	null	null	all
+window	1	-	-	all
+window	1	-	-3	empty
+window	1	-	-2	empty
+window	1	-	-1	all
+window	1	-	0	empty
+window	1	-	1	empty
+window	1	-	2	empty
+window	1	-	3	empty
+window	1	-	5	empty
+window	1	-	10	empty
+window	1	-	100	empty
+window	1	-3	-	empty
+window	1	-3	-3	empty
+window	1	-3	-2	empty
+window	1	-3	-1	empty
+window	1	-3	0	empty
+window	1	-3	1	empty
+window	1	-3	2	empty
+window	1	-3	3	empty
+window	1	-3	5	empty
+window	1	-3	10	empty
+window	1	-3	100	empty
+window	1	-2	-	empty
+window	1	-2	-3	empty
+window	1	-2	-2	empty
+window	1	-2	-1	empty
+window	1	-2	0	empty
+window	1	-2	1	empty
+window	1	-2	2	empty
+window	1	-2	3	empty
+window	1	-2	5	empty
+window	1	-2	10	empty
+window	1	-2	100	empty
+window	1	-1	-	all
+window	1	-1	-3	empty
+window	1	-1	-2	empty
+window	1	-1	-1	all
+window	1	-1	0	empty
+window	1	-1	1	empty
+window	1	-1	2	empty
+window	1	-1	3	empty
+window	1	-1	5	empty
+window	1	-1	10	empty
+window	1	-1	100	empty
+window	1	0	-	empty
+window	1	0	-3	empty
+window	1	0	-2	empty
+window	1	0	-1	empty
+window	1	0	0	empty
+window	1	0	1	0|1
+window	1	0	2	0|1
+window	1	0	3	0|1
+window	1	0	5	0|1
+window	1	0	10	0|1
+window	1	0	100	0|1
+window	1	1	-	empty
+window	1	1	-3	empty
+window	1	1	-2	empty
+window	1	1	-1	empty
+window	1	1	0	empty
+window	1	1	1	empty
+window	1	1	2	empty
+window	1	1	3	empty
+window	1	1	5	empty
+window	1	1	10	empty
+window	1	1	100	empty
+window	1	2	-	empty
+window	1	2	-3	empty
+window	1	2	-2	empty
+window	1	2	-1	empty
+window	1	2	0	empty
+window	1	2	1	empty
+window	1	2	2	empty
+window	1	2	3	empty
+window	1	2	5	empty
+window	1	2	10	empty
+window	1	2	100	empty
+window	1	3	-	empty
+window	1	3	-3	empty
+window	1	3	-2	empty
+window	1	3	-1	empty
+window	1	3	0	empty
+window	1	3	1	empty
+window	1	3	2	empty
+window	1	3	3	empty
+window	1	3	5	empty
+window	1	3	10	empty
+window	1	3	100	empty
+window	1	5	-	empty
+window	1	5	-3	empty
+window	1	5	-2	empty
+window	1	5	-1	empty
+window	1	5	0	empty
+window	1	5	1	empty
+window	1	5	2	empty
+window	1	5	3	empty
+window	1	5	5	empty
+window	1	5	10	empty
+window	1	5	100	empty
+window	1	10	-	empty
+window	1	10	-3	empty
+window	1	10	-2	empty
+window	1	10	-1	empty
+window	1	10	0	empty
+window	1	10	1	empty
+window	1	10	2	empty
+window	1	10	3	empty
+window	1	10	5	empty
+window	1	10	10	empty
+window	1	10	100	empty
+window	1	100	-	empty
+window	1	100	-3	empty
+window	1	100	-2	empty
+window	1	100	-1	empty
+window	1	100	0	empty
+window	1	100	1	empty
+window	1	100	2	empty
+window	1	100	3	empty
+window	1	100	5	empty
+window	1	100	10	empty
+window	1	100	100	empty
+window	5	null	null	all
+window	5	-	-	all
+window	5	-	-3	empty
+window	5	-	-2	empty
+window	5	-	-1	all
+window	5	-	0	empty
+window	5	-	1	empty
+window	5	-	2	empty
+window	5	-	3	empty
+window	5	-	5	empty
+window	5	-	10	empty
+window	5	-	100	empty
+window	5	-3	-	empty
+window	5	-3	-3	empty
+window	5	-3	-2	empty
+window	5	-3	-1	empty
+window	5	-3	0	empty
+window	5	-3	1	empty
+window	5	-3	2	empty
+window	5	-3	3	empty
+window	5	-3	5	empty
+window	5	-3	10	empty
+window	5	-3	100	empty
+window	5	-2	-	empty
+window	5	-2	-3	empty
+window	5	-2	-2	empty
+window	5	-2	-1	empty
+window	5	-2	0	empty
+window	5	-2	1	empty
+window	5	-2	2	empty
+window	5	-2	3	empty
+window	5	-2	5	empty
+window	5	-2	10	empty
+window	5	-2	100	empty
+window	5	-1	-	all
+window	5	-1	-3	empty
+window	5	-1	-2	empty
+window	5	-1	-1	all
+window	5	-1	0	empty
+window	5	-1	1	empty
+window	5	-1	2	empty
+window	5	-1	3	empty
+window	5	-1	5	empty
+window	5	-1	10	empty
+window	5	-1	100	empty
+window	5	0	-	empty
+window	5	0	-3	empty
+window	5	0	-2	empty
+window	5	0	-1	empty
+window	5	0	0	empty
+window	5	0	1	0|1
+window	5	0	2	0|2
+window	5	0	3	0|3
+window	5	0	5	0|5
+window	5	0	10	0|5
+window	5	0	100	0|5
+window	5	1	-	empty
+window	5	1	-3	empty
+window	5	1	-2	empty
+window	5	1	-1	empty
+window	5	1	0	empty
+window	5	1	1	1|1
+window	5	1	2	2|2
+window	5	1	3	3|2
+window	5	1	5	empty
+window	5	1	10	empty
+window	5	1	100	empty
+window	5	2	-	empty
+window	5	2	-3	empty
+window	5	2	-2	empty
+window	5	2	-1	empty
+window	5	2	0	empty
+window	5	2	1	2|1
+window	5	2	2	4|1
+window	5	2	3	empty
+window	5	2	5	empty
+window	5	2	10	empty
+window	5	2	100	empty
+window	5	3	-	empty
+window	5	3	-3	empty
+window	5	3	-2	empty
+window	5	3	-1	empty
+window	5	3	0	empty
+window	5	3	1	3|1
+window	5	3	2	empty
+window	5	3	3	empty
+window	5	3	5	empty
+window	5	3	10	empty
+window	5	3	100	empty
+window	5	5	-	empty
+window	5	5	-3	empty
+window	5	5	-2	empty
+window	5	5	-1	empty
+window	5	5	0	empty
+window	5	5	1	empty
+window	5	5	2	empty
+window	5	5	3	empty
+window	5	5	5	empty
+window	5	5	10	empty
+window	5	5	100	empty
+window	5	10	-	empty
+window	5	10	-3	empty
+window	5	10	-2	empty
+window	5	10	-1	empty
+window	5	10	0	empty
+window	5	10	1	empty
+window	5	10	2	empty
+window	5	10	3	empty
+window	5	10	5	empty
+window	5	10	10	empty
+window	5	10	100	empty
+window	5	100	-	empty
+window	5	100	-3	empty
+window	5	100	-2	empty
+window	5	100	-1	empty
+window	5	100	0	empty
+window	5	100	1	empty
+window	5	100	2	empty
+window	5	100	3	empty
+window	5	100	5	empty
+window	5	100	10	empty
+window	5	100	100	empty
+window	10	null	null	all
+window	10	-	-	all
+window	10	-	-3	empty
+window	10	-	-2	empty
+window	10	-	-1	all
+window	10	-	0	empty
+window	10	-	1	empty
+window	10	-	2	empty
+window	10	-	3	empty
+window	10	-	5	empty
+window	10	-	10	empty
+window	10	-	100	empty
+window	10	-3	-	empty
+window	10	-3	-3	empty
+window	10	-3	-2	empty
+window	10	-3	-1	empty
+window	10	-3	0	empty
+window	10	-3	1	empty
+window	10	-3	2	empty
+window	10	-3	3	empty
+window	10	-3	5	empty
+window	10	-3	10	empty
+window	10	-3	100	empty
+window	10	-2	-	empty
+window	10	-2	-3	empty
+window	10	-2	-2	empty
+window	10	-2	-1	empty
+window	10	-2	0	empty
+window	10	-2	1	empty
+window	10	-2	2	empty
+window	10	-2	3	empty
+window	10	-2	5	empty
+window	10	-2	10	empty
+window	10	-2	100	empty
+window	10	-1	-	all
+window	10	-1	-3	empty
+window	10	-1	-2	empty
+window	10	-1	-1	all
+window	10	-1	0	empty
+window	10	-1	1	empty
+window	10	-1	2	empty
+window	10	-1	3	empty
+window	10	-1	5	empty
+window	10	-1	10	empty
+window	10	-1	100	empty
+window	10	0	-	empty
+window	10	0	-3	empty
+window	10	0	-2	empty
+window	10	0	-1	empty
+window	10	0	0	empty
+window	10	0	1	0|1
+window	10	0	2	0|2
+window	10	0	3	0|3
+window	10	0	5	0|5
+window	10	0	10	0|10
+window	10	0	100	0|10
+window	10	1	-	empty
+window	10	1	-3	empty
+window	10	1	-2	empty
+window	10	1	-1	empty
+window	10	1	0	empty
+window	10	1	1	1|1
+window	10	1	2	2|2
+window	10	1	3	3|3
+window	10	1	5	5|5
+window	10	1	10	empty
+window	10	1	100	empty
+window	10	2	-	empty
+window	10	2	-3	empty
+window	10	2	-2	empty
+window	10	2	-1	empty
+window	10	2	0	empty
+window	10	2	1	2|1
+window	10	2	2	4|2
+window	10	2	3	6|3
+window	10	2	5	empty
+window	10	2	10	empty
+window	10	2	100	empty
+window	10	3	-	empty
+window	10	3	-3	empty
+window	10	3	-2	empty
+window	10	3	-1	empty
+window	10	3	0	empty
+window	10	3	1	3|1
+window	10	3	2	6|2
+window	10	3	3	9|1
+window	10	3	5	empty
+window	10	3	10	empty
+window	10	3	100	empty
+window	10	5	-	empty
+window	10	5	-3	empty
+window	10	5	-2	empty
+window	10	5	-1	empty
+window	10	5	0	empty
+window	10	5	1	5|1
+window	10	5	2	empty
+window	10	5	3	empty
+window	10	5	5	empty
+window	10	5	10	empty
+window	10	5	100	empty
+window	10	10	-	empty
+window	10	10	-3	empty
+window	10	10	-2	empty
+window	10	10	-1	empty
+window	10	10	0	empty
+window	10	10	1	empty
+window	10	10	2	empty
+window	10	10	3	empty
+window	10	10	5	empty
+window	10	10	10	empty
+window	10	10	100	empty
+window	10	100	-	empty
+window	10	100	-3	empty
+window	10	100	-2	empty
+window	10	100	-1	empty
+window	10	100	0	empty
+window	10	100	1	empty
+window	10	100	2	empty
+window	10	100	3	empty
+window	10	100	5	empty
+window	10	100	10	empty
+window	10	100	100	empty
+window	11	null	null	all
+window	11	-	-	all
+window	11	-	-3	empty
+window	11	-	-2	empty
+window	11	-	-1	all
+window	11	-	0	empty
+window	11	-	1	empty
+window	11	-	2	empty
+window	11	-	3	empty
+window	11	-	5	empty
+window	11	-	10	empty
+window	11	-	100	empty
+window	11	-3	-	empty
+window	11	-3	-3	empty
+window	11	-3	-2	empty
+window	11	-3	-1	empty
+window	11	-3	0	empty
+window	11	-3	1	empty
+window	11	-3	2	empty
+window	11	-3	3	empty
+window	11	-3	5	empty
+window	11	-3	10	empty
+window	11	-3	100	empty
+window	11	-2	-	empty
+window	11	-2	-3	empty
+window	11	-2	-2	empty
+window	11	-2	-1	empty
+window	11	-2	0	empty
+window	11	-2	1	empty
+window	11	-2	2	empty
+window	11	-2	3	empty
+window	11	-2	5	empty
+window	11	-2	10	empty
+window	11	-2	100	empty
+window	11	-1	-	all
+window	11	-1	-3	empty
+window	11	-1	-2	empty
+window	11	-1	-1	all
+window	11	-1	0	empty
+window	11	-1	1	empty
+window	11	-1	2	empty
+window	11	-1	3	empty
+window	11	-1	5	empty
+window	11	-1	10	empty
+window	11	-1	100	empty
+window	11	0	-	empty
+window	11	0	-3	empty
+window	11	0	-2	empty
+window	11	0	-1	empty
+window	11	0	0	empty
+window	11	0	1	0|1
+window	11	0	2	0|2
+window	11	0	3	0|3
+window	11	0	5	0|5
+window	11	0	10	0|10
+window	11	0	100	0|11
+window	11	1	-	empty
+window	11	1	-3	empty
+window	11	1	-2	empty
+window	11	1	-1	empty
+window	11	1	0	empty
+window	11	1	1	1|1
+window	11	1	2	2|2
+window	11	1	3	3|3
+window	11	1	5	5|5
+window	11	1	10	10|1
+window	11	1	100	empty
+window	11	2	-	empty
+window	11	2	-3	empty
+window	11	2	-2	empty
+window	11	2	-1	empty
+window	11	2	0	empty
+window	11	2	1	2|1
+window	11	2	2	4|2
+window	11	2	3	6|3
+window	11	2	5	10|1
+window	11	2	10	empty
+window	11	2	100	empty
+window	11	3	-	empty
+window	11	3	-3	empty
+window	11	3	-2	empty
+window	11	3	-1	empty
+window	11	3	0	empty
+window	11	3	1	3|1
+window	11	3	2	6|2
+window	11	3	3	9|2
+window	11	3	5	empty
+window	11	3	10	empty
+window	11	3	100	empty
+window	11	5	-	empty
+window	11	5	-3	empty
+window	11	5	-2	empty
+window	11	5	-1	empty
+window	11	5	0	empty
+window	11	5	1	5|1
+window	11	5	2	10|1
+window	11	5	3	empty
+window	11	5	5	empty
+window	11	5	10	empty
+window	11	5	100	empty
+window	11	10	-	empty
+window	11	10	-3	empty
+window	11	10	-2	empty
+window	11	10	-1	empty
+window	11	10	0	empty
+window	11	10	1	10|1
+window	11	10	2	empty
+window	11	10	3	empty
+window	11	10	5	empty
+window	11	10	10	empty
+window	11	10	100	empty
+window	11	100	-	empty
+window	11	100	-3	empty
+window	11	100	-2	empty
+window	11	100	-1	empty
+window	11	100	0	empty
+window	11	100	1	empty
+window	11	100	2	empty
+window	11	100	3	empty
+window	11	100	5	empty
+window	11	100	10	empty
+window	11	100	100	empty
+plan	1	library	leaves	1	Long long long title number 0 for testing	Long long long title number 0 for testing
+plan	1	page/library/0-1	leaves	1	Long long long title number 0 for testing	Long long long title number 0 for testing
+plan	1	page/library/0-250	leaves	1	Long long long title number 0 for testing	Long long long title number 0 for testing
+plan	1	page/library/0-251	leaves	1	Long long long title number 0 for testing	Long long long title number 0 for testing
+plan	1	page/library/10-1001	empty
+plan	1	page/library/0-6	leaves	1	Long long long title number 0 for testing	Long long long title number 0 for testing
+plan	1	page/library/1-6	empty
+plan	1	page/library/11-21	empty
+plan	1	page/library/1-2	empty
+plan	1	page/library/0-62500	leaves	1	Long long long title number 0 for testing	Long long long title number 0 for testing
+plan	1	page/library/250-62750	empty
+plan	1	page/library/3-1000	empty
+plan	1	page/library/100-600	empty
+plan	2	library	leaves	2	Long long long title number 0 for testing	Song 1
+plan	2	page/library/0-2	leaves	2	Long long long title number 0 for testing	Song 1
+plan	2	page/library/0-250	leaves	2	Long long long title number 0 for testing	Song 1
+plan	2	page/library/0-251	leaves	2	Long long long title number 0 for testing	Song 1
+plan	2	page/library/10-1002	empty
+plan	2	page/library/1-7	leaves	1	Song 1	Song 1
+plan	2	page/library/2-7	empty
+plan	2	page/library/12-22	empty
+plan	2	page/library/1-2	leaves	1	Song 1	Song 1
+plan	2	page/library/0-62500	leaves	2	Long long long title number 0 for testing	Song 1
+plan	2	page/library/250-62750	empty
+plan	2	page/library/3-1000	empty
+plan	2	page/library/100-600	empty
+plan	249	library	leaves	249	Long long long title number 0 for testing	Song 248
+plan	249	page/library/0-249	leaves	249	Long long long title number 0 for testing	Song 248
+plan	249	page/library/0-250	leaves	249	Long long long title number 0 for testing	Song 248
+plan	249	page/library/0-251	leaves	249	Long long long title number 0 for testing	Song 248
+plan	249	page/library/10-1249	leaves	239	Song 10	Song 248
+plan	249	page/library/248-254	leaves	1	Song 248	Song 248
+plan	249	page/library/249-254	empty
+plan	249	page/library/259-269	empty
+plan	249	page/library/1-2	leaves	1	Song 1	Song 1
+plan	249	page/library/0-62500	leaves	249	Long long long title number 0 for testing	Song 248
+plan	249	page/library/250-62750	empty
+plan	249	page/library/3-1000	leaves	246	Song 3	Song 248
+plan	249	page/library/100-600	leaves	149	Song 100	Song 248
+plan	250	library	leaves	250	Long long long title number 0 for testing	Song 249
+plan	250	page/library/0-250	leaves	250	Long long long title number 0 for testing	Song 249
+plan	250	page/library/0-250	leaves	250	Long long long title number 0 for testing	Song 249
+plan	250	page/library/0-251	leaves	250	Long long long title number 0 for testing	Song 249
+plan	250	page/library/10-1250	leaves	240	Song 10	Song 249
+plan	250	page/library/249-255	leaves	1	Song 249	Song 249
+plan	250	page/library/250-255	empty
+plan	250	page/library/260-270	empty
+plan	250	page/library/1-2	leaves	1	Song 1	Song 1
+plan	250	page/library/0-62500	leaves	250	Long long long title number 0 for testing	Song 249
+plan	250	page/library/250-62750	empty
+plan	250	page/library/3-1000	leaves	247	Song 3	Song 249
+plan	250	page/library/100-600	leaves	150	Song 100	Song 249
+plan	251	library	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	251	page/library/0-251	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	251	page/library/0-250	leaves	250	Long long long title number 0 for testing	Song 249
+plan	251	page/library/0-251	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	251	page/library/10-1251	leaves	241	Song 10	Song 250
+plan	251	page/library/250-256	leaves	1	Song 250	Song 250
+plan	251	page/library/251-256	empty
+plan	251	page/library/261-271	empty
+plan	251	page/library/1-2	leaves	1	Song 1	Song 1
+plan	251	page/library/0-62500	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	251	page/library/250-62750	leaves	1	Song 250	Song 250
+plan	251	page/library/3-1000	leaves	248	Song 3	Song 250
+plan	251	page/library/100-600	leaves	151	Song 100	Song 250
+plan	500	library	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-500|251 – 500|Song 250 … Song 499	c60ef1b812829d43fb9e0fc1483cc51d16958ba6149c8b7bd21df63738fe8088
+plan	500	page/library/0-500	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-500|251 – 500|Song 250 … Song 499	c60ef1b812829d43fb9e0fc1483cc51d16958ba6149c8b7bd21df63738fe8088
+plan	500	page/library/0-250	leaves	250	Long long long title number 0 for testing	Song 249
+plan	500	page/library/0-251	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	500	page/library/10-1500	pages	2	page/library/10-260|11 – 260|Song 10 … Song 259	page/library/260-500|261 – 500|Long long long title nu… … Song 499	8806d0096512c9cc8e444ed04432318e3a4a04edb17c7d9f1c6f4710e3a9f8f8
+plan	500	page/library/499-505	leaves	1	Song 499	Song 499
+plan	500	page/library/500-505	empty
+plan	500	page/library/510-520	empty
+plan	500	page/library/1-2	leaves	1	Song 1	Song 1
+plan	500	page/library/0-62500	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-500|251 – 500|Song 250 … Song 499	c60ef1b812829d43fb9e0fc1483cc51d16958ba6149c8b7bd21df63738fe8088
+plan	500	page/library/250-62750	leaves	250	Song 250	Song 499
+plan	500	page/library/3-1000	pages	2	page/library/3-253|4 – 253|Song 3 … Song 252	page/library/253-500|254 – 500|Song 253 … Song 499	9b9b0c79b00b00aeb5cebed3634d2e4dfbaf5bc7beb095c7ebbe94ee29a599c1
+plan	500	page/library/100-600	pages	2	page/library/100-350|101 – 350|Song 100 … Song 349	page/library/350-500|351 – 500|Song 350 … Song 499	f03d9a861279a6dcd8b952c506f11e165f94c599949528d2c8b5260ff01b543d
+plan	501	library	pages	3	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/500-501|501 – 501|Song 500 … Song 500	51dd976ec161eb9b0e7770d4720cad2fec0aa7a6ae0fa24e1fcc2962529a8a06
+plan	501	page/library/0-501	pages	3	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/500-501|501 – 501|Song 500 … Song 500	51dd976ec161eb9b0e7770d4720cad2fec0aa7a6ae0fa24e1fcc2962529a8a06
+plan	501	page/library/0-250	leaves	250	Long long long title number 0 for testing	Song 249
+plan	501	page/library/0-251	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	501	page/library/10-1501	pages	2	page/library/10-260|11 – 260|Song 10 … Song 259	page/library/260-501|261 – 501|Long long long title nu… … Song 500	bb6437ea72b9f32acd290fa03d9f013b010ef85466168c4bc18a8fba14b8c160
+plan	501	page/library/500-506	leaves	1	Song 500	Song 500
+plan	501	page/library/501-506	empty
+plan	501	page/library/511-521	empty
+plan	501	page/library/1-2	leaves	1	Song 1	Song 1
+plan	501	page/library/0-62500	pages	3	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/500-501|501 – 501|Song 500 … Song 500	51dd976ec161eb9b0e7770d4720cad2fec0aa7a6ae0fa24e1fcc2962529a8a06
+plan	501	page/library/250-62750	pages	2	page/library/250-500|251 – 500|Song 250 … Song 499	page/library/500-501|501 – 501|Song 500 … Song 500	5d97333114c08e3c659c9cacf916426aae39c24f8d09e41419c97e69a8ed2b3e
+plan	501	page/library/3-1000	pages	2	page/library/3-253|4 – 253|Song 3 … Song 252	page/library/253-501|254 – 501|Song 253 … Song 500	3aeb49ad0046a44e54af414849dc3121a4c6c20a93f6af0f718d7f7bfc382b4f
+plan	501	page/library/100-600	pages	2	page/library/100-350|101 – 350|Song 100 … Song 349	page/library/350-501|351 – 501|Song 350 … Song 500	7935a85b5c0336da27aa468dd60bc43f044ca0c812eb2b66ab9078cfe54bcbd3
+plan	1000	library	pages	4	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/750-1000|751 – 1000|Song 750 … Song 999	07735782405442540bd91e0b0725f6d6a8e6ce8dc0ba8a47ace152b01762c694
+plan	1000	page/library/0-1000	pages	4	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/750-1000|751 – 1000|Song 750 … Song 999	07735782405442540bd91e0b0725f6d6a8e6ce8dc0ba8a47ace152b01762c694
+plan	1000	page/library/0-250	leaves	250	Long long long title number 0 for testing	Song 249
+plan	1000	page/library/0-251	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	1000	page/library/10-2000	pages	4	page/library/10-260|11 – 260|Song 10 … Song 259	page/library/760-1000|761 – 1000|Song 760 … Song 999	310afceb3e88326ef469d5ca11db7eea89c49f1ddc4fc4e00fda2e62df9b1731
+plan	1000	page/library/999-1005	leaves	1	Song 999	Song 999
+plan	1000	page/library/1000-1005	empty
+plan	1000	page/library/1010-1020	empty
+plan	1000	page/library/1-2	leaves	1	Song 1	Song 1
+plan	1000	page/library/0-62500	pages	4	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/750-1000|751 – 1000|Song 750 … Song 999	07735782405442540bd91e0b0725f6d6a8e6ce8dc0ba8a47ace152b01762c694
+plan	1000	page/library/250-62750	pages	3	page/library/250-500|251 – 500|Song 250 … Song 499	page/library/750-1000|751 – 1000|Song 750 … Song 999	66e3c616c33961ee3ae55d13f77d5fe753d9d3c5312d1163c2f934773907738b
+plan	1000	page/library/3-1000	pages	4	page/library/3-253|4 – 253|Song 3 … Song 252	page/library/753-1000|754 – 1000|Song 753 … Song 999	7a1df2e2e22a702783eceb9f20e4c4786c649f130abbcc5ca623d1665367363b
+plan	1000	page/library/100-600	pages	2	page/library/100-350|101 – 350|Song 100 … Song 349	page/library/350-600|351 – 600|Song 350 … Song 599	9095e783172c5fceeacb1065771a95dc9bb1aeaf7bc77636b727047c8cfc03f5
+plan	62500	library	pages	250	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/62250-62500|62251 – 62500|Song 62250 … Song 62499	12250ea38ac508378d0012c2405f4063cda67549152836abc865bc5c31a4e77b
+plan	62500	page/library/0-62500	pages	250	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/62250-62500|62251 – 62500|Song 62250 … Song 62499	12250ea38ac508378d0012c2405f4063cda67549152836abc865bc5c31a4e77b
+plan	62500	page/library/0-250	leaves	250	Long long long title number 0 for testing	Song 249
+plan	62500	page/library/0-251	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	62500	page/library/10-63500	pages	250	page/library/10-260|11 – 260|Song 10 … Song 259	page/library/62260-62500|62261 – 62500|Song 62260 … Song 62499	2c541dbc2b860fecf3b7a08e012ca36b32e2702b5b83c82ecabbe0a6f4a0c060
+plan	62500	page/library/62499-62505	leaves	1	Song 62499	Song 62499
+plan	62500	page/library/62500-62505	empty
+plan	62500	page/library/62510-62520	empty
+plan	62500	page/library/1-2	leaves	1	Song 1	Song 1
+plan	62500	page/library/0-62500	pages	250	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/62250-62500|62251 – 62500|Song 62250 … Song 62499	12250ea38ac508378d0012c2405f4063cda67549152836abc865bc5c31a4e77b
+plan	62500	page/library/250-62750	pages	249	page/library/250-500|251 – 500|Song 250 … Song 499	page/library/62250-62500|62251 – 62500|Song 62250 … Song 62499	e067a18629c2a7ebfa7fc1218c868b069254fa9aa57c6d921cf0a5c5ef07cbb1
+plan	62500	page/library/3-1000	pages	4	page/library/3-253|4 – 253|Song 3 … Song 252	page/library/753-1000|754 – 1000|Song 753 … Song 999	7a1df2e2e22a702783eceb9f20e4c4786c649f130abbcc5ca623d1665367363b
+plan	62500	page/library/100-600	pages	2	page/library/100-350|101 – 350|Song 100 … Song 349	page/library/350-600|351 – 600|Song 350 … Song 599	9095e783172c5fceeacb1065771a95dc9bb1aeaf7bc77636b727047c8cfc03f5
+plan	62501	library	pages	2	page/library/0-62500|1 – 62500|Long long long title nu… … Song 62499	page/library/62500-62501|62501 – 62501|Song 62500 … Song 62500	b72ba1c77bb8a3b2fb51f8d5aa6dbb046c87ea94031aaf98e26373bc4afb6d6c
+plan	62501	page/library/0-62501	pages	2	page/library/0-62500|1 – 62500|Long long long title nu… … Song 62499	page/library/62500-62501|62501 – 62501|Song 62500 … Song 62500	b72ba1c77bb8a3b2fb51f8d5aa6dbb046c87ea94031aaf98e26373bc4afb6d6c
+plan	62501	page/library/0-250	leaves	250	Long long long title number 0 for testing	Song 249
+plan	62501	page/library/0-251	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	62501	page/library/10-63501	pages	250	page/library/10-260|11 – 260|Song 10 … Song 259	page/library/62260-62501|62261 – 62501|Song 62260 … Song 62500	c4ad8491c6b147e0efd7797884e7bb5aefa069a42ce9478be7c81a8f42de5f1c
+plan	62501	page/library/62500-62506	leaves	1	Song 62500	Song 62500
+plan	62501	page/library/62501-62506	empty
+plan	62501	page/library/62511-62521	empty
+plan	62501	page/library/1-2	leaves	1	Song 1	Song 1
+plan	62501	page/library/0-62500	pages	250	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/62250-62500|62251 – 62500|Song 62250 … Song 62499	12250ea38ac508378d0012c2405f4063cda67549152836abc865bc5c31a4e77b
+plan	62501	page/library/250-62750	pages	250	page/library/250-500|251 – 500|Song 250 … Song 499	page/library/62500-62501|62501 – 62501|Song 62500 … Song 62500	56187fbf8d9b9b3f9dbb0680b9ecef40b08dc3eb96abe336bd9273cd505cbf07
+plan	62501	page/library/3-1000	pages	4	page/library/3-253|4 – 253|Song 3 … Song 252	page/library/753-1000|754 – 1000|Song 753 … Song 999	7a1df2e2e22a702783eceb9f20e4c4786c649f130abbcc5ca623d1665367363b
+plan	62501	page/library/100-600	pages	2	page/library/100-350|101 – 350|Song 100 … Song 349	page/library/350-600|351 – 600|Song 350 … Song 599	9095e783172c5fceeacb1065771a95dc9bb1aeaf7bc77636b727047c8cfc03f5
+plan	70000	library	pages	2	page/library/0-62500|1 – 62500|Long long long title nu… … Song 62499	page/library/62500-70000|62501 – 70000|Song 62500 … Song 69999	4108bcf96fd507489c0a52c5a1e2f8be3b753a66adf3d8f22c80e6ebd5fcbd0a
+plan	70000	page/library/0-70000	pages	2	page/library/0-62500|1 – 62500|Long long long title nu… … Song 62499	page/library/62500-70000|62501 – 70000|Song 62500 … Song 69999	4108bcf96fd507489c0a52c5a1e2f8be3b753a66adf3d8f22c80e6ebd5fcbd0a
+plan	70000	page/library/0-250	leaves	250	Long long long title number 0 for testing	Song 249
+plan	70000	page/library/0-251	pages	2	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/250-251|251 – 251|Song 250 … Song 250	182ea4607f21ecf32b0af0c3a433a30e70142d5efe74458b9c6bb2c97018968d
+plan	70000	page/library/10-71000	pages	2	page/library/10-62510|11 – 62510|Song 10 … é62509é	page/library/62510-70000|62511 – 70000|Song 62510 … Song 69999	6ba9b023f4bddcaee7c75c4598e8d59ae08fb2a520aabf6f1af6918dfc23d5f2
+plan	70000	page/library/69999-70005	leaves	1	Song 69999	Song 69999
+plan	70000	page/library/70000-70005	empty
+plan	70000	page/library/70010-70020	empty
+plan	70000	page/library/1-2	leaves	1	Song 1	Song 1
+plan	70000	page/library/0-62500	pages	250	page/library/0-250|1 – 250|Long long long title nu… … Song 249	page/library/62250-62500|62251 – 62500|Song 62250 … Song 62499	12250ea38ac508378d0012c2405f4063cda67549152836abc865bc5c31a4e77b
+plan	70000	page/library/250-62750	pages	250	page/library/250-500|251 – 500|Song 250 … Song 499	page/library/62500-62750|62501 – 62750|Song 62500 … Song 62749	71ce0e7635bcf505f476a0d715b934831a1ac94fda1b3626d7ca900f207abf19
+plan	70000	page/library/3-1000	pages	4	page/library/3-253|4 – 253|Song 3 … Song 252	page/library/753-1000|754 – 1000|Song 753 … Song 999	7a1df2e2e22a702783eceb9f20e4c4786c649f130abbcc5ca623d1665367363b
+plan	70000	page/library/100-600	pages	2	page/library/100-350|101 – 350|Song 100 … Song 349	page/library/350-600|351 – 600|Song 350 … Song 599	9095e783172c5fceeacb1065771a95dc9bb1aeaf7bc77636b727047c8cfc03f5
+label	x	x
+label	abcdefghijklmnopqrstuvwx	abcdefghijklmnopqrstuvwx
+label	abcdefghijklmnopqrstuvwxy	abcdefghijklmnopqrstuvw…
+label	abcdefghijklmnopqrstuv xyz	abcdefghijklmnopqrstuv…
+label	abcdefghijklmnopqrstu  xyz	abcdefghijklmnopqrstu…
+label	abcdefghijklmnopqrstu  xyz	abcdefghijklmnopqrstu…
+label	abcdefghijklmnopqrstu  xyz	abcdefghijklmnopqrstu…
+label	abcdefghijklmnopqrstuv　xyz	abcdefghijklmnopqrstuv…
+label	abcdefghijklmnopqrstuv​xyz	abcdefghijklmnopqrstuv​…
+label	abcdefghijklmnopqrstu xyz	abcdefghijklmnopqrstu…
+label	abcdefghijklmnopqrstuv   	abcdefghijklmnopqrstuv…
+label	                          	…
+label	éééééééééééééééééééééééééééééé	ééééééééééééééééééééééé…
+label	éééééééééééééééééééééééé	éééééééééééééééééééééééé
+label	ééééééééééééééééééééééééé	ééééééééééééééééééééééé…
+label	日本語のタイトル日本語のタイトル日本語のタイトル日本語のタイトル	日本語のタイトル日本語のタイトル日本語のタイト…
+label	ab🎵cdefghijklmnopqrstuvwxyz long	ab🎵cdefghijklmnopqrstu…
+label	🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵	🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵
+label	a🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵	a🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵…

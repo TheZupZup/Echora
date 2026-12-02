@@ -51,6 +51,7 @@ jobs:
           - cue_sheet
           - download_records
           - playback_session
+          - media_browser
           - jellyfin_response
           - lyrics
           - offline_file_names

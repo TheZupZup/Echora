@@ -19,6 +19,7 @@ import 'api/http.dart';
 import 'api/jellyfin.dart';
 import 'api/lyrics.dart';
 import 'api/media.dart';
+import 'api/media_browser.dart';
 import 'api/mpris.dart';
 import 'api/offline_files.dart';
 import 'api/playlists.dart';
@@ -344,6 +345,10 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinVersion dco_decode_box_autoadd_jellyfin_version(dynamic raw);
 
   @protected
+  MediaBrowsePageData dco_decode_box_autoadd_media_browse_page_data(
+      dynamic raw);
+
+  @protected
   MprisState dco_decode_box_autoadd_mpris_state(dynamic raw);
 
   @protected
@@ -568,6 +573,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<LyricsLine> dco_decode_list_lyrics_line(dynamic raw);
 
   @protected
+  List<MediaSpanData> dco_decode_list_media_span_data(dynamic raw);
+
+  @protected
   List<NotificationRoute> dco_decode_list_notification_route(dynamic raw);
 
   @protected
@@ -678,6 +686,30 @@ abstract class LinthraBridgeApiImplPlatform
   LyricsLine dco_decode_lyrics_line(dynamic raw);
 
   @protected
+  MediaBrowsePageData dco_decode_media_browse_page_data(dynamic raw);
+
+  @protected
+  MediaLeafData dco_decode_media_leaf_data(dynamic raw);
+
+  @protected
+  MediaListedTrackData dco_decode_media_listed_track_data(dynamic raw);
+
+  @protected
+  MediaPageRowData dco_decode_media_page_row_data(dynamic raw);
+
+  @protected
+  MediaPlanData dco_decode_media_plan_data(dynamic raw);
+
+  @protected
+  MediaQueueRowData dco_decode_media_queue_row_data(dynamic raw);
+
+  @protected
+  MediaSpanData dco_decode_media_span_data(dynamic raw);
+
+  @protected
+  MediaWindowData dco_decode_media_window_data(dynamic raw);
+
+  @protected
   MprisCall dco_decode_mpris_call(dynamic raw);
 
   @protected
@@ -770,6 +802,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion? dco_decode_opt_box_autoadd_jellyfin_version(dynamic raw);
+
+  @protected
+  MediaBrowsePageData? dco_decode_opt_box_autoadd_media_browse_page_data(
+      dynamic raw);
 
   @protected
   MprisTrack? dco_decode_opt_box_autoadd_mpris_track(dynamic raw);
@@ -1308,6 +1344,10 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  MediaBrowsePageData sse_decode_box_autoadd_media_browse_page_data(
+      SseDeserializer deserializer);
+
+  @protected
   MprisState sse_decode_box_autoadd_mpris_state(SseDeserializer deserializer);
 
   @protected
@@ -1553,6 +1593,10 @@ abstract class LinthraBridgeApiImplPlatform
   List<LyricsLine> sse_decode_list_lyrics_line(SseDeserializer deserializer);
 
   @protected
+  List<MediaSpanData> sse_decode_list_media_span_data(
+      SseDeserializer deserializer);
+
+  @protected
   List<NotificationRoute> sse_decode_list_notification_route(
       SseDeserializer deserializer);
 
@@ -1682,6 +1726,33 @@ abstract class LinthraBridgeApiImplPlatform
   LyricsLine sse_decode_lyrics_line(SseDeserializer deserializer);
 
   @protected
+  MediaBrowsePageData sse_decode_media_browse_page_data(
+      SseDeserializer deserializer);
+
+  @protected
+  MediaLeafData sse_decode_media_leaf_data(SseDeserializer deserializer);
+
+  @protected
+  MediaListedTrackData sse_decode_media_listed_track_data(
+      SseDeserializer deserializer);
+
+  @protected
+  MediaPageRowData sse_decode_media_page_row_data(SseDeserializer deserializer);
+
+  @protected
+  MediaPlanData sse_decode_media_plan_data(SseDeserializer deserializer);
+
+  @protected
+  MediaQueueRowData sse_decode_media_queue_row_data(
+      SseDeserializer deserializer);
+
+  @protected
+  MediaSpanData sse_decode_media_span_data(SseDeserializer deserializer);
+
+  @protected
+  MediaWindowData sse_decode_media_window_data(SseDeserializer deserializer);
+
+  @protected
   MprisCall sse_decode_mpris_call(SseDeserializer deserializer);
 
   @protected
@@ -1785,6 +1856,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion? sse_decode_opt_box_autoadd_jellyfin_version(
+      SseDeserializer deserializer);
+
+  @protected
+  MediaBrowsePageData? sse_decode_opt_box_autoadd_media_browse_page_data(
       SseDeserializer deserializer);
 
   @protected
@@ -2361,6 +2436,10 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinVersion self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_media_browse_page_data(
+      MediaBrowsePageData self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_mpris_state(
       MprisState self, SseSerializer serializer);
 
@@ -2628,6 +2707,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<LyricsLine> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_media_span_data(
+      List<MediaSpanData> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_notification_route(
       List<NotificationRoute> self, SseSerializer serializer);
 
@@ -2763,6 +2846,35 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_lyrics_line(LyricsLine self, SseSerializer serializer);
 
   @protected
+  void sse_encode_media_browse_page_data(
+      MediaBrowsePageData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_media_leaf_data(MediaLeafData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_media_listed_track_data(
+      MediaListedTrackData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_media_page_row_data(
+      MediaPageRowData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_media_plan_data(MediaPlanData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_media_queue_row_data(
+      MediaQueueRowData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_media_span_data(MediaSpanData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_media_window_data(
+      MediaWindowData self, SseSerializer serializer);
+
+  @protected
   void sse_encode_mpris_call(MprisCall self, SseSerializer serializer);
 
   @protected
@@ -2875,6 +2987,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_jellyfin_version(
       JellyfinVersion? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_media_browse_page_data(
+      MediaBrowsePageData? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_mpris_track(
