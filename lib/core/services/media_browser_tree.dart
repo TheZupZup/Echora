@@ -1,5 +1,8 @@
+import 'dart:typed_data';
+
 import 'package:flutter/foundation.dart';
 
+import '../../core/native/api/media_browser.dart' as rust;
 import '../../core/native/native_hash.dart';
 import '../catalog/library_grouping.dart';
 import '../models/album.dart';
@@ -155,20 +158,14 @@ abstract final class MediaId {
   /// throwing, so a stale or crafted browse request is a safe dead-stop.
   static BrowsePage? browsePageOf(String id) {
     if (!isBrowsePage(id)) return null;
-    final String rest = id.substring(_pagePrefix.length);
-    final int slash = rest.lastIndexOf('/');
-    if (slash <= 0) return null;
-    final String sectionId = rest.substring(0, slash);
-    // A page of a page is never generated (sub-pages keep the original section
-    // id), so treat one as malformed rather than recursing into it.
-    if (sectionId.startsWith(_pagePrefix)) return null;
-    final String window = rest.substring(slash + 1);
-    final int dash = window.indexOf('-');
-    if (dash <= 0) return null;
-    final int? start = int.tryParse(window.substring(0, dash));
-    final int? end = int.tryParse(window.substring(dash + 1));
-    if (start == null || end == null || start < 0 || end <= start) return null;
-    return BrowsePage(sectionId: sectionId, start: start, end: end);
+    final rust.MediaBrowsePageData? page =
+        rust.mediaIdBrowsePage(id: _units(id));
+    if (page == null) return null;
+    return BrowsePage(
+      sectionId: String.fromCharCodes(page.section),
+      start: page.start,
+      end: page.end,
+    );
   }
 
   static bool isLibraryTrack(String id) => id.startsWith(_libraryPrefix);
@@ -202,39 +199,33 @@ abstract final class MediaId {
   /// The container id encoded in a track leaf `<prefix>/<id>/<index>`. Parsed
   /// from the right so an id that somehow contains a `/` (it shouldn't) is still
   /// handled safely.
-  static String albumTrackAlbumId(String id) => _containerId(id, _albumPrefix);
+  static String albumTrackAlbumId(String id) => _leaf(_leafAlbum, id).container;
   static String artistTrackArtistId(String id) =>
-      _containerId(id, _artistPrefix);
+      _leaf(_leafArtist, id).container;
   static String playlistTrackPlaylistId(String id) =>
-      _containerId(id, _playlistPrefix);
+      _leaf(_leafPlaylist, id).container;
 
   /// The position encoded in a track leaf, or -1 when it isn't a valid number.
-  static int albumTrackIndex(String id) => _leafIndex(id, _albumPrefix);
-  static int artistTrackIndex(String id) => _leafIndex(id, _artistPrefix);
-  static int playlistTrackIndex(String id) => _leafIndex(id, _playlistPrefix);
+  static int albumTrackIndex(String id) => _leaf(_leafAlbum, id).index;
+  static int artistTrackIndex(String id) => _leaf(_leafArtist, id).index;
+  static int playlistTrackIndex(String id) => _leaf(_leafPlaylist, id).index;
 
   /// The queue position encoded in [id], or -1 when it isn't a valid number.
-  static int queueIndex(String id) {
-    final String rest = id.substring(_queuePrefix.length);
-    final int slash = rest.indexOf('/');
-    return int.tryParse(slash < 0 ? rest : rest.substring(0, slash)) ?? -1;
-  }
+  static int queueIndex(String id) =>
+      rust.mediaIdQueueRow(id: _units(id)).index;
 
   /// The hash of the track a Queue row was listed for, or null for a bare
   /// `queue/<index>`.
   static String? queueTrackHash(String id) {
-    final String rest = id.substring(_queuePrefix.length);
-    final int slash = rest.indexOf('/');
-    return slash < 0 ? null : rest.substring(slash + 1);
+    final Uint16List? hash = rust.mediaIdQueueRow(id: _units(id)).trackHash;
+    return hash == null ? null : String.fromCharCodes(hash);
   }
 
   /// The favourites position encoded in [id], or -1 when it isn't a number.
-  static int favoriteIndex(String id) =>
-      int.tryParse(id.substring(_favoritePrefix.length)) ?? -1;
+  static int favoriteIndex(String id) => _leaf(_leafFavorite, id).index;
 
   /// The downloads position encoded in [id], or -1 when it isn't a number.
-  static int offlineIndex(String id) =>
-      int.tryParse(id.substring(_offlinePrefix.length)) ?? -1;
+  static int offlineIndex(String id) => _leaf(_leafOffline, id).index;
 
   /// The id a playable row is published under: [id], and for a row that names
   /// its track by position (an album, artist, playlist, favourite or offline
@@ -254,14 +245,13 @@ abstract final class MediaId {
   /// hash of the track it listed, or [id] itself with no hash when it carries
   /// none (see [listing]).
   static ({String id, String? trackHash}) listedTrackOf(String id) {
-    final int separator = id.lastIndexOf(_listedTrackSeparator);
-    if (separator < 0) return (id: id, trackHash: null);
-    final String plain = id.substring(0, separator);
-    final String hash = id.substring(separator + 1);
-    if (!_namesTrackByPosition(plain) || !_trackHashShape.hasMatch(hash)) {
-      return (id: id, trackHash: null);
-    }
-    return (id: plain, trackHash: hash);
+    final rust.MediaListedTrackData row =
+        rust.mediaIdListedTrack(id: _units(id));
+    final Uint16List? hash = row.trackHash;
+    return (
+      id: String.fromCharCodes(row.id),
+      trackHash: hash == null ? null : String.fromCharCodes(hash),
+    );
   }
 
   static bool _namesTrackByPosition(String id) =>
@@ -273,27 +263,30 @@ abstract final class MediaId {
 
   static const String _listedTrackSeparator = '@';
 
-  /// What [libraryTrackHash] produces: SHA-256 as lower-case hex.
-  static final RegExp _trackHashShape = RegExp(r'^[0-9a-f]{64}$');
-
   static bool _isContainer(String id, String prefix) =>
       id.startsWith(prefix) && !id.substring(prefix.length).contains('/');
 
   static bool _isLeaf(String id, String prefix) =>
       id.startsWith(prefix) && id.substring(prefix.length).contains('/');
 
-  static String _containerId(String id, String prefix) {
-    final String rest = id.substring(prefix.length);
-    final int slash = rest.lastIndexOf('/');
-    return slash < 0 ? rest : rest.substring(0, slash);
+  /// The kinds [rust.mediaIdLeaf] reads.
+  static const int _leafAlbum = 0;
+  static const int _leafArtist = 1;
+  static const int _leafPlaylist = 2;
+  static const int _leafFavorite = 3;
+  static const int _leafOffline = 4;
+
+  static ({String container, int index}) _leaf(int kind, String id) {
+    final rust.MediaLeafData leaf =
+        rust.mediaIdLeaf(kind: kind, id: _units(id));
+    return (
+      container: String.fromCharCodes(leaf.container),
+      index: leaf.index,
+    );
   }
 
-  static int _leafIndex(String id, String prefix) {
-    final String rest = id.substring(prefix.length);
-    final int slash = rest.lastIndexOf('/');
-    if (slash < 0) return -1;
-    return int.tryParse(rest.substring(slash + 1)) ?? -1;
-  }
+  /// [text] as the UTF-16 units the Rust core reads ids as.
+  static Uint16List _units(String text) => Uint16List.fromList(text.codeUnits);
 }
 
 /// Android's `MediaBrowserCompat` browse options — the page window a media
@@ -327,17 +320,19 @@ abstract final class MediaBrowseOptions {
   /// paging can never change what a client sees.
   static List<T> applyPage<T>(List<T> children, Map<String, dynamic>? options) {
     if (options == null) return children;
-    final int page = _intOf(options[extraPage]);
-    final int pageSize = _intOf(options[extraPageSize]);
-    if (page == -1 && pageSize == -1) return children;
-    final int fromIndex = pageSize * page;
-    if (page < 0 || pageSize < 1 || fromIndex >= children.length) {
-      return <T>[];
+    final rust.MediaWindowData window = rust.mediaBrowseWindow(
+      len: children.length,
+      page: _intOf(options[extraPage]),
+      pageSize: _intOf(options[extraPageSize]),
+    );
+    switch (window.kind) {
+      case 0:
+        return children;
+      case 2:
+        return children.sublist(window.from, window.to);
+      default:
+        return <T>[];
     }
-    final int toIndex = fromIndex + pageSize > children.length
-        ? children.length
-        : fromIndex + pageSize;
-    return children.sublist(fromIndex, toIndex);
   }
 
   /// A bundle value as an int, or -1 ("absent") when it isn't one. The platform
@@ -572,44 +567,51 @@ class MediaBrowserTree {
     int windowStart,
     int windowEnd,
   ) {
-    final int start = windowStart < 0 ? 0 : windowStart;
-    final int end = windowEnd > section.length ? section.length : windowEnd;
-    if (end <= start) return const <MediaNode>[];
-
-    final int span = end - start;
-    if (span <= browsePageSize) {
-      return <MediaNode>[
-        for (int i = start; i < end; i++) section.nodeAt(i),
-      ];
+    final rust.MediaPlanData plan = rust.mediaBrowsePlan(
+      len: section.length,
+      windowStart: windowStart,
+      windowEnd: windowEnd,
+    );
+    switch (plan.kind) {
+      case 1:
+        return <MediaNode>[
+          for (int i = plan.from; i < plan.to; i++) section.nodeAt(i),
+        ];
+      case 2:
+        final Uint16List sectionUnits = MediaId._units(sectionId);
+        return <MediaNode>[
+          for (final rust.MediaSpanData span in plan.pages)
+            _pageNode(section, sectionUnits, span.from, span.to),
+        ];
+      default:
+        return const <MediaNode>[];
     }
-
-    int step = browsePageSize;
-    while (span > step * browsePageSize) {
-      step *= browsePageSize;
-    }
-    final List<MediaNode> pages = <MediaNode>[];
-    for (int from = start; from < end; from += step) {
-      final int to = from + step > end ? end : from + step;
-      pages.add(MediaNode(
-        // Browsable, never playable: the `page/` namespace resolves to nothing
-        // in [resolve], so selecting a page row can't start playback.
-        id: MediaId.browsePage(sectionId, from, to),
-        title: '${from + 1} – $to',
-        subtitle: '${_pageLabel(section.nodeAt(from))} … '
-            '${_pageLabel(section.nodeAt(to - 1))}',
-      ));
-    }
-    return pages;
   }
 
-  /// A page row's endpoint hint: the child's title, shortened so a long track
-  /// name can't push the row's subtitle out of the car's single line. Titles
-  /// only — never a uri or a path.
-  static String _pageLabel(MediaNode node) {
-    const int maxLength = 24;
-    final String title = node.title;
-    if (title.length <= maxLength) return title;
-    return '${title.substring(0, maxLength - 1).trimRight()}…';
+  /// A page container row for the children `[from, to)` of [section]. Browsable,
+  /// never playable: the `page/` namespace resolves to nothing in [resolve], so
+  /// selecting a page row can't start playback.
+  ///
+  /// The row's hint is the titles of its first and last child, shortened. Titles
+  /// only, never a uri or a path.
+  static MediaNode _pageNode(
+    _Section section,
+    Uint16List sectionUnits,
+    int from,
+    int to,
+  ) {
+    final rust.MediaPageRowData row = rust.mediaBrowsePageRow(
+      section: sectionUnits,
+      from: from,
+      to: to,
+      first: MediaId._units(section.nodeAt(from).title),
+      last: MediaId._units(section.nodeAt(to - 1).title),
+    );
+    return MediaNode(
+      id: String.fromCharCodes(row.id),
+      title: String.fromCharCodes(row.title),
+      subtitle: String.fromCharCodes(row.subtitle),
+    );
   }
 
   /// Resolves a selected leaf [publishedId] to what should play, or null when

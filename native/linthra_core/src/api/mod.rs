@@ -12,6 +12,7 @@ pub mod http;
 pub mod jellyfin;
 pub mod lyrics;
 pub mod media;
+pub mod media_browser;
 pub mod mpris;
 pub mod offline_files;
 pub mod playlists;

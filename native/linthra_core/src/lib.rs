@@ -44,6 +44,9 @@ pub mod lyrics;
 #[cfg(test)]
 mod lyrics_cases_test;
 pub mod media;
+pub mod media_browser;
+#[cfg(test)]
+mod media_browser_cases_test;
 pub mod mpris;
 mod normalize;
 pub mod offline_files;
