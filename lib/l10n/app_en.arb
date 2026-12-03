@@ -7168,5 +7168,19 @@
         "description": "Total time"
       }
     }
+  },
+  "playlistsCreate": "Create",
+  "@playlistsCreate": {
+    "description": "[playlists] Dialog button: create the playlist"
+  },
+  "playlistsOtherRemovals": "{count, plural, =1{the other removal} other{the other {count} removals}}",
+  "@playlistsOtherRemovals": {
+    "description": "[playlists] Noun phrase for the unsaved-change notice (other removals)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "description": "Number of earlier removals"
+      }
+    }
   }
 }

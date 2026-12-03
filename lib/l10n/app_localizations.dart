@@ -8709,6 +8709,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{value} of {total}'**
   String playerValueOfTotal(Object value, Object total);
+
+  /// [playlists] Dialog button: create the playlist
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get playlistsCreate;
+
+  /// [playlists] Noun phrase for the unsaved-change notice (other removals)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{the other removal} other{the other {count} removals}}'**
+  String playlistsOtherRemovals(num count);
 }
 
 class _AppLocalizationsDelegate

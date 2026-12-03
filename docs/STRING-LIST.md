@@ -1441,3 +1441,5 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `playerUnknown` | Unknown | player: playback_progress_bar.dart, wavy_seek_bar.dart | translated |
 | `playerAutoSkipCountdown` | {seconds, plural, =1{Skipping to the next song in 1 second.} other{…}} | player: auto_skip_notice.dart | translated |
 | `playerValueOfTotal` | {value} of {total} | player: playback_progress_bar.dart, wavy_seek_bar.dart | translated |
+| `playlistsCreate` | Create | playlists: create_playlist_dialog.dart | translated |
+| `playlistsOtherRemovals` | {count, plural, =1{the other removal} other{the other {count} removals}} | playlists: playlist_detail_screen.dart | translated |

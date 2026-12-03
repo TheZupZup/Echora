@@ -6,6 +6,8 @@ import '../../core/models/track.dart';
 import '../../data/repositories/music_library_repository_provider.dart';
 import '../../data/repositories/playlist_repository_provider.dart';
 import '../../data/repositories/song_origins_provider.dart';
+import '../../l10n/app_localizations.dart';
+import '../settings/hub/language_controller.dart';
 import '../settings/jellyfin/jellyfin_settings_controller.dart';
 import '../settings/subsonic/subsonic_settings_controller.dart';
 import 'widgets/create_playlist_dialog.dart';
@@ -26,9 +28,14 @@ final playlistSyncTargetsProvider = Provider<List<PlaylistSyncTarget>>((ref) {
   final bool subsonic = ref.watch(
     subsonicSettingsControllerProvider.select((s) => s.isConnected),
   );
+  final AppLocalizations l10n = lookupAppLocalizations(
+    ref.read(languageControllerProvider).materialLocale ??
+        PlatformDispatcher.instance.locales.first,
+  );
   return <PlaylistSyncTarget>[
-    if (jellyfin) (source: PlaylistSource.jellyfin, label: 'Jellyfin'),
-    if (subsonic) (source: PlaylistSource.subsonic, label: 'Navidrome'),
+    if (jellyfin) (source: PlaylistSource.jellyfin, label: l10n.coreJellyfin),
+    if (subsonic)
+      (source: PlaylistSource.subsonic, label: l10n.playlistsNavidrome),
   ];
 });
 

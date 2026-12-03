@@ -61,7 +61,7 @@ class _PlaylistsScreenState extends ConsumerState<PlaylistsScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Playlists'),
+        title: Text(AppLocalizations.of(context)!.navigationPlaylists),
         actions: <Widget>[
           if (desktop)
             Padding(
@@ -69,7 +69,7 @@ class _PlaylistsScreenState extends ConsumerState<PlaylistsScreen> {
               child: FilledButton.tonalIcon(
                 onPressed: () => _create(context, ref),
                 icon: const Icon(Icons.add),
-                label: const Text('New playlist'),
+                label: Text(AppLocalizations.of(context)!.playlistsNewPlaylist),
               ),
             ),
         ],
@@ -79,7 +79,7 @@ class _PlaylistsScreenState extends ConsumerState<PlaylistsScreen> {
           : FloatingActionButton.extended(
               onPressed: () => _create(context, ref),
               icon: const Icon(Icons.add),
-              label: const Text('New playlist'),
+              label: Text(AppLocalizations.of(context)!.playlistsNewPlaylist),
             ),
       // Rows of one playlist each: capped on a wide window rather than
       // stretched edge to edge.
@@ -91,8 +91,9 @@ class _PlaylistsScreenState extends ConsumerState<PlaylistsScreen> {
                 backgroundColor: accent.withValues(alpha: 0.12),
                 child: Icon(Icons.favorite, color: accent),
               ),
-              title: const Text('Favorites'),
-              subtitle: const Text('Tracks you’ve liked'),
+              title: Text(AppLocalizations.of(context)!.favoritesFavorites),
+              subtitle:
+                  Text(AppLocalizations.of(context)!.playlistsTracksVeLiked),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.favorites),
             ),
@@ -102,16 +103,18 @@ class _PlaylistsScreenState extends ConsumerState<PlaylistsScreen> {
                 backgroundColor: accent.withValues(alpha: 0.12),
                 child: Icon(Icons.auto_awesome, color: accent),
               ),
-              title: const Text('Smart mixes'),
-              subtitle: const Text('Made by Linthra'),
+              title: Text(AppLocalizations.of(context)!.playlistsSmartMixes),
+              subtitle:
+                  Text(AppLocalizations.of(context)!.playlistsMadeLinthra),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push(AppRoutes.smartMixes),
             ),
             const Divider(height: 0),
             Expanded(
               child: playlists.when(
-                loading: () =>
-                    const LoadingIndicator(label: 'Loading playlists'),
+                loading: () => LoadingIndicator(
+                    label: AppLocalizations.of(context)!
+                        .playlistsLoadingPlaylists),
                 error: (_, __) => const _PlaylistsError(),
                 data: (List<Playlist> items) => items.isEmpty
                     ? _PlaylistsEmpty(serverConnected: serverConnected)
@@ -163,7 +166,8 @@ class _PlaylistTile extends ConsumerWidget {
     // the keyboard's menu key. Rename and delete are all the domain
     // layer supports for a playlist from here, so that is all the menu claims.
     final Widget row = ContextMenuRegion<_PlaylistMenuAction>(
-      itemBuilder: (BuildContext context) => _menuItems(),
+      itemBuilder: (BuildContext context) =>
+          _menuItems(AppLocalizations.of(context)!),
       onSelected: (action) => _run(context, ref, action),
       child: ListTile(
         leading: CircleAvatar(
@@ -181,9 +185,9 @@ class _PlaylistTile extends ConsumerWidget {
         subtitle: Text(_subtitle()),
         trailing: PopupMenuButton<_PlaylistMenuAction>(
           icon: const Icon(Icons.more_vert),
-          tooltip: 'Playlist actions',
+          tooltip: AppLocalizations.of(context)!.playlistsPlaylistActions,
           onSelected: (action) => _run(context, ref, action),
-          itemBuilder: (context) => _menuItems(),
+          itemBuilder: (context) => _menuItems(AppLocalizations.of(context)!),
         ),
         onTap: () => context.push(AppRoutes.playlistDetailPath(playlist.id)),
       ),
@@ -229,22 +233,22 @@ class _PlaylistTile extends ConsumerWidget {
 
   /// One list for both the button and the right-click menu, so they can never
   /// offer different things.
-  List<PopupMenuEntry<_PlaylistMenuAction>> _menuItems() {
-    return const <PopupMenuEntry<_PlaylistMenuAction>>[
+  List<PopupMenuEntry<_PlaylistMenuAction>> _menuItems(AppLocalizations l10n) {
+    return <PopupMenuEntry<_PlaylistMenuAction>>[
       PopupMenuItem<_PlaylistMenuAction>(
         value: _PlaylistMenuAction.rename,
         child: ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: Icon(Icons.edit_outlined),
-          title: Text('Rename'),
+          leading: const Icon(Icons.edit_outlined),
+          title: Text(l10n.playlistsRename),
         ),
       ),
       PopupMenuItem<_PlaylistMenuAction>(
         value: _PlaylistMenuAction.delete,
         child: ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: Icon(Icons.delete_outline),
-          title: Text('Delete'),
+          leading: const Icon(Icons.delete_outline),
+          title: Text(l10n.playlistsDelete),
         ),
       ),
     ];
@@ -314,11 +318,11 @@ class _PlaylistTile extends ConsumerWidget {
         ScaffoldMessenger.maybeOf(context);
     final bool confirmed = await showConfirmDialog(
       context,
-      title: 'Delete playlist',
+      title: AppLocalizations.of(context)!.playlistsDeletePlaylist,
       message: 'Delete playlist “${playlist.name}”? This removes the playlist '
           'from Linthra. Synced playlists may also be removed from the server '
           'if sync is enabled.',
-      confirmLabel: 'Delete',
+      confirmLabel: AppLocalizations.of(context)!.playlistsDelete,
     );
     if (!confirmed) return;
     await saveOrReport(
@@ -340,12 +344,12 @@ class _PlaylistsEmpty extends StatelessWidget {
   Widget build(BuildContext context) {
     return EmptyState(
       icon: Icons.queue_music_outlined,
-      title: 'No playlists yet',
+      title: AppLocalizations.of(context)!.playlistsPlaylistsYet,
       message: serverConnected
-          ? 'Create one with “New playlist”. Your server playlists appear '
-              'here after you sync your library.'
-          : 'Create one with “New playlist”, or sign in to Jellyfin or '
-              'Navidrome in Settings to import your server playlists.',
+          ? AppLocalizations.of(context)!
+              .playlistsCreateNewPlaylistServerPlaylistsAppear
+          : AppLocalizations.of(context)!
+              .playlistsCreateNewPlaylistSignJellyfinNavidrome,
     );
   }
 }
@@ -355,10 +359,10 @@ class _PlaylistsError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const EmptyState(
+    return EmptyState(
       icon: Icons.error_outline,
-      title: "Couldn't load your playlists",
-      message: 'Try again in a moment.',
+      title: AppLocalizations.of(context)!.playlistsCouldnLoadPlaylists,
+      message: AppLocalizations.of(context)!.playlistsTryMoment,
     );
   }
 }

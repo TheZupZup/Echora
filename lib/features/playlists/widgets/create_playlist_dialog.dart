@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/models/playlist.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// The result of the create/rename playlist dialog.
 typedef PlaylistEdit = ({
@@ -26,8 +27,8 @@ Future<PlaylistEdit?> showCreatePlaylistDialog(
   return showDialog<PlaylistEdit>(
     context: context,
     builder: (BuildContext context) => _PlaylistEditDialog(
-      title: 'New playlist',
-      confirmLabel: 'Create',
+      title: AppLocalizations.of(context)!.playlistsNewPlaylist,
+      confirmLabel: AppLocalizations.of(context)!.playlistsCreate,
       syncTargets: syncTargets,
     ),
   );
@@ -43,8 +44,8 @@ Future<PlaylistEdit?> showRenamePlaylistDialog(
   return showDialog<PlaylistEdit>(
     context: context,
     builder: (BuildContext context) => _PlaylistEditDialog(
-      title: 'Rename playlist',
-      confirmLabel: 'Save',
+      title: AppLocalizations.of(context)!.playlistsRenamePlaylist,
+      confirmLabel: AppLocalizations.of(context)!.playlistsSave,
       initialName: initialName,
       initialDescription: initialDescription,
     ),
@@ -129,9 +130,9 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
             controller: _name,
             autofocus: true,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Name',
-              hintText: 'My playlist',
+            decoration: InputDecoration(
+              labelText: AppLocalizations.of(context)!.playlistsName,
+              hintText: AppLocalizations.of(context)!.playlistsPlaylist,
             ),
             onSubmitted: (_) => _submit(),
           ),
@@ -139,8 +140,9 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
           TextField(
             controller: _description,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Description (optional)',
+            decoration: InputDecoration(
+              labelText:
+                  AppLocalizations.of(context)!.playlistsDescriptionOptional,
             ),
           ),
           ..._syncTargetControls(),
@@ -149,7 +151,7 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context)!.playerCancel),
         ),
         FilledButton(
           onPressed: _canSubmit ? _submit : null,
@@ -177,7 +179,8 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
             () => _target = value ? target.source : PlaylistSource.local,
           ),
           title: Text('Sync with ${target.label}'),
-          subtitle: const Text('Create this playlist on your server too.'),
+          subtitle:
+              Text(AppLocalizations.of(context)!.playlistsCreatePlaylistServer),
         ),
       ];
     }
@@ -187,7 +190,7 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
       Align(
         alignment: Alignment.centerLeft,
         child: Text(
-          'Sync to',
+          AppLocalizations.of(context)!.playlistsSync2,
           style: Theme.of(context).textTheme.labelLarge,
         ),
       ),
@@ -199,10 +202,10 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const RadioListTile<PlaylistSource>(
+            RadioListTile<PlaylistSource>(
               contentPadding: EdgeInsets.zero,
               value: PlaylistSource.local,
-              title: Text('On this device only'),
+              title: Text(AppLocalizations.of(context)!.playlistsDevice),
             ),
             for (final PlaylistSyncTarget target in targets)
               RadioListTile<PlaylistSource>(

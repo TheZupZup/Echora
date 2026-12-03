@@ -5441,4 +5441,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String playerValueOfTotal(Object value, Object total) {
     return '$value / $total';
   }
+
+  @override
+  String get playlistsCreate => '创建';
+
+  @override
+  String playlistsOtherRemovals(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '另外 $count 项移除',
+      one: '另外 1 项移除',
+    );
+    return '$_temp0';
+  }
 }

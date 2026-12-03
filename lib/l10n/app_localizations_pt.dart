@@ -5445,6 +5445,20 @@ class AppLocalizationsPt extends AppLocalizations {
   String playerValueOfTotal(Object value, Object total) {
     return '$value of $total';
   }
+
+  @override
+  String get playlistsCreate => 'Create';
+
+  @override
+  String playlistsOtherRemovals(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'the other $count removals',
+      one: 'the other removal',
+    );
+    return '$_temp0';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

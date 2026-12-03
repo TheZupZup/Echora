@@ -251,5 +251,19 @@
         "description": "Total time"
       }
     }
+  },
+  "playlistsCreate": "创建",
+  "@playlistsCreate": {
+    "description": "[playlists] Dialog button: create the playlist"
+  },
+  "playlistsOtherRemovals": "{count, plural, =1{另外 1 项移除} other{另外 {count} 项移除}}",
+  "@playlistsOtherRemovals": {
+    "description": "[playlists] Noun phrase for the unsaved-change notice (other removals)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "description": "Number of earlier removals"
+      }
+    }
   }
 }

@@ -56,7 +56,7 @@ class _AddToPlaylistSheet extends ConsumerWidget {
               ),
               child: Text(
                 tracks.length == 1
-                    ? 'Add to playlist'
+                    ? AppLocalizations.of(context)!.libraryAddPlaylist
                     : 'Add ${tracks.length} songs to playlist',
                 style: theme.textTheme.titleMedium,
               ),
@@ -68,18 +68,21 @@ class _AddToPlaylistSheet extends ConsumerWidget {
                 ),
                 child: Icon(Icons.add, color: theme.colorScheme.primary),
               ),
-              title: const Text('New playlist'),
+              title: Text(AppLocalizations.of(context)!.playlistsNewPlaylist),
               onTap: () => _createAndAdd(context, ref),
             ),
             const Divider(height: 0),
             Flexible(
               child: playlists.isEmpty
-                  ? const Padding(
-                      padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+                  ? Padding(
+                      padding:
+                          const EdgeInsets.symmetric(vertical: AppSpacing.lg),
                       child: EmptyState(
                         icon: Icons.queue_music_outlined,
-                        title: 'No playlists yet',
-                        message: 'Create one to start adding songs.',
+                        title:
+                            AppLocalizations.of(context)!.playlistsPlaylistsYet,
+                        message: AppLocalizations.of(context)!
+                            .playlistsCreateStartAddingSongs,
                       ),
                     )
                   : ListView.builder(
