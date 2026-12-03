@@ -7,6 +7,7 @@ import '../../../app/text_file_saver_provider.dart';
 import '../../../core/diagnostics/app_diagnostics.dart';
 import '../../../core/diagnostics/bug_report.dart';
 import '../../../core/services/text_file_saver.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import 'bug_report_providers.dart';
 
@@ -65,18 +66,21 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
   }
 
   Future<void> _copy(BugReportDiagnostics bundle) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     await Clipboard.setData(ClipboardData(text: _composeReport(bundle)));
-    _showSnack('Bug report copied. Review it before sharing.');
+    _showSnack(l10n.settingsBugReportCopiedReviewBeforeSharing);
   }
 
   Future<void> _share(BugReportDiagnostics bundle) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     // No share-sheet plugin is bundled, so "Share" copies the report and tells
     // the user they can paste it wherever they like. Nothing is sent for them.
     await Clipboard.setData(ClipboardData(text: _composeReport(bundle)));
-    _showSnack('Bug report copied — paste it into an email, chat, or issue.');
+    _showSnack(l10n.settingsBugReportCopiedPasteEmailChat);
   }
 
   Future<void> _openIssue(BugReportDiagnostics bundle) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -87,11 +91,10 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
       final bool opened =
           await ref.read(externalLinkLauncherProvider).open(url);
       if (opened) {
-        _showSnack(
-            'Opening a prefilled issue — review and submit it yourself.');
+        _showSnack(l10n.settingsOpeningPrefilledIssueReviewSubmitYourself);
       } else {
         await Clipboard.setData(ClipboardData(text: url.toString()));
-        _showSnack("Couldn't open the browser — issue link copied instead.");
+        _showSnack(l10n.settingsCouldnOpenBrowserIssueLinkCopied);
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -99,6 +102,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
   }
 
   Future<void> _save(BugReportDiagnostics bundle) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -106,20 +110,20 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
           await ref.read(textFileSaverProvider).save(
                 suggestedName: 'linthra-bug-report.md',
                 contents: _composeReport(bundle),
-                dialogTitle: 'Save bug report',
+                dialogTitle: l10n.settingsSaveBugReport,
               );
       switch (result) {
         case TextFileSaved(:final String path):
           // Show only the redacted basename, never the directories to it.
-          _showSnack('Saved to ${AppDiagnostics.redactPath(path)}.');
+          _showSnack(l10n.settingsSaved(AppDiagnostics.redactPath(path) ?? ''));
         case TextFileSaveCancelled():
           // The save dialog was closed: nothing happened, nothing to say.
           break;
         case TextFileSaveFailed():
-          _showSnack("Couldn't save the report. Try Copy instead.");
+          _showSnack(l10n.settingsCouldnSaveReportTryCopyInstead);
       }
     } catch (_) {
-      _showSnack("Couldn't save the report. Try Copy instead.");
+      _showSnack(l10n.settingsCouldnSaveReportTryCopyInstead);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -136,15 +140,17 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
     final AsyncValue<BugReportDiagnostics> snapshot =
         ref.watch(bugReportDiagnosticsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Report a bug')),
+      appBar:
+          AppBar(title: Text(AppLocalizations.of(context)!.settingsReportBug)),
       body: snapshot.when(
-        loading: () => const LoadingIndicator(label: 'Building report'),
-        error: (Object error, StackTrace _) => const Center(
+        loading: () => LoadingIndicator(
+            label: AppLocalizations.of(context)!.settingsBuildingReport),
+        error: (Object error, StackTrace _) => Center(
           child: Padding(
-            padding: EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Text(
-              "Couldn't gather diagnostics right now. You can still open an "
-              'issue from the project README.',
+              AppLocalizations.of(context)!
+                  .settingsCouldnGatherDiagnosticsRightNowStill,
               textAlign: TextAlign.center,
             ),
           ),
@@ -163,7 +169,8 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
         Text(
-          'Linthra can generate a safe diagnostic report to help fix bugs.',
+          AppLocalizations.of(context)!
+              .settingsLinthraGenerateSafeDiagnosticReportHelp,
           style: theme.textTheme.bodyMedium,
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -171,28 +178,28 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
         const SizedBox(height: AppSpacing.md),
         _field(
           controller: _summary,
-          label: 'Summary',
-          hint: 'A one-line summary of the problem',
+          label: AppLocalizations.of(context)!.settingsSummary,
+          hint: AppLocalizations.of(context)!.settingsLineSummaryProblem,
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
           controller: _whatHappened,
-          label: 'What happened',
-          hint: 'What did you do, and what went wrong?',
+          label: AppLocalizations.of(context)!.settingsWhatHappened,
+          hint: AppLocalizations.of(context)!.settingsWhatWhatWentWrong,
           maxLines: 3,
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
           controller: _steps,
-          label: 'Steps to reproduce',
+          label: AppLocalizations.of(context)!.settingsStepsReproduce,
           hint: '1. …\n2. …\n3. …',
           maxLines: 4,
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
           controller: _expected,
-          label: 'Expected behavior',
-          hint: 'What did you expect to happen?',
+          label: AppLocalizations.of(context)!.settingsExpectedBehavior,
+          hint: AppLocalizations.of(context)!.settingsWhatExpectHappen,
           maxLines: 2,
         ),
         const SizedBox(height: AppSpacing.md),
@@ -241,7 +248,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
         FilledButton.icon(
           onPressed: _busy ? null : () => _openIssue(bundle),
           icon: const Icon(Icons.open_in_new),
-          label: const Text('Open GitHub issue'),
+          label: Text(AppLocalizations.of(context)!.settingsOpenGithubIssue),
         ),
         const SizedBox(height: AppSpacing.sm),
         Row(
@@ -250,7 +257,8 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
               child: FilledButton.tonalIcon(
                 onPressed: _busy ? null : () => _copy(bundle),
                 icon: const Icon(Icons.copy_outlined),
-                label: const Text('Copy bug report'),
+                label:
+                    Text(AppLocalizations.of(context)!.settingsCopyBugReport),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -258,7 +266,8 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
               child: OutlinedButton.icon(
                 onPressed: _busy ? null : () => _share(bundle),
                 icon: const Icon(Icons.ios_share),
-                label: const Text('Share bug report'),
+                label:
+                    Text(AppLocalizations.of(context)!.settingsShareBugReport),
               ),
             ),
           ],
@@ -267,7 +276,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
         OutlinedButton.icon(
           onPressed: _busy ? null : () => _save(bundle),
           icon: const Icon(Icons.save_alt_outlined),
-          label: const Text('Save report file'),
+          label: Text(AppLocalizations.of(context)!.settingsSaveReportFile),
         ),
       ],
     );
@@ -290,8 +299,8 @@ class _PrivacyNote extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            'The report is generated on your device. Review it before sharing — '
-            'nothing is sent anywhere automatically.',
+            AppLocalizations.of(context)!
+                .settingsReportGeneratedDeviceReviewBeforeSharing,
             style: theme.textTheme.bodySmall?.copyWith(color: muted),
           ),
         ),
@@ -330,25 +339,30 @@ class _IncludeOptions extends StatelessWidget {
             SwitchListTile(
               value: includePlayback,
               onChanged: onPlaybackChanged,
-              title: const Text('Include playback state'),
-              subtitle: const Text('Output, status, and a hashed track tag.'),
+              title: Text(
+                  AppLocalizations.of(context)!.settingsIncludePlaybackState),
+              subtitle: Text(AppLocalizations.of(context)!
+                  .settingsOutputStatusHashedTrackTag),
             ),
             SwitchListTile(
               value: includeCache,
               onChanged: onCacheChanged,
-              title: const Text('Include cache state'),
-              subtitle:
-                  const Text('How much offline cache is used of the limit.'),
+              title:
+                  Text(AppLocalizations.of(context)!.settingsIncludeCacheState),
+              subtitle: Text(AppLocalizations.of(context)!
+                  .settingsHowMuchOfflineCacheUsedLimit),
             ),
             SwitchListTile(
               value: includeRecentEvents,
               onChanged: onRecentEventsChanged,
-              title: const Text('Include recent app events'),
+              title: Text(
+                  AppLocalizations.of(context)!.settingsIncludeRecentAppEvents),
               subtitle: Text(
                 hasRecentEvents
-                    ? 'The last few secret-free app events (lifecycle, '
-                        'playback).'
-                    : 'No recent events recorded yet.',
+                    ? AppLocalizations.of(context)!
+                        .settingsLastFewSecretFreeAppEvents
+                    : AppLocalizations.of(context)!
+                        .settingsRecentEventsRecordedYet,
               ),
             ),
           ],
@@ -381,12 +395,14 @@ class _PreviewCard extends StatelessWidget {
                   color: theme.colorScheme.primary,
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Preview', style: theme.textTheme.titleMedium),
+                Text(AppLocalizations.of(context)!.settingsPreview,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'This is exactly what will be copied, saved, or prefilled.',
+              AppLocalizations.of(context)!
+                  .settingsExactlyWhatCopiedSavedPrefilled,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.sm),

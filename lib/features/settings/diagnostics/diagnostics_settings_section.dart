@@ -6,6 +6,7 @@ import '../../../app/dimens.dart';
 import '../../../app/text_file_saver_provider.dart';
 import '../../../core/diagnostics/app_diagnostics.dart';
 import '../../../core/services/text_file_saver.dart';
+import '../../../l10n/app_localizations.dart';
 import 'diagnostics_collector.dart';
 
 /// The Diagnostics card on the Settings screen.
@@ -27,18 +28,20 @@ class _DiagnosticsSettingsSectionState
   bool _busy = false;
 
   Future<void> _copy() async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     if (_busy) return;
     setState(() => _busy = true);
     try {
       final String report = await ref.read(diagnosticsReportBuilderProvider)();
       await Clipboard.setData(ClipboardData(text: report));
-      _showSnack('Diagnostics copied (no passwords, tokens, or URLs).');
+      _showSnack(l10n.settingsDiagnosticsCopiedPasswordsTokensUrls);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
   Future<void> _save() async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -47,20 +50,20 @@ class _DiagnosticsSettingsSectionState
           await ref.read(textFileSaverProvider).save(
                 suggestedName: 'linthra-diagnostics.txt',
                 contents: report,
-                dialogTitle: 'Save diagnostics',
+                dialogTitle: l10n.settingsSaveDiagnostics,
               );
       switch (result) {
         case TextFileSaved(:final String path):
           // Show only the redacted basename, never the directories to it.
-          _showSnack('Saved to ${AppDiagnostics.redactPath(path)}.');
+          _showSnack(l10n.settingsSaved(AppDiagnostics.redactPath(path) ?? ''));
         case TextFileSaveCancelled():
           // The save dialog was closed: nothing happened, nothing to say.
           break;
         case TextFileSaveFailed():
-          _showSnack("Couldn't save diagnostics. Try Copy instead.");
+          _showSnack(l10n.settingsCouldnSaveDiagnosticsTryCopyInstead);
       }
     } catch (_) {
-      _showSnack("Couldn't save diagnostics. Try Copy instead.");
+      _showSnack(l10n.settingsCouldnSaveDiagnosticsTryCopyInstead);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -88,15 +91,13 @@ class _DiagnosticsSettingsSectionState
                 Icon(Icons.bug_report_outlined,
                     color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Diagnostics', style: theme.textTheme.titleMedium),
+                Text(AppLocalizations.of(context)!.settingsDiagnostics,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Copy a safe snapshot of the app to paste into a bug report. It '
-              'never includes your password, tokens, or full server URLs — just '
-              'versions, connection state, server host, counts, and feature '
-              'status.',
+              AppLocalizations.of(context)!.settingsCopySafeSnapshotAppPasteBug,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -106,7 +107,8 @@ class _DiagnosticsSettingsSectionState
                   child: FilledButton.tonalIcon(
                     onPressed: _busy ? null : _copy,
                     icon: const Icon(Icons.copy_outlined),
-                    label: const Text('Copy diagnostics'),
+                    label: Text(
+                        AppLocalizations.of(context)!.playerCopyDiagnostics),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
@@ -114,7 +116,8 @@ class _DiagnosticsSettingsSectionState
                   child: OutlinedButton.icon(
                     onPressed: _busy ? null : _save,
                     icon: const Icon(Icons.save_alt_outlined),
-                    label: const Text('Save diagnostics'),
+                    label: Text(
+                        AppLocalizations.of(context)!.settingsSaveDiagnostics),
                   ),
                 ),
               ],

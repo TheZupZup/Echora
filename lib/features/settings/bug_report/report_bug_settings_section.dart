@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/dimens.dart';
 import '../../../app/routes.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// The "Report a bug" card on the Settings screen — the entry point into the
 /// [BugReportScreen] flow.
@@ -28,21 +29,21 @@ class ReportBugSettingsSection extends StatelessWidget {
                 Icon(Icons.bug_report_outlined,
                     color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Report a bug', style: theme.textTheme.titleMedium),
+                Text(AppLocalizations.of(context)!.settingsReportBug,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Linthra can build a safe diagnostic report to help fix bugs. It '
-              'is generated on your device — review it before sharing, then '
-              'copy it or open a prefilled GitHub issue.',
+              AppLocalizations.of(context)!
+                  .settingsLinthraBuildSafeDiagnosticReportHelp,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.md),
             FilledButton.icon(
               onPressed: () => context.push(AppRoutes.reportBug),
               icon: const Icon(Icons.bug_report_outlined),
-              label: const Text('Report a bug'),
+              label: Text(AppLocalizations.of(context)!.settingsReportBug),
             ),
           ],
         ),

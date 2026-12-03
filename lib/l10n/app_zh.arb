@@ -325,5 +325,13 @@
   "downloadsDownloadAction": "下载",
   "@downloadsDownloadAction": {
     "description": "[downloads] Confirm-dialog button: download this collection"
+  },
+  "settingsTesting": "测试中",
+  "@settingsTesting": {
+    "description": "[diagnostics] Connection-phase label"
+  },
+  "settingsDisconnected": "已断开",
+  "@settingsDisconnected": {
+    "description": "[diagnostics] Connection-phase label"
   }
 }

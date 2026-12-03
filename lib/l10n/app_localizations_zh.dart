@@ -5478,4 +5478,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get downloadsDownloadAction => '下载';
+
+  @override
+  String get settingsTesting => '测试中';
+
+  @override
+  String get settingsDisconnected => '已断开';
 }

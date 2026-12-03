@@ -7229,5 +7229,13 @@
   "downloadsDownloadAction": "Download",
   "@downloadsDownloadAction": {
     "description": "[downloads] Confirm-dialog button: download this collection"
+  },
+  "settingsTesting": "testing",
+  "@settingsTesting": {
+    "description": "[diagnostics] Connection-phase label"
+  },
+  "settingsDisconnected": "disconnected",
+  "@settingsDisconnected": {
+    "description": "[diagnostics] Connection-phase label"
   }
 }

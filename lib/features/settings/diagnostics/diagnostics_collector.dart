@@ -1,5 +1,6 @@
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app_info.dart';
@@ -24,11 +25,13 @@ import '../../../core/sources/subsonic/subsonic_music_source.dart';
 import '../../../data/repositories/music_library_repository_provider.dart';
 import '../../../data/repositories/selected_music_folder_repository_provider.dart';
 import '../../../data/repositories/subsonic_sync_pending_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../downloads/download_providers.dart';
 import '../../library/library_providers.dart';
 import '../../library/source_availability_providers.dart';
 import '../../player/cast/cast_providers.dart';
 import '../../player/player_providers.dart';
+import '../hub/language_controller.dart';
 import '../jellyfin/jellyfin_availability_controller.dart';
 import '../jellyfin/jellyfin_settings_controller.dart';
 import '../jellyfin/jellyfin_settings_state.dart';
@@ -61,6 +64,10 @@ class DiagnosticsCollector {
   /// Gathers the live, display-safe snapshot. Public so the "Report a bug" flow
   /// can render it with its own toggles via [AppDiagnostics.report].
   Future<AppDiagnosticsData> collect() async {
+    final AppLocalizations l10n = lookupAppLocalizations(
+      _ref.read(languageControllerProvider).materialLocale ??
+          PlatformDispatcher.instance.locales.first,
+    );
     final JellyfinSettingsState jellyfin =
         _ref.read(jellyfinSettingsControllerProvider);
     final SubsonicSettingsState subsonic =
@@ -92,11 +99,12 @@ class DiagnosticsCollector {
       // guess; the report omits the line entirely when absent.
       deviceModel: null,
       jellyfinState: _jellyfinStateLabel(
+        l10n,
         jellyfin.phase,
         _ref.read(jellyfinAvailabilityProvider).status,
       ),
       jellyfinHost: jellyfin.baseUrl,
-      subsonicState: _subsonicStateLabel(subsonic),
+      subsonicState: _subsonicStateLabel(subsonic, l10n),
       subsonicHost: subsonic.baseUrl,
       subsonicSyncState: subsonicSync.label,
       subsonicTrackCount: subsonicSync.trackCount,
@@ -177,6 +185,7 @@ class DiagnosticsCollector {
   /// the session; otherwise the line names what is really wrong, and says the
   /// connection is still *configured* so nobody reads it as "signed out".
   String _jellyfinStateLabel(
+    AppLocalizations l10n,
     JellyfinConnectionPhase phase,
     SourceAvailability availability,
   ) {
@@ -184,19 +193,20 @@ class DiagnosticsCollector {
       case JellyfinConnectionPhase.connected:
         return configuredSourceAvailabilityLabel(availability);
       case JellyfinConnectionPhase.tested:
-        return 'tested (not signed in)';
+        return l10n.settingsTestedSigned;
       case JellyfinConnectionPhase.testing:
-        return 'testing';
+        return l10n.settingsTesting;
       case JellyfinConnectionPhase.signingIn:
-        return 'signing in';
+        return l10n.settingsSigning;
       case JellyfinConnectionPhase.disconnected:
-        return 'disconnected';
+        return l10n.settingsDisconnected;
     }
   }
 
   /// Subsonic is optional, so it is only reported once the user has touched it
   /// (a connection in progress, established, or at least an address entered).
-  String? _subsonicStateLabel(SubsonicSettingsState state) {
+  String? _subsonicStateLabel(
+      SubsonicSettingsState state, AppLocalizations l10n) {
     final bool present = state.phase != SubsonicConnectionPhase.disconnected ||
         (state.baseUrl != null && state.baseUrl!.isNotEmpty);
     if (!present) return null;
@@ -204,13 +214,13 @@ class DiagnosticsCollector {
       case SubsonicConnectionPhase.connected:
         return 'connected';
       case SubsonicConnectionPhase.tested:
-        return 'tested (not signed in)';
+        return l10n.settingsTestedSigned;
       case SubsonicConnectionPhase.testing:
-        return 'testing';
+        return l10n.settingsTesting;
       case SubsonicConnectionPhase.signingIn:
-        return 'signing in';
+        return l10n.settingsSigning;
       case SubsonicConnectionPhase.disconnected:
-        return 'disconnected';
+        return l10n.settingsDisconnected;
     }
   }
 
@@ -234,10 +244,14 @@ class DiagnosticsCollector {
   /// know. Public so it can be tested without the playback/cast plugins the
   /// rest of [collect] reads. Best-effort throughout.
   Future<SubsonicSyncDiagnostics> collectSubsonicSync() async {
+    final AppLocalizations l10n = lookupAppLocalizations(
+      _ref.read(languageControllerProvider).materialLocale ??
+          PlatformDispatcher.instance.locales.first,
+    );
     final SubsonicSyncState sync = _ref.read(subsonicSyncControllerProvider);
-    final bool present =
-        _subsonicStateLabel(_ref.read(subsonicSettingsControllerProvider)) !=
-            null;
+    final bool present = _subsonicStateLabel(
+            _ref.read(subsonicSettingsControllerProvider), l10n) !=
+        null;
     final SubsonicMusicSource? source = _ref.read(subsonicMusicSourceProvider);
     bool pendingRetry = false;
     if (source != null) {

@@ -8753,6 +8753,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download'**
   String get downloadsDownloadAction;
+
+  /// [diagnostics] Connection-phase label
+  ///
+  /// In en, this message translates to:
+  /// **'testing'**
+  String get settingsTesting;
+
+  /// [diagnostics] Connection-phase label
+  ///
+  /// In en, this message translates to:
+  /// **'disconnected'**
+  String get settingsDisconnected;
 }
 
 class _AppLocalizationsDelegate

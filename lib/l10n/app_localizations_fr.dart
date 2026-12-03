@@ -5482,4 +5482,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get downloadsDownloadAction => 'Download';
+
+  @override
+  String get settingsTesting => 'testing';
+
+  @override
+  String get settingsDisconnected => 'disconnected';
 }

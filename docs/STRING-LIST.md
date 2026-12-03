@@ -1448,3 +1448,5 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `downloadsDownloadingReceived` | Downloading… {received} | downloads: downloads_screen.dart | translated |
 | `downloadsDownloadAction` | Download | downloads: collection_download_actions.dart | translated |
 | `downloadsDownloadingStatus` | Downloading… | downloads: downloads_screen.dart | translated |
+| `settingsTesting` | testing | diagnostics: diagnostics_collector.dart | translated |
+| `settingsDisconnected` | disconnected | diagnostics: diagnostics_collector.dart | translated |

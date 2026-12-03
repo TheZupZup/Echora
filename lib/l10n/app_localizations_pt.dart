@@ -5482,6 +5482,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get downloadsDownloadAction => 'Download';
+
+  @override
+  String get settingsTesting => 'testing';
+
+  @override
+  String get settingsDisconnected => 'disconnected';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
