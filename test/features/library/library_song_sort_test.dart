@@ -25,6 +25,8 @@ import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
 import 'fake_remote_track_downloader.dart';
 
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 const List<Track> _tracks = <Track>[
   Track(
     id: '1',
@@ -261,7 +263,7 @@ Future<void> _sortBy(WidgetTester tester, SongSort sort) async {
   await tester.tap(_sortButton);
   await tester.pumpAndSettle();
   // The current order's label is on the button too; the menu is drawn last.
-  await tester.tap(find.text(songSortLabel(sort)).last);
+  await tester.tap(find.text(songSortLabel(sort, _l10n)).last);
   await tester.pumpAndSettle();
 }
 
@@ -319,7 +321,7 @@ void main() {
       for (final SongSort sort in SongSort.values) {
         await _sortBy(tester, sort);
 
-        expect(_buttonLabel(tester), songSortLabel(sort));
+        expect(_buttonLabel(tester), songSortLabel(sort, _l10n));
         final List<String> shown = _rows(tester);
         expect(shown, _expected[sort], reason: '$sort');
         // The rail indexes letters; a timeline has none to jump to.

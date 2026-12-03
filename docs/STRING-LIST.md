@@ -1428,3 +1428,9 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `sharedBitDepthBits` | {bitDepth}-bit | shared: audio_quality_label.dart | translated |
 | `sharedBitrateKbps` | {kbps} kbps | shared: audio_quality_label.dart |  |
 | `sharedBitrateKilobits` | {kbps} kilobits per second | shared: audio_quality_label.dart | translated |
+| `librarySongCount` | {count, plural, =1{1 song} other{{count} songs}} | library: album_detail, artist_tile, quick_search, etc. | translated |
+| `libraryAlbumCount` | {count, plural, =1{1 album} other{{count} albums}} | library: artist_tile, artist_detail_screen | translated |
+| `libraryAll` | All | library: library_screen.dart | translated |
+| `libraryArtist` | Artist | library: search_all_results.dart | translated |
+| `libraryAlbum` | Album | library: search_all_results.dart | translated |
+| `libraryRemove` | Remove | library: song_actions.dart | translated |

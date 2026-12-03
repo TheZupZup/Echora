@@ -9,6 +9,7 @@ import '../../../core/sources/local/local_music_roots.dart';
 import '../../../core/sources/local/local_root_fault.dart';
 import '../../../core/sources/local/local_scan_report.dart';
 import '../../../data/repositories/host_platform_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/library_providers.dart';
 import '../../library/local_root_problem.dart';
 import '../../library/local_scan_report_provider.dart';
@@ -408,6 +409,7 @@ class _SelectedFolderRow extends StatelessWidget {
           LocalRootProblemPanel(
             presentation: localRootProblemPresentation(
               fault,
+              AppLocalizations.of(context)!,
               location: location,
             ),
             dense: true,

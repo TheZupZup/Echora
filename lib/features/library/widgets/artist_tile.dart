@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/catalog/library_grouping.dart';
 import '../../../core/models/artist.dart';
 import '../../../core/models/track.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/focus/focus_ring.dart';
 import '../../../shared/widgets/artwork_image.dart';
 import '../../../shared/widgets/context_menu_region.dart';
@@ -37,7 +38,8 @@ class ArtistTile extends ConsumerWidget {
     // own buttons already do; the long-press stays exactly the
     // add-to-playlist shortcut a phone has always had.
     return ContextMenuRegion<CollectionAction>(
-      itemBuilder: (BuildContext context) => collectionMenuItems(),
+      itemBuilder: (BuildContext context) =>
+          collectionMenuItems(AppLocalizations.of(context)!),
       onSelected: (CollectionAction action) =>
           runCollectionAction(context, ref, action, _tracks(ref)),
       child: FocusRing(
@@ -52,7 +54,7 @@ class ArtistTile extends ConsumerWidget {
             ),
           ),
           subtitle: Text(
-            _labelled(_subtitle(artist)),
+            _labelled(_subtitle(artist, AppLocalizations.of(context)!)),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodyMedium?.copyWith(
@@ -83,12 +85,14 @@ class ArtistTile extends ConsumerWidget {
     return subtitle.isEmpty ? label : '$label · $subtitle';
   }
 
-  static String _subtitle(Artist artist) {
-    final String songs =
-        artist.trackCount == 1 ? '1 song' : '${artist.trackCount} songs';
+  static String _subtitle(Artist artist, AppLocalizations l10n) {
+    final String songs = artist.trackCount == 1
+        ? l10n.librarySongCount(1)
+        : l10n.librarySongCount(artist.trackCount);
     if (artist.albumCount <= 0) return songs;
-    final String albums =
-        artist.albumCount == 1 ? '1 album' : '${artist.albumCount} albums';
+    final String albums = artist.albumCount == 1
+        ? l10n.libraryAlbumCount(1)
+        : l10n.libraryAlbumCount(artist.albumCount);
     return '$albums • $songs';
   }
 }

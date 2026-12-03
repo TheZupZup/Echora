@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/dimens.dart';
 import '../../../app/routes.dart';
 import '../../../core/models/track.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../player/now_playing_after_play.dart';
 import '../../player/player_providers.dart';
 import '../../player/widgets/album_artwork.dart';
@@ -26,7 +27,7 @@ Future<void> showQuickSearch(BuildContext context) {
     // A soft scrim rather than the default heavy one: the overlay is a lookup
     // over the app, not a modal that has taken it over.
     barrierColor: Colors.black.withValues(alpha: 0.35),
-    barrierLabel: 'Quick search',
+    barrierLabel: AppLocalizations.of(context)!.libraryQuickSearch,
     builder: (BuildContext context) => const QuickSearchOverlay(),
   );
 }
@@ -361,14 +362,15 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
         style: theme.textTheme.titleMedium,
         decoration: InputDecoration(
           border: InputBorder.none,
-          hintText: 'Search songs, albums, artists, playlists',
+          hintText: AppLocalizations.of(context)!
+              .librarySearchSongsAlbumsArtistsPlaylists,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: _fieldIsBlank
               ? null
               : IconButton(
                   key: const Key('quick_search_clear'),
                   icon: const Icon(Icons.close),
-                  tooltip: 'Clear search',
+                  tooltip: AppLocalizations.of(context)!.libraryClearSearch,
                   onPressed: _clear,
                 ),
         ),
@@ -390,18 +392,19 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
     // failed to load — would reasonably conclude their music is missing.
     final Widget message;
     if (availability == QuickSearchAvailability.loading) {
-      message = const _Placeholder(
-        key: Key('quick_search_loading'),
+      message = _Placeholder(
+        key: const Key('quick_search_loading'),
         icon: Icons.hourglass_empty,
-        title: 'Loading your library…',
-        message: 'Search will be ready in a moment.',
+        title: AppLocalizations.of(context)!.libraryLoadingLibrary2,
+        message: AppLocalizations.of(context)!.librarySearchReadyMoment,
       );
     } else if (_fieldIsBlank) {
-      message = const _Placeholder(
-        key: Key('quick_search_prompt'),
+      message = _Placeholder(
+        key: const Key('quick_search_prompt'),
         icon: Icons.search,
-        title: 'Search your library',
-        message: 'Songs, albums, artists and playlists.',
+        title: AppLocalizations.of(context)!.librarySearchLibrary,
+        message:
+            AppLocalizations.of(context)!.librarySongsAlbumsArtistsPlaylists,
       );
     } else if (_query.trim().isEmpty) {
       // Typed, but the debounce has not fired yet: say "searching" rather than
@@ -414,18 +417,19 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
     } else if (availability == QuickSearchAvailability.degraded) {
       // Empty *and* something failed to load: "no results" would be a claim we
       // cannot back up, so say what actually happened instead.
-      message = const _Placeholder(
-        key: Key('quick_search_unavailable'),
+      message = _Placeholder(
+        key: const Key('quick_search_unavailable'),
         icon: Icons.cloud_off,
-        title: 'Some of your library could not be loaded',
-        message: 'Search results are incomplete until it loads again.',
+        title: AppLocalizations.of(context)!.libraryLibraryCouldLoaded,
+        message: AppLocalizations.of(context)!
+            .librarySearchResultsIncompleteUntilLoads,
       );
     } else {
       message = _Placeholder(
         key: const Key('quick_search_no_results'),
         icon: Icons.search_off,
         title: 'No results for “${_query.trim()}”',
-        message: 'Try fewer words, or part of a name.',
+        message: AppLocalizations.of(context)!.libraryTryFewerWordsPartName,
       );
     }
     return SizedBox(height: 180, child: message);
@@ -488,7 +492,7 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
         AppSpacing.xs,
       ),
       child: Text(
-        kind.label,
+        kind.label(AppLocalizations.of(context)!),
         style: theme.textTheme.labelMedium?.copyWith(
           color: theme.colorScheme.primary,
           fontWeight: FontWeight.w600,
@@ -507,7 +511,7 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
         children: <Widget>[
           Expanded(
             child: Text(
-              '↑ ↓ to move · Enter to open · Esc to close',
+              AppLocalizations.of(context)!.libraryMoveEnterOpenEscClose,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -559,7 +563,7 @@ class _ResultRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final String? subtitle = result.subtitle;
+    final String? subtitle = result.subtitle(AppLocalizations.of(context)!);
     return MouseRegion(
       onEnter: (PointerEnterEvent event) => onPointerAt(event.position),
       onHover: (PointerHoverEvent event) => onPointerAt(event.position),

@@ -8,6 +8,7 @@ import '../../core/catalog/library_grouping.dart';
 import '../../core/models/album.dart';
 import '../../core/models/artist.dart';
 import '../../core/models/track.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/layout/pane_layout.dart';
 import '../../shared/widgets/artwork_image.dart';
@@ -62,7 +63,8 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
     if (state.status == LibraryStatus.loading) {
       return Scaffold(
         appBar: AppBar(),
-        body: const LoadingIndicator(label: 'Loading artist'),
+        body: LoadingIndicator(
+            label: AppLocalizations.of(context)!.libraryLoadingArtist),
       );
     }
 
@@ -78,10 +80,10 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
     if (artist == null || tracks.isEmpty) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(
+        body: EmptyState(
           icon: Icons.person_outline,
-          title: 'Artist not found',
-          message: 'They may have been removed from your library.',
+          title: AppLocalizations.of(context)!.libraryArtistFound,
+          message: AppLocalizations.of(context)!.libraryMayBeenRemovedLibrary2,
         ),
       );
     }
@@ -102,7 +104,8 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
               actions: <Widget>[
                 IconButton(
                   icon: const Icon(Icons.playlist_add),
-                  tooltip: 'Add all songs to playlist',
+                  tooltip:
+                      AppLocalizations.of(context)!.libraryAddSongsPlaylist,
                   onPressed: () => showAddToPlaylistSheet(context, tracks),
                 ),
               ],
@@ -187,7 +190,9 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
     return <Widget>[
       if (!_selecting) ...<Widget>[
         if (albums.length > 1) ...<Widget>[
-          const SliverToBoxAdapter(child: _SectionHeader(label: 'Albums')),
+          SliverToBoxAdapter(
+              child: _SectionHeader(
+                  label: AppLocalizations.of(context)!.libraryAlbums)),
           SliverList.builder(
             itemCount: albums.length,
             itemBuilder: (BuildContext context, int index) {
@@ -199,7 +204,9 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
             },
           ),
         ],
-        const SliverToBoxAdapter(child: _SectionHeader(label: 'Songs')),
+        SliverToBoxAdapter(
+            child: _SectionHeader(
+                label: AppLocalizations.of(context)!.librarySongs)),
       ],
       SliverList.builder(
         itemCount: tracks.length,
@@ -225,14 +232,15 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
     return AppBar(
       leading: IconButton(
         icon: const Icon(Icons.close),
-        tooltip: 'Cancel selection',
+        tooltip: AppLocalizations.of(context)!.libraryCancelSelection,
         onPressed: _exitSelection,
       ),
-      title: Text('${selected.length} selected'),
+      title:
+          Text(AppLocalizations.of(context)!.librarySelected(selected.length)),
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.playlist_add),
-          tooltip: 'Add to playlist',
+          tooltip: AppLocalizations.of(context)!.libraryAddPlaylist,
           onPressed:
               selected.isEmpty ? null : () => _addSelectedToPlaylist(selected),
         ),
@@ -309,7 +317,9 @@ class _ArtistHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String songs = trackCount == 1 ? '1 song' : '$trackCount songs';
+    final String songs = trackCount == 1
+        ? AppLocalizations.of(context)!.librarySongCount(1)
+        : AppLocalizations.of(context)!.librarySongCount(trackCount);
     final String summary = albumCount > 0
         ? '${albumCount == 1 ? '1 album' : '$albumCount albums'} • $songs'
         : songs;
@@ -344,13 +354,13 @@ class _ArtistHeader extends StatelessWidget {
             FilledButton.icon(
               onPressed: onPlay,
               icon: const Icon(Icons.play_arrow),
-              label: const Text('Play all'),
+              label: Text(AppLocalizations.of(context)!.libraryPlay2),
             ),
             const SizedBox(height: AppSpacing.sm),
             FilledButton.tonalIcon(
               onPressed: onShuffle,
               icon: const Icon(Icons.shuffle),
-              label: const Text('Shuffle all'),
+              label: Text(AppLocalizations.of(context)!.libraryShuffle2),
             ),
           ] else
             Row(
@@ -359,7 +369,7 @@ class _ArtistHeader extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: onPlay,
                     icon: const Icon(Icons.play_arrow),
-                    label: const Text('Play all'),
+                    label: Text(AppLocalizations.of(context)!.libraryPlay2),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
@@ -367,7 +377,7 @@ class _ArtistHeader extends StatelessWidget {
                   child: FilledButton.tonalIcon(
                     onPressed: onShuffle,
                     icon: const Icon(Icons.shuffle),
-                    label: const Text('Shuffle all'),
+                    label: Text(AppLocalizations.of(context)!.libraryShuffle2),
                   ),
                 ),
               ],

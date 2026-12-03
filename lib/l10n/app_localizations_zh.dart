@@ -397,11 +397,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get libraryAddPlaylist => 'Add to playlist';
 
   @override
-  String librarySongs2(Object count) {
-    return '$count songs';
-  }
-
-  @override
   String get libraryAlbumActions => 'More album actions';
 
   @override
@@ -5384,4 +5379,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String sharedBitrateKilobits(Object kbps) {
     return '$kbps 千比特每秒';
   }
+
+  @override
+  String librarySongCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 首歌曲',
+      one: '1 首歌曲',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryAlbumCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 张专辑',
+      one: '1 张专辑',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryAll => '全部';
+
+  @override
+  String get libraryArtist => '艺术家';
+
+  @override
+  String get libraryAlbum => '专辑';
+
+  @override
+  String get libraryRemove => '移除';
 }

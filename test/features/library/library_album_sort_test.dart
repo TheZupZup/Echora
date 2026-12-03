@@ -30,6 +30,8 @@ import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
 import 'fake_remote_track_downloader.dart';
 
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// "Ancient" has been on Jellyfin since 2020, but Linthra only synced it
 /// yesterday. "Brand New" went up on Jellyfin this week, one song a day later
 /// than the other. "Middle" is a local album first seen in 2024, and nothing
@@ -188,7 +190,7 @@ Future<void> _sortAlbumsBy(WidgetTester tester, AlbumSort sort) async {
   await tester.tap(_albumSort);
   await tester.pumpAndSettle();
   // The current order's label is on the button too; the menu is drawn last.
-  await tester.tap(find.text(albumSortLabel(sort)).last);
+  await tester.tap(find.text(albumSortLabel(sort, _l10n)).last);
   await tester.pumpAndSettle();
 }
 
@@ -273,7 +275,7 @@ void main() {
 
       for (final AlbumSort sort in AlbumSort.values) {
         await _sortAlbumsBy(tester, sort);
-        expect(_label(tester, _albumSort), albumSortLabel(sort));
+        expect(_label(tester, _albumSort), albumSortLabel(sort, _l10n));
         expect(_albums(tester), _expected[sort], reason: '$sort');
       }
     });
@@ -342,7 +344,7 @@ void main() {
     );
     expect(
       _label(tester, find.byKey(const Key('library_song_sort'))),
-      songSortLabel(SongSort.newestAdded),
+      songSortLabel(SongSort.newestAdded, _l10n),
     );
   });
 }

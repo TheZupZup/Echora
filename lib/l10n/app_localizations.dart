@@ -769,12 +769,6 @@ abstract class AppLocalizations {
   /// **'Add to playlist'**
   String get libraryAddPlaylist;
 
-  /// [library] $trackCount songs
-  ///
-  /// In en, this message translates to:
-  /// **'{count} songs'**
-  String librarySongs2(Object count);
-
   /// [library] More album actions
   ///
   /// In en, this message translates to:
@@ -8632,6 +8626,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kbps} kilobits per second'**
   String sharedBitrateKilobits(Object kbps);
+
+  /// [library] Song count (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 song} other{{count} songs}}'**
+  String librarySongCount(num count);
+
+  /// [library] Album count (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 album} other{{count} albums}}'**
+  String libraryAlbumCount(num count);
+
+  /// [library] Filter chip: show all media types
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get libraryAll;
+
+  /// [library] Search results section header
+  ///
+  /// In en, this message translates to:
+  /// **'Artist'**
+  String get libraryArtist;
+
+  /// [library] Search results section header
+  ///
+  /// In en, this message translates to:
+  /// **'Album'**
+  String get libraryAlbum;
+
+  /// [library] Confirm-dialog button: remove from Linthra
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get libraryRemove;
 }
 
 class _AppLocalizationsDelegate

@@ -5,6 +5,7 @@ import '../../core/models/album.dart';
 import '../../core/models/artist.dart';
 import '../../core/models/playlist.dart';
 import '../../core/models/track.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Pure, dependency-free ranking for the desktop quick-search overlay.
 ///
@@ -27,15 +28,18 @@ const int kQuickSearchGroupLimit = 5;
 /// The four kinds of thing quick search can find, in the order the overlay
 /// renders their groups.
 enum QuickSearchKind {
-  song('Songs'),
-  album('Albums'),
-  artist('Artists'),
-  playlist('Playlists');
-
-  const QuickSearchKind(this.label);
+  song,
+  album,
+  artist,
+  playlist;
 
   /// The group heading shown above this kind's results.
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+        QuickSearchKind.song => l10n.librarySongs,
+        QuickSearchKind.album => l10n.libraryAlbums,
+        QuickSearchKind.artist => l10n.libraryArtists,
+        QuickSearchKind.playlist => l10n.navigationPlaylists,
+      };
 }
 
 /// One result row. Sealed so every consumer (the overlay's rendering and its
@@ -55,7 +59,7 @@ sealed class QuickSearchResult {
   String get title;
 
   /// The secondary line, or `null` when the item carries nothing useful.
-  String? get subtitle;
+  String? subtitle(AppLocalizations l10n);
 }
 
 /// A song. Carries the unified (displayed) [Track], so activating it plays the
@@ -75,7 +79,7 @@ class QuickSearchSong extends QuickSearchResult {
   String get title => track.title;
 
   @override
-  String? get subtitle {
+  String? subtitle(AppLocalizations l10n) {
     final String label = track.artistAlbumLabel;
     return label.isEmpty ? null : label;
   }
@@ -97,7 +101,7 @@ class QuickSearchAlbum extends QuickSearchResult {
   String get title => album.title;
 
   @override
-  String? get subtitle => album.artistName;
+  String? subtitle(AppLocalizations l10n) => album.artistName;
 }
 
 /// An artist, identified by the derived artist id the artist detail route takes.
@@ -116,7 +120,7 @@ class QuickSearchArtist extends QuickSearchResult {
   String get title => artist.name;
 
   @override
-  String? get subtitle {
+  String? subtitle(AppLocalizations l10n) {
     final int albums = artist.albumCount;
     final int tracks = artist.trackCount;
     if (albums == 0 && tracks == 0) return null;
@@ -142,9 +146,8 @@ class QuickSearchPlaylist extends QuickSearchResult {
   String get title => playlist.name;
 
   @override
-  String? get subtitle {
-    final String count =
-        playlist.length == 1 ? '1 song' : '${playlist.length} songs';
+  String? subtitle(AppLocalizations l10n) {
+    final String count = l10n.librarySongCount(playlist.length);
     final String? server = playlist.source.serverLabel;
     return server == null ? count : '$count • $server';
   }

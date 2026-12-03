@@ -13,12 +13,15 @@ import 'package:linthra/features/library/local_root_problem.dart';
 import 'package:linthra/features/library/widgets/local_root_problem_panel.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 const String _safTree =
     'content://com.android.externalstorage.documents/tree/primary%3AMusic';
 
 LocalRootProblemPresentation _forPath(LocalRootFault fault) {
   return localRootProblemPresentation(
     fault,
+    _l10n,
     location: FolderLocation.parse('/media/usb/Music'),
   );
 }
@@ -97,6 +100,7 @@ void main() {
         final LocalRootProblemPresentation presentation =
             localRootProblemPresentation(
           fault,
+          _l10n,
           location: FolderLocation.parse('/media/usb/Secret Album'),
         );
         final String all = '${presentation.title} ${presentation.explanation} '
@@ -114,6 +118,7 @@ void main() {
       final LocalRootProblemPresentation presentation =
           localRootProblemPresentation(
         LocalRootFault.permissionDenied,
+        _l10n,
         location: FolderLocation.parse(_safTree),
       );
 
@@ -131,6 +136,7 @@ void main() {
       final LocalRootProblemPresentation presentation =
           localRootProblemPresentation(
         LocalRootFault.unknown,
+        _l10n,
         location: FolderLocation.parse(_safTree),
       );
 
@@ -144,6 +150,7 @@ void main() {
       final LocalRootProblemPresentation presentation =
           localRootProblemPresentation(
         LocalRootFault.permissionDenied,
+        _l10n,
         location: FolderLocation.parse(FolderLocation.androidMediaStoreAudio),
       );
 
@@ -161,6 +168,7 @@ void main() {
       // would be saying something else.
       final LocalRootProblemPresentation unknown = localRootProblemPresentation(
         LocalRootFault.unknown,
+        _l10n,
         location: FolderLocation.parse(FolderLocation.androidMediaStoreAudio),
       );
 
@@ -173,6 +181,7 @@ void main() {
         isNot(
           localRootProblemPresentation(
             LocalRootFault.permissionDenied,
+            _l10n,
             location:
                 FolderLocation.parse(FolderLocation.androidMediaStoreAudio),
           ).title,
@@ -185,6 +194,7 @@ void main() {
         final LocalRootProblemPresentation presentation =
             localRootProblemPresentation(
           fault,
+          _l10n,
           location: FolderLocation.parse(FolderLocation.androidMediaStoreAudio),
         );
 

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/track.dart';
 import '../../data/repositories/download_repository_provider.dart';
 import '../../data/repositories/music_library_repository_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../player/player_providers.dart';
 import '../playlists/playlist_providers.dart';
@@ -42,18 +43,18 @@ abstract final class SongActions {
     // throws: the removal the listener confirmed would never happen. The
     // copies to forget are worked out now as well, while the library that
     // showed the row is loaded: a reload still running has none to offer.
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final List<String> uris = _removalIds(ref, tracks, expandLogicalSources);
     final ProviderContainer container =
         ProviderScope.containerOf(context, listen: false);
     final bool confirmed = await showConfirmDialog(
       context,
-      title: 'Remove from Linthra',
+      title: l10n.libraryRemoveLinthra,
       message: tracks.length == 1
-          ? 'Remove “${tracks.first.title}” from Linthra? This will not delete '
-              'the original file or server item.'
-          : 'Remove ${tracks.length} songs from Linthra? This will not delete '
-              'the original files or server items.',
-      confirmLabel: 'Remove',
+          ? l10n
+              .libraryRemoveLinthraDeleteOriginalFileServer(tracks.first.title)
+          : l10n.libraryRemoveSongsLinthraDeleteOriginalFiles(tracks.length),
+      confirmLabel: l10n.libraryRemove,
     );
     if (!confirmed) return false;
 
@@ -93,14 +94,14 @@ abstract final class SongActions {
     // one playing when the listener confirms.
     final playback = ref.read(playbackControllerProvider);
     final repository = ref.read(downloadRepositoryProvider);
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final bool confirmed = await showConfirmDialog(
       context,
-      title: 'Remove offline copy',
+      title: l10n.libraryRemoveOfflineCopy,
       message: tracks.length == 1
-          ? 'Remove offline copy of “${tracks.first.title}”? You can still '
-              'stream it if your server is available.'
-          : 'Remove offline copies for ${tracks.length} songs?',
-      confirmLabel: 'Remove',
+          ? l10n.libraryRemoveOfflineCopyStillStreamServer(tracks.first.title)
+          : l10n.libraryRemoveOfflineCopiesSongs(tracks.length),
+      confirmLabel: l10n.libraryRemove,
     );
     if (!confirmed) return false;
 
@@ -124,7 +125,7 @@ abstract final class SongActions {
     }
 
     messenger.showSnackBar(
-      SnackBar(content: Text(_offlineSummary(removed, failed, skipped))),
+      SnackBar(content: Text(_offlineSummary(removed, failed, skipped, l10n))),
     );
     return true;
   }
@@ -152,15 +153,16 @@ abstract final class SongActions {
     return uris;
   }
 
-  static String _offlineSummary(int removed, int failed, int skipped) {
+  static String _offlineSummary(
+      int removed, int failed, int skipped, AppLocalizations l10n) {
     final StringBuffer buffer = StringBuffer()
       ..write(
         removed == 1
-            ? 'Removed offline copy for 1 song.'
+            ? l10n.libraryRemovedOfflineCopy1Song
             : 'Removed offline copies for $removed songs.',
       );
-    if (failed > 0) buffer.write(' $failed failed.');
-    if (skipped > 0) buffer.write(' $skipped skipped (currently playing).');
+    if (failed > 0) buffer.write(l10n.libraryFailed(failed));
+    if (skipped > 0) buffer.write(l10n.librarySkippedCurrentlyPlaying(skipped));
     return buffer.toString();
   }
 }

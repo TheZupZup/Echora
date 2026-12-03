@@ -5,6 +5,7 @@ import '../../../app/dimens.dart';
 import '../../../core/catalog/library_grouping.dart';
 import '../../../core/models/album.dart';
 import '../../../core/models/track.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/focus/focus_ring.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../../../shared/widgets/hover_highlight.dart';
@@ -65,7 +66,8 @@ class AlbumGridCard extends ConsumerWidget {
     // "<title>, <artist>" as a single tappable target instead of two labels.
     return MergeSemantics(
       child: ContextMenuRegion<CollectionAction>(
-        itemBuilder: (BuildContext context) => collectionMenuItems(),
+        itemBuilder: (BuildContext context) =>
+            collectionMenuItems(AppLocalizations.of(context)!),
         onSelected: (CollectionAction action) => runCollectionAction(
           context,
           ref,

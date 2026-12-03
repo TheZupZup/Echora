@@ -1,28 +1,29 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/app_localizations.dart';
 import '../album_sort.dart';
 import '../song_sort.dart';
 
 /// What each order is called, on the button and in its menu.
-String songSortLabel(SongSort sort) => switch (sort) {
-      SongSort.titleAscending => 'Title (A to Z)',
-      SongSort.titleDescending => 'Title (Z to A)',
-      SongSort.artistAscending => 'Artist (A to Z)',
-      SongSort.artistDescending => 'Artist (Z to A)',
-      SongSort.albumAscending => 'Album (A to Z)',
-      SongSort.albumDescending => 'Album (Z to A)',
-      SongSort.newestAdded => 'Date added (newest first)',
-      SongSort.oldestAdded => 'Date added (oldest first)',
+String songSortLabel(SongSort sort, AppLocalizations l10n) => switch (sort) {
+      SongSort.titleAscending => l10n.libraryTitleZ2,
+      SongSort.titleDescending => l10n.libraryTitleZ,
+      SongSort.artistAscending => l10n.libraryArtistZ,
+      SongSort.artistDescending => l10n.libraryArtistZ2,
+      SongSort.albumAscending => l10n.libraryAlbumZ,
+      SongSort.albumDescending => l10n.libraryAlbumZ2,
+      SongSort.newestAdded => l10n.libraryDateAddedNewestFirst,
+      SongSort.oldestAdded => l10n.libraryDateAddedOldestFirst,
     };
 
-String albumSortLabel(AlbumSort sort) => switch (sort) {
-      AlbumSort.titleAscending => 'Title (A to Z)',
-      AlbumSort.titleDescending => 'Title (Z to A)',
-      AlbumSort.artistAscending => 'Artist (A to Z)',
-      AlbumSort.artistDescending => 'Artist (Z to A)',
-      AlbumSort.newestAdded => 'Date added (newest first)',
-      AlbumSort.oldestAdded => 'Date added (oldest first)',
+String albumSortLabel(AlbumSort sort, AppLocalizations l10n) => switch (sort) {
+      AlbumSort.titleAscending => l10n.libraryTitleZ2,
+      AlbumSort.titleDescending => l10n.libraryTitleZ,
+      AlbumSort.artistAscending => l10n.libraryArtistZ,
+      AlbumSort.artistDescending => l10n.libraryArtistZ2,
+      AlbumSort.newestAdded => l10n.libraryDateAddedNewestFirst,
+      AlbumSort.oldestAdded => l10n.libraryDateAddedOldestFirst,
     };
 
 /// The Songs list's sort control. See [LibrarySortButton].
@@ -39,10 +40,10 @@ class SongSortButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LibrarySortButton<SongSort>(
         buttonKey: const Key('library_song_sort'),
-        tooltip: 'Sort songs',
+        tooltip: AppLocalizations.of(context)!.librarySortSongs,
         sort: sort,
         options: SongSort.values,
-        label: songSortLabel,
+        label: (SongSort s) => songSortLabel(s, AppLocalizations.of(context)!),
         groupOf: (SongSort option) => option.field,
         onSelected: onSelected,
       );
@@ -62,10 +63,11 @@ class AlbumSortButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LibrarySortButton<AlbumSort>(
         buttonKey: const Key('library_album_sort'),
-        tooltip: 'Sort albums',
+        tooltip: AppLocalizations.of(context)!.librarySortAlbums,
         sort: sort,
         options: AlbumSort.values,
-        label: albumSortLabel,
+        label: (AlbumSort s) =>
+            albumSortLabel(s, AppLocalizations.of(context)!),
         groupOf: (AlbumSort option) => option.field,
         onSelected: onSelected,
       );

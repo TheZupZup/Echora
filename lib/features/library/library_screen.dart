@@ -15,6 +15,7 @@ import '../../core/services/bulk_track_actions.dart';
 import '../../core/sources/local/folder_location.dart';
 import '../../core/sources/local/local_root_fault.dart';
 import '../../data/repositories/library_tab_store_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/layout/desktop_presentation.dart';
 import '../../shared/layout/pane_layout.dart';
@@ -333,7 +334,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
           appBar: _selecting
               ? _selectionAppBar(selected)
               : AppBar(
-                  title: const Text('Library'),
+                  title: Text(AppLocalizations.of(context)!.navigationLibrary),
                   // While searching, the chips under the box choose what
                   // shows, as on a music app's search screen.
                   bottom: browsing && _query.isEmpty ? _tabBar() : null,
@@ -379,10 +380,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       indicatorSize: TabBarIndicatorSize.label,
       labelColor: theme.colorScheme.secondary,
       unselectedLabelColor: theme.colorScheme.onSurfaceVariant,
-      tabs: const <Widget>[
-        Tab(text: 'Songs'),
-        Tab(text: 'Albums'),
-        Tab(text: 'Artists'),
+      tabs: <Widget>[
+        Tab(text: AppLocalizations.of(context)!.librarySongs),
+        Tab(text: AppLocalizations.of(context)!.libraryAlbums),
+        Tab(text: AppLocalizations.of(context)!.libraryArtists),
       ],
     );
   }
@@ -413,7 +414,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     // after a problem they do not have, and bury the one they do.
     switch (state.status) {
       case LibraryStatus.loading:
-        return const LoadingIndicator(label: 'Loading your library');
+        return LoadingIndicator(
+            label: AppLocalizations.of(context)!.libraryLoadingLibrary);
       case LibraryStatus.error:
         if (state.localRootsUnreadable && faults.isNotEmpty) {
           return _rootsUnavailable(faults);
@@ -435,7 +437,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
         // over the folder-pick prompt: tell the user their library is on its way
         // rather than implying it's empty, or (for Plex, which has no folder
         // hierarchy to fall back on) asking them for a folder they don't want.
-        final String? headline = syncingHeadline(syncingSources);
+        final String? headline =
+            syncingHeadline(syncingSources, AppLocalizations.of(context)!);
         if (headline != null) {
           return _LibrarySyncing(headline: headline);
         }
@@ -478,7 +481,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     // tabs the moment it connects, so its *first* sync lands here rather than in
     // [_statusBody]. Pass the syncing sources down so the catalog tabs say
     // "still filling" instead of "nothing in the synced catalog".
-    final String? syncHeadline = syncingHeadline(syncingSources);
+    final String? syncHeadline =
+        syncingHeadline(syncingSources, AppLocalizations.of(context)!);
     return Column(
       children: <Widget>[
         // Selection hides the search box, but the slot keeps exactly one child
@@ -548,7 +552,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                 padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
                 child: ChoiceChip(
                   key: Key('library_search_chip_${view.name}'),
-                  label: Text(view.label),
+                  label: Text(view.label(AppLocalizations.of(context)!)),
                   selected: _searchView == view,
                   onSelected: (_) => _showSearchView(view),
                 ),
@@ -596,10 +600,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     if (filtered.isEmpty) {
       if (_query.isNotEmpty) return const _NoResults();
       if (syncHeadline != null) return _CatalogFilling(headline: syncHeadline);
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.music_note_outlined,
-        title: 'No songs in the synced catalog',
-        message: 'You can still browse the connected server from Folders.',
+        title: AppLocalizations.of(context)!.librarySongsSyncedCatalog,
+        message: AppLocalizations.of(context)!
+            .libraryStillBrowseConnectedServerFolders,
       );
     }
     return _songsList(filtered, songs);
@@ -611,10 +616,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     if (filtered.isEmpty) {
       if (_query.isNotEmpty) return const _NoResults();
       if (syncHeadline != null) return _CatalogFilling(headline: syncHeadline);
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.album_outlined,
-        title: 'No albums in the synced catalog',
-        message: 'You can still browse the connected server from Folders.',
+        title: AppLocalizations.of(context)!.libraryAlbumsSyncedCatalog,
+        message: AppLocalizations.of(context)!
+            .libraryStillBrowseConnectedServerFolders,
       );
     }
     final AlbumSort sort = ref.watch(albumSortControllerProvider);
@@ -637,26 +643,27 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
         ),
         Expanded(
           child: ListDetailPanes(
-            listBuilder: (BuildContext context, bool paneVisible) =>
-                sorted == null
-                    ? const LoadingIndicator(label: 'Sorting your albums')
-                    : AlbumGrid(
-                        // A new order starts from its top.
-                        key: ValueKey<AlbumSort>(sort),
-                        albums: filterAlbums(sorted, _query),
-                        onOpen: (Album album) {
-                          if (!paneVisible) {
-                            context.push(AppRoutes.albumDetailPath(album.id));
-                            return;
-                          }
-                          setState(() {
-                            if (_paneAlbumId != album.id) {
-                              _paneAlbumSelection.clear();
-                            }
-                            _paneAlbumId = album.id;
-                          });
-                        },
-                      ),
+            listBuilder: (BuildContext context, bool paneVisible) => sorted ==
+                    null
+                ? LoadingIndicator(
+                    label: AppLocalizations.of(context)!.librarySortingAlbums)
+                : AlbumGrid(
+                    // A new order starts from its top.
+                    key: ValueKey<AlbumSort>(sort),
+                    albums: filterAlbums(sorted, _query),
+                    onOpen: (Album album) {
+                      if (!paneVisible) {
+                        context.push(AppRoutes.albumDetailPath(album.id));
+                        return;
+                      }
+                      setState(() {
+                        if (_paneAlbumId != album.id) {
+                          _paneAlbumSelection.clear();
+                        }
+                        _paneAlbumId = album.id;
+                      });
+                    },
+                  ),
             // A selection that is no longer in the filtered grid would leave
             // the pane showing an album the list says isn't there, so the pane
             // follows the search rather than outliving it.
@@ -670,10 +677,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                 selection: _paneAlbumSelection,
               );
             },
-            placeholderBuilder: (BuildContext context) =>
-                const DetailPanePlaceholder(
+            placeholderBuilder: (BuildContext context) => DetailPanePlaceholder(
               icon: Icons.album_outlined,
-              message: 'Pick an album to see its songs here.',
+              message: AppLocalizations.of(context)!.libraryPickAlbumSeeSongs,
             ),
           ),
         ),
@@ -687,10 +693,11 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     if (filtered.isEmpty) {
       if (_query.isNotEmpty) return const _NoResults();
       if (syncHeadline != null) return _CatalogFilling(headline: syncHeadline);
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.person_outline,
-        title: 'No artists in the synced catalog',
-        message: 'You can still browse the connected server from Folders.',
+        title: AppLocalizations.of(context)!.libraryArtistsSyncedCatalog,
+        message: AppLocalizations.of(context)!
+            .libraryStillBrowseConnectedServerFolders,
       );
     }
     return ListDetailPanes(
@@ -717,9 +724,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
           selection: _paneArtistSelection,
         );
       },
-      placeholderBuilder: (BuildContext context) => const DetailPanePlaceholder(
+      placeholderBuilder: (BuildContext context) => DetailPanePlaceholder(
         icon: Icons.person_outline,
-        message: 'Pick an artist to see their albums here.',
+        message: AppLocalizations.of(context)!.libraryPickArtistSeeTheirAlbums,
       ),
     );
   }
@@ -767,7 +774,8 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
           ),
           Expanded(
             child: waitingForDates
-                ? const LoadingIndicator(label: 'Sorting your songs')
+                ? LoadingIndicator(
+                    label: AppLocalizations.of(context)!.librarySortingSongs)
                 : AlphabetTrackList(
                     // A new order starts from its top. Within one order the
                     // list keeps its state, so a rescan or a selection never
@@ -798,27 +806,28 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     return AppBar(
       leading: IconButton(
         icon: const Icon(Icons.close),
-        tooltip: 'Cancel selection',
+        tooltip: AppLocalizations.of(context)!.libraryCancelSelection,
         onPressed: _exitSelection,
       ),
-      title: Text('${selected.length} selected'),
+      title:
+          Text(AppLocalizations.of(context)!.librarySelected(selected.length)),
       actions: <Widget>[
         if (actions.canAddToPlaylist)
           IconButton(
             icon: const Icon(Icons.playlist_add),
-            tooltip: 'Add to playlist',
+            tooltip: AppLocalizations.of(context)!.libraryAddPlaylist,
             onPressed: selected.isEmpty ? null : () => _addToPlaylist(selected),
           ),
         if (actions.canRemoveOfflineCopy)
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            tooltip: 'Remove offline copies',
+            tooltip: AppLocalizations.of(context)!.libraryRemoveOfflineCopies,
             onPressed: selected.isEmpty ? null : () => _removeOffline(selected),
           ),
         if (actions.canRemoveFromLibrary)
           IconButton(
             icon: const Icon(Icons.remove_circle_outline),
-            tooltip: 'Remove from Linthra',
+            tooltip: AppLocalizations.of(context)!.libraryRemoveLinthra,
             onPressed:
                 selected.isEmpty ? null : () => _removeFromLibrary(selected),
           ),
@@ -937,8 +946,8 @@ class _CatalogFilling extends StatelessWidget {
     return EmptyState(
       icon: Icons.sync_outlined,
       title: headline,
-      message: 'Your songs will appear here as soon as they’re in. '
-          'You can browse the connected server from Folders meanwhile.',
+      message:
+          AppLocalizations.of(context)!.librarySongsAppearSoonReBrowseConnected,
     );
   }
 }
@@ -946,14 +955,20 @@ class _CatalogFilling extends StatelessWidget {
 /// What a search shows, in chip order. [tab] is the tab a kind's results are
 /// in, or null for All.
 enum _SearchView {
-  all('All', null),
-  songs('Songs', 0),
-  albums('Albums', 1),
-  artists('Artists', 2);
+  all(null),
+  songs(0),
+  albums(1),
+  artists(2);
 
-  const _SearchView(this.label, this.tab);
+  const _SearchView(this.tab);
 
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+        _SearchView.all => l10n.libraryAll,
+        _SearchView.songs => l10n.librarySongs,
+        _SearchView.albums => l10n.libraryAlbums,
+        _SearchView.artists => l10n.libraryArtists,
+      };
+
   final int? tab;
 }
 
@@ -964,10 +979,10 @@ class _NoResults extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const EmptyState(
+    return EmptyState(
       icon: Icons.search_off,
-      title: 'No results found.',
-      message: 'Try a different search.',
+      title: AppLocalizations.of(context)!.libraryResultsFound,
+      message: AppLocalizations.of(context)!.libraryTryDifferentSearch,
     );
   }
 }
@@ -1004,8 +1019,7 @@ class _LibrarySyncing extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'This may take a moment. Your songs will appear here as soon as '
-              "they're in.",
+              AppLocalizations.of(context)!.libraryMayTakeMomentSongsAppearSoon,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -1058,7 +1072,7 @@ class _LibraryRootsUnavailable extends StatelessWidget {
       children: <Widget>[
         Text(
           faults.length == 1
-              ? "Your music folder isn't available"
+              ? AppLocalizations.of(context)!.libraryMusicFolderIsnAvailable
               : "${faults.length} of your music folders aren't available",
           style: theme.textTheme.titleMedium,
         ),
@@ -1079,6 +1093,7 @@ class _LibraryRootsUnavailable extends StatelessWidget {
                 LocalRootProblemPanel(
                   presentation: localRootProblemPresentation(
                     entry.value,
+                    AppLocalizations.of(context)!,
                     location: FolderLocation.parse(entry.key),
                   ),
                   onRetry: busy ? null : () => onRetry(entry.key),
@@ -1146,21 +1161,25 @@ class _LibraryEmpty extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              hasFolder ? 'No music found' : 'No music folder selected',
+              hasFolder
+                  ? AppLocalizations.of(context)!.libraryMusicFound
+                  : AppLocalizations.of(context)!.libraryMusicFolderSelected,
               style: theme.textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
               isDeviceLibrary
-                  ? "Android's music library reported no audio on this device."
+                  ? AppLocalizations.of(context)!
+                      .libraryAndroidMusicLibraryReportedAudioDevice
                   : selectedFolders.length > 1
                       ? 'Nothing playable turned up in your '
                           '${selectedFolders.length} music folders.'
                       : hasFolder
                           ? 'Nothing playable turned up in:\n'
                               '${location!.displayLabel}'
-                          : 'Choose a folder on your device to scan for music.',
+                          : AppLocalizations.of(context)!
+                              .libraryChooseFolderDeviceScanMusic,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -1169,7 +1188,7 @@ class _LibraryEmpty extends StatelessWidget {
             if (needsRepick) ...[
               const SizedBox(height: AppSpacing.sm),
               Text(
-                'Choose the folder again so Linthra can read it.',
+                AppLocalizations.of(context)!.libraryChooseFolderLinthraRead,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.error,
                 ),
@@ -1182,10 +1201,10 @@ class _LibraryEmpty extends StatelessWidget {
                 onPressed: onRescan,
                 child: Text(
                   isDeviceLibrary
-                      ? 'Rescan this device'
+                      ? AppLocalizations.of(context)!.libraryRescanDevice
                       : selectedFolders.length > 1
-                          ? 'Rescan folders'
-                          : 'Rescan folder',
+                          ? AppLocalizations.of(context)!.libraryRescanFolders
+                          : AppLocalizations.of(context)!.libraryRescanFolder,
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
@@ -1193,16 +1212,16 @@ class _LibraryEmpty extends StatelessWidget {
                 onPressed: onPick,
                 child: Text(
                   isDeviceLibrary
-                      ? 'Use a folder instead'
+                      ? AppLocalizations.of(context)!.libraryUseFolderInstead
                       : selectedFolders.length > 1
-                          ? 'Add a folder'
-                          : 'Change folder',
+                          ? AppLocalizations.of(context)!.libraryAddFolder2
+                          : AppLocalizations.of(context)!.libraryChangeFolder,
                 ),
               ),
             ] else
               FilledButton(
                 onPressed: onPick,
-                child: const Text('Select a folder'),
+                child: Text(AppLocalizations.of(context)!.librarySelectFolder),
               ),
           ],
         ),
@@ -1229,7 +1248,7 @@ class _LibraryError extends StatelessWidget {
             Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
             const SizedBox(height: AppSpacing.md),
             Text(
-              "Couldn't load your library",
+              AppLocalizations.of(context)!.libraryCouldnLoadLibrary,
               style: theme.textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
@@ -1246,7 +1265,7 @@ class _LibraryError extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             FilledButton.tonal(
               onPressed: onRetry,
-              child: const Text('Retry'),
+              child: Text(AppLocalizations.of(context)!.libraryRetry),
             ),
           ],
         ),

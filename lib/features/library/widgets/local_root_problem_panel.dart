@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/app_localizations.dart';
 import '../local_root_problem.dart';
 
 /// The recoverable state one unreadable local folder is shown in, wherever it
@@ -107,33 +108,36 @@ class LocalRootProblemPanel extends StatelessWidget {
                 FilledButton.tonalIcon(
                   onPressed: onRetry,
                   icon: const Icon(Icons.refresh, size: 18),
-                  label: const Text('Retry'),
+                  label: Text(AppLocalizations.of(context)!.libraryRetry),
                 ),
               if (showReselect)
                 OutlinedButton.icon(
                   onPressed: onReselect,
                   icon: const Icon(Icons.folder_open_outlined, size: 18),
-                  label: const Text('Select folder again'),
+                  label:
+                      Text(AppLocalizations.of(context)!.librarySelectFolder2),
                 ),
               if (showConfirmEmpty)
                 OutlinedButton.icon(
                   onPressed: onConfirmEmpty,
                   icon: const Icon(Icons.done, size: 18),
-                  label: const Text("It's empty on purpose"),
+                  label:
+                      Text(AppLocalizations.of(context)!.libraryEmptyPurpose),
                 ),
               if (onRemove != null)
                 TextButton.icon(
                   onPressed: onRemove,
                   icon: const Icon(Icons.remove_circle_outline, size: 18),
-                  label: const Text('Remove folder'),
+                  label:
+                      Text(AppLocalizations.of(context)!.libraryRemoveFolder),
                 ),
             ],
           ),
           if (onRemove != null) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Removing a folder only takes it out of Linthra. Your files are '
-              'never deleted.',
+              AppLocalizations.of(context)!
+                  .libraryRemovingFolderTakesLinthraFilesNever,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
           ],

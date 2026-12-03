@@ -5,6 +5,7 @@ import '../../../app/dimens.dart';
 import '../../../core/catalog/library_grouping.dart';
 import '../../../core/models/album.dart';
 import '../../../core/models/track.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../../player/widgets/album_artwork.dart';
 import '../../playlists/widgets/add_to_playlist_sheet.dart';
@@ -34,7 +35,8 @@ class AlbumTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ThemeData theme = Theme.of(context);
     return ContextMenuRegion<CollectionAction>(
-      itemBuilder: (BuildContext context) => collectionMenuItems(),
+      itemBuilder: (BuildContext context) =>
+          collectionMenuItems(AppLocalizations.of(context)!),
       onSelected: (CollectionAction action) =>
           runCollectionAction(context, ref, action, _tracks(ref)),
       child: ListTile(
@@ -54,7 +56,7 @@ class AlbumTile extends ConsumerWidget {
           ),
         ),
         subtitle: Text(
-          _labelled(_subtitle(album)),
+          _labelled(_subtitle(album, AppLocalizations.of(context)!)),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: theme.textTheme.bodyMedium?.copyWith(
@@ -87,13 +89,13 @@ class AlbumTile extends ConsumerWidget {
     return subtitle.isEmpty ? label : '$label · $subtitle';
   }
 
-  static String _subtitle(Album album) {
-    final String count = _countLabel(album.trackCount);
+  static String _subtitle(Album album, AppLocalizations l10n) {
+    final String count = _countLabel(album.trackCount, l10n);
     final String? artist = album.artistName;
     if (artist == null || artist.isEmpty) return count;
     return '$artist • $count';
   }
 
-  static String _countLabel(int count) =>
-      count == 1 ? '1 song' : '$count songs';
+  static String _countLabel(int count, AppLocalizations l10n) =>
+      count == 1 ? l10n.librarySongCount(1) : l10n.librarySongCount(count);
 }

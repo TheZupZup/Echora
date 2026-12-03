@@ -500,15 +500,6 @@
   "@libraryAddPlaylist": {
     "description": "[library] Add to playlist"
   },
-  "librarySongs2": "{count} songs",
-  "@librarySongs2": {
-    "description": "[library] $trackCount songs",
-    "placeholders": {
-      "count": {
-        "description": "count"
-      }
-    }
-  },
   "libraryAlbumActions": "More album actions",
   "@libraryAlbumActions": {
     "description": "[library] More album actions"
@@ -7103,5 +7094,41 @@
         "description": "kbps"
       }
     }
+  },
+  "librarySongCount": "{count, plural, =1{1 song} other{{count} songs}}",
+  "@librarySongCount": {
+    "description": "[library] Song count (plural)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "description": "Number of songs"
+      }
+    }
+  },
+  "libraryAlbumCount": "{count, plural, =1{1 album} other{{count} albums}}",
+  "@libraryAlbumCount": {
+    "description": "[library] Album count (plural)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "description": "Number of albums"
+      }
+    }
+  },
+  "libraryAll": "All",
+  "@libraryAll": {
+    "description": "[library] Filter chip: show all media types"
+  },
+  "libraryArtist": "Artist",
+  "@libraryArtist": {
+    "description": "[library] Search results section header"
+  },
+  "libraryAlbum": "Album",
+  "@libraryAlbum": {
+    "description": "[library] Search results section header"
+  },
+  "libraryRemove": "Remove",
+  "@libraryRemove": {
+    "description": "[library] Confirm-dialog button: remove from Linthra"
   }
 }

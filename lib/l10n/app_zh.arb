@@ -173,5 +173,41 @@
         "description": "kbps"
       }
     }
+  },
+  "librarySongCount": "{count, plural, =1{1 首歌曲} other{{count} 首歌曲}}",
+  "@librarySongCount": {
+    "description": "[library] Song count (plural)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "description": "Number of songs"
+      }
+    }
+  },
+  "libraryAlbumCount": "{count, plural, =1{1 张专辑} other{{count} 张专辑}}",
+  "@libraryAlbumCount": {
+    "description": "[library] Album count (plural)",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "description": "Number of albums"
+      }
+    }
+  },
+  "libraryAll": "全部",
+  "@libraryAll": {
+    "description": "[library] Filter chip: show all media types"
+  },
+  "libraryArtist": "艺术家",
+  "@libraryArtist": {
+    "description": "[library] Search results section header"
+  },
+  "libraryAlbum": "专辑",
+  "@libraryAlbum": {
+    "description": "[library] Search results section header"
+  },
+  "libraryRemove": "移除",
+  "@libraryRemove": {
+    "description": "[library] Confirm-dialog button: remove from Linthra"
   }
 }

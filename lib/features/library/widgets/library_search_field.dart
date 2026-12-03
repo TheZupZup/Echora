@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// The Library search box. A thin, themed wrapper over [TextField] that filters
 /// the active tab as the user types and offers a clear button once there's text.
@@ -37,13 +38,14 @@ class LibrarySearchField extends StatelessWidget {
         textInputAction: TextInputAction.search,
         decoration: InputDecoration(
           isDense: true,
-          hintText: 'Search songs, albums, artists',
+          hintText:
+              AppLocalizations.of(context)!.librarySearchSongsAlbumsArtists,
           prefixIcon: const Icon(Icons.search),
           suffixIcon: hasText
               ? IconButton(
                   key: const Key('library_search_clear'),
                   icon: const Icon(Icons.close),
-                  tooltip: 'Clear search',
+                  tooltip: AppLocalizations.of(context)!.libraryClearSearch,
                   onPressed: onClear,
                 )
               : null,

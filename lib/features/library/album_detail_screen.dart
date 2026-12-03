@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import 'package:go_router/go_router.dart';
+
 import '../../app/dimens.dart';
 import '../../app/routes.dart';
 import '../../core/catalog/library_grouping.dart';
@@ -11,6 +11,7 @@ import '../../core/catalog/text_folding.dart';
 import '../../core/models/album.dart';
 import '../../core/models/track.dart';
 import '../../data/repositories/download_repository_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/layout/pane_layout.dart';
 import '../../shared/widgets/empty_state.dart';
@@ -84,7 +85,8 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
     if (state.status == LibraryStatus.loading) {
       return Scaffold(
         appBar: AppBar(),
-        body: const LoadingIndicator(label: 'Loading album'),
+        body: LoadingIndicator(
+            label: AppLocalizations.of(context)!.libraryLoadingAlbum),
       );
     }
 
@@ -107,10 +109,10 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
     if (album == null || tracks.isEmpty) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(
+        body: EmptyState(
           icon: Icons.album_outlined,
-          title: 'Album not found',
-          message: 'It may have been removed from your library.',
+          title: AppLocalizations.of(context)!.libraryAlbumFound,
+          message: AppLocalizations.of(context)!.libraryMayBeenRemovedLibrary,
         ),
       );
     }
@@ -140,7 +142,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
                 if (canDownloadAll)
                   IconButton(
                     icon: const Icon(Icons.download_outlined),
-                    tooltip: 'Download all songs',
+                    tooltip: AppLocalizations.of(context)!.libraryDownloadSongs,
                     onPressed: () => CollectionDownloadActions.downloadAll(
                       context,
                       ref,
@@ -150,7 +152,8 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
                   ),
                 IconButton(
                   icon: const Icon(Icons.playlist_add),
-                  tooltip: 'Add all songs to playlist',
+                  tooltip:
+                      AppLocalizations.of(context)!.libraryAddSongsPlaylist,
                   onPressed: () => showAddToPlaylistSheet(context, tracks),
                 ),
               ],
@@ -278,14 +281,15 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
     return AppBar(
       leading: IconButton(
         icon: const Icon(Icons.close),
-        tooltip: 'Cancel selection',
+        tooltip: AppLocalizations.of(context)!.libraryCancelSelection,
         onPressed: _exitSelection,
       ),
-      title: Text('${selected.length} selected'),
+      title:
+          Text(AppLocalizations.of(context)!.librarySelected(selected.length)),
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.playlist_add),
-          tooltip: 'Add to playlist',
+          tooltip: AppLocalizations.of(context)!.libraryAddPlaylist,
           onPressed:
               selected.isEmpty ? null : () => _addSelectedToPlaylist(selected),
         ),
@@ -362,7 +366,9 @@ class _AlbumHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String count = trackCount == 1 ? '1 song' : '$trackCount songs';
+    final String count = trackCount == 1
+        ? AppLocalizations.of(context)!.librarySongCount(1)
+        : AppLocalizations.of(context)!.librarySongCount(trackCount);
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(
@@ -396,7 +402,7 @@ class _AlbumHeader extends StatelessWidget {
                 child: FilledButton.icon(
                   onPressed: () => onAction(CollectionAction.play),
                   icon: const Icon(Icons.play_arrow),
-                  label: const Text('Play'),
+                  label: Text(AppLocalizations.of(context)!.libraryPlay),
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
@@ -404,7 +410,7 @@ class _AlbumHeader extends StatelessWidget {
                 child: FilledButton.tonalIcon(
                   onPressed: () => onAction(CollectionAction.shuffle),
                   icon: const Icon(Icons.shuffle),
-                  label: const Text('Shuffle'),
+                  label: Text(AppLocalizations.of(context)!.libraryShuffle),
                 ),
               ),
               // Play and Shuffle replace the queue, so the two actions that
@@ -413,8 +419,9 @@ class _AlbumHeader extends StatelessWidget {
               // right-click menu, so the page and the card agree.
               PopupMenuButton<CollectionAction>(
                 icon: const Icon(Icons.more_vert),
-                tooltip: 'More album actions',
-                itemBuilder: (BuildContext context) => queueMenuItems(),
+                tooltip: AppLocalizations.of(context)!.libraryAlbumActions,
+                itemBuilder: (BuildContext context) =>
+                    queueMenuItems(AppLocalizations.of(context)!),
                 onSelected: onAction,
               ),
             ],

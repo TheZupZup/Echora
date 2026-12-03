@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/track.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../player/now_playing_after_play.dart';
 import '../../player/player_providers.dart';
 import '../../player/shuffle_play.dart';
@@ -26,14 +27,15 @@ enum CollectionAction {
 }
 
 /// The entries, in the order a listener reaches for them.
-List<PopupMenuEntry<CollectionAction>> collectionMenuItems() {
+List<PopupMenuEntry<CollectionAction>> collectionMenuItems(
+    AppLocalizations l10n) {
   return <PopupMenuEntry<CollectionAction>>[
-    _item(CollectionAction.play, Icons.play_arrow, 'Play'),
-    _item(CollectionAction.shuffle, Icons.shuffle, 'Shuffle'),
+    _item(CollectionAction.play, Icons.play_arrow, l10n.libraryPlay),
+    _item(CollectionAction.shuffle, Icons.shuffle, l10n.libraryShuffle),
     const PopupMenuDivider(),
-    ...queueMenuItems(),
-    _item(
-        CollectionAction.addToPlaylist, Icons.playlist_add, 'Add to playlist'),
+    ...queueMenuItems(l10n),
+    _item(CollectionAction.addToPlaylist, Icons.playlist_add,
+        l10n.libraryAddPlaylist),
   ];
 }
 
@@ -44,10 +46,11 @@ List<PopupMenuEntry<CollectionAction>> collectionMenuItems() {
 /// instead of repeating what is already a tap away. Same values, same commands
 /// behind [runCollectionAction], so a menu built from these behaves exactly
 /// like the same entries in [collectionMenuItems].
-List<PopupMenuEntry<CollectionAction>> queueMenuItems() {
+List<PopupMenuEntry<CollectionAction>> queueMenuItems(AppLocalizations l10n) {
   return <PopupMenuEntry<CollectionAction>>[
-    _item(CollectionAction.playNext, Icons.queue_music, 'Play next'),
-    _item(CollectionAction.addToQueue, Icons.add_to_queue, 'Add to queue'),
+    _item(CollectionAction.playNext, Icons.queue_music, l10n.libraryPlayNext),
+    _item(
+        CollectionAction.addToQueue, Icons.add_to_queue, l10n.libraryAddQueue),
   ];
 }
 

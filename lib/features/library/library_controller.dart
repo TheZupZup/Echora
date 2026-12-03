@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/catalog/library_grouping.dart';
@@ -24,6 +25,8 @@ import '../../data/repositories/music_library_repository_provider.dart';
 import '../../data/repositories/pending_track_move_store_provider.dart';
 import '../../data/repositories/play_history_repository_provider.dart';
 import '../../data/repositories/playlist_repository_provider.dart';
+import '../../l10n/app_localizations.dart';
+import '../settings/hub/language_controller.dart';
 import 'library_providers.dart';
 import 'library_state.dart';
 import 'local_root_availability_controller.dart';
@@ -33,6 +36,11 @@ import 'selected_folder_controller.dart';
 /// Drives the Library screen: loads tracks from the [MusicLibraryRepository]
 /// and exposes them as a [LibraryState].
 class LibraryController extends Notifier<LibraryState> {
+  AppLocalizations get l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   int _scanGeneration = 0;
   int _loadGeneration = 0;
   Future<void> _localMutationTail = Future<void>.value();
@@ -389,7 +397,7 @@ class LibraryController extends Notifier<LibraryState> {
         // With nothing indexed at all the message *is* the whole answer, so
         // that case keeps the error state.
         await _showCatalogOrError(
-          scan.firstFailureMessage ?? _scanFailedMessage,
+          scan.firstFailureMessage ?? _scanFailedMessage(l10n),
           // Only when the walk itself diagnosed a folder, and only when the
           // folders it walked are the ones the user has configured. A scan that
           // read nothing for some other reason is not a folder problem, and a
@@ -518,7 +526,7 @@ class LibraryController extends Notifier<LibraryState> {
       // Show it, for the same reason a scan that could write nothing does:
       // an error page in its place says the music is gone, and its advice to
       // select the folder again would not help.
-      await _showCatalogOrError(_scanFailedMessage);
+      await _showCatalogOrError(_scanFailedMessage(l10n));
       return report;
     }
   }
@@ -671,13 +679,11 @@ class LibraryController extends Notifier<LibraryState> {
 
   static const String _localSourceId = 'local';
 
-  static const String _scanFailedMessage =
-      "Couldn't scan that folder. Try selecting it again, or pick a different "
-      'folder.';
+  static String _scanFailedMessage(AppLocalizations l10n) =>
+      l10n.libraryCouldnScanFolderTrySelectingPick;
 
-  static const String _loadFailedMessage =
-      "Couldn't open your music library. Try again, or rescan your music "
-      'folder.';
+  static String _loadFailedMessage(AppLocalizations l10n) =>
+      l10n.libraryCouldnOpenMusicLibraryTryRescan;
 
   /// Shows the loading state, unless the library already has music on screen.
   ///
@@ -710,7 +716,7 @@ class LibraryController extends Notifier<LibraryState> {
       }
     } catch (_) {
       if (generation == _loadGeneration) {
-        state = const LibraryState.error(_loadFailedMessage);
+        state = LibraryState.error(_loadFailedMessage(l10n));
       }
     }
   }

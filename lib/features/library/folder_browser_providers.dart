@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/music_folder.dart';
 import '../../core/services/folder_browsable_music_source.dart';
 import '../../core/sources/jellyfin/jellyfin_folder_browser_source.dart';
 import '../../core/sources/subsonic/subsonic_folder_browser_source.dart';
+import '../../l10n/app_localizations.dart';
+import '../settings/hub/language_controller.dart';
 import '../settings/jellyfin/jellyfin_settings_controller.dart';
 import '../settings/subsonic/subsonic_settings_controller.dart';
 import '../settings/subsonic/subsonic_settings_providers.dart';
@@ -142,5 +145,9 @@ FolderBrowsableMusicSource _source(Ref ref, String sourceId) {
   for (final FolderBrowsableMusicSource source in sources) {
     if (source.id == sourceId) return source;
   }
-  throw StateError('The selected music source is no longer connected.');
+  final AppLocalizations l10n = lookupAppLocalizations(
+    ref.read(languageControllerProvider).materialLocale ??
+        PlatformDispatcher.instance.locales.first,
+  );
+  throw StateError(l10n.librarySelectedMusicSourceLongerConnected);
 }

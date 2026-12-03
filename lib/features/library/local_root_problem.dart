@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/sources/local/folder_location.dart';
 import '../../core/sources/local/local_root_fault.dart';
+import '../../l10n/app_localizations.dart';
 
 /// What the app says about one configured local folder that is not readable
 /// right now: a glyph, a short title, what happened, and what to do about it.
@@ -82,7 +83,8 @@ class LocalRootProblemPresentation {
 /// same, which is what lets a widget test cover states a real machine is
 /// awkward to hold in.
 LocalRootProblemPresentation localRootProblemPresentation(
-  LocalRootFault fault, {
+  LocalRootFault fault,
+  AppLocalizations l10n, {
   required FolderLocation location,
 }) {
   // Android's device-wide library is not a folder: it cannot be missing, it
@@ -95,23 +97,19 @@ LocalRootProblemPresentation localRootProblemPresentation(
     // permission problem. Telling that user their music access is off would be
     // both wrong and contradicted by the scan summary two lines away.
     if (fault == LocalRootFault.permissionDenied) {
-      return const LocalRootProblemPresentation(
+      return LocalRootProblemPresentation(
         icon: Icons.lock_outline,
-        title: 'Device music access is off',
-        explanation: "Linthra can no longer read this device's music library. "
-            'The music it already indexed stays in your library.',
-        guidance: 'Re-enable music access in Android settings, then retry. You '
-            'can use a folder instead at any time.',
+        title: l10n.libraryDeviceMusicAccessOff,
+        explanation: l10n.libraryLinthraLongerReadDeviceMusicLibrary,
+        guidance: l10n.libraryReEnableMusicAccessAndroidSettings,
         canReselect: false,
       );
     }
-    return const LocalRootProblemPresentation(
+    return LocalRootProblemPresentation(
       icon: Icons.error_outline,
-      title: "Device music can't be read",
-      explanation: "Linthra couldn't read this device's music library, and "
-          "Android didn't say why. The music it already indexed stays in your "
-          'library.',
-      guidance: 'Retry. You can select a folder instead at any time.',
+      title: l10n.libraryDeviceMusicRead,
+      explanation: l10n.libraryLinthraCouldnReadDeviceMusicLibrary,
+      guidance: l10n.libraryRetrySelectFolderInsteadTime,
       canReselect: false,
     );
   }
@@ -125,70 +123,54 @@ LocalRootProblemPresentation localRootProblemPresentation(
   // picking the same provider again would change nothing. Those fall through to
   // the honest wording below.
   if (location.isContentUri && fault == LocalRootFault.permissionDenied) {
-    return const LocalRootProblemPresentation(
+    return LocalRootProblemPresentation(
       icon: Icons.lock_outline,
-      title: 'Folder access was revoked',
-      explanation: "Linthra no longer has permission to read this folder. Its "
-          'music stays in your library.',
-      guidance: 'Select the folder again with the system folder chooser to '
-          'restore access.',
+      title: l10n.libraryFolderAccessRevoked,
+      explanation: l10n.libraryLinthraLongerPermissionReadFolderMusic,
+      guidance: l10n.librarySelectFolderSystemFolderChooserRestore,
       canReselect: true,
     );
   }
 
   switch (fault) {
     case LocalRootFault.missing:
-      return const LocalRootProblemPresentation(
+      return LocalRootProblemPresentation(
         icon: Icons.folder_off_outlined,
-        title: 'Folder not found',
-        explanation: "Linthra can't find this folder any more. The drive may "
-            'be disconnected, or the folder may have been moved, renamed or '
-            'deleted. Its music stays in your library either way.',
-        guidance: 'Reconnect the drive and retry, or select the folder again '
-            'if the music moved.',
+        title: l10n.libraryFolderFound,
+        explanation: l10n.libraryLinthraFindFolderDriveMayDisconnected,
+        guidance: l10n.libraryReconnectDriveRetrySelectFolderMusic,
         canReselect: true,
       );
     case LocalRootFault.permissionDenied:
-      return const LocalRootProblemPresentation(
+      return LocalRootProblemPresentation(
         icon: Icons.lock_outline,
-        title: 'Permission denied',
-        explanation: "This folder is still there, but Linthra isn't allowed to "
-            'read it. Its permissions may have changed, or the access Linthra '
-            'was given was withdrawn. Its music stays in your library.',
-        guidance: "Check the folder's permissions and retry, or select the "
-            'folder again to grant access.',
+        title: l10n.libraryPermissionDenied,
+        explanation: l10n.libraryFolderStillLinthraIsnAllowedRead,
+        guidance: l10n.libraryCheckFolderPermissionsRetrySelectFolder,
         canReselect: true,
       );
     case LocalRootFault.unavailable:
-      return const LocalRootProblemPresentation(
+      return LocalRootProblemPresentation(
         icon: Icons.link_off,
-        title: "Storage isn't responding",
-        explanation: "The drive or network share this folder lives on isn't "
-            'responding right now. Nothing about your setup changed, and its '
-            'music stays in your library.',
-        guidance: 'Reconnect it, or wait for it to come back: Linthra retries '
-            'on its own and picks the folder up as soon as it answers.',
+        title: l10n.libraryStorageIsnResponding,
+        explanation: l10n.libraryDriveNetworkShareFolderLivesIsn,
+        guidance: l10n.libraryReconnectWaitComeBackLinthraRetries,
         canReselect: true,
       );
     case LocalRootFault.unknown:
-      return const LocalRootProblemPresentation(
+      return LocalRootProblemPresentation(
         icon: Icons.error_outline,
-        title: "Folder can't be read",
-        explanation: "Linthra couldn't read this folder, and the system didn't "
-            'say why. Its music stays in your library.',
-        guidance: 'Retry, or select the folder again to restore access.',
+        title: l10n.libraryFolderRead,
+        explanation: l10n.libraryLinthraCouldnReadFolderSystemDidn,
+        guidance: l10n.libraryRetrySelectFolderRestoreAccess,
         canReselect: true,
       );
     case LocalRootFault.empty:
-      return const LocalRootProblemPresentation(
+      return LocalRootProblemPresentation(
         icon: Icons.folder_outlined,
-        title: 'Folder is empty',
-        explanation: 'This folder is there but empty, though your library has '
-            "music from it. If it's a drive or network share, it may not be "
-            'mounted. Its music stays in your library.',
-        guidance: 'Mount the drive or share and Linthra picks the folder up on '
-            'its own. If you emptied it on purpose, say so to take its music '
-            'out of your library.',
+        title: l10n.libraryFolderEmpty2,
+        explanation: l10n.libraryFolderEmptyThoughLibraryMusicDrive,
+        guidance: l10n.libraryMountDriveShareLinthraPicksFolder,
         canReselect: true,
         canConfirmEmpty: true,
       );

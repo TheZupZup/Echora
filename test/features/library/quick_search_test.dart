@@ -1,9 +1,13 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/core/models/playlist.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/library/quick_search.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
 
 // ---------------------------------------------------------------------------
 // Fixtures
@@ -210,7 +214,7 @@ void main() {
           results.groups[QuickSearchKind.playlist]!.single;
 
       expect(row.title, 'Late night drive');
-      expect(row.subtitle, '2 songs');
+      expect(row.subtitle(_l10n), '2 songs');
       expect((row as QuickSearchPlaylist).playlist.id, 'pl-1');
     });
 
@@ -228,7 +232,7 @@ void main() {
       );
 
       expect(
-        results.groups[QuickSearchKind.playlist]!.single.subtitle,
+        results.groups[QuickSearchKind.playlist]!.single.subtitle(_l10n),
         '1 song • Jellyfin',
       );
     });
@@ -255,7 +259,7 @@ void main() {
         tracks: <Track>[_track('a', 'Untitled')],
       );
 
-      expect(results.rows.single.subtitle, isNull);
+      expect(results.rows.single.subtitle(_l10n), isNull);
     });
 
     test('a zero limit yields nothing instead of throwing', () {

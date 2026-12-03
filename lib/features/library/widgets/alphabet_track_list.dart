@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../app/dimens.dart';
 import '../../../core/catalog/library_grouping.dart';
 import '../../../core/models/track.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/focus/focus_ring.dart';
 import '../../../shared/focus/list_keyboard_navigation.dart';
 import '../song_sort.dart';
@@ -230,8 +231,8 @@ class _AlphabetTrackListState extends State<AlphabetTrackList> {
     return switch (letter) {
       '#' => 'Jump to $things starting with a number or symbol',
       kUnknownSongSection => widget.sort.field == SongSortField.album
-          ? 'Jump to songs with no album'
-          : 'Jump to songs with no artist',
+          ? AppLocalizations.of(context)!.libraryJumpSongsAlbum
+          : AppLocalizations.of(context)!.libraryJumpSongsArtist,
       _ => 'Jump to $letter',
     };
   }
