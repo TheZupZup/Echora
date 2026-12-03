@@ -42,7 +42,7 @@ class SupportAction {
     this.url,
   }) : assert(
           kind != SupportActionKind.externalLink || url != null,
-          'An externalLink action must carry the URL to open.',
+          'An external-link action must carry its URL to open.',
         );
 
   /// Stable identifier, handy for widget keys and tests. Never shown to users.

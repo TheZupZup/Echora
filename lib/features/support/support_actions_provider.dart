@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/app_localizations.dart';
+import '../settings/hub/language_controller.dart';
 import 'support_action.dart';
 
 /// The distribution channel a build targets, used **only** to decide which
@@ -86,28 +89,31 @@ abstract final class SupportLinks {
 }
 
 /// Builds the support actions offered for [distribution].
-List<SupportAction> supportActionsFor(SupportDistribution distribution) {
+List<SupportAction> supportActionsFor(
+  SupportDistribution distribution,
+  AppLocalizations l10n,
+) {
   final List<SupportAction> actions = <SupportAction>[
-    const SupportAction(
+    SupportAction(
       id: 'github-sponsors',
-      title: 'GitHub Sponsors',
-      description: 'Sponsor Linthra on GitHub — one-off or monthly.',
+      title: l10n.supportGithubSponsors,
+      description: l10n.supportSponsorLinthraGithubOffMonthly,
       icon: Icons.favorite_outline,
       kind: SupportActionKind.externalLink,
       url: SupportLinks.gitHubSponsors,
     ),
-    const SupportAction(
+    SupportAction(
       id: 'supporter-model',
-      title: 'Funding & supporter model',
-      description: 'How support is used and what is planned.',
+      title: l10n.supportFundingSupporterModel,
+      description: l10n.supportHowSupportUsedWhatPlanned,
       icon: Icons.volunteer_activism_outlined,
       kind: SupportActionKind.externalLink,
       url: SupportLinks.supporterModel,
     ),
-    const SupportAction(
+    SupportAction(
       id: 'source-code',
-      title: 'View source code',
-      description: 'Linthra is open source — read, build, and contribute.',
+      title: l10n.supportViewSourceCode,
+      description: l10n.supportLinthraOpenSourceReadBuildContribute,
       icon: Icons.code_outlined,
       kind: SupportActionKind.externalLink,
       url: SupportLinks.sourceCode,
@@ -120,11 +126,10 @@ List<SupportAction> supportActionsFor(SupportDistribution distribution) {
           action.id == 'github-sponsors' || action.id == 'supporter-model',
     );
     actions.add(
-      const SupportAction(
+      SupportAction(
         id: 'play-supporter',
-        title: 'Become a supporter',
-        description: 'One-time supporter purchases are coming to the Play '
-            'Store edition.',
+        title: l10n.supportBecomeSupporter,
+        description: l10n.supportTimeSupporterPurchasesComingPlayStore,
         icon: Icons.card_giftcard_outlined,
         kind: SupportActionKind.comingSoon,
       ),
@@ -139,7 +144,11 @@ final supportActionsProvider = Provider<List<SupportAction>>((ref) {
   if (!supportLinksEnabled) {
     return const <SupportAction>[];
   }
-  return supportActionsFor(ref.watch(supportDistributionProvider));
+  final AppLocalizations l10n = lookupAppLocalizations(
+    ref.read(languageControllerProvider).materialLocale ??
+        PlatformDispatcher.instance.locales.first,
+  );
+  return supportActionsFor(ref.watch(supportDistributionProvider), l10n);
 });
 
 /// Whether the in-app "Support Linthra" entry point should be shown.

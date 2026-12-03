@@ -164,10 +164,11 @@ class _KeyboardShortcutsHelpListState
               const SizedBox(height: AppSpacing.md),
               Text(
                 <String>[
-                  'Media keys are handled by your desktop, so they are not '
-                      'listed here.',
+                  AppLocalizations.of(context)!
+                      .helpMediaKeysHandledDesktopListed,
                   if (canRemap)
-                    'Shortcuts can be changed in Settings → Music & playback.',
+                    AppLocalizations.of(context)!
+                        .helpShortcutsChangedSettingsMusicPlayback,
                 ].join(' '),
                 style: theme.textTheme.bodySmall?.copyWith(color: muted),
               ),

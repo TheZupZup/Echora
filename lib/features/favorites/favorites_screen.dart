@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/dimens.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/loading_indicator.dart';
 import '../library/widgets/alphabet_track_list.dart';
@@ -19,19 +20,22 @@ class FavoritesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final favorites = ref.watch(favoriteTracksProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Favorites')),
+      appBar:
+          AppBar(title: Text(AppLocalizations.of(context)!.favoritesFavorites)),
       body: favorites.when(
         // Recomputed whenever a heart or the library changes: keep the list on
         // screen until the new one is ready, rather than blanking it and
         // bringing it back at the top.
         skipLoadingOnReload: true,
-        loading: () => const LoadingIndicator(label: 'Loading favourites'),
+        loading: () => LoadingIndicator(
+            label: AppLocalizations.of(context)!.favoritesLoadingFavourites),
         error: (_, __) => const _FavoritesError(),
         data: (tracks) => tracks.isEmpty
-            ? const EmptyState(
+            ? EmptyState(
                 icon: Icons.favorite_border,
-                title: 'No favorites yet',
-                message: 'Use the heart on a track to add it here.',
+                title: AppLocalizations.of(context)!.favoritesFavoritesYet,
+                message:
+                    AppLocalizations.of(context)!.favoritesUseHeartTrackAdd,
               )
             : AlphabetTrackList(tracks: tracks),
       ),
@@ -54,7 +58,7 @@ class _FavoritesError extends StatelessWidget {
             Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
             const SizedBox(height: AppSpacing.md),
             Text(
-              "Couldn't load your favorites",
+              AppLocalizations.of(context)!.favoritesCouldnLoadFavorites,
               style: theme.textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),

@@ -5459,6 +5459,29 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String downloadsDownloadingBatchProgress(
+      Object label, Object completed, Object requested) {
+    return 'Downloading “$label”: $completed of $requested';
+  }
+
+  @override
+  String downloadsDownloadingPercentOf(
+      Object percent, Object received, Object total) {
+    return 'Downloading… $percent%  •  $received of $total';
+  }
+
+  @override
+  String downloadsDownloadingReceived(Object received) {
+    return 'Downloading… $received';
+  }
+
+  @override
+  String get downloadsDownloadingStatus => 'Downloading…';
+
+  @override
+  String get downloadsDownloadAction => 'Download';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/github_device_authorization.dart';
@@ -9,6 +10,8 @@ import '../../core/repositories/github_sponsor_token_store.dart';
 import '../../core/services/github_sponsor_client.dart';
 import '../../data/repositories/github_sponsor_token_store_provider.dart';
 import '../../data/services/github_sponsor_client_provider.dart';
+import '../../l10n/app_localizations.dart';
+import '../settings/hub/language_controller.dart';
 
 /// How long a successful GitHub Sponsor verification may stay trusted without
 /// another check.
@@ -27,6 +30,11 @@ final githubSponsorRevalidationIntervalProvider = Provider<Duration>(
 /// when it returns, so a late answer never writes over a newer status: the
 /// newest operation decides, and a disconnect always wins.
 class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
+  AppLocalizations get l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   Timer? _revalidationTimer;
   DateTime? _lastActiveVerificationAt;
   int _operationEpoch = 0;
@@ -53,9 +61,9 @@ class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
 
     final GitHubSponsorClient client = ref.watch(githubSponsorClientProvider);
     if (!client.isConfigured) {
-      return const GitHubSponsorStatus(
+      return GitHubSponsorStatus(
         access: GitHubSponsorAccess.unavailable,
-        message: 'GitHub sponsor verification is not configured in this build.',
+        message: l10n.supportGithubSponsorVerificationConfiguredBuild,
       );
     }
 
@@ -107,8 +115,8 @@ class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
       final GitHubDeviceAuthorization authorization =
           await client.requestDeviceAuthorization();
       if (operation != _operationEpoch) {
-        throw const GitHubSponsorAuthenticationException(
-          'GitHub authorization was cancelled.',
+        throw GitHubSponsorAuthenticationException(
+          l10n.supportGithubAuthorizationCancelled,
         );
       }
       return authorization;
@@ -285,11 +293,10 @@ class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
       }
       // The token is still stored, and checked again at the next launch, so
       // there is still something to disconnect.
-      state = const AsyncData(
+      state = AsyncData(
         GitHubSponsorStatus(
           access: GitHubSponsorAccess.error,
-          message: 'Could not remove the GitHub authorization from this '
-              'device. Try again.',
+          message: l10n.supportCouldRemoveGithubAuthorizationDeviceTry,
           connected: true,
         ),
       );
@@ -332,7 +339,7 @@ class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
       login: verification.login,
       message: verification.hasActiveMonthlySponsorship
           ? null
-          : 'This GitHub account does not have an active monthly sponsorship.',
+          : l10n.supportGithubAccountActiveMonthlySponsorship,
       connected: true,
     );
   }
@@ -373,7 +380,7 @@ class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
   Future<GitHubSponsorStatus> _finishTokenConfirmationFailure(int operation) {
     return _finishWithError(
       operation,
-      'GitHub authorization changed while checking. Try again.',
+      l10n.supportGithubAuthorizationChangedCheckingTry,
     );
   }
 
@@ -417,7 +424,7 @@ class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
     if (error is GitHubSponsorAuthenticationException) {
       return error.message;
     }
-    return 'GitHub sponsor verification failed. Try again.';
+    return l10n.supportGithubSponsorVerificationFailedTry;
   }
 
   /// The status a cancelled device flow may go back to: only a settled one

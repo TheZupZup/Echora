@@ -10,6 +10,7 @@ import '../../core/repositories/download_repository.dart';
 import '../../core/repositories/download_store.dart';
 import '../../core/services/offline_cache_manager.dart';
 import '../../data/repositories/download_repository_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/loading_indicator.dart';
@@ -30,8 +31,9 @@ class DownloadsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Downloads')),
+      appBar: AppBar(title: Text(l10n.navigationDownloads)),
       // One download per row: capped on a wide window rather than stretched
       // edge to edge.
       body: const AdaptiveContentWidth(
@@ -62,6 +64,7 @@ class _BulkDownloadBanner extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final BulkDownloadSummary? batch =
         ref.watch(bulkDownloadControllerProvider);
     if (batch == null || !batch.running) return const SizedBox.shrink();
@@ -85,8 +88,11 @@ class _BulkDownloadBanner extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
-                  'Downloading “${batch.label}”: '
-                  '${batch.completed} of $requested',
+                  l10n.downloadsDownloadingBatchProgress(
+                    batch.label,
+                    batch.completed,
+                    requested,
+                  ),
                   style: theme.textTheme.bodyMedium,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -95,7 +101,7 @@ class _BulkDownloadBanner extends ConsumerWidget {
               TextButton(
                 onPressed: () =>
                     ref.read(bulkDownloadControllerProvider.notifier).cancel(),
-                child: const Text('Stop'),
+                child: Text(l10n.downloadsStop),
               ),
             ],
           ),
@@ -172,6 +178,7 @@ class _DownloadsBody extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final List<ActiveDownload> active =
         ref.watch(activeDownloadsProvider).valueOrNull ??
             const <ActiveDownload>[];
@@ -181,23 +188,22 @@ class _DownloadsBody extends ConsumerWidget {
     return downloaded.when(
       // While the finished list loads, still show any in-flight work.
       loading: () => active.isEmpty
-          ? const LoadingIndicator(label: 'Loading downloads')
+          ? LoadingIndicator(label: l10n.downloadsLoadingDownloads)
           : _DownloadsList(active: active, downloaded: const <Track>[]),
       // Never surface raw exception text (it can carry paths or store detail);
       // show one calm, friendly line instead (the same source feeds [active],
       // so it is empty here too).
-      error: (_, __) => const EmptyState(
+      error: (_, __) => EmptyState(
         icon: Icons.error_outline,
-        title: "Couldn't load downloads",
-        message:
-            'Something went wrong reading your downloads. Try again later.',
+        title: l10n.downloadsCouldnLoadDownloads,
+        message: l10n.downloadsSomethingWentWrongReadingDownloadsTry,
       ),
       data: (tracks) {
         if (active.isEmpty && tracks.isEmpty) {
-          return const EmptyState(
+          return EmptyState(
             icon: Icons.download_outlined,
-            title: 'Nothing downloaded',
-            message: 'Downloads you start will appear here.',
+            title: l10n.downloadsNothingDownloaded,
+            message: l10n.downloadsDownloadsStartAppear,
           );
         }
         return _DownloadsList(active: active, downloaded: tracks);
@@ -216,16 +222,17 @@ class _DownloadsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final bool bothSections = active.isNotEmpty && downloaded.isNotEmpty;
     return ListView(
       children: [
         if (active.isNotEmpty) ...[
-          const _SectionHeader('In progress'),
+          _SectionHeader(l10n.downloadsProgress),
           for (final ActiveDownload item in active)
             _ActiveDownloadTile(track: item.track, status: item.status),
         ],
         if (downloaded.isNotEmpty) ...[
-          if (bothSections) const _SectionHeader('Downloaded'),
+          if (bothSections) _SectionHeader(l10n.downloadsDownloaded),
           for (final Track track in downloaded) _DownloadedTile(track: track),
         ],
       ],
@@ -272,6 +279,7 @@ class _ActiveDownloadTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     // Only the downloading row subscribes to byte progress; queued/failed rows
     // need none, so idle rows add no stream listener.
     final DownloadProgress? progress = status == DownloadStatus.downloading
@@ -298,12 +306,12 @@ class _ActiveDownloadTile extends ConsumerWidget {
           if (status == DownloadStatus.failed)
             IconButton(
               icon: const Icon(Icons.refresh),
-              tooltip: 'Retry download',
+              tooltip: l10n.downloadsRetryDownload,
               onPressed: () => _retry(context, ref),
             ),
           IconButton(
             icon: const Icon(Icons.close),
-            tooltip: 'Cancel download',
+            tooltip: l10n.downloadsCancelDownload,
             onPressed: () =>
                 ref.read(downloadRepositoryProvider).removeDownload(track),
           ),
@@ -342,10 +350,11 @@ class _ActiveSubtitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final ThemeData theme = Theme.of(context);
     if (status != DownloadStatus.downloading) {
       return Text(
-        _label(status),
+        _label(status, l10n),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
         style: theme.textTheme.bodySmall?.copyWith(
@@ -360,7 +369,7 @@ class _ActiveSubtitle extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          _downloadingLabel(progress),
+          _downloadingLabel(progress, l10n),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: theme.textTheme.bodySmall?.copyWith(
@@ -380,12 +389,12 @@ class _ActiveSubtitle extends StatelessWidget {
     );
   }
 
-  static String _label(DownloadStatus status) {
+  static String _label(DownloadStatus status, AppLocalizations l10n) {
     switch (status) {
       case DownloadStatus.queued:
-        return 'Queued';
+        return l10n.downloadsQueued;
       case DownloadStatus.failed:
-        return 'Download failed';
+        return l10n.downloadsDownloadFailed;
       case DownloadStatus.downloading:
       case DownloadStatus.downloaded:
       case DownloadStatus.notDownloaded:
@@ -396,8 +405,9 @@ class _ActiveSubtitle extends StatelessWidget {
   /// A friendly, secret-free downloading line: a percent + byte read-out when
   /// the size is known, the bytes so far when it isn't, or a plain label before
   /// the first byte arrives.
-  static String _downloadingLabel(DownloadProgress? progress) {
-    if (progress == null) return 'Downloading…';
+  static String _downloadingLabel(
+      DownloadProgress? progress, AppLocalizations l10n) {
+    if (progress == null) return l10n.downloadsDownloadingStatus;
     final int? percent = progress.percent;
     if (percent != null && progress.totalBytes != null) {
       return 'Downloading… $percent%  •  '
@@ -407,7 +417,7 @@ class _ActiveSubtitle extends StatelessWidget {
     if (progress.receivedBytes > 0) {
       return 'Downloading… ${CacheSize.formatBytes(progress.receivedBytes)}';
     }
-    return 'Downloading…';
+    return l10n.downloadsDownloadingStatus;
   }
 }
 
@@ -420,6 +430,7 @@ class _DownloadedTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final CachedTrack? entry = ref
         .watch(cacheEntriesByKeyProvider)[CachedTrack.cacheKeyForTrack(track)];
     final bool pinned = entry?.pinned ?? false;
@@ -439,13 +450,13 @@ class _DownloadedTile extends ConsumerWidget {
           IconButton(
             icon: Icon(pinned ? Icons.push_pin : Icons.push_pin_outlined),
             color: pinned ? Theme.of(context).colorScheme.secondary : null,
-            tooltip: pinned ? 'Unpin' : 'Keep offline',
+            tooltip: pinned ? l10n.downloadsUnpin : l10n.downloadsKeepOffline,
             onPressed: () =>
                 ref.read(offlineCacheManagerProvider).setPinned(track, !pinned),
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            tooltip: 'Remove download',
+            tooltip: l10n.downloadsRemoveDownload,
             onPressed: () =>
                 ref.read(downloadRepositoryProvider).removeDownload(track),
           ),

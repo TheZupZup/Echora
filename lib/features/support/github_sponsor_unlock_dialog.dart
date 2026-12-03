@@ -5,6 +5,7 @@ import '../../app/dimens.dart';
 import '../../app/external_link_launcher_provider.dart';
 import '../../core/models/github_device_authorization.dart';
 import '../../core/models/github_sponsor_status.dart';
+import '../../l10n/app_localizations.dart';
 import 'github_sponsor_controller.dart';
 
 class GitHubSponsorUnlockDialog extends ConsumerStatefulWidget {
@@ -28,16 +29,16 @@ class _GitHubSponsorUnlockDialogState
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Connect GitHub'),
+      title: Text(AppLocalizations.of(context)!.appearanceConnectGithub),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            const Text(
-              'Open GitHub, enter this code, and approve Linthra. The app will '
-              'then verify your active monthly sponsorship.',
+            Text(
+              AppLocalizations.of(context)!
+                  .supportOpenGithubEnterCodeApproveLinthra,
             ),
             const SizedBox(height: AppSpacing.md),
             Center(
@@ -54,7 +55,8 @@ class _GitHubSponsorUnlockDialogState
               const SizedBox(height: AppSpacing.md),
               const LinearProgressIndicator(),
               const SizedBox(height: AppSpacing.sm),
-              const Text('Waiting for GitHub authorization…'),
+              Text(AppLocalizations.of(context)!
+                  .supportWaitingGithubAuthorization),
             ],
             if (_message != null) ...<Widget>[
               const SizedBox(height: AppSpacing.md),
@@ -70,13 +72,13 @@ class _GitHubSponsorUnlockDialogState
       actions: <Widget>[
         TextButton(
           onPressed: _checking ? null : () => Navigator.of(context).pop(false),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context)!.playerCancel),
         ),
         FilledButton.icon(
           key: const Key('github-sponsor-open-and-verify'),
           onPressed: _checking ? null : _openAndVerify,
           icon: const Icon(Icons.open_in_new),
-          label: const Text('Open GitHub and verify'),
+          label: Text(AppLocalizations.of(context)!.supportOpenGithubVerify),
         ),
       ],
     );
@@ -96,7 +98,7 @@ class _GitHubSponsorUnlockDialogState
       setState(() {
         _checking = false;
         _message =
-            'Could not open GitHub. Open github.com/login/device manually.';
+            AppLocalizations.of(context)!.supportCouldOpenGithubOpenGithubCom;
       });
       return;
     }
@@ -113,7 +115,8 @@ class _GitHubSponsorUnlockDialogState
     setState(() {
       _checking = false;
       _message = status.message ??
-          'No active monthly GitHub sponsorship was found for this account.';
+          AppLocalizations.of(context)!
+              .supportActiveMonthlyGithubSponsorshipFoundAccount;
     });
   }
 }

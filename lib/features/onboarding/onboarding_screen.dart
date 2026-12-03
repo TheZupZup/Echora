@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/dimens.dart';
 import '../../app/routes.dart';
+import '../../l10n/app_localizations.dart';
 import '../appearance/selected_logo_mark.dart';
 import '../library/selected_folder_controller.dart';
 import '../settings/jellyfin/jellyfin_settings_controller.dart';
@@ -257,7 +258,11 @@ class _WelcomePage extends StatelessWidget {
                   begin: .18,
                   end: .7,
                   child: Text(
-                    replay ? 'Welcome back to Linthra' : 'Welcome to Linthra',
+                    replay
+                        ? AppLocalizations.of(context)!
+                            .onboardingWelcomeBackLinthra
+                        : AppLocalizations.of(context)!
+                            .onboardingWelcomeLinthra,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w800,
@@ -271,7 +276,7 @@ class _WelcomePage extends StatelessWidget {
                   begin: .3,
                   end: .8,
                   child: Text(
-                    'Your music. Your servers. Your choice.',
+                    AppLocalizations.of(context)!.onboardingMusicServersChoice,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleMedium?.copyWith(color: muted),
                   ),
@@ -282,8 +287,8 @@ class _WelcomePage extends StatelessWidget {
                   begin: .4,
                   end: .88,
                   child: Text(
-                    'Linthra brings local music, Jellyfin, Navidrome / Subsonic and '
-                    'Plex into one private, open-source library.',
+                    AppLocalizations.of(context)!
+                        .onboardingLinthraBringsLocalMusicJellyfinNavidrome,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyLarge?.copyWith(
                       color: muted,
@@ -299,8 +304,10 @@ class _WelcomePage extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: onStart,
                     icon: const Icon(Icons.arrow_forward_rounded),
-                    label:
-                        Text(replay ? 'Explore music sources' : 'Get started'),
+                    label: Text(replay
+                        ? AppLocalizations.of(context)!
+                            .onboardingExploreMusicSources
+                        : AppLocalizations.of(context)!.onboardingGetStarted),
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(54),
                     ),
@@ -313,7 +320,9 @@ class _WelcomePage extends StatelessWidget {
                   end: 1,
                   child: TextButton(
                     onPressed: onSkip,
-                    child: Text(replay ? 'Done' : 'Skip for now'),
+                    child: Text(replay
+                        ? AppLocalizations.of(context)!.onboardingDone
+                        : AppLocalizations.of(context)!.onboardingSkipNow),
                   ),
                 ),
               ],
@@ -362,26 +371,28 @@ class _SourcePage extends StatelessWidget {
       (
         source: _OnboardingSource.local,
         icon: Icons.folder_special_outlined,
-        title: 'Local music',
-        subtitle: 'A folder on this phone or an SD card',
+        title: AppLocalizations.of(context)!.coreLocalMusic,
+        subtitle: AppLocalizations.of(context)!.onboardingFolderPhoneSdCard,
       ),
       (
         source: _OnboardingSource.jellyfin,
         icon: Icons.cloud_outlined,
-        title: 'Jellyfin',
-        subtitle: 'Stream your personal Jellyfin music library',
+        title: AppLocalizations.of(context)!.coreJellyfin,
+        subtitle: AppLocalizations.of(context)!
+            .onboardingStreamPersonalJellyfinMusicLibrary,
       ),
       (
         source: _OnboardingSource.subsonic,
         icon: Icons.dns_outlined,
-        title: 'Navidrome / Subsonic',
-        subtitle: 'Connect to a Subsonic-compatible server',
+        title: AppLocalizations.of(context)!.onboardingNavidromeSubsonic,
+        subtitle: AppLocalizations.of(context)!
+            .onboardingConnectSubsonicCompatibleServer,
       ),
       (
         source: _OnboardingSource.plex,
         icon: Icons.video_library_outlined,
-        title: 'Plex',
-        subtitle: 'Use music from your Plex server',
+        title: AppLocalizations.of(context)!.corePlex,
+        subtitle: AppLocalizations.of(context)!.onboardingUseMusicPlexServer,
       ),
     ];
 
@@ -399,7 +410,7 @@ class _SourcePage extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: IconButton(
               onPressed: onBack,
-              tooltip: 'Back',
+              tooltip: AppLocalizations.of(context)!.onboardingBack,
               icon: const Icon(Icons.arrow_back_rounded),
             ),
           ),
@@ -409,7 +420,7 @@ class _SourcePage extends StatelessWidget {
             begin: 0,
             end: .45,
             child: Text(
-              'Where is your music?',
+              AppLocalizations.of(context)!.onboardingWhereMusic,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,
                 letterSpacing: -.45,
@@ -422,8 +433,8 @@ class _SourcePage extends StatelessWidget {
             begin: .08,
             end: .52,
             child: Text(
-              'Pick one source to start. You can add the others later from '
-              'Settings → Connections.',
+              AppLocalizations.of(context)!
+                  .onboardingPickSourceStartAddLaterSettings,
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: muted,
                 height: 1.4,
@@ -455,7 +466,9 @@ class _SourcePage extends StatelessWidget {
             end: 1,
             child: TextButton(
               onPressed: busySource == null ? onSkip : null,
-              child: Text(replay ? 'Back to Linthra' : 'Skip for now'),
+              child: Text(replay
+                  ? AppLocalizations.of(context)!.onboardingBackLinthra
+                  : AppLocalizations.of(context)!.onboardingSkipNow),
             ),
           ),
         ],

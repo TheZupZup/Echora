@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../core/models/smart_playlist.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/loading_indicator.dart';
 import 'smart_mix_providers.dart';
@@ -19,16 +20,18 @@ class SmartMixesScreen extends ConsumerWidget {
     final AsyncValue<List<SmartMixSummary>> mixes =
         ref.watch(smartMixesProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Smart mixes')),
+      appBar: AppBar(
+          title: Text(AppLocalizations.of(context)!.playlistsSmartMixes)),
       body: mixes.when(
         // Recomputed on every play, heart, download and library change: keep
         // the mixes on screen until the new counts are ready.
         skipLoadingOnReload: true,
-        loading: () => const LoadingIndicator(label: 'Loading smart mixes'),
-        error: (_, __) => const EmptyState(
+        loading: () => LoadingIndicator(
+            label: AppLocalizations.of(context)!.smartMixesLoadingSmartMixes),
+        error: (_, __) => EmptyState(
           icon: Icons.error_outline,
-          title: "Couldn't build your mixes",
-          message: 'Try again in a moment.',
+          title: AppLocalizations.of(context)!.smartMixesCouldnBuildMixes,
+          message: AppLocalizations.of(context)!.playlistsTryMoment,
         ),
         data: (List<SmartMixSummary> items) => ListView.builder(
           padding: const EdgeInsets.only(bottom: 88),

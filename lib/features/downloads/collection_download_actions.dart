@@ -10,6 +10,7 @@ import '../../core/models/track.dart';
 import '../../core/services/bulk_downloader.dart';
 import '../../core/services/remote_track_downloader.dart';
 import '../../data/repositories/download_repository_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import 'bulk_download_controller.dart';
 
@@ -38,6 +39,7 @@ abstract final class CollectionDownloadActions {
   /// Returns whether a batch was started (false when the user cancelled, the
   /// collection is empty, or another batch is already running).
   static Future<bool> downloadAll(
+    AppLocalizations l10n,
     BuildContext context,
     WidgetRef ref, {
     required String label,
@@ -70,7 +72,7 @@ abstract final class CollectionDownloadActions {
       messenger
         ..removeCurrentSnackBar()
         ..showSnackBar(
-          const SnackBar(content: Text(_busyMessage)),
+          SnackBar(content: Text(_busyMessage(l10n))),
         );
       return false;
     }
@@ -78,8 +80,8 @@ abstract final class CollectionDownloadActions {
     final bool confirmed = await showConfirmDialog(
       context,
       title: 'Download all',
-      message: _confirmMessage(label, unique.length),
-      confirmLabel: 'Download',
+      message: _confirmMessage(label, unique.length, l10n),
+      confirmLabel: l10n.downloadsDownloadAction,
       // Nothing is destroyed by downloading, so the safe default focus is the
       // action rather than Cancel.
       destructive: false,
@@ -100,11 +102,11 @@ abstract final class CollectionDownloadActions {
         // Deliberately without a number: some of the collection may already be
         // offline, so the batch works on fewer songs than the collection holds,
         // and a count here would disagree with the one on the Downloads screen.
-        content: Text('Downloading “$label”.'),
+        content: Text(l10n.downloadsDownloading(label)),
         action: router == null
             ? null
             : SnackBarAction(
-                label: 'View',
+                label: l10n.downloadsView,
                 onPressed: () => router.push(AppRoutes.downloads),
               ),
         onVisible: () {
@@ -122,12 +124,12 @@ abstract final class CollectionDownloadActions {
     String message;
     try {
       summary = await controller.start(label: label, tracks: unique);
-      message = summary?.completionMessage ?? _busyMessage;
+      message = summary?.completionMessage ?? _busyMessage(l10n);
     } catch (_) {
       // Individual track failures are already handled inside the batch, so
       // reaching here means the batch itself could not run. Never surface the
       // raw error: it can carry a path or store detail.
-      message = _failedMessage;
+      message = _failedMessage(l10n);
     }
     finished = true;
     if (startedShown && !startedClosed) started.close();
@@ -135,26 +137,23 @@ abstract final class CollectionDownloadActions {
     return summary != null;
   }
 
-  static const String _failedMessage =
-      "Couldn't start that download. Try again in a moment.";
+  static String _failedMessage(AppLocalizations l10n) =>
+      l10n.downloadsCouldnStartDownloadTryMoment;
 
-  static const String _busyMessage =
-      'Another download is still running. Wait for it to finish, or stop it on '
-      'the Downloads screen.';
+  static String _busyMessage(AppLocalizations l10n) =>
+      l10n.downloadsAnotherDownloadStillRunningWaitFinish;
 
-  static String _confirmMessage(String label, int count) {
+  static String _confirmMessage(
+      String label, int count, AppLocalizations l10n) {
     // "Make available offline" rather than "download all N", because songs you
     // already have offline are skipped: promising N downloads and then working
     // on fewer would read as something having gone wrong.
     final String opening = count == 1
         ? 'Make 1 song from “$label” available offline?'
         : 'Make all $count songs from “$label” available offline?';
-    const String policy = ' Anything not already downloaded is fetched over '
-        'Wi-Fi (or mobile data if you have allowed it) and counts towards your '
-        'cache limit.';
+    final String policy = l10n.downloadsAnythingDownloadedFetchedWiFiMobile;
     final String size = count >= kLargeBulkDownloadCount
-        ? ' That is a lot of songs, so it may take a while and use a lot of '
-            'storage.'
+        ? l10n.downloadsLotSongsMayTakeUseLot
         : '';
     return '$opening$policy$size';
   }

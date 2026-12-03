@@ -251,7 +251,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String downloadsDownloading(Object label) {
-    return 'Downloading “$label”.';
+    return '正在下载“$label”。';
   }
 
   @override
@@ -284,7 +284,7 @@ class AppLocalizationsZh extends AppLocalizations {
       ' That is a lot of songs, so it may take a while and use a lot of storage.';
 
   @override
-  String get downloadsDownload => 'Download all';
+  String get downloadsDownload => '全部下载';
 
   @override
   String get downloadsLoadingDownloads => 'Loading downloads';
@@ -5455,4 +5455,27 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String downloadsDownloadingBatchProgress(
+      Object label, Object completed, Object requested) {
+    return '正在下载“$label”：$completed / $requested';
+  }
+
+  @override
+  String downloadsDownloadingPercentOf(
+      Object percent, Object received, Object total) {
+    return '正在下载… $percent%  • $received / $total';
+  }
+
+  @override
+  String downloadsDownloadingReceived(Object received) {
+    return '正在下载… $received';
+  }
+
+  @override
+  String get downloadsDownloadingStatus => '正在下载…';
+
+  @override
+  String get downloadsDownloadAction => '下载';
 }

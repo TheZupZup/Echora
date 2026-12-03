@@ -1443,3 +1443,8 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `playerValueOfTotal` | {value} of {total} | player: playback_progress_bar.dart, wavy_seek_bar.dart | translated |
 | `playlistsCreate` | Create | playlists: create_playlist_dialog.dart | translated |
 | `playlistsOtherRemovals` | {count, plural, =1{the other removal} other{the other {count} removals}} | playlists: playlist_detail_screen.dart | translated |
+| `downloadsDownloadingBatchProgress` | Downloading “{label}”: {completed} of {requested} | downloads: downloads_screen.dart | translated |
+| `downloadsDownloadingPercentOf` | Downloading… {percent}%  •  {received} of {total} | downloads: downloads_screen.dart | translated |
+| `downloadsDownloadingReceived` | Downloading… {received} | downloads: downloads_screen.dart | translated |
+| `downloadsDownloadAction` | Download | downloads: collection_download_actions.dart | translated |
+| `downloadsDownloadingStatus` | Downloading… | downloads: downloads_screen.dart | translated |

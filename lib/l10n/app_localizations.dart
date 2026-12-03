@@ -511,7 +511,7 @@ abstract class AppLocalizations {
   /// **'Stop'**
   String get downloadsStop;
 
-  /// [downloads] Downloading “$label”.
+  /// [downloads] Snackbar when a batch starts
   ///
   /// In en, this message translates to:
   /// **'Downloading “{label}”.'**
@@ -559,7 +559,7 @@ abstract class AppLocalizations {
   /// **' That is a lot of songs, so it may take a while and use a lot of storage.'**
   String get downloadsLotSongsMayTakeUseLot;
 
-  /// [downloads] Download all
+  /// [downloads] Menu action: download the whole collection
   ///
   /// In en, this message translates to:
   /// **'Download all'**
@@ -8721,6 +8721,38 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{the other removal} other{the other {count} removals}}'**
   String playlistsOtherRemovals(num count);
+
+  /// [downloads] Batch progress line
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading “{label}”: {completed} of {requested}'**
+  String downloadsDownloadingBatchProgress(
+      Object label, Object completed, Object requested);
+
+  /// [downloads] Byte progress with percent
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {percent}%  •  {received} of {total}'**
+  String downloadsDownloadingPercentOf(
+      Object percent, Object received, Object total);
+
+  /// [downloads] Byte progress without a known total
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {received}'**
+  String downloadsDownloadingReceived(Object received);
+
+  /// [downloads] Download progress: no byte info yet
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get downloadsDownloadingStatus;
+
+  /// [downloads] Confirm-dialog button: download this collection
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get downloadsDownloadAction;
 }
 
 class _AppLocalizationsDelegate

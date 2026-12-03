@@ -307,10 +307,10 @@
   },
   "downloadsDownloading": "Downloading “{label}”.",
   "@downloadsDownloading": {
-    "description": "[downloads] Downloading “$label”.",
+    "description": "[downloads] Snackbar when a batch starts",
     "placeholders": {
       "label": {
-        "description": "label"
+        "description": "Batch name"
       }
     }
   },
@@ -357,7 +357,7 @@
   },
   "downloadsDownload": "Download all",
   "@downloadsDownload": {
-    "description": "[downloads] Download all"
+    "description": "[downloads] Menu action: download the whole collection"
   },
   "downloadsLoadingDownloads": "Loading downloads",
   "@downloadsLoadingDownloads": {
@@ -7182,5 +7182,52 @@
         "description": "Number of earlier removals"
       }
     }
+  },
+  "downloadsDownloadingBatchProgress": "Downloading “{label}”: {completed} of {requested}",
+  "@downloadsDownloadingBatchProgress": {
+    "description": "[downloads] Batch progress line",
+    "placeholders": {
+      "label": {
+        "description": "label"
+      },
+      "completed": {
+        "description": "completed"
+      },
+      "requested": {
+        "description": "requested"
+      }
+    }
+  },
+  "downloadsDownloadingPercentOf": "Downloading… {percent}%  •  {received} of {total}",
+  "@downloadsDownloadingPercentOf": {
+    "description": "[downloads] Byte progress with percent",
+    "placeholders": {
+      "percent": {
+        "description": "percent"
+      },
+      "received": {
+        "description": "received"
+      },
+      "total": {
+        "description": "total"
+      }
+    }
+  },
+  "downloadsDownloadingReceived": "Downloading… {received}",
+  "@downloadsDownloadingReceived": {
+    "description": "[downloads] Byte progress without a known total",
+    "placeholders": {
+      "received": {
+        "description": "received"
+      }
+    }
+  },
+  "downloadsDownloadingStatus": "Downloading…",
+  "@downloadsDownloadingStatus": {
+    "description": "[downloads] Download progress: no byte info yet"
+  },
+  "downloadsDownloadAction": "Download",
+  "@downloadsDownloadAction": {
+    "description": "[downloads] Confirm-dialog button: download this collection"
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/dimens.dart';
 import '../../core/models/smart_playlist.dart';
 import '../../core/models/track.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/loading_indicator.dart';
 import '../library/widgets/track_tile.dart';
@@ -26,14 +27,15 @@ class SmartMixDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final SmartPlaylistKind? kind = SmartPlaylistKind.fromId(kindId);
     if (kind == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(
+        body: EmptyState(
           icon: Icons.auto_awesome_outlined,
-          title: 'Mix not found',
-          message: 'This smart mix is no longer available.',
+          title: l10n.smartMixesMixFound,
+          message: l10n.smartMixesSmartMixLongerAvailable,
         ),
       );
     }
@@ -51,11 +53,11 @@ class SmartMixDetailScreen extends ConsumerWidget {
         // library changes. The tracks already shown stay until the new ones
         // are ready, rather than the list blanking and coming back at the top.
         skipLoadingOnReload: true,
-        loading: () => const LoadingIndicator(label: 'Loading tracks'),
-        error: (_, __) => const EmptyState(
+        loading: () => LoadingIndicator(label: l10n.smartMixesLoadingTracks),
+        error: (_, __) => EmptyState(
           icon: Icons.error_outline,
-          title: "Couldn't build this mix",
-          message: 'Try again in a moment.',
+          title: l10n.smartMixesCouldnBuildMix,
+          message: l10n.playlistsTryMoment,
         ),
         data: (List<Track> tracks) => _content(context, ref, mix, tracks),
       ),
@@ -68,11 +70,12 @@ class SmartMixDetailScreen extends ConsumerWidget {
     SmartPlaylist mix,
     List<Track> tracks,
   ) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     if (tracks.isEmpty) {
       return EmptyState(
         icon: Icons.auto_awesome_outlined,
-        title: 'Nothing here yet',
-        message: _emptyMessage(mix.kind),
+        title: l10n.smartMixesNothingYet,
+        message: _emptyMessage(mix.kind, l10n),
       );
     }
     // The list stays on screen while the mix updates and a play reorders it,
@@ -119,22 +122,22 @@ class SmartMixDetailScreen extends ConsumerWidget {
 
   /// A friendly, mix-specific hint for an empty mix, so the screen explains
   /// *why* it's empty rather than just looking broken.
-  static String _emptyMessage(SmartPlaylistKind kind) {
+  static String _emptyMessage(SmartPlaylistKind kind, AppLocalizations l10n) {
     switch (kind) {
       case SmartPlaylistKind.recentlyAdded:
-        return 'Add a music folder or sync a server to fill your library.';
+        return l10n.smartMixesAddMusicFolderSyncServerFill;
       case SmartPlaylistKind.recentlyPlayed:
-        return 'Play some music and it’ll show up here.';
+        return l10n.smartMixesPlayMusicLlShow;
       case SmartPlaylistKind.mostPlayed:
-        return 'Your most-played tracks appear here as you listen.';
+        return l10n.smartMixesPlayedTracksAppearListen;
       case SmartPlaylistKind.favorites:
-        return 'Use the heart on a track to add it here.';
+        return l10n.favoritesUseHeartTrackAdd;
       case SmartPlaylistKind.downloaded:
-        return 'Download tracks for offline and they’ll appear here.';
+        return l10n.smartMixesDownloadTracksOfflineLlAppear;
       case SmartPlaylistKind.random:
-        return 'Add some music and Linthra will shuffle up a mix.';
+        return l10n.smartMixesAddMusicLinthraShuffleMix;
       case SmartPlaylistKind.neverPlayed:
-        return 'Once you’ve heard everything, this mix will be empty.';
+        return l10n.smartMixesOnceVeHeardEverythingMixEmpty;
     }
   }
 }
@@ -147,6 +150,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Row(
@@ -155,7 +159,7 @@ class _Header extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: onPlay,
               icon: const Icon(Icons.play_arrow),
-              label: const Text('Play'),
+              label: Text(l10n.libraryPlay),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -163,7 +167,7 @@ class _Header extends StatelessWidget {
             child: FilledButton.tonalIcon(
               onPressed: onShuffle,
               icon: const Icon(Icons.shuffle),
-              label: const Text('Shuffle'),
+              label: Text(l10n.libraryShuffle),
             ),
           ),
         ],

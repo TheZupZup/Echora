@@ -587,6 +587,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
         const <Track>[];
     if (tracks.isEmpty) return;
     await CollectionDownloadActions.downloadAll(
+      AppLocalizations.of(context)!,
       context,
       ref,
       label: playlist.name,

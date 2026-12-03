@@ -144,6 +144,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
                     icon: const Icon(Icons.download_outlined),
                     tooltip: AppLocalizations.of(context)!.libraryDownloadSongs,
                     onPressed: () => CollectionDownloadActions.downloadAll(
+                      AppLocalizations.of(context)!,
                       context,
                       ref,
                       label: resolved.title,

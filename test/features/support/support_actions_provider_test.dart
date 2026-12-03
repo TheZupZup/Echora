@@ -1,6 +1,8 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/support/support_action.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
   group('SupportDistribution.fromDefine', () {
@@ -69,7 +71,8 @@ void main() {
         SupportDistribution.fdroid,
         SupportDistribution.githubRelease,
       ]) {
-        final List<SupportAction> actions = supportActionsFor(distribution);
+        final List<SupportAction> actions = supportActionsFor(
+            distribution, lookupAppLocalizations(const Locale('en')));
         expect(
           actions.map((SupportAction action) => action.id),
           <String>['github-sponsors', 'supporter-model', 'source-code'],
@@ -85,8 +88,8 @@ void main() {
     });
 
     test('the Play build adds a disabled purchase placeholder', () {
-      final List<SupportAction> actions =
-          supportActionsFor(SupportDistribution.play);
+      final List<SupportAction> actions = supportActionsFor(
+          SupportDistribution.play, lookupAppLocalizations(const Locale('en')));
 
       expect(
         actions.map((SupportAction action) => action.id),
@@ -100,7 +103,8 @@ void main() {
     test('every external action has a launchable HTTPS URL', () {
       for (final SupportDistribution distribution
           in SupportDistribution.values) {
-        for (final SupportAction action in supportActionsFor(distribution)) {
+        for (final SupportAction action in supportActionsFor(
+            distribution, lookupAppLocalizations(const Locale('en')))) {
           if (action.kind != SupportActionKind.externalLink) {
             continue;
           }

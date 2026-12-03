@@ -265,5 +265,65 @@
         "description": "Number of earlier removals"
       }
     }
+  },
+  "downloadsDownload": "全部下载",
+  "@downloadsDownload": {
+    "description": "[downloads] Menu action: download the whole collection"
+  },
+  "downloadsDownloading": "正在下载“{label}”。",
+  "@downloadsDownloading": {
+    "description": "[downloads] Snackbar when a batch starts",
+    "placeholders": {
+      "label": {
+        "description": "Batch name"
+      }
+    }
+  },
+  "downloadsDownloadingBatchProgress": "正在下载“{label}”：{completed} / {requested}",
+  "@downloadsDownloadingBatchProgress": {
+    "description": "[downloads] Batch progress line",
+    "placeholders": {
+      "label": {
+        "description": "label"
+      },
+      "completed": {
+        "description": "completed"
+      },
+      "requested": {
+        "description": "requested"
+      }
+    }
+  },
+  "downloadsDownloadingPercentOf": "正在下载… {percent}%  • {received} / {total}",
+  "@downloadsDownloadingPercentOf": {
+    "description": "[downloads] Byte progress with percent",
+    "placeholders": {
+      "percent": {
+        "description": "percent"
+      },
+      "received": {
+        "description": "received"
+      },
+      "total": {
+        "description": "total"
+      }
+    }
+  },
+  "downloadsDownloadingReceived": "正在下载… {received}",
+  "@downloadsDownloadingReceived": {
+    "description": "[downloads] Byte progress without a known total",
+    "placeholders": {
+      "received": {
+        "description": "received"
+      }
+    }
+  },
+  "downloadsDownloadingStatus": "正在下载…",
+  "@downloadsDownloadingStatus": {
+    "description": "[downloads] Download progress: no byte info yet"
+  },
+  "downloadsDownloadAction": "下载",
+  "@downloadsDownloadAction": {
+    "description": "[downloads] Confirm-dialog button: download this collection"
   }
 }
