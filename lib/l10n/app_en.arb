@@ -7237,5 +7237,206 @@
   "settingsDisconnected": "disconnected",
   "@settingsDisconnected": {
     "description": "[diagnostics] Connection-phase label"
+  },
+  "plexFoundServerAcceptedToken": "Found your Plex Media Server{version} and it accepted the token.",
+  "@plexFoundServerAcceptedToken": {
+    "description": "[plex] After token acceptance; {version} is \" (x.y)\" or empty",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "plexYourServer": "your Plex server",
+  "@plexYourServer": {
+    "description": "[plex] Fallback server name in status messages"
+  },
+  "plexConnectingTo": "Connecting to {server}…",
+  "@plexConnectingTo": {
+    "description": "[plex] Connecting status",
+    "placeholders": {
+      "server": {
+        "description": "server"
+      }
+    }
+  },
+  "plexConnectedTo": "Connected to {where}.",
+  "@plexConnectedTo": {
+    "description": "[plex] Connected status without version",
+    "placeholders": {
+      "where": {
+        "description": "where"
+      }
+    }
+  },
+  "plexConnectedToVersion": "Connected to {where} (Plex Media Server {version}).",
+  "@plexConnectedToVersion": {
+    "description": "[plex] Connected status with version",
+    "placeholders": {
+      "where": {
+        "description": "where"
+      },
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "plexNoTracksToSync": "Your selected libraries have no tracks yet — nothing to sync.",
+  "@plexNoTracksToSync": {
+    "description": "[plex] Sync status: empty selection"
+  },
+  "plexSourceLabel": "Plex · {name}",
+  "@plexSourceLabel": {
+    "description": "[plex] Source display label",
+    "placeholders": {
+      "name": {
+        "description": "name"
+      }
+    }
+  },
+  "plexPasteTokenHint": "Already have an X-Plex-Token? Paste the server address and the token — it is stored only on this device.",
+  "@plexPasteTokenHint": {
+    "description": "[plex] Token paste hint"
+  },
+  "plexPlatformAndroid": "Android",
+  "@plexPlatformAndroid": {
+    "description": "[plex] Device platform name (kept as-is)"
+  },
+  "plexPlatformLinux": "Linux",
+  "@plexPlatformLinux": {
+    "description": "[plex] Device platform name (kept as-is)"
+  },
+  "plexPlatformWindows": "Windows",
+  "@plexPlatformWindows": {
+    "description": "[plex] Device platform name (kept as-is)"
+  },
+  "plexPlatformFuchsia": "Fuchsia",
+  "@plexPlatformFuchsia": {
+    "description": "[plex] Device platform name (kept as-is)"
+  },
+  "jellyfinVersionLine": "Jellyfin {version}",
+  "@jellyfinVersionLine": {
+    "description": "[jellyfin] Server version line",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "jellyfinVersionLineProduct": "Jellyfin {version} · {product}",
+  "@jellyfinVersionLineProduct": {
+    "description": "[jellyfin] Server version line with product name",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      },
+      "product": {
+        "description": "product"
+      }
+    }
+  },
+  "jellyfinConnectedSyncDidntFinish": "Connected — the library sync didn't finish, but your existing music is still available.",
+  "@jellyfinConnectedSyncDidntFinish": {
+    "description": "[jellyfin] Connected with incomplete sync"
+  },
+  "subsonicConnectedTo": "Connected to {product} {version}.",
+  "@subsonicConnectedTo": {
+    "description": "[subsonic] Connected status",
+    "placeholders": {
+      "product": {
+        "description": "product"
+      },
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "subsonicConnectedToNoVersion": "Connected to {product}.",
+  "@subsonicConnectedToNoVersion": {
+    "description": "[subsonic] Connected status, no version",
+    "placeholders": {
+      "product": {
+        "description": "product"
+      }
+    }
+  },
+  "sharedTrackCount": "{count, plural, =1{1 track} other{{count} tracks}}",
+  "@sharedTrackCount": {
+    "description": "[shared] Track count (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "sharedPlaylistCount": "{count, plural, =1{1 playlist} other{{count} playlists}}",
+  "@sharedPlaylistCount": {
+    "description": "[shared] Playlist count (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "sharedFavoriteCount": "{count, plural, =1{1 favorite} other{{count} favorites}}",
+  "@sharedFavoriteCount": {
+    "description": "[shared] Favorite count (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "sharedTrackWasCount": "{count, plural, =1{1 track was} other{{count} tracks were}}",
+  "@sharedTrackWasCount": {
+    "description": "[shared] Track-was count (plural, sentence part)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "audiobookshelfLibraryCount": "{count, plural, =1{1 library} other{{count} libraries}}",
+  "@audiobookshelfLibraryCount": {
+    "description": "[audiobookshelf] Library count (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "audiobookshelfServerVersion": "Server {version}",
+  "@audiobookshelfServerVersion": {
+    "description": "[audiobookshelf] Server version line",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "sourceAllowed": "Allowed",
+  "@sourceAllowed": {
+    "description": "[source] Local folder permission status"
+  },
+  "sourceDenied": "Denied",
+  "@sourceDenied": {
+    "description": "[source] Local folder permission status"
+  },
+  "sourceUnavailable": "Unavailable",
+  "@sourceUnavailable": {
+    "description": "[source] Local folder permission status"
+  },
+  "sourceLastScanNoTracksFound": "Last scan: no tracks found",
+  "@sourceLastScanNoTracksFound": {
+    "description": "[source] Scan result line"
+  },
+  "sourceUnopenableNames": "{count, plural, =1{{count} file or folder has a name that isn’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open them. Renaming them makes the music show up.}}",
+  "@sourceUnopenableNames": {
+    "description": "[source] Unopenable-name explanation (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
   }
 }

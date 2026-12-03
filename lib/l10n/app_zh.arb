@@ -333,5 +333,206 @@
   "settingsDisconnected": "已断开",
   "@settingsDisconnected": {
     "description": "[diagnostics] Connection-phase label"
+  },
+  "plexFoundServerAcceptedToken": "已在你的 Plex 媒体服务器{version}上验证并接受了该令牌。",
+  "@plexFoundServerAcceptedToken": {
+    "description": "[plex] After token acceptance; {version} is \" (x.y)\" or empty",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "plexYourServer": "你的 Plex 服务器",
+  "@plexYourServer": {
+    "description": "[plex] Fallback server name in status messages"
+  },
+  "plexConnectingTo": "正在连接 {server}…",
+  "@plexConnectingTo": {
+    "description": "[plex] Connecting status",
+    "placeholders": {
+      "server": {
+        "description": "server"
+      }
+    }
+  },
+  "plexConnectedTo": "已连接到 {where}。",
+  "@plexConnectedTo": {
+    "description": "[plex] Connected status without version",
+    "placeholders": {
+      "where": {
+        "description": "where"
+      }
+    }
+  },
+  "plexConnectedToVersion": "已连接到 {where}（Plex 媒体服务器 {version}）。",
+  "@plexConnectedToVersion": {
+    "description": "[plex] Connected status with version",
+    "placeholders": {
+      "where": {
+        "description": "where"
+      },
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "plexNoTracksToSync": "所选媒体库还没有曲目——暂无可同步内容。",
+  "@plexNoTracksToSync": {
+    "description": "[plex] Sync status: empty selection"
+  },
+  "plexSourceLabel": "Plex · {name}",
+  "@plexSourceLabel": {
+    "description": "[plex] Source display label",
+    "placeholders": {
+      "name": {
+        "description": "name"
+      }
+    }
+  },
+  "plexPasteTokenHint": "已经有 X-Plex-Token？粘贴服务器地址和令牌——它们只保存在本机。",
+  "@plexPasteTokenHint": {
+    "description": "[plex] Token paste hint"
+  },
+  "plexPlatformAndroid": "Android",
+  "@plexPlatformAndroid": {
+    "description": "[plex] Device platform name (kept as-is)"
+  },
+  "plexPlatformLinux": "Linux",
+  "@plexPlatformLinux": {
+    "description": "[plex] Device platform name (kept as-is)"
+  },
+  "plexPlatformWindows": "Windows",
+  "@plexPlatformWindows": {
+    "description": "[plex] Device platform name (kept as-is)"
+  },
+  "plexPlatformFuchsia": "Fuchsia",
+  "@plexPlatformFuchsia": {
+    "description": "[plex] Device platform name (kept as-is)"
+  },
+  "jellyfinVersionLine": "Jellyfin {version}",
+  "@jellyfinVersionLine": {
+    "description": "[jellyfin] Server version line",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "jellyfinVersionLineProduct": "Jellyfin {version} · {product}",
+  "@jellyfinVersionLineProduct": {
+    "description": "[jellyfin] Server version line with product name",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      },
+      "product": {
+        "description": "product"
+      }
+    }
+  },
+  "jellyfinConnectedSyncDidntFinish": "已连接——媒体库同步未完成，但现有音乐仍可使用。",
+  "@jellyfinConnectedSyncDidntFinish": {
+    "description": "[jellyfin] Connected with incomplete sync"
+  },
+  "subsonicConnectedTo": "已连接到 {product} {version}。",
+  "@subsonicConnectedTo": {
+    "description": "[subsonic] Connected status",
+    "placeholders": {
+      "product": {
+        "description": "product"
+      },
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "subsonicConnectedToNoVersion": "已连接到 {product}。",
+  "@subsonicConnectedToNoVersion": {
+    "description": "[subsonic] Connected status, no version",
+    "placeholders": {
+      "product": {
+        "description": "product"
+      }
+    }
+  },
+  "sharedTrackCount": "{count, plural, =1{1 首曲目} other{{count} 首曲目}}",
+  "@sharedTrackCount": {
+    "description": "[shared] Track count (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "sharedPlaylistCount": "{count, plural, =1{1 个播放列表} other{{count} 个播放列表}}",
+  "@sharedPlaylistCount": {
+    "description": "[shared] Playlist count (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "sharedFavoriteCount": "{count, plural, =1{1 个收藏} other{{count} 个收藏}}",
+  "@sharedFavoriteCount": {
+    "description": "[shared] Favorite count (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "sharedTrackWasCount": "{count, plural, =1{1 首曲目} other{{count} 首曲目}}",
+  "@sharedTrackWasCount": {
+    "description": "[shared] Track-was count (plural, sentence part)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "audiobookshelfLibraryCount": "{count, plural, =1{1 个媒体库} other{{count} 个媒体库}}",
+  "@audiobookshelfLibraryCount": {
+    "description": "[audiobookshelf] Library count (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "audiobookshelfServerVersion": "服务器 {version}",
+  "@audiobookshelfServerVersion": {
+    "description": "[audiobookshelf] Server version line",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "sourceAllowed": "已允许",
+  "@sourceAllowed": {
+    "description": "[source] Local folder permission status"
+  },
+  "sourceDenied": "已拒绝",
+  "@sourceDenied": {
+    "description": "[source] Local folder permission status"
+  },
+  "sourceUnavailable": "不可用",
+  "@sourceUnavailable": {
+    "description": "[source] Local folder permission status"
+  },
+  "sourceLastScanNoTracksFound": "上次扫描：未找到曲目",
+  "@sourceLastScanNoTracksFound": {
+    "description": "[source] Scan result line"
+  },
+  "sourceUnopenableNames": "{count, plural, =1{{count} 个文件或文件夹的名称不是有效的 UTF-8，通常来自旧的 Windows 副本或未挂载 UTF-8 的共享，因此 Linthra 无法打开它。重命名后音乐即可显示。} other{{count} 个文件或文件夹的名称不是有效的 UTF-8，通常来自旧的 Windows 副本或未挂载 UTF-8 的共享，因此 Linthra 无法打开它们。重命名后音乐即可显示。}}",
+  "@sourceUnopenableNames": {
+    "description": "[source] Unopenable-name explanation (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
   }
 }

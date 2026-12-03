@@ -1450,3 +1450,31 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `downloadsDownloadingStatus` | Downloading… | downloads: downloads_screen.dart | translated |
 | `settingsTesting` | testing | diagnostics: diagnostics_collector.dart | translated |
 | `settingsDisconnected` | disconnected | diagnostics: diagnostics_collector.dart | translated |
+| `plexFoundServerAcceptedToken` | Found your Plex Media Server{version} and it accepted the token. | plex: plex_settings_controller.dart | translated |
+| `plexYourServer` | your Plex server | plex: plex_settings_controller.dart | translated |
+| `plexConnectingTo` | Connecting to {server}… | plex: plex_settings_controller.dart | translated |
+| `plexConnectedTo` | Connected to {where}. | plex: plex_settings_controller.dart | translated |
+| `plexConnectedToVersion` | Connected to {where} (Plex Media Server {version}). | plex: plex_settings_controller.dart | translated |
+| `plexNoTracksToSync` | Your selected libraries have no tracks yet — nothing to sync. | plex: plex_sync_controller.dart | translated |
+| `plexSourceLabel` | Plex · {name} | plex: plex_settings_state.dart | translated |
+| `plexPasteTokenHint` | Already have an X-Plex-Token? … | plex: plex_settings_section.dart | translated |
+| `plexPlatformAndroid` | Android | plex: plex_settings_providers.dart |  |
+| `plexPlatformLinux` | Linux | plex: plex_settings_providers.dart |  |
+| `plexPlatformWindows` | Windows | plex: plex_settings_providers.dart |  |
+| `plexPlatformFuchsia` | Fuchsia | plex: plex_settings_providers.dart |  |
+| `jellyfinVersionLine` | Jellyfin {version} | jellyfin: jellyfin_settings_section.dart | translated |
+| `jellyfinVersionLineProduct` | Jellyfin {version} · {product} | jellyfin: jellyfin_settings_section.dart | translated |
+| `jellyfinConnectedSyncDidntFinish` | Connected — the library sync didn't finish, but your existing music is still available. | jellyfin: jellyfin_settings_section.dart | translated |
+| `subsonicConnectedTo` | Connected to {product} {version}. | subsonic: subsonic_settings_controller.dart | translated |
+| `subsonicConnectedToNoVersion` | Connected to {product}. | subsonic: subsonic_settings_controller.dart | translated |
+| `sharedTrackCount` | {count, plural, =1{1 track} other{{count} tracks}} | jellyfin/plex/subsonic sync controllers | translated |
+| `sharedPlaylistCount` | {count, plural, =1{1 playlist} other{{count} playlists}} | jellyfin/subsonic sync controllers | translated |
+| `sharedFavoriteCount` | {count, plural, =1{1 favorite} other{{count} favorites}} | jellyfin/subsonic sync controllers | translated |
+| `sharedTrackWasCount` | {count, plural, =1{1 track was} other{{count} tracks were}} | subsonic: subsonic_sync_controller.dart | translated |
+| `audiobookshelfLibraryCount` | {count, plural, =1{1 library} other{{count} libraries}} | audiobookshelf: provider card, settings section | translated |
+| `audiobookshelfServerVersion` | Server {version} | audiobookshelf: audiobookshelf_settings_section.dart | translated |
+| `sourceAllowed` | Allowed | source: local_music_settings_section.dart | translated |
+| `sourceDenied` | Denied | source: local_music_settings_section.dart | translated |
+| `sourceUnavailable` | Unavailable | source: local_music_settings_section.dart | translated |
+| `sourceLastScanNoTracksFound` | Last scan: no tracks found | source: local_music_settings_section.dart | translated |
+| `sourceUnopenableNames` | {count, plural, … UTF-8 name explanation …} | source: local_music_settings_section.dart | translated |

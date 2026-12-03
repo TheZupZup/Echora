@@ -8765,6 +8765,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'disconnected'**
   String get settingsDisconnected;
+
+  /// [plex] After token acceptance; {version} is " (x.y)" or empty
+  ///
+  /// In en, this message translates to:
+  /// **'Found your Plex Media Server{version} and it accepted the token.'**
+  String plexFoundServerAcceptedToken(Object version);
+
+  /// [plex] Fallback server name in status messages
+  ///
+  /// In en, this message translates to:
+  /// **'your Plex server'**
+  String get plexYourServer;
+
+  /// [plex] Connecting status
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to {server}…'**
+  String plexConnectingTo(Object server);
+
+  /// [plex] Connected status without version
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {where}.'**
+  String plexConnectedTo(Object where);
+
+  /// [plex] Connected status with version
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {where} (Plex Media Server {version}).'**
+  String plexConnectedToVersion(Object where, Object version);
+
+  /// [plex] Sync status: empty selection
+  ///
+  /// In en, this message translates to:
+  /// **'Your selected libraries have no tracks yet — nothing to sync.'**
+  String get plexNoTracksToSync;
+
+  /// [plex] Source display label
+  ///
+  /// In en, this message translates to:
+  /// **'Plex · {name}'**
+  String plexSourceLabel(Object name);
+
+  /// [plex] Token paste hint
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an X-Plex-Token? Paste the server address and the token — it is stored only on this device.'**
+  String get plexPasteTokenHint;
+
+  /// [plex] Device platform name (kept as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'Android'**
+  String get plexPlatformAndroid;
+
+  /// [plex] Device platform name (kept as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'Linux'**
+  String get plexPlatformLinux;
+
+  /// [plex] Device platform name (kept as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'Windows'**
+  String get plexPlatformWindows;
+
+  /// [plex] Device platform name (kept as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'Fuchsia'**
+  String get plexPlatformFuchsia;
+
+  /// [jellyfin] Server version line
+  ///
+  /// In en, this message translates to:
+  /// **'Jellyfin {version}'**
+  String jellyfinVersionLine(Object version);
+
+  /// [jellyfin] Server version line with product name
+  ///
+  /// In en, this message translates to:
+  /// **'Jellyfin {version} · {product}'**
+  String jellyfinVersionLineProduct(Object version, Object product);
+
+  /// [jellyfin] Connected with incomplete sync
+  ///
+  /// In en, this message translates to:
+  /// **'Connected — the library sync didn\'t finish, but your existing music is still available.'**
+  String get jellyfinConnectedSyncDidntFinish;
+
+  /// [subsonic] Connected status
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {product} {version}.'**
+  String subsonicConnectedTo(Object product, Object version);
+
+  /// [subsonic] Connected status, no version
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {product}.'**
+  String subsonicConnectedToNoVersion(Object product);
+
+  /// [shared] Track count (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 track} other{{count} tracks}}'**
+  String sharedTrackCount(num count);
+
+  /// [shared] Playlist count (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 playlist} other{{count} playlists}}'**
+  String sharedPlaylistCount(num count);
+
+  /// [shared] Favorite count (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 favorite} other{{count} favorites}}'**
+  String sharedFavoriteCount(num count);
+
+  /// [shared] Track-was count (plural, sentence part)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 track was} other{{count} tracks were}}'**
+  String sharedTrackWasCount(num count);
+
+  /// [audiobookshelf] Library count (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 library} other{{count} libraries}}'**
+  String audiobookshelfLibraryCount(num count);
+
+  /// [audiobookshelf] Server version line
+  ///
+  /// In en, this message translates to:
+  /// **'Server {version}'**
+  String audiobookshelfServerVersion(Object version);
+
+  /// [source] Local folder permission status
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get sourceAllowed;
+
+  /// [source] Local folder permission status
+  ///
+  /// In en, this message translates to:
+  /// **'Denied'**
+  String get sourceDenied;
+
+  /// [source] Local folder permission status
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get sourceUnavailable;
+
+  /// [source] Scan result line
+  ///
+  /// In en, this message translates to:
+  /// **'Last scan: no tracks found'**
+  String get sourceLastScanNoTracksFound;
+
+  /// [source] Unopenable-name explanation (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} file or folder has a name that isn’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open them. Renaming them makes the music show up.}}'**
+  String sourceUnopenableNames(num count);
 }
 
 class _AppLocalizationsDelegate

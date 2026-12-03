@@ -5484,4 +5484,158 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsDisconnected => '已断开';
+
+  @override
+  String plexFoundServerAcceptedToken(Object version) {
+    return '已在你的 Plex 媒体服务器$version上验证并接受了该令牌。';
+  }
+
+  @override
+  String get plexYourServer => '你的 Plex 服务器';
+
+  @override
+  String plexConnectingTo(Object server) {
+    return '正在连接 $server…';
+  }
+
+  @override
+  String plexConnectedTo(Object where) {
+    return '已连接到 $where。';
+  }
+
+  @override
+  String plexConnectedToVersion(Object where, Object version) {
+    return '已连接到 $where（Plex 媒体服务器 $version）。';
+  }
+
+  @override
+  String get plexNoTracksToSync => '所选媒体库还没有曲目——暂无可同步内容。';
+
+  @override
+  String plexSourceLabel(Object name) {
+    return 'Plex · $name';
+  }
+
+  @override
+  String get plexPasteTokenHint => '已经有 X-Plex-Token？粘贴服务器地址和令牌——它们只保存在本机。';
+
+  @override
+  String get plexPlatformAndroid => 'Android';
+
+  @override
+  String get plexPlatformLinux => 'Linux';
+
+  @override
+  String get plexPlatformWindows => 'Windows';
+
+  @override
+  String get plexPlatformFuchsia => 'Fuchsia';
+
+  @override
+  String jellyfinVersionLine(Object version) {
+    return 'Jellyfin $version';
+  }
+
+  @override
+  String jellyfinVersionLineProduct(Object version, Object product) {
+    return 'Jellyfin $version · $product';
+  }
+
+  @override
+  String get jellyfinConnectedSyncDidntFinish => '已连接——媒体库同步未完成，但现有音乐仍可使用。';
+
+  @override
+  String subsonicConnectedTo(Object product, Object version) {
+    return '已连接到 $product $version。';
+  }
+
+  @override
+  String subsonicConnectedToNoVersion(Object product) {
+    return '已连接到 $product。';
+  }
+
+  @override
+  String sharedTrackCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 首曲目',
+      one: '1 首曲目',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedPlaylistCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个播放列表',
+      one: '1 个播放列表',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedFavoriteCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个收藏',
+      one: '1 个收藏',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedTrackWasCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 首曲目',
+      one: '1 首曲目',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String audiobookshelfLibraryCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 个媒体库',
+      one: '1 个媒体库',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String audiobookshelfServerVersion(Object version) {
+    return '服务器 $version';
+  }
+
+  @override
+  String get sourceAllowed => '已允许';
+
+  @override
+  String get sourceDenied => '已拒绝';
+
+  @override
+  String get sourceUnavailable => '不可用';
+
+  @override
+  String get sourceLastScanNoTracksFound => '上次扫描：未找到曲目';
+
+  @override
+  String sourceUnopenableNames(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count 个文件或文件夹的名称不是有效的 UTF-8，通常来自旧的 Windows 副本或未挂载 UTF-8 的共享，因此 Linthra 无法打开它们。重命名后音乐即可显示。',
+      one:
+          '$count 个文件或文件夹的名称不是有效的 UTF-8，通常来自旧的 Windows 副本或未挂载 UTF-8 的共享，因此 Linthra 无法打开它。重命名后音乐即可显示。',
+    );
+    return '$_temp0';
+  }
 }

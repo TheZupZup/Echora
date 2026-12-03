@@ -5488,4 +5488,161 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsDisconnected => 'disconnected';
+
+  @override
+  String plexFoundServerAcceptedToken(Object version) {
+    return 'Found your Plex Media Server$version and it accepted the token.';
+  }
+
+  @override
+  String get plexYourServer => 'your Plex server';
+
+  @override
+  String plexConnectingTo(Object server) {
+    return 'Connecting to $server…';
+  }
+
+  @override
+  String plexConnectedTo(Object where) {
+    return 'Connected to $where.';
+  }
+
+  @override
+  String plexConnectedToVersion(Object where, Object version) {
+    return 'Connected to $where (Plex Media Server $version).';
+  }
+
+  @override
+  String get plexNoTracksToSync =>
+      'Your selected libraries have no tracks yet — nothing to sync.';
+
+  @override
+  String plexSourceLabel(Object name) {
+    return 'Plex · $name';
+  }
+
+  @override
+  String get plexPasteTokenHint =>
+      'Already have an X-Plex-Token? Paste the server address and the token — it is stored only on this device.';
+
+  @override
+  String get plexPlatformAndroid => 'Android';
+
+  @override
+  String get plexPlatformLinux => 'Linux';
+
+  @override
+  String get plexPlatformWindows => 'Windows';
+
+  @override
+  String get plexPlatformFuchsia => 'Fuchsia';
+
+  @override
+  String jellyfinVersionLine(Object version) {
+    return 'Jellyfin $version';
+  }
+
+  @override
+  String jellyfinVersionLineProduct(Object version, Object product) {
+    return 'Jellyfin $version · $product';
+  }
+
+  @override
+  String get jellyfinConnectedSyncDidntFinish =>
+      'Connected — the library sync didn\'t finish, but your existing music is still available.';
+
+  @override
+  String subsonicConnectedTo(Object product, Object version) {
+    return 'Connected to $product $version.';
+  }
+
+  @override
+  String subsonicConnectedToNoVersion(Object product) {
+    return 'Connected to $product.';
+  }
+
+  @override
+  String sharedTrackCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks',
+      one: '1 track',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedPlaylistCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count playlists',
+      one: '1 playlist',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedFavoriteCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count favorites',
+      one: '1 favorite',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sharedTrackWasCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks were',
+      one: '1 track was',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String audiobookshelfLibraryCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count libraries',
+      one: '1 library',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String audiobookshelfServerVersion(Object version) {
+    return 'Server $version';
+  }
+
+  @override
+  String get sourceAllowed => 'Allowed';
+
+  @override
+  String get sourceDenied => 'Denied';
+
+  @override
+  String get sourceUnavailable => 'Unavailable';
+
+  @override
+  String get sourceLastScanNoTracksFound => 'Last scan: no tracks found';
+
+  @override
+  String sourceUnopenableNames(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count files or folders have names that aren’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open them. Renaming them makes the music show up.',
+      one:
+          '$count file or folder has a name that isn’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open it. Renaming it makes the music show up.',
+    );
+    return '$_temp0';
+  }
 }
