@@ -180,8 +180,12 @@ jobs:
 
       # Installs the version pinned in .flutter-version, the same action every
       # other workflow uses.
+      # A release build starts from a clean SDK: no cache saved by an earlier
+      # run is restored into the job that builds what users download.
       - name: Set up Flutter
         uses: ./.github/actions/setup-flutter
+        with:
+          cache: ${{ steps.resolve.outputs.is_release_build != 'true' }}
 
       - name: Enable Linux desktop
         run: flutter config --enable-linux-desktop
