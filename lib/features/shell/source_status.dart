@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/sources/source_availability.dart';
+import '../../l10n/app_localizations.dart';
 
 /// The visual weight one source's status carries in the sidebar.
 ///
@@ -97,7 +98,8 @@ class SourceStatusPresentation {
 /// answer is the same, which is what lets a widget test cover the states a real
 /// server is awkward to hold in.
 SourceStatusPresentation? sourceStatusPresentation(
-  SourceAvailability availability, {
+  SourceAvailability availability,
+  AppLocalizations l10n, {
   required String sourceName,
 }) {
   switch (availability) {
@@ -107,32 +109,32 @@ SourceStatusPresentation? sourceStatusPresentation(
       return SourceStatusPresentation(
         icon: Icons.cloud_done_outlined,
         tone: SourceStatusTone.healthy,
-        label: 'Connected',
-        description: '$sourceName connected',
+        label: l10n.playerConnected,
+        description: l10n.shellConnected(sourceName),
         needsAttention: false,
       );
     case SourceAvailability.checking:
       return SourceStatusPresentation(
         icon: Icons.cloud_sync_outlined,
         tone: SourceStatusTone.neutral,
-        label: 'Checking',
-        description: 'Checking $sourceName',
+        label: l10n.shellChecking,
+        description: l10n.shellChecking2(sourceName),
         needsAttention: false,
       );
     case SourceAvailability.unreachable:
       return SourceStatusPresentation(
         icon: Icons.cloud_off_outlined,
         tone: SourceStatusTone.attention,
-        label: 'Unreachable',
-        description: '$sourceName unavailable',
+        label: l10n.shellUnreachable,
+        description: l10n.shellUnavailable(sourceName),
         needsAttention: true,
       );
     case SourceAvailability.authenticationError:
       return SourceStatusPresentation(
         icon: Icons.lock_outline,
         tone: SourceStatusTone.attention,
-        label: 'Sign-in needed',
-        description: '$sourceName sign-in needed',
+        label: l10n.shellSignNeeded,
+        description: l10n.shellSignNeeded2(sourceName),
         needsAttention: true,
       );
   }

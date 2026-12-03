@@ -13,6 +13,8 @@ import 'package:linthra/shared/layout/pane_layout.dart';
 
 import '../player/fake_playback_controller.dart';
 
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// The desktop queue column, as the frame hosts it (#416).
 ///
 /// The rule this file pins: the *layout* decides whether the column exists.
@@ -84,7 +86,7 @@ GoRouter _router(
     '/downloads',
     '/settings',
   ];
-  final List<String> labels = HomeShell.destinationLabels;
+  final List<String> labels = HomeShell.destinationLabels(_l10n);
 
   return GoRouter(
     navigatorKey: rootKey,

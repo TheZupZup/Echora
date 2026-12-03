@@ -6,6 +6,8 @@ import 'package:linthra/features/shell/home_shell.dart';
 import 'package:linthra/features/shell/playlist_drag_spring.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 Track _local(String id) => Track(id: id, title: id, uri: 'file:///$id.mp3');
 
 /// A stand-in for the shell: a draggable row on the right, and the spring
@@ -178,7 +180,7 @@ void main() {
       // A const constructor cannot assert this, and getting it wrong would
       // spring a drag to Downloads.
       expect(
-        HomeShell.destinationLabels[HomeShell.playlistsBranchIndex],
+        HomeShell.destinationLabels(_l10n)[HomeShell.playlistsBranchIndex],
         'Playlists',
       );
     });

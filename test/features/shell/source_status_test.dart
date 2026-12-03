@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/plex_session.dart';
@@ -12,6 +13,9 @@ import 'package:linthra/features/settings/subsonic/subsonic_settings_controller.
 import 'package:linthra/features/settings/subsonic/subsonic_settings_state.dart';
 import 'package:linthra/features/shell/source_status.dart';
 import 'package:linthra/features/shell/source_status_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The sidebar's source status, below the widget that draws it (#425).
 ///
@@ -114,6 +118,7 @@ void main() {
       expect(
         sourceStatusPresentation(
           SourceAvailability.notConfigured,
+          _l10n,
           sourceName: 'Jellyfin',
         ),
         isNull,
@@ -123,6 +128,7 @@ void main() {
     test('a server that answered reads as connected, and reads quietly', () {
       final SourceStatusPresentation presentation = sourceStatusPresentation(
         SourceAvailability.available,
+        _l10n,
         sourceName: 'Jellyfin',
       )!;
       expect(presentation.label, 'Connected');
@@ -134,6 +140,7 @@ void main() {
     test('a first probe reads as checking, and is not an alarm', () {
       final SourceStatusPresentation presentation = sourceStatusPresentation(
         SourceAvailability.checking,
+        _l10n,
         sourceName: 'Jellyfin',
       )!;
       expect(presentation.label, 'Checking');
@@ -145,6 +152,7 @@ void main() {
     test('an unreachable server asks for the user', () {
       final SourceStatusPresentation presentation = sourceStatusPresentation(
         SourceAvailability.unreachable,
+        _l10n,
         sourceName: 'Navidrome',
       )!;
       expect(presentation.label, 'Unreachable');
@@ -156,10 +164,12 @@ void main() {
     test('a rejected session is told apart from a dead server', () {
       final SourceStatusPresentation rejected = sourceStatusPresentation(
         SourceAvailability.authenticationError,
+        _l10n,
         sourceName: 'Jellyfin',
       )!;
       final SourceStatusPresentation unreachable = sourceStatusPresentation(
         SourceAvailability.unreachable,
+        _l10n,
         sourceName: 'Jellyfin',
       )!;
       // Same tone — both need the user — but never the same words or glyph:
@@ -174,7 +184,7 @@ void main() {
       for (final SourceAvailability availability in SourceAvailability.values) {
         if (availability == SourceAvailability.notConfigured) continue;
         expect(
-          sourceStatusPresentation(availability, sourceName: 'Plex'),
+          sourceStatusPresentation(availability, _l10n, sourceName: 'Plex'),
           isNotNull,
           reason: '$availability has no presentation',
         );
@@ -187,8 +197,9 @@ void main() {
       // like a leak and confirm the *shape* is name-plus-constant: there is no
       // field a URL, token or error string could ride in separately.
       for (final SourceAvailability availability in SourceAvailability.values) {
-        final SourceStatusPresentation? presentation =
-            sourceStatusPresentation(availability, sourceName: 'Jellyfin');
+        final SourceStatusPresentation? presentation = sourceStatusPresentation(
+            availability, _l10n,
+            sourceName: 'Jellyfin');
         if (presentation == null) continue;
         for (final String text in <String>[
           presentation.label,

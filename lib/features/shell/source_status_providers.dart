@@ -1,10 +1,14 @@
 import 'package:flutter/foundation.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/models/language_preference.dart';
 import '../../core/services/playback_source_label.dart';
 import '../../core/sources/music_provider.dart';
 import '../../core/sources/source_availability.dart';
+import '../../l10n/app_localizations.dart';
 import '../library/source_availability_providers.dart';
+import '../settings/hub/language_controller.dart';
 import '../settings/jellyfin/jellyfin_settings_controller.dart';
 import '../settings/plex/plex_settings_controller.dart';
 import '../settings/subsonic/subsonic_settings_controller.dart';
@@ -127,6 +131,10 @@ final configuredSourceStatusesProvider =
   final Map<String, SourceAvailability> probed =
       ref.watch(sourceAvailabilityProvider);
   final Set<String> configured = ref.watch(_configuredSourceIdsProvider);
+  final LanguagePreference preference = ref.watch(languageControllerProvider);
+  final AppLocalizations l10n = lookupAppLocalizations(
+    preference.materialLocale ?? PlatformDispatcher.instance.locales.first,
+  );
 
   final List<ConfiguredSourceStatus> statuses = <ConfiguredSourceStatus>[];
   for (final MusicProvider provider in _selfHostedSources) {
@@ -136,7 +144,7 @@ final configuredSourceStatusesProvider =
             : SourceAvailability.notConfigured);
     final String name = PlaybackSourceLabel.forSourceId(provider.sourceId);
     final SourceStatusPresentation? presentation =
-        sourceStatusPresentation(availability, sourceName: name);
+        sourceStatusPresentation(availability, l10n, sourceName: name);
     // Null is "not configured": nothing to say, so no row at all.
     if (presentation == null) continue;
     statuses.add(

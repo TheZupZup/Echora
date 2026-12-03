@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'source_status.dart';
 import 'source_status_providers.dart';
 
@@ -91,7 +92,7 @@ class SidebarSourceStatusTile extends StatelessWidget {
       // more.
       excludeSemantics: true,
       label: presentation.description,
-      hint: 'Opens connection settings',
+      hint: AppLocalizations.of(context)!.shellOpensConnectionSettings,
       // Excluding the subtree also drops the InkWell's tap *action*, which
       // would leave a screen reader announcing a button it cannot press. The
       // action is re-declared here so the one semantics node carries both the

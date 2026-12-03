@@ -115,7 +115,7 @@ GoRouter _router(
     '/downloads',
     '/settings',
   ];
-  final List<String> labels = HomeShell.destinationLabels;
+  final List<String> labels = HomeShell.destinationLabels(_l10n);
 
   return GoRouter(
     navigatorKey: rootKey,
@@ -876,7 +876,7 @@ void main() {
     // A const constructor cannot assert this, and getting it wrong would send
     // Ctrl+L to Folders.
     expect(
-      HomeShell.destinationLabels[HomeShell.libraryBranchIndex],
+      HomeShell.destinationLabels(_l10n)[HomeShell.libraryBranchIndex],
       'Library',
     );
   });

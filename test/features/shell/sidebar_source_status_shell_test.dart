@@ -18,6 +18,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 
+final _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// The source indicators where the frame actually puts them (#425).
 ///
 /// The strip is desktop chrome, so the rule is the one the rest of the desktop
@@ -89,7 +91,7 @@ GoRouter _router(
     '/downloads',
     '/settings',
   ];
-  final List<String> labels = HomeShell.destinationLabels;
+  final List<String> labels = HomeShell.destinationLabels(_l10n);
 
   return GoRouter(
     navigatorKey: rootKey,

@@ -21,7 +21,7 @@ class HomeShell extends ConsumerStatefulWidget {
     required this.rootNavigatorKey,
     required this.branchNavigatorKeys,
     super.key,
-  }) : assert(branchNavigatorKeys.length == _destinations.length);
+  }) : assert(branchNavigatorKeys.length == destinationCount);
 
   final StatefulNavigationShell navigationShell;
   final GlobalKey<NavigatorState> rootNavigatorKey;
@@ -50,41 +50,44 @@ class HomeShell extends ConsumerStatefulWidget {
 
   /// The destination labels, in branch order, for tests that need to know
   /// which index is which without reaching into private state.
-  static List<String> get destinationLabels => <String>[
-        for (final NavigationDestination destination in _destinations)
+  static List<String> destinationLabels(AppLocalizations l10n) => <String>[
+        for (final NavigationDestination destination in destinations(l10n))
           destination.label,
       ];
 
-  static const _destinations = <NavigationDestination>[
-    NavigationDestination(
-      icon: Icon(Icons.library_music_outlined),
-      selectedIcon: Icon(Icons.library_music),
-      label: 'Library',
-    ),
-    // Folders sits beside Library rather than inside it: both are ways of
-    // browsing the same collection, and as its own branch the folder trail
-    // survives a trip to another tab.
-    NavigationDestination(
-      icon: Icon(Icons.folder_outlined),
-      selectedIcon: Icon(Icons.folder),
-      label: 'Folders',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.queue_music_outlined),
-      selectedIcon: Icon(Icons.queue_music),
-      label: 'Playlists',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.download_outlined),
-      selectedIcon: Icon(Icons.download),
-      label: 'Downloads',
-    ),
-    NavigationDestination(
-      icon: Icon(Icons.settings_outlined),
-      selectedIcon: Icon(Icons.settings),
-      label: 'Settings',
-    ),
-  ];
+  static const int destinationCount = 5;
+
+  static List<NavigationDestination> destinations(AppLocalizations l10n) =>
+      <NavigationDestination>[
+        NavigationDestination(
+          icon: const Icon(Icons.library_music_outlined),
+          selectedIcon: const Icon(Icons.library_music),
+          label: l10n.navigationLibrary,
+        ),
+        // Folders sits beside Library rather than inside it: both are ways of
+        // browsing the same collection, and as its own branch the folder trail
+        // survives a trip to another tab.
+        NavigationDestination(
+          icon: const Icon(Icons.folder_outlined),
+          selectedIcon: const Icon(Icons.folder),
+          label: l10n.navigationFolders,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.queue_music_outlined),
+          selectedIcon: const Icon(Icons.queue_music),
+          label: l10n.navigationPlaylists,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.download_outlined),
+          selectedIcon: const Icon(Icons.download),
+          label: l10n.navigationDownloads,
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.settings_outlined),
+          selectedIcon: const Icon(Icons.settings),
+          label: l10n.navigationSettings,
+        ),
+      ];
 }
 
 /// The frame's own state: which tab is showing is go_router's, but whether the
@@ -251,10 +254,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
   /// Translate displayed labels without changing branch identities.
   String _navigationLabel(BuildContext context, int index) {
-    final AppLocalizations? l10n = AppLocalizations.of(context);
-    if (l10n == null) {
-      return HomeShell._destinations[index].label;
-    }
+    final AppLocalizations l10n = AppLocalizations.of(context) ??
+        lookupAppLocalizations(const Locale('en'));
 
     return switch (index) {
       0 => l10n.navigationLibrary,
@@ -262,7 +263,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
       2 => l10n.navigationPlaylists,
       3 => l10n.navigationDownloads,
       4 => l10n.navigationSettings,
-      _ => HomeShell._destinations[index].label,
+      _ => '',
     };
   }
 
@@ -297,7 +298,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                   onOpenConnections: _openConnectionSettings,
                 ),
                 destinations: <NavigationRailDestination>[
-                  for (int i = 0; i < HomeShell._destinations.length; i++)
+                  for (int i = 0; i < HomeShell.destinationCount; i++)
                     _railDestination(context, i, dragHovering: dragHovering),
                 ],
               );
@@ -317,7 +318,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     int index, {
     required bool dragHovering,
   }) {
-    final NavigationDestination destination = HomeShell._destinations[index];
+    final NavigationDestination destination =
+        HomeShell.destinations(AppLocalizations.of(context)!)[index];
     final bool marked = dragHovering && index == HomeShell.playlistsBranchIndex;
     if (!marked) {
       return NavigationRailDestination(
@@ -352,7 +354,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           selectedIndex: widget.navigationShell.currentIndex,
           onDestinationSelected: _onDestinationSelected,
           destinations: <Widget>[
-            for (int i = 0; i < HomeShell._destinations.length; i++)
+            for (int i = 0; i < HomeShell.destinationCount; i++)
               _barDestination(context, i, dragHovering: dragHovering),
           ],
         );
@@ -367,7 +369,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     int index, {
     required bool dragHovering,
   }) {
-    final NavigationDestination destination = HomeShell._destinations[index];
+    final NavigationDestination destination =
+        HomeShell.destinations(AppLocalizations.of(context)!)[index];
     final bool marked = dragHovering && index == HomeShell.playlistsBranchIndex;
     if (!marked) {
       return NavigationDestination(
