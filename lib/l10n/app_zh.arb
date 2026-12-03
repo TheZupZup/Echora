@@ -1,0 +1,63 @@
+{
+  "@@locale": "zh",
+  "navigationSettings": "设置",
+  "@navigationSettings": {
+    "description": "Bottom navigation label for the Settings tab"
+  },
+  "appearanceMakeLinthraYours": "打造你的 Linthra",
+  "@appearanceMakeLinthraYours": {
+    "description": "[appearance] Make Linthra yours"
+  },
+  "appearanceChooseHowLinthraMarkLooksAcross2": "选择 Linthra 标志在应用内以及 Android 主屏幕上的样式。经典、霓虹、金色和黑白主题对所有人免费。",
+  "@appearanceChooseHowLinthraMarkLooksAcross2": {
+    "description": "[appearance] Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, an"
+  },
+  "appearanceAppIconBranding": "应用图标与品牌",
+  "@appearanceAppIconBranding": {
+    "description": "[appearance] App icon & branding"
+  },
+  "appearanceAppearance": "外观",
+  "@appearanceAppearance": {
+    "description": "[appearance] Appearance"
+  },
+  "settingsAbout": "关于",
+  "@settingsAbout": {
+    "description": "[settings] About"
+  },
+  "settingsWelcomeTour": "欢迎向导",
+  "@settingsWelcomeTour": {
+    "description": "[settings] Welcome tour"
+  },
+  "settingsReplayLinthraIntroduction": "重新查看 Linthra 介绍",
+  "@settingsReplayLinthraIntroduction": {
+    "description": "[settings] Replay the Linthra introduction"
+  },
+  "settingsConnections": "连接",
+  "@settingsConnections": {
+    "description": "[settings] Connections"
+  },
+  "settingsDiagnosticsSupport": "诊断与支持",
+  "@settingsDiagnosticsSupport": {
+    "description": "[settings] Diagnostics & support"
+  },
+  "settingsMusicPlayback": "音乐与播放",
+  "@settingsMusicPlayback": {
+    "description": "[settings] Music & playback"
+  },
+  "settingsJellyfinPlexNavidromeSubsonicLocalFiles": "Jellyfin、Plex、Navidrome/Subsonic、本地文件、有声书架",
+  "@settingsJellyfinPlexNavidromeSubsonicLocalFiles": {
+    "description": "[settings] Jellyfin, Plex, Navidrome/Subsonic, local files, Audiobookshelf"
+  },
+  "settingsDefaultSourcePlaybackBehaviour": "默认来源和播放行为",
+  "@settingsDefaultSourcePlaybackBehaviour": {
+    "description": "[settings] Default source and playback behaviour"
+  },
+  "settingsAppIconAppBranding": "应用图标和应用内品牌",
+  "@settingsAppIconAppBranding": {
+    "description": "[settings] App icon and in-app branding"
+  },
+  "settingsReportBugCopyDiagnostics": "报告问题、复制诊断信息",
+  "@settingsReportBugCopyDiagnostics": {
+    "description": "[settings] Report a bug, copy diagnostics"
+  }
+}
