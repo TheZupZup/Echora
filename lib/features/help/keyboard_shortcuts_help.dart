@@ -8,6 +8,7 @@ import '../../app/shortcuts/keyboard_shortcuts_controller.dart';
 import '../../app/shortcuts/shortcut_action.dart';
 import '../../app/shortcuts/shortcut_binding.dart';
 import '../../data/repositories/host_platform_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/settings_section_header.dart';
 
 /// Shows the keyboard shortcuts help window and returns when it closes.
@@ -78,7 +79,7 @@ class KeyboardShortcutsHelpDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final double available = MediaQuery.sizeOf(context).width - _dialogChrome;
     return AlertDialog(
-      title: const Text('Keyboard shortcuts'),
+      title: Text(AppLocalizations.of(context)!.helpKeyboardShortcuts),
       content: SizedBox(
         width: math.max(0, math.min(_preferredWidth, available)),
         child: const KeyboardShortcutsHelpList(),
@@ -86,7 +87,7 @@ class KeyboardShortcutsHelpDialog extends StatelessWidget {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Close'),
+          child: Text(AppLocalizations.of(context)!.helpClose),
         ),
       ],
     );
@@ -147,7 +148,8 @@ class _KeyboardShortcutsHelpListState
             children: <Widget>[
               for (final ShortcutGroupListing listing
                   in ShortcutActions.grouped) ...<Widget>[
-                SettingsSectionHeader(listing.group.label),
+                SettingsSectionHeader(
+                    listing.group.label(AppLocalizations.of(context)!)),
                 for (final ShortcutActionDefinition definition
                     in listing.actions)
                   _ShortcutHelpRow(
@@ -191,7 +193,8 @@ class _ShortcutHelpRow extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final Color muted = theme.colorScheme.onSurface.withValues(alpha: 0.6);
     final String aliases = definition.aliases
-        .map((ShortcutBinding alias) => alias.label)
+        .map((ShortcutBinding alias) =>
+            alias.label(AppLocalizations.of(context)!))
         .join(', ');
 
     return MergeSemantics(
@@ -210,9 +213,12 @@ class _ShortcutHelpRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(definition.label, style: theme.textTheme.bodyMedium),
                   Text(
-                    definition.description,
+                    definition.label(AppLocalizations.of(context)!),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  Text(
+                    definition.description(AppLocalizations.of(context)!),
                     style: theme.textTheme.bodySmall?.copyWith(color: muted),
                   ),
                 ],
@@ -225,7 +231,7 @@ class _ShortcutHelpRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: <Widget>[
                   Text(
-                    binding.label,
+                    binding.label(AppLocalizations.of(context)!),
                     textAlign: TextAlign.end,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       fontFeatures: const <FontFeature>[
@@ -240,7 +246,7 @@ class _ShortcutHelpRow extends StatelessWidget {
                   // learn, which it is not.
                   if (aliases.isNotEmpty)
                     Text(
-                      'or $aliases',
+                      AppLocalizations.of(context)!.helpOrAliases(aliases),
                       textAlign: TextAlign.end,
                       style: theme.textTheme.bodySmall?.copyWith(color: muted),
                     ),

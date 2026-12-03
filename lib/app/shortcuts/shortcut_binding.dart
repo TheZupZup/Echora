@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show SingleActivator;
 
+import '../../l10n/app_localizations.dart';
+
 /// Why a key combination cannot be used as a Linthra shortcut.
 ///
 /// Every rejection has a reason a person can act on, because "invalid
@@ -39,20 +41,23 @@ enum ShortcutBindingProblem {
 
 /// A short, plain sentence for [problem], for the settings screen to show
 /// beside the field the user just typed into.
-String describeShortcutProblem(ShortcutBindingProblem problem) {
+String describeShortcutProblem(
+  ShortcutBindingProblem problem,
+  AppLocalizations l10n,
+) {
   switch (problem) {
     case ShortcutBindingProblem.modifierOnly:
-      return 'Add a key to the modifier, such as Ctrl and K.';
+      return l10n.appAddKeyModifierCtrlK;
     case ShortcutBindingProblem.needsModifier:
-      return 'Add Ctrl, Alt or Super, so the key still works when you type.';
+      return l10n.appAddCtrlAltSuperKeyStill;
     case ShortcutBindingProblem.reservedKey:
-      return 'Linthra uses this key to move around and close things.';
+      return l10n.appLinthraUsesKeyMoveAroundClose;
     case ShortcutBindingProblem.mediaKey:
-      return 'Media keys already reach Linthra through your desktop.';
+      return l10n.appMediaKeysReachLinthraThroughDesktop;
     case ShortcutBindingProblem.claimedByControl:
-      return 'A focused row already uses this to reorder or to open its menu.';
+      return l10n.appFocusedRowUsesReorderOpenMenu;
     case ShortcutBindingProblem.claimedByDesktop:
-      return 'Your desktop uses this to close the window.';
+      return l10n.appDesktopUsesCloseWindow;
   }
 }
 
@@ -370,13 +375,13 @@ class ShortcutBinding {
   /// Modifiers always in the same order, so two bindings that differ only in
   /// the order they were typed still look identical — which is what makes a
   /// conflict obvious on screen as well as in code.
-  String get label {
+  String label(AppLocalizations l10n) {
     final List<String> parts = <String>[
-      if (control) 'Ctrl',
-      if (alt) 'Alt',
-      if (shift) 'Shift',
-      if (meta) 'Super',
-      _triggerLabel(trigger),
+      if (control) l10n.appCtrl,
+      if (alt) l10n.appAlt,
+      if (shift) l10n.appShift,
+      if (meta) l10n.appSuper,
+      _triggerLabel(trigger, l10n),
     ];
     return parts.join(' + ');
   }
@@ -386,34 +391,39 @@ class ShortcutBinding {
   /// `LogicalKeyboardKey.debugName` is not available in a release build, so the
   /// keys a user is likely to bind are named here instead of the app shipping
   /// shortcuts that print as "Key 32" to everyone but developers.
-  static String _triggerLabel(LogicalKeyboardKey key) {
-    final String? special = _specialNames[key.keyId];
+  static String _triggerLabel(LogicalKeyboardKey key, AppLocalizations l10n) {
+    final String? special = _specialName(key, l10n);
     if (special != null) return special;
     final String printable = key.keyLabel;
     if (printable.isNotEmpty) return printable.toUpperCase();
-    return 'Key ${key.keyId}';
+    return l10n.appKeyWithId(key.keyId);
   }
 
-  static final Map<int, String> _specialNames = <int, String>{
-    LogicalKeyboardKey.space.keyId: 'Space',
-    LogicalKeyboardKey.arrowLeft.keyId: 'Left',
-    LogicalKeyboardKey.arrowRight.keyId: 'Right',
-    LogicalKeyboardKey.arrowUp.keyId: 'Up',
-    LogicalKeyboardKey.arrowDown.keyId: 'Down',
-    LogicalKeyboardKey.enter.keyId: 'Enter',
-    LogicalKeyboardKey.numpadEnter.keyId: 'Enter',
-    LogicalKeyboardKey.escape.keyId: 'Esc',
-    LogicalKeyboardKey.tab.keyId: 'Tab',
-    LogicalKeyboardKey.home.keyId: 'Home',
-    LogicalKeyboardKey.end.keyId: 'End',
-    LogicalKeyboardKey.pageUp.keyId: 'Page Up',
-    LogicalKeyboardKey.pageDown.keyId: 'Page Down',
-    LogicalKeyboardKey.backspace.keyId: 'Backspace',
-    LogicalKeyboardKey.delete.keyId: 'Delete',
-    LogicalKeyboardKey.comma.keyId: 'Comma',
-    LogicalKeyboardKey.period.keyId: 'Period',
-    LogicalKeyboardKey.slash.keyId: 'Slash',
-  };
+  /// The readable name of a key that has one, or `null` when the key should be
+  /// named by its own printable label instead.
+  static String? _specialName(LogicalKeyboardKey key, AppLocalizations l10n) {
+    final Map<int, String> names = <int, String>{
+      LogicalKeyboardKey.space.keyId: l10n.appSpace,
+      LogicalKeyboardKey.arrowLeft.keyId: l10n.appLeft,
+      LogicalKeyboardKey.arrowRight.keyId: l10n.appRight,
+      LogicalKeyboardKey.arrowUp.keyId: l10n.appUp,
+      LogicalKeyboardKey.arrowDown.keyId: l10n.appDown,
+      LogicalKeyboardKey.enter.keyId: l10n.appEnter,
+      LogicalKeyboardKey.numpadEnter.keyId: l10n.appEnter,
+      LogicalKeyboardKey.escape.keyId: l10n.appEsc,
+      LogicalKeyboardKey.tab.keyId: l10n.appTab,
+      LogicalKeyboardKey.home.keyId: l10n.appHome,
+      LogicalKeyboardKey.end.keyId: l10n.appEnd,
+      LogicalKeyboardKey.pageUp.keyId: l10n.appPage,
+      LogicalKeyboardKey.pageDown.keyId: l10n.appPageDown,
+      LogicalKeyboardKey.backspace.keyId: l10n.appBackspace,
+      LogicalKeyboardKey.delete.keyId: l10n.playlistsDelete,
+      LogicalKeyboardKey.comma.keyId: l10n.appComma,
+      LogicalKeyboardKey.period.keyId: l10n.appPeriod,
+      LogicalKeyboardKey.slash.keyId: l10n.appSlash,
+    };
+    return names[key.keyId];
+  }
 
   /// The stored form: modifier flags and the key's stable
   /// [LogicalKeyboardKey.keyId], e.g. `ctrl+shift+107`.

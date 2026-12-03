@@ -1376,3 +1376,25 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `settingsLanguageSimplifiedChinese` | Simplified Chinese | settings: language_settings_screen.dart | ported-from-old-branch |
 | `settingsPersonalization` | Personalization | settings: settings_categories.dart, settings_panes.dart | translated |
 | `settingsUnlimited` | Unlimited | settings: metered_network_wording.dart | translated |
+| `appNavigation` | Navigation | app: shortcut_action.dart | translated |
+| `appHelp` | Help | app: shortcut_action.dart | translated |
+| `appCtrl` | Ctrl | app: shortcut_binding.dart |  |
+| `appAlt` | Alt | app: shortcut_binding.dart |  |
+| `appShift` | Shift | app: shortcut_binding.dart |  |
+| `appSuper` | Super | app: shortcut_binding.dart |  |
+| `appSpace` | Space | app: shortcut_binding.dart |  |
+| `appLeft` | Left | app: shortcut_binding.dart |  |
+| `appRight` | Right | app: shortcut_binding.dart |  |
+| `appUp` | Up | app: shortcut_binding.dart |  |
+| `appDown` | Down | app: shortcut_binding.dart |  |
+| `appEnter` | Enter | app: shortcut_binding.dart |  |
+| `appEsc` | Esc | app: shortcut_binding.dart |  |
+| `appHome` | Home | app: shortcut_binding.dart |  |
+| `appEnd` | End | app: shortcut_binding.dart |  |
+| `appBackspace` | Backspace | app: shortcut_binding.dart |  |
+| `appComma` | Comma | app: shortcut_binding.dart |  |
+| `appPeriod` | Period | app: shortcut_binding.dart |  |
+| `appSlash` | Slash | app: shortcut_binding.dart |  |
+| `appKeyWithId` | Key {keyId} | app: shortcut_binding.dart | translated |
+| `settingsRecorded` | Recorded {label} | settings: keyboard_shortcuts_section.dart |  |
+| `helpOrAliases` | or {aliases} | help: keyboard_shortcuts_help.dart |  |

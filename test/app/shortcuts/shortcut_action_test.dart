@@ -1,8 +1,12 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/shortcuts/shortcut_action.dart';
 import 'package:linthra/app/shortcuts/shortcut_binding.dart';
 import 'package:linthra/app/shortcuts/shortcut_intents.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The registry has to stay honest on its own, because everything else reads
 /// it: the dispatcher installs it, settings edits it, storage keys off it, and
@@ -11,6 +15,7 @@ import 'package:linthra/app/shortcuts/shortcut_intents.dart';
 /// until somebody's shortcut quietly starts doing the wrong thing.
 
 void main() {
+  final AppLocalizations l10n = lookupAppLocalizations(const Locale('en'));
   test('every action has exactly one definition', () {
     expect(
       ShortcutActions.definitions.length,
@@ -101,8 +106,9 @@ void main() {
       expect(
         d.defaultBinding.problem,
         isNull,
-        reason: '${d.label} ships a default the settings screen would refuse: '
-            '${d.defaultBinding.label}',
+        reason:
+            '${d.label(_l10n)} ships a default the settings screen would refuse: '
+            '${d.defaultBinding.label(_l10n)}',
       );
     }
   });
@@ -118,9 +124,10 @@ void main() {
         expect(
           owner,
           isNull,
-          reason: '${binding.label} is claimed by both $owner and ${d.label}',
+          reason:
+              '${binding.label(l10n)} is claimed by both $owner and ${d.label(l10n)}',
         );
-        claimed[binding] = d.label;
+        claimed[binding] = d.label(l10n);
       }
     }
   });
@@ -133,7 +140,7 @@ void main() {
       expect(
         d.defaultBinding.problem,
         isNot(ShortcutBindingProblem.mediaKey),
-        reason: d.label,
+        reason: d.label(l10n),
       );
     }
   });
@@ -144,7 +151,7 @@ void main() {
         d.defaultBinding,
         ...d.aliases,
       ]) {
-        expect(binding.label, isNot('Ctrl + Q'), reason: d.label);
+        expect(binding.label(_l10n), isNot('Ctrl + Q'), reason: d.label(l10n));
       }
     }
   });
@@ -154,17 +161,19 @@ void main() {
     // that was a text-editing key would be guarded by the wrong answer.
     for (final ShortcutActionDefinition d in ShortcutActions.definitions) {
       for (final ShortcutBinding alias in d.aliases) {
-        expect(conflictsWithTextEditing(alias), isFalse, reason: alias.label);
-        expect(alias.problem, isNull, reason: alias.label);
+        expect(conflictsWithTextEditing(alias), isFalse,
+            reason: alias.label(l10n));
+        expect(alias.problem, isNull, reason: alias.label(l10n));
       }
     }
   });
 
   test('every action is described well enough for a help window', () {
     for (final ShortcutActionDefinition d in ShortcutActions.definitions) {
-      expect(d.label, isNotEmpty);
-      expect(d.description, isNotEmpty);
-      expect(d.description.endsWith('.'), isTrue, reason: d.description);
+      expect(d.label(l10n), isNotEmpty);
+      expect(d.description(l10n), isNotEmpty);
+      expect(d.description(l10n).endsWith('.'), isTrue,
+          reason: d.description(l10n));
     }
   });
 
@@ -202,7 +211,7 @@ void main() {
       ];
       final List<int> sorted = List<int>.from(registryPositions)..sort();
       expect(registryPositions, sorted,
-          reason: '${listing.group.label} reorders the registry');
+          reason: '${listing.group.label(_l10n)} reorders the registry');
     }
   });
 
@@ -224,7 +233,7 @@ void main() {
 
   test('every group has a heading a person can read', () {
     for (final ShortcutGroup group in ShortcutGroup.values) {
-      expect(group.label, isNotEmpty, reason: group.name);
+      expect(group.label(_l10n), isNotEmpty, reason: group.name);
     }
   });
 

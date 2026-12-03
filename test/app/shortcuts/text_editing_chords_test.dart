@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/shortcuts/shortcut_binding.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// The typing guard, checked against the real thing rather than against a
 /// reading of it (#391).
 ///
@@ -82,7 +84,8 @@ void main() {
   const int caret = 5;
 
   for (final ShortcutBinding binding in candidates) {
-    testWidgets('${binding.label} in a Linux text field', (tester) async {
+    testWidgets('${binding.label(_l10n)} in a Linux text field',
+        (tester) async {
       // Set and cleared inside the body: flutter_test checks the foundation
       // debug variables as soon as the body returns, before any tearDown.
       debugDefaultTargetPlatformOverride = TargetPlatform.linux;
@@ -129,7 +132,8 @@ void main() {
       expect(
         conflictsWithTextEditing(binding),
         isTrue,
-        reason: 'a Linux text field acts on ${binding.label}, so a shortcut '
+        reason:
+            'a Linux text field acts on ${binding.label(_l10n)}, so a shortcut '
             'bound to it has to stand down while the field has focus',
       );
     });

@@ -23,6 +23,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 import '../../features/library/fake_music_library_repository.dart';
 import '../../features/player/fake_playback_controller.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// Dispatch: what actually happens when a key is pressed (#391).
 ///
 /// The rules that matter are the ones a user would notice going wrong. A
@@ -904,10 +906,10 @@ void main() {
       expect(
         installed(d.defaultBinding),
         isTrue,
-        reason: '${d.label} is not reachable by its own default',
+        reason: '${d.label(_l10n)} is not reachable by its own default',
       );
       for (final ShortcutBinding alias in d.aliases) {
-        expect(installed(alias), isTrue, reason: '${d.label} alias');
+        expect(installed(alias), isTrue, reason: '${d.label(_l10n)} alias');
       }
     }
   });

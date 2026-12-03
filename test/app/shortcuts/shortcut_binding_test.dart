@@ -1,7 +1,11 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/shortcuts/shortcut_action.dart';
 import 'package:linthra/app/shortcuts/shortcut_binding.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// What a key combination is allowed to be (#391).
 ///
@@ -112,7 +116,7 @@ void main() {
         expect(
           claimed.problem,
           ShortcutBindingProblem.claimedByControl,
-          reason: '${claimed.label} is a row control\'s',
+          reason: '${claimed.label(_l10n)} is a row control\'s',
         );
       }
 
@@ -159,10 +163,11 @@ void main() {
         expect(
           definition.defaultBinding.problem,
           isNull,
-          reason: '${definition.label} ships with an unbindable chord',
+          reason: '${definition.label(_l10n)} ships with an unbindable chord',
         );
         for (final ShortcutBinding alias in definition.aliases) {
-          expect(alias.problem, isNull, reason: '${alias.label} is unbindable');
+          expect(alias.problem, isNull,
+              reason: '${alias.label(_l10n)} is unbindable');
         }
       }
     });
@@ -170,7 +175,8 @@ void main() {
     test('every problem has something a person can do about it', () {
       for (final ShortcutBindingProblem problem
           in ShortcutBindingProblem.values) {
-        final String message = describeShortcutProblem(problem);
+        final String message = describeShortcutProblem(
+            problem, lookupAppLocalizations(const Locale('en')));
         expect(message, isNotEmpty);
         expect(message.endsWith('.'), isTrue, reason: message);
       }
@@ -191,7 +197,7 @@ void main() {
         expect(
           conflictsWithTextEditing(binding),
           isTrue,
-          reason: '${binding.label} can be somebody typing a character',
+          reason: '${binding.label(_l10n)} can be somebody typing a character',
         );
       }
     });
@@ -212,7 +218,7 @@ void main() {
         expect(
           conflictsWithTextEditing(binding),
           isFalse,
-          reason: 'no layout produces a character from ${binding.label}',
+          reason: 'no layout produces a character from ${binding.label(_l10n)}',
         );
       }
     });
@@ -325,7 +331,7 @@ void main() {
           shift: true,
           control: true,
           alt: true,
-        ).label,
+        ).label(_l10n),
         'Ctrl + Alt + Shift + K',
       );
     });
@@ -334,15 +340,16 @@ void main() {
       // debugName is not available in a release build, so these come from the
       // app's own table rather than printing as "Key 32".
       expect(
-        const ShortcutBinding(LogicalKeyboardKey.space, control: true).label,
+        const ShortcutBinding(LogicalKeyboardKey.space, control: true)
+            .label(_l10n),
         'Ctrl + Space',
       );
       expect(
         const ShortcutBinding(LogicalKeyboardKey.arrowLeft, control: true)
-            .label,
+            .label(_l10n),
         'Ctrl + Left',
       );
-      expect(const ShortcutBinding(LogicalKeyboardKey.f5).label, 'F5');
+      expect(const ShortcutBinding(LogicalKeyboardKey.f5).label(_l10n), 'F5');
     });
   });
 

@@ -72,7 +72,9 @@ String _shownBinding(WidgetTester tester, ShortcutAction action) {
   final ShortcutActionDefinition definition =
       ShortcutActions.definitionFor(action);
   final Finder row = find.ancestor(
-    of: find.text(definition.label),
+    of: find.text(
+      definition.label(lookupAppLocalizations(const Locale('en'))),
+    ),
     matching: find.byType(MergeSemantics),
   );
   final Iterable<Text> texts = tester.widgetList<Text>(
@@ -91,6 +93,7 @@ ShortcutBinding _liveBinding(WidgetTester tester, ShortcutAction action) {
 }
 
 void main() {
+  final AppLocalizations l10n = lookupAppLocalizations(const Locale('en'));
   group('what it lists', () {
     testWidgets('every action in the registry, with its default chord',
         (tester) async {
@@ -99,14 +102,14 @@ void main() {
       for (final ShortcutActionDefinition definition
           in ShortcutActions.definitions) {
         expect(
-          find.text(definition.label),
+          find.text(definition.label(l10n)),
           findsOneWidget,
-          reason: '${definition.label} is bound but not listed',
+          reason: '${definition.label(l10n)} is bound but not listed',
         );
         expect(
           _shownBinding(tester, definition.action),
-          definition.defaultBinding.label,
-          reason: definition.label,
+          definition.defaultBinding.label(l10n),
+          reason: definition.label(l10n),
         );
       }
     });
@@ -176,7 +179,7 @@ void main() {
             .map((SettingsSectionHeader header) => header.title)
             .toList(),
         ShortcutActions.grouped
-            .map((ShortcutGroupListing listing) => listing.group.label)
+            .map((ShortcutGroupListing listing) => listing.group.label(l10n))
             .toList(),
       );
     });
@@ -232,8 +235,9 @@ void main() {
 
       expect(seen, <String, List<String>>{
         for (final ShortcutGroupListing listing in ShortcutActions.grouped)
-          listing.group.label: <String>[
-            for (final ShortcutActionDefinition d in listing.actions) d.label,
+          listing.group.label(l10n): <String>[
+            for (final ShortcutActionDefinition d in listing.actions)
+              d.label(l10n),
           ],
       });
     });
@@ -328,8 +332,8 @@ void main() {
           in ShortcutActions.definitions) {
         expect(
           _shownBinding(tester, definition.action),
-          definition.defaultBinding.label,
-          reason: definition.label,
+          definition.defaultBinding.label(l10n),
+          reason: definition.label(l10n),
         );
       }
     });
@@ -358,8 +362,8 @@ void main() {
           in ShortcutActions.definitions) {
         expect(
           _shownBinding(tester, definition.action),
-          _liveBinding(tester, definition.action).label,
-          reason: definition.label,
+          _liveBinding(tester, definition.action).label(l10n),
+          reason: definition.label(l10n),
         );
       }
       expect(_shownBinding(tester, ShortcutAction.playPause), 'Alt + F5');

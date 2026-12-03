@@ -5210,4 +5210,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsUnlimited => 'Unlimited';
+
+  @override
+  String get appNavigation => 'Navigation';
+
+  @override
+  String get appHelp => 'Help';
+
+  @override
+  String get appCtrl => 'Ctrl';
+
+  @override
+  String get appAlt => 'Alt';
+
+  @override
+  String get appShift => 'Shift';
+
+  @override
+  String get appSuper => 'Super';
+
+  @override
+  String get appSpace => 'Space';
+
+  @override
+  String get appLeft => 'Left';
+
+  @override
+  String get appRight => 'Right';
+
+  @override
+  String get appUp => 'Up';
+
+  @override
+  String get appDown => 'Down';
+
+  @override
+  String get appEnter => 'Enter';
+
+  @override
+  String get appEsc => 'Esc';
+
+  @override
+  String get appHome => 'Home';
+
+  @override
+  String get appEnd => 'End';
+
+  @override
+  String get appBackspace => 'Backspace';
+
+  @override
+  String get appComma => 'Comma';
+
+  @override
+  String get appPeriod => 'Period';
+
+  @override
+  String get appSlash => 'Slash';
+
+  @override
+  String appKeyWithId(Object keyId) {
+    return 'Key $keyId';
+  }
+
+  @override
+  String settingsRecorded(Object label) {
+    return 'Recorded $label';
+  }
+
+  @override
+  String helpOrAliases(Object aliases) {
+    return 'or $aliases';
+  }
 }

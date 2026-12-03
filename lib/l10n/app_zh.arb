@@ -91,5 +91,22 @@
   "settingsUnlimited": "不限量",
   "@settingsUnlimited": {
     "description": "[settings] Mobile-data profile label, desktop wording"
+  },
+  "appNavigation": "导航",
+  "@appNavigation": {
+    "description": "[app] Shortcut group heading: moving between surfaces"
+  },
+  "appHelp": "帮助",
+  "@appHelp": {
+    "description": "[app] Shortcut group heading: help"
+  },
+  "appKeyWithId": "按键 {keyId}",
+  "@appKeyWithId": {
+    "description": "[app] Fallback name of an unlisted keyboard key",
+    "placeholders": {
+      "keyId": {
+        "description": "The key code shown for an unlisted key"
+      }
+    }
   }
 }

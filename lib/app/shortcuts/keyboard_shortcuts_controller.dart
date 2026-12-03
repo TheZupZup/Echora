@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/repositories/keyboard_shortcut_preferences.dart';
 import '../../data/repositories/keyboard_shortcut_preferences_provider.dart';
+import '../../l10n/app_localizations.dart';
 import 'shortcut_action.dart';
 import 'shortcut_binding.dart';
 
@@ -54,16 +55,16 @@ class ShortcutUpdateResult {
   ///
   /// Lives here so the settings screen, and any other surface that ever offers
   /// rebinding, cannot word the same refusal two different ways.
-  String? get message {
+  String? message(AppLocalizations l10n) {
     switch (status) {
       case ShortcutUpdateStatus.applied:
         return null;
       case ShortcutUpdateStatus.invalid:
-        return describeShortcutProblem(problem!);
+        return describeShortcutProblem(problem!, l10n);
       case ShortcutUpdateStatus.conflict:
         final String other =
-            ShortcutActions.definitionFor(conflictsWith!).label;
-        return 'Already used by $other.';
+            ShortcutActions.definitionFor(conflictsWith!).label(l10n);
+        return l10n.appUsed(other);
     }
   }
 }

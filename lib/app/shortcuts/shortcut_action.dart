@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'shortcut_binding.dart';
 import 'shortcut_intents.dart';
 
@@ -39,22 +40,25 @@ enum ShortcutAction {
 /// grouping is the enum's and cannot depend on how a map happened to iterate.
 enum ShortcutGroup {
   /// What is playing.
-  playback('Playback'),
+  playback,
 
   /// Moving between Linthra's surfaces.
-  navigation('Navigation'),
+  navigation,
 
   /// Finding and opening your music. Search is here rather than under
   /// Navigation because what it searches is the library.
-  library('Library'),
+  library,
 
   /// This window, and anything else that explains the app to you.
-  help('Help');
-
-  const ShortcutGroup(this.label);
+  help;
 
   /// The heading a person reads.
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+        ShortcutGroup.playback => l10n.settingsPlayback,
+        ShortcutGroup.navigation => l10n.appNavigation,
+        ShortcutGroup.library => l10n.navigationLibrary,
+        ShortcutGroup.help => l10n.appHelp,
+      };
 }
 
 /// One action's fixed facts: what it is called, what it does, and what it is
@@ -65,8 +69,6 @@ class ShortcutActionDefinition {
     required this.action,
     required this.group,
     required this.storageKey,
-    required this.label,
-    required this.description,
     required this.defaultBinding,
     required this.intent,
     this.aliases = const <ShortcutBinding>[],
@@ -83,10 +85,28 @@ class ShortcutActionDefinition {
   final String storageKey;
 
   /// The short name a settings row and the help window show.
-  final String label;
+  String label(AppLocalizations l10n) => switch (action) {
+        ShortcutAction.playPause => l10n.appPlayPause,
+        ShortcutAction.next => l10n.appNextTrack,
+        ShortcutAction.previous => l10n.appPreviousTrack,
+        ShortcutAction.search => l10n.appSearch,
+        ShortcutAction.library => l10n.navigationLibrary,
+        ShortcutAction.queue => l10n.playerQueue,
+        ShortcutAction.nowPlaying => l10n.playerNowPlaying,
+        ShortcutAction.shortcutsHelp => l10n.appShortcutHelp,
+      };
 
   /// One line of what it does, shown in the help window.
-  final String description;
+  String description(AppLocalizations l10n) => switch (action) {
+        ShortcutAction.playPause => l10n.appStartPauseWhateverLoaded,
+        ShortcutAction.next => l10n.appSkipNextTrackQueue,
+        ShortcutAction.previous => l10n.appGoBackPreviousTrack,
+        ShortcutAction.search => l10n.appOpenQuickSearch,
+        ShortcutAction.library => l10n.appGoLibraryTab,
+        ShortcutAction.queue => l10n.appShowHideWhatNext,
+        ShortcutAction.nowPlaying => l10n.appOpenFullScreenPlayer,
+        ShortcutAction.shortcutsHelp => l10n.appShowEveryShortcutWhatBound,
+      };
 
   final ShortcutBinding defaultBinding;
 
@@ -133,8 +153,6 @@ abstract final class ShortcutActions {
       action: ShortcutAction.playPause,
       group: ShortcutGroup.playback,
       storageKey: 'play_pause',
-      label: 'Play / pause',
-      description: 'Start or pause whatever is loaded.',
       // Ctrl+Space rather than bare Space: every button and row is
       // keyboard-activatable, and Space is how you activate the focused one.
       defaultBinding: ShortcutBinding(
@@ -147,8 +165,6 @@ abstract final class ShortcutActions {
       action: ShortcutAction.next,
       group: ShortcutGroup.playback,
       storageKey: 'next',
-      label: 'Next track',
-      description: 'Skip to the next track in the queue.',
       defaultBinding: ShortcutBinding(
         LogicalKeyboardKey.arrowRight,
         control: true,
@@ -159,8 +175,6 @@ abstract final class ShortcutActions {
       action: ShortcutAction.previous,
       group: ShortcutGroup.playback,
       storageKey: 'previous',
-      label: 'Previous track',
-      description: 'Go back to the previous track.',
       defaultBinding: ShortcutBinding(
         LogicalKeyboardKey.arrowLeft,
         control: true,
@@ -171,8 +185,6 @@ abstract final class ShortcutActions {
       action: ShortcutAction.search,
       group: ShortcutGroup.library,
       storageKey: 'search',
-      label: 'Search',
-      description: 'Open quick search.',
       defaultBinding: ShortcutBinding(LogicalKeyboardKey.keyK, control: true),
       aliases: <ShortcutBinding>[
         ShortcutBinding(LogicalKeyboardKey.keyF, control: true),
@@ -183,8 +195,6 @@ abstract final class ShortcutActions {
       action: ShortcutAction.library,
       group: ShortcutGroup.library,
       storageKey: 'library',
-      label: 'Library',
-      description: 'Go to the Library tab.',
       defaultBinding: ShortcutBinding(LogicalKeyboardKey.keyL, control: true),
       intent: OpenLibraryIntent(),
     ),
@@ -192,8 +202,6 @@ abstract final class ShortcutActions {
       action: ShortcutAction.queue,
       group: ShortcutGroup.navigation,
       storageKey: 'queue',
-      label: 'Queue',
-      description: 'Show or hide what is up next.',
       defaultBinding: ShortcutBinding(LogicalKeyboardKey.keyU, control: true),
       intent: ToggleQueueIntent(),
     ),
@@ -201,8 +209,6 @@ abstract final class ShortcutActions {
       action: ShortcutAction.nowPlaying,
       group: ShortcutGroup.navigation,
       storageKey: 'now_playing',
-      label: 'Now Playing',
-      description: 'Open the full-screen player.',
       defaultBinding: ShortcutBinding(LogicalKeyboardKey.keyP, control: true),
       intent: OpenNowPlayingIntent(),
     ),
@@ -213,8 +219,6 @@ abstract final class ShortcutActions {
       // Not "Keyboard shortcuts": that is the name of the settings card this
       // row sits in and of the window it opens, and a row that repeats its own
       // heading says nothing.
-      label: 'Shortcut help',
-      description: 'Show every shortcut and what it is bound to.',
       // Ctrl+/ is what a decade of web apps have trained people to press for
       // "what are the keys here", and it goes through the registry like every
       // other action rather than being hard-coded into the help window: it is

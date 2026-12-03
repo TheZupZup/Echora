@@ -92,16 +92,17 @@ Future<void> _record(
 }
 
 void main() {
+  final AppLocalizations l10n = lookupAppLocalizations(const Locale('en'));
   testWidgets('every action is listed with what it is bound to',
       (tester) async {
     await _pumpCard(tester);
 
     for (final ShortcutActionDefinition d in ShortcutActions.definitions) {
-      expect(find.text(d.label), findsOneWidget, reason: d.label);
+      expect(find.text(d.label(l10n)), findsOneWidget, reason: d.label(l10n));
       expect(
-        find.text(d.defaultBinding.label),
+        find.text(d.defaultBinding.label(l10n)),
         findsOneWidget,
-        reason: '${d.label} should show ${d.defaultBinding.label}',
+        reason: '${d.label(l10n)} should show ${d.defaultBinding.label(l10n)}',
       );
     }
   });
@@ -364,7 +365,7 @@ void main() {
 
       expect(await store.overrides(), isEmpty);
       for (final ShortcutActionDefinition d in ShortcutActions.definitions) {
-        expect(find.text(d.defaultBinding.label), findsOneWidget);
+        expect(find.text(d.defaultBinding.label(l10n)), findsOneWidget);
       }
     });
   });

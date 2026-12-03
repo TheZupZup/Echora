@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/shortcuts/keyboard_shortcuts_controller.dart';
@@ -9,6 +10,9 @@ import 'package:linthra/app/shortcuts/shortcut_binding.dart';
 import 'package:linthra/core/repositories/keyboard_shortcut_preferences.dart';
 import 'package:linthra/data/repositories/in_memory_keyboard_shortcut_preferences.dart';
 import 'package:linthra/data/repositories/keyboard_shortcut_preferences_provider.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// Remapping, refusing, remembering and resetting (#391).
 ///
@@ -126,7 +130,7 @@ void main() {
         await controller.setBinding(ShortcutAction.library, _ctrlG);
 
     expect(result.isApplied, isTrue);
-    expect(result.message, isNull);
+    expect(result.message(_l10n), isNull);
     expect(controller.current[ShortcutAction.library], _ctrlG);
     expect(controller.isOverridden(ShortcutAction.library), isTrue);
   });
@@ -194,7 +198,7 @@ void main() {
 
       expect(result.status, ShortcutUpdateStatus.invalid);
       expect(result.problem, ShortcutBindingProblem.needsModifier);
-      expect(result.message, contains('Ctrl'));
+      expect(result.message(_l10n), contains('Ctrl'));
       expect(
         controller.current[ShortcutAction.library],
         isNot(_bareG),
@@ -214,7 +218,7 @@ void main() {
 
       expect(result.status, ShortcutUpdateStatus.invalid);
       expect(result.problem, ShortcutBindingProblem.mediaKey);
-      expect(result.message, contains('desktop'));
+      expect(result.message(_l10n), contains('desktop'));
     });
 
     test('a combination another action has is refused, and names it', () async {
@@ -228,7 +232,7 @@ void main() {
 
       expect(result.status, ShortcutUpdateStatus.conflict);
       expect(result.conflictsWith, ShortcutAction.search);
-      expect(result.message, 'Already used by Search.');
+      expect(result.message(_l10n), 'Already used by Search.');
       expect(controller.current[ShortcutAction.library], isNot(_ctrlK));
     });
 
@@ -328,7 +332,7 @@ void main() {
 
       expect(result.status, ShortcutUpdateStatus.conflict);
       expect(result.conflictsWith, ShortcutAction.queue);
-      expect(result.message, 'Already used by Queue.');
+      expect(result.message(_l10n), 'Already used by Queue.');
       // Nothing moved: two actions on one chord is the outcome being avoided.
       expect(controller.current[ShortcutAction.library], _ctrlG);
       expect(controller.current[ShortcutAction.queue], libraryDefault);

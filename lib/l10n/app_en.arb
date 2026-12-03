@@ -6840,5 +6840,108 @@
   "settingsUnlimited": "Unlimited",
   "@settingsUnlimited": {
     "description": "[settings] Mobile-data profile label, desktop wording (catalog-gap fix)"
+  },
+  "appNavigation": "Navigation",
+  "@appNavigation": {
+    "description": "[app] Shortcut group heading: moving between surfaces"
+  },
+  "appHelp": "Help",
+  "@appHelp": {
+    "description": "[app] Shortcut group heading: help"
+  },
+  "appCtrl": "Ctrl",
+  "@appCtrl": {
+    "description": "[app] Keyboard key name (modifier), kept in Latin script"
+  },
+  "appAlt": "Alt",
+  "@appAlt": {
+    "description": "[app] Keyboard key name (modifier), kept in Latin script"
+  },
+  "appShift": "Shift",
+  "@appShift": {
+    "description": "[app] Keyboard key name (modifier), kept in Latin script"
+  },
+  "appSuper": "Super",
+  "@appSuper": {
+    "description": "[app] Keyboard key name (modifier), kept in Latin script"
+  },
+  "appSpace": "Space",
+  "@appSpace": {
+    "description": "[app] Keyboard key name"
+  },
+  "appLeft": "Left",
+  "@appLeft": {
+    "description": "[app] Keyboard key name (arrow key)"
+  },
+  "appRight": "Right",
+  "@appRight": {
+    "description": "[app] Keyboard key name (arrow key)"
+  },
+  "appUp": "Up",
+  "@appUp": {
+    "description": "[app] Keyboard key name (arrow key)"
+  },
+  "appDown": "Down",
+  "@appDown": {
+    "description": "[app] Keyboard key name (arrow key)"
+  },
+  "appEnter": "Enter",
+  "@appEnter": {
+    "description": "[app] Keyboard key name"
+  },
+  "appEsc": "Esc",
+  "@appEsc": {
+    "description": "[app] Keyboard key name"
+  },
+  "appHome": "Home",
+  "@appHome": {
+    "description": "[app] Keyboard key name"
+  },
+  "appEnd": "End",
+  "@appEnd": {
+    "description": "[app] Keyboard key name"
+  },
+  "appBackspace": "Backspace",
+  "@appBackspace": {
+    "description": "[app] Keyboard key name"
+  },
+  "appComma": "Comma",
+  "@appComma": {
+    "description": "[app] Keyboard key name"
+  },
+  "appPeriod": "Period",
+  "@appPeriod": {
+    "description": "[app] Keyboard key name"
+  },
+  "appSlash": "Slash",
+  "@appSlash": {
+    "description": "[app] Keyboard key name"
+  },
+  "appKeyWithId": "Key {keyId}",
+  "@appKeyWithId": {
+    "description": "[app] Fallback name of an unlisted keyboard key",
+    "placeholders": {
+      "keyId": {
+        "description": "The key code shown for an unlisted key"
+      }
+    }
+  },
+  "settingsRecorded": "Recorded {label}",
+  "@settingsRecorded": {
+    "description": "[settings] Live-region label after recording a shortcut",
+    "placeholders": {
+      "label": {
+        "description": "The recorded key chord"
+      }
+    }
+  },
+  "helpOrAliases": "or {aliases}",
+  "@helpOrAliases": {
+    "description": "[app] Trailing alternative list of alias chords",
+    "placeholders": {
+      "aliases": {
+        "description": "Comma-separated alias chords"
+      }
+    }
   }
 }

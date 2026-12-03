@@ -8320,6 +8320,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlimited'**
   String get settingsUnlimited;
+
+  /// [app] Shortcut group heading: moving between surfaces
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get appNavigation;
+
+  /// [app] Shortcut group heading: help
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get appHelp;
+
+  /// [app] Keyboard key name (modifier), kept in Latin script
+  ///
+  /// In en, this message translates to:
+  /// **'Ctrl'**
+  String get appCtrl;
+
+  /// [app] Keyboard key name (modifier), kept in Latin script
+  ///
+  /// In en, this message translates to:
+  /// **'Alt'**
+  String get appAlt;
+
+  /// [app] Keyboard key name (modifier), kept in Latin script
+  ///
+  /// In en, this message translates to:
+  /// **'Shift'**
+  String get appShift;
+
+  /// [app] Keyboard key name (modifier), kept in Latin script
+  ///
+  /// In en, this message translates to:
+  /// **'Super'**
+  String get appSuper;
+
+  /// [app] Keyboard key name
+  ///
+  /// In en, this message translates to:
+  /// **'Space'**
+  String get appSpace;
+
+  /// [app] Keyboard key name (arrow key)
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get appLeft;
+
+  /// [app] Keyboard key name (arrow key)
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get appRight;
+
+  /// [app] Keyboard key name (arrow key)
+  ///
+  /// In en, this message translates to:
+  /// **'Up'**
+  String get appUp;
+
+  /// [app] Keyboard key name (arrow key)
+  ///
+  /// In en, this message translates to:
+  /// **'Down'**
+  String get appDown;
+
+  /// [app] Keyboard key name
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get appEnter;
+
+  /// [app] Keyboard key name
+  ///
+  /// In en, this message translates to:
+  /// **'Esc'**
+  String get appEsc;
+
+  /// [app] Keyboard key name
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get appHome;
+
+  /// [app] Keyboard key name
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get appEnd;
+
+  /// [app] Keyboard key name
+  ///
+  /// In en, this message translates to:
+  /// **'Backspace'**
+  String get appBackspace;
+
+  /// [app] Keyboard key name
+  ///
+  /// In en, this message translates to:
+  /// **'Comma'**
+  String get appComma;
+
+  /// [app] Keyboard key name
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get appPeriod;
+
+  /// [app] Keyboard key name
+  ///
+  /// In en, this message translates to:
+  /// **'Slash'**
+  String get appSlash;
+
+  /// [app] Fallback name of an unlisted keyboard key
+  ///
+  /// In en, this message translates to:
+  /// **'Key {keyId}'**
+  String appKeyWithId(Object keyId);
+
+  /// [settings] Live-region label after recording a shortcut
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded {label}'**
+  String settingsRecorded(Object label);
+
+  /// [app] Trailing alternative list of alias chords
+  ///
+  /// In en, this message translates to:
+  /// **'or {aliases}'**
+  String helpOrAliases(Object aliases);
 }
 
 class _AppLocalizationsDelegate
