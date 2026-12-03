@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/settings/hub/settings_detail_scaffold.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
   group('SettingsDetailScaffold', () {
@@ -9,6 +10,8 @@ void main() {
     ) async {
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: SettingsDetailScaffold(
             title: 'Connections',
             children: <Widget>[

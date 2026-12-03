@@ -9,6 +9,7 @@ import 'package:linthra/data/repositories/in_memory_custom_theme_store.dart';
 import 'package:linthra/features/appearance/appearance_settings_screen.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
 import 'package:linthra/features/support/supporter_entitlement.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// The accent-colour swatches carried a `Semantics(label:)` *and* a `Tooltip`
 /// with the same words (#90). On Android a tooltip becomes `tooltipText`
@@ -31,7 +32,10 @@ Future<void> _pump(WidgetTester tester) async {
         supportDistributionProvider
             .overrideWithValue(SupportDistribution.githubRelease),
       ],
-      child: const MaterialApp(home: AppearanceSettingsScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AppearanceSettingsScreen()),
     ),
   );
   await tester.pumpAndSettle();

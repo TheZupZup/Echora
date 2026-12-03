@@ -1368,3 +1368,9 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `dataGithubReturnedInvalidResponse` | GitHub returned an invalid response. | data: http_github_sponsor_client.dart:224:224 |  |
 | `dataGithubAuthorizationFailed` | GitHub authorization failed: $error. | data: http_github_sponsor_client.dart:237:237 |  |
 | `dataGithubSignCancelled` | GitHub sign-in was cancelled. | data: http_github_sponsor_client.dart:78:78, http_github_sponsor_client.dart:110:110 |  |
+| `settingsLanguage` | Language | settings: language_settings_screen.dart, settings_categories.dart | ported-from-old-branch |
+| `settingsLanguageSubtitle` | The language Linthra shows | settings: settings_categories.dart | translated |
+| `settingsLanguageBody` | Choose the language Linthra uses. “System” follows your device. | settings: language_settings_screen.dart | translated |
+| `settingsLanguageSystem` | System | settings: language_settings_screen.dart | ported-from-old-branch |
+| `settingsLanguageEnglish` | English | settings: language_settings_screen.dart | ported-from-old-branch |
+| `settingsLanguageSimplifiedChinese` | Simplified Chinese | settings: language_settings_screen.dart | ported-from-old-branch |

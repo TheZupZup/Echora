@@ -5182,4 +5182,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dataGithubSignCancelled => 'GitHub sign-in was cancelled.';
+
+  @override
+  String get settingsLanguage => '语言';
+
+  @override
+  String get settingsLanguageSubtitle => 'Linthra 显示的语言';
+
+  @override
+  String get settingsLanguageBody => '选择 Linthra 使用的语言。“跟随系统”会跟随你的设备设置。';
+
+  @override
+  String get settingsLanguageSystem => '跟随系统';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageSimplifiedChinese => '简体中文';
 }

@@ -11,6 +11,7 @@ import 'package:linthra/features/settings/settings_panes.dart';
 import 'package:linthra/features/settings/settings_screen.dart';
 import 'package:linthra/features/shell/home_shell.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 
@@ -164,7 +165,10 @@ Future<GoRouter> _pump(
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
         supportLinksEnabledProvider.overrideWithValue(showSupport),
       ],
-      child: MaterialApp.router(routerConfig: router),
+      child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router),
     ),
   );
   await tester.pumpAndSettle();
@@ -539,6 +543,8 @@ void main() {
       late List<SettingsCategory> categories;
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder: (BuildContext context) {
               categories = settingsCategories(context, showSupport: true);

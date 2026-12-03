@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/routes.dart';
+import '../../../l10n/app_localizations.dart';
 import '../network/metered_network_wording.dart';
 
 /// The same Settings sections on phones and in the desktop sidebar.
@@ -79,6 +80,13 @@ List<SettingsCategory> settingsCategories(
       title: 'Appearance',
       subtitle: 'App icon and in-app branding',
       route: AppRoutes.settingsAppearance,
+      section: SettingsSection.personalization,
+    ),
+    SettingsCategory(
+      icon: Icons.translate_outlined,
+      title: AppLocalizations.of(context)!.settingsLanguage,
+      subtitle: AppLocalizations.of(context)!.settingsLanguageSubtitle,
+      route: AppRoutes.settingsLanguage,
       section: SettingsSection.personalization,
     ),
     const SettingsCategory(

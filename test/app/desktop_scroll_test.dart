@@ -22,6 +22,7 @@ import 'package:linthra/features/player/widgets/queue_sheet.dart';
 import 'package:linthra/features/player/widgets/wavy_seek_bar.dart';
 import 'package:linthra/features/playlists/playlists_screen.dart';
 import 'package:linthra/features/settings/settings_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/scroll/app_scroll_behavior.dart';
 import 'package:linthra/shared/scroll/pointer_scroll_policy.dart';
 
@@ -149,6 +150,8 @@ Future<void> _pump(
     ProviderScope(
       overrides: overrides.isEmpty ? _overrides() : overrides,
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: platform == null ? null : ThemeData(platform: platform),
         scrollBehavior: const AppScrollBehavior(),
         home: home,
@@ -189,6 +192,8 @@ Future<void> _pumpRoute(
     ProviderScope(
       overrides: _overrides(tracks: tracks),
       child: MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         scrollBehavior: const AppScrollBehavior(),
         routerConfig: _router(location),
       ),
@@ -283,6 +288,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             scrollBehavior: const AppScrollBehavior(),
             routerConfig: GoRouter(
               initialLocation: AppRoutes.settings,

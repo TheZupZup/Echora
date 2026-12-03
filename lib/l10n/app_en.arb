@@ -6808,5 +6808,29 @@
   "dataGithubSignCancelled": "GitHub sign-in was cancelled.",
   "@dataGithubSignCancelled": {
     "description": "[data] GitHub sign-in was cancelled."
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "[settings] Settings row and screen title for the language picker"
+  },
+  "settingsLanguageSubtitle": "The language Linthra shows",
+  "@settingsLanguageSubtitle": {
+    "description": "[settings] Subtitle of the Language row in the Settings hub"
+  },
+  "settingsLanguageBody": "Choose the language Linthra uses. “System” follows your device.",
+  "@settingsLanguageBody": {
+    "description": "[settings] Explanatory text above the language options; “System” is the option label"
+  },
+  "settingsLanguageSystem": "System",
+  "@settingsLanguageSystem": {
+    "description": "[settings] Language option: follow the device language"
+  },
+  "settingsLanguageEnglish": "English",
+  "@settingsLanguageEnglish": {
+    "description": "[settings] Language option: English (endonym, kept as-is)"
+  },
+  "settingsLanguageSimplifiedChinese": "Simplified Chinese",
+  "@settingsLanguageSimplifiedChinese": {
+    "description": "[settings] Language option: Simplified Chinese (endonym, kept as-is)"
   }
 }

@@ -8272,6 +8272,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'GitHub sign-in was cancelled.'**
   String get dataGithubSignCancelled;
+
+  /// [settings] Settings row and screen title for the language picker
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// [settings] Subtitle of the Language row in the Settings hub
+  ///
+  /// In en, this message translates to:
+  /// **'The language Linthra shows'**
+  String get settingsLanguageSubtitle;
+
+  /// [settings] Explanatory text above the language options; “System” is the option label
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the language Linthra uses. “System” follows your device.'**
+  String get settingsLanguageBody;
+
+  /// [settings] Language option: follow the device language
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsLanguageSystem;
+
+  /// [settings] Language option: English (endonym, kept as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
+  /// [settings] Language option: Simplified Chinese (endonym, kept as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'Simplified Chinese'**
+  String get settingsLanguageSimplifiedChinese;
 }
 
 class _AppLocalizationsDelegate

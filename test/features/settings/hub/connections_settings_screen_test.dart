@@ -3,6 +3,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/settings/hub/connections_settings_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('the Music and Audiobooks group titles are headings',
@@ -15,7 +16,10 @@ void main() {
     final SemanticsHandle handle = tester.ensureSemantics();
     await tester.pumpWidget(
       const ProviderScope(
-        child: MaterialApp(home: ConnectionsSettingsScreen()),
+        child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: ConnectionsSettingsScreen()),
       ),
     );
     await tester.pump();

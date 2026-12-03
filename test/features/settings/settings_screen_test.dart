@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:linthra/app/routes.dart';
 import 'package:linthra/core/app_info.dart';
 import 'package:linthra/features/settings/settings_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// The hub renders into a router whose category routes resolve to simple markers,
 /// so a tap can be proven to navigate to the right page without pulling in the
@@ -41,6 +42,8 @@ Future<void> _pump(WidgetTester tester, {TargetPlatform? platform}) async {
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: platform == null ? null : ThemeData(platform: platform),
         routerConfig: _router(),
       ),

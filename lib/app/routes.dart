@@ -84,6 +84,10 @@ abstract final class AppRoutes {
   /// cosmetic; a child of [settings].
   static const String settingsAppearance = '/settings/appearance';
 
+  /// "Language" — the language Linthra's words are shown in. A child of
+  /// [settings].
+  static const String settingsLanguage = '/settings/language';
+
   /// "Diagnostics & support" — report a bug and copy a safe diagnostics
   /// snapshot. A child of [settings].
   static const String settingsDiagnostics = '/settings/diagnostics';

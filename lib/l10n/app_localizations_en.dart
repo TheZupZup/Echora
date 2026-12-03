@@ -5185,4 +5185,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataGithubSignCancelled => 'GitHub sign-in was cancelled.';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSubtitle => 'The language Linthra shows';
+
+  @override
+  String get settingsLanguageBody =>
+      'Choose the language Linthra uses. “System” follows your device.';
+
+  @override
+  String get settingsLanguageSystem => 'System';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
+  String get settingsLanguageSimplifiedChinese => 'Simplified Chinese';
 }

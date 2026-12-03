@@ -31,6 +31,7 @@ import 'package:linthra/features/support/github_sponsor_config.dart';
 import 'package:linthra/features/support/github_sponsor_controller.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
 import 'package:linthra/features/support/supporter_entitlement.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// A build that carries the public GitHub OAuth client id, with nobody signed
 /// in and no network.
@@ -98,7 +99,10 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: const MaterialApp(home: AppearanceSettingsScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: AppearanceSettingsScreen()),
         ),
       );
       if (settle) {
@@ -497,7 +501,10 @@ void main() {
           overrides: <Override>[
             appIconVariantStoreProvider.overrideWithValue(store),
           ],
-          child: const MaterialApp(home: AboutScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: AboutScreen()),
         ),
       );
       await tester.pumpAndSettle();

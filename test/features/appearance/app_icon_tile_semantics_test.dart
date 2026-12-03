@@ -12,6 +12,7 @@ import 'package:linthra/features/appearance/app_icon_variant.dart';
 import 'package:linthra/features/appearance/appearance_settings_screen.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
 import 'package:linthra/features/support/supporter_entitlement.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// Which app icon is in use was shown by a border and a check badge only
 /// (#460). A screen reader heard four identical tiles and had no way to tell
@@ -33,7 +34,10 @@ Future<void> _pump(WidgetTester tester, String selectedId) async {
         supportDistributionProvider
             .overrideWithValue(SupportDistribution.fdroid),
       ],
-      child: const MaterialApp(home: AppearanceSettingsScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AppearanceSettingsScreen()),
     ),
   );
   await tester.pumpAndSettle();
