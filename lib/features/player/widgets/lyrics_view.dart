@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/models/lyrics.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../lyrics_providers.dart';
@@ -33,18 +34,19 @@ class LyricsView extends ConsumerWidget {
     final AsyncValue<Lyrics?> lyrics = ref.watch(currentTrackLyricsProvider);
 
     return lyrics.when(
-      loading: () => const LoadingIndicator(label: 'Loading lyrics'),
+      loading: () => LoadingIndicator(
+          label: AppLocalizations.of(context)!.playerLoadingLyrics),
       // Never surface raw error text (it can carry transport detail); show one
       // calm, friendly line instead.
-      error: (_, __) => const _LyricsPlaceholder(
-        title: "Couldn't load lyrics",
-        message: 'Check your connection and try again.',
+      error: (_, __) => _LyricsPlaceholder(
+        title: AppLocalizations.of(context)!.playerCouldnLoadLyrics,
+        message: AppLocalizations.of(context)!.playerCheckConnectionTry,
       ),
       data: (Lyrics? value) {
         if (value == null || value.isEmpty) {
-          return const _LyricsPlaceholder(
-            title: 'No lyrics available yet.',
-            message: "They'll appear here when your server has them.",
+          return _LyricsPlaceholder(
+            title: AppLocalizations.of(context)!.playerLyricsAvailableYet,
+            message: AppLocalizations.of(context)!.playerLlAppearServer,
           );
         }
         return value.isSynced

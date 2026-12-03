@@ -169,7 +169,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get audiobooksAccountSeeBookLibraryAudiobookshelfServer =>
-      'This account can\\\'t see a book library on your Audiobookshelf server yet. Add one there, then refresh.';
+      'This account can\'t see a book library on your Audiobookshelf server yet. Add one there, then refresh.';
 
   @override
   String get audiobooksAudiobookshelfServer => 'No Audiobookshelf server';
@@ -499,7 +499,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String libraryNothingPlayableTurnedN(Object displayLabel) {
-    return 'Nothing playable turned up in:\\n$displayLabel';
+    return 'Nothing playable turned up in:\n$displayLabel';
   }
 
   @override
@@ -1001,7 +1001,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Casting is temporarily unavailable';
 
   @override
-  String get playerCastingIsnAvailable => 'Casting isn\\\'t available here';
+  String get playerCastingIsnAvailable => 'Casting isn\'t available here';
 
   @override
   String get playerStreamingChromecastNeedsAndroidIosControl =>
@@ -1183,7 +1183,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get playerSleepTimer2 => 'Sleep timer (on)';
 
   @override
-  String get playerRepeat => 'Repeat all';
+  String get playerRepeat => 'Repeat';
 
   @override
   String get playerRepeat2 => 'Repeat one';
@@ -1577,7 +1577,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsHiLinthraTeamNNiFound =>
-      'Hi Linthra team,\\n\\nI found an issue while testing Linthra.\\n\\nWhat happened:\\n\\n\\nWhat I expected:\\n\\n\\nSteps to reproduce:\\n1.\\n2.\\n3.\\n\\nDevice:\\nAndroid version:\\nLinthra version:\\nMusic source: Local / Jellyfin / Navidrome / Subsonic\\nAdditional notes:\\n';
+      'Hi Linthra team,\n\nI found an issue while testing Linthra.\n\nWhat happened:\n\n\nWhat I expected:\n\n\nSteps to reproduce:\n1.\n2.\n3.\n\nDevice:\nAndroid version:\nLinthra version:\nMusic source: Local / Jellyfin / Navidrome / Subsonic\nAdditional notes:\n';
 
   @override
   String get settingsPrivacyPolicy => 'Privacy policy';
@@ -2165,7 +2165,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsConnectedLibrarySyncDidnFinishExisting =>
-      'Connected — the library sync didn\\\'t finish, but your existing music is still available.';
+      'Connected — the library sync didn\'t finish, but your existing music is still available.';
 
   @override
   String get settingsConnectedLibrarySyncDidnFinish =>
@@ -2696,7 +2696,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsLinthraAutomaticSongCacheTurnOff =>
-      'This is Linthra\\\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.';
+      'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.';
 
   @override
   String get settingsKeepSongGoodUseKeepOffline =>
@@ -5008,7 +5008,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get coreLocalNetworkAccessOffLinthraReach =>
-      'Local network access is off for Linthra, so it can\\\'t reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.';
+      'Local network access is off for Linthra, so it can\'t reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.';
 
   @override
   String get coreLinthraNeedsLocalNetworkAccessReach =>
@@ -5417,6 +5417,34 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get libraryRemove => 'Remove';
+
+  @override
+  String get playerSkip => 'Skip';
+
+  @override
+  String get playerUnknown => 'Unknown';
+
+  @override
+  String playerAutoSkipCountdown(num seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Skipping to the next song in $seconds seconds.',
+      one: 'Skipping to the next song in 1 second.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playerRepeatAll => 'Repeat all';
+
+  @override
+  String get playerSkipping => 'Skipping…';
+
+  @override
+  String playerValueOfTotal(Object value, Object total) {
+    return '$value of $total';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

@@ -5,6 +5,7 @@ import '../../../app/brand_theme.dart';
 import '../../../core/models/playback_state.dart';
 import '../../../core/models/repeat_mode.dart';
 import '../../../core/services/playback_controller.dart';
+import '../../../l10n/app_localizations.dart';
 import '../player_providers.dart';
 
 /// The transport row: shuffle · previous · play/pause · next · repeat.
@@ -32,14 +33,14 @@ class PlaybackControls extends ConsumerWidget {
           iconSize: 38,
           onPressed: state.hasPrevious ? controller.skipToPrevious : null,
           icon: const Icon(Icons.skip_previous),
-          tooltip: 'Previous',
+          tooltip: AppLocalizations.of(context)!.playerPrevious,
         ),
         _PlayPauseButton(state: state, controller: controller),
         IconButton(
           iconSize: 38,
           onPressed: state.hasNext ? controller.skipToNext : null,
           icon: const Icon(Icons.skip_next),
-          tooltip: 'Next',
+          tooltip: AppLocalizations.of(context)!.playerNext,
         ),
         _RepeatButton(state: state, controller: controller),
       ],
@@ -69,7 +70,9 @@ class _ShuffleButton extends StatelessWidget {
       color: enabled
           ? theme.colorScheme.secondary
           : theme.colorScheme.onSurface.withValues(alpha: 0.65),
-      tooltip: enabled ? 'Shuffle on' : 'Shuffle',
+      tooltip: enabled
+          ? AppLocalizations.of(context)!.playerShuffle
+          : AppLocalizations.of(context)!.libraryShuffle,
     );
   }
 }
@@ -97,18 +100,18 @@ class _RepeatButton extends StatelessWidget {
       color: active
           ? theme.colorScheme.secondary
           : theme.colorScheme.onSurface.withValues(alpha: 0.65),
-      tooltip: _tooltipFor(mode),
+      tooltip: _tooltipFor(mode, AppLocalizations.of(context)!),
     );
   }
 
-  static String _tooltipFor(RepeatMode mode) {
+  static String _tooltipFor(RepeatMode mode, AppLocalizations l10n) {
     switch (mode) {
       case RepeatMode.off:
-        return 'Repeat';
+        return l10n.playerRepeat;
       case RepeatMode.all:
-        return 'Repeat all';
+        return l10n.playerRepeatAll;
       case RepeatMode.one:
-        return 'Repeat one';
+        return l10n.playerRepeat2;
     }
   }
 }
@@ -150,7 +153,9 @@ class _PlayPauseButton extends StatelessWidget {
         loading ? null : (playing ? controller.pause : controller.play);
 
     return Tooltip(
-      message: playing ? 'Pause' : 'Play',
+      message: playing
+          ? AppLocalizations.of(context)!.playerPause
+          : AppLocalizations.of(context)!.libraryPlay,
       // Hand-built from Container/InkWell rather than IconButton (for the
       // brand gradient + glow), so unlike the transport row's other buttons
       // it doesn't get a button role or enabled state for free -- Tooltip
@@ -162,7 +167,7 @@ class _PlayPauseButton extends StatelessWidget {
         // The spinner says "wait" to the eye. Without this a screen reader
         // only hears a Play button that has stopped working. Same word
         // the mini player uses for its spinner.
-        value: loading ? 'Buffering' : null,
+        value: loading ? AppLocalizations.of(context)!.playerBuffering : null,
         child: Container(
           width: 72,
           height: 72,

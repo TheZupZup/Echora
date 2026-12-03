@@ -9,6 +9,7 @@ import '../../core/models/playback_failure.dart';
 import '../../core/models/playback_state.dart';
 import '../../core/models/track.dart';
 import '../../data/repositories/host_platform_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/focus/focus_handoff.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/layout/desktop_presentation.dart';
@@ -126,13 +127,13 @@ class _Header extends StatelessWidget {
           IconButton(
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.keyboard_arrow_down),
-            tooltip: 'Close',
+            tooltip: AppLocalizations.of(context)!.helpClose,
           ),
           Expanded(
             // A calm, tracked eyebrow rather than a heavy title, so the artwork
             // below is unmistakably the hero of the screen.
             child: Text(
-              'Now Playing',
+              AppLocalizations.of(context)!.playerNowPlaying,
               textAlign: TextAlign.center,
               style: theme.textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w600,
@@ -155,10 +156,10 @@ class _EmptyNowPlaying extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const EmptyState(
+    return EmptyState(
       icon: Icons.music_note_outlined,
-      title: 'Nothing playing',
-      message: 'Pick a track to start listening.',
+      title: AppLocalizations.of(context)!.playerNothingPlaying,
+      message: AppLocalizations.of(context)!.playerPickTrackStartListening,
     );
   }
 }

@@ -209,5 +209,47 @@
   "libraryRemove": "移除",
   "@libraryRemove": {
     "description": "[library] Confirm-dialog button: remove from Linthra"
+  },
+  "playerRepeat": "重复",
+  "@playerRepeat": {
+    "description": "[player] Playback control: repeat mode"
+  },
+  "playerSkip": "跳过",
+  "@playerSkip": {
+    "description": "[player] Error notice action: skip this song"
+  },
+  "playerUnknown": "未知",
+  "@playerUnknown": {
+    "description": "[player] Progress bar: duration not known"
+  },
+  "playerAutoSkipCountdown": "{seconds, plural, =1{将在 1 秒后跳到下一首歌曲。} other{{seconds} 秒后将跳到下一首歌曲。}}",
+  "@playerAutoSkipCountdown": {
+    "description": "[player] Auto-skip countdown notice (plural)",
+    "placeholders": {
+      "seconds": {
+        "type": "num",
+        "description": "Seconds left before the skip"
+      }
+    }
+  },
+  "playerRepeatAll": "全部重复",
+  "@playerRepeatAll": {
+    "description": "[player] Repeat mode: repeat the whole queue"
+  },
+  "playerSkipping": "跳过中…",
+  "@playerSkipping": {
+    "description": "[player] Error notice: busy skipping"
+  },
+  "playerValueOfTotal": "{value} / {total}",
+  "@playerValueOfTotal": {
+    "description": "[player] Screen-reader value: elapsed of total playback time",
+    "placeholders": {
+      "value": {
+        "description": "Elapsed time"
+      },
+      "total": {
+        "description": "Total time"
+      }
+    }
   }
 }

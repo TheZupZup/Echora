@@ -6,6 +6,7 @@ import '../../../core/models/playback_failure.dart';
 import '../../../core/models/playback_state.dart';
 import '../../../core/services/playback_controller.dart';
 import '../../../core/services/playback_source_label.dart';
+import '../../../l10n/app_localizations.dart';
 import '../player_providers.dart';
 import 'playback_failure_details_sheet.dart';
 
@@ -106,7 +107,9 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
             ),
             if (running != null) ...<Widget>[
               const SizedBox(height: AppSpacing.sm),
-              _BusyRow(label: _busyLabelFor(running), color: onError),
+              _BusyRow(
+                  label: _busyLabelFor(running, AppLocalizations.of(context)!),
+                  color: onError),
             ] else ...<Widget>[
               const SizedBox(height: AppSpacing.xs),
               // Wraps rather than scrolls: at a large text scale the buttons
@@ -122,7 +125,8 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
                       key: PlaybackErrorNotice.keyForAction(action),
                       onPressed: () => _run(action),
                       icon: Icon(_actionIconFor(action), size: 18),
-                      label: Text(_actionLabelFor(action)),
+                      label: Text(_actionLabelFor(
+                          action, AppLocalizations.of(context)!)),
                       style: TextButton.styleFrom(foregroundColor: onError),
                     ),
                   // Last, after every way to get the music going again, and
@@ -132,8 +136,9 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
                     key: PlaybackErrorNotice.detailsKey,
                     onPressed: _showDetails,
                     icon: const Icon(Icons.info_outline, size: 18),
-                    label: const Text('Details',
-                        semanticsLabel: 'Details about this problem'),
+                    label: Text(AppLocalizations.of(context)!.playerDetails,
+                        semanticsLabel: AppLocalizations.of(context)!
+                            .playerDetailsAboutProblem),
                     style: TextButton.styleFrom(foregroundColor: onError),
                   ),
                 ],
@@ -211,18 +216,21 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
         PlaybackRecoveryAction.skip => Icons.skip_next,
       };
 
-  static String _actionLabelFor(PlaybackRecoveryAction action) =>
+  static String _actionLabelFor(
+          PlaybackRecoveryAction action, AppLocalizations l10n) =>
       switch (action) {
-        PlaybackRecoveryAction.retry => 'Retry',
-        PlaybackRecoveryAction.tryAnotherSource => 'Try another source',
-        PlaybackRecoveryAction.skip => 'Skip',
+        PlaybackRecoveryAction.retry => l10n.libraryRetry,
+        PlaybackRecoveryAction.tryAnotherSource => l10n.playerTryAnotherSource,
+        PlaybackRecoveryAction.skip => l10n.playerSkip,
       };
 
-  static String _busyLabelFor(PlaybackRecoveryAction action) =>
+  static String _busyLabelFor(
+          PlaybackRecoveryAction action, AppLocalizations l10n) =>
       switch (action) {
-        PlaybackRecoveryAction.retry => 'Trying again…',
-        PlaybackRecoveryAction.tryAnotherSource => 'Trying another source…',
-        PlaybackRecoveryAction.skip => 'Skipping…',
+        PlaybackRecoveryAction.retry => l10n.playerTrying,
+        PlaybackRecoveryAction.tryAnotherSource =>
+          l10n.playerTryingAnotherSource,
+        PlaybackRecoveryAction.skip => l10n.playerSkipping,
       };
 }
 

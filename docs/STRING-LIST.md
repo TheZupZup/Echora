@@ -1434,3 +1434,10 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `libraryArtist` | Artist | library: search_all_results.dart | translated |
 | `libraryAlbum` | Album | library: search_all_results.dart | translated |
 | `libraryRemove` | Remove | library: song_actions.dart | translated |
+| `playerRepeat` | Repeat | player: playback_controls.dart | translated |
+| `playerRepeatAll` | Repeat all | player: playback_controls.dart | translated |
+| `playerSkip` | Skip | player: playback_error_notice.dart | translated |
+| `playerSkipping` | Skipping… | player: playback_error_notice.dart | translated |
+| `playerUnknown` | Unknown | player: playback_progress_bar.dart, wavy_seek_bar.dart | translated |
+| `playerAutoSkipCountdown` | {seconds, plural, =1{Skipping to the next song in 1 second.} other{…}} | player: auto_skip_notice.dart | translated |
+| `playerValueOfTotal` | {value} of {total} | player: playback_progress_bar.dart, wavy_seek_bar.dart | translated |

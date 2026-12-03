@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/focus/focus_ring.dart';
 import '../../../shared/focus/keyboard_modifiers.dart';
 import '../../../shared/widgets/wavy_progress_indicator.dart';
@@ -146,6 +147,7 @@ class WavySeekBar extends StatelessWidget {
         builder: (BuildContext context) {
           final FocusNode node = Focus.of(context);
           return _seekSemantics(
+            AppLocalizations.of(context)!,
             node: node,
             child: _bar(context, node),
           );
@@ -278,13 +280,18 @@ class WavySeekBar extends StatelessWidget {
 
   /// Declares the slider role a real [Slider] would have provided, with the
   /// spoken value and — when seeking is possible — the two seek actions.
-  Widget _seekSemantics({required FocusNode node, required Widget child}) {
+  Widget _seekSemantics(
+    AppLocalizations l10n, {
+    required FocusNode node,
+    required Widget child,
+  }) {
     if (!_enabled) {
       return Semantics(
-        label: 'Playback position',
+        label: l10n.playerPlaybackPosition,
         value: max > 0
-            ? '${semanticFormatter(value)} of ${semanticFormatter(max)}'
-            : 'Unknown',
+            ? l10n.playerValueOfTotal(
+                semanticFormatter(value), semanticFormatter(max))
+            : l10n.playerUnknown,
         readOnly: true,
         container: true,
         excludeSemantics: true,
@@ -301,12 +308,13 @@ class WavySeekBar extends StatelessWidget {
       excludeSemantics: true,
       focusable: true,
       focused: node.hasFocus,
-      label: 'Playback position',
-      value: '${semanticFormatter(value)} of ${semanticFormatter(max)}',
-      increasedValue: '${semanticFormatter(increased)} of '
-          '${semanticFormatter(max)}',
-      decreasedValue: '${semanticFormatter(decreased)} of '
-          '${semanticFormatter(max)}',
+      label: l10n.playerPlaybackPosition,
+      value: l10n.playerValueOfTotal(
+          semanticFormatter(value), semanticFormatter(max)),
+      increasedValue: l10n.playerValueOfTotal(
+          semanticFormatter(increased), semanticFormatter(max)),
+      decreasedValue: l10n.playerValueOfTotal(
+          semanticFormatter(decreased), semanticFormatter(max)),
       onIncrease: () => onChangeEnd?.call(increased),
       onDecrease: () => onChangeEnd?.call(decreased),
       // The same "move focus here" action a real [Slider] offers, so assistive

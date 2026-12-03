@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/models/playback_failure.dart';
 import '../../../core/services/playback_controller.dart';
+import '../../../l10n/app_localizations.dart';
 import '../player_providers.dart';
 import 'playback_error_notice.dart';
 
@@ -79,7 +80,7 @@ class _AutoSkipNoticeState extends ConsumerState<AutoSkipNotice> {
     final String countdown = seconds > 0
         ? 'Skipping to the next song in $seconds '
             '${seconds == 1 ? 'second' : 'seconds'}.'
-        : 'Skipping to the next song…';
+        : AppLocalizations.of(context)!.playerSkippingNextSong;
     final double progress = autoSkip.countdown.inMilliseconds <= 0
         ? 1
         : 1 -
@@ -155,7 +156,7 @@ class _AutoSkipNoticeState extends ConsumerState<AutoSkipNotice> {
             key: AutoSkipNotice.stayKey,
             onPressed: _acted ? null : _stay,
             icon: const Icon(Icons.close, size: 18),
-            label: const Text('Stay on this track'),
+            label: Text(AppLocalizations.of(context)!.playerStayTrack),
             style: TextButton.styleFrom(foregroundColor: onColor),
           ),
         ],

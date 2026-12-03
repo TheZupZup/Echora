@@ -379,10 +379,10 @@ abstract class AppLocalizations {
   /// **'No audiobook libraries'**
   String get audiobooksAudiobookLibraries;
 
-  /// [audiobooks] This account can\'t see a book library on your Audiobookshelf server yet. Add one there, then refresh.
+  /// [audiobooks] This account can't see a book library on your Audiobookshelf server yet. Add one there, then refresh.
   ///
   /// In en, this message translates to:
-  /// **'This account can\\\'t see a book library on your Audiobookshelf server yet. Add one there, then refresh.'**
+  /// **'This account can\'t see a book library on your Audiobookshelf server yet. Add one there, then refresh.'**
   String get audiobooksAccountSeeBookLibraryAudiobookshelfServer;
 
   /// [audiobooks] No Audiobookshelf server
@@ -943,10 +943,11 @@ abstract class AppLocalizations {
   /// **'Nothing playable turned up in your {count} music folders.'**
   String libraryNothingPlayableTurnedMusicFolders(Object count);
 
-  /// [library] Nothing playable turned up in:\n${location!.displayLabel}
+  /// [library] Nothing playable turned up in:
+  /// ${location!.displayLabel}
   ///
   /// In en, this message translates to:
-  /// **'Nothing playable turned up in:\\n{displayLabel}'**
+  /// **'Nothing playable turned up in:\n{displayLabel}'**
   String libraryNothingPlayableTurnedN(Object displayLabel);
 
   /// [library] Choose a folder on your device to scan for music.
@@ -1795,10 +1796,10 @@ abstract class AppLocalizations {
   /// **'Casting is temporarily unavailable'**
   String get playerCastingTemporarilyUnavailable;
 
-  /// [player] Casting isn\'t available here
+  /// [player] Casting isn't available here
   ///
   /// In en, this message translates to:
-  /// **'Casting isn\\\'t available here'**
+  /// **'Casting isn\'t available here'**
   String get playerCastingIsnAvailable;
 
   /// [player] Streaming to Chromecast needs Android or iOS. The control is here; pick a device on a supported platform to ca
@@ -2107,10 +2108,10 @@ abstract class AppLocalizations {
   /// **'Sleep timer (on)'**
   String get playerSleepTimer2;
 
-  /// [player] Repeat all
+  /// [player] Playback control: repeat mode
   ///
   /// In en, this message translates to:
-  /// **'Repeat all'**
+  /// **'Repeat'**
   String get playerRepeat;
 
   /// [player] Repeat one
@@ -2750,10 +2751,20 @@ abstract class AppLocalizations {
   /// **'Linthra bug report'**
   String get settingsLinthraBugReport;
 
-  /// [settings] Hi Linthra team,\n\nI found an issue while testing Linthra.\n\nWhat happened:\n\n\nWhat I expected:\n\n\nSteps
+  /// [settings] Hi Linthra team,
+  ///
+  /// I found an issue while testing Linthra.
+  ///
+  /// What happened:
+  ///
+  ///
+  /// What I expected:
+  ///
+  ///
+  /// Steps
   ///
   /// In en, this message translates to:
-  /// **'Hi Linthra team,\\n\\nI found an issue while testing Linthra.\\n\\nWhat happened:\\n\\n\\nWhat I expected:\\n\\n\\nSteps to reproduce:\\n1.\\n2.\\n3.\\n\\nDevice:\\nAndroid version:\\nLinthra version:\\nMusic source: Local / Jellyfin / Navidrome / Subsonic\\nAdditional notes:\\n'**
+  /// **'Hi Linthra team,\n\nI found an issue while testing Linthra.\n\nWhat happened:\n\n\nWhat I expected:\n\n\nSteps to reproduce:\n1.\n2.\n3.\n\nDevice:\nAndroid version:\nLinthra version:\nMusic source: Local / Jellyfin / Navidrome / Subsonic\nAdditional notes:\n'**
   String get settingsHiLinthraTeamNNiFound;
 
   /// [settings] Privacy policy
@@ -3734,10 +3745,10 @@ abstract class AppLocalizations {
   /// **'You\'re still signed in, but your Jellyfin session needs refreshing.'**
   String get settingsReStillSignedJellyfinSessionNeeds;
 
-  /// [settings] Connected — the library sync didn\'t finish, but your existing music is still available.
+  /// [settings] Connected — the library sync didn't finish, but your existing music is still available.
   ///
   /// In en, this message translates to:
-  /// **'Connected — the library sync didn\\\'t finish, but your existing music is still available.'**
+  /// **'Connected — the library sync didn\'t finish, but your existing music is still available.'**
   String get settingsConnectedLibrarySyncDidnFinishExisting;
 
   /// [settings] Connected, but the library sync didn't finish.
@@ -4569,10 +4580,10 @@ abstract class AppLocalizations {
   /// **'Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.'**
   String get settingsLinthraQuietlyCachesNextFewTracks;
 
-  /// [settings] This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming
+  /// [settings] This is Linthra's automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming
   ///
   /// In en, this message translates to:
-  /// **'This is Linthra\\\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.'**
+  /// **'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.'**
   String get settingsLinthraAutomaticSongCacheTurnOff;
 
   /// [settings] To keep a song for good, use "Keep offline" on a download — pinned tracks are protected and never removed auto
@@ -7991,10 +8002,10 @@ abstract class AppLocalizations {
   /// **'Linthra\'s audio engine did not start, so nothing can play. Check that libmpv is installed and working.'**
   String get coreLinthraAudioEngineStartNothingPlay2;
 
-  /// [core] Local network access is off for Linthra, so it can\'t reach a server on your network. Turn it on in Android se
+  /// [core] Local network access is off for Linthra, so it can't reach a server on your network. Turn it on in Android se
   ///
   /// In en, this message translates to:
-  /// **'Local network access is off for Linthra, so it can\\\'t reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.'**
+  /// **'Local network access is off for Linthra, so it can\'t reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.'**
   String get coreLocalNetworkAccessOffLinthraReach;
 
   /// [core] Linthra needs local network access to reach a server on your network. Allow it when Android asks, or under Set
@@ -8662,6 +8673,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove'**
   String get libraryRemove;
+
+  /// [player] Error notice action: skip this song
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get playerSkip;
+
+  /// [player] Progress bar: duration not known
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get playerUnknown;
+
+  /// [player] Auto-skip countdown notice (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds, plural, =1{Skipping to the next song in 1 second.} other{Skipping to the next song in {seconds} seconds.}}'**
+  String playerAutoSkipCountdown(num seconds);
+
+  /// [player] Repeat mode: repeat the whole queue
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat all'**
+  String get playerRepeatAll;
+
+  /// [player] Error notice: busy skipping
+  ///
+  /// In en, this message translates to:
+  /// **'Skipping…'**
+  String get playerSkipping;
+
+  /// [player] Screen-reader value: elapsed of total playback time
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of {total}'**
+  String playerValueOfTotal(Object value, Object total);
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/layout/pane_layout.dart';
 import 'queue_sheet.dart';
 
@@ -65,7 +66,7 @@ class QueueSidePanel extends StatelessWidget {
         child: Semantics(
           container: true,
           explicitChildNodes: true,
-          label: 'Queue',
+          label: AppLocalizations.of(context)!.playerQueue,
           child: Padding(
             padding: const EdgeInsets.only(top: AppSpacing.md),
             child: QueueSheet(embedded: true, onClose: onClose),

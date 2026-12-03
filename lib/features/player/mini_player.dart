@@ -295,7 +295,7 @@ class _NowPlayingMetadata extends StatelessWidget {
             Icons.cast_connected,
             size: 18,
             color: theme.colorScheme.primary,
-            semanticLabel: 'Casting',
+            semanticLabel: AppLocalizations.of(context)!.playerCasting,
           ),
         ],
       ],
@@ -527,7 +527,9 @@ class _FavoriteButton extends ConsumerWidget {
           ? theme.colorScheme.primary
           : theme.colorScheme.onSurface.withValues(alpha: 0.7),
       isSelected: isFavorite,
-      tooltip: isFavorite ? 'Remove from favorites' : 'Favorite',
+      tooltip: isFavorite
+          ? AppLocalizations.of(context)!.libraryRemoveFavorites
+          : AppLocalizations.of(context)!.playerFavorite,
     );
   }
 }
@@ -562,7 +564,9 @@ class _SkipButton extends ConsumerWidget {
           : null,
       icon: Icon(previous ? Icons.skip_previous : Icons.skip_next),
       iconSize: 26,
-      tooltip: previous ? 'Previous' : 'Next',
+      tooltip: previous
+          ? AppLocalizations.of(context)!.playerPrevious
+          : AppLocalizations.of(context)!.playerNext,
     );
   }
 }
@@ -595,7 +599,7 @@ class _QueueButton extends StatelessWidget {
         icon: const Icon(Icons.queue_music_outlined),
         iconSize: 22,
         color: muted,
-        tooltip: 'Queue',
+        tooltip: AppLocalizations.of(context)!.playerQueue,
       );
     }
     return IconButton(
@@ -609,7 +613,9 @@ class _QueueButton extends StatelessWidget {
       selectedIcon: const Icon(Icons.queue_music),
       iconSize: 22,
       color: panel.visible ? theme.colorScheme.primary : muted,
-      tooltip: panel.visible ? 'Hide queue' : 'Show queue',
+      tooltip: panel.visible
+          ? AppLocalizations.of(context)!.playerHideQueue
+          : AppLocalizations.of(context)!.playerShowQueue,
     );
   }
 }
@@ -632,7 +638,7 @@ class _PlayPauseButton extends ConsumerWidget {
       // The spinner stands where play/pause normally is: without a name it
       // reads as the transport control having simply vanished.
       return Semantics(
-        label: 'Buffering',
+        label: AppLocalizations.of(context)!.playerBuffering,
         child: const SizedBox.square(
           dimension: 24,
           child: Padding(
@@ -648,7 +654,9 @@ class _PlayPauseButton extends ConsumerWidget {
       icon: Icon(playing ? Icons.pause : Icons.play_arrow),
       iconSize: 30,
       color: Theme.of(context).colorScheme.secondary,
-      tooltip: playing ? 'Pause' : 'Play',
+      tooltip: playing
+          ? AppLocalizations.of(context)!.playerPause
+          : AppLocalizations.of(context)!.libraryPlay,
     );
   }
 }

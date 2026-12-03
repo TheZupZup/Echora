@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/dimens.dart';
 import '../../../../core/models/lyric_focus.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// One line of lyrics, styled for its [emphasis].
 ///
@@ -105,7 +106,7 @@ class LyricLineTile extends StatelessWidget {
         // does, rather than inferring it from a colour they never see.
         selected: emphasis == LyricEmphasis.active,
         button: true,
-        hint: 'Play from this line',
+        hint: AppLocalizations.of(context)!.playerPlayLine,
         child: Material(
           // Transparent so the artwork backdrop shows through; present so the
           // tap still lands an ink ripple wherever the tile is hosted.

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/app_info.dart';
@@ -8,9 +9,11 @@ import '../../core/models/track.dart';
 import '../../core/services/playback_diagnostics.dart';
 import '../../core/sources/music_provider.dart';
 import '../../data/repositories/host_platform_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../library/source_availability_providers.dart';
 import '../settings/diagnostics/diagnostics_collector.dart';
 import '../settings/diagnostics/linux_playback_diagnostics_collector.dart';
+import '../settings/hub/language_controller.dart';
 import 'player_providers.dart';
 
 /// Works out the details of a failure on a track.
@@ -84,13 +87,17 @@ final playbackFailureReportBuilderProvider =
       app = AppDiagnosticsData(appVersion: AppInfo.version);
     }
     final String? id = track?.id;
+    final AppLocalizations l10n = lookupAppLocalizations(
+      ref.read(languageControllerProvider).materialLocale ??
+          PlatformDispatcher.instance.locales.first,
+    );
     return PlaybackFailureReport.render(PlaybackFailureReportData(
       details: details,
       appVersion: app.appVersion,
       platform: ref.read(hostPlatformProvider).name,
       androidVersion: app.androidVersion,
       androidSdkInt: app.androidSdkInt,
-      sourceStatus: _sourceStatus(details.sourceId, app),
+      sourceStatus: _sourceStatus(details.sourceId, app, l10n),
       playbackStatus: ref.read(playbackControllerProvider).state.status.name,
       trackIdHash:
           id == null || id.isEmpty ? null : PlaybackDiagnostics.redactId(id),
@@ -101,7 +108,8 @@ final playbackFailureReportBuilderProvider =
 });
 
 /// The app diagnostics' own status line for [sourceId], when it has one.
-String? _sourceStatus(String? sourceId, AppDiagnosticsData app) {
+String? _sourceStatus(
+    String? sourceId, AppDiagnosticsData app, AppLocalizations l10n) {
   switch (sourceId) {
     case 'jellyfin':
       return app.jellyfinState;
@@ -110,7 +118,7 @@ String? _sourceStatus(String? sourceId, AppDiagnosticsData app) {
     case 'local':
       final bool? selected = app.localFolderSelected;
       if (selected == null) return null;
-      return selected ? 'folder selected' : 'no folder selected';
+      return selected ? l10n.playerFolderSelected : l10n.playerFolderSelected2;
     default:
       return null;
   }

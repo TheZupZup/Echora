@@ -276,7 +276,7 @@ class QueueSheet extends ConsumerWidget {
               // reachable, so the title is the part that yields.
               Expanded(
                 child: Text(
-                  'Queue',
+                  AppLocalizations.of(context)!.playerQueue,
                   style: theme.textTheme.titleMedium,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -285,7 +285,7 @@ class QueueSheet extends ConsumerWidget {
               IconButton(
                 onPressed: canSave ? () => _saveAsPlaylist(context, ref) : null,
                 icon: const Icon(Icons.playlist_add),
-                tooltip: 'Save queue as playlist',
+                tooltip: AppLocalizations.of(context)!.playerSaveQueuePlaylist,
               ),
               TextButton(
                 onPressed: canClear
@@ -300,13 +300,13 @@ class QueueSheet extends ConsumerWidget {
                         }
                       }
                     : null,
-                child: const Text('Clear'),
+                child: Text(AppLocalizations.of(context)!.playerClear),
               ),
               if (onClose != null)
                 IconButton(
                   onPressed: onClose,
                   icon: const Icon(Icons.close),
-                  tooltip: 'Close queue',
+                  tooltip: AppLocalizations.of(context)!.playerCloseQueue,
                 ),
             ],
           ),
@@ -321,7 +321,9 @@ class QueueSheet extends ConsumerWidget {
                   child: CustomScrollView(
                     slivers: <Widget>[
                       if (!showRecentHistory && history.isNotEmpty) ...<Widget>[
-                        const _SectionLabel(label: 'Previously played'),
+                        _SectionLabel(
+                            label: AppLocalizations.of(context)!
+                                .playerPreviouslyPlayed),
                         SliverList.builder(
                           itemCount: history.length,
                           itemBuilder: (context, index) => _HistoryTile(
@@ -332,17 +334,22 @@ class QueueSheet extends ConsumerWidget {
                           ),
                         ),
                       ],
-                      const _SectionLabel(label: 'Now playing'),
+                      _SectionLabel(
+                          label:
+                              AppLocalizations.of(context)!.playerNowPlaying2),
                       SliverToBoxAdapter(
                         child: _CurrentTile(track: current),
                       ),
-                      const _SectionLabel(label: 'Up next'),
+                      _SectionLabel(
+                          label: AppLocalizations.of(context)!.playerNext2),
                       if (upNext.isEmpty)
                         const SliverToBoxAdapter(child: _NothingUpNext())
                       else
                         _UpNextList(tracks: upNext),
                       if (showRecentHistory && recent.isNotEmpty) ...<Widget>[
-                        const _SectionLabel(label: 'Recently played'),
+                        _SectionLabel(
+                            label: AppLocalizations.of(context)!
+                                .playerRecentlyPlayed),
                         SliverList.builder(
                           itemCount: recent.length,
                           itemBuilder: (context, index) => _RecentlyPlayedTile(
@@ -445,8 +452,8 @@ class QueueSheet extends ConsumerWidget {
       SnackBar(
         content: Text(
           uniqueTracks.length == 1
-              ? 'Saved 1 song to “${edit.name}”.'
-              : 'Saved ${uniqueTracks.length} songs to “${edit.name}”.',
+              ? l10n.playerSaved1Song(edit.name, 1)
+              : l10n.playerSaved1Song(edit.name, uniqueTracks.length),
         ),
       ),
     );
@@ -607,7 +614,9 @@ class _RecentlyPlayedTile extends StatelessWidget {
           ? null
           : Text(artist, maxLines: 1, overflow: TextOverflow.ellipsis),
       trailing: Tooltip(
-        message: entry.wasCompleted ? 'Played to the end' : 'Skipped',
+        message: entry.wasCompleted
+            ? AppLocalizations.of(context)!.playerPlayedEnd
+            : AppLocalizations.of(context)!.playerSkipped,
         child: Icon(
           entry.wasCompleted
               ? Icons.check_circle_outline
@@ -804,7 +813,7 @@ class _UpNextTile extends StatelessWidget {
           children: <Widget>[
             IconButton(
               icon: const Icon(Icons.close),
-              tooltip: 'Remove from queue',
+              tooltip: AppLocalizations.of(context)!.playerRemoveQueue,
               onPressed: onRemove,
             ),
             ReorderHandle(
@@ -835,7 +844,7 @@ class _NothingUpNext extends StatelessWidget {
         AppSpacing.md,
       ),
       child: Text(
-        'Nothing up next. Use “Play next” or “Add to queue” from any song.',
+        AppLocalizations.of(context)!.playerNothingNextUsePlayNextAdd,
         style: theme.textTheme.bodyMedium?.copyWith(
           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
         ),
@@ -862,10 +871,11 @@ class _EmptyQueue extends StatelessWidget {
             color: theme.colorScheme.primary,
           ),
           const SizedBox(height: AppSpacing.md),
-          Text('Nothing playing', style: theme.textTheme.titleMedium),
+          Text(AppLocalizations.of(context)!.playerNothingPlaying,
+              style: theme.textTheme.titleMedium),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Pick a track to start a queue.',
+            AppLocalizations.of(context)!.playerPickTrackStartQueue,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),

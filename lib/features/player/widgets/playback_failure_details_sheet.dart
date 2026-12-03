@@ -6,6 +6,7 @@ import '../../../app/dimens.dart';
 import '../../../core/diagnostics/playback_failure_report.dart';
 import '../../../core/models/playback_failure.dart';
 import '../../../core/models/track.dart';
+import '../../../l10n/app_localizations.dart';
 import '../playback_failure_details_providers.dart';
 import 'playback_error_notice.dart';
 
@@ -131,7 +132,8 @@ class _PlaybackFailureDetailsSheetState
           const SizedBox(height: AppSpacing.md),
           Semantics(
             header: true,
-            child: Text('What you can do', style: theme.textTheme.titleSmall),
+            child: Text(AppLocalizations.of(context)!.playerWhat,
+                style: theme.textTheme.titleSmall),
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(details.nextStep, style: theme.textTheme.bodyMedium),
@@ -142,7 +144,7 @@ class _PlaybackFailureDetailsSheetState
             icon: Icon(outcome == _CopyOutcome.copied
                 ? Icons.check
                 : Icons.copy_outlined),
-            label: const Text('Copy diagnostics'),
+            label: Text(AppLocalizations.of(context)!.playerCopyDiagnostics),
           ),
           const SizedBox(height: AppSpacing.xs),
           // Said where the button is rather than in a snack bar, which would
@@ -152,11 +154,12 @@ class _PlaybackFailureDetailsSheetState
             liveRegion: true,
             child: Text(
               switch (outcome) {
-                _CopyOutcome.copied => 'Copied. Paste it into a bug report.',
-                _CopyOutcome.failed => "Couldn't copy the diagnostics.",
-                null => 'For a bug report: versions, what failed and the '
-                    "source's state. Never passwords, tokens, server "
-                    'addresses or file paths.',
+                _CopyOutcome.copied =>
+                  AppLocalizations.of(context)!.playerCopiedPasteBugReport,
+                _CopyOutcome.failed =>
+                  AppLocalizations.of(context)!.playerCouldnCopyDiagnostics,
+                null => AppLocalizations.of(context)!
+                    .playerBugReportVersionsWhatFailedSource,
               },
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),

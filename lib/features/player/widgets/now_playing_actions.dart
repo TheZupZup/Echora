@@ -109,14 +109,16 @@ class NowPlayingActions extends ConsumerWidget {
           icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
           color: isFavorite ? theme.colorScheme.primary : muted,
           isSelected: isFavorite,
-          tooltip: isFavorite ? 'Remove from favorites' : 'Favorite',
+          tooltip: isFavorite
+              ? AppLocalizations.of(context)!.libraryRemoveFavorites
+              : AppLocalizations.of(context)!.playerFavorite,
         ),
         IconButton(
           iconSize: 22,
           onPressed: () => showAddToPlaylistSheet(context, <Track>[track]),
           icon: const Icon(Icons.playlist_add),
           color: muted,
-          tooltip: 'Add to playlist',
+          tooltip: AppLocalizations.of(context)!.libraryAddPlaylist,
         ),
         IconButton(
           iconSize: 22,
@@ -128,9 +130,9 @@ class NowPlayingActions extends ConsumerWidget {
           color: queueVisible ? theme.colorScheme.primary : muted,
           isSelected: onToggleQueue == null ? null : queueVisible,
           tooltip: switch ((onToggleQueue != null, queueVisible)) {
-            (true, true) => 'Hide queue',
-            (true, false) => 'Show queue',
-            _ => 'Queue',
+            (true, true) => AppLocalizations.of(context)!.playerHideQueue,
+            (true, false) => AppLocalizations.of(context)!.playerShowQueue,
+            _ => AppLocalizations.of(context)!.playerQueue,
           },
         ),
         IconButton(
@@ -141,7 +143,9 @@ class NowPlayingActions extends ConsumerWidget {
           ),
           color: lyricsVisible ? theme.colorScheme.primary : muted,
           isSelected: lyricsVisible,
-          tooltip: lyricsVisible ? 'Hide lyrics' : 'Lyrics',
+          tooltip: lyricsVisible
+              ? AppLocalizations.of(context)!.playerHideLyrics
+              : AppLocalizations.of(context)!.playerLyrics,
         ),
         IconButton(
           iconSize: 22,
@@ -151,7 +155,9 @@ class NowPlayingActions extends ConsumerWidget {
           ),
           color: sleepTimerActive ? theme.colorScheme.primary : muted,
           isSelected: sleepTimerActive,
-          tooltip: sleepTimerActive ? 'Sleep timer (on)' : 'Sleep timer',
+          tooltip: sleepTimerActive
+              ? AppLocalizations.of(context)!.playerSleepTimer2
+              : AppLocalizations.of(context)!.playerSleepTimer,
         ),
       ],
     );

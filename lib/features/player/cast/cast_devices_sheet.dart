@@ -7,6 +7,7 @@ import '../../../app/dimens.dart';
 import '../../../core/models/cast_state.dart';
 import '../../../core/services/cast/cast_service.dart';
 import '../../../data/repositories/cast_receiver_pin_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/empty_state.dart';
 import 'cast_providers.dart';
 
@@ -75,7 +76,8 @@ class _CastDevicesSheetState extends ConsumerState<CastDevicesSheet> {
                 children: [
                   Icon(Icons.cast, color: theme.colorScheme.primary),
                   const SizedBox(width: AppSpacing.sm),
-                  Text('Cast', style: theme.textTheme.titleMedium),
+                  Text(AppLocalizations.of(context)!.playerCast,
+                      style: theme.textTheme.titleMedium),
                 ],
               ),
             ),
@@ -112,11 +114,12 @@ class _Body extends ConsumerWidget {
         child: EmptyState(
           icon: Icons.cast,
           title: reason != null
-              ? 'Casting is temporarily unavailable'
-              : 'Casting isn\'t available here',
+              ? AppLocalizations.of(context)!
+                  .playerCastingTemporarilyUnavailable
+              : AppLocalizations.of(context)!.playerCastingIsnAvailable,
           message: reason ??
-              'Streaming to Chromecast needs Android or iOS. The control '
-                  'is here; pick a device on a supported platform to cast.',
+              AppLocalizations.of(context)!
+                  .playerStreamingChromecastNeedsAndroidIosControl,
         ),
       );
     }
@@ -140,15 +143,15 @@ class _Body extends ConsumerWidget {
           children: [
             EmptyState(
               icon: Icons.cast,
-              title: 'No cast devices',
+              title: AppLocalizations.of(context)!.playerCastDevices,
               message: state.message ??
-                  'Make sure a cast device is on the same Wi-Fi network.',
+                  AppLocalizations.of(context)!.playerMakeSureCastDeviceWiFi,
             ),
             const SizedBox(height: AppSpacing.sm),
             TextButton.icon(
               onPressed: service.startDiscovery,
               icon: const Icon(Icons.refresh),
-              label: const Text('Search again'),
+              label: Text(AppLocalizations.of(context)!.playerSearch),
             ),
           ],
         ),
@@ -178,25 +181,26 @@ class _Body extends ConsumerWidget {
     final devices = state.devices;
     if (devices.isEmpty) {
       if (state.isDiscovering) {
-        return const Padding(
+        return Padding(
           padding: _pad,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(height: AppSpacing.md),
-              CircularProgressIndicator(),
-              SizedBox(height: AppSpacing.md),
-              Text('Searching for devices…', textAlign: TextAlign.center),
+              const SizedBox(height: AppSpacing.md),
+              const CircularProgressIndicator(),
+              const SizedBox(height: AppSpacing.md),
+              Text(AppLocalizations.of(context)!.playerSearchingDevices,
+                  textAlign: TextAlign.center),
             ],
           ),
         );
       }
-      return const Padding(
+      return Padding(
         padding: _pad,
         child: EmptyState(
           icon: Icons.cast,
-          title: 'No devices found',
-          message: 'Make sure a cast device is on the same Wi-Fi network.',
+          title: AppLocalizations.of(context)!.playerDevicesFound,
+          message: AppLocalizations.of(context)!.playerMakeSureCastDeviceWiFi,
         ),
       );
     }
@@ -276,7 +280,7 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
     final bool confirmed = await showDialog<bool>(
           context: context,
           builder: (BuildContext context) => AlertDialog(
-            title: const Text('Forget this device?'),
+            title: Text(AppLocalizations.of(context)!.playerForgetDevice),
             content: Text(
               "Linthra will stop checking that $name is the same device it "
               'cast to before, and will trust whichever device answers to that '
@@ -288,11 +292,11 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
               TextButton(
                 autofocus: true,
                 onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Cancel'),
+                child: Text(AppLocalizations.of(context)!.playerCancel),
               ),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Forget'),
+                child: Text(AppLocalizations.of(context)!.playerForget),
               ),
             ],
           ),
@@ -337,13 +341,15 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
       selected: widget.isConnected,
       leading: Icon(
         widget.isConnected ? Icons.cast_connected : Icons.cast,
-        semanticLabel: widget.isConnected ? 'Connected' : null,
+        semanticLabel: widget.isConnected
+            ? AppLocalizations.of(context)!.playerConnected
+            : null,
       ),
       title: Text(widget.device.name),
       trailing: widget.isConnected
           ? TextButton(
               onPressed: widget.service.disconnect,
-              child: const Text('Disconnect'),
+              child: Text(AppLocalizations.of(context)!.appearanceDisconnect),
             )
           : canForget
               ? PopupMenuButton<void>(
@@ -352,7 +358,8 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
                   itemBuilder: (BuildContext context) => [
                     PopupMenuItem<void>(
                       onTap: () => unawaited(_forget()),
-                      child: const Text('Forget this device'),
+                      child: Text(
+                          AppLocalizations.of(context)!.playerForgetDevice2),
                     ),
                   ],
                 )
@@ -425,7 +432,7 @@ class _CastVolumeControlsState extends State<CastVolumeControls> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Cast volume',
+            AppLocalizations.of(context)!.playerCastVolume,
             style: theme.textTheme.labelLarge?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
             ),
@@ -441,7 +448,9 @@ class _CastVolumeControlsState extends State<CastVolumeControls> {
                 // Selected while muted, so mute reads as the toggle it is
                 // rather than as two buttons that swap places.
                 isSelected: muted,
-                tooltip: muted ? 'Unmute' : 'Mute',
+                tooltip: muted
+                    ? AppLocalizations.of(context)!.playerUnmute
+                    : AppLocalizations.of(context)!.playerMute,
               ),
               Expanded(
                 child: Slider(
@@ -452,7 +461,7 @@ class _CastVolumeControlsState extends State<CastVolumeControls> {
                   // instead of reading the heading above it first. Semantics
                   // only: the value indicator `label` can also drive is shown
                   // `onlyForDiscrete`, and this slider is continuous.
-                  label: 'Cast volume',
+                  label: AppLocalizations.of(context)!.playerCastVolume,
                   semanticFormatterCallback: (double value) =>
                       '${(value * 100).round()}%',
                 ),
@@ -463,7 +472,8 @@ class _CastVolumeControlsState extends State<CastVolumeControls> {
             Padding(
               padding: const EdgeInsets.only(left: AppSpacing.sm),
               child: Text(
-                "This device doesn't support volume control from Linthra.",
+                AppLocalizations.of(context)!
+                    .playerDeviceDoesnSupportVolumeControlLinthra,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                 ),

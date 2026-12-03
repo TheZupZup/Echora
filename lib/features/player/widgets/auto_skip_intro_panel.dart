@@ -5,6 +5,7 @@ import '../../../app/dimens.dart';
 import '../../../core/models/playback_failure.dart';
 import '../../../core/models/track.dart';
 import '../../../core/services/playback_controller.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../settings/playback/auto_skip_controller.dart';
 import '../player_providers.dart';
 import 'playback_error_notice.dart';
@@ -88,7 +89,8 @@ class _AutoSkipIntroPanelState extends ConsumerState<AutoSkipIntroPanel> {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    "Sorry, Linthra couldn't play this song",
+                    AppLocalizations.of(context)!
+                        .playerSorryLinthraCouldnPlaySong,
                     style: theme.textTheme.titleMedium,
                   ),
                 ),
@@ -98,9 +100,8 @@ class _AutoSkipIntroPanelState extends ConsumerState<AutoSkipIntroPanel> {
             Text(failure.message, style: theme.textTheme.bodyMedium),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Linthra can automatically move to the next song when a track '
-              "can't be played after its recovery attempts, so your music "
-              "doesn't stop.",
+              AppLocalizations.of(context)!
+                  .playerLinthraAutomaticallyMoveNextSongTrack,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             if (_showDetails) ...<Widget>[
@@ -111,11 +112,8 @@ class _AutoSkipIntroPanelState extends ConsumerState<AutoSkipIntroPanel> {
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                'Before moving on, Linthra shows the reason and counts down '
-                'for a few seconds, so you can stay on the track instead. '
-                "Retry, another source and Skip stay available whenever it "
-                "stops. You can change this any time in Settings, under "
-                'Playback.',
+                AppLocalizations.of(context)!
+                    .playerBeforeMovingLinthraShowsReasonCounts,
                 style: theme.textTheme.bodySmall?.copyWith(color: muted),
               ),
             ],
@@ -130,17 +128,20 @@ class _AutoSkipIntroPanelState extends ConsumerState<AutoSkipIntroPanel> {
                 FilledButton(
                   key: AutoSkipIntroPanel.allowKey,
                   onPressed: _busy ? null : _allow,
-                  child: const Text('Allow automatic skip'),
+                  child: Text(
+                      AppLocalizations.of(context)!.playerAllowAutomaticSkip),
                 ),
                 TextButton(
                   key: AutoSkipIntroPanel.notNowKey,
                   onPressed: _busy ? null : _notNow,
-                  child: const Text('Not now'),
+                  child: Text(AppLocalizations.of(context)!.playerNow),
                 ),
                 TextButton(
                   key: AutoSkipIntroPanel.detailsKey,
                   onPressed: () => setState(() => _showDetails = !_showDetails),
-                  child: Text(_showDetails ? 'Hide details' : 'Details'),
+                  child: Text(_showDetails
+                      ? AppLocalizations.of(context)!.playerHideDetails
+                      : AppLocalizations.of(context)!.playerDetails),
                 ),
               ],
             ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/cast_state.dart';
+import '../../../l10n/app_localizations.dart';
 import 'cast_devices_sheet.dart';
 import 'cast_providers.dart';
 
@@ -38,18 +39,18 @@ class CastButton extends ConsumerWidget {
       icon: Icon(state.isConnected ? Icons.cast_connected : Icons.cast),
       color: color,
       isSelected: state.isConnected,
-      tooltip: _tooltip(state),
+      tooltip: _tooltip(state, AppLocalizations.of(context)!),
     );
   }
 
   /// A carried message on an unavailable state means casting is off for its own
   /// reason (the security containment), not merely unsupported here — the sheet
   /// spells it out, and the tooltip shouldn't promise it is coming.
-  String _tooltip(CastState state) {
-    if (state.isAvailable) return 'Cast';
+  String _tooltip(CastState state, AppLocalizations l10n) {
+    if (state.isAvailable) return l10n.playerCast;
     return state.message != null
-        ? 'Cast (temporarily unavailable)'
-        : 'Cast (coming soon)';
+        ? l10n.playerCastTemporarilyUnavailable
+        : l10n.playerCastComingSoon;
   }
 
   void _openSheet(BuildContext context) {
