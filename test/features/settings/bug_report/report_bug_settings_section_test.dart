@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/settings/bug_report/report_bug_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
   group('ReportBugSettingsSection', () {
@@ -8,6 +9,8 @@ void main() {
         (tester) async {
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: ReportBugSettingsSection()),
         ),
       );

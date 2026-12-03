@@ -8,6 +8,7 @@ import 'package:linthra/core/services/cast/cast_receiver_pinning.dart';
 import 'package:linthra/data/repositories/cast_receiver_pin_store_provider.dart';
 import 'package:linthra/features/player/cast/cast_devices_sheet.dart';
 import 'package:linthra/features/player/cast/cast_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_cast_service.dart';
 
@@ -22,7 +23,10 @@ Future<void> _pumpSheet(
         castServiceProvider.overrideWithValue(service),
         if (pins != null) castReceiverPinStoreProvider.overrideWithValue(pins),
       ],
-      child: const MaterialApp(home: Scaffold(body: CastDevicesSheet())),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: CastDevicesSheet())),
     ),
   );
   // A single extra frame runs the post-frame discovery kickoff. We avoid

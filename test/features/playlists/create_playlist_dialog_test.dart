@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/playlists/widgets/create_playlist_dialog.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('rename dialog allows clearing a description', (
@@ -10,6 +11,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Builder(
             builder: (BuildContext context) {

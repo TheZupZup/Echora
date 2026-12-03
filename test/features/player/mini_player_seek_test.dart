@@ -9,6 +9,7 @@ import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/features/player/mini_player.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/playback_progress_bar.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -49,6 +50,8 @@ Future<void> _pump(
             .overrideWithValue(FakePlaybackController(initial: _state)),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SizedBox.expand(),
           bottomNavigationBar: MiniPlayer(),

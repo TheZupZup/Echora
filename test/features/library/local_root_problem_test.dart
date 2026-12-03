@@ -11,6 +11,7 @@ import 'package:linthra/core/sources/local/folder_location.dart';
 import 'package:linthra/core/sources/local/local_root_fault.dart';
 import 'package:linthra/features/library/local_root_problem.dart';
 import 'package:linthra/features/library/widgets/local_root_problem_panel.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 const String _safTree =
     'content://com.android.externalstorage.documents/tree/primary%3AMusic';
@@ -219,6 +220,8 @@ void main() {
     }) {
       return tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: LocalRootProblemPanel(
               presentation: _forPath(fault),

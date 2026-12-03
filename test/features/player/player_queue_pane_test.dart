@@ -17,6 +17,7 @@ import 'package:linthra/features/player/player_screen.dart';
 import 'package:linthra/features/player/widgets/album_artwork.dart';
 import 'package:linthra/features/player/widgets/lyrics_view.dart';
 import 'package:linthra/features/player/widgets/queue_sheet.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -116,6 +117,8 @@ Future<void> _pumpPlayer(
         if (store != null) playlistStoreProvider.overrideWithValue(store),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         navigatorKey: withShortcuts ? rootKey : null,
         home: const PlayerScreen(),
         // Mounted the way the app mounts it: above the routes, so a chord

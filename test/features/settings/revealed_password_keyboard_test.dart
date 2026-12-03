@@ -22,6 +22,7 @@ import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.d
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_section.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_providers.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/audiobookshelf/fake_audiobookshelf_client.dart';
 import '../../core/sources/jellyfin/fake_jellyfin_client.dart';
@@ -41,6 +42,8 @@ Future<void> _pumpJellyfin(WidgetTester tester) async {
         jellyfinClientProvider.overrideWithValue(FakeJellyfinClient()),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: JellyfinSettingsSection()),
       ),
     ),
@@ -57,6 +60,8 @@ Future<void> _pumpSubsonic(WidgetTester tester) async {
             .overrideWithValue(InMemorySubsonicSessionStore()),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(child: SubsonicSettingsSection()),
         ),
@@ -87,6 +92,8 @@ Future<void> _pumpAudiobookshelf(WidgetTester tester) async {
         ),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(child: AudiobookshelfSettingsSection()),
         ),

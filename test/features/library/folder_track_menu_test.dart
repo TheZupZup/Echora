@@ -11,6 +11,7 @@ import 'package:linthra/features/library/folders_screen.dart';
 import 'package:linthra/features/library/unified_library_providers.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 
@@ -61,6 +62,8 @@ Future<void> _pumpInFolder(
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
       ],
       child: MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: GoRouter(
           routes: <RouteBase>[
             GoRoute(path: '/', builder: (_, __) => const FoldersScreen()),

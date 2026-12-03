@@ -15,6 +15,7 @@ import 'package:linthra/features/downloads/download_providers.dart';
 import 'package:linthra/features/library/source_availability_providers.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/now_playing.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_remote_track_downloader.dart';
 
@@ -73,6 +74,8 @@ Future<void> _pump(
         ),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: ListView(
             children: <Widget>[

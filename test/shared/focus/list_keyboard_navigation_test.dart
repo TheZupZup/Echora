@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/focus/list_keyboard_navigation.dart';
 
 /// Home, End, and a grid's row wrap (#390): the collection keys Flutter's
@@ -29,6 +30,8 @@ Future<void> _press(WidgetTester tester, LogicalKeyboardKey key) async {
 Future<void> _pumpList(WidgetTester tester, {int count = 200}) async {
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: SizedBox(
           height: 300,
@@ -51,6 +54,8 @@ Future<void> _pumpList(WidgetTester tester, {int count = 200}) async {
 Future<void> _pumpGrid(WidgetTester tester, {required bool wrapRows}) async {
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: SizedBox(
           height: 300,
@@ -154,6 +159,8 @@ void main() {
       // of wrapping, and the row break would be a dead end.
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Row(
               children: <Widget>[
@@ -234,6 +241,8 @@ void main() {
     try {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: ListKeyboardNavigation(
               child: ListView(

@@ -10,6 +10,7 @@ import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
 import 'package:linthra/features/player/widgets/auto_skip_intro_panel.dart';
 import 'package:linthra/features/player/widgets/playback_error_notice.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -60,6 +61,8 @@ Future<void> _pump(
         ),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         builder: (BuildContext context, Widget? child) => MediaQuery(
           data: MediaQuery.of(context)
               .copyWith(textScaler: TextScaler.linear(textScale)),

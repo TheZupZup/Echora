@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/playback_source.dart';
 import 'package:linthra/features/player/widgets/track_metadata.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 Future<void> _pumpChip(
   WidgetTester tester,
@@ -10,6 +11,8 @@ Future<void> _pumpChip(
 }) {
   return tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: platform == null ? null : ThemeData(platform: platform),
       home: Scaffold(
         body: PlaybackSourceChip(source: source, trackUri: '/music/one.mp3'),

@@ -9,6 +9,7 @@ import 'package:linthra/data/repositories/music_library_repository_provider.dart
 import 'package:linthra/features/onboarding/onboarding_controller.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/shell/home_shell.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../features/library/fake_music_library_repository.dart';
 import '../features/player/fake_playback_controller.dart';
@@ -135,6 +136,8 @@ Future<void> _pumpApp(WidgetTester tester) async {
           final GlobalKey<NavigatorState> rootKey =
               ref.watch(rootNavigatorKeyProvider);
           return MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             routerConfig: _router(rootKey, branchKeys),
             builder: (BuildContext context, Widget? child) => LinthraShortcuts(
               navigatorKey: rootKey,

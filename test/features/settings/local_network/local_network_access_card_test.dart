@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/services/local_network/local_network_permission.dart';
 import 'package:linthra/features/settings/local_network/local_network_access_card.dart';
 import 'package:linthra/features/settings/local_network/local_network_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 class _RecordingPermission implements LocalNetworkPermission {
   _RecordingPermission(this.current);
@@ -37,6 +38,8 @@ Future<void> _pump(
         localNetworkAccessNeededProvider.overrideWith((ref) async => needed),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: LocalNetworkAccessCard()),
       ),
     ),

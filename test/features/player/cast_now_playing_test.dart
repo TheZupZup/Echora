@@ -9,6 +9,7 @@ import 'package:linthra/core/services/active_playback_controller.dart';
 import 'package:linthra/features/player/cast/cast_providers.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'cast/fake_cast_service.dart';
 import 'fake_playback_controller.dart';
@@ -47,7 +48,10 @@ void main() {
                 .overrideWithValue(FakePlaybackController(initial: _playing())),
             castServiceProvider.overrideWithValue(cast),
           ],
-          child: const MaterialApp(home: PlayerScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: PlayerScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -65,7 +69,10 @@ void main() {
             playbackControllerProvider
                 .overrideWithValue(FakePlaybackController(initial: _playing())),
           ],
-          child: const MaterialApp(home: PlayerScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: PlayerScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -83,7 +90,10 @@ void main() {
           overrides: [
             playbackControllerProvider.overrideWithValue(controller),
           ],
-          child: const MaterialApp(home: PlayerScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: PlayerScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -108,7 +118,10 @@ void main() {
             playbackControllerProvider.overrideWithValue(router),
             castServiceProvider.overrideWithValue(cast),
           ],
-          child: const MaterialApp(home: PlayerScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: PlayerScreen()),
         ),
       );
       await tester.pumpAndSettle();

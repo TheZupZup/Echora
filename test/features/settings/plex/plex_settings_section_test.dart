@@ -14,6 +14,7 @@ import 'package:linthra/data/repositories/in_memory_plex_session_store.dart';
 import 'package:linthra/data/repositories/plex_session_store_provider.dart';
 import 'package:linthra/features/settings/plex/plex_settings_providers.dart';
 import 'package:linthra/features/settings/plex/plex_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/plex/fake_plex_client.dart';
 import '../../../core/sources/plex/fake_plex_tv_client.dart';
@@ -127,6 +128,8 @@ Future<void> _pump(
             .overrideWithValue(launcher ?? _RecordingLauncher()),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(child: PlexSettingsSection()),
         ),

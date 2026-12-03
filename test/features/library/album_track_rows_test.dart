@@ -12,6 +12,7 @@ import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/now_playing.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/track_artwork.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/now_playing_indicator.dart';
 
 import '../player/fake_playback_controller.dart';
@@ -79,6 +80,8 @@ Future<void> _openAlbum(
         nowPlayingProvider.overrideWithValue(nowPlaying),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(platform: platform),
         home: AlbumDetailScreen(albumId: albumIdForTrack(tracks.first)),
       ),

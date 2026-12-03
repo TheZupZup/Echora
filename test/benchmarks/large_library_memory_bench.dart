@@ -49,6 +49,7 @@ import 'package:linthra/features/library/artist_detail_screen.dart';
 import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../features/player/fake_playback_controller.dart';
 
@@ -298,7 +299,10 @@ void main() {
           playlistStoreProvider.overrideWithValue(InMemoryPlaylistStore()),
           playbackControllerProvider.overrideWithValue(playback),
         ],
-        child: MaterialApp.router(routerConfig: _router()),
+        child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: _router()),
       ),
     );
     await tester.pumpAndSettle();

@@ -16,6 +16,7 @@ import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.d
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_section.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import 'fake_jellyfin_authenticator.dart';
@@ -84,6 +85,8 @@ Future<void> _pumpConnected(
             .overrideWith(() => _FixedSyncController(syncState)),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: JellyfinSettingsSection()),
       ),
     ),
@@ -185,6 +188,8 @@ void main() {
       Widget section() => UncontrolledProviderScope(
             container: container,
             child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(body: JellyfinSettingsSection()),
             ),
           );
@@ -208,7 +213,10 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: const MaterialApp(home: Scaffold(body: SizedBox.shrink())),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(body: SizedBox.shrink())),
         ),
       );
       await tester.pump();

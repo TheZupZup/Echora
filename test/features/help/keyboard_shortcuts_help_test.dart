@@ -10,6 +10,7 @@ import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/data/repositories/in_memory_keyboard_shortcut_preferences.dart';
 import 'package:linthra/data/repositories/keyboard_shortcut_preferences_provider.dart';
 import 'package:linthra/features/help/keyboard_shortcuts_help.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/settings_section_header.dart';
 
 /// The keyboard shortcuts help window (#392).
@@ -39,6 +40,8 @@ Future<FocusNode> _openHelp(
         hostPlatformProvider.overrideWithValue(host),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Builder(
             builder: (BuildContext context) {
@@ -488,7 +491,10 @@ void main() {
               InMemoryKeyboardShortcutPreferences(),
             ),
           ],
-          child: const MaterialApp(home: _DisappearingOpener()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: _DisappearingOpener()),
         ),
       );
 
@@ -530,6 +536,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: Focus(
                 focusNode: elsewhere,

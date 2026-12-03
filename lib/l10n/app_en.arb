@@ -6832,5 +6832,13 @@
   "settingsLanguageSimplifiedChinese": "Simplified Chinese",
   "@settingsLanguageSimplifiedChinese": {
     "description": "[settings] Language option: Simplified Chinese (endonym, kept as-is)"
+  },
+  "settingsPersonalization": "Personalization",
+  "@settingsPersonalization": {
+    "description": "[settings] Settings hub section name (catalog-gap fix)"
+  },
+  "settingsUnlimited": "Unlimited",
+  "@settingsUnlimited": {
+    "description": "[settings] Mobile-data profile label, desktop wording (catalog-gap fix)"
   }
 }

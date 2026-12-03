@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/playlist.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/playlists/playlist_drag.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 Track _local(String id) => Track(id: id, title: id, uri: 'file:///$id.mp3');
 
@@ -33,6 +34,8 @@ class _Harness extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: ThemeData(platform: platform),
       home: Scaffold(
         body: Row(
@@ -298,6 +301,8 @@ void main() {
       final ScrollController controller = ScrollController();
       addTearDown(controller.dispose);
       await tester.pumpWidget(MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(platform: TargetPlatform.linux),
         home: Scaffold(
           body: ListView(

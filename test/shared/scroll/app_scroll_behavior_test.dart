@@ -6,6 +6,7 @@ import 'package:linthra/app/brand_theme.dart';
 import 'package:linthra/app/linthra_app.dart';
 import 'package:linthra/app/theme.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/scroll/app_scroll_behavior.dart';
 
 import '../../features/player/fake_playback_controller.dart';
@@ -27,6 +28,8 @@ Future<({ScrollPhysics physics, bool hasOverscrollIndicator})> _resolve(
   late ScrollPhysics physics;
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.dark(BrandPalettes.classic).copyWith(platform: platform),
       scrollBehavior: const AppScrollBehavior(),
       home: Scaffold(
@@ -89,6 +92,8 @@ void main() {
     late ScrollPhysics material;
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(platform: TargetPlatform.android),
         home: Builder(
           builder: (BuildContext context) {

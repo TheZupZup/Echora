@@ -14,6 +14,7 @@ import 'package:linthra/features/player/mini_player.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
 import 'package:linthra/features/player/widgets/volume_controls.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/scroll/pointer_scroll_policy.dart';
 
 import 'cast/fake_cast_service.dart';
@@ -49,6 +50,8 @@ Future<FakePlaybackController> _pumpControls(
         playbackControllerProvider.overrideWithValue(controller),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: Center(child: VolumeControls())),
       ),
     ),
@@ -75,7 +78,10 @@ Future<void> _pumpPlayer(
             .overrideWithValue(FakePlaybackController(initial: _playing())),
         if (cast != null) castServiceProvider.overrideWithValue(cast),
       ],
-      child: const MaterialApp(home: PlayerScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PlayerScreen()),
     ),
   );
   await tester.pumpAndSettle();
@@ -99,6 +105,8 @@ Future<void> _pumpBar(
             .overrideWithValue(FakePlaybackController(initial: _playing())),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SizedBox.expand(),
           bottomNavigationBar: MiniPlayer(),
@@ -214,6 +222,8 @@ void main() {
             playbackControllerProvider.overrideWithValue(controller),
           ],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: ListView(
                 controller: page,

@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/dimens.dart';
 import '../../core/app_info.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/layout/pane_layout.dart';
 import '../appearance/selected_logo_mark.dart';
@@ -18,21 +19,22 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final bool showSupport = ref.watch(supportLinksEnabledProvider);
     final categories = settingsCategories(context, showSupport: showSupport);
 
     if (SettingsPanesScope.isSplit(context)) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Settings')),
-        body: const DetailPanePlaceholder(
+        appBar: AppBar(title: Text(l10n.navigationSettings)),
+        body: DetailPanePlaceholder(
           icon: Icons.settings_outlined,
-          message: 'Pick a category to see its settings.',
+          message: l10n.settingsPickCategorySeeSettings,
         ),
       );
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(l10n.navigationSettings)),
       body: AdaptiveContentWidth(
         maxWidth: maxFormWidth,
         child: ListView(
@@ -81,7 +83,7 @@ class _SettingsGroup extends StatelessWidget {
               bottom: AppSpacing.sm,
             ),
             child: Text(
-              section.title.toUpperCase(),
+              section.title(AppLocalizations.of(context)!).toUpperCase(),
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.w600,
@@ -154,15 +156,15 @@ class _SupportCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      'Support Linthra',
+                      AppLocalizations.of(context)!.settingsSupportLinthra,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      'Help keep Linthra free and open source. '
-                      'Support is always optional.',
+                      AppLocalizations.of(context)!
+                          .settingsHelpKeepLinthraFreeOpenSource2,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: muted,
                           ),

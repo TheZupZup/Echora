@@ -10,6 +10,7 @@ import 'package:linthra/data/repositories/in_memory_library_tab_store.dart';
 import 'package:linthra/data/repositories/library_tab_store_provider.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
 import 'package:linthra/features/library/library_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_music_library_repository.dart';
 import 'fake_remote_track_downloader.dart';
@@ -110,7 +111,10 @@ Future<void> _pump(WidgetTester tester, LibraryTabStore store) async {
             .overrideWithValue(FakeRemoteTrackDownloader()),
         libraryTabStoreProvider.overrideWithValue(store),
       ],
-      child: const MaterialApp(home: LibraryScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LibraryScreen()),
     ),
   );
   await tester.pumpAndSettle();
@@ -328,7 +332,10 @@ void main() {
       await tester.tap(find.text('Artists'));
       await tester.pump();
 
-      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      await tester.pumpWidget(const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SizedBox()));
       await tester.pump(const Duration(seconds: 1));
 
       // Artists is where the user actually left off. Dropping the queued write

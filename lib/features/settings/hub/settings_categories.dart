@@ -6,14 +6,18 @@ import '../network/metered_network_wording.dart';
 
 /// The same Settings sections on phones and in the desktop sidebar.
 enum SettingsSection {
-  musicLibrary('Music & library'),
-  storageOffline('Storage & offline'),
-  personalization('Personalization'),
-  aboutHelp('About & help');
+  musicLibrary,
+  storageOffline,
+  personalization,
+  aboutHelp;
 
-  const SettingsSection(this.title);
-
-  final String title;
+  /// The section name shown above its group of categories.
+  String title(AppLocalizations l10n) => switch (this) {
+        SettingsSection.musicLibrary => l10n.settingsMusicLibrary,
+        SettingsSection.storageOffline => l10n.settingsStorageOffline,
+        SettingsSection.personalization => l10n.settingsPersonalization,
+        SettingsSection.aboutHelp => l10n.settingsAboutHelp,
+      };
 }
 
 /// One destination in Settings. Presentation belongs to the hub and sidebar.
@@ -51,34 +55,34 @@ List<SettingsCategory> settingsCategories(
   BuildContext context, {
   required bool showSupport,
 }) {
+  final AppLocalizations l10n = AppLocalizations.of(context)!;
   return <SettingsCategory>[
-    const SettingsCategory(
+    SettingsCategory(
       icon: Icons.hub_outlined,
-      title: 'Connections',
-      subtitle: 'Jellyfin, Plex, Navidrome/Subsonic, local files, '
-          'Audiobookshelf',
+      title: l10n.settingsConnections,
+      subtitle: l10n.settingsJellyfinPlexNavidromeSubsonicLocalFiles,
       route: AppRoutes.settingsConnections,
       section: SettingsSection.musicLibrary,
       pagesWithin: <String>[AppRoutes.audiobooks],
     ),
-    const SettingsCategory(
+    SettingsCategory(
       icon: Icons.play_circle_outline,
-      title: 'Music & playback',
-      subtitle: 'Default source and playback behaviour',
+      title: l10n.settingsMusicPlayback,
+      subtitle: l10n.settingsDefaultSourcePlaybackBehaviour,
       route: AppRoutes.settingsPlayback,
       section: SettingsSection.musicLibrary,
     ),
     SettingsCategory(
       icon: Icons.download_outlined,
-      title: 'Downloads & storage',
+      title: l10n.settingsDownloadsStorage,
       subtitle: MeteredNetworkWording.of(context).hubSubtitle,
       route: AppRoutes.settingsStorage,
       section: SettingsSection.storageOffline,
     ),
-    const SettingsCategory(
+    SettingsCategory(
       icon: Icons.palette_outlined,
-      title: 'Appearance',
-      subtitle: 'App icon and in-app branding',
+      title: l10n.appearanceAppearance,
+      subtitle: l10n.settingsAppIconAppBranding,
       route: AppRoutes.settingsAppearance,
       section: SettingsSection.personalization,
     ),
@@ -89,26 +93,26 @@ List<SettingsCategory> settingsCategories(
       route: AppRoutes.settingsLanguage,
       section: SettingsSection.personalization,
     ),
-    const SettingsCategory(
+    SettingsCategory(
       icon: Icons.help_outline,
-      title: 'Diagnostics & support',
-      subtitle: 'Report a bug, copy diagnostics',
+      title: l10n.settingsDiagnosticsSupport,
+      subtitle: l10n.settingsReportBugCopyDiagnostics,
       route: AppRoutes.settingsDiagnostics,
       section: SettingsSection.aboutHelp,
       pagesWithin: <String>[AppRoutes.reportBug],
     ),
-    const SettingsCategory(
+    SettingsCategory(
       icon: Icons.info_outline,
-      title: 'About',
-      subtitle: 'Version, help, and project links',
+      title: l10n.settingsAbout,
+      subtitle: l10n.settingsVersionHelpProjectLinks,
       route: AppRoutes.settingsAbout,
       section: SettingsSection.aboutHelp,
     ),
     if (showSupport)
-      const SettingsCategory(
+      SettingsCategory(
         icon: Icons.favorite_outline,
-        title: 'Support Linthra',
-        subtitle: 'Help keep Linthra free and open source',
+        title: l10n.settingsSupportLinthra,
+        subtitle: l10n.settingsHelpKeepLinthraFreeOpenSource,
         route: AppRoutes.settingsSupport,
         section: SettingsSection.aboutHelp,
         prominent: true,

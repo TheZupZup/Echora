@@ -10,6 +10,7 @@ import 'package:linthra/data/repositories/download_repository_provider.dart';
 import 'package:linthra/data/repositories/in_memory_download_preferences.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
 import 'package:linthra/features/downloads/downloads_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../library/fake_music_library_repository.dart';
 
@@ -23,7 +24,10 @@ void main() {
           overrides: [
             musicLibraryRepositoryProvider.overrideWithValue(repo),
           ],
-          child: const MaterialApp(home: DownloadsScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: DownloadsScreen()),
         ),
       );
     }
@@ -100,7 +104,10 @@ void main() {
             connectivityServiceProvider
                 .overrideWithValue(_FakeConnectivity(connectivity)),
           ],
-          child: const MaterialApp(home: DownloadsScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: DownloadsScreen()),
         ),
       );
       await tester.pumpAndSettle();

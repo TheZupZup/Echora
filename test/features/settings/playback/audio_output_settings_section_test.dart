@@ -9,6 +9,7 @@ import 'package:linthra/data/repositories/audio_output_device_service_provider.d
 import 'package:linthra/data/repositories/in_memory_playback_preferences.dart';
 import 'package:linthra/data/repositories/playback_preferences_provider.dart';
 import 'package:linthra/features/settings/playback/audio_output_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 class _FakeService implements AudioOutputDeviceService {
   _FakeService({this.isSupported = true, List<AudioOutputDevice>? devices})
@@ -66,6 +67,8 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: AudioOutputSettingsSection()),
         ),
       ),

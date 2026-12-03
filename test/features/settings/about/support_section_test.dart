@@ -8,6 +8,7 @@ import 'package:linthra/core/services/external_link_launcher.dart';
 import 'package:linthra/features/settings/about/app_info_report.dart';
 import 'package:linthra/features/settings/about/bug_report_email.dart';
 import 'package:linthra/features/settings/about/support_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 class _FakeLinkLauncher implements ExternalLinkLauncher {
   _FakeLinkLauncher({this.result = true});
@@ -32,7 +33,10 @@ Future<_FakeLinkLauncher> _pump(
       overrides: <Override>[
         externalLinkLauncherProvider.overrideWithValue(launcher),
       ],
-      child: const MaterialApp(home: Scaffold(body: SupportSection())),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: SupportSection())),
     ),
   );
   await tester.pumpAndSettle();

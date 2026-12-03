@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/features/library/widgets/artist_tile.dart';
 import 'package:linthra/features/player/widgets/album_artwork.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/artwork_image.dart';
 
 /// Artwork decode bounds at HiDPI and fractional scales (#457).
@@ -44,6 +45,8 @@ Future<void> _pump(
       child: MediaQuery(
         data: MediaQueryData(devicePixelRatio: devicePixelRatio),
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: Center(child: child)),
         ),
       ),

@@ -10,6 +10,7 @@ import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/library/widgets/album_grid_card.dart';
 import 'package:linthra/features/library/widgets/artist_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
@@ -55,7 +56,10 @@ Future<void> _pump(
         if (playback != null)
           playbackControllerProvider.overrideWithValue(playback),
       ],
-      child: const MaterialApp(home: LibraryScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LibraryScreen()),
     ),
   );
   await tester.pumpAndSettle();

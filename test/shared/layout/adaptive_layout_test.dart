@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/layout/adaptive_layout.dart';
 
 void main() {
@@ -69,6 +70,8 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: AdaptiveLayoutBuilder(
             builder: (BuildContext context, BoxConstraints _,
                 WindowSizeClass sizeClass) {
@@ -108,6 +111,8 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: AdaptiveContentWidth(
               child: SizedBox.expand(
@@ -130,6 +135,8 @@ void main() {
 
       await tester.pumpWidget(
         const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: AdaptiveContentWidth(
               child: SizedBox.expand(
@@ -156,6 +163,8 @@ void main() {
 
         await tester.pumpWidget(
           MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: ThemeData(platform: TargetPlatform.linux),
             home: Directionality(
               textDirection: direction,
@@ -189,6 +198,8 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(platform: TargetPlatform.linux),
           home: const Scaffold(
             body: AdaptiveContentWidth(

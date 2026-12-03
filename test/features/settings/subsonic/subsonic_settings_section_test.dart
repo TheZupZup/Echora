@@ -6,6 +6,7 @@ import 'package:linthra/data/repositories/in_memory_subsonic_session_store.dart'
 import 'package:linthra/data/repositories/subsonic_session_store_provider.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_providers.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/subsonic/fake_subsonic_client.dart';
 
@@ -18,6 +19,8 @@ Future<void> _pump(WidgetTester tester, {SubsonicSession? saved}) async {
             InMemorySubsonicSessionStore(initialSession: saved)),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(child: SubsonicSettingsSection()),
         ),

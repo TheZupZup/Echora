@@ -5200,4 +5200,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsLanguageSimplifiedChinese => '简体中文';
+
+  @override
+  String get settingsPersonalization => '个性化';
+
+  @override
+  String get settingsUnlimited => '不限量';
 }

@@ -10,6 +10,7 @@ import 'package:linthra/core/services/share_service.dart';
 import 'package:linthra/data/repositories/share_service_provider.dart';
 import 'package:linthra/features/settings/about/whats_new_section.dart';
 import 'package:linthra/features/settings/hub/about_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 class _FakeLinkLauncher implements ExternalLinkLauncher {
   _FakeLinkLauncher({this.result = true});
@@ -70,7 +71,10 @@ Future<_Fakes> _pump(
         externalLinkLauncherProvider.overrideWithValue(launcher),
         shareServiceProvider.overrideWithValue(share),
       ],
-      child: const MaterialApp(home: AboutScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AboutScreen()),
     ),
   );
   await tester.pumpAndSettle();
@@ -143,7 +147,10 @@ void main() {
           overrides: <Override>[
             shareServiceProvider.overrideWithValue(_FakeShareService()),
           ],
-          child: MaterialApp.router(routerConfig: router),
+          child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: router),
         ),
       );
       await tester.pumpAndSettle();

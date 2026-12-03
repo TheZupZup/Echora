@@ -15,6 +15,7 @@ import 'package:linthra/features/player/widgets/album_artwork.dart';
 import 'package:linthra/features/player/widgets/lyrics/lyric_line_tile.dart';
 import 'package:linthra/features/player/widgets/lyrics/lyrics_viewport.dart';
 import 'package:linthra/features/player/widgets/lyrics_view.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../support/fake_audio_player.dart';
 import 'fake_playback_controller.dart';
@@ -150,6 +151,8 @@ Future<void> _pumpPlayer(
         lyricsServiceProvider.overrideWithValue(_FakeLyricsService(lyrics)),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: theme,
         home: Builder(
           builder: (BuildContext context) => MediaQuery(
@@ -777,6 +780,8 @@ void main() {
             lyricsServiceProvider.overrideWithValue(_FakeLyricsService(null)),
           ],
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: Center(
                 child: SizedBox(height: 8, width: 300, child: LyricsView()),

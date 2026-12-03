@@ -12,6 +12,7 @@ import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/library/widgets/artist_grid.dart';
 import 'package:linthra/features/library/widgets/artist_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
@@ -64,7 +65,10 @@ Future<void> _pumpArtists(
       ],
       child: MediaQuery(
         data: MediaQueryData(textScaler: textScaler),
-        child: MaterialApp.router(routerConfig: _router()),
+        child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: _router()),
       ),
     ),
   );

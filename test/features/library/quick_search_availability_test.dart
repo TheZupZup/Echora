@@ -10,6 +10,7 @@ import 'package:linthra/data/repositories/playlist_repository_provider.dart';
 import 'package:linthra/features/library/quick_search_providers.dart';
 import 'package:linthra/features/library/widgets/quick_search_overlay.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
@@ -125,7 +126,10 @@ void main() {
             playbackControllerProvider
                 .overrideWithValue(FakePlaybackController()),
           ],
-          child: const MaterialApp(home: QuickSearchOverlay()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: QuickSearchOverlay()),
         ),
       );
       await tester.pumpAndSettle();

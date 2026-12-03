@@ -2,6 +2,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/context_menu_region.dart';
 
 /// A context menu has to open where it was asked for (#386).
@@ -23,6 +24,8 @@ Future<void> _pump(WidgetTester tester) async {
 
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: Row(
           children: <Widget>[

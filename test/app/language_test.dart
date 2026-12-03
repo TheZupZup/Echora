@@ -87,6 +87,19 @@ void main() {
       expect(find.text('Settings'), findsWidgets);
       expect(find.text('设置'), findsNothing);
     });
+    testWidgets('the Settings hub itself renders zh strings', (tester) async {
+      final ProviderContainer container = await pumpApp(
+        tester,
+        seed: LanguagePreference.simplifiedChinese,
+      );
+      container.read(appRouterProvider).go('/settings');
+      await tester.pumpAndSettle();
+
+      // Category rows wired through gen-l10n in the hub batch.
+      expect(find.text('连接'), findsWidgets);
+      expect(find.text('音乐与播放'), findsWidgets);
+      expect(find.text('Connections'), findsNothing);
+    });
   });
 
   group('the Settings language picker', () {

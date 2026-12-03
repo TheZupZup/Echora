@@ -7,6 +7,7 @@ import 'package:linthra/app/theme.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/features/library/widgets/artist_grid.dart';
 import 'package:linthra/features/library/widgets/artist_tile.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// Desktop density (#384): a Linux window fits materially more of a library per
 /// screen, and a phone's rows do not move a pixel. The signal is the platform,
@@ -47,6 +48,8 @@ Future<void> _pumpArtists(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: _theme(),
         home: Scaffold(
           body: ArtistGrid(artists: _artists, onOpen: (_) {}),
@@ -98,6 +101,8 @@ void main() {
         await tester.pumpWidget(
           ProviderScope(
             child: MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               theme: _theme(),
               home: Scaffold(
                 body: ListTile(

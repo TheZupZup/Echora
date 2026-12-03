@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/brand_theme.dart';
 import 'package:linthra/app/theme.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/focus/focus_ring.dart';
 
 /// The focus ring is what makes "where is the keyboard" answerable at a glance
@@ -19,6 +20,8 @@ BoxDecoration? _ring(WidgetTester tester) {
 Future<void> _pump(WidgetTester tester) async {
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.dark(BrandPalettes.classic),
       home: Scaffold(
         body: Column(

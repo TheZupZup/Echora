@@ -19,6 +19,7 @@ import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
 import 'package:linthra/features/player/widgets/playback_progress_bar.dart';
 import 'package:linthra/features/settings/playback/show_audio_quality_controller.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'cast/fake_cast_service.dart';
 import 'fake_playback_controller.dart';
@@ -111,7 +112,10 @@ Future<void> _pump(
         audioQualityProbeProvider.overrideWithValue(engine),
         if (cast != null) castServiceProvider.overrideWithValue(cast),
       ],
-      child: const MaterialApp(home: PlayerScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PlayerScreen()),
     ),
   );
   if (settleFrames) {
@@ -457,7 +461,10 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: const MaterialApp(home: PlayerScreen()),
+        child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: PlayerScreen()),
       ),
     );
     await tester.pumpAndSettle();

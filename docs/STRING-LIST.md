@@ -1374,3 +1374,5 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `settingsLanguageSystem` | System | settings: language_settings_screen.dart | ported-from-old-branch |
 | `settingsLanguageEnglish` | English | settings: language_settings_screen.dart | ported-from-old-branch |
 | `settingsLanguageSimplifiedChinese` | Simplified Chinese | settings: language_settings_screen.dart | ported-from-old-branch |
+| `settingsPersonalization` | Personalization | settings: settings_categories.dart, settings_panes.dart | translated |
+| `settingsUnlimited` | Unlimited | settings: metered_network_wording.dart | translated |

@@ -15,6 +15,7 @@ import 'package:linthra/features/settings/plex/plex_settings_state.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_controller.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_state.dart';
 import 'package:linthra/features/shell/sidebar_source_status.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/jellyfin/fake_jellyfin_client.dart';
 
@@ -89,6 +90,8 @@ Future<List<int>> _pumpStrip(
         ),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SidebarSourceStatusStrip(
             onOpenConnections: () => opened.add(1),
@@ -182,6 +185,8 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SidebarSourceStatusStrip(
               onOpenConnections: () => opened.add(1),
@@ -226,6 +231,8 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SidebarSourceStatusStrip(onOpenConnections: () {}),
           ),
@@ -357,6 +364,8 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SidebarSourceStatusStrip(onOpenConnections: () {}),
           ),

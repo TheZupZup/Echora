@@ -8308,6 +8308,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Simplified Chinese'**
   String get settingsLanguageSimplifiedChinese;
+
+  /// [settings] Settings hub section name (catalog-gap fix)
+  ///
+  /// In en, this message translates to:
+  /// **'Personalization'**
+  String get settingsPersonalization;
+
+  /// [settings] Mobile-data profile label, desktop wording (catalog-gap fix)
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get settingsUnlimited;
 }
 
 class _AppLocalizationsDelegate

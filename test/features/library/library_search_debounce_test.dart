@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
 import 'package:linthra/features/library/library_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_music_library_repository.dart';
 
@@ -47,7 +48,10 @@ Future<void> _pumpScreen(WidgetTester tester) async {
           FakeMusicLibraryRepository(tracks: _tracks),
         ),
       ],
-      child: const MaterialApp(home: LibraryScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LibraryScreen()),
     ),
   );
   await tester.pumpAndSettle();
@@ -222,7 +226,10 @@ void main() {
       await tester.pump(_beforeDebounce);
 
       // Unmount LibraryScreen — dispose() must cancel the pending timer.
-      await tester.pumpWidget(const MaterialApp(home: SizedBox()));
+      await tester.pumpWidget(const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SizedBox()));
 
       // Advance the fake clock well past the debounce threshold. If the timer
       // were not cancelled, it would fire here and call setState on a disposed

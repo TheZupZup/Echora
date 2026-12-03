@@ -9,6 +9,7 @@ import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/playlists/playlist_drag.dart';
 import 'package:linthra/features/shell/home_shell.dart';
 import 'package:linthra/features/shell/playlist_drag_spring.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 
@@ -144,6 +145,8 @@ Future<void> _pumpShell(WidgetTester tester, {required Size size}) async {
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
       ],
       child: MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(platform: TargetPlatform.linux),
         routerConfig: _router(rootKey, branchKeys),
       ),

@@ -14,6 +14,7 @@ import 'package:linthra/features/player/player_screen.dart';
 import 'package:linthra/features/player/widgets/album_artwork.dart';
 import 'package:linthra/features/player/widgets/now_playing_background.dart';
 import 'package:linthra/features/player/widgets/wavy_seek_bar.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -31,7 +32,10 @@ Future<void> _pumpScreen(
           InMemoryPlaybackPreferences(autoSkipUnplayable: false),
         ),
       ],
-      child: const MaterialApp(home: PlayerScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PlayerScreen()),
     ),
   );
   await tester.pumpAndSettle();

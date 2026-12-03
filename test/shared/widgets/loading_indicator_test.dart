@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/loading_indicator.dart';
 
 /// A loading screen that announces nothing is indistinguishable from an empty
@@ -14,6 +15,8 @@ void main() {
     final SemanticsHandle handle = tester.ensureSemantics();
     await tester.pumpWidget(
       const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: Center(child: CircularProgressIndicator())),
       ),
     );
@@ -26,6 +29,8 @@ void main() {
     final SemanticsHandle handle = tester.ensureSemantics();
     await tester.pumpWidget(
       const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: LoadingIndicator(label: 'Loading your library')),
       ),
     );
@@ -36,7 +41,10 @@ void main() {
 
   testWidgets('it still draws the ring a sighted user expects', (tester) async {
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: LoadingIndicator())),
+      const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: LoadingIndicator())),
     );
 
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
@@ -45,7 +53,10 @@ void main() {
   testWidgets('the default label is usable on its own', (tester) async {
     final SemanticsHandle handle = tester.ensureSemantics();
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: LoadingIndicator())),
+      const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: LoadingIndicator())),
     );
 
     expect(find.bySemanticsLabel('Loading'), findsOneWidget);

@@ -13,6 +13,7 @@ import 'package:linthra/data/repositories/favorites_repository_provider.dart';
 import 'package:linthra/features/player/now_playing_favorite_target.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/now_playing_actions.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -224,6 +225,8 @@ Future<void> _pumpActions(
         ),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: NowPlayingActions(track: displayTrack)),
       ),
     ),

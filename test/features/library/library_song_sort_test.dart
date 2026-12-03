@@ -19,6 +19,7 @@ import 'package:linthra/features/library/widgets/alphabet_track_list.dart';
 import 'package:linthra/features/library/widgets/song_sort_button.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
@@ -241,6 +242,8 @@ Future<FakePlaybackController> _pump(
         unavailableSourceIdsProvider.overrideWithValue(unavailableSources),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         // On a desktop a tap plays in place rather than pushing the player.
         theme: ThemeData(platform: platform),
         home: const LibraryScreen(),

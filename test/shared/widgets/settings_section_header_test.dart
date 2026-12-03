@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/settings_section_header.dart';
 
 void main() {
   group('SettingsSectionHeader', () {
     Future<void> pump(WidgetTester tester) => tester.pumpWidget(
           const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SettingsSectionHeader('Storage & offline'),
             ),

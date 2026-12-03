@@ -7,6 +7,7 @@ import 'package:linthra/data/repositories/audiobookshelf_session_store_provider.
 import 'package:linthra/data/repositories/in_memory_audiobookshelf_session_store.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_provider_card.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/audiobookshelf/fake_audiobookshelf_client.dart';
 
@@ -38,6 +39,8 @@ Future<void> _pump(
         ),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: AudiobookshelfProviderCard()),
       ),
     ),

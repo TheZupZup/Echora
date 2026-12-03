@@ -5204,4 +5204,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsLanguageSimplifiedChinese => 'Simplified Chinese';
+
+  @override
+  String get settingsPersonalization => 'Personalization';
+
+  @override
+  String get settingsUnlimited => 'Unlimited';
 }

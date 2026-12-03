@@ -16,6 +16,7 @@ import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/context_menu_region.dart';
 
 import '../player/fake_playback_controller.dart';
@@ -56,6 +57,8 @@ Future<void> _pumpLibrary(WidgetTester tester, {List<Track>? tracks}) async {
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
       ],
       child: MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         routerConfig: GoRouter(
           initialLocation: AppRoutes.library,
           routes: <RouteBase>[
@@ -279,6 +282,8 @@ void main() {
     }) async {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Center(
               child: ContextMenuRegion<String>(

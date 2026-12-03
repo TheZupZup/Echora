@@ -11,6 +11,7 @@ import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.d
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_section.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_providers.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../../core/sources/subsonic/fake_subsonic_client.dart';
@@ -88,6 +89,8 @@ Future<void> _pumpJellyfinConnected(WidgetTester tester) async {
         jellyfinClientProvider.overrideWithValue(FakeJellyfinClient()),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(child: JellyfinSettingsSection()),
         ),
@@ -108,6 +111,8 @@ Future<void> _pumpSubsonicForm(WidgetTester tester) async {
             .overrideWithValue(InMemorySubsonicSessionStore()),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(child: SubsonicSettingsSection()),
         ),
@@ -139,6 +144,8 @@ void main() {
           jellyfinClientProvider.overrideWithValue(FakeJellyfinClient()),
         ],
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SingleChildScrollView(child: JellyfinSettingsSection()),
           ),

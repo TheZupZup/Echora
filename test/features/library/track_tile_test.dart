@@ -6,6 +6,7 @@ import 'package:linthra/data/repositories/download_repository_provider.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
@@ -29,6 +30,8 @@ Future<void> _pump(
           musicLibraryRepositoryProvider.overrideWithValue(library),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: platform == null ? null : ThemeData(platform: platform),
         home: Scaffold(
           body: ListView(
@@ -381,6 +384,8 @@ Future<void> _pumpSelectable(
             .overrideWithValue(FakeRemoteTrackDownloader()),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: platform == null ? null : ThemeData(platform: platform),
         home: Scaffold(
           body: TrackTile(

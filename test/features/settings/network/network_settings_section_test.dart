@@ -5,6 +5,7 @@ import 'package:linthra/core/repositories/download_preferences.dart';
 import 'package:linthra/data/repositories/download_repository_provider.dart';
 import 'package:linthra/data/repositories/in_memory_download_preferences.dart';
 import 'package:linthra/features/settings/network/network_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../downloads/fake_download_repository.dart';
 
@@ -21,6 +22,8 @@ void main() {
             downloadRepositoryProvider.overrideWithValue(downloads),
           ],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: platform == null ? null : ThemeData(platform: platform),
             home: const Scaffold(body: NetworkSettingsSection()),
           ),

@@ -9,6 +9,7 @@ import 'package:linthra/core/services/playback_controller.dart';
 import 'package:linthra/features/player/lyrics_providers.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -47,7 +48,10 @@ Future<void> _pumpPlayer(
         playbackControllerProvider.overrideWithValue(controller),
         lyricsServiceProvider.overrideWithValue(lyrics),
       ],
-      child: const MaterialApp(home: PlayerScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PlayerScreen()),
     ),
   );
   await tester.pumpAndSettle();

@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/context_menu_region.dart';
 
 /// A menu is a route, so it outlives the surface that opened it (#386).
@@ -46,6 +47,8 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: _Host(key: key, onSelected: picked.add)),
       ),
     );
@@ -79,7 +82,10 @@ void main() {
     final List<String> picked = <String>[];
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: _Host(onSelected: picked.add))),
+      MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: _Host(onSelected: picked.add))),
     );
 
     final TestGesture gesture = await tester.startGesture(

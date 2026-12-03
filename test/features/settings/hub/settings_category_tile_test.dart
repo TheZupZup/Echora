@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/settings/hub/settings_category_tile.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
   group('SettingsCategoryTile', () {
     testWidgets('shows the icon, title, and subtitle', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SettingsCategoryTile(
               icon: Icons.hub_outlined,
@@ -29,6 +32,8 @@ void main() {
       int taps = 0;
       await tester.pumpWidget(
         MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: SettingsCategoryTile(
               icon: Icons.info_outline,

@@ -5,6 +5,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/player/widgets/wavy_seek_bar.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/wavy_progress_indicator.dart';
 
 /// The seek bar replaces a real [Slider], so it has to replace the keyboard
@@ -32,6 +33,8 @@ void main() {
     final List<double> seeks = <double>[];
     await tester.pumpWidget(
       MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Directionality(
           textDirection: textDirection,
           child: Scaffold(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/app_info.dart';
 import 'package:linthra/features/settings/about/whats_new_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 Future<void> _pump(WidgetTester tester) async {
   // A tall surface so the whole card lays out and every bullet is rendered.
@@ -10,7 +11,10 @@ Future<void> _pump(WidgetTester tester) async {
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
   await tester.pumpWidget(
-    const MaterialApp(home: Scaffold(body: WhatsNewSection())),
+    const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(body: WhatsNewSection())),
   );
   await tester.pumpAndSettle();
 }

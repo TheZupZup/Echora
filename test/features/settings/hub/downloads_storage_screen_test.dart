@@ -7,6 +7,7 @@ import 'package:linthra/core/services/connectivity_service.dart';
 import 'package:linthra/data/repositories/download_repository_provider.dart';
 import 'package:linthra/data/repositories/in_memory_download_preferences.dart';
 import 'package:linthra/features/settings/hub/downloads_storage_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../downloads/fake_download_repository.dart';
 import '../../library/fake_remote_track_downloader.dart';
@@ -46,7 +47,10 @@ void main() {
             const _UnmeteredConnectivity(),
           ),
         ],
-        child: MaterialApp.router(routerConfig: router),
+        child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router),
       ),
     );
     await tester.pumpAndSettle();

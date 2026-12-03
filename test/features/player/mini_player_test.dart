@@ -9,6 +9,7 @@ import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/player/mini_player.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -47,7 +48,10 @@ Future<void> _pump(WidgetTester tester, FakePlaybackController controller) {
       overrides: [
         playbackControllerProvider.overrideWithValue(controller),
       ],
-      child: MaterialApp.router(routerConfig: _router()),
+      child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: _router()),
     ),
   );
 }
@@ -113,6 +117,8 @@ void main() {
             playbackControllerProvider.overrideWithValue(controller),
           ],
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               bottomNavigationBar: MediaQuery(
                 data: MediaQueryData(

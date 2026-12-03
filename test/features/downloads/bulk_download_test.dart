@@ -24,6 +24,7 @@ import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
 import 'package:linthra/features/playlists/playlist_detail_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../library/fake_music_library_repository.dart';
 import '../library/fake_remote_track_downloader.dart';
@@ -103,7 +104,10 @@ Future<void> _pumpAlbum(
         remoteTrackDownloaderProvider
             .overrideWithValue(FakeRemoteTrackDownloader()),
       ],
-      child: MaterialApp.router(routerConfig: _router()),
+      child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: _router()),
     ),
   );
   await tester.pumpAndSettle();
@@ -138,6 +142,8 @@ Future<void> _pumpPlaylist(
             .overrideWithValue(FakeRemoteTrackDownloader()),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: PlaylistDetailScreen(playlistId: 'p1'),
       ),
     ),
@@ -357,7 +363,10 @@ void main() {
             remoteTrackDownloaderProvider
                 .overrideWithValue(FakeRemoteTrackDownloader()),
           ],
-          child: MaterialApp.router(routerConfig: router),
+          child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: router),
         ),
       );
       await tester.pumpAndSettle();
@@ -539,7 +548,10 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: const MaterialApp(home: DownloadsScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: DownloadsScreen()),
         ),
       );
       await tester.pump(_tick);

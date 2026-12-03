@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/cast_state.dart';
 import 'package:linthra/features/player/cast/cast_devices_sheet.dart';
 import 'package:linthra/features/player/cast/cast_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_cast_service.dart';
 
@@ -23,7 +24,10 @@ Future<void> _pumpSheet(WidgetTester tester, CastState state) async {
       overrides: <Override>[
         castServiceProvider.overrideWithValue(FakeCastService(initial: state)),
       ],
-      child: const MaterialApp(home: Scaffold(body: CastDevicesSheet())),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: CastDevicesSheet())),
     ),
   );
   // Not pumpAndSettle: the connecting/searching states spin forever.

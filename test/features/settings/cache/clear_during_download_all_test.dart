@@ -23,6 +23,7 @@ import 'package:linthra/data/repositories/download_repository_provider.dart';
 import 'package:linthra/data/repositories/in_memory_download_preferences.dart';
 import 'package:linthra/features/downloads/bulk_download_controller.dart';
 import 'package:linthra/features/settings/cache/cache_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 class _OnWifi implements ConnectivityService {
   @override
@@ -133,6 +134,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: CacheSettingsSection()),
           ),
         ),

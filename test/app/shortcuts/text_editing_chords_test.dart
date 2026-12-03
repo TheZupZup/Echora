@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/shortcuts/shortcut_binding.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// The typing guard, checked against the real thing rather than against a
 /// reading of it (#391).
@@ -91,7 +92,10 @@ void main() {
       addTearDown(controller.dispose);
 
       await tester.pumpWidget(
-        MaterialApp(home: Scaffold(body: TextField(controller: controller))),
+        MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(body: TextField(controller: controller))),
       );
       await tester.tap(find.byType(TextField));
       await tester.pumpAndSettle();

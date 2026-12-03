@@ -9,6 +9,7 @@ import 'package:linthra/core/sources/source_availability.dart';
 import 'package:linthra/features/downloads/download_providers.dart';
 import 'package:linthra/features/library/source_availability_providers.dart';
 import 'package:linthra/features/library/widgets/track_status_glyph.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// A row's status glyph is the only place a listener is told whether the music
 /// in front of them will still play when the server is away. These tests hold it
@@ -67,6 +68,8 @@ Future<ProviderContainer> _pump(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Center(
             child: TrackStatusGlyph(

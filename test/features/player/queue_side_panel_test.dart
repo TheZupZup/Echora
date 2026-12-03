@@ -9,6 +9,7 @@ import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/queue_sheet.dart';
 import 'package:linthra/features/player/widgets/queue_side_panel.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -43,6 +44,8 @@ Future<void> _pumpPanel(
         hostPlatformProvider.overrideWithValue(HostPlatform.linux),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(platform: TargetPlatform.linux),
         home: Builder(
           builder: (BuildContext context) => MediaQuery(

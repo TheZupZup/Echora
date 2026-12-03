@@ -10,6 +10,7 @@ import 'package:linthra/features/settings/playback/auto_skip_controller.dart';
 import 'package:linthra/features/settings/playback/normalize_volume_controller.dart';
 import 'package:linthra/features/settings/playback/playback_settings_section.dart';
 import 'package:linthra/features/settings/playback/show_audio_quality_controller.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// A probe for an engine that can report, so the setting is offered.
 class _ReadableEngine implements AudioQualityProbe {
@@ -54,6 +55,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: PlaybackSettingsSection()),
           ),
         ),

@@ -12,6 +12,7 @@ import 'package:linthra/features/settings/plex/plex_sync_controller.dart';
 import 'package:linthra/features/settings/plex/plex_sync_state.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_sync_controller.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_music_library_repository.dart';
 
@@ -81,7 +82,10 @@ Future<void> _pumpLibrary(
               : const <FolderBrowsableMusicSource>[],
         ),
       ],
-      child: const MaterialApp(home: LibraryScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LibraryScreen()),
     ),
   );
   // Let the (empty) catalog load resolve. Don't pumpAndSettle: a syncing state

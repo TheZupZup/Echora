@@ -13,6 +13,7 @@ import 'package:linthra/data/repositories/playlist_repository_provider.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/now_playing_actions.dart';
 import 'package:linthra/features/playlists/widgets/add_to_playlist_sheet.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../features/player/fake_playback_controller.dart';
 
@@ -64,6 +65,8 @@ void main() {
           ),
         ],
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(body: NowPlayingActions(track: _song)),
         ),
       ),
@@ -90,6 +93,8 @@ void main() {
       ProviderScope(
         overrides: <Override>[playlistStoreProvider.overrideWithValue(store)],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Builder(
               builder: (context) => TextButton(
@@ -123,6 +128,8 @@ void main() {
       ProviderScope(
         overrides: <Override>[playlistStoreProvider.overrideWithValue(store)],
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: Builder(
               builder: (context) => TextButton(

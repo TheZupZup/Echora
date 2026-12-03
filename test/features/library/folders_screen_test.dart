@@ -8,6 +8,7 @@ import 'package:linthra/core/services/folder_browsable_music_source.dart';
 import 'package:linthra/features/library/folder_browser_providers.dart';
 import 'package:linthra/features/library/folders_screen.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 
@@ -98,7 +99,10 @@ Future<void> _pump(
         folderBrowsableSourcesProvider.overrideWithValue(sources),
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
       ],
-      child: MaterialApp.router(routerConfig: router ?? _router()),
+      child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router ?? _router()),
     ),
   );
   await tester.pumpAndSettle();
@@ -382,7 +386,10 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: MaterialApp.router(routerConfig: _router()),
+          child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: _router()),
         ),
       );
       await tester.pumpAndSettle();

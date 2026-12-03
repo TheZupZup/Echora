@@ -11,6 +11,7 @@ import 'package:linthra/data/repositories/in_memory_keyboard_shortcut_preference
 import 'package:linthra/data/repositories/keyboard_shortcut_preferences_provider.dart';
 import 'package:linthra/features/help/keyboard_shortcuts_help.dart';
 import 'package:linthra/features/settings/desktop/keyboard_shortcuts_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// Remapping as a user does it (#391): open the row, press the keys, and be
 /// told plainly when the combination cannot be used.
@@ -59,6 +60,8 @@ Future<InMemoryKeyboardShortcutPreferences> _pumpCard(
         keyboardShortcutPreferencesProvider.overrideWithValue(store),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(
             child: KeyboardShortcutsSettingsSection(),
@@ -271,6 +274,8 @@ void main() {
             keyboardShortcutPreferencesProvider.overrideWithValue(store),
           ],
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SingleChildScrollView(
                 child: KeyboardShortcutsSettingsSection(),
@@ -309,6 +314,8 @@ void main() {
             keyboardShortcutPreferencesProvider.overrideWithValue(store),
           ],
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SingleChildScrollView(
                 child: KeyboardShortcutsSettingsSection(),
@@ -401,6 +408,8 @@ void main() {
             keyboardShortcutPreferencesProvider.overrideWithValue(store),
           ],
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SingleChildScrollView(
                 child: KeyboardShortcutsSettingsSection(),
@@ -452,6 +461,8 @@ void main() {
             keyboardShortcutPreferencesProvider.overrideWithValue(store),
           ],
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SingleChildScrollView(
                 child: KeyboardShortcutsSettingsSection(),

@@ -3,6 +3,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/onboarding/onboarding_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// Onboarding is the first thing a new user meets, and for a TalkBack user it
 /// was the first thing Linthra said twice (#90): each source card carried an
@@ -13,6 +14,8 @@ Future<void> _pumpChooser(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
           builder: (BuildContext context) => MediaQuery(
             data: MediaQuery.of(context).copyWith(disableAnimations: true),

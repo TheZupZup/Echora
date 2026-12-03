@@ -19,6 +19,7 @@ import 'package:linthra/data/repositories/music_library_repository_provider.dart
 import 'package:linthra/data/repositories/selected_music_folder_repository_provider.dart';
 import 'package:linthra/features/library/library_providers.dart';
 import 'package:linthra/features/settings/source/local_music_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../library/fake_audio_file_scanner.dart';
 import '../../library/fake_folder_picker_service.dart';
@@ -136,6 +137,8 @@ Future<void> _pump(
         ],
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         // The card ships inside the scrollable provider sheet, so scroll here
         // too: the Android variant is taller than the test surface once the
         // privacy panel and a scan hint are on screen.

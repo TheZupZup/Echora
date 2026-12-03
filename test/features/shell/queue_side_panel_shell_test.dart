@@ -8,6 +8,7 @@ import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/queue_side_panel.dart';
 import 'package:linthra/features/shell/home_shell.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/layout/pane_layout.dart';
 
 import '../player/fake_playback_controller.dart';
@@ -145,6 +146,8 @@ Future<FakePlaybackController> _pumpShell(
         playbackControllerProvider.overrideWithValue(controller),
       ],
       child: MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(platform: platform),
         routerConfig: _router(rootKey, branchKeys),
       ),

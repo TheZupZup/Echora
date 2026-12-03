@@ -7,6 +7,7 @@ import 'package:linthra/data/repositories/in_memory_playlist_store.dart';
 import 'package:linthra/data/repositories/playlist_repository_provider.dart';
 import 'package:linthra/features/playlists/playlist_drag.dart';
 import 'package:linthra/features/playlists/playlists_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 Track _local(String id) => Track(id: id, title: id, uri: 'file:///$id.mp3');
 
@@ -25,6 +26,8 @@ Future<void> _pump(
         playlistStoreProvider.overrideWithValue(store),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(platform: TargetPlatform.linux),
         home: Row(
           children: <Widget>[

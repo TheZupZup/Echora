@@ -7,6 +7,7 @@ import 'package:linthra/app/theme.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/features/library/widgets/album_grid.dart';
 import 'package:linthra/features/library/widgets/album_grid_card.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/hover_highlight.dart';
 
 /// Hover feedback (#385). A mouse user has to be able to tell what is
@@ -26,6 +27,8 @@ Future<void> _pumpGrid(WidgetTester tester) async {
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.dark(BrandPalettes.classic),
         home: Scaffold(
           body: AlbumGrid(albums: _albums, onOpen: (_) {}),

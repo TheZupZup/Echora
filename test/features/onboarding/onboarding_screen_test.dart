@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/onboarding/onboarding_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
   testWidgets('welcome moves into the music-source chooser', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           // Turn animations off so the tour settles in a single pump, but keep
           // the surrounding metrics: building MediaQueryData from scratch would
           // describe a zero-size screen, which is a viewport no device has.
@@ -47,6 +50,8 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Builder(
             builder: (BuildContext context) => MediaQuery(
               data: MediaQuery.of(context).copyWith(disableAnimations: true),

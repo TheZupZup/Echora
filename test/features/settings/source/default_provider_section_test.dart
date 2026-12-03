@@ -5,6 +5,7 @@ import 'package:linthra/data/repositories/default_provider_store_provider.dart';
 import 'package:linthra/data/repositories/in_memory_default_provider_store.dart';
 import 'package:linthra/features/library/source_preference_controller.dart';
 import 'package:linthra/features/settings/source/default_provider_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
   group('DefaultProviderSettingsSection', () {
@@ -25,6 +26,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: DefaultProviderSettingsSection()),
           ),
         ),

@@ -20,6 +20,7 @@ import 'package:linthra/features/player/player_screen.dart';
 import 'package:linthra/features/player/widgets/playback_error_notice.dart';
 import 'package:linthra/features/player/widgets/playback_failure_details_sheet.dart';
 import 'package:linthra/features/settings/diagnostics/linux_playback_diagnostics_collector.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -109,7 +110,10 @@ Future<void> _pumpPlayer(
         playbackFailureAppDiagnosticsProvider
             .overrideWithValue(() async => _appDiagnostics()),
       ],
-      child: const MaterialApp(home: PlayerScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PlayerScreen()),
     ),
   );
   await tester.pumpAndSettle();
@@ -280,7 +284,10 @@ void main() {
           playbackFailureAppDiagnosticsProvider.overrideWithValue(
               () async => throw StateError('collector failed')),
         ],
-        child: const MaterialApp(home: PlayerScreen()),
+        child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: PlayerScreen()),
       ),
     );
     await tester.pumpAndSettle();

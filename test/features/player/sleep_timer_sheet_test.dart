@@ -8,6 +8,7 @@ import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/sleep_timer_controller.dart';
 import 'package:linthra/features/player/widgets/now_playing_actions.dart';
 import 'package:linthra/features/player/widgets/sleep_timer_sheet.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../support/fake_audio_player.dart';
 
@@ -38,7 +39,10 @@ Future<void> _pumpSheet(WidgetTester tester) async {
           () => SleepTimerController(createPeriodic: _noopPeriodic),
         ),
       ],
-      child: const MaterialApp(home: Scaffold(body: SleepTimerSheet())),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: SleepTimerSheet())),
     ),
   );
   await tester.pumpAndSettle();
@@ -124,6 +128,8 @@ void main() {
             linuxAudioPlayerProvider.overrideWithValue(FakeAudioPlayer()),
           ],
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: NowPlayingActions(
                 track: Track(id: '1', title: 'Song One', uri: 'jellyfin:1'),

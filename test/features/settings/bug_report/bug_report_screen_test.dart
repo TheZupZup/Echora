@@ -11,6 +11,7 @@ import 'package:linthra/core/services/external_link_launcher.dart';
 import 'package:linthra/core/services/text_file_saver.dart';
 import 'package:linthra/features/settings/bug_report/bug_report_providers.dart';
 import 'package:linthra/features/settings/bug_report/bug_report_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// A fixed, secret-free snapshot the screen renders from. The Jellyfin host is
 /// deliberately a full authenticated URL to prove `describeServer` keeps all
@@ -89,7 +90,10 @@ Future<_FakeLinkLauncher> _pumpScreen(
         externalLinkLauncherProvider.overrideWithValue(launcher),
         if (saver != null) textFileSaverProvider.overrideWithValue(saver),
       ],
-      child: const MaterialApp(home: BugReportScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: BugReportScreen()),
     ),
   );
   // Resolve the (overridden) diagnostics future so the form replaces the
@@ -337,7 +341,10 @@ void main() {
             ),
             externalLinkLauncherProvider.overrideWithValue(_FakeLinkLauncher()),
           ],
-          child: MaterialApp.router(routerConfig: router),
+          child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: router),
         ),
       );
 

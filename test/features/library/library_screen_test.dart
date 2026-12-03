@@ -23,6 +23,7 @@ import 'package:linthra/features/library/library_providers.dart';
 import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/library/widgets/alphabet_track_list.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_audio_file_scanner.dart';
@@ -38,7 +39,10 @@ Future<void> _pumpScreen(
       overrides: [
         musicLibraryRepositoryProvider.overrideWithValue(repository),
       ],
-      child: const MaterialApp(home: LibraryScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LibraryScreen()),
     ),
   );
 }
@@ -142,7 +146,10 @@ void main() {
               const UnsupportedLocalFileStatReader(),
             ),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -185,7 +192,10 @@ void main() {
               const UnsupportedLocalFileStatReader(),
             ),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -247,7 +257,10 @@ void main() {
             ),
             playbackControllerProvider.overrideWithValue(playback),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -299,7 +312,10 @@ void main() {
             ),
             folderPickerServiceProvider.overrideWithValue(picker),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -349,7 +365,10 @@ void main() {
               ),
             ),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -387,7 +406,10 @@ void main() {
             directoryReadabilityProvider
                 .overrideWithValue(const _Unreadable(LocalRootFault.missing)),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -436,7 +458,10 @@ void main() {
             localMetadataReaderProvider
                 .overrideWithValue(const UnsupportedLocalMetadataReader()),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -486,7 +511,10 @@ void main() {
             localMetadataReaderProvider
                 .overrideWithValue(const UnsupportedLocalMetadataReader()),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -527,7 +555,10 @@ void main() {
             directoryReadabilityProvider
                 .overrideWithValue(const _Unreadable(LocalRootFault.missing)),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -567,7 +598,10 @@ void main() {
               const _Unreadable(LocalRootFault.permissionDenied),
             ),
           ],
-          child: const MaterialApp(home: LibraryScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: LibraryScreen()),
         ),
       );
       await tester.pumpAndSettle();

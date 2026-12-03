@@ -17,6 +17,7 @@ import 'package:linthra/features/settings/desktop/close_behavior_controller.dart
 import 'package:linthra/features/settings/desktop/desktop_window_providers.dart';
 import 'package:linthra/features/settings/desktop/desktop_window_section.dart';
 import 'package:linthra/features/settings/hub/music_and_playback_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../player/fake_playback_controller.dart';
 
@@ -84,7 +85,10 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: MaterialApp(home: Scaffold(body: child)),
+          child: MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: Scaffold(body: child)),
         ),
       );
       await tester.pumpAndSettle();

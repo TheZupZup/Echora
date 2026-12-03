@@ -13,6 +13,7 @@ import 'package:linthra/data/repositories/playlist_repository_provider.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/playlists/playlist_detail_screen.dart';
 import 'package:linthra/features/playlists/widgets/add_to_playlist_sheet.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../library/fake_music_library_repository.dart';
 import '../player/fake_playback_controller.dart';
@@ -60,6 +61,8 @@ void main() {
         ProviderScope(
           overrides: <Override>[playlistStoreProvider.overrideWithValue(store)],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Builder(
               builder: (BuildContext context) => Scaffold(
                 body: TextButton(
@@ -194,7 +197,10 @@ void main() {
                 .overrideWithValue(FakeMusicLibraryRepository(tracks: _tracks)),
             playbackControllerProvider.overrideWithValue(controller),
           ],
-          child: MaterialApp.router(routerConfig: router),
+          child: MaterialApp.router(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              routerConfig: router),
         ),
       );
       await tester.pumpAndSettle();

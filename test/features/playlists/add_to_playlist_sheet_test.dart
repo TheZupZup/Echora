@@ -6,6 +6,7 @@ import 'package:linthra/core/models/track.dart';
 import 'package:linthra/data/repositories/in_memory_playlist_store.dart';
 import 'package:linthra/data/repositories/playlist_repository_provider.dart';
 import 'package:linthra/features/playlists/widgets/add_to_playlist_sheet.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// Pumps a host with a button that opens the "Add to playlist" sheet for
 /// [tracks], backed by a local-only repository seeded from [store].
@@ -20,6 +21,8 @@ Future<void> _pump(
         playlistStoreProvider.overrideWithValue(store),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Builder(
             builder: (context) => TextButton(

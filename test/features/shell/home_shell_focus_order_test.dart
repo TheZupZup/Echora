@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/shell/home_shell.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 
@@ -129,7 +130,10 @@ void main() {
           playbackControllerProvider
               .overrideWithValue(FakePlaybackController()),
         ],
-        child: MaterialApp.router(routerConfig: _router(rootKey, branchKeys)),
+        child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: _router(rootKey, branchKeys)),
       ),
     );
     await tester.pumpAndSettle();
@@ -173,7 +177,10 @@ void main() {
           playbackControllerProvider
               .overrideWithValue(FakePlaybackController()),
         ],
-        child: MaterialApp.router(routerConfig: _router(rootKey, branchKeys)),
+        child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: _router(rootKey, branchKeys)),
       ),
     );
     await tester.pumpAndSettle();
@@ -205,7 +212,10 @@ void main() {
           playbackControllerProvider
               .overrideWithValue(FakePlaybackController()),
         ],
-        child: MaterialApp.router(routerConfig: _router(rootKey, branchKeys)),
+        child: MaterialApp.router(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: _router(rootKey, branchKeys)),
       ),
     );
     await tester.pumpAndSettle();
@@ -241,6 +251,8 @@ void main() {
               .overrideWithValue(FakePlaybackController()),
         ],
         child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           theme: ThemeData(platform: TargetPlatform.linux),
           routerConfig: _router(rootKey, branchKeys),
         ),

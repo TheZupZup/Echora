@@ -12,6 +12,7 @@ import 'package:linthra/features/player/cast/cast_providers.dart';
 import 'package:linthra/features/player/lyrics_providers.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'cast/fake_cast_service.dart';
 import 'fake_playback_controller.dart';
@@ -80,7 +81,10 @@ void main() {
               _FakeLyricsService(<String, Lyrics?>{'a': lyrics}),
             ),
           ],
-          child: const MaterialApp(home: PlayerScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: PlayerScreen()),
         ),
       );
       await tester.pumpAndSettle();
@@ -197,7 +201,10 @@ void main() {
               _FakeLyricsService(<String, Lyrics?>{'a': _synced}),
             ),
           ],
-          child: const MaterialApp(home: PlayerScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: PlayerScreen()),
         ),
       );
       await tester.pumpAndSettle();

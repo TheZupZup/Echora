@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/layout/pane_layout.dart';
 
 /// Tab walks one pane of a two-pane layout whole before the other (#460).
@@ -62,6 +63,8 @@ void main() {
   testWidgets('SplitPanes: the fixed pane first, whole, then the other',
       (WidgetTester tester) async {
     await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: SplitPanes(
           fixed: Column(children: _rows('side', 2)),
@@ -83,6 +86,8 @@ void main() {
   testWidgets('SplitPanes: and the other way round when it comes second',
       (WidgetTester tester) async {
     await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: SplitPanes(
           fixed: Column(children: _rows('detail', 2)),
@@ -108,6 +113,8 @@ void main() {
     tester.view.physicalSize = const Size(1400, 900);
     addTearDown(tester.view.reset);
     await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: ListDetailPanes(
           listBuilder: (BuildContext context, bool paneVisible) =>

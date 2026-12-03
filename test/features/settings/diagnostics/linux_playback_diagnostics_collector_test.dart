@@ -17,6 +17,7 @@ import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/settings/diagnostics/linux_playback_diagnostics_collector.dart';
 import 'package:linthra/features/settings/diagnostics/linux_playback_diagnostics_section.dart';
 import 'package:linthra/features/settings/playback/audio_output_controller.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../player/fake_playback_controller.dart';
 
@@ -307,6 +308,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SingleChildScrollView(
                 child: LinuxPlaybackDiagnosticsSection(),
@@ -331,6 +334,8 @@ void main() {
         UncontrolledProviderScope(
           container: _containerFor(),
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: MediaQuery(
               data: MediaQueryData(textScaler: TextScaler.linear(2)),
               child: Scaffold(
@@ -378,6 +383,8 @@ void main() {
         UncontrolledProviderScope(
           container: _containerFor(),
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: SingleChildScrollView(
                 child: LinuxPlaybackDiagnosticsSection(),

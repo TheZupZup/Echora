@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/library/widgets/alphabet_track_list.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/focus/focus_ring.dart';
 
 List<Track> _alphabetTracks() {
@@ -27,6 +28,8 @@ Future<void> _pump(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: Center(
             child: SizedBox(

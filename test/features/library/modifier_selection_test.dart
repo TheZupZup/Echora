@@ -8,6 +8,7 @@ import 'package:linthra/data/repositories/music_library_repository_provider.dart
 import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
@@ -40,7 +41,10 @@ Future<void> _pump(WidgetTester tester) async {
             .overrideWithValue(FakeRemoteTrackDownloader()),
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
       ],
-      child: const MaterialApp(home: LibraryScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LibraryScreen()),
     ),
   );
   await tester.pumpAndSettle();

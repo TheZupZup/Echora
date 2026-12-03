@@ -83,5 +83,13 @@
   "settingsLanguageSimplifiedChinese": "简体中文",
   "@settingsLanguageSimplifiedChinese": {
     "description": "[settings] Language option: Simplified Chinese (endonym, kept as-is)"
+  },
+  "settingsPersonalization": "个性化",
+  "@settingsPersonalization": {
+    "description": "[settings] Settings hub section name"
+  },
+  "settingsUnlimited": "不限量",
+  "@settingsUnlimited": {
+    "description": "[settings] Mobile-data profile label, desktop wording"
   }
 }

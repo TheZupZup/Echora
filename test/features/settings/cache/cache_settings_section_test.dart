@@ -11,6 +11,7 @@ import 'package:linthra/core/services/remote_track_downloader.dart';
 import 'package:linthra/data/repositories/download_repository_provider.dart';
 import 'package:linthra/features/downloads/download_providers.dart';
 import 'package:linthra/features/settings/cache/cache_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../library/fake_remote_track_downloader.dart';
 
@@ -34,6 +35,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: CacheSettingsSection()),
           ),
         ),
@@ -207,6 +210,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: CacheSettingsSection()),
           ),
         ),

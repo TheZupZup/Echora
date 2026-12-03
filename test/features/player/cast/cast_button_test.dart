@@ -5,6 +5,7 @@ import 'package:linthra/core/models/cast_state.dart';
 import 'package:linthra/core/services/cast/cast_containment.dart';
 import 'package:linthra/features/player/cast/cast_button.dart';
 import 'package:linthra/features/player/cast/cast_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_cast_service.dart';
 
@@ -13,6 +14,8 @@ Future<void> _pump(WidgetTester tester, FakeCastService service) {
     ProviderScope(
       overrides: [castServiceProvider.overrideWithValue(service)],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: Center(child: CastButton())),
       ),
     ),

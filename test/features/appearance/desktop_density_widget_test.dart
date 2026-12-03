@@ -14,6 +14,7 @@ import 'package:linthra/features/appearance/desktop_density_card.dart';
 import 'package:linthra/features/appearance/desktop_density_controller.dart';
 import 'package:linthra/features/library/widgets/artist_grid.dart';
 import 'package:linthra/features/library/widgets/artist_tile.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// Desktop density (#395): the Compact/Comfortable preference selects one of
 /// Material's own [VisualDensity] values, so every widget that already reads
@@ -54,6 +55,8 @@ class _DensityHost extends ConsumerWidget {
         ? ref.watch(desktopDensityControllerProvider).visualDensity
         : null;
     return MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.dark(BrandPalettes.classic, density: density),
       home: Scaffold(body: child),
     );

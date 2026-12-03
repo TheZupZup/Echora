@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/settings/source/provider_summary_cards.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 /// A music-source card is a single choice — "manage this source" — described by
 /// the block of text inside it. It should therefore arrive as one announcement
@@ -18,6 +19,8 @@ Future<void> _pumpCard(
 }) async {
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: ProviderSummaryCard(
           icon: Icons.cloud_outlined,

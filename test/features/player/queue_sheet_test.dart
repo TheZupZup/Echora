@@ -10,6 +10,7 @@ import 'package:linthra/data/repositories/in_memory_playlist_store.dart';
 import 'package:linthra/data/repositories/playlist_repository_provider.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/queue_sheet.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -32,6 +33,8 @@ Future<void> _open(
         if (store != null) playlistStoreProvider.overrideWithValue(store),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: platform == null ? null : ThemeData(platform: platform),
         builder: (BuildContext context, Widget? child) =>
             Directionality(textDirection: textDirection, child: child!),

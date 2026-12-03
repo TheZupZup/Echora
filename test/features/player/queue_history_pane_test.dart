@@ -9,6 +9,7 @@ import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/features/player/playback_history_providers.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/queue_sheet.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -48,6 +49,8 @@ Future<ProviderContainer> _pumpPane(
     UncontrolledProviderScope(
       container: container,
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: QueueSheet(embedded: true)),
       ),
     ),

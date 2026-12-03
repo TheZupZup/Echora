@@ -14,6 +14,7 @@ import 'package:linthra/features/settings/subsonic/subsonic_settings_controller.
 import 'package:linthra/features/settings/subsonic/subsonic_settings_state.dart';
 import 'package:linthra/features/shell/home_shell.dart';
 import 'package:linthra/features/shell/sidebar_source_status.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 
@@ -170,6 +171,8 @@ Future<GoRouter> _pumpShell(
         ],
       ],
       child: MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(platform: platform),
         routerConfig: router,
         builder: (BuildContext context, Widget? child) => MediaQuery(

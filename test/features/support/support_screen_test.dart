@@ -12,6 +12,7 @@ import 'package:linthra/features/support/github_sponsor_config.dart';
 import 'package:linthra/features/support/support_action.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
 import 'package:linthra/features/support/support_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 class _FakeLinkLauncher implements ExternalLinkLauncher {
   _FakeLinkLauncher({this.result = true});
@@ -72,7 +73,10 @@ Future<_FakeLinkLauncher> _pump(
         ...extraOverrides,
         supportActionsProvider.overrideWithValue(actions),
       ],
-      child: const MaterialApp(home: SupportScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: SupportScreen()),
     ),
   );
   await tester.pumpAndSettle();

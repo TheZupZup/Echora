@@ -5,6 +5,7 @@ import 'package:linthra/data/repositories/music_library_repository_provider.dart
 import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_music_library_repository.dart';
 
@@ -29,7 +30,10 @@ Future<void> _pumpLibrary(
         jellyfinSyncControllerProvider
             .overrideWith(() => _FixedSyncController(syncState)),
       ],
-      child: const MaterialApp(home: LibraryScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LibraryScreen()),
     ),
   );
   // Let the (empty) catalog load resolve. Don't pumpAndSettle: the syncing

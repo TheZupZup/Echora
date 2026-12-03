@@ -6,6 +6,7 @@ import 'package:linthra/data/repositories/download_repository_provider.dart';
 import 'package:linthra/data/repositories/in_memory_download_preferences.dart';
 import 'package:linthra/features/downloads/download_providers.dart';
 import 'package:linthra/features/settings/precache/precache_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
   group('PrecacheSettingsSection', () {
@@ -23,6 +24,8 @@ void main() {
         UncontrolledProviderScope(
           container: container,
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(body: PrecacheSettingsSection()),
           ),
         ),

@@ -8,6 +8,7 @@ import 'package:linthra/core/models/playback_state.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -31,6 +32,8 @@ Future<void> _openNowPlaying(
         playbackControllerProvider.overrideWithValue(controller),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: platform == null ? null : ThemeData(platform: platform),
         home: Builder(
           builder: (BuildContext context) => Scaffold(

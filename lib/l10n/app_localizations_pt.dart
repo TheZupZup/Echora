@@ -5204,6 +5204,12 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsLanguageSimplifiedChinese => 'Simplified Chinese';
+
+  @override
+  String get settingsPersonalization => 'Personalization';
+
+  @override
+  String get settingsUnlimited => 'Unlimited';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

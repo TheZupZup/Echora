@@ -18,6 +18,7 @@ import 'package:linthra/data/repositories/selected_music_folder_repository_provi
 import 'package:linthra/features/library/folder_browser_providers.dart';
 import 'package:linthra/features/library/folders_screen.dart';
 import 'package:linthra/features/library/library_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/loading_indicator.dart';
 
 import 'fake_audio_file_scanner.dart';
@@ -104,7 +105,10 @@ Future<void> _pump(
         localFileStatReaderProvider
             .overrideWithValue(const UnsupportedLocalFileStatReader()),
       ],
-      child: const MaterialApp(home: FoldersScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: FoldersScreen()),
     ),
   );
   await tester.pumpAndSettle();
@@ -445,7 +449,10 @@ void main() {
             audioFileScannerProvider.overrideWithValue(FakeAudioFileScanner()),
             hostPlatformProvider.overrideWithValue(HostPlatform.linux),
           ],
-          child: const MaterialApp(home: FoldersScreen()),
+          child: const MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: FoldersScreen()),
         ),
       );
       await tester.pump();

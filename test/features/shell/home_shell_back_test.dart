@@ -16,6 +16,7 @@ import 'package:linthra/features/library/folders_screen.dart';
 import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/shell/home_shell.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../library/fake_music_library_repository.dart';
 import '../library/fake_remote_track_downloader.dart';
@@ -98,7 +99,10 @@ Future<List<String>> _pumpShell(WidgetTester tester) async {
             .overrideWithValue(FakeRemoteTrackDownloader()),
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
       ],
-      child: MaterialApp.router(routerConfig: router),
+      child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router),
     ),
   );
   await tester.pumpAndSettle();
@@ -312,7 +316,10 @@ Future<(GoRouter, GlobalKey<NavigatorState>)> _pumpTabs(
             .overrideWithValue(<FolderBrowsableMusicSource>[_FolderSource()]),
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
       ],
-      child: MaterialApp.router(routerConfig: router),
+      child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router),
     ),
   );
   await tester.pumpAndSettle();

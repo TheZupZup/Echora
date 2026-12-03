@@ -6,6 +6,7 @@ import 'package:linthra/app/text_file_saver_provider.dart';
 import 'package:linthra/core/services/text_file_saver.dart';
 import 'package:linthra/features/settings/diagnostics/diagnostics_collector.dart';
 import 'package:linthra/features/settings/diagnostics/diagnostics_settings_section.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 const String _fakeReport = 'Linthra diagnostics\n'
     'App version: 0.1.0-test\n'
@@ -41,6 +42,8 @@ Future<void> _pumpSection(WidgetTester tester, {TextFileSaver? saver}) async {
         if (saver != null) textFileSaverProvider.overrideWithValue(saver),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: DiagnosticsSettingsSection()),
       ),
     ),

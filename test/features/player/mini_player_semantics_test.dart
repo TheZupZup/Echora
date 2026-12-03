@@ -7,6 +7,7 @@ import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/player/cast/cast_providers.dart';
 import 'package:linthra/features/player/mini_player.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'cast/fake_cast_service.dart';
 import 'fake_playback_controller.dart';
@@ -40,6 +41,8 @@ Future<void> _pump(
         castServiceProvider.overrideWithValue(castService),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SizedBox.expand(),
           bottomNavigationBar: MiniPlayer(),

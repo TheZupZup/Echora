@@ -6,6 +6,7 @@ import 'package:linthra/features/library/song_sort.dart';
 import 'package:linthra/features/library/widgets/alphabet_track_list.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 
@@ -73,6 +74,8 @@ Future<FakePlaybackController> _pump(
         playbackControllerProvider.overrideWithValue(controller),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         // On a desktop a tap plays in place, with no player route to push.
         theme: ThemeData(platform: TargetPlatform.linux),
         home: Scaffold(

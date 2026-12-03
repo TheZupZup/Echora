@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/scroll/app_scroll_behavior.dart';
 import 'package:linthra/shared/scroll/horizontal_wheel_scroll.dart';
 
@@ -84,6 +85,8 @@ class _HarnessState extends State<_Harness> {
 Future<_HarnessState> _pump(WidgetTester tester) async {
   await tester.pumpWidget(
     const MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       scrollBehavior: AppScrollBehavior(),
       home: _Harness(),
     ),
@@ -297,6 +300,8 @@ Future<_SiblingHarnessState> _pumpSiblings(
 }) async {
   await tester.pumpWidget(
     MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       scrollBehavior: const AppScrollBehavior(),
       home: _SiblingHarness(chips: chips),
     ),

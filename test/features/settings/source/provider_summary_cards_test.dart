@@ -14,6 +14,7 @@ import 'package:linthra/data/repositories/selected_music_folder_repository_provi
 import 'package:linthra/features/library/library_providers.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.dart';
 import 'package:linthra/features/settings/source/provider_summary_cards.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../jellyfin/fake_jellyfin_authenticator.dart';
@@ -63,6 +64,8 @@ Future<void> _pumpJellyfin(
         jellyfinClientProvider.overrideWithValue(FakeJellyfinClient()),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(child: JellyfinProviderCard()),
         ),
@@ -93,6 +96,8 @@ Future<void> _pumpLocal(
           ),
       ],
       child: const MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: SingleChildScrollView(child: LocalMusicProviderCard()),
         ),

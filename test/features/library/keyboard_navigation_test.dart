@@ -17,6 +17,7 @@ import 'package:linthra/features/library/widgets/album_grid_card.dart';
 import 'package:linthra/features/library/widgets/artist_grid.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/focus/focus_ring.dart';
 
 import '../player/fake_playback_controller.dart';
@@ -97,6 +98,8 @@ Future<FakePlaybackController> _pumpLibrary(
         playbackControllerProvider.overrideWithValue(controller),
       ],
       child: MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.dark(BrandPalettes.classic),
         routerConfig: _router(),
       ),
@@ -117,6 +120,8 @@ Future<void> _pumpAlbums(
   await tester.pumpWidget(
     ProviderScope(
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: AppTheme.dark(BrandPalettes.classic),
         home: Scaffold(
           body: AlbumGrid(albums: _albums, onOpen: onOpen ?? (_) {}),
@@ -311,6 +316,8 @@ void main() {
       await tester.pumpWidget(
         ProviderScope(
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             theme: AppTheme.dark(BrandPalettes.classic),
             home: Scaffold(
               body: ArtistGrid(artists: _artists, onOpen: (_) {}),

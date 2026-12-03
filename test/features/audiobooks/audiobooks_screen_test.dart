@@ -9,6 +9,7 @@ import 'package:linthra/data/repositories/in_memory_audiobookshelf_session_store
 import 'package:linthra/features/audiobooks/audiobooks_library_controller.dart';
 import 'package:linthra/features/audiobooks/audiobooks_screen.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/audiobookshelf/fake_audiobookshelf_client.dart';
 
@@ -63,7 +64,10 @@ Future<void> _pump(
           InMemoryAudiobookshelfSessionStore(initialSession: savedSession),
         ),
       ],
-      child: const MaterialApp(home: AudiobooksScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: AudiobooksScreen()),
     ),
   );
   await tester.pumpAndSettle();

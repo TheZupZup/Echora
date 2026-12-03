@@ -6,6 +6,7 @@ import 'package:linthra/core/models/playback_state.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/playback_controls.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -24,6 +25,8 @@ Future<void> _pump(WidgetTester tester, PlaybackState state) async {
             .overrideWithValue(FakePlaybackController(initial: state)),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(body: PlaybackControls(state: state)),
       ),
     ),

@@ -16,6 +16,7 @@ import 'package:linthra/features/library/source_preference_controller.dart';
 import 'package:linthra/features/library/widgets/collection_menu.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
@@ -168,6 +169,8 @@ Future<FakePlaybackController> _pump(
         unavailableSourceIdsProvider.overrideWithValue(unavailableSourceIds),
       ],
       child: MaterialApp.router(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: platform == null ? null : ThemeData(platform: platform),
         routerConfig: _router(initialLocation),
       ),
@@ -455,6 +458,8 @@ void main() {
             playbackControllerProvider.overrideWithValue(controller),
           ],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: Consumer(
                 builder: (BuildContext context, WidgetRef ref, _) => Column(

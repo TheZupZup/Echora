@@ -12,6 +12,7 @@ import 'package:linthra/features/favorites/favorites_screen.dart';
 import 'package:linthra/features/library/library_controller.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/loading_indicator.dart';
 
 import '../library/fake_music_library_repository.dart';
@@ -51,7 +52,10 @@ Future<void> _pump(
         if (playback != null)
           playbackControllerProvider.overrideWithValue(playback),
       ],
-      child: MaterialApp.router(routerConfig: _router()),
+      child: MaterialApp.router(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: _router()),
     ),
   );
   await tester.pumpAndSettle();

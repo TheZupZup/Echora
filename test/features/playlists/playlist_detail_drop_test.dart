@@ -9,6 +9,7 @@ import 'package:linthra/data/repositories/playlist_repository_provider.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/playlists/playlist_detail_screen.dart';
 import 'package:linthra/features/playlists/playlist_drag.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../library/fake_music_library_repository.dart';
 import '../player/fake_playback_controller.dart';
@@ -34,6 +35,8 @@ Future<void> _pump(
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(platform: TargetPlatform.linux),
         home: Row(
           children: <Widget>[

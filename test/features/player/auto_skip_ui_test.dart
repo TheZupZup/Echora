@@ -15,6 +15,7 @@ import 'package:linthra/features/player/player_screen.dart';
 import 'package:linthra/features/player/widgets/auto_skip_intro_panel.dart';
 import 'package:linthra/features/player/widgets/auto_skip_notice.dart';
 import 'package:linthra/features/player/widgets/playback_error_notice.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
@@ -84,7 +85,10 @@ Future<InMemoryPlaybackPreferences> _pumpPlayer(
         playbackControllerProvider.overrideWithValue(controller),
         playbackPreferencesProvider.overrideWithValue(preferences),
       ],
-      child: const MaterialApp(home: PlayerScreen()),
+      child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: PlayerScreen()),
     ),
   );
   if (settle) {
@@ -310,6 +314,8 @@ void main() {
               textScaler: TextScaler.linear(2),
             ),
             child: MaterialApp(
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
               home: Scaffold(
                 body: SingleChildScrollView(
                   child: AutoSkipIntroPanel(failure: _unreachable),
@@ -351,6 +357,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             builder: (BuildContext context, Widget? child) => MediaQuery(
               data: MediaQuery.of(context)
                   .copyWith(textScaler: const TextScaler.linear(2)),
@@ -424,6 +432,8 @@ void main() {
             ),
           ],
           child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: AutoSkipNotice(
                 autoSkip: _countingDown(now.add(const Duration(seconds: 4)))
@@ -524,6 +534,8 @@ void main() {
             ),
           ],
           child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: Align(
                 alignment: Alignment.bottomCenter,

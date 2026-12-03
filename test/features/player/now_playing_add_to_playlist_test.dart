@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/widgets/now_playing_actions.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../support/fake_audio_player.dart';
 
@@ -15,6 +16,8 @@ void main() {
           linuxAudioPlayerProvider.overrideWithValue(FakeAudioPlayer()),
         ],
         child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: Scaffold(
             body: NowPlayingActions(
               track: Track(id: '1', title: 'Song One', uri: 'jellyfin:1'),

@@ -6,6 +6,7 @@ import 'package:linthra/data/repositories/music_library_repository_provider.dart
 import 'package:linthra/features/library/library_screen.dart';
 import 'package:linthra/features/library/widgets/alphabet_track_list.dart';
 import 'package:linthra/features/library/widgets/library_search_field.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_music_library_repository.dart';
 
@@ -29,6 +30,8 @@ Future<void> _pump(WidgetTester tester, {TargetPlatform? platform}) async {
         ),
       ],
       child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: platform == null ? null : ThemeData(platform: platform),
         home: const LibraryScreen(),
       ),
