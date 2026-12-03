@@ -5282,6 +5282,112 @@ class AppLocalizationsPt extends AppLocalizations {
   String helpOrAliases(Object aliases) {
     return 'or $aliases';
   }
+
+  @override
+  String get sharedYesterday => 'yesterday';
+
+  @override
+  String sharedDaysAgo(Object count) {
+    return '$count days ago';
+  }
+
+  @override
+  String get sharedSyncing => 'Syncing…';
+
+  @override
+  String get sharedSynced => 'Synced';
+
+  @override
+  String sharedSyncedWhen(Object when) {
+    return 'Synced $when';
+  }
+
+  @override
+  String sharedReorderTooltip(Object modifier) {
+    return 'Reorder (drag, or $modifier + ↑ / ↓)';
+  }
+
+  @override
+  String get appCmd => 'Cmd';
+
+  @override
+  String get sharedPcm => 'PCM';
+
+  @override
+  String get sharedFlac => 'FLAC';
+
+  @override
+  String get sharedAlac => 'ALAC';
+
+  @override
+  String get sharedMp3 => 'MP3';
+
+  @override
+  String get sharedMp2 => 'MP2';
+
+  @override
+  String get sharedAac => 'AAC';
+
+  @override
+  String get sharedOpus => 'Opus';
+
+  @override
+  String get sharedVorbis => 'Vorbis';
+
+  @override
+  String get sharedApe => 'APE';
+
+  @override
+  String get sharedWavpack => 'WavPack';
+
+  @override
+  String get sharedTta => 'TTA';
+
+  @override
+  String get sharedWma => 'WMA';
+
+  @override
+  String get sharedAc3 => 'AC-3';
+
+  @override
+  String get sharedEac3 => 'E-AC-3';
+
+  @override
+  String get sharedDts => 'DTS';
+
+  @override
+  String get sharedTruehd => 'TrueHD';
+
+  @override
+  String get sharedLossless => 'Lossless';
+
+  @override
+  String get sharedLosslessSemantic => 'lossless';
+
+  @override
+  String sharedSampleRateKhz(Object khz) {
+    return '$khz kHz';
+  }
+
+  @override
+  String sharedSampleRateKilohertz(Object khz) {
+    return '$khz kilohertz';
+  }
+
+  @override
+  String sharedBitDepthBits(Object bitDepth) {
+    return '$bitDepth-bit';
+  }
+
+  @override
+  String sharedBitrateKbps(Object kbps) {
+    return '$kbps kbps';
+  }
+
+  @override
+  String sharedBitrateKilobits(Object kbps) {
+    return '$kbps kilobits per second';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

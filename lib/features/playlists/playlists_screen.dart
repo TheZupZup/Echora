@@ -8,6 +8,7 @@ import '../../core/models/playlist.dart';
 import '../../core/models/track.dart';
 import '../../core/repositories/playlist_repository.dart';
 import '../../data/repositories/playlist_repository_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/layout/desktop_presentation.dart';
 import '../../shared/widgets/confirm_dialog.dart';
@@ -140,6 +141,7 @@ class _PlaylistsScreenState extends ConsumerState<PlaylistsScreen> {
     if (edit == null || !context.mounted) return;
     await saveOrReport(
       ScaffoldMessenger.maybeOf(context),
+      AppLocalizations.of(context)!,
       () => ref.read(playlistRepositoryProvider).createPlaylist(
             edit.name,
             description: edit.description,
@@ -208,6 +210,7 @@ class _PlaylistTile extends ConsumerWidget {
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final PlaylistAddPlan? plan = await saveOrReport(
       messenger,
+      AppLocalizations.of(context)!,
       () => addTracksToPlaylist(
         repository: ref.read(playlistRepositoryProvider),
         playlist: playlist,
@@ -278,6 +281,7 @@ class _PlaylistTile extends ConsumerWidget {
   }
 
   Future<void> _rename(BuildContext context, WidgetRef ref) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     // Read before the dialog, not after it. The list can rebuild this row
     // while the dialog is up (the phone turned sideways to type, a shorter
     // window, a refresh that dropped a playlist), and reading through its ref
@@ -293,6 +297,7 @@ class _PlaylistTile extends ConsumerWidget {
     if (edit == null) return;
     await saveOrReport(
       messenger,
+      l10n,
       () => repository.renamePlaylist(
         playlist.id,
         edit.name,
@@ -302,6 +307,7 @@ class _PlaylistTile extends ConsumerWidget {
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     // Read before the dialog, for the same reason as in [_rename].
     final PlaylistRepository repository = ref.read(playlistRepositoryProvider);
     final ScaffoldMessengerState? messenger =
@@ -315,7 +321,8 @@ class _PlaylistTile extends ConsumerWidget {
       confirmLabel: 'Delete',
     );
     if (!confirmed) return;
-    await saveOrReport(messenger, () => repository.deletePlaylist(playlist.id));
+    await saveOrReport(
+        messenger, l10n, () => repository.deletePlaylist(playlist.id));
   }
 }
 

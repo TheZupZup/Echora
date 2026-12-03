@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/models/playback_state.dart';
 import '../../../core/models/track.dart';
 import '../../../data/repositories/favorites_repository_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/unsaved_change_notice.dart';
 import '../../playlists/widgets/add_to_playlist_sheet.dart';
 import '../favorites_providers.dart';
@@ -100,6 +101,7 @@ class NowPlayingActions extends ConsumerWidget {
           iconSize: 22,
           onPressed: () => saveOrReport(
             ScaffoldMessenger.maybeOf(context),
+            AppLocalizations.of(context)!,
             () => ref
                 .read(favoritesRepositoryProvider)
                 .setFavorite(favoriteTarget, !isFavorite),

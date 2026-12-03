@@ -5810,19 +5810,19 @@ abstract class AppLocalizations {
   /// **'Audio quality: {join}'**
   String sharedAudioQualityPartsJoin(Object join);
 
-  /// [shared] PCM float
+  /// [shared] Audio codec display name (product name, keep as-is)
   ///
   /// In en, this message translates to:
   /// **'PCM float'**
   String get sharedPcmFloat;
 
-  /// [shared] WMA Pro
+  /// [shared] Audio codec display name (product name, keep as-is)
   ///
   /// In en, this message translates to:
   /// **'WMA Pro'**
   String get sharedWmaPro;
 
-  /// [shared] WMA Lossless
+  /// [shared] Audio codec display name (product name, keep as-is)
   ///
   /// In en, this message translates to:
   /// **'WMA Lossless'**
@@ -8452,6 +8452,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'or {aliases}'**
   String helpOrAliases(Object aliases);
+
+  /// [shared] Relative time: one day ago
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get sharedYesterday;
+
+  /// [shared] Relative time: N days ago (2-6)
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days ago'**
+  String sharedDaysAgo(Object count);
+
+  /// [sync] Sync status headline while syncing
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get sharedSyncing;
+
+  /// [sync] Sync status headline when the time is unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get sharedSynced;
+
+  /// [sync] Sync status headline with relative time
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {when}'**
+  String sharedSyncedWhen(Object when);
+
+  /// [shared] Reorder handle tooltip; {modifier} is the platform modifier key name
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder (drag, or {modifier} + ↑ / ↓)'**
+  String sharedReorderTooltip(Object modifier);
+
+  /// [app] Keyboard key name (macOS command key), kept in Latin script
+  ///
+  /// In en, this message translates to:
+  /// **'Cmd'**
+  String get appCmd;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'PCM'**
+  String get sharedPcm;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'FLAC'**
+  String get sharedFlac;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'ALAC'**
+  String get sharedAlac;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'MP3'**
+  String get sharedMp3;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'MP2'**
+  String get sharedMp2;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'AAC'**
+  String get sharedAac;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'Opus'**
+  String get sharedOpus;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'Vorbis'**
+  String get sharedVorbis;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'APE'**
+  String get sharedApe;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'WavPack'**
+  String get sharedWavpack;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'TTA'**
+  String get sharedTta;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'WMA'**
+  String get sharedWma;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'AC-3'**
+  String get sharedAc3;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'E-AC-3'**
+  String get sharedEac3;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'DTS'**
+  String get sharedDts;
+
+  /// [shared] Audio codec display name (product name, keep as-is)
+  ///
+  /// In en, this message translates to:
+  /// **'TrueHD'**
+  String get sharedTruehd;
+
+  /// [shared] Audio quality tier badge
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless'**
+  String get sharedLossless;
+
+  /// [shared] Audio quality tier, spoken form
+  ///
+  /// In en, this message translates to:
+  /// **'lossless'**
+  String get sharedLosslessSemantic;
+
+  /// [shared] Audio sample rate, compact
+  ///
+  /// In en, this message translates to:
+  /// **'{khz} kHz'**
+  String sharedSampleRateKhz(Object khz);
+
+  /// [shared] Audio sample rate, spoken form
+  ///
+  /// In en, this message translates to:
+  /// **'{khz} kilohertz'**
+  String sharedSampleRateKilohertz(Object khz);
+
+  /// [shared] Audio bit depth
+  ///
+  /// In en, this message translates to:
+  /// **'{bitDepth}-bit'**
+  String sharedBitDepthBits(Object bitDepth);
+
+  /// [shared] Audio bitrate, compact
+  ///
+  /// In en, this message translates to:
+  /// **'{kbps} kbps'**
+  String sharedBitrateKbps(Object kbps);
+
+  /// [shared] Audio bitrate, spoken form
+  ///
+  /// In en, this message translates to:
+  /// **'{kbps} kilobits per second'**
+  String sharedBitrateKilobits(Object kbps);
 }
 
 class _AppLocalizationsDelegate

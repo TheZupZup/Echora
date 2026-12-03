@@ -1398,3 +1398,33 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `appKeyWithId` | Key {keyId} | app: shortcut_binding.dart | translated |
 | `settingsRecorded` | Recorded {label} | settings: keyboard_shortcuts_section.dart |  |
 | `helpOrAliases` | or {aliases} | help: keyboard_shortcuts_help.dart |  |
+| `sharedYesterday` | yesterday | shared: sync_status_view.dart | translated |
+| `sharedDaysAgo` | {count} days ago | shared: sync_status_view.dart | translated |
+| `sharedSyncing` | Syncing… | shared: sync_status_view.dart | translated |
+| `sharedSynced` | Synced | shared: sync_status_view.dart | translated |
+| `sharedSyncedWhen` | Synced {when} | shared: sync_status_view.dart | translated |
+| `sharedReorderTooltip` | Reorder (drag, or {modifier} + ↑ / ↓) | shared: reorder_handle.dart |  |
+| `appCmd` | Cmd | app: reorder_handle.dart |  |
+| `sharedPcm` | PCM | shared: audio_quality_label.dart |  |
+| `sharedFlac` | FLAC | shared: audio_quality_label.dart |  |
+| `sharedAlac` | ALAC | shared: audio_quality_label.dart |  |
+| `sharedMp3` | MP3 | shared: audio_quality_label.dart |  |
+| `sharedMp2` | MP2 | shared: audio_quality_label.dart |  |
+| `sharedAac` | AAC | shared: audio_quality_label.dart |  |
+| `sharedOpus` | Opus | shared: audio_quality_label.dart |  |
+| `sharedVorbis` | Vorbis | shared: audio_quality_label.dart |  |
+| `sharedApe` | APE | shared: audio_quality_label.dart |  |
+| `sharedWavpack` | WavPack | shared: audio_quality_label.dart |  |
+| `sharedTta` | TTA | shared: audio_quality_label.dart |  |
+| `sharedWma` | WMA | shared: audio_quality_label.dart |  |
+| `sharedAc3` | AC-3 | shared: audio_quality_label.dart |  |
+| `sharedEac3` | E-AC-3 | shared: audio_quality_label.dart |  |
+| `sharedDts` | DTS | shared: audio_quality_label.dart |  |
+| `sharedTruehd` | TrueHD | shared: audio_quality_label.dart |  |
+| `sharedLossless` | Lossless | shared: audio_quality_label.dart | translated |
+| `sharedLosslessSemantic` | lossless | shared: audio_quality_label.dart | translated |
+| `sharedSampleRateKhz` | {khz} kHz | shared: audio_quality_label.dart |  |
+| `sharedSampleRateKilohertz` | {khz} kilohertz | shared: audio_quality_label.dart | translated |
+| `sharedBitDepthBits` | {bitDepth}-bit | shared: audio_quality_label.dart | translated |
+| `sharedBitrateKbps` | {kbps} kbps | shared: audio_quality_label.dart |  |
+| `sharedBitrateKilobits` | {kbps} kilobits per second | shared: audio_quality_label.dart | translated |

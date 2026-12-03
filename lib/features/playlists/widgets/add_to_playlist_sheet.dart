@@ -5,6 +5,7 @@ import '../../../app/dimens.dart';
 import '../../../core/models/playlist.dart';
 import '../../../core/models/track.dart';
 import '../../../data/repositories/playlist_repository_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/unsaved_change_notice.dart';
 import '../playlist_add.dart';
@@ -135,6 +136,7 @@ class _AddToPlaylistSheet extends ConsumerWidget {
     if (!_closeSheet(context)) return;
     final PlaylistAddPlan? plan = await saveOrReport(
       messenger,
+      AppLocalizations.of(context)!,
       () => addTracksToPlaylist(
         repository: repository,
         playlist: playlist,
@@ -146,6 +148,7 @@ class _AddToPlaylistSheet extends ConsumerWidget {
   }
 
   Future<void> _createAndAdd(BuildContext context, WidgetRef ref) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final List<PlaylistSyncTarget> targets =
         ref.read(playlistSyncTargetsProvider);
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
@@ -158,6 +161,7 @@ class _AddToPlaylistSheet extends ConsumerWidget {
     if (!_closeSheet(context)) return;
     final Playlist? created = await saveOrReport(
       messenger,
+      l10n,
       () => repository.createPlaylist(
         edit.name,
         description: edit.description,
@@ -168,7 +172,7 @@ class _AddToPlaylistSheet extends ConsumerWidget {
     // A freshly created playlist is empty, so every addable track is genuinely
     // added; the skipped remainder (if any) was filtered as a different source.
     final PlaylistAddPlan? plan = await saveOrReport(
-      messenger,
+      messenger, l10n,
       () => addTracksToPlaylist(
         repository: repository,
         playlist: created,

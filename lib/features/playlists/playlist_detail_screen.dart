@@ -13,6 +13,7 @@ import '../../core/services/bulk_track_actions.dart';
 import '../../data/repositories/download_repository_provider.dart';
 import '../../data/repositories/favorites_repository_provider.dart';
 import '../../data/repositories/playlist_repository_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/loading_indicator.dart';
@@ -179,6 +180,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final PlaylistAddPlan? plan = await saveOrReport(
       messenger,
+      AppLocalizations.of(context)!,
       () => addTracksToPlaylist(
         repository: ref.read(playlistRepositoryProvider),
         playlist: playlist,
@@ -527,6 +529,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
         final bool isFavorite = ref.read(isFavoriteProvider(track.uri));
         await saveOrReport(
           ScaffoldMessenger.maybeOf(context),
+          AppLocalizations.of(context)!,
           () => ref
               .read(favoritesRepositoryProvider)
               .setFavorite(track, !isFavorite),
@@ -551,6 +554,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     if (edit == null || !mounted) return;
     await saveOrReport(
       ScaffoldMessenger.maybeOf(context),
+      AppLocalizations.of(context)!,
       () => ref.read(playlistRepositoryProvider).renamePlaylist(
             playlist.id,
             edit.name,
@@ -618,7 +622,8 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
         ref.listenManual<Playlist?>(playlistByIdProvider(id), (_, now) {
       if (now == null && !gone.isCompleted) gone.complete(true);
     });
-    unawaited(saveOrReport<bool>(messenger, () async {
+    unawaited(
+        saveOrReport<bool>(messenger, AppLocalizations.of(context)!, () async {
       await repository.deletePlaylist(id);
       return true;
     }).then(
@@ -642,6 +647,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     final _RemovalTrail removals = _removals..note(playlist.trackIds);
     final List<int>? positions = await saveOrReport(
       messenger,
+      AppLocalizations.of(context)!,
       () => repository.removeTrack(playlist.id, track.uri),
     );
     if (positions == null) return;
@@ -652,9 +658,11 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
           label: 'Undo',
           // Back where it was, not at the end.
           onPressed: () async {
+            final AppLocalizations l10n = AppLocalizations.of(context)!;
             final Playlist? now = await repository.getPlaylistById(playlist.id);
             await saveOrReport(
               messenger,
+              l10n,
               () => repository.restoreTrack(
                 playlist.id,
                 track.uri,
@@ -671,6 +679,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
   }
 
   Future<void> _removeFromPlaylist(List<Track> selected) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final repository = ref.read(playlistRepositoryProvider);
     final bool confirmed = await showConfirmDialog(
@@ -686,7 +695,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     for (int i = 0; i < selected.length; i++) {
       final int left = selected.length - i;
       final List<int>? removed = await saveOrReport(
-        messenger,
+        messenger, l10n,
         () => repository.removeTrack(widget.playlistId, selected[i].uri),
         // The ones removed before it are gone from the list already.
         what: i == 0
@@ -845,7 +854,8 @@ class _ReorderableTrackListState extends ConsumerState<_ReorderableTrackList> {
     final int move = ++_moves;
     final ScaffoldMessengerState? messenger =
         ScaffoldMessenger.maybeOf(context);
-    final bool? saved = await saveOrReport(messenger, () async {
+    final bool? saved =
+        await saveOrReport(messenger, AppLocalizations.of(context)!, () async {
       await ref.read(playlistRepositoryProvider).reorderTracks(
             widget.playlistId,
             oldIndex,

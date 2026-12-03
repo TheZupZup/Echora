@@ -4600,15 +4600,15 @@
   },
   "sharedPcmFloat": "PCM float",
   "@sharedPcmFloat": {
-    "description": "[shared] PCM float"
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
   },
   "sharedWmaPro": "WMA Pro",
   "@sharedWmaPro": {
-    "description": "[shared] WMA Pro"
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
   },
   "sharedWmaLossless": "WMA Lossless",
   "@sharedWmaLossless": {
-    "description": "[shared] WMA Lossless"
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
   },
   "sharedListBesideDetailPane": "list beside detail pane",
   "@sharedListBesideDetailPane": {
@@ -6941,6 +6941,166 @@
     "placeholders": {
       "aliases": {
         "description": "Comma-separated alias chords"
+      }
+    }
+  },
+  "sharedYesterday": "yesterday",
+  "@sharedYesterday": {
+    "description": "[shared] Relative time: one day ago"
+  },
+  "sharedDaysAgo": "{count} days ago",
+  "@sharedDaysAgo": {
+    "description": "[shared] Relative time: N days ago (2-6)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "sharedSyncing": "Syncing…",
+  "@sharedSyncing": {
+    "description": "[sync] Sync status headline while syncing"
+  },
+  "sharedSynced": "Synced",
+  "@sharedSynced": {
+    "description": "[sync] Sync status headline when the time is unknown"
+  },
+  "sharedSyncedWhen": "Synced {when}",
+  "@sharedSyncedWhen": {
+    "description": "[sync] Sync status headline with relative time",
+    "placeholders": {
+      "when": {
+        "description": "when"
+      }
+    }
+  },
+  "sharedReorderTooltip": "Reorder (drag, or {modifier} + ↑ / ↓)",
+  "@sharedReorderTooltip": {
+    "description": "[shared] Reorder handle tooltip; {modifier} is the platform modifier key name",
+    "placeholders": {
+      "modifier": {
+        "description": "modifier"
+      }
+    }
+  },
+  "appCmd": "Cmd",
+  "@appCmd": {
+    "description": "[app] Keyboard key name (macOS command key), kept in Latin script"
+  },
+  "sharedPcm": "PCM",
+  "@sharedPcm": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedFlac": "FLAC",
+  "@sharedFlac": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedAlac": "ALAC",
+  "@sharedAlac": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedMp3": "MP3",
+  "@sharedMp3": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedMp2": "MP2",
+  "@sharedMp2": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedAac": "AAC",
+  "@sharedAac": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedOpus": "Opus",
+  "@sharedOpus": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedVorbis": "Vorbis",
+  "@sharedVorbis": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedApe": "APE",
+  "@sharedApe": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedWavpack": "WavPack",
+  "@sharedWavpack": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedTta": "TTA",
+  "@sharedTta": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedWma": "WMA",
+  "@sharedWma": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedAc3": "AC-3",
+  "@sharedAc3": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedEac3": "E-AC-3",
+  "@sharedEac3": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedDts": "DTS",
+  "@sharedDts": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedTruehd": "TrueHD",
+  "@sharedTruehd": {
+    "description": "[shared] Audio codec display name (product name, keep as-is)"
+  },
+  "sharedLossless": "Lossless",
+  "@sharedLossless": {
+    "description": "[shared] Audio quality tier badge"
+  },
+  "sharedLosslessSemantic": "lossless",
+  "@sharedLosslessSemantic": {
+    "description": "[shared] Audio quality tier, spoken form"
+  },
+  "sharedSampleRateKhz": "{khz} kHz",
+  "@sharedSampleRateKhz": {
+    "description": "[shared] Audio sample rate, compact",
+    "placeholders": {
+      "khz": {
+        "description": "khz"
+      }
+    }
+  },
+  "sharedSampleRateKilohertz": "{khz} kilohertz",
+  "@sharedSampleRateKilohertz": {
+    "description": "[shared] Audio sample rate, spoken form",
+    "placeholders": {
+      "khz": {
+        "description": "khz"
+      }
+    }
+  },
+  "sharedBitDepthBits": "{bitDepth}-bit",
+  "@sharedBitDepthBits": {
+    "description": "[shared] Audio bit depth",
+    "placeholders": {
+      "bitDepth": {
+        "description": "bitDepth"
+      }
+    }
+  },
+  "sharedBitrateKbps": "{kbps} kbps",
+  "@sharedBitrateKbps": {
+    "description": "[shared] Audio bitrate, compact",
+    "placeholders": {
+      "kbps": {
+        "description": "kbps"
+      }
+    }
+  },
+  "sharedBitrateKilobits": "{kbps} kilobits per second",
+  "@sharedBitrateKilobits": {
+    "description": "[shared] Audio bitrate, spoken form",
+    "placeholders": {
+      "kbps": {
+        "description": "kbps"
       }
     }
   }

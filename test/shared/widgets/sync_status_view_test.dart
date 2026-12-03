@@ -3,74 +3,76 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/widgets/sync_status_view.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 void main() {
   group('syncTimeAgo', () {
     final DateTime now = DateTime(2026, 6, 15, 12);
 
     test('reads "just now" under three-quarters of a minute', () {
-      expect(syncTimeAgo(now, now: now), 'just now');
+      expect(syncTimeAgo(now, now: now, _l10n), 'just now');
       expect(
-        syncTimeAgo(now.subtract(const Duration(seconds: 44)), now: now),
+        syncTimeAgo(now.subtract(const Duration(seconds: 44)), now: now, _l10n),
         'just now',
       );
     });
 
     test('rounds the first minute up to "1 minute ago"', () {
       expect(
-        syncTimeAgo(now.subtract(const Duration(seconds: 45)), now: now),
+        syncTimeAgo(now.subtract(const Duration(seconds: 45)), now: now, _l10n),
         '1 minute ago',
       );
       expect(
-        syncTimeAgo(now.subtract(const Duration(seconds: 90)), now: now),
+        syncTimeAgo(now.subtract(const Duration(seconds: 90)), now: now, _l10n),
         '1 minute ago',
       );
     });
 
     test('pluralises minutes and hours', () {
       expect(
-        syncTimeAgo(now.subtract(const Duration(minutes: 2)), now: now),
+        syncTimeAgo(now.subtract(const Duration(minutes: 2)), now: now, _l10n),
         '2 minutes ago',
       );
       expect(
-        syncTimeAgo(now.subtract(const Duration(minutes: 59)), now: now),
+        syncTimeAgo(now.subtract(const Duration(minutes: 59)), now: now, _l10n),
         '59 minutes ago',
       );
       expect(
-        syncTimeAgo(now.subtract(const Duration(hours: 1)), now: now),
+        syncTimeAgo(now.subtract(const Duration(hours: 1)), now: now, _l10n),
         '1 hour ago',
       );
       expect(
-        syncTimeAgo(now.subtract(const Duration(hours: 5)), now: now),
+        syncTimeAgo(now.subtract(const Duration(hours: 5)), now: now, _l10n),
         '5 hours ago',
       );
     });
 
     test('says "yesterday" for a day, then counts days/weeks/months/years', () {
       expect(
-        syncTimeAgo(now.subtract(const Duration(hours: 24)), now: now),
+        syncTimeAgo(now.subtract(const Duration(hours: 24)), now: now, _l10n),
         'yesterday',
       );
       expect(
-        syncTimeAgo(now.subtract(const Duration(days: 3)), now: now),
+        syncTimeAgo(now.subtract(const Duration(days: 3)), now: now, _l10n),
         '3 days ago',
       );
       expect(
-        syncTimeAgo(now.subtract(const Duration(days: 14)), now: now),
+        syncTimeAgo(now.subtract(const Duration(days: 14)), now: now, _l10n),
         '2 weeks ago',
       );
       expect(
-        syncTimeAgo(now.subtract(const Duration(days: 60)), now: now),
+        syncTimeAgo(now.subtract(const Duration(days: 60)), now: now, _l10n),
         '2 months ago',
       );
       expect(
-        syncTimeAgo(now.subtract(const Duration(days: 400)), now: now),
+        syncTimeAgo(now.subtract(const Duration(days: 400)), now: now, _l10n),
         '1 year ago',
       );
     });
 
     test('clamps a future timestamp to "just now"', () {
       expect(
-        syncTimeAgo(now.add(const Duration(minutes: 5)), now: now),
+        syncTimeAgo(now.add(const Duration(minutes: 5)), now: now, _l10n),
         'just now',
       );
     });

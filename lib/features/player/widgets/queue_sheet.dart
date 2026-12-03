@@ -11,6 +11,7 @@ import '../../../core/models/track.dart';
 import '../../../core/repositories/playlist_repository.dart';
 import '../../../data/repositories/host_platform_provider.dart';
 import '../../../data/repositories/playlist_repository_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/focus/list_keyboard_navigation.dart';
 import '../../../shared/layout/desktop_presentation.dart';
 import '../../../shared/widgets/now_playing_indicator.dart';
@@ -386,6 +387,7 @@ class QueueSheet extends ConsumerWidget {
     BuildContext context,
     WidgetRef ref,
   ) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     // Both captured before the dialog: embedded in the player's queue pane,
     // this sheet is unmounted the moment the window narrows past the pane's
     // minimum, and a resize while the name prompt is up would otherwise leave
@@ -418,6 +420,7 @@ class QueueSheet extends ConsumerWidget {
 
     final Playlist? created = await saveOrReport(
       messenger,
+      l10n,
       () => repository.createPlaylist(
         edit.name,
         description: edit.description,
@@ -426,7 +429,7 @@ class QueueSheet extends ConsumerWidget {
     );
     if (created == null) return;
     final bool? saved = await saveOrReport(
-      messenger,
+      messenger, l10n,
       () async {
         await repository.addTracks(
           created.id,

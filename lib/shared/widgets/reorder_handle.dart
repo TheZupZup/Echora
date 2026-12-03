@@ -3,6 +3,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/dimens.dart';
+import '../../l10n/app_localizations.dart';
 import '../focus/focus_ring.dart';
 
 /// The modifier the move chord is spelled with on [platform].
@@ -11,8 +12,11 @@ import '../focus/focus_ring.dart';
 /// nothing — but the hint has to name the one that actually works here. On
 /// macOS Ctrl+Arrow belongs to Mission Control and never reaches the app, so a
 /// hint saying Ctrl there would point people at a chord the OS eats.
-String reorderModifierLabel(TargetPlatform platform) =>
-    platform == TargetPlatform.macOS ? 'Cmd' : 'Ctrl';
+String reorderModifierLabel(
+  TargetPlatform platform,
+  AppLocalizations l10n,
+) =>
+    platform == TargetPlatform.macOS ? l10n.appCmd : l10n.appCtrl;
 
 /// The row being dragged: lifted off the list on a shadow so it reads as picked
 /// up rather than merely highlighted. Desktop pointers have no haptics and no
@@ -124,10 +128,13 @@ class ReorderHandle extends StatelessWidget {
         child: Semantics(
           customSemanticsActions: <CustomSemanticsAction, VoidCallback>{
             if (canMoveUp)
-              const CustomSemanticsAction(label: 'Move up'): () => onMoveBy(-1),
+              CustomSemanticsAction(
+                      label: AppLocalizations.of(context)!.sharedMove):
+                  () => onMoveBy(-1),
             if (canMoveDown)
-              const CustomSemanticsAction(label: 'Move down'): () =>
-                  onMoveBy(1),
+              CustomSemanticsAction(
+                      label: AppLocalizations.of(context)!.sharedMoveDown):
+                  () => onMoveBy(1),
           },
           child: Padding(
             padding: const EdgeInsets.only(left: AppSpacing.xs),
@@ -143,8 +150,11 @@ class ReorderHandle extends StatelessWidget {
                   child: ReorderableDragStartListener(
                     index: index,
                     child: Tooltip(
-                      message: 'Reorder (drag, or '
-                          '${reorderModifierLabel(theme.platform)} + ↑ / ↓)',
+                      message:
+                          AppLocalizations.of(context)!.sharedReorderTooltip(
+                        reorderModifierLabel(
+                            theme.platform, AppLocalizations.of(context)!),
+                      ),
                       // Hover only. The default long-press trigger puts a
                       // long-press recognizer in the arena next to the drag
                       // listener, and on a handle the press *is* the drag: the
@@ -152,11 +162,12 @@ class ReorderHandle extends StatelessWidget {
                       // desktop trigger anyway, and the handle is still named
                       // for screen readers either way.
                       triggerMode: TooltipTriggerMode.manual,
-                      child: const Padding(
-                        padding: EdgeInsets.all(AppSpacing.xs),
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.xs),
                         child: Icon(
                           Icons.drag_handle,
-                          semanticLabel: 'Reorder',
+                          semanticLabel:
+                              AppLocalizations.of(context)!.sharedReorder,
                         ),
                       ),
                     ),

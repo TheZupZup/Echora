@@ -13,6 +13,7 @@ import '../../core/models/track.dart';
 import '../../core/services/playback_source_label.dart';
 import '../../data/repositories/favorites_repository_provider.dart';
 import '../../data/repositories/host_platform_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/widgets/unsaved_change_notice.dart';
 import '../../shared/widgets/wavy_progress_indicator.dart';
 import 'cast/cast_providers.dart';
@@ -513,6 +514,7 @@ class _FavoriteButton extends ConsumerWidget {
     return IconButton(
       onPressed: () => saveOrReport(
         ScaffoldMessenger.maybeOf(context),
+        AppLocalizations.of(context)!,
         () => ref
             .read(favoritesRepositoryProvider)
             .setFavorite(track, !isFavorite),

@@ -108,5 +108,70 @@
         "description": "The key code shown for an unlisted key"
       }
     }
+  },
+  "sharedYesterday": "昨天",
+  "@sharedYesterday": {
+    "description": "[shared] Relative time: one day ago"
+  },
+  "sharedDaysAgo": "{count} 天前",
+  "@sharedDaysAgo": {
+    "description": "[shared] Relative time: N days ago (2-6)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "sharedSyncing": "同步中…",
+  "@sharedSyncing": {
+    "description": "[sync] Sync status headline while syncing"
+  },
+  "sharedSynced": "已同步",
+  "@sharedSynced": {
+    "description": "[sync] Sync status headline when the time is unknown"
+  },
+  "sharedSyncedWhen": "已同步 {when}",
+  "@sharedSyncedWhen": {
+    "description": "[sync] Sync status headline with relative time",
+    "placeholders": {
+      "when": {
+        "description": "when"
+      }
+    }
+  },
+  "sharedLossless": "无损",
+  "@sharedLossless": {
+    "description": "[shared] Audio quality tier badge"
+  },
+  "sharedLosslessSemantic": "无损",
+  "@sharedLosslessSemantic": {
+    "description": "[shared] Audio quality tier, spoken form"
+  },
+  "sharedSampleRateKilohertz": "{khz} 千赫兹",
+  "@sharedSampleRateKilohertz": {
+    "description": "[shared] Audio sample rate, spoken form",
+    "placeholders": {
+      "khz": {
+        "description": "khz"
+      }
+    }
+  },
+  "sharedBitDepthBits": "{bitDepth} 位",
+  "@sharedBitDepthBits": {
+    "description": "[shared] Audio bit depth",
+    "placeholders": {
+      "bitDepth": {
+        "description": "bitDepth"
+      }
+    }
+  },
+  "sharedBitrateKilobits": "{kbps} 千比特每秒",
+  "@sharedBitrateKilobits": {
+    "description": "[shared] Audio bitrate, spoken form",
+    "placeholders": {
+      "kbps": {
+        "description": "kbps"
+      }
+    }
   }
 }

@@ -5278,4 +5278,110 @@ class AppLocalizationsZh extends AppLocalizations {
   String helpOrAliases(Object aliases) {
     return 'or $aliases';
   }
+
+  @override
+  String get sharedYesterday => '昨天';
+
+  @override
+  String sharedDaysAgo(Object count) {
+    return '$count 天前';
+  }
+
+  @override
+  String get sharedSyncing => '同步中…';
+
+  @override
+  String get sharedSynced => '已同步';
+
+  @override
+  String sharedSyncedWhen(Object when) {
+    return '已同步 $when';
+  }
+
+  @override
+  String sharedReorderTooltip(Object modifier) {
+    return 'Reorder (drag, or $modifier + ↑ / ↓)';
+  }
+
+  @override
+  String get appCmd => 'Cmd';
+
+  @override
+  String get sharedPcm => 'PCM';
+
+  @override
+  String get sharedFlac => 'FLAC';
+
+  @override
+  String get sharedAlac => 'ALAC';
+
+  @override
+  String get sharedMp3 => 'MP3';
+
+  @override
+  String get sharedMp2 => 'MP2';
+
+  @override
+  String get sharedAac => 'AAC';
+
+  @override
+  String get sharedOpus => 'Opus';
+
+  @override
+  String get sharedVorbis => 'Vorbis';
+
+  @override
+  String get sharedApe => 'APE';
+
+  @override
+  String get sharedWavpack => 'WavPack';
+
+  @override
+  String get sharedTta => 'TTA';
+
+  @override
+  String get sharedWma => 'WMA';
+
+  @override
+  String get sharedAc3 => 'AC-3';
+
+  @override
+  String get sharedEac3 => 'E-AC-3';
+
+  @override
+  String get sharedDts => 'DTS';
+
+  @override
+  String get sharedTruehd => 'TrueHD';
+
+  @override
+  String get sharedLossless => '无损';
+
+  @override
+  String get sharedLosslessSemantic => '无损';
+
+  @override
+  String sharedSampleRateKhz(Object khz) {
+    return '$khz kHz';
+  }
+
+  @override
+  String sharedSampleRateKilohertz(Object khz) {
+    return '$khz 千赫兹';
+  }
+
+  @override
+  String sharedBitDepthBits(Object bitDepth) {
+    return '$bitDepth 位';
+  }
+
+  @override
+  String sharedBitrateKbps(Object kbps) {
+    return '$kbps kbps';
+  }
+
+  @override
+  String sharedBitrateKilobits(Object kbps) {
+    return '$kbps 千比特每秒';
+  }
 }

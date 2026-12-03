@@ -14,6 +14,7 @@ import '../../../core/repositories/download_repository.dart';
 import '../../../core/repositories/download_store.dart';
 import '../../../data/repositories/download_repository_provider.dart';
 import '../../../data/repositories/favorites_repository_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../shared/focus/focus_ring.dart';
 import '../../../shared/layout/desktop_presentation.dart';
 import '../../../shared/widgets/context_menu_region.dart';
@@ -515,6 +516,7 @@ Future<void> _runTrackAction(
       final bool isFavorite = ref.read(isFavoriteProvider(track.uri));
       await saveOrReport(
         ScaffoldMessenger.maybeOf(context),
+        AppLocalizations.of(context)!,
         () => ref
             .read(favoritesRepositoryProvider)
             .setFavorite(track, !isFavorite),
