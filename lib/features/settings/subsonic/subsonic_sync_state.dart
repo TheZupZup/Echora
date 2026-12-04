@@ -136,7 +136,7 @@ class SubsonicSyncState {
         );
       case SubsonicSyncStatus.error:
         return l10n.settingsFailedSaved(
-            unexpectedErrorKind, savedTrackCount, retry);
+            errorKind ?? unexpectedErrorKind, savedTrackCount, retry);
     }
   }
 }
