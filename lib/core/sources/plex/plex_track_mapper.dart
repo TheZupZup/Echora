@@ -59,6 +59,11 @@ abstract final class PlexTrackMapper {
   static const String artworkScheme = 'plex-thumb';
 
   /// Display fallback for the rare track whose Plex `title` is missing/blank.
+  ///
+  /// Stays English by the model-fallback exception: threading AppLocalizations
+  /// here means threading it through the shared MusicProvider fetch interface
+  /// that every source implements — the UI-layer catalog key `coreUntitled`
+  /// exists for surfaces that render titles directly.
   static const String _untitledTrack = 'Untitled';
 
   /// Maps a **track** (Plex type 10) listing/metadata item into the canonical

@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../../l10n/app_localizations.dart';
+
 /// Red Book frames per second: a CD-DA sector is 1/75 of a second, exactly.
 ///
 /// Every duration on an audio CD is a whole number of these, which is why
@@ -20,8 +22,8 @@ const String fallbackAudioCdTitle = 'Audio CD';
 
 /// The title Linthra shows for a track whose CD-Text does not name it:
 /// `Track 01`, `Track 02`, … — two digits, so a track list sorts and aligns.
-String fallbackAudioCdTrackTitle(int trackNumber) =>
-    'Track ${trackNumber.toString().padLeft(2, '0')}';
+String fallbackAudioCdTrackTitle(int trackNumber, AppLocalizations l10n) =>
+    l10n.coreCdTrackTitle(trackNumber.toString().padLeft(2, '0'));
 
 /// [frames] as a [Duration], rounded to the nearest microsecond.
 ///
@@ -88,7 +90,8 @@ class AudioCdTrack {
   Duration get duration => framesToDuration(frameCount);
 
   /// What to show for this track: its CD-Text title, or `Track 07`.
-  String get displayTitle => title ?? fallbackAudioCdTrackTitle(number);
+  String displayTitle(AppLocalizations l10n) =>
+      title ?? fallbackAudioCdTrackTitle(number, l10n);
 
   @override
   bool operator ==(Object other) =>

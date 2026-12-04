@@ -1,5 +1,9 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/audio_cd.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   group('framesToDuration', () {
@@ -56,17 +60,17 @@ void main() {
     test('falls back to a two-digit track title when CD-Text is absent', () {
       expect(
         const AudioCdTrack(number: 1, startFrame: 150, frameCount: 100)
-            .displayTitle,
+            .displayTitle(_l10n),
         'Track 01',
       );
       expect(
         const AudioCdTrack(number: 9, startFrame: 150, frameCount: 100)
-            .displayTitle,
+            .displayTitle(_l10n),
         'Track 09',
       );
       expect(
         const AudioCdTrack(number: 12, startFrame: 150, frameCount: 100)
-            .displayTitle,
+            .displayTitle(_l10n),
         'Track 12',
       );
     });
@@ -79,7 +83,7 @@ void main() {
         title: 'Svefn-g-englar',
         artist: 'Sigur Rós',
       );
-      expect(track.displayTitle, 'Svefn-g-englar');
+      expect(track.displayTitle(_l10n), 'Svefn-g-englar');
       expect(track.artist, 'Sigur Rós');
     });
 
