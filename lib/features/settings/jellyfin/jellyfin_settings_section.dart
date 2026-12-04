@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/sources/jellyfin/jellyfin_server_capabilities.dart';
 import '../../../core/sources/source_availability.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/remote_library_refresher.dart';
 import 'jellyfin_availability_controller.dart';
 import 'jellyfin_settings_controller.dart';
@@ -109,8 +110,9 @@ class _JellyfinSettingsSectionState
     await Clipboard.setData(ClipboardData(text: report));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Jellyfin diagnostics copied (no password or token).'),
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!
+            .settingsJellyfinDiagnosticsCopiedPasswordToken),
       ),
     );
   }
@@ -122,17 +124,13 @@ class _JellyfinSettingsSectionState
   /// tracks quietly leaving the library would look like data loss. It says
   /// plainly that nothing was deleted and that the music comes back on its own,
   /// so nobody reaches for "sign out" to get a usable library again.
-  static String? _availabilityNotice(SourceAvailability availability) {
+  static String? _availabilityNotice(
+      SourceAvailability availability, AppLocalizations l10n) {
     switch (availability) {
       case SourceAvailability.unreachable:
-        return "Your Jellyfin server can't be reached right now, so its tracks "
-            'are hidden from your library. Nothing was deleted — they come back '
-            'automatically when the server is reachable again. Downloaded '
-            'tracks stay playable.';
+        return l10n.settingsJellyfinServerReachedRightNowTracks;
       case SourceAvailability.authenticationError:
-        return 'Your Jellyfin server rejected this sign-in, so its tracks are '
-            'hidden from your library. Nothing was deleted — sign in again to '
-            'restore them. Downloaded tracks stay playable.';
+        return l10n.settingsJellyfinServerRejectedSignTracksHidden;
       case SourceAvailability.available:
       case SourceAvailability.checking:
       case SourceAvailability.notConfigured:
@@ -155,8 +153,9 @@ class _JellyfinSettingsSectionState
         ref.watch(jellyfinSyncControllerProvider);
     // Why the library looks short right now. Only shown for a *proven* failure,
     // so a connection that is merely being re-checked says nothing.
-    final String? availabilityNotice =
-        _availabilityNotice(ref.watch(jellyfinAvailabilityProvider).status);
+    final String? availabilityNotice = _availabilityNotice(
+        ref.watch(jellyfinAvailabilityProvider).status,
+        AppLocalizations.of(context)!);
     final ThemeData theme = Theme.of(context);
 
     return Card(
@@ -169,13 +168,14 @@ class _JellyfinSettingsSectionState
               children: [
                 Icon(Icons.cloud_outlined, color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Jellyfin', style: theme.textTheme.titleMedium),
+                Text(AppLocalizations.of(context)!.coreJellyfin,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Stream from your own Jellyfin music server, including one behind '
-              'an HTTPS Cloudflare domain.',
+              AppLocalizations.of(context)!
+                  .settingsStreamJellyfinMusicServerIncludingBehind,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -209,7 +209,8 @@ class _JellyfinSettingsSectionState
                 child: TextButton.icon(
                   onPressed: _copyDiagnostics,
                   icon: const Icon(Icons.bug_report_outlined, size: 18),
-                  label: const Text('Copy Jellyfin diagnostics'),
+                  label: Text(AppLocalizations.of(context)!
+                      .settingsCopyJellyfinDiagnostics),
                 ),
               ),
             ],
@@ -230,10 +231,10 @@ class _JellyfinSettingsSectionState
           keyboardType: TextInputType.url,
           autocorrect: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Server URL',
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context)!.settingsServerUrl,
             hintText: 'https://music.example.com',
-            prefixIcon: Icon(Icons.dns_outlined),
+            prefixIcon: const Icon(Icons.dns_outlined),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -242,9 +243,9 @@ class _JellyfinSettingsSectionState
           enabled: !busy,
           autocorrect: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Username',
-            prefixIcon: Icon(Icons.person_outline),
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context)!.settingsUsername,
+            prefixIcon: const Icon(Icons.person_outline),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -259,7 +260,7 @@ class _JellyfinSettingsSectionState
           textInputAction: TextInputAction.done,
           onSubmitted: (_canSignIn && !busy) ? (_) => _signIn() : null,
           decoration: InputDecoration(
-            labelText: 'Password',
+            labelText: AppLocalizations.of(context)!.settingsPassword,
             prefixIcon: const Icon(Icons.lock_outline),
             suffixIcon: IconButton(
               icon: Icon(
@@ -267,7 +268,9 @@ class _JellyfinSettingsSectionState
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined,
               ),
-              tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+              tooltip: _obscurePassword
+                  ? AppLocalizations.of(context)!.settingsShowPassword
+                  : AppLocalizations.of(context)!.settingsHidePassword,
               onPressed: () =>
                   setState(() => _obscurePassword = !_obscurePassword),
             ),
@@ -280,7 +283,7 @@ class _JellyfinSettingsSectionState
               child: OutlinedButton(
                 onPressed: (_canTest && !busy) ? _test : null,
                 child: _ButtonLabel(
-                  label: 'Test connection',
+                  label: AppLocalizations.of(context)!.settingsTestConnection,
                   busy: state.phase == JellyfinConnectionPhase.testing,
                 ),
               ),
@@ -290,7 +293,7 @@ class _JellyfinSettingsSectionState
               child: FilledButton(
                 onPressed: (_canSignIn && !busy) ? _signIn : null,
                 child: _ButtonLabel(
-                  label: 'Sign in',
+                  label: AppLocalizations.of(context)!.settingsSign,
                   busy: state.phase == JellyfinConnectionPhase.signingIn,
                 ),
               ),
@@ -323,7 +326,7 @@ class _ConnectedView extends StatelessWidget {
     final String title =
         (state.serverName != null && state.serverName!.isNotEmpty)
             ? state.serverName!
-            : 'Connected';
+            : AppLocalizations.of(context)!.playerConnected;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -354,7 +357,7 @@ class _ConnectedView extends StatelessWidget {
                   if (state.serverVersion != null &&
                       state.serverVersion!.isNotEmpty)
                     Text(
-                      _serverVersionLine(state),
+                      _serverVersionLine(state, AppLocalizations.of(context)!),
                       style: theme.textTheme.bodySmall?.copyWith(
                         color:
                             theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -369,9 +372,9 @@ class _ConnectedView extends StatelessWidget {
             jellyfinServerSupportFor(state.serverVersion) ==
                 JellyfinServerSupport.untested) ...[
           const SizedBox(height: AppSpacing.sm),
-          const _StatusLine(
-            message: 'This Jellyfin version is older than Linthra is tested '
-                'against. Streaming should still work, but is untested.',
+          _StatusLine(
+            message: AppLocalizations.of(context)!
+                .settingsJellyfinVersionOlderLinthraTestedAgainst,
             isError: false,
           ),
         ],
@@ -379,10 +382,9 @@ class _ConnectedView extends StatelessWidget {
             jellyfinServerSupportFor(state.serverVersion) ==
                 JellyfinServerSupport.newerUntested) ...[
           const SizedBox(height: AppSpacing.sm),
-          const _StatusLine(
-            message: 'This is a newer major version of Jellyfin than Linthra '
-                'has been tested against. Streaming should still work — please '
-                'report any issues.',
+          _StatusLine(
+            message: AppLocalizations.of(context)!
+                .settingsNewerMajorVersionJellyfinLinthraBeen,
             isError: false,
           ),
         ],
@@ -399,7 +401,9 @@ class _ConnectedView extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : const Icon(Icons.sync_outlined),
-          label: Text(syncState.isSyncing ? 'Syncing…' : 'Sync library'),
+          label: Text(syncState.isSyncing
+              ? AppLocalizations.of(context)!.sharedSyncing
+              : AppLocalizations.of(context)!.settingsSyncLibrary),
         ),
         if (syncState.isError) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -411,12 +415,13 @@ class _ConnectedView extends StatelessWidget {
           // transient and offers Retry.
           _StatusLine(
             message: syncState.needsSignIn
-                ? "You're still signed in, but your Jellyfin session needs "
-                    'refreshing.'
+                ? AppLocalizations.of(context)!
+                    .settingsReStillSignedJellyfinSessionNeeds
                 : syncState.connectionOkButSyncFailed
-                    ? 'Connected — the library sync didn\'t finish, but your '
-                        'existing music is still available.'
-                    : "Connected, but the library sync didn't finish.",
+                    ? AppLocalizations.of(context)!
+                        .jellyfinConnectedSyncDidntFinish
+                    : AppLocalizations.of(context)!
+                        .settingsConnectedLibrarySyncDidnFinish,
             isError: true,
           ),
           if (syncState.message != null) ...[
@@ -433,7 +438,7 @@ class _ConnectedView extends StatelessWidget {
               child: OutlinedButton.icon(
                 onPressed: onSync,
                 icon: const Icon(Icons.refresh, size: 18),
-                label: const Text('Retry sync'),
+                label: Text(AppLocalizations.of(context)!.settingsRetrySync),
               ),
             ),
         ] else if (syncState.message != null) ...[
@@ -447,7 +452,7 @@ class _ConnectedView extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onSignOut,
           icon: const Icon(Icons.logout_outlined),
-          label: const Text('Sign out & clear'),
+          label: Text(AppLocalizations.of(context)!.settingsSignClear),
         ),
       ],
     );
@@ -455,10 +460,12 @@ class _ConnectedView extends StatelessWidget {
 }
 
 /// `Jellyfin {version}` plus the product name when the server reported one.
-String _serverVersionLine(JellyfinSettingsState state) {
+String _serverVersionLine(JellyfinSettingsState state, AppLocalizations l10n) {
   final StringBuffer line = StringBuffer('Jellyfin ${state.serverVersion}');
   final String? product = state.productName;
-  if (product != null && product.isNotEmpty && product != 'Jellyfin Server') {
+  if (product != null &&
+      product.isNotEmpty &&
+      product != l10n.settingsJellyfinServer) {
     line.write(' · $product');
   }
   return line.toString();
