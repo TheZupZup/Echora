@@ -1,3 +1,5 @@
+import '../../../l10n/app_localizations.dart';
+
 /// Where a Subsonic/Navidrome library sync is in its lifecycle.
 ///
 /// [incomplete] is a sync that read to the end but could not prove it saw the
@@ -24,10 +26,10 @@ class SubsonicSyncState {
     this.unreadAlbumCount = 0,
   });
 
-  const SubsonicSyncState.syncing({int savedTrackCount = 0})
+  SubsonicSyncState.syncing(AppLocalizations l10n, {int savedTrackCount = 0})
       : this(
           status: SubsonicSyncStatus.syncing,
-          message: 'Syncing your library…',
+          message: l10n.settingsSyncingLibrary,
           savedTrackCount: savedTrackCount,
         );
 
@@ -114,26 +116,27 @@ class SubsonicSyncState {
   /// record (see `SubsonicSyncPendingStore`). With the in-memory state still
   /// idle, that is the one trace a sync interrupted by the process being killed
   /// leaves behind.
-  String? diagnosticsLabel({required bool pendingRetry}) {
-    final String retry = pendingRetry ? ', will retry' : '';
+  String? diagnosticsLabel(AppLocalizations l10n,
+      {required bool pendingRetry}) {
+    final String retry = pendingRetry ? l10n.settingsRetry : '';
     switch (status) {
       case SubsonicSyncStatus.idle:
-        return pendingRetry ? 'interrupted, will retry' : null;
+        return pendingRetry ? l10n.settingsInterruptedRetry : null;
       case SubsonicSyncStatus.syncing:
-        return 'syncing ($savedTrackCount saved)';
+        return l10n.settingsSyncingSaved(savedTrackCount);
       case SubsonicSyncStatus.success:
-        return 'ok ($trackCount tracks)';
+        return l10n.settingsOkTracks(trackCount);
       case SubsonicSyncStatus.incomplete:
-        final String unread = unreadAlbumCount == 0
-            ? ''
-            : unreadAlbumCount == 1
-                ? '1 album unread, '
-                : '$unreadAlbumCount albums unread, ';
-        return 'incomplete ($trackCount tracks, ${unread}stale tracks kept'
-            '$retry)';
+        return l10n.settingsIncompleteTracksStaleTracksKept(
+          trackCount,
+          unreadAlbumCount == 0
+              ? ''
+              : l10n.settings1AlbumUnread(unreadAlbumCount, unreadAlbumCount),
+          retry,
+        );
       case SubsonicSyncStatus.error:
-        return 'failed: ${errorKind ?? unexpectedErrorKind} '
-            '($savedTrackCount saved$retry)';
+        return l10n.settingsFailedSaved(
+            unexpectedErrorKind, savedTrackCount, retry);
     }
   }
 }

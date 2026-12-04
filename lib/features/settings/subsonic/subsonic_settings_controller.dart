@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/playlist.dart';
@@ -18,7 +19,9 @@ import '../../../data/repositories/playlist_repository_provider.dart';
 import '../../../data/repositories/remote_cache_index_provider.dart';
 import '../../../data/repositories/subsonic_session_store_provider.dart';
 import '../../../data/repositories/subsonic_sync_pending_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/source_preference_controller.dart';
+import '../hub/language_controller.dart';
 import '../local_network/local_network_providers.dart';
 import 'subsonic_settings_providers.dart';
 import 'subsonic_settings_state.dart';
@@ -38,6 +41,11 @@ import 'subsonic_sync_controller.dart';
 /// token) and never retained, unless the user opted into legacy sign-in, where
 /// the session keeps it, in the encrypted store only.
 class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
+  AppLocalizations get _l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   SubsonicSession? _session;
   late final Future<void> _initialLoad;
 
@@ -133,8 +141,10 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
         serverType: info.type,
         serverVersion: info.serverVersion,
         apiVersion: info.apiVersion,
-        statusMessage: 'Connected to ${info.displayProduct}'
-            '${info.serverVersion != null ? ' ${info.serverVersion}' : ''}.',
+        statusMessage: info.serverVersion != null
+            ? _l10n.subsonicConnectedTo(
+                info.displayProduct, info.serverVersion!)
+            : _l10n.subsonicConnectedToNoVersion(info.displayProduct),
       );
       return true;
     } catch (error) {
@@ -286,8 +296,8 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
       // dropped the next time a different account resumes.
     }
     ref.invalidate(subsonicSyncControllerProvider);
-    state = const SubsonicSettingsState(
-      statusMessage: 'Signed out. Your Subsonic settings were cleared.',
+    state = SubsonicSettingsState(
+      statusMessage: _l10n.settingsSignedSubsonicSettingsCleared,
     );
     // Drop this account's prepared-track records from the durable remote cache
     // index so a signed-out library leaves no footprint. Done after the visible
@@ -302,7 +312,7 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
   /// the keyring and what to do about it. Never carries any part of the value
   /// that was being read or written (see [SecureStorageException]).
   String _storageRemedy(Object error) =>
-      error is SecureStorageException ? error.remedy : 'Try again.';
+      error is SecureStorageException ? error.remedy : _l10n.settingsTry;
 
   /// Reports an error without dropping an existing connection: a failed test or
   /// re-auth keeps any session that's still valid, it just surfaces the message.
@@ -335,7 +345,7 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
     final String where = (serverType != null && serverType.isNotEmpty)
         ? ' on ${serverType[0].toUpperCase()}${serverType.substring(1)}'
         : '';
-    return 'Signed in as $username$where.';
+    return _l10n.settingsSigned4(username, where);
   }
 }
 
