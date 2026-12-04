@@ -1,10 +1,14 @@
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/app_info.dart';
 import 'package:linthra/core/diagnostics/app_diagnostics.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../tool/version_from_tag.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// Guards the version strategy described in docs/distribution/release-process.md §1:
 ///
@@ -142,14 +146,15 @@ void main() {
 
   group('AppInfo.releaseChannel', () {
     test('a stable versionName (no suffix) reads "Stable"', () {
-      expect(AppInfo.channelForVersion('0.1.8'), 'Stable');
-      expect(AppInfo.channelForVersion('1.2.3'), 'Stable');
+      expect(AppInfo.channelForVersion('0.1.8', _l10n), 'Stable');
+      expect(AppInfo.channelForVersion('1.2.3', _l10n), 'Stable');
     });
 
     test('a pre-release versionName reads its tier', () {
-      expect(AppInfo.channelForVersion('0.1.8-alpha.2'), 'Alpha');
-      expect(AppInfo.channelForVersion('0.1.8-beta.1'), 'Beta');
-      expect(AppInfo.channelForVersion('0.1.8-rc.1'), 'Release candidate');
+      expect(AppInfo.channelForVersion('0.1.8-alpha.2', _l10n), 'Alpha');
+      expect(AppInfo.channelForVersion('0.1.8-beta.1', _l10n), 'Beta');
+      expect(
+          AppInfo.channelForVersion('0.1.8-rc.1', _l10n), 'Release candidate');
     });
 
     test('the shipped 0.1.8 build resolves to a stable channel', () {
@@ -160,7 +165,7 @@ void main() {
       expect(AppInfo.releaseChannel, 'Stable');
       expect(
         AppInfo.releaseChannel,
-        AppInfo.channelForVersion(AppInfo.version),
+        AppInfo.channelForVersion(AppInfo.version, _l10n),
       );
     });
   });

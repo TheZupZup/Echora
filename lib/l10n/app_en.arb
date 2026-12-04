@@ -7511,5 +7511,62 @@
         "description": "version"
       }
     }
+  },
+  "coreChannelStable": "Stable",
+  "@coreChannelStable": {
+    "description": "[core] Release channel label"
+  },
+  "coreChannelAlpha": "Alpha",
+  "@coreChannelAlpha": {
+    "description": "[core] Release channel label"
+  },
+  "coreChannelBeta": "Beta",
+  "@coreChannelBeta": {
+    "description": "[core] Release channel label"
+  },
+  "coreStrategyAutomatic": "Automatic (balanced)",
+  "@coreStrategyAutomatic": {
+    "description": "[core] Playback source strategy name"
+  },
+  "coreUntitled": "Untitled",
+  "@coreUntitled": {
+    "description": "[core] Fallback track title"
+  },
+  "coreCdTrackTitle": "Track {number}",
+  "@coreCdTrackTitle": {
+    "description": "[core] Default audio-CD track title",
+    "placeholders": {
+      "number": {
+        "description": "number"
+      }
+    }
+  },
+  "coreBrandLine": "{brand} · {name}",
+  "@coreBrandLine": {
+    "description": "[core] Source display label join",
+    "placeholders": {
+      "brand": {
+        "description": "brand"
+      },
+      "name": {
+        "description": "name"
+      }
+    }
+  },
+  "coreKeyringRefused": "Your keyring refused access to Linthra.",
+  "@coreKeyringRefused": {
+    "description": "[core] Secure-storage failure message"
+  },
+  "coreSourceErrorEngineStopped": "Source error: the engine stopped on its own",
+  "@coreSourceErrorEngineStopped": {
+    "description": "[core] Playback engine failure message"
+  },
+  "coreSubsonicName": "Subsonic",
+  "@coreSubsonicName": {
+    "description": "[core] Subsonic source brand name (kept Latin)"
+  },
+  "coreChannelReleaseCandidate": "Release candidate",
+  "@coreChannelReleaseCandidate": {
+    "description": "[core] Release channel label"
   }
 }

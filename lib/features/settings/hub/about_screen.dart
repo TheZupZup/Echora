@@ -185,7 +185,7 @@ class _BuildInfoCard extends StatelessWidget {
           _InfoRow(
             icon: Icons.flag_outlined,
             label: AppLocalizations.of(context)!.settingsReleaseChannel,
-            value: AppInfo.releaseChannel,
+            value: AppInfo.releaseChannel(AppLocalizations.of(context)!),
           ),
         ],
       ),

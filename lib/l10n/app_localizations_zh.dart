@@ -5691,4 +5691,41 @@ class AppLocalizationsZh extends AppLocalizations {
   String settingsVersionLabel(Object version) {
     return '版本 $version';
   }
+
+  @override
+  String get coreChannelStable => '稳定版';
+
+  @override
+  String get coreChannelAlpha => 'Alpha 版';
+
+  @override
+  String get coreChannelBeta => 'Beta 版';
+
+  @override
+  String get coreStrategyAutomatic => '自动（均衡）';
+
+  @override
+  String get coreUntitled => '未命名';
+
+  @override
+  String coreCdTrackTitle(Object number) {
+    return '曲目 $number';
+  }
+
+  @override
+  String coreBrandLine(Object brand, Object name) {
+    return '$brand · $name';
+  }
+
+  @override
+  String get coreKeyringRefused => '你的密钥环拒绝了 Linthra 的访问。';
+
+  @override
+  String get coreSourceErrorEngineStopped => '音源错误：引擎自行停止';
+
+  @override
+  String get coreSubsonicName => 'Subsonic';
+
+  @override
+  String get coreChannelReleaseCandidate => '候选发布版';
 }

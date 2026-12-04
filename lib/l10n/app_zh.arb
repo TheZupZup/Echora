@@ -607,5 +607,62 @@
         "description": "version"
       }
     }
+  },
+  "coreChannelStable": "稳定版",
+  "@coreChannelStable": {
+    "description": "[core] Release channel label"
+  },
+  "coreChannelAlpha": "Alpha 版",
+  "@coreChannelAlpha": {
+    "description": "[core] Release channel label"
+  },
+  "coreChannelBeta": "Beta 版",
+  "@coreChannelBeta": {
+    "description": "[core] Release channel label"
+  },
+  "coreStrategyAutomatic": "自动（均衡）",
+  "@coreStrategyAutomatic": {
+    "description": "[core] Playback source strategy name"
+  },
+  "coreUntitled": "未命名",
+  "@coreUntitled": {
+    "description": "[core] Fallback track title"
+  },
+  "coreCdTrackTitle": "曲目 {number}",
+  "@coreCdTrackTitle": {
+    "description": "[core] Default audio-CD track title",
+    "placeholders": {
+      "number": {
+        "description": "number"
+      }
+    }
+  },
+  "coreBrandLine": "{brand} · {name}",
+  "@coreBrandLine": {
+    "description": "[core] Source display label join",
+    "placeholders": {
+      "brand": {
+        "description": "brand"
+      },
+      "name": {
+        "description": "name"
+      }
+    }
+  },
+  "coreKeyringRefused": "你的密钥环拒绝了 Linthra 的访问。",
+  "@coreKeyringRefused": {
+    "description": "[core] Secure-storage failure message"
+  },
+  "coreSourceErrorEngineStopped": "音源错误：引擎自行停止",
+  "@coreSourceErrorEngineStopped": {
+    "description": "[core] Playback engine failure message"
+  },
+  "coreSubsonicName": "Subsonic",
+  "@coreSubsonicName": {
+    "description": "[core] Subsonic source brand name (kept Latin)"
+  },
+  "coreChannelReleaseCandidate": "候选发布版",
+  "@coreChannelReleaseCandidate": {
+    "description": "[core] Release channel label"
   }
 }

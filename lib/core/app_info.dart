@@ -1,3 +1,5 @@
+import '../l10n/app_localizations.dart';
+
 /// Static, build-time app metadata.
 abstract final class AppInfo {
   static const String name = 'Linthra';
@@ -64,28 +66,29 @@ abstract final class AppInfo {
   /// stable release (no pre-release suffix, e.g. `0.1.8`) reads `Stable`; a
   /// pre-release reads its tier. This replaces the old hardcoded `Alpha`, so the
   /// stable `0.1.8` build never presents itself as alpha.
-  static String get releaseChannel => channelForVersion(version);
+  static String releaseChannel(AppLocalizations l10n) =>
+      channelForVersion(version, l10n);
 
   /// Pure mapping from a [versionName] (e.g. `0.1.8` or `0.1.8-alpha.2`) to its
   /// human-facing channel: `Stable` when there is no pre-release suffix, else
   /// the tier (`Alpha` / `Beta` / `Release candidate`). The suffixes mirror the
   /// release tags `tool/version_from_tag.dart` accepts. Exposed so the rule is
   /// unit-testable without a build.
-  static String channelForVersion(String versionName) {
+  static String channelForVersion(String versionName, AppLocalizations l10n) {
     final int dash = versionName.indexOf('-');
     if (dash == -1) {
-      return 'Stable';
+      return l10n.coreChannelStable;
     }
     final String suffix = versionName.substring(dash + 1);
     if (suffix.startsWith('alpha')) {
-      return 'Alpha';
+      return l10n.coreChannelAlpha;
     }
     if (suffix.startsWith('beta')) {
-      return 'Beta';
+      return l10n.coreChannelBeta;
     }
     if (suffix.startsWith('rc')) {
-      return 'Release candidate';
+      return l10n.coreChannelReleaseCandidate;
     }
-    return 'Stable';
+    return l10n.coreChannelStable;
   }
 }

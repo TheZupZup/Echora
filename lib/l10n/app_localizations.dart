@@ -9035,6 +9035,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version}'**
   String settingsVersionLabel(Object version);
+
+  /// [core] Release channel label
+  ///
+  /// In en, this message translates to:
+  /// **'Stable'**
+  String get coreChannelStable;
+
+  /// [core] Release channel label
+  ///
+  /// In en, this message translates to:
+  /// **'Alpha'**
+  String get coreChannelAlpha;
+
+  /// [core] Release channel label
+  ///
+  /// In en, this message translates to:
+  /// **'Beta'**
+  String get coreChannelBeta;
+
+  /// [core] Playback source strategy name
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic (balanced)'**
+  String get coreStrategyAutomatic;
+
+  /// [core] Fallback track title
+  ///
+  /// In en, this message translates to:
+  /// **'Untitled'**
+  String get coreUntitled;
+
+  /// [core] Default audio-CD track title
+  ///
+  /// In en, this message translates to:
+  /// **'Track {number}'**
+  String coreCdTrackTitle(Object number);
+
+  /// [core] Source display label join
+  ///
+  /// In en, this message translates to:
+  /// **'{brand} · {name}'**
+  String coreBrandLine(Object brand, Object name);
+
+  /// [core] Secure-storage failure message
+  ///
+  /// In en, this message translates to:
+  /// **'Your keyring refused access to Linthra.'**
+  String get coreKeyringRefused;
+
+  /// [core] Playback engine failure message
+  ///
+  /// In en, this message translates to:
+  /// **'Source error: the engine stopped on its own'**
+  String get coreSourceErrorEngineStopped;
+
+  /// [core] Subsonic source brand name (kept Latin)
+  ///
+  /// In en, this message translates to:
+  /// **'Subsonic'**
+  String get coreSubsonicName;
+
+  /// [core] Release channel label
+  ///
+  /// In en, this message translates to:
+  /// **'Release candidate'**
+  String get coreChannelReleaseCandidate;
 }
 
 class _AppLocalizationsDelegate

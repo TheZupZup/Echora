@@ -5699,4 +5699,42 @@ class AppLocalizationsFr extends AppLocalizations {
   String settingsVersionLabel(Object version) {
     return 'Version $version';
   }
+
+  @override
+  String get coreChannelStable => 'Stable';
+
+  @override
+  String get coreChannelAlpha => 'Alpha';
+
+  @override
+  String get coreChannelBeta => 'Beta';
+
+  @override
+  String get coreStrategyAutomatic => 'Automatic (balanced)';
+
+  @override
+  String get coreUntitled => 'Untitled';
+
+  @override
+  String coreCdTrackTitle(Object number) {
+    return 'Track $number';
+  }
+
+  @override
+  String coreBrandLine(Object brand, Object name) {
+    return '$brand · $name';
+  }
+
+  @override
+  String get coreKeyringRefused => 'Your keyring refused access to Linthra.';
+
+  @override
+  String get coreSourceErrorEngineStopped =>
+      'Source error: the engine stopped on its own';
+
+  @override
+  String get coreSubsonicName => 'Subsonic';
+
+  @override
+  String get coreChannelReleaseCandidate => 'Release candidate';
 }
