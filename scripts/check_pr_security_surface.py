@@ -531,7 +531,7 @@ class ChangedSource:
 # line and 216 files carry a sensitive match. Looking at what was removed is
 # both narrower and more complete than either.
 _SUPPRESSION_REMOVED = re.compile(
-    r"^\s*(?:/\*+|\*+/|<!--|-->|#\s*if\s+0\b|#\s*endif\b"
+    r"^\s*(?:/\*+|\*+/|<!--|--!?>|#\s*if\s+0\b|#\s*endif\b"
     r"|(?:\}\s*)?if\s*\(\s*false\s*\)\s*\{?)\s*$"
 )
 
