@@ -1,3 +1,5 @@
+import '../../../l10n/app_localizations.dart';
+
 /// Where a Jellyfin library sync is in its lifecycle.
 enum JellyfinSyncStatus { idle, syncing, success, error }
 
@@ -53,10 +55,10 @@ class JellyfinSyncState {
     this.failureReason,
   });
 
-  const JellyfinSyncState.syncing()
+  JellyfinSyncState.syncing(AppLocalizations l10n)
       : this(
           status: JellyfinSyncStatus.syncing,
-          message: 'Syncing your Jellyfin library…',
+          message: l10n.settingsSyncingJellyfinLibrary,
         );
 
   const JellyfinSyncState.success({

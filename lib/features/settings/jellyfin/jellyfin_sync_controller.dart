@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/album.dart';
@@ -24,8 +25,10 @@ import '../../../data/repositories/jellyfin_auto_sync_store_provider.dart';
 import '../../../data/repositories/music_library_repository_provider.dart';
 import '../../../data/repositories/playlist_repository_provider.dart';
 import '../../../data/repositories/remote_catalog_owner_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/library_controller.dart';
 import '../../player/queue_account_switch.dart';
+import '../hub/language_controller.dart';
 import 'jellyfin_settings_controller.dart';
 import 'jellyfin_sync_state.dart';
 
@@ -58,6 +61,11 @@ import 'jellyfin_sync_state.dart';
 /// the session, and surfaces only friendly, secret-free messages through
 /// [JellyfinSyncState].
 class JellyfinSyncController extends Notifier<JellyfinSyncState> {
+  AppLocalizations get _l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   /// Guards against overlapping syncs (an auto-sync racing a manual tap). Set
   /// synchronously before any await so a second concurrent call simply bails,
   /// satisfying "never run two syncs at once" without cancelling the first.
@@ -358,14 +366,14 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
   Future<void> _syncOnce({String? recordFingerprint}) async {
     final JellyfinMusicSource? source = ref.read(jellyfinMusicSourceProvider);
     if (source == null) {
-      state = const JellyfinSyncState.error(
-        'Connect to your Jellyfin server in Settings before syncing.',
+      state = JellyfinSyncState.error(
+        _l10n.settingsConnectJellyfinServerSettingsBeforeSyncing,
       );
       return;
     }
 
     _runningSession = source.session;
-    state = const JellyfinSyncState.syncing();
+    state = JellyfinSyncState.syncing(_l10n);
     try {
       // Normally done at sign-in already. Here too, so another account's
       // tracks are gone before this sync can fail or come back empty.
@@ -480,8 +488,8 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
     } catch (_) {
       // A non-Jellyfin failure (e.g. the local store): keep it generic and
       // secret-free rather than dumping a raw error.
-      state = const JellyfinSyncState.error(
-        "Something went wrong saving your Jellyfin library. Please try again.",
+      state = JellyfinSyncState.error(
+        _l10n.settingsSomethingWentWrongSavingJellyfinLibrary,
       );
     }
   }
@@ -526,25 +534,25 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
   }) {
     final List<String> synced = <String>[];
     if (trackCount > 0) {
-      synced.add(trackCount == 1 ? '1 track' : '$trackCount tracks');
+      synced.add(_l10n.sharedTrackCount(trackCount));
     }
     if (playlists.didSync && playlists.playlistCount > 0) {
       final int n = playlists.playlistCount;
-      synced.add(n == 1 ? '1 playlist' : '$n playlists');
+      synced.add(_l10n.sharedPlaylistCount(n));
     }
     if (favorites.didSync && favorites.favoriteCount > 0) {
       final int n = favorites.favoriteCount;
-      synced.add(n == 1 ? '1 favorite' : '$n favorites');
+      synced.add(_l10n.sharedFavoriteCount(n));
     }
 
     final List<String> failures = <String>[];
-    if (playlists.didFail) failures.add('playlists could not be loaded');
-    if (favorites.didFail) failures.add('favorites could not be synced');
+    if (playlists.didFail) failures.add(_l10n.settingsPlaylistsCouldLoaded);
+    if (favorites.didFail) failures.add(_l10n.settingsFavoritesCouldSynced);
 
     // Nothing came across, nothing was skipped, nothing failed: a genuinely
     // empty library.
     if (synced.isEmpty && skippedCount == 0 && failures.isEmpty) {
-      return 'Your Jellyfin library looks empty — nothing to sync yet.';
+      return _l10n.settingsJellyfinLibraryLooksEmptyNothingSync;
     }
 
     final StringBuffer message = StringBuffer();
@@ -558,8 +566,8 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
       if (message.isNotEmpty) message.write(' ');
       message.write(
         synced.isEmpty
-            ? 'Some items in your Jellyfin library could not be synced.'
-            : 'Some items could not be synced.',
+            ? _l10n.settingsItemsJellyfinLibraryCouldSynced
+            : _l10n.settingsItemsCouldSynced,
       );
     }
 
@@ -682,17 +690,13 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
   ) {
     switch (reason) {
       case JellyfinSyncFailureReason.serverUnreachable:
-        return "Couldn't reach your Jellyfin server. Check your connection and "
-            'that the server is online.';
+        return _l10n.settingsCouldnReachJellyfinServerCheckConnection;
       case JellyfinSyncFailureReason.signInRequired:
-        return 'Your Jellyfin session has expired. Sign out and sign in again '
-            'to refresh it.';
+        return _l10n.settingsJellyfinSessionExpiredSignSignRefresh;
       case JellyfinSyncFailureReason.librarySyncFailed:
-        return 'Your server is connected, but the library could not be fully '
-            'synced just now. Your existing music is still here — try again in '
-            'a moment.';
+        return _l10n.settingsServerConnectedLibraryCouldFullySynced;
       case JellyfinSyncFailureReason.retryLater:
-        return 'Your Jellyfin server reported an error. Try again in a moment.';
+        return _l10n.settingsJellyfinServerReportedErrorTryMoment;
       case JellyfinSyncFailureReason.generic:
         // Fall back to the typed error's own friendly, secret-free message
         // (e.g. "doesn't look like a Jellyfin server").
