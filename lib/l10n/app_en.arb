@@ -7686,5 +7686,71 @@
         "description": "eviction"
       }
     }
+  },
+  "diagnosticsLibmpvLabel": "libmpv: {label}",
+  "@diagnosticsLibmpvLabel": {
+    "description": "[diagnostics] libmpv availability line",
+    "placeholders": {
+      "label": {
+        "description": "label"
+      }
+    }
+  },
+  "diagnosticsMpvProperty": "mpv {key}: {value}",
+  "@diagnosticsMpvProperty": {
+    "description": "[diagnostics] mpv property line",
+    "placeholders": {
+      "key": {
+        "description": "key"
+      },
+      "value": {
+        "description": "value"
+      }
+    }
+  },
+  "coreSupported": "supported",
+  "@coreSupported": {
+    "description": "[core] Capability word in reports"
+  },
+  "coreUnsupported": "unsupported",
+  "@coreUnsupported": {
+    "description": "[core] Capability word in reports"
+  },
+  "diagnosticsKindViaDriver": "{kind}, via {driver}",
+  "@diagnosticsKindViaDriver": {
+    "description": "[diagnostics] Selected output description",
+    "placeholders": {
+      "kind": {
+        "description": "kind"
+      },
+      "driver": {
+        "description": "driver"
+      }
+    }
+  },
+  "diagnosticsRecentFailuresNone": "Recent playback failures: none",
+  "@diagnosticsRecentFailuresNone": {
+    "description": "[diagnostics] Failure summary (empty)"
+  },
+  "diagnosticsRecentFailures": "Recent playback failures: {failures}",
+  "@diagnosticsRecentFailures": {
+    "description": "[diagnostics] Failure summary",
+    "placeholders": {
+      "failures": {
+        "description": "failures"
+      }
+    }
+  },
+  "diagnosticsFailureCount": "{kind} ×{count}",
+  "@diagnosticsFailureCount": {
+    "description": "[diagnostics] One failure kind with count",
+    "placeholders": {
+      "kind": {
+        "description": "kind"
+      },
+      "count": {
+        "description": "count"
+      }
+    }
   }
 }

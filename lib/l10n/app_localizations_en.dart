@@ -5808,4 +5808,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String coreStoppedSummary(Object progress, Object eviction) {
     return 'Stopped. $progress$eviction';
   }
+
+  @override
+  String diagnosticsLibmpvLabel(Object label) {
+    return 'libmpv: $label';
+  }
+
+  @override
+  String diagnosticsMpvProperty(Object key, Object value) {
+    return 'mpv $key: $value';
+  }
+
+  @override
+  String get coreSupported => 'supported';
+
+  @override
+  String get coreUnsupported => 'unsupported';
+
+  @override
+  String diagnosticsKindViaDriver(Object kind, Object driver) {
+    return '$kind, via $driver';
+  }
+
+  @override
+  String get diagnosticsRecentFailuresNone => 'Recent playback failures: none';
+
+  @override
+  String diagnosticsRecentFailures(Object failures) {
+    return 'Recent playback failures: $failures';
+  }
+
+  @override
+  String diagnosticsFailureCount(Object kind, Object count) {
+    return '$kind ×$count';
+  }
 }

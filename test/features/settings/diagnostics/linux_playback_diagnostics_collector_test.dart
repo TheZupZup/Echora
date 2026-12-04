@@ -21,6 +21,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../player/fake_playback_controller.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// A libmpv that answers whatever the test says, including not at all.
 class _FakeProbe implements LinuxMpvProbe {
   _FakeProbe({
@@ -152,7 +154,7 @@ void main() {
 
       expect(data.libmpv, LibmpvAvailability.unavailable);
       expect(
-        LinuxPlaybackDiagnostics.report(data),
+        LinuxPlaybackDiagnostics.report(_l10n, data),
         contains('libmpv: unavailable'),
       );
     });
@@ -171,7 +173,7 @@ void main() {
 
       expect(data.outputEnumerationFailed, isTrue);
       expect(data.outputsEnumerated, isNull);
-      final String report = LinuxPlaybackDiagnostics.report(data);
+      final String report = LinuxPlaybackDiagnostics.report(_l10n, data);
       expect(report, contains('Outputs found: unknown'));
       expect(report, isNot(contains('Outputs found: 0')));
     });
@@ -194,7 +196,7 @@ void main() {
       expect(data.outputEnumerationFailed, isFalse);
       expect(data.outputsEnumerated, 2);
       expect(
-        LinuxPlaybackDiagnostics.report(data),
+        LinuxPlaybackDiagnostics.report(_l10n, data),
         contains('Outputs found: 2'),
       );
     });
@@ -221,7 +223,7 @@ void main() {
       expect(data.selectedOutputIsSystemDefault, isFalse);
 
       // The device name itself never reaches the report.
-      final String report = LinuxPlaybackDiagnostics.report(data);
+      final String report = LinuxPlaybackDiagnostics.report(_l10n, data);
       expect(report, isNot(contains('Topping')));
       expect(report, isNot(contains('alsa_output')));
       expect(report, contains('usb, via pipewire'));
@@ -240,7 +242,7 @@ void main() {
       expect(data.outputSelectionSupported, isFalse);
       expect(data.outputsEnumerated, isNull);
       expect(
-        LinuxPlaybackDiagnostics.report(data),
+        LinuxPlaybackDiagnostics.report(_l10n, data),
         contains('Output selection: unsupported'),
       );
     });

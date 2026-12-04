@@ -1,5 +1,9 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/linux_playback_diagnostics.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// Linux playback diagnostics (#406).
 ///
@@ -156,6 +160,7 @@ void main() {
       const String id = 'pulse/bluez_output.AC_12_2F_3D_4E_5F.1';
       expect(AudioOutputKind.fromDeviceId(id), AudioOutputKind.bluetooth);
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,
           selectedOutputDriver: AudioOutputDriver.fromDeviceId(id),
@@ -208,6 +213,7 @@ void main() {
   group('the report', () {
     test('identifies the Linux playback stack', () {
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         const LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,
           libmpv: LibmpvAvailability.available,
@@ -233,6 +239,7 @@ void main() {
 
     test('names a broken audio runtime, without naming a library path', () {
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         const LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,
           runtimeProblem: LinuxPlaybackRuntimeProblem.libraryMissing,
@@ -245,6 +252,7 @@ void main() {
 
     test('a healthy backend has no runtime line at all', () {
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         const LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,
           libmpv: LibmpvAvailability.available,
@@ -257,6 +265,7 @@ void main() {
       for (final LinuxPlaybackRuntimeProblem problem
           in LinuxPlaybackRuntimeProblem.values) {
         final String report = LinuxPlaybackDiagnostics.report(
+          _l10n,
           LinuxPlaybackDiagnosticsData(
             backend: LinuxPlaybackBackend.mediaKitLibmpv,
             runtimeProblem: problem,
@@ -271,6 +280,7 @@ void main() {
 
     test('missing optional information never fails the report', () {
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         const LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,
         ),
@@ -285,6 +295,7 @@ void main() {
 
     test('a host with no engine says so rather than pretending', () {
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         const LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.none,
         ),
@@ -294,6 +305,7 @@ void main() {
 
     test('common runtime failures appear in a useful, sanitized form', () {
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         const LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,
           recentFailures: <LinuxPlaybackFailure>[
@@ -310,6 +322,7 @@ void main() {
 
     test('the failure list is capped, so a wedged session stays readable', () {
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,
           recentFailures: <LinuxPlaybackFailure>[
@@ -329,6 +342,7 @@ void main() {
 
     test('the output-recovery notes surface without any device identity', () {
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         const LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,
           selectedOutputDriver: AudioOutputDriver.pipewire,
@@ -348,6 +362,7 @@ void main() {
 
     test('every line is one line — nothing can inject a fake field', () {
       final String report = LinuxPlaybackDiagnostics.report(
+        _l10n,
         LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,
           libmpvVersion: LinuxPlaybackDiagnostics.sanitizeVersion(

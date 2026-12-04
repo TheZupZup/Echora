@@ -5798,4 +5798,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String coreStoppedSummary(Object progress, Object eviction) {
     return '已停止。$progress$eviction';
   }
+
+  @override
+  String diagnosticsLibmpvLabel(Object label) {
+    return 'libmpv：$label';
+  }
+
+  @override
+  String diagnosticsMpvProperty(Object key, Object value) {
+    return 'mpv $key：$value';
+  }
+
+  @override
+  String get coreSupported => '支持';
+
+  @override
+  String get coreUnsupported => '不支持';
+
+  @override
+  String diagnosticsKindViaDriver(Object kind, Object driver) {
+    return '$kind，经由 $driver';
+  }
+
+  @override
+  String get diagnosticsRecentFailuresNone => '最近的播放失败：无';
+
+  @override
+  String diagnosticsRecentFailures(Object failures) {
+    return '最近的播放失败：$failures';
+  }
+
+  @override
+  String diagnosticsFailureCount(Object kind, Object count) {
+    return '$kind ×$count';
+  }
 }

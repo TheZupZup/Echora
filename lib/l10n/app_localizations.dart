@@ -9209,6 +9209,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stopped. {progress}{eviction}'**
   String coreStoppedSummary(Object progress, Object eviction);
+
+  /// [diagnostics] libmpv availability line
+  ///
+  /// In en, this message translates to:
+  /// **'libmpv: {label}'**
+  String diagnosticsLibmpvLabel(Object label);
+
+  /// [diagnostics] mpv property line
+  ///
+  /// In en, this message translates to:
+  /// **'mpv {key}: {value}'**
+  String diagnosticsMpvProperty(Object key, Object value);
+
+  /// [core] Capability word in reports
+  ///
+  /// In en, this message translates to:
+  /// **'supported'**
+  String get coreSupported;
+
+  /// [core] Capability word in reports
+  ///
+  /// In en, this message translates to:
+  /// **'unsupported'**
+  String get coreUnsupported;
+
+  /// [diagnostics] Selected output description
+  ///
+  /// In en, this message translates to:
+  /// **'{kind}, via {driver}'**
+  String diagnosticsKindViaDriver(Object kind, Object driver);
+
+  /// [diagnostics] Failure summary (empty)
+  ///
+  /// In en, this message translates to:
+  /// **'Recent playback failures: none'**
+  String get diagnosticsRecentFailuresNone;
+
+  /// [diagnostics] Failure summary
+  ///
+  /// In en, this message translates to:
+  /// **'Recent playback failures: {failures}'**
+  String diagnosticsRecentFailures(Object failures);
+
+  /// [diagnostics] One failure kind with count
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} ×{count}'**
+  String diagnosticsFailureCount(Object kind, Object count);
 }
 
 class _AppLocalizationsDelegate

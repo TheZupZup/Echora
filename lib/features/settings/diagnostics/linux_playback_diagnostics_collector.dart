@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 
@@ -9,7 +10,9 @@ import '../../../core/services/linux_mpv_probe.dart';
 import '../../../core/services/linux_playback_controller.dart';
 import '../../../data/repositories/audio_output_device_service_provider.dart';
 import '../../../data/repositories/host_platform_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../player/player_providers.dart';
+import '../hub/language_controller.dart';
 import '../playback/audio_output_controller.dart';
 
 /// Reads the libmpv properties Linthra has configured, for the collector.
@@ -63,8 +66,12 @@ class LinuxPlaybackDiagnosticsCollector {
   final Ref _ref;
 
   /// Builds the copyable report text.
-  Future<String> buildReport() async =>
-      LinuxPlaybackDiagnostics.report(await collect());
+  Future<String> buildReport() async => LinuxPlaybackDiagnostics.report(
+      lookupAppLocalizations(
+        _ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      ),
+      await collect());
 
   /// Gathers the snapshot.
   Future<LinuxPlaybackDiagnosticsData> collect() async {

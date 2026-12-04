@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Which audio backend a Linux build is playing through.
 enum LinuxPlaybackBackend {
@@ -372,55 +373,77 @@ abstract final class LinuxPlaybackDiagnostics {
   /// built before anything has played is still valid and still useful — an
   /// unprobed libmpv and an un-enumerated output list are honest answers, not
   /// failures.
-  static String report(LinuxPlaybackDiagnosticsData data) {
+  static String report(
+      AppLocalizations l10n, LinuxPlaybackDiagnosticsData data) {
     final List<String> lines = <String>[
-      'Linthra Linux playback diagnostics',
-      'Backend: ${data.backend.label}',
+      l10n.diagnosticsLinthraLinuxPlaybackDiagnostics,
+      l10n.diagnosticsBackendLine(data.backend.label),
       if (data.runtimeProblem != null)
-        'Backend runtime: ${data.runtimeProblem!.label}',
-      'libmpv: ${data.libmpv.label}',
-      if (data.libmpvVersion != null) 'libmpv version: ${data.libmpvVersion}',
+        l10n.diagnosticsBackendRuntime(data.runtimeProblem!.label),
+      l10n.diagnosticsLibmpvLabel(data.libmpv.label),
+      if (data.libmpvVersion != null)
+        l10n.diagnosticsLibmpvVersion(data.libmpvVersion!),
       for (final MapEntry<String, String> entry
           in data.mpvProperties.entries.toList()
             ..sort((MapEntry<String, String> a, MapEntry<String, String> b) =>
                 a.key.compareTo(b.key)))
-        'mpv ${entry.key}: ${entry.value}',
-      'Output selection: '
-          '${data.outputSelectionSupported ? 'supported' : 'unsupported'}',
+        l10n.diagnosticsMpvProperty(entry.key, entry.value),
+      l10n.diagnosticsOutputSelectionDataOutputselectionsupported(
+        data.outputSelectionSupported
+            ? l10n.coreSupported
+            : l10n.coreUnsupported,
+      ),
       if (data.outputEnumerationFailed)
-        'Outputs found: unknown (the backend did not answer)'
+        l10n.diagnosticsOutputsFoundUnknownBackendAnswer
       else if (data.outputsEnumerated != null)
-        'Outputs found: ${data.outputsEnumerated}',
-      'Selected output: ${_selectedOutputLine(data)}',
+        l10n.diagnosticsOutputsFound(data.outputsEnumerated!),
+      l10n.diagnosticsSelectedOutput(_selectedOutputLine(data, l10n)),
       if (!data.selectedOutputIsSystemDefault)
-        'Selected output remembered: ${_yesNo(data.selectedOutputRemembered)}',
+        l10n.diagnosticsSelectedOutputRemembered(
+          _yesNo(data.selectedOutputRemembered, l10n),
+        ),
       if (data.savedOutputUnavailable)
-        'Saved output: unavailable (using the system default)',
-      if (data.lastSelectionFailed) 'Last output switch: refused by backend',
-      'Suspend/resume recovery: '
-          '${data.suspendRecoveryEnabled ? 'enabled' : 'disabled'}',
-      if (data.playbackStatus != null) 'Playback state: ${data.playbackStatus}',
-      _failuresLine(data),
+        l10n.diagnosticsSavedOutputUnavailableUsingSystemDefault,
+      if (data.lastSelectionFailed) l10n.diagnosticsLastOutputSwitchRefused,
+      l10n.diagnosticsSuspendResumeRecoveryDataSuspendrecoveryenabled(
+        data.suspendRecoveryEnabled ? l10n.coreEnabled : l10n.coreDisabled,
+      ),
+      if (data.playbackStatus != null)
+        l10n.diagnosticsPlaybackState(data.playbackStatus!),
+      _failuresLine(data, l10n),
     ];
     return lines.join('\n');
   }
 
-  static String _selectedOutputLine(LinuxPlaybackDiagnosticsData data) {
-    if (data.selectedOutputIsSystemDefault) return 'system default';
-    return '${data.selectedOutputKind.label}, via '
-        '${data.selectedOutputDriver.label}';
+  static String _selectedOutputLine(
+    LinuxPlaybackDiagnosticsData data,
+    AppLocalizations l10n,
+  ) {
+    if (data.selectedOutputIsSystemDefault) {
+      return l10n.diagnosticsSystemDefault;
+    }
+    return l10n.diagnosticsKindViaDriver(
+      data.selectedOutputKind.label,
+      data.selectedOutputDriver.label,
+    );
   }
 
-  static String _failuresLine(LinuxPlaybackDiagnosticsData data) {
-    if (data.recentFailures.isEmpty) return 'Recent playback failures: none';
+  static String _failuresLine(
+    LinuxPlaybackDiagnosticsData data,
+    AppLocalizations l10n,
+  ) {
+    if (data.recentFailures.isEmpty) {
+      return l10n.diagnosticsRecentFailuresNone;
+    }
     final Iterable<LinuxPlaybackFailure> shown =
         data.recentFailures.take(maxReportedFailureKinds);
     final String body = <String>[
       for (final LinuxPlaybackFailure failure in shown)
-        '${failure.kind} ×${failure.count}',
+        l10n.diagnosticsFailureCount(failure.kind, failure.count),
     ].join(', ');
-    return 'Recent playback failures: $body';
+    return l10n.diagnosticsRecentFailures(body);
   }
 
-  static String _yesNo(bool value) => value ? 'yes' : 'no';
+  static String _yesNo(bool value, AppLocalizations l10n) =>
+      value ? l10n.coreYes : l10n.coreNo;
 }
