@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/external_link_launcher_provider.dart';
@@ -16,8 +17,10 @@ import '../../../core/sources/plex/plex_pin_auth.dart';
 import '../../../core/sources/plex/plex_tv_api.dart';
 import '../../../data/repositories/plex_session_store_provider.dart';
 import '../../../data/repositories/remote_cache_index_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/source_preference_controller.dart';
 import '../../player/queue_account_switch.dart';
+import '../hub/language_controller.dart';
 import '../local_network/local_network_providers.dart';
 import 'plex_settings_providers.dart';
 import 'plex_settings_state.dart';
@@ -49,6 +52,11 @@ import 'plex_sync_controller.dart';
 /// state comes from a static, token-free [PlexException] factory. See
 /// docs/servers/plex.md → Token safety rules.
 class PlexSettingsController extends Notifier<PlexSettingsState> {
+  AppLocalizations get _l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   PlexSession? _session;
   late final Future<void> _initialLoad;
 
@@ -252,9 +260,9 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
         phase: PlexConnectionPhase.tested,
         baseUrl: url,
         serverVersion: identity.version,
-        statusMessage: 'Found your Plex Media Server'
-            '${identity.version != null ? ' (${identity.version})' : ''} '
-            'and it accepted the token.',
+        statusMessage: _l10n.plexFoundServerAcceptedToken(
+          identity.version != null ? ' (${identity.version})' : '',
+        ),
       );
       return true;
     } catch (error) {
@@ -325,7 +333,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     state = state.copyWith(
       phase: PlexConnectionPhase.linking,
       servers: const <PlexServerChoice>[],
-      statusMessage: 'Contacting plex.tv…',
+      statusMessage: _l10n.settingsContactingPlexTv,
       errorMessage: null,
       errorKind: null,
     );
@@ -351,8 +359,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       return;
     }
     state = state.copyWith(
-      statusMessage: 'Approve Linthra on the Plex sign-in page that just '
-          'opened, then come back here.',
+      statusMessage: _l10n.settingsApproveLinthraPlexSignPageOpened,
     );
 
     final String? accountToken;
@@ -381,7 +388,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     // gate the sign-in.
     state = state.copyWith(
       phase: PlexConnectionPhase.loadingUsers,
-      statusMessage: 'Signed in. Finding your Plex users…',
+      statusMessage: _l10n.settingsSignedFindingPlexUsers,
     );
     List<PlexHomeUser> users;
     try {
@@ -416,7 +423,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   Future<void> _continueToServers(String accountToken, int attempt) async {
     state = state.copyWith(
       phase: PlexConnectionPhase.loadingServers,
-      statusMessage: 'Finding your Plex Media Servers…',
+      statusMessage: _l10n.settingsFindingPlexMediaServers,
     );
     final List<PlexResource> servers;
     try {
@@ -489,7 +496,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     final int attempt = _linkAttempt;
 
     final String who =
-        picked.title.isNotEmpty ? picked.title : 'your Plex user';
+        picked.title.isNotEmpty ? picked.title : _l10n.settingsPlexUser;
     state = state.copyWith(
       phase: PlexConnectionPhase.loadingServers,
       statusMessage: 'Switching to $who…',
@@ -518,9 +525,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
         state = state.copyWith(
           phase: PlexConnectionPhase.pickingUser,
           statusMessage: null,
-          errorMessage: pinIssue
-              ? "That PIN wasn't accepted. Check it and try again."
-              : error.message,
+          errorMessage:
+              pinIssue ? _l10n.settingsPinWasnAcceptedCheckTry : error.message,
           errorKind: error.kind,
         );
         return false;
@@ -565,8 +571,9 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     state = state.copyWith(
       phase: PlexConnectionPhase.connecting,
       servers: _choicesFor(_flowServers),
-      statusMessage: 'Connecting to '
-          '${server.name.isNotEmpty ? server.name : 'your Plex server'}…',
+      statusMessage: _l10n.plexConnectingTo(
+        server.name.isNotEmpty ? server.name : _l10n.plexYourServer,
+      ),
       errorMessage: null,
       errorKind: null,
     );
@@ -780,7 +787,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       for (final PlexHomeUser user in users)
         PlexUserChoice(
           uuid: user.uuid,
-          title: user.title.isNotEmpty ? user.title : 'Plex user',
+          title: user.title.isNotEmpty ? user.title : _l10n.settingsPlexUser2,
           admin: user.admin,
           restricted: user.restricted,
           protected: user.protected,
@@ -795,7 +802,9 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       for (final PlexResource server in servers)
         PlexServerChoice(
           clientIdentifier: server.clientIdentifier,
-          name: server.name.isNotEmpty ? server.name : 'Plex Media Server',
+          name: server.name.isNotEmpty
+              ? server.name
+              : _l10n.settingsPlexMediaServer,
           productVersion: server.productVersion,
           owned: server.owned,
         ),
@@ -1031,9 +1040,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     }
     state = PlexSettingsState(
       statusMessage: catalogCleared
-          ? 'Disconnected. Your Plex session and synced Plex tracks were '
-              'removed from this device.'
-          : 'Disconnected. Your Plex session was removed from this device.',
+          ? _l10n.settingsDisconnectedPlexSessionSyncedPlexTracks
+          : _l10n.settingsDisconnectedPlexSessionRemovedDevice,
     );
     // Drop this server's prepared-track records from the durable remote cache
     // index so a disconnected library leaves no footprint. Done after the
@@ -1093,7 +1101,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   /// the keyring and what to do about it. Never carries any part of the value
   /// that was being read or written (see [SecureStorageException]).
   String _storageRemedy(Object error) =>
-      error is SecureStorageException ? error.remedy : 'Try again.';
+      error is SecureStorageException ? error.remedy : _l10n.settingsTry;
 
   /// Reports a failure without dropping an existing connection: a failed test
   /// or re-connect attempt keeps any session that's still valid — the
@@ -1138,9 +1146,10 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     final String where =
         (session.serverName != null && session.serverName!.isNotEmpty)
             ? session.serverName!
-            : 'your Plex server';
-    return 'Connected to $where'
-        '${version != null && version.isNotEmpty ? ' (Plex Media Server $version)' : ''}.';
+            : _l10n.plexYourServer;
+    return version != null && version.isNotEmpty
+        ? _l10n.plexConnectedToVersion(where, version)
+        : _l10n.plexConnectedTo(where);
   }
 }
 
