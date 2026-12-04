@@ -66,8 +66,10 @@ class PlaybackSourceStrategySettingsSection extends ConsumerWidget {
                     RadioListTile<PlaybackSourceStrategy>(
                       contentPadding: EdgeInsets.zero,
                       value: strategy,
-                      title: Text(strategy.label),
-                      subtitle: Text(strategy.description),
+                      title:
+                          Text(strategy.label(AppLocalizations.of(context)!)),
+                      subtitle: Text(
+                          strategy.description(AppLocalizations.of(context)!)),
                     ),
                 ],
               ),

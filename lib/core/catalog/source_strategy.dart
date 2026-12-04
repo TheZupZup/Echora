@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import 'source_capability.dart';
 
 /// A user-selectable strategy for ordering the source candidates of a song that
@@ -14,52 +15,49 @@ import 'source_capability.dart';
 /// PR1/PR2 behaviour exactly.
 enum PlaybackSourceStrategy {
   /// Keep the default-provider order (PR1/PR2). The identity ordering.
-  preferDefault(
-    'Prefer default provider',
-    'Use your default source order. Linthra still falls back to another copy '
-        'if it fails.',
-  ),
+  preferDefault,
 
   /// Prefer copies that need no network — a downloaded/offline copy first, then
   /// an on-device file — before any server copy. Best for battery and data.
-  preferLocalCache(
-    'Prefer local/cache',
-    'Play a downloaded or on-device copy when there is one. Best for battery '
-        'and data.',
-  ),
+  preferLocalCache,
 
   /// Prefer the copy with the higher known quality. When quality is unknown it
   /// is left in its default position (never guessed), so a lower-quality copy is
   /// not silently chosen.
-  preferHighestQuality(
-    'Prefer highest quality',
-    'Play the higher-quality copy when Linthra knows the quality; otherwise '
-        'keep your default order.',
-  ),
+  preferHighestQuality,
 
   /// Prefer the copy that uses less data — cache/local first, then the known
   /// lower-bitrate server copy. Unknown bitrate/size is left in default order.
-  preferLowerData(
-    'Prefer lower data usage',
-    'Play a cached/on-device copy first, then the lighter server copy when '
-        'Linthra knows the bitrate.',
-  ),
+  preferLowerData,
 
   /// A conservative smart default: cache/local first, otherwise the default
   /// order. It avoids reordering server copies on guesses, so the chosen source
   /// stays stable between songs.
-  automaticBalanced(
-    'Automatic (balanced)',
-    'Use cached/on-device copies when handy, otherwise your default order.',
-  );
-
-  const PlaybackSourceStrategy(this.label, this.description);
+  automaticBalanced;
 
   /// A short, safe label for the settings UI.
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+        PlaybackSourceStrategy.preferDefault => l10n.corePreferDefaultProvider,
+        PlaybackSourceStrategy.preferLocalCache => l10n.corePreferLocalCache,
+        PlaybackSourceStrategy.preferHighestQuality =>
+          l10n.corePreferHighestQuality,
+        PlaybackSourceStrategy.preferLowerData => l10n.corePreferLowerDataUsage,
+        PlaybackSourceStrategy.automaticBalanced => l10n.coreStrategyAutomatic,
+      };
 
   /// A one-line, safe explanation for the settings UI.
-  final String description;
+  String description(AppLocalizations l10n) => switch (this) {
+        PlaybackSourceStrategy.preferDefault =>
+          l10n.coreUseDefaultSourceOrderLinthraStill,
+        PlaybackSourceStrategy.preferLocalCache =>
+          l10n.corePlayDownloadedDeviceCopyBestBattery,
+        PlaybackSourceStrategy.preferHighestQuality =>
+          l10n.corePlayHigherQualityCopyLinthraKnows,
+        PlaybackSourceStrategy.preferLowerData =>
+          l10n.corePlayCachedDeviceCopyFirstLighter,
+        PlaybackSourceStrategy.automaticBalanced =>
+          l10n.coreUseCachedDeviceCopiesHandyOtherwise,
+      };
 
   /// Parses a persisted [name], falling back to [preferDefault] for an absent or
   /// unrecognised value — so a missing/old setting never changes behaviour.

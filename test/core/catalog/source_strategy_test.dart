@@ -1,6 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/catalog/source_capability.dart';
 import 'package:linthra/core/catalog/source_strategy.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A tagged candidate so tests can assert the resulting *order* by tag while the
 /// strategy reads the capability via [profileOf].
@@ -216,7 +220,10 @@ void main() {
 
     test('strategy labels/descriptions expose no URLs, hosts, or paths', () {
       for (final s in PlaybackSourceStrategy.values) {
-        for (final String text in <String>[s.label, s.description]) {
+        for (final String text in <String>[
+          s.label(_l10n),
+          s.description(_l10n)
+        ]) {
           expect(text, isNot(contains('://')));
           expect(text.toLowerCase(), isNot(contains('http')));
           expect(text, isNot(contains(r'\')));
