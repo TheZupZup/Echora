@@ -25,7 +25,7 @@ codegen-units = 1
 panic = "unwind"
 
 [dependencies]
-flutter_rust_bridge = "=2.13.0"
+flutter_rust_bridge = "=2.11.1"
 # HTTP for the server clients (docs/development/rust-backend.md, Phase 2).
 # TLS is rustls with ring, verified against the platform's own trust store
 # (rustls-platform-verifier), never a bundled root list: a server behind a
@@ -36,14 +36,14 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 # this very release (android/app/src/main/java/org/rustls/platformverifier/).
 rustls-platform-verifier = "=0.7.1"
 # The Subsonic token, md5(password + salt) (src/subsonic/request.rs).
-md-5 = "0.11"
+md-5 = "0.10"
 # SHA-256 for the fingerprints and cache names (src/hash.rs). Already in the
 # build: rustls' ring provider is this very crate, so no new code is compiled.
 ring = "0.17"
 # The music catalog's SQLite file (src/catalog/), read and written as drift
 # did. SQLite is compiled in ("bundled"), so every platform runs the same
 # engine, whatever its system has or lacks.
-rusqlite = { version = "=0.43.0", features = ["bundled"] }
+rusqlite = { version = "=0.41.1", features = ["bundled"] }
 
 [target.'cfg(target_os = "android")'.dependencies]
 # The JNI handles rustls-platform-verifier needs to reach Android's trust

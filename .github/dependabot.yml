@@ -61,6 +61,12 @@ updates:
     directory: "/native/linthra_core"
     schedule:
       interval: "weekly"
+    # flutter_rust_bridge is pinned in lockstep with the Dart package of the
+    # same name (pubspec.yaml) and the generated bindings in lib/core/native/.
+    # A Cargo-only bump leaves the app unable to start its bridge (#1037), so it
+    # is raised by hand, with the three moved together.
+    ignore:
+      - dependency-name: "flutter_rust_bridge"
     groups:
       cargo:
         patterns:
