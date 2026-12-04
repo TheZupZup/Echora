@@ -1344,6 +1344,14 @@ class SensitiveActivation(ScannerTestCase):
             self.build({"lib/ui/panel.dart": base}, {"lib/ui/panel.dart": head})
         )
 
+    def test_removing_a_markup_comment_closed_by_a_bang_delimiter(self):
+        """HTML also ends a comment with `--!>`, as well as `-->`."""
+        base = "class P {\n<!--\n  final c = HttpClient();\n--!>\n}\n"
+        head = "class P {\n<!--\n  final c = HttpClient();\n\n}\n"
+        self.assertSensitive(
+            self.build({"lib/ui/panel.dart": base}, {"lib/ui/panel.dart": head})
+        )
+
     def test_editing_beside_sensitive_code_stays_ordinary(self):
         """The load-bearing case: 356 files hold a sensitive match.
 
