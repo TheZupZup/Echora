@@ -1,6 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/app_diagnostics.dart';
 import 'package:linthra/core/services/audio_decoder_capabilities.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The facts AudioCapabilitiesChannel.kt reports for a device, as the channel
 /// delivers them.
@@ -143,6 +147,7 @@ void main() {
 
   group('diagnostics report', () {
     String reportFor(AudioDecoderCapabilities caps) => AppDiagnostics.report(
+          _l10n,
           AppDiagnosticsData(
             appVersion: '0.2.8',
             androidVersion: 'NS6574',
@@ -184,8 +189,8 @@ void main() {
     });
 
     test('omits the lines entirely off Android', () {
-      final String report =
-          AppDiagnostics.report(const AppDiagnosticsData(appVersion: '0.2.8'));
+      final String report = AppDiagnostics.report(
+          _l10n, const AppDiagnosticsData(appVersion: '0.2.8'));
       expect(report, isNot(contains('Android SDK')));
       expect(report, isNot(contains('FLAC decoding')));
       expect(report, isNot(contains('Platform audio decoders')));

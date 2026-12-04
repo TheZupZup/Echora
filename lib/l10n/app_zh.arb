@@ -664,5 +664,123 @@
   "coreChannelReleaseCandidate": "候选发布版",
   "@coreChannelReleaseCandidate": {
     "description": "[core] Release channel label"
+  },
+  "coreYes": "是",
+  "@coreYes": {
+    "description": "[core] Boolean value word in reports"
+  },
+  "coreNo": "否",
+  "@coreNo": {
+    "description": "[core] Boolean value word in reports"
+  },
+  "coreEnabled": "已启用",
+  "@coreEnabled": {
+    "description": "[core] Toggle value word in reports"
+  },
+  "coreDisabled": "已停用",
+  "@coreDisabled": {
+    "description": "[core] Toggle value word in reports"
+  },
+  "coreNone": "无",
+  "@coreNone": {
+    "description": "[core] Empty-value word in reports"
+  },
+  "diagnosticsSelected": "已选择",
+  "@diagnosticsSelected": {
+    "description": "[diagnostics] Folder-selection state"
+  },
+  "diagnosticsNotSelected": "未选择",
+  "@diagnosticsNotSelected": {
+    "description": "[diagnostics] Folder-selection state"
+  },
+  "diagnosticsPersisted": "已持久化",
+  "@diagnosticsPersisted": {
+    "description": "[diagnostics] Permission state"
+  },
+  "diagnosticsNotPersisted": "未持久化",
+  "@diagnosticsNotPersisted": {
+    "description": "[diagnostics] Permission state"
+  },
+  "diagnosticsCacheUsedOfLimit": "缓存：{used} / {limit}",
+  "@diagnosticsCacheUsedOfLimit": {
+    "description": "[diagnostics] Cache usage line",
+    "placeholders": {
+      "used": {
+        "description": "used"
+      },
+      "limit": {
+        "description": "limit"
+      }
+    }
+  },
+  "diagnosticsAndroidVersion": "Android：{version}",
+  "@diagnosticsAndroidVersion": {
+    "description": "[diagnostics] Android version line",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "diagnosticsAbi": "ABI：{abis}",
+  "@diagnosticsAbi": {
+    "description": "[diagnostics] ABI list line",
+    "placeholders": {
+      "abis": {
+        "description": "abis"
+      }
+    }
+  },
+  "diagnosticsDevice": "设备：{model}",
+  "@diagnosticsDevice": {
+    "description": "[diagnostics] Device model line",
+    "placeholders": {
+      "model": {
+        "description": "model"
+      }
+    }
+  },
+  "diagnosticsJellyfinState": "Jellyfin：{state}",
+  "@diagnosticsJellyfinState": {
+    "description": "[diagnostics] Jellyfin state line",
+    "placeholders": {
+      "state": {
+        "description": "state"
+      }
+    }
+  },
+  "diagnosticsSubsonicState": "Subsonic：{state}",
+  "@diagnosticsSubsonicState": {
+    "description": "[diagnostics] Subsonic state line",
+    "placeholders": {
+      "state": {
+        "description": "state"
+      }
+    }
+  },
+  "diagnosticsBackendLine": "后端：{backend}",
+  "@diagnosticsBackendLine": {
+    "description": "[diagnostics] Playback backend line",
+    "placeholders": {
+      "backend": {
+        "description": "backend"
+      }
+    }
+  },
+  "diagnosticsLastOutputSwitchRefused": "上次输出切换：后端拒绝",
+  "@diagnosticsLastOutputSwitchRefused": {
+    "description": "[diagnostics] Output switch line"
+  },
+  "coreStoppedSummary": "已停止。{progress}{eviction}",
+  "@coreStoppedSummary": {
+    "description": "[core] Bulk-download stopped summary",
+    "placeholders": {
+      "progress": {
+        "description": "progress"
+      },
+      "eviction": {
+        "description": "eviction"
+      }
+    }
   }
 }

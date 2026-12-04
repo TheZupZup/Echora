@@ -50,6 +50,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
   /// field/toggle state. Pure and synchronous, so the preview updates instantly.
   String _composeReport(BugReportDiagnostics bundle) {
     final String diagnostics = AppDiagnostics.report(
+      AppLocalizations.of(context)!,
       bundle.data,
       includePlayback: _includePlayback,
       includeCache: _includeCache,

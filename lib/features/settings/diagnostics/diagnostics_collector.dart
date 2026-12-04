@@ -58,7 +58,13 @@ class DiagnosticsCollector {
   /// library track count asynchronously; everything else is read synchronously
   /// from the current provider state.
   Future<String> buildReport() async {
-    return AppDiagnostics.report(await collect());
+    return AppDiagnostics.report(
+      lookupAppLocalizations(
+        _ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      ),
+      await collect(),
+    );
   }
 
   /// Gathers the live, display-safe snapshot. Public so the "Report a bug" flow

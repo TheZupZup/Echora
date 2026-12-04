@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/catalog/library_grouping.dart';
@@ -27,8 +28,11 @@ import 'package:linthra/features/settings/jellyfin/jellyfin_availability_control
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/jellyfin/fake_jellyfin_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The reporter's setup, reduced to essentials: a Jellyfin server saved at a
 /// LAN-only address, plus some on-device music.
@@ -446,7 +450,7 @@ void main() {
         libraryTrackCount: 9063,
         unavailableTrackCount: 9000,
       );
-      final String report = AppDiagnostics.report(data);
+      final String report = AppDiagnostics.report(_l10n, data);
       expect(report, contains('Jellyfin: configured (server unreachable)'));
       expect(report, isNot(contains('Jellyfin: connected')));
       // A LAN-only server is still told apart from a public one, without the
@@ -470,7 +474,7 @@ void main() {
         libraryTrackCount: 9063,
         unavailableTrackCount: 0,
       );
-      final String report = AppDiagnostics.report(data);
+      final String report = AppDiagnostics.report(_l10n, data);
       expect(report, contains('Jellyfin: connected'));
       expect(report, isNot(contains('Unavailable tracks')));
     });

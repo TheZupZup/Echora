@@ -1,6 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/app_diagnostics.dart';
 import 'package:linthra/core/models/cache_size.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   group('AppDiagnostics.describeServer', () {
@@ -183,6 +187,7 @@ void main() {
   group('AppDiagnostics.report', () {
     test('includes the requested diagnostic fields', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0-alpha.15',
           androidVersion: 'Android 14 (API 34)',
@@ -235,6 +240,7 @@ void main() {
 
     test('includes the playback state and a hashed current-track id', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           playbackOutput: 'local',
@@ -250,8 +256,8 @@ void main() {
     });
 
     test('omits the playback state / current track lines when absent', () {
-      final String report =
-          AppDiagnostics.report(const AppDiagnosticsData(appVersion: '0.1.0'));
+      final String report = AppDiagnostics.report(
+          _l10n, const AppDiagnosticsData(appVersion: '0.1.0'));
 
       expect(report, isNot(contains('Playback state:')));
       expect(report, isNot(contains('Current track:')));
@@ -259,6 +265,7 @@ void main() {
 
     test('includePlayback: false drops every playback line', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           playbackOutput: 'local',
@@ -275,6 +282,7 @@ void main() {
 
     test('includes the background-playback diagnostic fields', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           notificationPermission: 'denied',
@@ -293,6 +301,7 @@ void main() {
     test('includePlayback: false drops the background-playback playback lines',
         () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           notificationPermission: 'granted',
@@ -315,6 +324,7 @@ void main() {
       // Every field here is a fixed enum-name/label, so a report built from a
       // backgrounded streaming session leaks no token, URL, or track identity.
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           playbackOutput: 'local',
@@ -334,8 +344,8 @@ void main() {
     });
 
     test('omits the background-playback fields when absent', () {
-      final String report =
-          AppDiagnostics.report(const AppDiagnosticsData(appVersion: '0.1.0'));
+      final String report = AppDiagnostics.report(
+          _l10n, const AppDiagnosticsData(appVersion: '0.1.0'));
 
       expect(report, isNot(contains('Notification permission:')));
       expect(report, isNot(contains('Last lifecycle:')));
@@ -345,6 +355,7 @@ void main() {
 
     test('includeCache: false drops the cache line', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           cacheUsedBytes: 2 * CacheSize.bytesPerGb,
@@ -357,8 +368,8 @@ void main() {
     });
 
     test('omits absent optional fields but always reports app version', () {
-      final String report =
-          AppDiagnostics.report(const AppDiagnosticsData(appVersion: '0.1.0'));
+      final String report = AppDiagnostics.report(
+          _l10n, const AppDiagnosticsData(appVersion: '0.1.0'));
 
       expect(report, contains('App version: 0.1.0'));
       expect(report, isNot(contains('Android:')));
@@ -385,6 +396,7 @@ void main() {
       // even a full authenticated URL handed in cannot leak its host, token or
       // credentials.
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           jellyfinState: 'connected',
@@ -429,6 +441,7 @@ void main() {
       // IP or port must not be in it. What is left still tells a LAN-only
       // server from a public one.
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           jellyfinState: 'configured (unreachable)',
@@ -459,6 +472,7 @@ void main() {
   group('AppDiagnostics.report local scan diagnostics', () {
     test('reports the selected folder, access, scan counts, and error', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           localFolderSelected: true,
@@ -491,6 +505,7 @@ void main() {
 
     test('reports a missing folder and a lost grant plainly', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           localFolderSelected: false,
@@ -504,6 +519,7 @@ void main() {
 
     test('reports a not-persisted SAF grant — the removable-SD signal', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           localFolderSelected: true,
@@ -521,6 +537,7 @@ void main() {
 
     test('names a scan could not open are counted, not named (#817)', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           localFolderSelected: true,
@@ -537,6 +554,7 @@ void main() {
 
     test('a completed scan with no error still reports a positive status', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           localFolderSelected: true,
@@ -554,6 +572,7 @@ void main() {
 
     test('reports the last scan error kind when present', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           localScanError: 'safTraversal',
@@ -564,8 +583,8 @@ void main() {
     });
 
     test('omits the local-scan lines when the fields are absent', () {
-      final String report =
-          AppDiagnostics.report(const AppDiagnosticsData(appVersion: '0.1.0'));
+      final String report = AppDiagnostics.report(
+          _l10n, const AppDiagnosticsData(appVersion: '0.1.0'));
 
       expect(report, isNot(contains('Local folder:')));
       expect(report, isNot(contains('Local folder access:')));
@@ -575,6 +594,7 @@ void main() {
 
     test('the local-scan lines carry no path, URI, or file name', () {
       final String report = AppDiagnostics.report(
+        _l10n,
         const AppDiagnosticsData(
           appVersion: '0.1.0',
           localFolderSelected: true,

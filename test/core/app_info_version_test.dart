@@ -172,10 +172,10 @@ void main() {
 
   test('diagnostics report carries the effective app version', () {
     // Settings ▸ Diagnostics and "Report a bug" both render the version through
-    // AppDiagnostics.report(appVersion: AppInfo.version); confirm the effective
+    // AppDiagnostics.report(_l10n, appVersion: AppInfo.version); confirm the effective
     // version flows into that output.
-    final String report =
-        AppDiagnostics.report(AppDiagnosticsData(appVersion: AppInfo.version));
+    final String report = AppDiagnostics.report(
+        _l10n, AppDiagnosticsData(appVersion: AppInfo.version));
     expect(report, contains('App version: ${AppInfo.version}'));
   });
 }

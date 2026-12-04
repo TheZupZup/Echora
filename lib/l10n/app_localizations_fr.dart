@@ -5737,4 +5737,75 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coreChannelReleaseCandidate => 'Release candidate';
+
+  @override
+  String get coreYes => 'yes';
+
+  @override
+  String get coreNo => 'no';
+
+  @override
+  String get coreEnabled => 'enabled';
+
+  @override
+  String get coreDisabled => 'disabled';
+
+  @override
+  String get coreNone => 'none';
+
+  @override
+  String get diagnosticsSelected => 'selected';
+
+  @override
+  String get diagnosticsNotSelected => 'not selected';
+
+  @override
+  String get diagnosticsPersisted => 'persisted';
+
+  @override
+  String get diagnosticsNotPersisted => 'not persisted';
+
+  @override
+  String diagnosticsCacheUsedOfLimit(Object used, Object limit) {
+    return 'Cache: $used of $limit';
+  }
+
+  @override
+  String diagnosticsAndroidVersion(Object version) {
+    return 'Android: $version';
+  }
+
+  @override
+  String diagnosticsAbi(Object abis) {
+    return 'ABI: $abis';
+  }
+
+  @override
+  String diagnosticsDevice(Object model) {
+    return 'Device: $model';
+  }
+
+  @override
+  String diagnosticsJellyfinState(Object state) {
+    return 'Jellyfin: $state';
+  }
+
+  @override
+  String diagnosticsSubsonicState(Object state) {
+    return 'Subsonic: $state';
+  }
+
+  @override
+  String diagnosticsBackendLine(Object backend) {
+    return 'Backend: $backend';
+  }
+
+  @override
+  String get diagnosticsLastOutputSwitchRefused =>
+      'Last output switch: refused by backend';
+
+  @override
+  String coreStoppedSummary(Object progress, Object eviction) {
+    return 'Stopped. $progress$eviction';
+  }
 }

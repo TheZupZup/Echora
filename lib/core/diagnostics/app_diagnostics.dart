@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import '../models/cache_size.dart';
 
 /// An immutable, display-safe snapshot of everything the diagnostics report can
@@ -250,75 +251,100 @@ abstract final class AppDiagnostics {
   /// those toggles off. Both default to true, so the plain Diagnostics export is
   /// unchanged.
   static String report(
+    AppLocalizations l10n,
     AppDiagnosticsData data, {
     bool includePlayback = true,
     bool includeCache = true,
   }) {
     final String? jellyfinServer = describeServer(data.jellyfinHost);
     final String? subsonicServer = describeServer(data.subsonicHost);
-    final String? cache = includeCache ? _cacheLine(data) : null;
+    final String? cache = includeCache ? _cacheLine(data, l10n) : null;
     final List<String> lines = <String>[
-      'Linthra diagnostics',
-      'App version: ${data.appVersion}',
-      if (_has(data.androidVersion)) 'Android: ${data.androidVersion}',
-      if (data.androidSdkInt != null) 'Android SDK: ${data.androidSdkInt}',
+      l10n.diagnosticsLinthraDiagnostics,
+      l10n.diagnosticsAppVersion(data.appVersion),
+      if (_has(data.androidVersion))
+        l10n.diagnosticsAndroidVersion(data.androidVersion!),
+      if (data.androidSdkInt != null)
+        l10n.diagnosticsAndroidSdk(data.androidSdkInt!),
       if (data.androidAbis != null && data.androidAbis!.isNotEmpty)
-        'ABI: ${data.androidAbis!.join(', ')}',
-      if (_has(data.flacDecoding)) 'FLAC decoding: ${data.flacDecoding}',
+        l10n.diagnosticsAbi(data.androidAbis!.join(', ')),
+      if (_has(data.flacDecoding))
+        l10n.diagnosticsFlacDecoding(data.flacDecoding!),
       if (data.platformAudioFormats != null)
-        'Platform audio decoders: '
-            '${data.platformAudioFormats!.isEmpty ? 'none' : data.platformAudioFormats!.join(', ')}',
-      if (_has(data.deviceModel)) 'Device: ${data.deviceModel}',
-      if (data.jellyfinState != null) 'Jellyfin: ${data.jellyfinState}',
-      if (jellyfinServer != null) 'Jellyfin server: $jellyfinServer',
-      if (data.subsonicState != null) 'Subsonic: ${data.subsonicState}',
-      if (subsonicServer != null) 'Subsonic server: $subsonicServer',
+        l10n.diagnosticsPlatformAudioDecodersDataPlatformaudioformatsIsempty(
+          data.platformAudioFormats!.isEmpty
+              ? l10n.coreNone
+              : data.platformAudioFormats!.join(', '),
+        ),
+      if (_has(data.deviceModel)) l10n.diagnosticsDevice(data.deviceModel!),
+      if (data.jellyfinState != null)
+        l10n.diagnosticsJellyfinState(data.jellyfinState!),
+      if (jellyfinServer != null)
+        l10n.diagnosticsJellyfinServer(jellyfinServer),
+      if (data.subsonicState != null)
+        l10n.diagnosticsSubsonicState(data.subsonicState!),
+      if (subsonicServer != null)
+        l10n.diagnosticsSubsonicServer(subsonicServer),
       if (_has(data.subsonicSyncState))
-        'Subsonic sync: ${data.subsonicSyncState}',
+        l10n.diagnosticsSubsonicSync(data.subsonicSyncState!),
       if (data.subsonicTrackCount != null)
-        'Subsonic tracks: ${data.subsonicTrackCount}',
+        l10n.diagnosticsSubsonicTracks(data.subsonicTrackCount!),
       if (data.libraryTrackCount != null)
-        'Library tracks: ${data.libraryTrackCount}',
+        l10n.diagnosticsLibraryTracks(data.libraryTrackCount!),
       if (data.unavailableTrackCount != null && data.unavailableTrackCount! > 0)
-        'Unavailable tracks (hidden, not deleted): '
-            '${data.unavailableTrackCount}',
+        l10n.diagnosticsUnavailableTracksHiddenDeleted(
+            data.unavailableTrackCount!),
       if (data.localFolderSelected != null)
-        'Local folder: ${data.localFolderSelected! ? 'selected' : 'not selected'}',
+        l10n.diagnosticsLocalFolderDataLocalfolderselected(
+          data.localFolderSelected!
+              ? l10n.diagnosticsSelected
+              : l10n.diagnosticsNotSelected,
+        ),
       if (data.localPersistedPermission != null)
-        'Local folder access: '
-            '${data.localPersistedPermission! ? 'persisted' : 'not persisted'}',
-      if (data.localScanFilesVisited != null) _localScanLine(data),
+        l10n.diagnosticsLocalFolderAccessDataLocalpersistedpermission(
+          data.localPersistedPermission!
+              ? l10n.diagnosticsPersisted
+              : l10n.diagnosticsNotPersisted,
+        ),
+      if (data.localScanFilesVisited != null) _localScanLine(data, l10n),
       if (data.localScanRecursive != null)
-        'Local scan recursive: ${_yesNo(data.localScanRecursive!)}',
+        l10n.diagnosticsLocalScanRecursive(
+            _yesNo(data.localScanRecursive!, l10n)),
       if (data.localSupportedExtensions != null &&
           data.localSupportedExtensions!.isNotEmpty)
-        'Local supported types: ${data.localSupportedExtensions!.join(', ')}',
+        l10n.diagnosticsLocalSupportedTypesDataLocalsupportedextensionsJoin(
+          data.localSupportedExtensions!.join(', '),
+        ),
       if (_has(data.localScanError))
-        'Local scan error: ${data.localScanError}'
+        l10n.diagnosticsLocalScanError(data.localScanError!)
       else if (data.localScanFilesVisited != null)
-        'Local scan status: ok',
+        l10n.diagnosticsLocalScanStatusOk,
       if (cache != null) cache,
       if (includePlayback && data.playbackOutput != null)
-        'Playback output: ${data.playbackOutput}',
+        l10n.diagnosticsPlaybackOutput(data.playbackOutput!),
       if (includePlayback && data.playbackStatus != null)
-        'Playback state: ${data.playbackStatus}',
+        l10n.diagnosticsPlaybackState(data.playbackStatus!),
       if (includePlayback && data.currentTrackIdHash != null)
-        'Current track: ${data.currentTrackIdHash}',
+        l10n.diagnosticsCurrentTrack(data.currentTrackIdHash!),
       if (includePlayback && data.playbackStateAtBackground != null)
-        'Playback at last background: ${data.playbackStateAtBackground}',
+        l10n.diagnosticsPlaybackLastBackground(data.playbackStateAtBackground!),
       if (_has(data.lastLifecycleState))
-        'Last lifecycle: ${data.lastLifecycleState}',
+        l10n.diagnosticsLastLifecycle(data.lastLifecycleState!),
       if (_has(data.notificationPermission))
-        'Notification permission: ${data.notificationPermission}',
-      'Last error: ${data.lastErrorKind ?? 'none'}',
+        l10n.diagnosticsNotificationPermission(data.notificationPermission!),
+      l10n.diagnosticsLastErrorDataLasterrorkind(
+          data.lastErrorKind ?? l10n.coreNone),
       if (includePlayback && _has(data.lastInterruptionKind))
-        'Last interruption: ${data.lastInterruptionKind}',
-      'Cast available: ${_yesNo(data.castAvailable)}',
-      'Cast connected: ${_yesNo(data.castConnected)}',
-      'Android Auto supported: ${_yesNo(data.androidAutoSupported)}',
-      'Offline cache: ${_enabledDisabled(data.offlineCacheEnabled)}',
+        l10n.diagnosticsLastInterruption(data.lastInterruptionKind!),
+      l10n.diagnosticsCastAvailable(_yesNo(data.castAvailable, l10n)),
+      l10n.diagnosticsCastConnected(_yesNo(data.castConnected, l10n)),
+      l10n.diagnosticsAndroidAutoSupported(
+          _yesNo(data.androidAutoSupported, l10n)),
+      l10n.diagnosticsOfflineCache(
+          _enabledDisabled(data.offlineCacheEnabled, l10n)),
       if (data.smartPrecacheEnabled != null)
-        'Smart pre-cache: ${_enabledDisabled(data.smartPrecacheEnabled!)}',
+        l10n.diagnosticsSmartPreCache(
+            _enabledDisabled(data.smartPrecacheEnabled!, l10n)),
     ];
     return lines.join('\n');
   }
@@ -327,23 +353,29 @@ abstract final class AppDiagnostics {
   /// scan walked, how many looked like audio, how many were imported, how many
   /// were skipped as unsupported, and how many could not be read. Only counts —
   /// never a path or file name.
-  static String _localScanLine(AppDiagnosticsData data) {
+  static String _localScanLine(AppDiagnosticsData data, AppLocalizations l10n) {
     final int audio = data.localScanAudioCandidates ?? 0;
-    return 'Local scan: visited ${data.localScanFilesVisited ?? 0} files, '
-        '${data.localScanFoldersVisited ?? 0} folders, '
-        'audio $audio, '
-        'imported ${data.localScanImportedTracks ?? audio}, '
-        'skipped ${data.localScanSkippedUnsupported ?? 0}, '
-        'read failures ${data.localScanReadFailures ?? 0}'
-        '${(data.localScanUnopenableNames ?? 0) > 0 ? ', unopenable names ${data.localScanUnopenableNames}' : ''}';
+    return l10n.diagnosticsLocalScanVisitedFilesFoldersAudio(
+      data.localScanFilesVisited ?? 0,
+      data.localScanFoldersVisited ?? 0,
+      audio,
+      data.localScanImportedTracks ?? audio,
+      data.localScanSkippedUnsupported ?? 0,
+      data.localScanReadFailures ?? 0,
+      (data.localScanUnopenableNames ?? 0) > 0
+          ? ', unopenable names ${data.localScanUnopenableNames}'
+          : '',
+    );
   }
 
-  static String? _cacheLine(AppDiagnosticsData data) {
+  static String? _cacheLine(AppDiagnosticsData data, AppLocalizations l10n) {
     final int? used = data.cacheUsedBytes;
     final int? limit = data.cacheLimitBytes;
     if (used == null || limit == null) return null;
-    return 'Cache: ${CacheSize.formatBytes(used)} of '
-        '${CacheSize.formatBytes(limit)}';
+    return l10n.diagnosticsCacheUsedOfLimit(
+      CacheSize.formatBytes(used),
+      CacheSize.formatBytes(limit),
+    );
   }
 
   static bool _has(String? value) => value != null && value.isNotEmpty;
@@ -454,7 +486,9 @@ abstract final class AppDiagnostics {
     return basename.isEmpty ? '…' : '…/$basename';
   }
 
-  static String _yesNo(bool value) => value ? 'yes' : 'no';
+  static String _yesNo(bool value, AppLocalizations l10n) =>
+      value ? l10n.coreYes : l10n.coreNo;
 
-  static String _enabledDisabled(bool value) => value ? 'enabled' : 'disabled';
+  static String _enabledDisabled(bool value, AppLocalizations l10n) =>
+      value ? l10n.coreEnabled : l10n.coreDisabled;
 }

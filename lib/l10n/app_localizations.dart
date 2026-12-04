@@ -9101,6 +9101,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Release candidate'**
   String get coreChannelReleaseCandidate;
+
+  /// [core] Boolean value word in reports
+  ///
+  /// In en, this message translates to:
+  /// **'yes'**
+  String get coreYes;
+
+  /// [core] Boolean value word in reports
+  ///
+  /// In en, this message translates to:
+  /// **'no'**
+  String get coreNo;
+
+  /// [core] Toggle value word in reports
+  ///
+  /// In en, this message translates to:
+  /// **'enabled'**
+  String get coreEnabled;
+
+  /// [core] Toggle value word in reports
+  ///
+  /// In en, this message translates to:
+  /// **'disabled'**
+  String get coreDisabled;
+
+  /// [core] Empty-value word in reports
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get coreNone;
+
+  /// [diagnostics] Folder-selection state
+  ///
+  /// In en, this message translates to:
+  /// **'selected'**
+  String get diagnosticsSelected;
+
+  /// [diagnostics] Folder-selection state
+  ///
+  /// In en, this message translates to:
+  /// **'not selected'**
+  String get diagnosticsNotSelected;
+
+  /// [diagnostics] Permission state
+  ///
+  /// In en, this message translates to:
+  /// **'persisted'**
+  String get diagnosticsPersisted;
+
+  /// [diagnostics] Permission state
+  ///
+  /// In en, this message translates to:
+  /// **'not persisted'**
+  String get diagnosticsNotPersisted;
+
+  /// [diagnostics] Cache usage line
+  ///
+  /// In en, this message translates to:
+  /// **'Cache: {used} of {limit}'**
+  String diagnosticsCacheUsedOfLimit(Object used, Object limit);
+
+  /// [diagnostics] Android version line
+  ///
+  /// In en, this message translates to:
+  /// **'Android: {version}'**
+  String diagnosticsAndroidVersion(Object version);
+
+  /// [diagnostics] ABI list line
+  ///
+  /// In en, this message translates to:
+  /// **'ABI: {abis}'**
+  String diagnosticsAbi(Object abis);
+
+  /// [diagnostics] Device model line
+  ///
+  /// In en, this message translates to:
+  /// **'Device: {model}'**
+  String diagnosticsDevice(Object model);
+
+  /// [diagnostics] Jellyfin state line
+  ///
+  /// In en, this message translates to:
+  /// **'Jellyfin: {state}'**
+  String diagnosticsJellyfinState(Object state);
+
+  /// [diagnostics] Subsonic state line
+  ///
+  /// In en, this message translates to:
+  /// **'Subsonic: {state}'**
+  String diagnosticsSubsonicState(Object state);
+
+  /// [diagnostics] Playback backend line
+  ///
+  /// In en, this message translates to:
+  /// **'Backend: {backend}'**
+  String diagnosticsBackendLine(Object backend);
+
+  /// [diagnostics] Output switch line
+  ///
+  /// In en, this message translates to:
+  /// **'Last output switch: refused by backend'**
+  String get diagnosticsLastOutputSwitchRefused;
+
+  /// [core] Bulk-download stopped summary
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. {progress}{eviction}'**
+  String coreStoppedSummary(Object progress, Object eviction);
 }
 
 class _AppLocalizationsDelegate

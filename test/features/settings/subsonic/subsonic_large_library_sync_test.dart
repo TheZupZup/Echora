@@ -680,14 +680,16 @@ void main() {
       expect(later.label, 'interrupted, will retry');
       expect(later.trackCount, 4000);
 
-      final String report = AppDiagnostics.report(AppDiagnosticsData(
-        appVersion: 'test',
-        subsonicState: 'connected',
-        subsonicSyncState: live.label,
-        subsonicTrackCount: live.trackCount,
-        libraryTrackCount: 4000,
-        lastErrorKind: live.errorKind,
-      ));
+      final String report = AppDiagnostics.report(
+          _l10n,
+          AppDiagnosticsData(
+            appVersion: 'test',
+            subsonicState: 'connected',
+            subsonicSyncState: live.label,
+            subsonicTrackCount: live.trackCount,
+            libraryTrackCount: 4000,
+            lastErrorKind: live.errorKind,
+          ));
       expect(report, contains('Subsonic sync: failed: notReachable'));
       expect(report, contains('Subsonic tracks: 4000'));
       expect(report, contains('Library tracks: 4000'));

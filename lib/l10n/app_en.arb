@@ -7568,5 +7568,123 @@
   "coreChannelReleaseCandidate": "Release candidate",
   "@coreChannelReleaseCandidate": {
     "description": "[core] Release channel label"
+  },
+  "coreYes": "yes",
+  "@coreYes": {
+    "description": "[core] Boolean value word in reports"
+  },
+  "coreNo": "no",
+  "@coreNo": {
+    "description": "[core] Boolean value word in reports"
+  },
+  "coreEnabled": "enabled",
+  "@coreEnabled": {
+    "description": "[core] Toggle value word in reports"
+  },
+  "coreDisabled": "disabled",
+  "@coreDisabled": {
+    "description": "[core] Toggle value word in reports"
+  },
+  "coreNone": "none",
+  "@coreNone": {
+    "description": "[core] Empty-value word in reports"
+  },
+  "diagnosticsSelected": "selected",
+  "@diagnosticsSelected": {
+    "description": "[diagnostics] Folder-selection state"
+  },
+  "diagnosticsNotSelected": "not selected",
+  "@diagnosticsNotSelected": {
+    "description": "[diagnostics] Folder-selection state"
+  },
+  "diagnosticsPersisted": "persisted",
+  "@diagnosticsPersisted": {
+    "description": "[diagnostics] Permission state"
+  },
+  "diagnosticsNotPersisted": "not persisted",
+  "@diagnosticsNotPersisted": {
+    "description": "[diagnostics] Permission state"
+  },
+  "diagnosticsCacheUsedOfLimit": "Cache: {used} of {limit}",
+  "@diagnosticsCacheUsedOfLimit": {
+    "description": "[diagnostics] Cache usage line",
+    "placeholders": {
+      "used": {
+        "description": "used"
+      },
+      "limit": {
+        "description": "limit"
+      }
+    }
+  },
+  "diagnosticsAndroidVersion": "Android: {version}",
+  "@diagnosticsAndroidVersion": {
+    "description": "[diagnostics] Android version line",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      }
+    }
+  },
+  "diagnosticsAbi": "ABI: {abis}",
+  "@diagnosticsAbi": {
+    "description": "[diagnostics] ABI list line",
+    "placeholders": {
+      "abis": {
+        "description": "abis"
+      }
+    }
+  },
+  "diagnosticsDevice": "Device: {model}",
+  "@diagnosticsDevice": {
+    "description": "[diagnostics] Device model line",
+    "placeholders": {
+      "model": {
+        "description": "model"
+      }
+    }
+  },
+  "diagnosticsJellyfinState": "Jellyfin: {state}",
+  "@diagnosticsJellyfinState": {
+    "description": "[diagnostics] Jellyfin state line",
+    "placeholders": {
+      "state": {
+        "description": "state"
+      }
+    }
+  },
+  "diagnosticsSubsonicState": "Subsonic: {state}",
+  "@diagnosticsSubsonicState": {
+    "description": "[diagnostics] Subsonic state line",
+    "placeholders": {
+      "state": {
+        "description": "state"
+      }
+    }
+  },
+  "diagnosticsBackendLine": "Backend: {backend}",
+  "@diagnosticsBackendLine": {
+    "description": "[diagnostics] Playback backend line",
+    "placeholders": {
+      "backend": {
+        "description": "backend"
+      }
+    }
+  },
+  "diagnosticsLastOutputSwitchRefused": "Last output switch: refused by backend",
+  "@diagnosticsLastOutputSwitchRefused": {
+    "description": "[diagnostics] Output switch line"
+  },
+  "coreStoppedSummary": "Stopped. {progress}{eviction}",
+  "@coreStoppedSummary": {
+    "description": "[core] Bulk-download stopped summary",
+    "placeholders": {
+      "progress": {
+        "description": "progress"
+      },
+      "eviction": {
+        "description": "eviction"
+      }
+    }
   }
 }

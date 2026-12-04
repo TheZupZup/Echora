@@ -5728,4 +5728,74 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get coreChannelReleaseCandidate => '候选发布版';
+
+  @override
+  String get coreYes => '是';
+
+  @override
+  String get coreNo => '否';
+
+  @override
+  String get coreEnabled => '已启用';
+
+  @override
+  String get coreDisabled => '已停用';
+
+  @override
+  String get coreNone => '无';
+
+  @override
+  String get diagnosticsSelected => '已选择';
+
+  @override
+  String get diagnosticsNotSelected => '未选择';
+
+  @override
+  String get diagnosticsPersisted => '已持久化';
+
+  @override
+  String get diagnosticsNotPersisted => '未持久化';
+
+  @override
+  String diagnosticsCacheUsedOfLimit(Object used, Object limit) {
+    return '缓存：$used / $limit';
+  }
+
+  @override
+  String diagnosticsAndroidVersion(Object version) {
+    return 'Android：$version';
+  }
+
+  @override
+  String diagnosticsAbi(Object abis) {
+    return 'ABI：$abis';
+  }
+
+  @override
+  String diagnosticsDevice(Object model) {
+    return '设备：$model';
+  }
+
+  @override
+  String diagnosticsJellyfinState(Object state) {
+    return 'Jellyfin：$state';
+  }
+
+  @override
+  String diagnosticsSubsonicState(Object state) {
+    return 'Subsonic：$state';
+  }
+
+  @override
+  String diagnosticsBackendLine(Object backend) {
+    return '后端：$backend';
+  }
+
+  @override
+  String get diagnosticsLastOutputSwitchRefused => '上次输出切换：后端拒绝';
+
+  @override
+  String coreStoppedSummary(Object progress, Object eviction) {
+    return '已停止。$progress$eviction';
+  }
 }
