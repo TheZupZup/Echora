@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/album.dart';
@@ -14,7 +15,9 @@ import '../../../core/sources/plex/plex_exception.dart';
 import '../../../core/sources/plex/plex_music_source.dart';
 import '../../../data/repositories/music_library_repository_provider.dart';
 import '../../../data/repositories/plex_sync_cache_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/library_controller.dart';
+import '../hub/language_controller.dart';
 import 'plex_library_signature.dart';
 import 'plex_settings_controller.dart';
 import 'plex_sync_state.dart';
@@ -68,6 +71,11 @@ import 'plex_sync_state.dart';
 /// server id) holds no secret either. This controller never logs the session,
 /// and surfaces only friendly, secret-free messages through [PlexSyncState].
 class PlexSyncController extends Notifier<PlexSyncState> {
+  AppLocalizations get _l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   /// Guards against overlapping syncs (an auto-sync racing a manual tap). Set
   /// synchronously before any await so a second concurrent call simply bails,
   /// satisfying "never run two syncs at once" without cancelling the first.
@@ -176,8 +184,8 @@ class PlexSyncController extends Notifier<PlexSyncState> {
   Future<void> _syncOnce() async {
     final PlexMusicSource? source = ref.read(plexMusicSourceProvider);
     if (source == null) {
-      state = const PlexSyncState.error(
-        'Connect to your Plex server in Settings before syncing.',
+      state = PlexSyncState.error(
+        _l10n.settingsConnectPlexServerSettingsBeforeSyncing,
       );
       return;
     }
@@ -199,7 +207,7 @@ class PlexSyncController extends Notifier<PlexSyncState> {
       if (sectionKeys.isEmpty) {
         tracks = const <Track>[];
       } else {
-        state = const PlexSyncState.scanning();
+        state = PlexSyncState.scanning(_l10n);
         tracks = await source.fetchTracks();
       }
       if (!stillCurrent()) {
@@ -231,7 +239,7 @@ class PlexSyncController extends Notifier<PlexSyncState> {
 
       // 3. Write in batches over the rows already there, so the library is
       //    never blank and never cut short while the sync runs.
-      state = PlexSyncState.syncing(trackCount: tracks.length);
+      state = PlexSyncState.syncing(_l10n, trackCount: tracks.length);
       if (!await _writeCatalogInBatches(tracks, stillCurrent: stillCurrent) ||
           !stillCurrent()) {
         state = const PlexSyncState();
@@ -250,7 +258,7 @@ class PlexSyncController extends Notifier<PlexSyncState> {
     } on PlexException catch (error) {
       state = PlexSyncState.error(_friendlyMessage(error));
     } catch (_) {
-      state = const PlexSyncState.error(_savingFailedMessage);
+      state = PlexSyncState.error(_savingFailedMessage(_l10n));
     }
   }
 
@@ -500,11 +508,10 @@ class PlexSyncController extends Notifier<PlexSyncState> {
     return batches;
   }
 
-  static const String _savingFailedMessage =
-      'Something went wrong saving your Plex library. Please try again.';
+  static String _savingFailedMessage(AppLocalizations l10n) =>
+      l10n.settingsSomethingWentWrongSavingPlexLibrary;
 
-  String _tracksLabel(int trackCount) =>
-      trackCount == 1 ? '1 track' : '$trackCount tracks';
+  String _tracksLabel(int trackCount) => _l10n.sharedTrackCount(trackCount);
 
   /// The friendly line for a finished sync, branching on selection/result, and
   /// noting when nothing changed.
@@ -514,11 +521,10 @@ class PlexSyncController extends Notifier<PlexSyncState> {
     required bool upToDate,
   }) {
     if (sectionKeys.isEmpty) {
-      return 'No music libraries are selected — choose at least one '
-          'above to sync its music.';
+      return _l10n.settingsMusicLibrariesSelectedChooseLeastAbove;
     }
     if (trackCount == 0) {
-      return 'Your selected libraries have no tracks yet — nothing to sync.';
+      return _l10n.plexNoTracksToSync;
     }
     if (upToDate) {
       return 'Your Plex library is already up to date '
@@ -533,19 +539,15 @@ class PlexSyncController extends Notifier<PlexSyncState> {
   String _friendlyMessage(PlexException error) {
     switch (error.kind) {
       case PlexErrorKind.notReachable:
-        return "Couldn't reach your Plex server. Check your connection and "
-            'that the server is online.';
+        return _l10n.settingsCouldnReachPlexServerCheckConnection;
       case PlexErrorKind.unauthorized:
-        return 'Your Plex session was rejected by the server. Disconnect and '
-            'connect again with a new token.';
+        return _l10n.settingsPlexSessionRejectedServerDisconnectConnect;
       case PlexErrorKind.notPlex:
-        return "That server didn't respond like a Plex Media Server. "
-            'Double-check the server address in Settings.';
+        return _l10n.settingsServerDidnRespondLikePlexMedia;
       case PlexErrorKind.serverError:
-        return 'Your Plex server reported an error. Try again in a moment.';
+        return _l10n.settingsPlexServerReportedErrorTryMoment;
       case PlexErrorKind.notFound:
-        return "A selected library wasn't found on your Plex server. Refresh "
-            'your music libraries in Settings, then sync again.';
+        return _l10n.settingsSelectedLibraryWasnFoundPlexServer;
       // The factory messages for these already carry specific, actionable,
       // token-free wording (which port Plex listens on, the unsupported-
       // version hint, …), so surface them as-is.

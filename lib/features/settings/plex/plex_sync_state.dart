@@ -1,3 +1,5 @@
+import '../../../l10n/app_localizations.dart';
+
 /// Where a Plex library sync is in its lifecycle.
 ///
 /// Split into two active phases so the UI can say which is happening:
@@ -24,19 +26,19 @@ class PlexSyncState {
   });
 
   /// Reading the library from the server (and decoding it off the UI isolate).
-  const PlexSyncState.scanning()
+  PlexSyncState.scanning(AppLocalizations l10n)
       : this(
           status: PlexSyncStatus.scanning,
-          message: 'Scanning your Plex libraries…',
+          message: l10n.settingsScanningPlexLibraries,
         );
 
   /// Writing the scanned tracks into the local database. [trackCount] is the
   /// total being written, so the UI can show progress if it wants to.
-  const PlexSyncState.syncing({int trackCount = 0})
+  PlexSyncState.syncing(AppLocalizations l10n, {int trackCount = 0})
       : this(
           status: PlexSyncStatus.syncing,
           trackCount: trackCount,
-          message: 'Saving your Plex libraries…',
+          message: l10n.settingsSavingPlexLibraries,
         );
 
   /// Finished successfully — a completed sync or an up-to-date no-op.

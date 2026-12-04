@@ -103,7 +103,7 @@ void main() {
       // The regression this whole change exists for. Plex exposes no folder
       // hierarchy, so before the fix an empty catalog + a scanning Plex library
       // fell straight through to "No music folder selected".
-      await _pumpLibrary(tester, plex: const PlexSyncState.scanning());
+      await _pumpLibrary(tester, plex: PlexSyncState.scanning(_l10n));
 
       expect(find.text('Your Plex library is syncing'), findsOneWidget);
       expect(find.text('No music folder selected'), findsNothing);
@@ -115,7 +115,7 @@ void main() {
       // the first-run window as `scanning` (reading).
       await _pumpLibrary(
         tester,
-        plex: const PlexSyncState.syncing(trackCount: 400),
+        plex: PlexSyncState.syncing(_l10n, trackCount: 400),
       );
 
       expect(find.text('Your Plex library is syncing'), findsOneWidget);
@@ -159,7 +159,7 @@ void main() {
       await _pumpLibrary(
         tester,
         jellyfin: JellyfinSyncState.syncing(_l10n),
-        plex: const PlexSyncState.scanning(),
+        plex: PlexSyncState.scanning(_l10n),
       );
 
       // Naming one server would be wrong and listing both is noise.
