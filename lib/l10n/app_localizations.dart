@@ -8939,6 +8939,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Music'**
   String get settingsMusic;
+
+  /// [appearance] Custom-theme color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get appearanceColorViolet;
+
+  /// [appearance] Custom-theme color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get appearanceColorOrange;
+
+  /// [appearance] Custom-theme color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'Cyan'**
+  String get appearanceColorCyan;
+
+  /// [appearance] Custom-theme color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get appearanceColorBlue;
+
+  /// [appearance] Custom-theme color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get appearanceColorTeal;
+
+  /// [appearance] Custom-theme color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get appearanceColorGreen;
+
+  /// [appearance] Custom-theme color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get appearanceColorPink;
+
+  /// [appearance] Custom-theme color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get appearanceColorWhite;
+
+  /// [appearance] Theme included badge
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get appearanceIncluded;
+
+  /// [appearance] Desktop density card title
+  ///
+  /// In en, this message translates to:
+  /// **'Density'**
+  String get appearanceDensity;
+
+  /// [appearance] Desktop density option
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get appearanceCompact;
+
+  /// [appearance] Desktop density option
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get appearanceComfortable;
+
+  /// [appearance] Theme mode option
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get appearanceLight;
+
+  /// [appearance] Theme mode option
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get appearanceDark;
+
+  /// [settings] About screen tagline
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra — a free, open-source, local-first music player. Your library, your files, your playback.'**
+  String get aboutTagline;
+
+  /// [settings] Version line
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersionLabel(Object version);
 }
 
 class _AppLocalizationsDelegate

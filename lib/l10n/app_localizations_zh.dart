@@ -5641,4 +5641,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsMusic => '音乐';
+
+  @override
+  String get appearanceColorViolet => '紫罗兰';
+
+  @override
+  String get appearanceColorOrange => '橙色';
+
+  @override
+  String get appearanceColorCyan => '青色';
+
+  @override
+  String get appearanceColorBlue => '蓝色';
+
+  @override
+  String get appearanceColorTeal => '青绿';
+
+  @override
+  String get appearanceColorGreen => '绿色';
+
+  @override
+  String get appearanceColorPink => '粉色';
+
+  @override
+  String get appearanceColorWhite => '白色';
+
+  @override
+  String get appearanceIncluded => '已包含';
+
+  @override
+  String get appearanceDensity => '密度';
+
+  @override
+  String get appearanceCompact => '紧凑';
+
+  @override
+  String get appearanceComfortable => '宽松';
+
+  @override
+  String get appearanceLight => '浅色';
+
+  @override
+  String get appearanceDark => '深色';
+
+  @override
+  String get aboutTagline => 'Linthra —— 一款自由、开源、本地优先的音乐播放器。你的音乐库、你的文件、你的播放。';
+
+  @override
+  String settingsVersionLabel(Object version) {
+    return '版本 $version';
+  }
 }

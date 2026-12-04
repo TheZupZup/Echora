@@ -5648,6 +5648,57 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsMusic => 'Music';
+
+  @override
+  String get appearanceColorViolet => 'Violet';
+
+  @override
+  String get appearanceColorOrange => 'Orange';
+
+  @override
+  String get appearanceColorCyan => 'Cyan';
+
+  @override
+  String get appearanceColorBlue => 'Blue';
+
+  @override
+  String get appearanceColorTeal => 'Teal';
+
+  @override
+  String get appearanceColorGreen => 'Green';
+
+  @override
+  String get appearanceColorPink => 'Pink';
+
+  @override
+  String get appearanceColorWhite => 'White';
+
+  @override
+  String get appearanceIncluded => 'Included';
+
+  @override
+  String get appearanceDensity => 'Density';
+
+  @override
+  String get appearanceCompact => 'Compact';
+
+  @override
+  String get appearanceComfortable => 'Comfortable';
+
+  @override
+  String get appearanceLight => 'Light';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String get aboutTagline =>
+      'Linthra — a free, open-source, local-first music player. Your library, your files, your playback.';
+
+  @override
+  String settingsVersionLabel(Object version) {
+    return 'Version $version';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

@@ -7442,5 +7442,74 @@
   "settingsMusic": "Music",
   "@settingsMusic": {
     "description": "[settings] Connections category label: music sources"
+  },
+  "appearanceColorViolet": "Violet",
+  "@appearanceColorViolet": {
+    "description": "[appearance] Custom-theme color swatch"
+  },
+  "appearanceColorOrange": "Orange",
+  "@appearanceColorOrange": {
+    "description": "[appearance] Custom-theme color swatch"
+  },
+  "appearanceColorCyan": "Cyan",
+  "@appearanceColorCyan": {
+    "description": "[appearance] Custom-theme color swatch"
+  },
+  "appearanceColorBlue": "Blue",
+  "@appearanceColorBlue": {
+    "description": "[appearance] Custom-theme color swatch"
+  },
+  "appearanceColorTeal": "Teal",
+  "@appearanceColorTeal": {
+    "description": "[appearance] Custom-theme color swatch"
+  },
+  "appearanceColorGreen": "Green",
+  "@appearanceColorGreen": {
+    "description": "[appearance] Custom-theme color swatch"
+  },
+  "appearanceColorPink": "Pink",
+  "@appearanceColorPink": {
+    "description": "[appearance] Custom-theme color swatch"
+  },
+  "appearanceColorWhite": "White",
+  "@appearanceColorWhite": {
+    "description": "[appearance] Custom-theme color swatch"
+  },
+  "appearanceIncluded": "Included",
+  "@appearanceIncluded": {
+    "description": "[appearance] Theme included badge"
+  },
+  "appearanceDensity": "Density",
+  "@appearanceDensity": {
+    "description": "[appearance] Desktop density card title"
+  },
+  "appearanceCompact": "Compact",
+  "@appearanceCompact": {
+    "description": "[appearance] Desktop density option"
+  },
+  "appearanceComfortable": "Comfortable",
+  "@appearanceComfortable": {
+    "description": "[appearance] Desktop density option"
+  },
+  "appearanceLight": "Light",
+  "@appearanceLight": {
+    "description": "[appearance] Theme mode option"
+  },
+  "appearanceDark": "Dark",
+  "@appearanceDark": {
+    "description": "[appearance] Theme mode option"
+  },
+  "aboutTagline": "Linthra — a free, open-source, local-first music player. Your library, your files, your playback.",
+  "@aboutTagline": {
+    "description": "[settings] About screen tagline"
+  },
+  "settingsVersionLabel": "Version {version}",
+  "@settingsVersionLabel": {
+    "description": "[settings] Version line",
+    "placeholders": {
+      "version": {
+        "description": "version"
+      }
+    }
   }
 }

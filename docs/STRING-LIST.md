@@ -1479,3 +1479,19 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `sourceLastScanNoTracksFound` | Last scan: no tracks found | source: local_music_settings_section.dart | translated |
 | `sourceUnopenableNames` | {count, plural, … UTF-8 name explanation …} | source: local_music_settings_section.dart | translated |
 | `settingsMusic` | Music | settings: connections_settings_screen.dart | translated |
+| `appearanceColorViolet` | Violet | appearance: custom_theme_card.dart | translated |
+| `appearanceColorOrange` | Orange | appearance: custom_theme_card.dart | translated |
+| `appearanceColorCyan` | Cyan | appearance: custom_theme_card.dart | translated |
+| `appearanceColorBlue` | Blue | appearance: custom_theme_card.dart | translated |
+| `appearanceColorTeal` | Teal | appearance: custom_theme_card.dart | translated |
+| `appearanceColorGreen` | Green | appearance: custom_theme_card.dart | translated |
+| `appearanceColorPink` | Pink | appearance: custom_theme_card.dart | translated |
+| `appearanceColorWhite` | White | appearance: custom_theme_card.dart | translated |
+| `appearanceIncluded` | Included | appearance: custom_theme_card.dart | translated |
+| `appearanceDensity` | Density | appearance: desktop_density_card.dart | translated |
+| `appearanceCompact` | Compact | appearance: desktop_density_controller.dart | translated |
+| `appearanceComfortable` | Comfortable | appearance: desktop_density_controller.dart | translated |
+| `appearanceLight` | Light | appearance: theme_mode_controller.dart | translated |
+| `appearanceDark` | Dark | appearance: theme_mode_controller.dart | translated |
+| `aboutTagline` | Linthra — a free, open-source, local-first music player… | settings: about_screen.dart | translated |
+| `settingsVersionLabel` | Version {version} | settings: whats_new_section.dart | translated |
