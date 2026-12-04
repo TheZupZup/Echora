@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/album.dart';
@@ -23,8 +24,10 @@ import '../../../data/repositories/playlist_repository_provider.dart';
 import '../../../data/repositories/remote_catalog_owner_store_provider.dart';
 import '../../../data/repositories/subsonic_auto_sync_store_provider.dart';
 import '../../../data/repositories/subsonic_sync_pending_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/library_controller.dart';
 import '../../player/queue_account_switch.dart';
+import '../hub/language_controller.dart';
 import 'subsonic_settings_controller.dart';
 import 'subsonic_sync_state.dart';
 
@@ -67,6 +70,11 @@ import 'subsonic_sync_state.dart';
 /// use time, so nothing persisted here carries a credential. This controller
 /// never logs the session, and surfaces only friendly, secret-free messages.
 class SubsonicSyncController extends Notifier<SubsonicSyncState> {
+  AppLocalizations get _l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   /// Guards against overlapping syncs (an auto-sync racing a manual tap). Set
   /// synchronously before any await so a second concurrent call simply bails,
   /// satisfying "never run two syncs at once" without cancelling the first.
@@ -425,8 +433,8 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
   Future<void> _syncOnce({String? recordFingerprint}) async {
     final SubsonicMusicSource? source = ref.read(subsonicMusicSourceProvider);
     if (source == null) {
-      state = const SubsonicSyncState.error(
-        'Connect to your Subsonic/Navidrome server in Settings before syncing.',
+      state = SubsonicSyncState.error(
+        _l10n.settingsConnectSubsonicNavidromeServerSettingsBefore,
       );
       return;
     }
@@ -448,7 +456,9 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
     bool libraryShown = false;
     int saved() => writer == null ? 0 : seen.length;
 
-    state = const SubsonicSyncState.syncing();
+    state = SubsonicSyncState.syncing(
+      _l10n,
+    );
     try {
       // Normally done at sign-in already. Here too, so another account's
       // tracks are gone before this walk can fail, stop or find nothing.
@@ -475,7 +485,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
             seen.add(track.uri);
           }
           if (!_isCurrentAccount(account)) return false;
-          state = SubsonicSyncState.syncing(savedTrackCount: saved());
+          state = SubsonicSyncState.syncing(_l10n, savedTrackCount: saved());
           if (writer != null && !libraryShown) {
             // First batch visible right away, instead of an empty library
             // until the whole walk is done.
@@ -567,7 +577,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
     } catch (_) {
       await _fail(
         account,
-        'Something went wrong saving your library. Please try again.',
+        _l10n.settingsSomethingWentWrongSavingLibraryPlease,
         errorKind: SubsonicSyncState.unexpectedErrorKind,
         saved: saved(),
         retry: true,
@@ -591,7 +601,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
       return;
     }
     if (!retry) await _clearPending();
-    final String kept = saved == 1 ? '1 track was' : '$saved tracks were';
+    final String kept = _l10n.sharedTrackWasCount(saved);
     state = SubsonicSyncState.error(
       saved == 0
           ? message
@@ -710,38 +720,36 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
   }) {
     final List<String> synced = <String>[];
     if (trackCount > 0) {
-      synced.add(trackCount == 1 ? '1 track' : '$trackCount tracks');
+      synced.add(_l10n.sharedTrackCount(trackCount));
     }
     if (playlists.didSync && playlists.playlistCount > 0) {
       final int n = playlists.playlistCount;
-      synced.add(n == 1 ? '1 playlist' : '$n playlists');
+      synced.add(_l10n.sharedPlaylistCount(n));
     }
     if (favorites.didSync && favorites.favoriteCount > 0) {
       final int n = favorites.favoriteCount;
-      synced.add(n == 1 ? '1 favorite' : '$n favorites');
+      synced.add(_l10n.sharedFavoriteCount(n));
     }
 
     final List<String> failures = <String>[];
-    if (playlists.didFail) failures.add('playlists could not be loaded');
-    if (favorites.didFail) failures.add('favorites could not be synced');
+    if (playlists.didFail) failures.add(_l10n.settingsPlaylistsCouldLoaded);
+    if (favorites.didFail) failures.add(_l10n.settingsFavoritesCouldSynced);
 
     final StringBuffer message = StringBuffer();
     if (synced.isEmpty) {
       message.write(empty
-          ? 'Your library looks empty — nothing to sync yet.'
-          : 'Synced your library.');
+          ? _l10n.settingsLibraryLooksEmptyNothingSyncYet
+          : _l10n.settingsSyncedLibrary);
     } else {
       message.write('Synced ${_join(synced)}.');
     }
     if (unreadAlbums > 0) {
       message.write(unreadAlbums == 1
-          ? " 1 album couldn't be read, so nothing was removed this time. "
-              'Sync again to retry it.'
+          ? _l10n.settings1AlbumCouldnReadNothingRemoved
           : " $unreadAlbums albums couldn't be read, so nothing was removed "
               'this time. Sync again to retry them.');
     } else if (!complete) {
-      message.write(" Linthra couldn't confirm it read your whole library, "
-          'so nothing was removed this time.');
+      message.write(_l10n.settingsLinthraCouldnConfirmReadWholeLibrary);
     }
     if (failures.isNotEmpty) {
       message.write(' Some items could not be synced (${_join(failures)}).');
@@ -762,16 +770,13 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
   String _friendlyMessage(SubsonicException error) {
     switch (error.kind) {
       case SubsonicErrorKind.notReachable:
-        return "Couldn't reach your music server. Check your connection and "
-            'that the server is online.';
+        return _l10n.settingsCouldnReachMusicServerCheckConnection;
       case SubsonicErrorKind.unauthorized:
-        return 'Your session was rejected. Sign out and sign in again to '
-            'refresh it.';
+        return _l10n.settingsSessionRejectedSignSignRefresh;
       case SubsonicErrorKind.notSubsonic:
-        return "That server didn't respond like Subsonic. Double-check the "
-            'server address in Settings.';
+        return _l10n.settingsServerDidnRespondLikeSubsonicDouble;
       case SubsonicErrorKind.serverError:
-        return 'Your music server reported an error. Try again in a moment.';
+        return _l10n.settingsMusicServerReportedErrorTryMoment;
       // The factory messages for these already carry specific, actionable
       // wording (which scheme to use, the certificate hint, …), so surface them.
       case SubsonicErrorKind.cleartextBlocked:
