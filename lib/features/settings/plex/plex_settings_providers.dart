@@ -10,6 +10,8 @@ import '../../../core/sources/plex/plex_authenticator.dart';
 import '../../../core/sources/plex/plex_client.dart';
 import '../../../core/sources/plex/plex_pin_auth.dart';
 import '../../../core/sources/plex/plex_tv_client.dart';
+import '../../../l10n/app_localizations.dart';
+import '../hub/language_controller.dart';
 import '../local_network/local_network_providers.dart';
 
 /// A fallback `X-Plex-Client-Identifier`, generated once per app launch.
@@ -59,32 +61,36 @@ final plexPersistedClientIdentifierProvider =
 /// sign-in. The remaining fields are static app metadata. None of this is
 /// secret.
 final plexClientIdentityProvider = Provider<PlexClientIdentity>((ref) {
+  final AppLocalizations l10n = lookupAppLocalizations(
+    ref.read(languageControllerProvider).materialLocale ??
+        PlatformDispatcher.instance.locales.first,
+  );
   final String? persisted = ref.watch(plexPersistedClientIdentifierProvider);
   return PlexClientIdentity(
     clientIdentifier:
         persisted ?? ref.watch(_launchPlexClientIdentifierProvider),
     product: AppInfo.name,
     version: AppInfo.version,
-    platform: _platformName(),
+    platform: _platformName(l10n),
     device: AppInfo.name,
   );
 });
 
 /// The `X-Plex-Platform` value for the platform this build runs on.
-String _platformName() {
+String _platformName(AppLocalizations l10n) {
   switch (defaultTargetPlatform) {
     case TargetPlatform.android:
-      return 'Android';
+      return l10n.plexPlatformAndroid;
     case TargetPlatform.iOS:
       return 'iOS';
     case TargetPlatform.linux:
-      return 'Linux';
+      return l10n.plexPlatformLinux;
     case TargetPlatform.macOS:
       return 'macOS';
     case TargetPlatform.windows:
-      return 'Windows';
+      return l10n.plexPlatformWindows;
     case TargetPlatform.fuchsia:
-      return 'Fuchsia';
+      return l10n.plexPlatformFuchsia;
   }
 }
 
