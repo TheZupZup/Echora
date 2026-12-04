@@ -64,12 +64,13 @@ class LocalMusicSettingsSection extends ConsumerWidget {
                   color: theme.colorScheme.primary,
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Local music', style: theme.textTheme.titleMedium),
+                Text(AppLocalizations.of(context)!.coreLocalMusic,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              _blurbFor(host),
+              _blurbFor(host, AppLocalizations.of(context)!),
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             if (host.isAndroid) ...[
@@ -106,7 +107,8 @@ class LocalMusicSettingsSection extends ConsumerWidget {
               )
             else
               Text(
-                'No local music source selected yet.',
+                AppLocalizations.of(context)!
+                    .settingsLocalMusicSourceSelectedYet,
                 style: theme.textTheme.bodyMedium?.copyWith(color: muted),
               ),
             const SizedBox(height: AppSpacing.md),
@@ -142,13 +144,15 @@ class LocalMusicSettingsSection extends ConsumerWidget {
                   FilledButton.icon(
                     onPressed: controller.useAllDeviceMusic,
                     icon: const Icon(Icons.library_music_outlined),
-                    label: const Text('All music on this device'),
+                    label:
+                        Text(AppLocalizations.of(context)!.settingsMusicDevice),
                   ),
                   const SizedBox(height: AppSpacing.sm),
                   OutlinedButton.icon(
                     onPressed: controller.pickFolder,
                     icon: const Icon(Icons.create_new_folder_outlined),
-                    label: const Text('Select a folder'),
+                    label:
+                        Text(AppLocalizations.of(context)!.librarySelectFolder),
                   ),
                 ],
               )
@@ -156,7 +160,7 @@ class LocalMusicSettingsSection extends ConsumerWidget {
               FilledButton.icon(
                 onPressed: controller.pickFolder,
                 icon: const Icon(Icons.create_new_folder_outlined),
-                label: const Text('Select a folder'),
+                label: Text(AppLocalizations.of(context)!.librarySelectFolder),
               ),
             if (action.message != null) ...[
               const SizedBox(height: AppSpacing.sm),
@@ -169,19 +173,11 @@ class LocalMusicSettingsSection extends ConsumerWidget {
   }
 }
 
-String _blurbFor(HostPlatform host) {
+String _blurbFor(HostPlatform host, AppLocalizations l10n) {
   if (host.isAndroid) {
-    return 'Choose all music on this device for device-wide MediaStore access, '
-        'or select folders for narrower Android folder access. Android 13+ '
-        'uses the Music and audio permission; Android 12 and older use the '
-        'legacy shared-storage read permission. Linthra never requests All '
-        'files access.';
+    return l10n.settingsChooseMusicDeviceDeviceWideMediastore;
   }
-  return 'Play music from folders on this computer or on external drives. Add '
-      'as many as you like — they are scanned together as one library. Linthra '
-      'reads only the folders you choose in the system file chooser: it needs '
-      'no broad filesystem permission, and your files are never moved or '
-      'copied.';
+  return l10n.settingsPlayMusicFoldersComputerExternalDrives;
 }
 
 class _AndroidPrivacyStatus extends StatelessWidget {
@@ -211,15 +207,16 @@ class _AndroidPrivacyStatus extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Privacy & permissions', style: theme.textTheme.titleSmall),
+            Text(AppLocalizations.of(context)!.settingsPrivacyPermissions,
+                style: theme.textTheme.titleSmall),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Device music access: ${_permissionLabel(permission)}',
+              'Device music access: ${_permissionLabel(permission, AppLocalizations.of(context)!)}',
               style: theme.textTheme.bodyMedium,
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              _accessExplanation(location),
+              _accessExplanation(location, AppLocalizations.of(context)!),
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.xs),
@@ -228,11 +225,13 @@ class _AndroidPrivacyStatus extends StatelessWidget {
               children: [
                 TextButton(
                   onPressed: onOpenSettings,
-                  child: const Text('Android settings'),
+                  child: Text(
+                      AppLocalizations.of(context)!.settingsAndroidSettings),
                 ),
                 TextButton(
                   onPressed: onRefresh,
-                  child: const Text('Refresh status'),
+                  child:
+                      Text(AppLocalizations.of(context)!.settingsRefreshStatus),
                 ),
               ],
             ),
@@ -242,34 +241,31 @@ class _AndroidPrivacyStatus extends StatelessWidget {
     );
   }
 
-  static String _permissionLabel(AndroidMusicPermissionStatus? status) {
+  static String _permissionLabel(
+      AndroidMusicPermissionStatus? status, AppLocalizations l10n) {
     switch (status) {
       case AndroidMusicPermissionStatus.allowed:
-        return 'Allowed';
+        return l10n.sourceAllowed;
       case AndroidMusicPermissionStatus.denied:
-        return 'Denied';
+        return l10n.sourceDenied;
       case AndroidMusicPermissionStatus.notRequested:
-        return 'Not requested';
+        return l10n.settingsRequested;
       case AndroidMusicPermissionStatus.unavailable:
-        return 'Unavailable';
+        return l10n.sourceUnavailable;
       case null:
         return 'Checking…';
     }
   }
 
-  static String _accessExplanation(FolderLocation? location) {
+  static String _accessExplanation(
+      FolderLocation? location, AppLocalizations l10n) {
     if (location?.isAndroidMediaStore ?? false) {
-      return 'Local library mode: all device music through Android MediaStore. '
-          'Android 13+ exposes Music and audio; older Android versions use the '
-          'legacy shared-storage read permission for this device-wide mode. '
-          'Revoking that access stops this scan.';
+      return l10n.settingsLocalLibraryModeDeviceMusicThrough;
     }
     if (location?.isContentUri ?? false) {
-      return 'Selected folder: targeted Storage Access Framework grant. This '
-          'folder grant may not appear as a normal Android runtime permission.';
+      return l10n.settingsSelectedFolderTargetedStorageAccessFramework;
     }
-    return 'Device-wide access is requested only if you choose All music on '
-        'this device. Folder access stays targeted and separate.';
+    return l10n.settingsDeviceWideAccessRequestedChooseMusic;
   }
 }
 
@@ -400,7 +396,7 @@ class _SelectedFolderRow extends StatelessWidget {
               IconButton(
                 onPressed: onRemove,
                 icon: const Icon(Icons.close, size: 18),
-                tooltip: 'Remove this folder',
+                tooltip: AppLocalizations.of(context)!.settingsRemoveFolder,
               ),
           ],
         ),
@@ -443,13 +439,15 @@ class _ScanSummary extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final Color muted = theme.colorScheme.onSurface.withValues(alpha: 0.6);
-    final String? counts = report.hadError ? null : _counts(report);
-    final String? hint = _hint(report, host, isDeviceLibrary);
+    final String? counts =
+        report.hadError ? null : _counts(report, AppLocalizations.of(context)!);
+    final String? hint =
+        _hint(report, host, isDeviceLibrary, AppLocalizations.of(context)!);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          _headline(report, isDeviceLibrary),
+          _headline(report, isDeviceLibrary, AppLocalizations.of(context)!),
           style: theme.textTheme.bodyMedium,
         ),
         if (counts != null) ...[
@@ -467,18 +465,19 @@ class _ScanSummary extends StatelessWidget {
     );
   }
 
-  static String _headline(LocalScanReport report, bool isDeviceLibrary) {
-    if (report.hadError) return "Last scan couldn't finish";
+  static String _headline(
+      LocalScanReport report, bool isDeviceLibrary, AppLocalizations l10n) {
+    if (report.hadError) return l10n.settingsLastScanCouldnFinish;
     if (report.importedTracks > 0) {
       final String word = report.importedTracks == 1 ? 'track' : 'tracks';
       return 'Last scan: ${report.importedTracks} $word added';
     }
     return isDeviceLibrary
-        ? 'Last scan: no music on this device'
-        : 'Last scan: no tracks found';
+        ? l10n.settingsLastScanMusicDevice
+        : l10n.sourceLastScanNoTracksFound;
   }
 
-  static String _counts(LocalScanReport report) {
+  static String _counts(LocalScanReport report, AppLocalizations l10n) {
     final List<String> parts = <String>[
       if (report.rootsScanned > 1)
         '${report.rootsAvailable}/${report.rootsScanned} folders read',
@@ -504,6 +503,7 @@ class _ScanSummary extends StatelessWidget {
     LocalScanReport report,
     HostPlatform host,
     bool isDeviceLibrary,
+    AppLocalizations l10n,
   ) {
     // A partial scan is the multi-folder case worth explaining first: some
     // folders were refreshed, one was not, and the music of the one that was
@@ -530,35 +530,34 @@ class _ScanSummary extends StatelessWidget {
     // A revoked Music and audio permission is recovered in Android's app
     // settings, whichever source is selected.
     if (report.error == LocalScanError.mediaPermission) {
-      return 'Device music access is off. Re-enable it in Android settings or '
-          'select a folder instead.';
+      return l10n.settingsDeviceMusicAccessOffReEnable;
     }
     // Device-wide mode has no folder to reselect: an empty or failed MediaStore
     // scan must never point at the folder chooser.
     if (isDeviceLibrary) {
       if (report.hadError) {
-        return "Linthra couldn't read Android's shared music library. Try "
-            'scanning this device again. Your indexed music stays as it is.';
+        return l10n.settingsLinthraCouldnReadAndroidSharedMusic;
       }
-      return "Android's music library reported no audio on this device. Music "
-          'added since the last scan shows up after another scan.';
+      return l10n.settingsAndroidMusicLibraryReportedAudioDevice;
     }
     final bool blocked = report.hadError ||
         report.readFailures > 0 ||
         (report.isContentUri && report.filesVisited == 0);
     if (blocked) {
       final String sdNote =
-          report.isContentUri ? ' — common with SD cards' : '';
+          report.isContentUri ? l10n.settingsCommonSdCards : '';
       return "Linthra couldn't read this folder$sdNote. Select it again with "
-          '${_chooserName(host)} to restore access.';
+          '${_chooserName(host, l10n)} to restore access.';
     }
     return "This folder doesn't seem to contain audio Linthra recognizes. Check "
         'that it has supported audio files (like MP3, M4A, FLAC, or OGG), or '
-        'select the folder again with ${_chooserName(host)}.';
+        'select the folder again with ${_chooserName(host, l10n)}.';
   }
 
-  static String _chooserName(HostPlatform host) =>
-      host.isAndroid ? "Android's folder chooser" : 'the system folder chooser';
+  static String _chooserName(HostPlatform host, AppLocalizations l10n) =>
+      host.isAndroid
+          ? l10n.settingsAndroidFolderChooser
+          : l10n.settingsSystemFolderChooser;
 }
 
 class _ScanHintLine extends StatelessWidget {
@@ -615,7 +614,7 @@ class _FolderActions extends StatelessWidget {
           FilledButton.icon(
             onPressed: onUseAllDeviceMusic,
             icon: const Icon(Icons.library_music_outlined),
-            label: const Text('All music on this device'),
+            label: Text(AppLocalizations.of(context)!.settingsMusicDevice),
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
@@ -625,7 +624,7 @@ class _FolderActions extends StatelessWidget {
               child: FilledButton.tonalIcon(
                 onPressed: onRescan,
                 icon: const Icon(Icons.refresh),
-                label: const Text('Rescan'),
+                label: Text(AppLocalizations.of(context)!.settingsRescan),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -639,10 +638,10 @@ class _FolderActions extends StatelessWidget {
                 ),
                 label: Text(
                   onAdd != null
-                      ? 'Add a folder'
+                      ? AppLocalizations.of(context)!.libraryAddFolder2
                       : host.isAndroid
-                          ? 'Use a folder'
-                          : 'Change',
+                          ? AppLocalizations.of(context)!.settingsUseFolder
+                          : AppLocalizations.of(context)!.settingsChange,
                 ),
               ),
             ),
@@ -656,7 +655,7 @@ class _FolderActions extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: onChange,
             icon: const Icon(Icons.folder_open_outlined),
-            label: const Text('Change folder'),
+            label: Text(AppLocalizations.of(context)!.libraryChangeFolder),
           ),
         ],
         const SizedBox(height: AppSpacing.sm),
@@ -665,7 +664,7 @@ class _FolderActions extends StatelessWidget {
           child: TextButton.icon(
             onPressed: onForget,
             icon: const Icon(Icons.delete_outline, size: 18),
-            label: const Text('Forget local music'),
+            label: Text(AppLocalizations.of(context)!.settingsForgetLocalMusic),
           ),
         ),
       ],
