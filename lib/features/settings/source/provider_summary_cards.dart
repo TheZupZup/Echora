@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/sources/local/folder_location.dart';
 import '../../../core/sources/local/local_scan_report.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/local_scan_report_provider.dart';
 import '../../library/selected_folder_controller.dart';
 import '../jellyfin/jellyfin_settings_controller.dart';
@@ -295,7 +296,7 @@ class _ManageButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedButton(
       onPressed: onPressed,
-      child: const Text('Manage'),
+      child: Text(AppLocalizations.of(context)!.settingsManage),
     );
   }
 }
@@ -382,9 +383,9 @@ class JellyfinProviderCard extends ConsumerWidget {
     String? detail;
     bool detailIsError = false;
     if (!connected) {
-      detail = 'Sign in to stream your Jellyfin library.';
+      detail = AppLocalizations.of(context)!.settingsSignStreamJellyfinLibrary;
     } else if (sync.isSyncing) {
-      detail = 'Syncing your library…';
+      detail = AppLocalizations.of(context)!.settingsSyncingLibrary;
     } else if (sync.isError) {
       detail = sync.message;
       detailIsError = true;
@@ -398,8 +399,10 @@ class JellyfinProviderCard extends ConsumerWidget {
 
     return ProviderSummaryCard(
       icon: Icons.cloud_outlined,
-      title: 'Jellyfin',
-      statusLabel: connected ? 'Connected' : 'Not connected',
+      title: AppLocalizations.of(context)!.coreJellyfin,
+      statusLabel: connected
+          ? AppLocalizations.of(context)!.playerConnected
+          : AppLocalizations.of(context)!.settingsConnected,
       statusTone:
           connected ? ProviderStatusTone.positive : ProviderStatusTone.neutral,
       detail: detail,
@@ -409,8 +412,8 @@ class JellyfinProviderCard extends ConsumerWidget {
           ? <Widget>[
               _BusyTonalButton(
                 icon: Icons.sync_outlined,
-                label: 'Sync now',
-                busyLabel: 'Syncing…',
+                label: AppLocalizations.of(context)!.settingsSyncNow,
+                busyLabel: AppLocalizations.of(context)!.sharedSyncing,
                 busy: sync.isSyncing,
                 onPressed: sync.isSyncing
                     ? null
@@ -421,7 +424,9 @@ class JellyfinProviderCard extends ConsumerWidget {
               _ManageButton(onPressed: manage),
             ]
           : <Widget>[
-              FilledButton(onPressed: manage, child: const Text('Connect')),
+              FilledButton(
+                  onPressed: manage,
+                  child: Text(AppLocalizations.of(context)!.settingsConnect)),
             ],
     );
   }
@@ -446,9 +451,10 @@ class SubsonicProviderCard extends ConsumerWidget {
     String? detail;
     bool detailIsError = false;
     if (!connected) {
-      detail = 'Sign in to stream your Navidrome / Subsonic library.';
+      detail = AppLocalizations.of(context)!
+          .settingsSignStreamNavidromeSubsonicLibrary;
     } else if (sync.isSyncing) {
-      detail = 'Syncing your library…';
+      detail = AppLocalizations.of(context)!.settingsSyncingLibrary;
     } else if (sync.isError) {
       detail = sync.message;
       detailIsError = true;
@@ -462,8 +468,10 @@ class SubsonicProviderCard extends ConsumerWidget {
 
     return ProviderSummaryCard(
       icon: Icons.dns_outlined,
-      title: 'Navidrome / Subsonic',
-      statusLabel: connected ? 'Connected' : 'Not connected',
+      title: AppLocalizations.of(context)!.onboardingNavidromeSubsonic,
+      statusLabel: connected
+          ? AppLocalizations.of(context)!.playerConnected
+          : AppLocalizations.of(context)!.settingsConnected,
       statusTone:
           connected ? ProviderStatusTone.positive : ProviderStatusTone.neutral,
       detail: detail,
@@ -473,8 +481,8 @@ class SubsonicProviderCard extends ConsumerWidget {
           ? <Widget>[
               _BusyTonalButton(
                 icon: Icons.sync_outlined,
-                label: 'Sync now',
-                busyLabel: 'Syncing…',
+                label: AppLocalizations.of(context)!.settingsSyncNow,
+                busyLabel: AppLocalizations.of(context)!.sharedSyncing,
                 busy: sync.isSyncing,
                 onPressed: sync.isSyncing
                     ? null
@@ -485,7 +493,9 @@ class SubsonicProviderCard extends ConsumerWidget {
               _ManageButton(onPressed: manage),
             ]
           : <Widget>[
-              FilledButton(onPressed: manage, child: const Text('Connect')),
+              FilledButton(
+                  onPressed: manage,
+                  child: Text(AppLocalizations.of(context)!.settingsConnect)),
             ],
     );
   }
@@ -511,14 +521,15 @@ class PlexProviderCard extends ConsumerWidget {
     String? detail;
     bool detailIsError = false;
     if (!connected) {
-      detail = 'Connect your Plex account to stream your music.';
+      detail =
+          AppLocalizations.of(context)!.settingsConnectPlexAccountStreamMusic;
     } else if (state.errorMessage != null) {
       detail = state.errorMessage;
       detailIsError = true;
     } else if (sync.isScanning) {
-      detail = 'Scanning your libraries…';
+      detail = AppLocalizations.of(context)!.settingsScanningLibraries;
     } else if (sync.isWriting) {
-      detail = 'Saving your libraries…';
+      detail = AppLocalizations.of(context)!.settingsSavingLibraries;
     } else if (sync.isError) {
       detail = sync.message;
       detailIsError = true;
@@ -530,8 +541,10 @@ class PlexProviderCard extends ConsumerWidget {
 
     return ProviderSummaryCard(
       icon: Icons.dns_outlined,
-      title: 'Plex',
-      statusLabel: connected ? 'Connected' : 'Not connected',
+      title: AppLocalizations.of(context)!.corePlex,
+      statusLabel: connected
+          ? AppLocalizations.of(context)!.playerConnected
+          : AppLocalizations.of(context)!.settingsConnected,
       statusTone:
           connected ? ProviderStatusTone.positive : ProviderStatusTone.neutral,
       detail: detail,
@@ -541,8 +554,8 @@ class PlexProviderCard extends ConsumerWidget {
           ? <Widget>[
               _BusyTonalButton(
                 icon: Icons.sync_outlined,
-                label: 'Sync now',
-                busyLabel: 'Syncing…',
+                label: AppLocalizations.of(context)!.settingsSyncNow,
+                busyLabel: AppLocalizations.of(context)!.sharedSyncing,
                 busy: sync.isSyncing,
                 onPressed: sync.isSyncing
                     ? null
@@ -552,7 +565,9 @@ class PlexProviderCard extends ConsumerWidget {
               _ManageButton(onPressed: manage),
             ]
           : <Widget>[
-              FilledButton(onPressed: manage, child: const Text('Connect')),
+              FilledButton(
+                  onPressed: manage,
+                  child: Text(AppLocalizations.of(context)!.settingsConnect)),
             ],
     );
   }
@@ -588,18 +603,19 @@ class LocalMusicProviderCard extends ConsumerWidget {
     final String folderLabel = folders.length > 1
         ? '${folders.length} folders'
         : isDeviceLibrary
-            ? 'All music on this device'
+            ? AppLocalizations.of(context)!.settingsMusicDevice
             : location?.displayLabel ?? '';
     if (!hasFolder) {
-      status = 'No folder selected';
+      status = AppLocalizations.of(context)!.settingsFolderSelected;
       tone = ProviderStatusTone.neutral;
-      detail = 'Pick a folder on this device to play your own music.';
+      detail = AppLocalizations.of(context)!.settingsPickFolderDevicePlayMusic;
     } else if (accessLost) {
       if (isDeviceLibrary) {
-        status = 'Device music access off';
+        status = AppLocalizations.of(context)!.settingsDeviceMusicAccessOff;
       } else {
-        status =
-            folders.length > 1 ? 'A folder is offline' : 'Folder access lost';
+        status = folders.length > 1
+            ? AppLocalizations.of(context)!.settingsFolderOffline
+            : AppLocalizations.of(context)!.settingsFolderAccessLost;
       }
       detail = folderLabel;
       tone = ProviderStatusTone.error;
@@ -608,10 +624,10 @@ class LocalMusicProviderCard extends ConsumerWidget {
       status = tracks > 0
           ? '$tracks ${tracks == 1 ? 'track' : 'tracks'}'
           : isDeviceLibrary
-              ? 'Device music selected'
+              ? AppLocalizations.of(context)!.settingsDeviceMusicSelected
               : folders.length > 1
-                  ? 'Folders selected'
-                  : 'Folder selected';
+                  ? AppLocalizations.of(context)!.settingsFoldersSelected
+                  : AppLocalizations.of(context)!.settingsFolderSelected2;
       tone = ProviderStatusTone.positive;
       detail = folderLabel;
     }
@@ -620,7 +636,7 @@ class LocalMusicProviderCard extends ConsumerWidget {
       icon: isDeviceLibrary
           ? Icons.library_music_outlined
           : Icons.folder_special_outlined,
-      title: 'Local music',
+      title: AppLocalizations.of(context)!.coreLocalMusic,
       statusLabel: status,
       statusTone: tone,
       detail: detail,
@@ -629,7 +645,7 @@ class LocalMusicProviderCard extends ConsumerWidget {
           ? <Widget>[
               _BusyTonalButton(
                 icon: Icons.refresh,
-                label: 'Rescan',
+                label: AppLocalizations.of(context)!.settingsRescan,
                 busyLabel: 'Rescanning…',
                 busy: action.busy,
                 onPressed: action.busy ? null : controller.rescan,
@@ -640,7 +656,7 @@ class LocalMusicProviderCard extends ConsumerWidget {
               FilledButton.icon(
                 onPressed: action.busy ? null : controller.pickFolder,
                 icon: const Icon(Icons.create_new_folder_outlined),
-                label: const Text('Select a folder'),
+                label: Text(AppLocalizations.of(context)!.librarySelectFolder),
               ),
             ],
     );
