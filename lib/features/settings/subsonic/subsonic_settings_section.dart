@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/sources/music_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/remote_library_refresher.dart';
 import 'subsonic_settings_controller.dart';
 import 'subsonic_settings_state.dart';
@@ -125,9 +126,10 @@ class _SubsonicSettingsSectionState
     // connected, the checkbox's before that.
     final bool legacy = state.isConnected ? state.isLegacy : _useLegacy;
     final String passwordNote = legacy
-        ? 'With legacy sign-in, your password is kept encrypted on this '
-            'device and sent with every request.'
-        : 'Your password is never stored — only a derived token is kept.';
+        ? AppLocalizations.of(context)!
+            .settingsLegacySignPasswordKeptEncryptedDevice
+        : AppLocalizations.of(context)!
+            .settingsPasswordNeverStoredDerivedTokenKept;
 
     return Card(
       child: Padding(
@@ -139,7 +141,7 @@ class _SubsonicSettingsSectionState
               children: [
                 Icon(Icons.dns_outlined, color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Navidrome / Subsonic',
+                Text(AppLocalizations.of(context)!.onboardingNavidromeSubsonic,
                     style: theme.textTheme.titleMedium),
               ],
             ),
@@ -189,10 +191,10 @@ class _SubsonicSettingsSectionState
           keyboardType: TextInputType.url,
           autocorrect: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Server URL',
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context)!.settingsServerUrl,
             hintText: 'https://music.example.com',
-            prefixIcon: Icon(Icons.dns_outlined),
+            prefixIcon: const Icon(Icons.dns_outlined),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -201,9 +203,9 @@ class _SubsonicSettingsSectionState
           enabled: !busy,
           autocorrect: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Username',
-            prefixIcon: Icon(Icons.person_outline),
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context)!.settingsUsername,
+            prefixIcon: const Icon(Icons.person_outline),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -218,7 +220,7 @@ class _SubsonicSettingsSectionState
           textInputAction: TextInputAction.done,
           onSubmitted: (_canSubmit && !busy) ? (_) => _signIn() : null,
           decoration: InputDecoration(
-            labelText: 'Password',
+            labelText: AppLocalizations.of(context)!.settingsPassword,
             prefixIcon: const Icon(Icons.lock_outline),
             suffixIcon: IconButton(
               icon: Icon(
@@ -226,7 +228,9 @@ class _SubsonicSettingsSectionState
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined,
               ),
-              tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+              tooltip: _obscurePassword
+                  ? AppLocalizations.of(context)!.settingsShowPassword
+                  : AppLocalizations.of(context)!.settingsHidePassword,
               onPressed: () =>
                   setState(() => _obscurePassword = !_obscurePassword),
             ),
@@ -235,11 +239,10 @@ class _SubsonicSettingsSectionState
         const SizedBox(height: AppSpacing.sm),
         // --- Legacy / Plaintext Authentication Toggle ---
         CheckboxListTile(
-          title: const Text('Legacy sign-in (https only)'),
-          subtitle: const Text(
-            'For servers that refuse token sign-in, like Nextcloud Music. '
-            'Sends your password with every request, so use an app password '
-            'or API key if your server has one.',
+          title: Text(AppLocalizations.of(context)!.settingsLegacySignHttps),
+          subtitle: Text(
+            AppLocalizations.of(context)!
+                .settingsServersRefuseTokenSignLikeNextcloud,
           ),
           value: _useLegacy,
           onChanged: busy
@@ -259,7 +262,7 @@ class _SubsonicSettingsSectionState
               child: OutlinedButton(
                 onPressed: (_canSubmit && !busy) ? _test : null,
                 child: _ButtonLabel(
-                  label: 'Test connection',
+                  label: AppLocalizations.of(context)!.settingsTestConnection,
                   busy: state.phase == SubsonicConnectionPhase.testing,
                 ),
               ),
@@ -269,7 +272,7 @@ class _SubsonicSettingsSectionState
               child: FilledButton(
                 onPressed: (_canSubmit && !busy) ? _signIn : null,
                 child: _ButtonLabel(
-                  label: 'Sign in',
+                  label: AppLocalizations.of(context)!.settingsSign,
                   busy: state.phase == SubsonicConnectionPhase.signingIn,
                 ),
               ),
@@ -291,15 +294,33 @@ class _CapabilityChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final MusicProviderCapabilities caps = MusicProviders.subsonic.capabilities;
     final List<({IconData icon, String label})> supported = [
-      if (caps.canStream) (icon: Icons.play_circle_outline, label: 'Streaming'),
+      if (caps.canStream)
+        (
+          icon: Icons.play_circle_outline,
+          label: AppLocalizations.of(context)!.settingsStreaming
+        ),
       if (caps.canCache)
-        (icon: Icons.download_for_offline_outlined, label: 'Offline'),
-      if (caps.canCast) (icon: Icons.cast, label: 'Cast'),
+        (
+          icon: Icons.download_for_offline_outlined,
+          label: AppLocalizations.of(context)!.settingsOffline
+        ),
+      if (caps.canCast)
+        (icon: Icons.cast, label: AppLocalizations.of(context)!.playerCast),
       if (caps.canFavoriteTracks)
-        (icon: Icons.favorite_border, label: 'Favorites'),
+        (
+          icon: Icons.favorite_border,
+          label: AppLocalizations.of(context)!.favoritesFavorites
+        ),
       if (caps.canListPlaylists)
-        (icon: Icons.queue_music_outlined, label: 'Playlists'),
-      if (caps.canLyrics) (icon: Icons.lyrics_outlined, label: 'Lyrics'),
+        (
+          icon: Icons.queue_music_outlined,
+          label: AppLocalizations.of(context)!.navigationPlaylists
+        ),
+      if (caps.canLyrics)
+        (
+          icon: Icons.lyrics_outlined,
+          label: AppLocalizations.of(context)!.playerLyrics
+        ),
     ];
     return Wrap(
       spacing: AppSpacing.sm,
@@ -354,7 +375,7 @@ class _ConnectedView extends StatelessWidget {
                     ),
                   if (state.isLegacy)
                     Text(
-                      'Signed in with legacy sign-in',
+                      AppLocalizations.of(context)!.settingsSignedLegacySign,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.primary,
                       ),
@@ -392,8 +413,9 @@ class _ConnectedView extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : const Icon(Icons.sync_outlined),
-          label:
-              Text(syncState.isSyncing ? 'Syncing…' : 'Sync Navidrome library'),
+          label: Text(syncState.isSyncing
+              ? AppLocalizations.of(context)!.sharedSyncing
+              : AppLocalizations.of(context)!.settingsSyncNavidromeLibrary),
         ),
         if (syncState.message != null && !syncState.isSyncing) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -403,7 +425,7 @@ class _ConnectedView extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onSignOut,
           icon: const Icon(Icons.logout_outlined),
-          label: const Text('Sign out & clear'),
+          label: Text(AppLocalizations.of(context)!.settingsSignClear),
         ),
       ],
     );

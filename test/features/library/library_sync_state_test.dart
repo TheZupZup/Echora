@@ -137,7 +137,7 @@ void main() {
       // folder-pick prompt. It must not claim the catalog is empty.
       await _pumpLibrary(
         tester,
-        subsonic: const SubsonicSyncState.syncing(),
+        subsonic: SubsonicSyncState.syncing(_l10n),
         hasFolderSources: true,
       );
 

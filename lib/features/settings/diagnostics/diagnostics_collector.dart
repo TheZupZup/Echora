@@ -264,7 +264,13 @@ class DiagnosticsCollector {
       }
     }
     return (
-      label: sync.diagnosticsLabel(pendingRetry: pendingRetry),
+      label: sync.diagnosticsLabel(
+        lookupAppLocalizations(
+          _ref.read(languageControllerProvider).materialLocale ??
+              PlatformDispatcher.instance.locales.first,
+        ),
+        pendingRetry: pendingRetry,
+      ),
       trackCount: present
           ? await _trackCount(sourceId: SubsonicMusicSource.sourceId)
           : null,

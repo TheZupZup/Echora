@@ -8,6 +8,7 @@
 
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/app_diagnostics.dart';
@@ -38,9 +39,12 @@ import 'package:linthra/features/settings/subsonic/subsonic_settings_controller.
 import 'package:linthra/features/settings/subsonic/subsonic_settings_providers.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_sync_controller.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/subsonic/synthetic_navidrome.dart';
 import '../../player/fake_playback_controller.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _server = 'https://music.example.com';
 
@@ -814,21 +818,21 @@ void main() {
   group('SubsonicSyncState.diagnosticsLabel', () {
     test('describes every status', () {
       expect(
-        const SubsonicSyncState().diagnosticsLabel(pendingRetry: false),
+        const SubsonicSyncState().diagnosticsLabel(_l10n, pendingRetry: false),
         isNull,
       );
       expect(
-        const SubsonicSyncState().diagnosticsLabel(pendingRetry: true),
+        const SubsonicSyncState().diagnosticsLabel(_l10n, pendingRetry: true),
         'interrupted, will retry',
       );
       expect(
-        const SubsonicSyncState.syncing(savedTrackCount: 12)
-            .diagnosticsLabel(pendingRetry: true),
+        SubsonicSyncState.syncing(_l10n, savedTrackCount: 12)
+            .diagnosticsLabel(_l10n, pendingRetry: true),
         'syncing (12 saved)',
       );
       expect(
         const SubsonicSyncState.success(trackCount: 5, message: 'm')
-            .diagnosticsLabel(pendingRetry: false),
+            .diagnosticsLabel(_l10n, pendingRetry: false),
         'ok (5 tracks)',
       );
       expect(
@@ -836,7 +840,7 @@ void main() {
           trackCount: 5,
           message: 'm',
           complete: false,
-        ).diagnosticsLabel(pendingRetry: false),
+        ).diagnosticsLabel(_l10n, pendingRetry: false),
         'incomplete (5 tracks, stale tracks kept)',
       );
       expect(
@@ -844,16 +848,17 @@ void main() {
           trackCount: 5,
           message: 'm',
           complete: false,
-        ).diagnosticsLabel(pendingRetry: true),
+        ).diagnosticsLabel(_l10n, pendingRetry: true),
         'incomplete (5 tracks, stale tracks kept, will retry)',
       );
       expect(
         const SubsonicSyncState.error('m', errorKind: 'unauthorized')
-            .diagnosticsLabel(pendingRetry: false),
+            .diagnosticsLabel(_l10n, pendingRetry: false),
         'failed: unauthorized (0 saved)',
       );
       expect(
-        const SubsonicSyncState.error('m').diagnosticsLabel(pendingRetry: true),
+        const SubsonicSyncState.error('m')
+            .diagnosticsLabel(_l10n, pendingRetry: true),
         'failed: syncFailed (0 saved, will retry)',
       );
     });
