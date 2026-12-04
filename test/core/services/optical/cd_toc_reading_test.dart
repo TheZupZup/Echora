@@ -1,12 +1,16 @@
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/audio_cd.dart';
 import 'package:linthra/core/services/optical/cd_text_reading.dart';
 import 'package:linthra/core/services/optical/cd_toc_reading.dart';
 import 'package:linthra/core/services/optical/cdrom_toc_source.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'cd_toc_fixtures.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   group('a standard audio CD', () {
@@ -557,7 +561,7 @@ void main() {
       expect(disc.displayTitle, 'Dummy');
       expect(disc.tracks.single.title, 'Roadhouse Blues');
       expect(disc.tracks.single.artist, 'The Doors');
-      expect(disc.tracks.single.displayTitle, 'Roadhouse Blues');
+      expect(disc.tracks.single.displayTitle(_l10n), 'Roadhouse Blues');
     });
 
     test('a disc with no CD-Text falls back, track by track', () {
@@ -572,7 +576,7 @@ void main() {
         everyElement(isNull),
       );
       expect(
-        disc.tracks.map((AudioCdTrack track) => track.displayTitle),
+        disc.tracks.map((AudioCdTrack track) => track.displayTitle(_l10n)),
         <String>[
           'Track 01',
           'Track 02',
@@ -606,11 +610,11 @@ void main() {
         driveId: '/dev/sr0',
       )!;
 
-      expect(disc.tracks[0].displayTitle, 'Named');
+      expect(disc.tracks[0].displayTitle(_l10n), 'Named');
       // The disc left track 2 blank; nothing is invented for it.
       expect(disc.tracks[1].title, isNull);
-      expect(disc.tracks[1].displayTitle, 'Track 02');
-      expect(disc.tracks[2].displayTitle, 'Also Named');
+      expect(disc.tracks[1].displayTitle(_l10n), 'Track 02');
+      expect(disc.tracks[2].displayTitle(_l10n), 'Also Named');
       expect(disc.artist, isNull);
     });
 
@@ -630,7 +634,7 @@ void main() {
 
       expect(disc.title, isNull);
       expect(disc.displayTitle, 'Audio CD');
-      expect(disc.tracks.single.displayTitle, 'Track 01');
+      expect(disc.tracks.single.displayTitle(_l10n), 'Track 01');
     });
 
     test('CD-Text follows the disc\'s own track numbers', () {

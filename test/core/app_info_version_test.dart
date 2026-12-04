@@ -144,7 +144,7 @@ void main() {
     });
   });
 
-  group('AppInfo.releaseChannel', () {
+  group('AppInfo.releaseChannel(_l10n)', () {
     test('a stable versionName (no suffix) reads "Stable"', () {
       expect(AppInfo.channelForVersion('0.1.8', _l10n), 'Stable');
       expect(AppInfo.channelForVersion('1.2.3', _l10n), 'Stable');
@@ -162,9 +162,9 @@ void main() {
       // "Stable" — not the old hardcoded "Alpha". This is intentionally coupled
       // to pubspec.yaml's version (like the drift tests above); cutting a
       // pre-release here would flip it to that tier.
-      expect(AppInfo.releaseChannel, 'Stable');
+      expect(AppInfo.releaseChannel(_l10n), 'Stable');
       expect(
-        AppInfo.releaseChannel,
+        AppInfo.releaseChannel(_l10n),
         AppInfo.channelForVersion(AppInfo.version, _l10n),
       );
     });
