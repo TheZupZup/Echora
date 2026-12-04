@@ -534,5 +534,9 @@
         "description": "count"
       }
     }
+  },
+  "settingsMusic": "音乐",
+  "@settingsMusic": {
+    "description": "[settings] Connections category label: music sources"
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/models/audio_output_device.dart';
 import '../../../data/repositories/audio_output_device_service_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import 'audio_output_controller.dart';
 
 /// The "Audio output" card on the Music & playback settings page.
@@ -72,12 +73,12 @@ class _AudioOutputSettingsSectionState
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'Audio output',
+                    AppLocalizations.of(context)!.settingsAudioOutput,
                     style: theme.textTheme.titleMedium,
                   ),
                 ),
                 IconButton(
-                  tooltip: 'Refresh outputs',
+                  tooltip: AppLocalizations.of(context)!.settingsRefreshOutputs,
                   icon: const Icon(Icons.refresh),
                   onPressed: async.isLoading
                       ? null
@@ -89,8 +90,8 @@ class _AudioOutputSettingsSectionState
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Choose which speakers, headset or DAC Linthra plays through. '
-              '"System default" follows whatever your desktop is using.',
+              AppLocalizations.of(context)!
+                  .settingsChooseWhichSpeakersHeadsetDacLinthra,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -102,12 +103,11 @@ class _AudioOutputSettingsSectionState
               // too. Recoverable, and said so — never left silently muted.
               _Note(
                 icon: Icons.volume_off_outlined,
-                text: 'The audio output went away and Linthra could not fall '
-                    'back to the system default, so playback may be silent. '
-                    'Try again once your device is back.',
+                text: AppLocalizations.of(context)!
+                    .settingsAudioOutputWentAwayLinthraCould,
                 color: theme.colorScheme.error,
                 action: (
-                  label: 'Try again',
+                  label: AppLocalizations.of(context)!.audiobooksTry,
                   onPressed: async.isLoading
                       ? null
                       : () => ref
@@ -119,9 +119,8 @@ class _AudioOutputSettingsSectionState
               const SizedBox(height: AppSpacing.sm),
               _Note(
                 icon: Icons.info_outline,
-                text: 'Your saved output is not available right now, so '
-                    'playback is using the system default. It will be used '
-                    'again as soon as it is back.',
+                text: AppLocalizations.of(context)!
+                    .settingsSavedOutputAvailableRightNowPlayback,
                 color: theme.colorScheme.tertiary,
               ),
             ],
@@ -138,9 +137,8 @@ class _AudioOutputSettingsSectionState
               const SizedBox(height: AppSpacing.sm),
               _Note(
                 icon: Icons.history_toggle_off,
-                text: 'This output is named by a handle that can change when '
-                    'you plug something in, so it is used for this session '
-                    'only.',
+                text: AppLocalizations.of(context)!
+                    .settingsOutputNamedHandleChangePlugSomething,
                 color: muted,
               ),
             ],
@@ -168,9 +166,9 @@ class _OutputPicker extends ConsumerWidget {
     if (state.devices.isEmpty) {
       return Text(
         state.hasEnumerated
-            ? 'No outputs were reported by the audio backend. Playback uses '
-                'the system default.'
-            : 'Looking for audio outputs…',
+            ? AppLocalizations.of(context)!
+                .settingsOutputsReportedAudioBackendPlaybackUses
+            : AppLocalizations.of(context)!.settingsLookingAudioOutputs,
         style: theme.textTheme.bodySmall?.copyWith(color: muted),
       );
     }
@@ -185,9 +183,9 @@ class _OutputPicker extends ConsumerWidget {
         : AudioOutputDevice.systemDefaultId;
 
     return InputDecorator(
-      decoration: const InputDecoration(
-        labelText: 'Output device',
-        border: OutlineInputBorder(),
+      decoration: InputDecoration(
+        labelText: AppLocalizations.of(context)!.settingsOutputDevice,
+        border: const OutlineInputBorder(),
         isDense: true,
       ),
       child: DropdownButtonHideUnderline(

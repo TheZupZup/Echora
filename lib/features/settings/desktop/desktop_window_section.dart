@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/models/desktop_close_behavior.dart';
 import '../../../core/services/background_permission.dart';
+import '../../../l10n/app_localizations.dart';
 import 'close_behavior_controller.dart';
 import 'desktop_window_providers.dart';
 
@@ -56,15 +57,14 @@ class DesktopWindowSettingsSection extends ConsumerWidget {
                   color: theme.colorScheme.primary,
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Desktop window', style: theme.textTheme.titleMedium),
+                Text(AppLocalizations.of(context)!.settingsDesktopWindow,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Choose what closing the window does. Keeping playback running '
-              'hides the window and leaves your desktop media controls '
-              'working, but only while something is playing: with nothing to '
-              'play, closing the window still quits.',
+              AppLocalizations.of(context)!
+                  .settingsChooseWhatClosingWindowKeepingPlayback,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.xs),
@@ -87,10 +87,8 @@ class DesktopWindowSettingsSection extends ConsumerWidget {
             if (backgroundRefused) ...[
               const SizedBox(height: AppSpacing.xs),
               Text(
-                "Your desktop isn't letting Linthra run with its window "
-                'closed, so closing the window quits instead. Allow Linthra '
-                'to run in the background in your system settings, then '
-                'check again.',
+                AppLocalizations.of(context)!
+                    .settingsDesktopIsnLettingLinthraRunWindow,
                 key: const Key('desktop-window-background-refused'),
                 style: theme.textTheme.bodySmall
                     ?.copyWith(color: theme.colorScheme.error),
@@ -103,7 +101,7 @@ class DesktopWindowSettingsSection extends ConsumerWidget {
                   onPressed: () => ref
                       .read(desktopWindowLifecycleServiceProvider)
                       .recheckBackgroundPermission(),
-                  child: const Text('Check again'),
+                  child: Text(AppLocalizations.of(context)!.appearanceCheck),
                 ),
               ),
             ],
@@ -131,9 +129,10 @@ class QuitLinthraTile extends ConsumerWidget {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.power_settings_new_outlined),
-      title: const Text('Quit Linthra now'),
-      subtitle: const Text(
-        'Stops playback and closes the app, background playback included.',
+      title: Text(AppLocalizations.of(context)!.settingsQuitLinthraNow),
+      subtitle: Text(
+        AppLocalizations.of(context)!
+            .settingsStopsPlaybackClosesAppBackgroundPlayback,
       ),
       onTap: () => ref.read(desktopWindowLifecycleServiceProvider).quit(),
     );

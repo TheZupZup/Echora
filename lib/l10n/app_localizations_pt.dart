@@ -5645,6 +5645,9 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get settingsMusic => 'Music';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

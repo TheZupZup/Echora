@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/dimens.dart';
 import '../../../app/routes.dart';
+import '../../../l10n/app_localizations.dart';
 import '../cache/cache_settings_section.dart';
 import '../network/network_settings_section.dart';
 import '../precache/precache_settings_section.dart';
@@ -21,7 +22,7 @@ class DownloadsStorageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SettingsDetailScaffold(
-      title: 'Downloads & storage',
+      title: AppLocalizations.of(context)!.settingsDownloadsStorage,
       children: <Widget>[
         const CacheSettingsSection(),
         const SizedBox(height: AppSpacing.md),
@@ -52,9 +53,9 @@ class _ManageDownloadsCard extends StatelessWidget {
       child: ListTile(
         leading:
             Icon(Icons.download_outlined, color: theme.colorScheme.primary),
-        title: const Text('Manage downloads'),
+        title: Text(AppLocalizations.of(context)!.settingsManageDownloads),
         subtitle: Text(
-          'See and remove the tracks you kept for offline play.',
+          AppLocalizations.of(context)!.settingsSeeRemoveTracksKeptOfflinePlay,
           style: theme.textTheme.bodySmall?.copyWith(color: muted),
         ),
         trailing: Icon(Icons.chevron_right, color: muted),

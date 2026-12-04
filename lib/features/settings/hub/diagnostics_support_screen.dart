@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/app_localizations.dart';
 import '../bug_report/report_bug_settings_section.dart';
 import '../diagnostics/diagnostics_settings_section.dart';
 import '../diagnostics/linux_playback_diagnostics_section.dart';
@@ -21,14 +22,14 @@ class DiagnosticsSupportScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SettingsDetailScaffold(
-      title: 'Diagnostics & support',
+    return SettingsDetailScaffold(
+      title: AppLocalizations.of(context)!.settingsDiagnosticsSupport,
       children: <Widget>[
-        ReportBugSettingsSection(),
-        SizedBox(height: AppSpacing.md),
-        DiagnosticsSettingsSection(),
-        SizedBox(height: AppSpacing.md),
-        LinuxPlaybackDiagnosticsSection(),
+        const ReportBugSettingsSection(),
+        const SizedBox(height: AppSpacing.md),
+        const DiagnosticsSettingsSection(),
+        const SizedBox(height: AppSpacing.md),
+        const LinuxPlaybackDiagnosticsSection(),
       ],
     );
   }

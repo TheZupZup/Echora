@@ -7438,5 +7438,9 @@
         "description": "count"
       }
     }
+  },
+  "settingsMusic": "Music",
+  "@settingsMusic": {
+    "description": "[settings] Connections category label: music sources"
   }
 }

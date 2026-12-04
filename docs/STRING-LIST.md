@@ -1478,3 +1478,4 @@ Total keys: **1358** (5 existing navigation keys + 1353 extracted). Runtime-comp
 | `sourceUnavailable` | Unavailable | source: local_music_settings_section.dart | translated |
 | `sourceLastScanNoTracksFound` | Last scan: no tracks found | source: local_music_settings_section.dart | translated |
 | `sourceUnopenableNames` | {count, plural, … UTF-8 name explanation …} | source: local_music_settings_section.dart | translated |
+| `settingsMusic` | Music | settings: connections_settings_screen.dart | translated |

@@ -5638,4 +5638,7 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get settingsMusic => '音乐';
 }

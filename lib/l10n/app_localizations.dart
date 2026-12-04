@@ -8933,6 +8933,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{{count} file or folder has a name that isn’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open them. Renaming them makes the music show up.}}'**
   String sourceUnopenableNames(num count);
+
+  /// [settings] Connections category label: music sources
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get settingsMusic;
 }
 
 class _AppLocalizationsDelegate

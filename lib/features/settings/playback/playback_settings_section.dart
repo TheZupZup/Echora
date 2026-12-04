@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../data/repositories/audio_quality_probe_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import 'auto_skip_controller.dart';
 import 'normalize_volume_controller.dart';
 import 'show_audio_quality_controller.dart';
@@ -39,14 +40,14 @@ class PlaybackSettingsSection extends StatelessWidget {
               children: [
                 Icon(Icons.graphic_eq, color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Playback', style: theme.textTheme.titleMedium),
+                Text(AppLocalizations.of(context)!.settingsPlayback,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Normalize volume evens out loudness between tracks using '
-              'ReplayGain tags when a track has them. It only turns loud tracks '
-              'down (never up) and never changes the files themselves.',
+              AppLocalizations.of(context)!
+                  .settingsNormalizeVolumeEvensLoudnessBetweenTracks,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.xs),
@@ -76,10 +77,9 @@ class NormalizeVolumeTile extends ConsumerWidget {
     return SwitchListTile(
       contentPadding: contentPadding,
       secondary: const Icon(Icons.volume_up_outlined),
-      title: const Text('Normalize volume'),
-      subtitle: const Text(
-        'Play tracks at a more even loudness using their ReplayGain tags. '
-        'Off by default.',
+      title: Text(AppLocalizations.of(context)!.settingsNormalizeVolume),
+      subtitle: Text(
+        AppLocalizations.of(context)!.settingsPlayTracksEvenLoudnessUsingTheir,
       ),
       value: isOn,
       onChanged: normalize.isLoading
@@ -107,11 +107,11 @@ class AutoSkipTile extends ConsumerWidget {
     return SwitchListTile(
       contentPadding: contentPadding,
       secondary: const Icon(Icons.skip_next_outlined),
-      title: const Text("Automatically skip tracks that can't play"),
-      subtitle: const Text(
-        'After Linthra finishes its recovery attempts, continue with the next '
-        'playable track instead of stopping. It shows why and counts down '
-        'first, so you can stay on the track.',
+      title: Text(
+          AppLocalizations.of(context)!.settingsAutomaticallySkipTracksPlay),
+      subtitle: Text(
+        AppLocalizations.of(context)!
+            .settingsAfterLinthraFinishesRecoveryAttemptsContinue,
       ),
       value: autoSkip.valueOrNull ?? false,
       onChanged: autoSkip.isLoading
@@ -139,11 +139,9 @@ class ShowAudioQualityTile extends ConsumerWidget {
     return SwitchListTile(
       contentPadding: contentPadding,
       secondary: const Icon(Icons.graphic_eq),
-      title: const Text('Show audio quality'),
-      subtitle: const Text(
-        'Show the format, sample rate and bitrate of what is playing on Now '
-        'Playing, as the audio engine reports them. Anything it does not '
-        'report stays hidden.',
+      title: Text(AppLocalizations.of(context)!.settingsShowAudioQuality),
+      subtitle: Text(
+        AppLocalizations.of(context)!.settingsShowFormatSampleRateBitrateWhat,
       ),
       value: show.valueOrNull ?? false,
       onChanged: show.isLoading

@@ -124,11 +124,11 @@ class KeyboardShortcutsSettingsSection extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text('Keyboard shortcuts', style: theme.textTheme.titleMedium),
+            Text(AppLocalizations.of(context)!.helpKeyboardShortcuts,
+                style: theme.textTheme.titleMedium),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Media keys are handled by your desktop, so they are not listed '
-              'here.',
+              AppLocalizations.of(context)!.helpMediaKeysHandledDesktopListed,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -452,7 +452,7 @@ class _RecordShortcutDialogState extends ConsumerState<_RecordShortcutDialog> {
               // chord rather than as a label and a mystery string.
               liveRegion: true,
               label: recorded == null
-                  ? 'Press the keys you want to use'
+                  ? AppLocalizations.of(context)!.settingsPressKeysWantUse
                   : AppLocalizations.of(context)!.settingsRecorded(
                       recorded.label(AppLocalizations.of(context)!)),
               excludeSemantics: true,
