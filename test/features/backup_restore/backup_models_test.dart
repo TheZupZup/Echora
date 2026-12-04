@@ -1,10 +1,14 @@
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/cache_size.dart';
 import 'package:linthra/core/repositories/download_preferences.dart';
 import 'package:linthra/features/backup_restore/backup_models.dart';
 import 'package:linthra/features/backup_restore/backup_validation.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A fully-populated backup mirroring the spec's worked example, used as the
 /// fixture for round-trip and framing tests.
@@ -93,7 +97,7 @@ void main() {
     test('encode → read returns an identical document', () {
       final LinthraBackup original = _exampleBackup();
 
-      final BackupReadResult result = readBackup(encodeBackup(original));
+      final BackupReadResult result = readBackup(encodeBackup(original), _l10n);
 
       expect(result, isA<BackupReadSuccess>());
       final LinthraBackup restored = (result as BackupReadSuccess).backup;
@@ -102,7 +106,8 @@ void main() {
 
     test('each server type preserves its documented fields', () {
       final LinthraBackup restored =
-          (readBackup(encodeBackup(_exampleBackup())) as BackupReadSuccess)
+          (readBackup(encodeBackup(_exampleBackup()), _l10n)
+                  as BackupReadSuccess)
               .backup;
 
       final JellyfinBackupServer jellyfin =
@@ -152,7 +157,7 @@ void main() {
         },
       };
 
-      final BackupReadResult result = readBackupRoot(root);
+      final BackupReadResult result = readBackupRoot(root, _l10n);
 
       expect(result, isA<BackupReadSuccess>());
       final LinthraBackup backup = (result as BackupReadSuccess).backup;
@@ -190,7 +195,7 @@ void main() {
       };
 
       final LinthraBackup backup =
-          (readBackupRoot(root) as BackupReadSuccess).backup;
+          (readBackupRoot(root, _l10n) as BackupReadSuccess).backup;
 
       expect(backup.servers, hasLength(2));
       expect(backup.servers[0], isA<JellyfinBackupServer>());
@@ -216,7 +221,7 @@ void main() {
       };
 
       final LinthraBackup backup =
-          (readBackupRoot(root) as BackupReadSuccess).backup;
+          (readBackupRoot(root, _l10n) as BackupReadSuccess).backup;
       expect(backup.servers, isEmpty);
     });
   });
@@ -231,7 +236,7 @@ void main() {
         },
       };
 
-      final BackupReadResult result = readBackupRoot(root);
+      final BackupReadResult result = readBackupRoot(root, _l10n);
 
       expect(result, isA<BackupReadFailure>());
       final BackupReadFailure failure = result as BackupReadFailure;
@@ -253,7 +258,7 @@ void main() {
           'servers': <Object>[],
           'preferences': <String, dynamic>{},
         },
-      });
+      }, _l10n);
       expect((missing as BackupReadFailure).reason,
           BackupReadFailureReason.malformed);
 
@@ -263,7 +268,7 @@ void main() {
           'servers': <Object>[],
           'preferences': <String, dynamic>{},
         },
-      });
+      }, _l10n);
       expect((notInt as BackupReadFailure).reason,
           BackupReadFailureReason.malformed);
     });
@@ -271,7 +276,7 @@ void main() {
     test('a version below 1 is malformed', () {
       final BackupReadResult result = readBackupRoot(<String, dynamic>{
         kBackupEnvelopeKey: <String, dynamic>{'formatVersion': 0},
-      });
+      }, _l10n);
       expect((result as BackupReadFailure).reason,
           BackupReadFailureReason.malformed);
     });
@@ -279,19 +284,20 @@ void main() {
 
   group('reader rejects non-backups', () {
     test('invalid JSON → notJson', () {
-      final BackupReadResult result = readBackup('{not valid json');
+      final BackupReadResult result = readBackup('{not valid json', _l10n);
       expect((result as BackupReadFailure).reason,
           BackupReadFailureReason.notJson);
     });
 
     test('valid JSON without the marker → notLinthraBackup', () {
-      final BackupReadResult result = readBackup('{"somethingElse": true}');
+      final BackupReadResult result =
+          readBackup('{"somethingElse": true}', _l10n);
       expect((result as BackupReadFailure).reason,
           BackupReadFailureReason.notLinthraBackup);
     });
 
     test('a non-object JSON value → notLinthraBackup', () {
-      final BackupReadResult result = readBackup('[1, 2, 3]');
+      final BackupReadResult result = readBackup('[1, 2, 3]', _l10n);
       expect((result as BackupReadFailure).reason,
           BackupReadFailureReason.notLinthraBackup);
     });
@@ -307,7 +313,7 @@ void main() {
           ],
           'preferences': <String, dynamic>{},
         },
-      }) as BackupReadSuccess)
+      }, _l10n) as BackupReadSuccess)
           .backup;
       expect(backup.servers, isEmpty);
     });
@@ -319,7 +325,7 @@ void main() {
           'servers': 'not a list',
           'preferences': <String, dynamic>{},
         },
-      }) as BackupReadSuccess)
+      }, _l10n) as BackupReadSuccess)
           .backup;
       expect(backup.servers, isEmpty);
     });
@@ -337,7 +343,7 @@ void main() {
             'playback': <String, dynamic>{'normalizeVolume': 'yes'},
           },
         },
-      }) as BackupReadSuccess)
+      }, _l10n) as BackupReadSuccess)
           .backup;
 
       expect(backup.preferences.defaultProvider, isNull);

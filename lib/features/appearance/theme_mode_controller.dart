@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/theme_mode_preference.dart';
 import '../../data/repositories/theme_mode_store_provider.dart';
+import '../../l10n/app_localizations.dart';
 
 /// The theme mode the controller starts from on its very first build.
 ///
@@ -59,10 +60,10 @@ extension ThemeModePreferenceMaterial on ThemeModePreference {
       };
 
   /// The user-facing option label.
-  String get label => switch (this) {
-        ThemeModePreference.system => 'System',
-        ThemeModePreference.light => 'Light',
-        ThemeModePreference.dark => 'Dark',
+  String label(AppLocalizations l10n) => switch (this) {
+        ThemeModePreference.system => l10n.settingsLanguageSystem,
+        ThemeModePreference.light => l10n.appearanceLight,
+        ThemeModePreference.dark => l10n.appearanceDark,
       };
 
   /// The icon shown beside [label] in the picker.

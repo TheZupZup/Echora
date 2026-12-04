@@ -1,3 +1,5 @@
+import '../../../l10n/app_localizations.dart';
+
 /// Builds the prefilled `mailto:` link behind the Support card's "Report a bug"
 /// action — the low-friction path for Google Play closed testers to send a
 /// useful report.
@@ -13,31 +15,13 @@ abstract final class BugReportEmail {
   static const String recipient = 'support@linthra.ca';
 
   /// A fixed, recognisable subject so reports are easy to spot and triage.
-  static const String subject = 'Linthra bug report';
+  static String subject(AppLocalizations l10n) => l10n.settingsLinthraBugReport;
 
   /// The fill-in template the tester sees in the draft body. Blank lines invite
   /// a short answer under each prompt; the device/version/source lines nudge
   /// testers to include the details that make a report actionable.
-  static const String body = 'Hi Linthra team,\n'
-      '\n'
-      'I found an issue while testing Linthra.\n'
-      '\n'
-      'What happened:\n'
-      '\n'
-      '\n'
-      'What I expected:\n'
-      '\n'
-      '\n'
-      'Steps to reproduce:\n'
-      '1.\n'
-      '2.\n'
-      '3.\n'
-      '\n'
-      'Device:\n'
-      'Android version:\n'
-      'Linthra version:\n'
-      'Music source: Local / Jellyfin / Navidrome / Subsonic\n'
-      'Additional notes:\n';
+  static String body(AppLocalizations l10n) =>
+      l10n.settingsHiLinthraTeamNNiFound;
 
   /// The `mailto:` link that opens a prefilled draft to [recipient].
   ///
@@ -46,9 +30,9 @@ abstract final class BugReportEmail {
   /// hand, then parsed back into a [Uri]. Encoding the values ourselves — rather
   /// than via `Uri(queryParameters: …)`, which uses `+` for spaces that some
   /// mail apps render literally — keeps the draft reading exactly as written.
-  static Uri mailtoUri() {
-    final String query = 'subject=${Uri.encodeComponent(subject)}'
-        '&body=${Uri.encodeComponent(body)}';
+  static Uri mailtoUri(AppLocalizations l10n) {
+    final String query = 'subject=${Uri.encodeComponent(subject(l10n))}'
+        '&body=${Uri.encodeComponent(body(l10n))}';
     return Uri.parse('mailto:$recipient?$query');
   }
 }

@@ -1,3 +1,5 @@
+import '../../../l10n/app_localizations.dart';
+
 /// Builds the plain-text "app info" block the Support card's "Copy app info"
 /// action puts on the clipboard — a short, paste-ready diagnostic a Google Play
 /// closed tester can drop into a bug report.
@@ -17,32 +19,33 @@
 /// can.
 abstract final class AppInfoReport {
   /// The header line that opens the block, so a pasted report is recognisable.
-  static const String header = 'Linthra app info';
+  static String header(AppLocalizations l10n) => l10n.settingsLinthraAppInfo;
 
   /// The music-source prompt, listing the sources Linthra can play from so the
   /// tester just indicates which they were using. Mirrors the wording of the
   /// "Report a bug" email template.
-  static const String musicSourceOptions =
-      'Local / Jellyfin / Navidrome / Subsonic';
+  static String musicSourceOptions(AppLocalizations l10n) =>
+      l10n.settingsLocalJellyfinNavidromeSubsonic;
 
   /// Assembles the block. [linthraVersion] is filled in from the app's existing
   /// version source; [androidVersion] is filled when known (Android only) and
   /// left as a blank prompt otherwise. A trailing newline lets the tester start
   /// typing on a fresh line after the final prompt.
-  static String build({
+  static String build(
+    AppLocalizations l10n, {
     required String linthraVersion,
     String? androidVersion,
   }) {
     final List<String> lines = <String>[
-      header,
+      header(l10n),
       '',
-      _field('Linthra version', linthraVersion),
-      _field('Build number'),
-      _field('Android version', androidVersion),
-      _field('Device model'),
-      _field('Install source'),
-      _field('Music source used', musicSourceOptions),
-      _field('Issue summary'),
+      _field(l10n.settingsLinthraVersion, linthraVersion),
+      _field(l10n.settingsBuildNumber),
+      _field(l10n.settingsAndroidVersion, androidVersion),
+      _field(l10n.settingsDeviceModel),
+      _field(l10n.settingsInstallSource),
+      _field(l10n.settingsMusicSourceUsed, musicSourceOptions(l10n)),
+      _field(l10n.settingsIssueSummary),
     ];
     return '${lines.join('\n')}\n';
   }

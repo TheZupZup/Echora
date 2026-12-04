@@ -1,6 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/appearance/app_icon_variant.dart';
 import 'package:linthra/features/appearance/launcher_icon.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   group('LauncherIconAliases', () {
@@ -9,18 +13,18 @@ void main() {
       // can never silently ship without a launcher icon (and vice versa).
       expect(
         LauncherIconAliases.all.length,
-        AppIconVariants.all.length,
+        AppIconVariants.all(_l10n).length,
         reason: 'every variant needs exactly one launcher alias',
       );
-      for (var i = 0; i < AppIconVariants.all.length; i++) {
+      for (var i = 0; i < AppIconVariants.all(_l10n).length; i++) {
         expect(
           LauncherIconAliases.all[i].variantId,
-          AppIconVariants.all[i].id,
+          AppIconVariants.all(_l10n)[i].id,
           reason: 'alias order/ids must match AppIconVariants',
         );
       }
       // Every variant resolves to an alias whose variantId points back at it.
-      for (final AppIconVariant variant in AppIconVariants.all) {
+      for (final AppIconVariant variant in AppIconVariants.all(_l10n)) {
         expect(
           LauncherIconAliases.byVariantId(variant.id).variantId,
           variant.id,
@@ -47,7 +51,7 @@ void main() {
       final Iterable<LauncherIconAlias> defaults =
           LauncherIconAliases.all.where((LauncherIconAlias a) => a.isDefault);
       expect(defaults.length, 1);
-      expect(defaults.single.variantId, AppIconVariants.classic.id);
+      expect(defaults.single.variantId, AppIconVariants.classic(_l10n).id);
       expect(LauncherIconAliases.defaultAlias, LauncherIconAliases.classic);
       expect(LauncherIconAliases.classic.aliasName, 'IconClassic');
     });

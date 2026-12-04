@@ -5,6 +5,7 @@ import '../../app/colors.dart';
 import '../../app/dimens.dart';
 import '../../data/repositories/host_platform_provider.dart';
 import '../../data/repositories/launcher_icon_service_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../settings/settings_panes.dart';
 import '../support/supporter_entitlement.dart';
 import 'app_icon_controller.dart';
@@ -34,7 +35,7 @@ class AppearanceSettingsScreen extends ConsumerWidget {
         ref.watch(launcherIconServiceProvider).isSupported;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('App icon & branding'),
+        title: Text(AppLocalizations.of(context)!.appearanceAppIconBranding),
         automaticallyImplyLeading: !SettingsPanesScope.isSidebarPage(context),
       ),
       body: ListView(
@@ -86,10 +87,10 @@ class AppearanceSettingsScreen extends ConsumerWidget {
     ref.read(appIconControllerProvider.notifier).select(variant);
     if (isNewSelection && announceLauncherChange) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           content: Text(
-            'Launcher icon updated. Some launchers take a few seconds — or a '
-            'refresh — to show the new icon.',
+            AppLocalizations.of(context)!
+                .appearanceLauncherIconUpdatedLaunchersTakeFew,
           ),
         ),
       );
@@ -107,7 +108,7 @@ class _SuggestionsNote extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: Text(
-        "Have an idea for another color theme? I'm open to suggestions.",
+        AppLocalizations.of(context)!.appearanceIdeaAnotherColorThemeMOpen,
         textAlign: TextAlign.center,
         style: theme.textTheme.bodySmall?.copyWith(
           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -139,7 +140,7 @@ class _IntroCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'Make Linthra yours',
+                    AppLocalizations.of(context)!.appearanceMakeLinthraYours,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -150,14 +151,10 @@ class _IntroCard extends StatelessWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               showCustomPalette
-                  ? 'Choose how the Linthra mark looks across the app and, on '
-                      'Android, on your home screen. Classic, Neon, Gold, and '
-                      'Black & White are free for everyone. The optional custom '
-                      'palette below changes colors only — never how Linthra '
-                      'plays, syncs, or stores your music.'
-                  : 'Choose how the Linthra mark looks across the app and, on '
-                      'Android, on your home screen. Classic, Neon, Gold, and '
-                      'Black & White are free for everyone.',
+                  ? AppLocalizations.of(context)!
+                      .appearanceChooseHowLinthraMarkLooksAcross
+                  : AppLocalizations.of(context)!
+                      .appearanceChooseHowLinthraMarkLooksAcross2,
               style: theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),
           ],

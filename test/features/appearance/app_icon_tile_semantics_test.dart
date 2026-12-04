@@ -14,6 +14,8 @@ import 'package:linthra/features/support/support_actions_provider.dart';
 import 'package:linthra/features/support/supporter_entitlement.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// Which app icon is in use was shown by a border and a check badge only
 /// (#460). A screen reader heard four identical tiles and had no way to tell
 /// which one was picked.
@@ -58,16 +60,18 @@ void main() {
   testWidgets('the icon in use says it is selected, and only that one',
       (WidgetTester tester) async {
     final SemanticsHandle handle = tester.ensureSemantics();
-    await _pump(tester, AppIconVariants.neon.id);
+    await _pump(tester, AppIconVariants.neon(_l10n).id);
 
-    for (final AppIconVariant variant in AppIconVariants.all) {
+    for (final AppIconVariant variant in AppIconVariants.all(_l10n)) {
       final SemanticsData tile = _tile(variant);
       expect(tile.flagsCollection.isButton, isTrue, reason: variant.label);
       expect(tile.hasAction(SemanticsAction.tap), isTrue,
           reason: variant.label);
       expect(
         tile.flagsCollection.isSelected,
-        variant == AppIconVariants.neon ? Tristate.isTrue : Tristate.isFalse,
+        variant == AppIconVariants.neon(_l10n)
+            ? Tristate.isTrue
+            : Tristate.isFalse,
         reason: variant.label,
       );
     }

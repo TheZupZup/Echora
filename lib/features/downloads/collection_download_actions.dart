@@ -79,7 +79,7 @@ abstract final class CollectionDownloadActions {
 
     final bool confirmed = await showConfirmDialog(
       context,
-      title: 'Download all',
+      title: AppLocalizations.of(context)!.downloadsDownload,
       message: _confirmMessage(label, unique.length, l10n),
       confirmLabel: l10n.downloadsDownloadAction,
       // Nothing is destroyed by downloading, so the safe default focus is the

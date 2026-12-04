@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/repositories/download_preferences.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../downloads/download_providers.dart';
 
 /// The smart pre-cache card on the Settings screen.
@@ -44,14 +45,14 @@ class PrecacheSettingsSection extends ConsumerWidget {
                 Icon(Icons.auto_awesome_outlined,
                     color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Smart pre-cache', style: theme.textTheme.titleMedium),
+                Text(AppLocalizations.of(context)!.settingsSmartPreCache,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Linthra quietly caches the next few tracks in your queue so they '
-              'play instantly — even offline. Pre-cached tracks are automatic '
-              'and may be removed automatically to stay under your cache limit.',
+              AppLocalizations.of(context)!
+                  .settingsLinthraQuietlyCachesNextFewTracks,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -63,17 +64,17 @@ class PrecacheSettingsSection extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'To keep a song for good, use "Keep offline" on a download — '
-              'pinned tracks are protected and never removed automatically.',
+              AppLocalizations.of(context)!.settingsKeepSongGoodUseKeepOffline,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.xs),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               secondary: const Icon(Icons.bolt_outlined),
-              title: const Text('Pre-cache upcoming tracks'),
-              subtitle: const Text(
-                  'Follows your mobile-data setting and cache limit'),
+              title: Text(
+                  AppLocalizations.of(context)!.settingsPreCacheUpcomingTracks),
+              subtitle: Text(AppLocalizations.of(context)!
+                  .settingsFollowsMobileDataSettingCacheLimit),
               value: isOn,
               onChanged: enabled.isLoading
                   ? null
@@ -137,7 +138,8 @@ class _SongsToPrecacheTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Songs to pre-cache', style: theme.textTheme.bodyLarge),
+                  Text(AppLocalizations.of(context)!.settingsSongsPreCache,
+                      style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 2),
                   Text(
                     count == 1 ? '1 upcoming track' : '$count upcoming tracks',
@@ -149,7 +151,7 @@ class _SongsToPrecacheTile extends StatelessWidget {
             const SizedBox(width: AppSpacing.sm),
             OutlinedButton(
               onPressed: enabled ? onChange : null,
-              child: const Text('Change'),
+              child: Text(AppLocalizations.of(context)!.settingsChange),
             ),
           ],
         ),
@@ -221,7 +223,7 @@ class _PrecacheCountDialogState extends State<_PrecacheCountDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Songs to pre-cache'),
+      title: Text(AppLocalizations.of(context)!.settingsSongsPreCache),
       content: SingleChildScrollView(
         child: RadioGroup<Object>(
           groupValue: _selectedChoice,
@@ -236,9 +238,9 @@ class _PrecacheCountDialogState extends State<_PrecacheCountDialog> {
                   title: Text('$preset'),
                   value: preset,
                 ),
-              const RadioListTile<Object>(
+              RadioListTile<Object>(
                 contentPadding: EdgeInsets.zero,
-                title: Text('Custom'),
+                title: Text(AppLocalizations.of(context)!.playerCustom),
                 value: _PrecacheChoice.custom,
               ),
               if (_custom)
@@ -249,8 +251,8 @@ class _PrecacheCountDialogState extends State<_PrecacheCountDialog> {
                     autofocus: true,
                     keyboardType: TextInputType.number,
                     onChanged: (_) => setState(() {}),
-                    decoration: const InputDecoration(
-                      labelText: 'Songs',
+                    decoration: InputDecoration(
+                      labelText: AppLocalizations.of(context)!.librarySongs,
                       helperText:
                           'Between $kMinPrecacheCount and $kMaxPrecacheCount',
                     ),
@@ -263,13 +265,13 @@ class _PrecacheCountDialogState extends State<_PrecacheCountDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(AppLocalizations.of(context)!.playerCancel),
         ),
         FilledButton(
           onPressed: _resolvedCount == null
               ? null
               : () => Navigator.of(context).pop(_resolvedCount),
-          child: const Text('Save'),
+          child: Text(AppLocalizations.of(context)!.playlistsSave),
         ),
       ],
     );

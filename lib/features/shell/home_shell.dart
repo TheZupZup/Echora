@@ -114,7 +114,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   /// the node has to outlive the panel to be handed anything, which is why the
   /// shell holds it.
   final FocusNode _queueToggleFocus = FocusNode(
-    debugLabel: 'queue panel toggle',
+    debugLabel: 'home shell',
   );
 
   /// Whether this window is currently wide enough (and desktop enough) to draw

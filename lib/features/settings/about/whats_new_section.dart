@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/app_info.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// The "What's new" card on the About page: a short, static summary of what
 /// changed in the current testing build, so closed-testing testers can see at a
@@ -11,7 +12,7 @@ import '../../../core/app_info.dart';
 /// network call, or extra dependency. The version label is read from [AppInfo]
 /// (the single in-app source of truth, kept in lockstep with `pubspec.yaml`), so
 /// the card always names the build the tester is actually running. To prepare a
-/// new testing release, edit [releaseNotes]; the version follows `pubspec.yaml`
+/// new testing release, edit [releaseNotes(l10n)]; the version follows `pubspec.yaml`
 /// on its own.
 class WhatsNewSection extends StatelessWidget {
   const WhatsNewSection({super.key});
@@ -19,13 +20,13 @@ class WhatsNewSection extends StatelessWidget {
   /// Short, tester-facing highlights for the current testing release. Kept to a
   /// handful of concise bullets and updated when cutting a new build; exposed so
   /// the widget test can assert each line renders without duplicating the copy.
-  static const List<String> releaseNotes = <String>[
-    'Major stability and reliability improvements across playback, downloads, syncing, local libraries, Android, and Linux.',
-    'Playback is more predictable through loading, stopping, reconnecting, repeat, queue changes, and failed tracks, without an older song leaking into the one you picked.',
-    'Downloads and smart pre-cache now handle cancellation, network changes, and account or server switches more safely.',
-    'Playlist, favorites, and library refreshes are more resilient to overlapping edits, sign-outs, unavailable folders, and storage failures.',
-    'F-Droid reproducible builds are hardened for the native FLAC fallback introduced in 0.2.8.',
-  ];
+  static List<String> releaseNotes(AppLocalizations l10n) => <String>[
+        l10n.settingsMajorStabilityReliabilityImprovementsAcrossPlayback,
+        l10n.settingsPlaybackPredictableThroughLoadingStoppingReconnecting,
+        l10n.settingsDownloadsSmartPreCacheNowHandle,
+        l10n.settingsPlaylistFavoritesLibraryRefreshesResilientOverlapping,
+        l10n.settingsFDroidReproducibleBuildsHardenedNative,
+      ];
 
   @override
   Widget build(BuildContext context) {
@@ -45,19 +46,23 @@ class WhatsNewSection extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text("What's new", style: theme.textTheme.titleMedium),
+                  child: Text(AppLocalizations.of(context)!.settingsWhatNew,
+                      style: theme.textTheme.titleMedium),
                 ),
                 // Ties the highlights below to the build the tester is running.
                 Text(
-                  'Version ${AppInfo.version}',
+                  AppLocalizations.of(context)!
+                      .settingsVersionLabel(AppInfo.version),
                   style: theme.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
-            for (int i = 0; i < releaseNotes.length; i++) ...<Widget>[
+            for (int i = 0;
+                i < releaseNotes(AppLocalizations.of(context)!).length;
+                i++) ...<Widget>[
               if (i > 0) const SizedBox(height: AppSpacing.sm),
-              _NoteBullet(text: releaseNotes[i]),
+              _NoteBullet(text: releaseNotes(AppLocalizations.of(context)!)[i]),
             ],
           ],
         ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/desktop_density.dart';
 import '../../data/repositories/desktop_density_store_provider.dart';
+import '../../l10n/app_localizations.dart';
 
 /// The desktop density the controller starts from on its very first build.
 ///
@@ -68,9 +69,9 @@ extension DesktopDensityMaterial on DesktopDensity {
       };
 
   /// The user-facing option label.
-  String get label => switch (this) {
-        DesktopDensity.compact => 'Compact',
-        DesktopDensity.comfortable => 'Comfortable',
+  String label(AppLocalizations l10n) => switch (this) {
+        DesktopDensity.compact => l10n.appearanceCompact,
+        DesktopDensity.comfortable => l10n.appearanceComfortable,
       };
 
   /// The icon shown beside [label] in the picker.
@@ -80,10 +81,10 @@ extension DesktopDensityMaterial on DesktopDensity {
       };
 
   /// The one-line explanation under the picker.
-  String get description => switch (this) {
+  String description(AppLocalizations l10n) => switch (this) {
         DesktopDensity.compact =>
-          'Tighter rows and grids, so more of your library fits on screen.',
+          l10n.appearanceTighterRowsGridsLibraryFitsScreen,
         DesktopDensity.comfortable =>
-          'Roomier rows and grids, easier to read and to aim at.',
+          l10n.appearanceRoomierRowsGridsEasierReadAim,
       };
 }

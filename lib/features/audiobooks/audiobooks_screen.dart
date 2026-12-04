@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/dimens.dart';
 import '../../app/routes.dart';
+import '../../l10n/app_localizations.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/scroll/horizontal_wheel_scroll.dart';
 import '../../shared/widgets/empty_state.dart';
@@ -53,13 +54,13 @@ class _AudiobooksScreenState extends ConsumerState<AudiobooksScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Audiobooks'),
+        title: Text(AppLocalizations.of(context)!.audiobooksAudiobooks),
         actions: <Widget>[
           if (state.isConnected)
             IconButton(
               onPressed: state.isLoading ? null : _refresh,
               icon: const Icon(Icons.refresh_outlined),
-              tooltip: 'Refresh',
+              tooltip: AppLocalizations.of(context)!.audiobooksRefresh,
             ),
         ],
       ),
@@ -79,7 +80,8 @@ class _Body extends ConsumerWidget {
       return const _NotConnectedView();
     }
     if (state.isLoading) {
-      return const LoadingIndicator(label: 'Loading audiobooks');
+      return LoadingIndicator(
+          label: AppLocalizations.of(context)!.audiobooksLoadingAudiobooks);
     }
     // Nothing loaded and something went wrong: the error *is* the screen.
     // A failure with books already on it is reported under the list instead,
@@ -102,9 +104,9 @@ class _Body extends ConsumerWidget {
       );
     }
     if (state.libraries.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.menu_book_outlined,
-        title: 'No audiobook libraries',
+        title: AppLocalizations.of(context)!.audiobooksAudiobookLibraries,
         message: 'This account can\'t see a book library on your '
             'Audiobookshelf server yet. Add one there, then refresh.',
       );
@@ -164,16 +166,18 @@ class _NotConnectedView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const EmptyState(
+            EmptyState(
               icon: Icons.headphones_outlined,
-              title: 'No Audiobookshelf server',
-              message: 'Connect your self-hosted Audiobookshelf server to '
-                  'browse your audiobooks here.',
+              title:
+                  AppLocalizations.of(context)!.audiobooksAudiobookshelfServer,
+              message: AppLocalizations.of(context)!
+                  .audiobooksConnectSelfHostedAudiobookshelfServerBrowse,
             ),
             FilledButton.icon(
               onPressed: () => context.go(AppRoutes.settingsConnections),
               icon: const Icon(Icons.link_outlined),
-              label: const Text('Set up the connection'),
+              label:
+                  Text(AppLocalizations.of(context)!.audiobooksSetConnection),
             ),
             const SizedBox(height: AppSpacing.xl),
           ],
@@ -211,7 +215,7 @@ class _ErrorView extends StatelessWidget {
             FilledButton.tonalIcon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_outlined),
-              label: const Text('Try again'),
+              label: Text(AppLocalizations.of(context)!.audiobooksTry),
             ),
           ],
         ),
@@ -291,11 +295,11 @@ class _BookList extends ConsumerWidget {
     // more to come, and calling that "empty" would strand the rest of the
     // library behind a footer this never drew.
     if (state.books.isEmpty && !hasFooter) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.menu_book_outlined,
-        title: 'No audiobooks yet',
-        message: 'This library is empty. Add books on your Audiobookshelf '
-            'server and scan it, then refresh.',
+        title: AppLocalizations.of(context)!.audiobooksAudiobooksYet,
+        message: AppLocalizations.of(context)!
+            .audiobooksLibraryEmptyAddBooksAudiobookshelfServer,
       );
     }
 
@@ -384,8 +388,8 @@ class _ListFooter extends ConsumerWidget {
             // Every record on this page was unreadable (a half-scanned book,
             // say). Say so plainly and keep the next page reachable.
             Text(
-              "Nothing on this page could be read. There's more in this "
-              'library, though.',
+              AppLocalizations.of(context)!
+                  .audiobooksNothingPageCouldReadLibraryThough,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -407,7 +411,7 @@ class _ListFooter extends ConsumerWidget {
               ),
               child: Text(
                 state.books.isEmpty
-                    ? 'Load the next page'
+                    ? AppLocalizations.of(context)!.audiobooksLoadNextPage
                     : 'Load more (${state.books.length} of '
                         '${state.totalBooks})',
               ),

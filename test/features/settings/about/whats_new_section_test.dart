@@ -4,6 +4,8 @@ import 'package:linthra/core/app_info.dart';
 import 'package:linthra/features/settings/about/whats_new_section.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 Future<void> _pump(WidgetTester tester) async {
   // A tall surface so the whole card lays out and every bullet is rendered.
   tester.view.physicalSize = const Size(1000, 2000);
@@ -34,8 +36,8 @@ void main() {
       await _pump(tester);
 
       // There is at least one highlight to show, and they are kept short.
-      expect(WhatsNewSection.releaseNotes, isNotEmpty);
-      for (final String note in WhatsNewSection.releaseNotes) {
+      expect(WhatsNewSection.releaseNotes(_l10n), isNotEmpty);
+      for (final String note in WhatsNewSection.releaseNotes(_l10n)) {
         expect(find.text(note), findsOneWidget);
       }
     });

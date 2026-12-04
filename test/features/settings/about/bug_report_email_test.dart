@@ -1,10 +1,14 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/settings/about/bug_report_email.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   group('BugReportEmail.mailtoUri', () {
     test('addresses the support inbox with the bug-report subject', () {
-      final Uri uri = BugReportEmail.mailtoUri();
+      final Uri uri = BugReportEmail.mailtoUri(_l10n);
 
       expect(uri.scheme, 'mailto');
       expect(uri.path, 'support@linthra.ca');
@@ -13,9 +17,10 @@ void main() {
     });
 
     test('prefills the fill-in body template', () {
-      final String body = BugReportEmail.mailtoUri().queryParameters['body']!;
+      final String body =
+          BugReportEmail.mailtoUri(_l10n).queryParameters['body']!;
 
-      expect(body, BugReportEmail.body);
+      expect(body, BugReportEmail.body(_l10n));
       // The prompts a tester fills in are all present and in order.
       expect(body, contains('What happened:'));
       expect(body, contains('What I expected:'));
@@ -32,7 +37,7 @@ void main() {
 
     test('encodes spaces as %20, never as + (mail apps render + literally)',
         () {
-      final Uri uri = BugReportEmail.mailtoUri();
+      final Uri uri = BugReportEmail.mailtoUri(_l10n);
 
       expect(uri.query, contains('subject=Linthra%20bug%20report'));
       expect(uri.query, isNot(contains('+')));

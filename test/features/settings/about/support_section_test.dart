@@ -10,6 +10,8 @@ import 'package:linthra/features/settings/about/bug_report_email.dart';
 import 'package:linthra/features/settings/about/support_section.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 class _FakeLinkLauncher implements ExternalLinkLauncher {
   _FakeLinkLauncher({this.result = true});
 
@@ -74,7 +76,7 @@ void main() {
       expect(opened!.scheme, 'mailto');
       expect(opened.path, 'support@linthra.ca');
       expect(opened.queryParameters['subject'], 'Linthra bug report');
-      expect(opened.queryParameters['body'], BugReportEmail.body);
+      expect(opened.queryParameters['body'], BugReportEmail.body(_l10n));
     });
 
     testWidgets('tapping "Email support" opens a mailto link', (tester) async {
@@ -141,7 +143,8 @@ void main() {
 
       // The widget copies exactly what the pure helper builds for this host
       // (a test runs off-Android, so the Android version stays a blank prompt).
-      expect(copied, AppInfoReport.build(linthraVersion: AppInfo.version));
+      expect(
+          copied, AppInfoReport.build(_l10n, linthraVersion: AppInfo.version));
       expect(copied, startsWith('Linthra app info'));
       expect(copied, contains('Linthra version: ${AppInfo.version}'));
       expect(

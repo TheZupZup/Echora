@@ -33,6 +33,8 @@ import 'package:linthra/features/support/support_actions_provider.dart';
 import 'package:linthra/features/support/supporter_entitlement.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// A build that carries the public GitHub OAuth client id, with nobody signed
 /// in and no network.
 final List<Override> _configured = <Override>[
@@ -116,7 +118,7 @@ void main() {
     testWidgets('lists every free built-in icon theme', (tester) async {
       await pump(tester);
 
-      for (final AppIconVariant variant in AppIconVariants.all) {
+      for (final AppIconVariant variant in AppIconVariants.all(_l10n)) {
         expect(find.text(variant.label), findsOneWidget);
       }
       expect(find.text('Preview'), findsNothing);
@@ -161,7 +163,8 @@ void main() {
       await tester.tap(find.text('Gold'));
       await tester.pumpAndSettle();
 
-      expect(container.read(appIconControllerProvider), AppIconVariants.gold);
+      expect(container.read(appIconControllerProvider),
+          AppIconVariants.gold(_l10n));
       expect(await iconStore.read(), 'gold');
     });
 
@@ -217,7 +220,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         container.read(appIconControllerProvider),
-        AppIconVariants.blackWhite,
+        AppIconVariants.blackWhite(_l10n),
       );
       expect(await iconStore.read(), 'blackwhite');
     });
@@ -449,9 +452,9 @@ void main() {
 
       for (final ThemeModePreference preference in ThemeModePreference.values) {
         expect(
-          find.text(preference.label),
+          find.text(preference.label(_l10n)),
           findsOneWidget,
-          reason: '${preference.label} must be offered',
+          reason: '${preference.label(_l10n)} must be offered',
         );
       }
       expect(
@@ -511,8 +514,8 @@ void main() {
 
       final LinthraLogoMark mark =
           tester.widget<LinthraLogoMark>(find.byType(LinthraLogoMark));
-      expect(mark.gradient, AppIconVariants.neon.gradient);
-      expect(mark.bars, AppIconVariants.neon.bars);
+      expect(mark.gradient, AppIconVariants.neon(_l10n).gradient);
+      expect(mark.bars, AppIconVariants.neon(_l10n).bars);
     });
   });
 }

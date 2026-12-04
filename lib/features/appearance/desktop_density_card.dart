@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/dimens.dart';
 import '../../core/models/desktop_density.dart';
 import '../../data/repositories/host_platform_provider.dart';
+import '../../l10n/app_localizations.dart';
 import 'desktop_density_controller.dart';
 
 /// The Compact / Comfortable picker, shown in Settings → Appearance on desktop.
@@ -37,7 +38,7 @@ class DesktopDensityCard extends ConsumerWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'Density',
+                    AppLocalizations.of(context)!.appearanceDensity,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -47,7 +48,7 @@ class DesktopDensityCard extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              selected.description,
+              selected.description(AppLocalizations.of(context)!),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -62,9 +63,9 @@ class DesktopDensityCard extends ConsumerWidget {
                   for (final DesktopDensity density in DesktopDensity.values)
                     ButtonSegment<DesktopDensity>(
                       value: density,
-                      label: Text(density.label),
+                      label: Text(density.label(AppLocalizations.of(context)!)),
                       icon: Icon(density.icon),
-                      tooltip: density.label,
+                      tooltip: density.label(AppLocalizations.of(context)!),
                     ),
                 ],
                 selected: <DesktopDensity>{selected},

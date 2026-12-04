@@ -35,7 +35,7 @@ class SelectionEscapeScope extends StatefulWidget {
 
 class _SelectionEscapeScopeState extends State<SelectionEscapeScope> {
   final FocusNode _node = FocusNode(
-    debugLabel: 'track selection',
+    debugLabel: 'selection escape scope',
     skipTraversal: true,
   );
 

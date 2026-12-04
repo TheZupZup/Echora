@@ -23,6 +23,7 @@ import 'dart:convert';
 import '../../core/models/jellyfin_session.dart';
 import '../../core/models/plex_session.dart';
 import '../../core/models/subsonic_session.dart';
+import '../../l10n/app_localizations.dart';
 import 'backup_export_mapper.dart';
 import 'backup_import_plan.dart';
 import 'backup_models.dart';
@@ -114,11 +115,12 @@ class BackupRestoreService {
   /// per configured source); it drives duplicate detection. Pass none to preview
   /// onto a fresh install (everything known is "to add").
   BackupRestorePreview previewRestore(
-    String text, {
+    String text,
+    AppLocalizations l10n, {
     Iterable<BackupServerIdentity> existingServers =
         const <BackupServerIdentity>[],
   }) {
-    final BackupReadResult result = readBackup(text);
+    final BackupReadResult result = readBackup(text, l10n);
     if (result is BackupReadFailure) {
       return BackupRestorePreviewUnreadable(result);
     }

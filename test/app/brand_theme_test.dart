@@ -3,6 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/brand_theme.dart';
 import 'package:linthra/app/colors.dart';
 import 'package:linthra/features/appearance/app_icon_variant.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The 0..255 value of a colour channel (the new [Color] component API returns
 /// 0..1 doubles).
@@ -24,7 +27,7 @@ void main() {
         () {
       // The single place the "every variant has a theme" rule is enforced, so a
       // future AppIconVariant can never silently ship without an accent palette.
-      for (final AppIconVariant variant in AppIconVariants.all) {
+      for (final AppIconVariant variant in AppIconVariants.all(_l10n)) {
         final BrandPalette dark =
             BrandPalettes.byId(variant.id, brightness: Brightness.dark);
         final BrandPalette light =

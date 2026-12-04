@@ -7,9 +7,13 @@
 // the preferences in the file could not be restored either.
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/backup_restore/backup_import_plan.dart';
 import 'package:linthra/features/backup_restore/backup_restore_service.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   const String tooLong = 'https://nd.example.com:99999999999999999999';
@@ -37,7 +41,7 @@ void main() {
     });
 
     final BackupRestorePreview preview =
-        const BackupRestoreService().previewRestore(backup);
+        const BackupRestoreService().previewRestore(backup, _l10n);
 
     expect(preview, isA<BackupRestorePreviewReady>());
     final BackupImportPlan plan = (preview as BackupRestorePreviewReady).plan;

@@ -8,6 +8,9 @@ import 'package:linthra/data/repositories/launcher_icon_service_provider.dart';
 import 'package:linthra/features/appearance/app_icon_controller.dart';
 import 'package:linthra/features/appearance/app_icon_variant.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   group('AppIconController', () {
@@ -48,13 +51,14 @@ void main() {
       final ProviderContainer container = await pump(tester);
       expect(
         container.read(appIconControllerProvider),
-        AppIconVariants.classic,
+        AppIconVariants.classic(_l10n),
       );
     });
 
     testWidgets('loads a persisted variant', (tester) async {
       final ProviderContainer container = await pump(tester, initial: 'neon');
-      expect(container.read(appIconControllerProvider), AppIconVariants.neon);
+      expect(container.read(appIconControllerProvider),
+          AppIconVariants.neon(_l10n));
     });
 
     testWidgets('falls back to Classic for an unknown persisted id',
@@ -63,7 +67,7 @@ void main() {
           await pump(tester, initial: 'totally-bogus');
       expect(
         container.read(appIconControllerProvider),
-        AppIconVariants.classic,
+        AppIconVariants.classic(_l10n),
       );
     });
 
@@ -73,12 +77,12 @@ void main() {
 
       await container
           .read(appIconControllerProvider.notifier)
-          .select(AppIconVariants.neon);
+          .select(AppIconVariants.neon(_l10n));
       await tester.pumpAndSettle();
 
       expect(
         container.read(appIconControllerProvider),
-        AppIconVariants.neon,
+        AppIconVariants.neon(_l10n),
       );
       expect(await store.read(), 'neon');
     });
@@ -88,11 +92,12 @@ void main() {
 
       await container
           .read(appIconControllerProvider.notifier)
-          .select(AppIconVariants.gold);
+          .select(AppIconVariants.gold(_l10n));
       await tester.pumpAndSettle();
 
       // No gate in the default build: every variant is free and selectable.
-      expect(container.read(appIconControllerProvider), AppIconVariants.gold);
+      expect(container.read(appIconControllerProvider),
+          AppIconVariants.gold(_l10n));
       expect(await store.read(), 'gold');
     });
 
@@ -102,7 +107,7 @@ void main() {
 
       await container
           .read(appIconControllerProvider.notifier)
-          .select(AppIconVariants.neon);
+          .select(AppIconVariants.neon(_l10n));
       await tester.pumpAndSettle();
 
       // The launcher icon was switched to the same variant that was selected.
@@ -132,10 +137,11 @@ void main() {
       // persists — launcher switching is strictly best-effort.
       await container
           .read(appIconControllerProvider.notifier)
-          .select(AppIconVariants.gold);
+          .select(AppIconVariants.gold(_l10n));
       await tester.pumpAndSettle();
 
-      expect(container.read(appIconControllerProvider), AppIconVariants.gold);
+      expect(container.read(appIconControllerProvider),
+          AppIconVariants.gold(_l10n));
       expect(await store.read(), 'gold');
     });
   });
@@ -145,14 +151,14 @@ void main() {
       for (final SupportDistribution distribution
           in SupportDistribution.values) {
         expect(
-          appIconVariantsFor(distribution),
-          AppIconVariants.all,
+          appIconVariantsFor(distribution, _l10n),
+          AppIconVariants.all(_l10n),
           reason: 'all variants must be available on $distribution',
         );
         // The cosmetic supporter style is offered, never withheld.
         expect(
-          appIconVariantsFor(distribution),
-          contains(AppIconVariants.gold),
+          appIconVariantsFor(distribution, _l10n),
+          contains(AppIconVariants.gold(_l10n)),
         );
       }
     });

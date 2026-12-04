@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/dimens.dart';
 import '../../core/models/theme_mode_preference.dart';
+import '../../l10n/app_localizations.dart';
 import 'theme_mode_controller.dart';
 
 /// The System / Light / Dark picker, shown at the top of Settings → Appearance.
@@ -31,7 +32,7 @@ class ThemeModeCard extends ConsumerWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'Appearance',
+                    AppLocalizations.of(context)!.appearanceAppearance,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -42,9 +43,14 @@ class ThemeModeCard extends ConsumerWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               selected == ThemeModePreference.system
-                  ? 'Linthra follows your device’s light/dark setting.'
-                  : 'Linthra always uses the ${selected.label.toLowerCase()} '
-                      'theme, whatever your device is set to.',
+                  ? AppLocalizations.of(context)!
+                      .appearanceLinthraFollowsDeviceLightDarkSetting
+                  : AppLocalizations.of(context)!
+                      .appearanceLinthraAlwaysUsesThemeWhateverDevice(
+                      selected
+                          .label(AppLocalizations.of(context)!)
+                          .toLowerCase(),
+                    ),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -60,9 +66,10 @@ class ThemeModeCard extends ConsumerWidget {
                       in ThemeModePreference.values)
                     ButtonSegment<ThemeModePreference>(
                       value: preference,
-                      label: Text(preference.label),
+                      label:
+                          Text(preference.label(AppLocalizations.of(context)!)),
                       icon: Icon(preference.icon),
-                      tooltip: preference.label,
+                      tooltip: preference.label(AppLocalizations.of(context)!),
                     ),
                 ],
                 selected: <ThemeModePreference>{selected},

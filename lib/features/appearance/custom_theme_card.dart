@@ -7,6 +7,7 @@ import '../../app/routes.dart';
 import '../../core/models/custom_theme_settings.dart';
 import '../../core/models/github_device_authorization.dart';
 import '../../core/models/github_sponsor_status.dart';
+import '../../l10n/app_localizations.dart';
 import '../support/github_sponsor_controller.dart';
 import '../support/github_sponsor_unlock_dialog.dart';
 import '../support/supporter_entitlement.dart';
@@ -35,8 +36,8 @@ class CustomThemeCard extends ConsumerWidget {
             _Header(entitlement: entitlement),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Choose separate colors for Linthra’s identity and playback '
-              'accent. This changes appearance only — never music features.',
+              AppLocalizations.of(context)!
+                  .appearanceChooseSeparateColorsLinthraIdentityPlayback,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context)
                         .colorScheme
@@ -52,9 +53,11 @@ class CustomThemeCard extends ConsumerWidget {
               SwitchListTile(
                 key: const Key('custom-theme-enabled'),
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Use custom palette'),
-                subtitle: const Text(
-                  'Override the colors selected by the app icon theme.',
+                title: Text(
+                    AppLocalizations.of(context)!.appearanceUseCustomPalette),
+                subtitle: Text(
+                  AppLocalizations.of(context)!
+                      .appearanceOverrideColorsSelectedAppIconTheme,
                 ),
                 value: settings.enabled,
                 onChanged: (bool enabled) {
@@ -63,7 +66,7 @@ class CustomThemeCard extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               _ColorSelector(
-                label: 'Identity color',
+                label: AppLocalizations.of(context)!.appearanceIdentityColor,
                 roleKey: 'primary',
                 selectedValue: settings.primaryColorValue,
                 onSelected: (int value) {
@@ -72,7 +75,7 @@ class CustomThemeCard extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               _ColorSelector(
-                label: 'Playback accent',
+                label: AppLocalizations.of(context)!.appearancePlaybackAccent,
                 roleKey: 'accent',
                 selectedValue: settings.accentColorValue,
                 onSelected: (int value) {
@@ -90,7 +93,8 @@ class CustomThemeCard extends ConsumerWidget {
                           controller.reset();
                         },
                   icon: const Icon(Icons.restart_alt),
-                  label: const Text('Reset colors'),
+                  label:
+                      Text(AppLocalizations.of(context)!.appearanceResetColors),
                 ),
               ),
             ],
@@ -110,9 +114,12 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final String badge = switch (entitlement) {
-      SupporterEntitlement.included => 'Included',
-      SupporterEntitlement.unlocked => 'GitHub Sponsor',
-      SupporterEntitlement.locked => 'Monthly sponsor',
+      SupporterEntitlement.included =>
+        AppLocalizations.of(context)!.appearanceIncluded,
+      SupporterEntitlement.unlocked =>
+        AppLocalizations.of(context)!.appearanceGithubSponsor,
+      SupporterEntitlement.locked =>
+        AppLocalizations.of(context)!.appearanceMonthlySponsor,
     };
 
     return Row(
@@ -121,7 +128,7 @@ class _Header extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            'Custom color palette',
+            AppLocalizations.of(context)!.appearanceCustomColorPalette,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -169,10 +176,9 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
       children: <Widget>[
         const _PalettePreview(),
         const SizedBox(height: AppSpacing.md),
-        const _LockExplanation(
-          text: 'Custom colors unlock for active monthly GitHub Sponsors. '
-              'Every built-in icon theme and every core music feature remain '
-              'free.',
+        _LockExplanation(
+          text: AppLocalizations.of(context)!
+              .appearanceCustomColorsUnlockActiveMonthlyGithub,
         ),
         if (message != null) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
@@ -189,7 +195,8 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
             key: const Key('custom-theme-github-sponsors'),
             onPressed: () => context.push(AppRoutes.settingsSupport),
             icon: const Icon(Icons.favorite_outline),
-            label: const Text('Sponsor monthly on GitHub'),
+            label: Text(
+                AppLocalizations.of(context)!.appearanceSponsorMonthlyGithub),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -206,7 +213,9 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.login),
-            label: Text(checking ? 'Checking GitHub…' : 'Connect GitHub'),
+            label: Text(checking
+                ? AppLocalizations.of(context)!.appearanceCheckingGithub
+                : AppLocalizations.of(context)!.appearanceConnectGithub),
           ),
         ),
         if (status?.access == GitHubSponsorAccess.inactive ||
@@ -231,7 +240,8 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
                             .read(githubSponsorControllerProvider.notifier)
                             .disconnect(),
                     icon: const Icon(Icons.logout),
-                    label: const Text('Disconnect GitHub'),
+                    label: Text(AppLocalizations.of(context)!
+                        .appearanceDisconnectGithub),
                   ),
                 TextButton.icon(
                   key: const Key('custom-theme-refresh-sponsorship'),
@@ -241,7 +251,7 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
                           .read(githubSponsorControllerProvider.notifier)
                           .refresh(),
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Check again'),
+                  label: Text(AppLocalizations.of(context)!.appearanceCheck),
                 ),
               ],
             ),
@@ -284,15 +294,18 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
       }
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('GitHub Sponsor verified. Custom colors unlocked.'),
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!
+              .appearanceGithubSponsorVerifiedCustomColorsUnlocked),
         ),
       );
     } on Object {
       if (!context.mounted) return;
-      final String message =
-          ref.read(githubSponsorControllerProvider).valueOrNull?.message ??
-              'Could not start GitHub authorization.';
+      final String message = ref
+              .read(githubSponsorControllerProvider)
+              .valueOrNull
+              ?.message ??
+          AppLocalizations.of(context)!.appearanceCouldStartGithubAuthorization;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(message)),
       );
@@ -314,16 +327,17 @@ class _VerifiedGitHubSponsorRow extends ConsumerWidget {
         Icons.verified_outlined,
         color: Theme.of(context).colorScheme.primary,
       ),
-      title: const Text('GitHub Sponsor verified'),
+      title:
+          Text(AppLocalizations.of(context)!.appearanceGithubSponsorVerified),
       subtitle: Text(
         status?.login == null
-            ? 'Monthly sponsorship is active.'
+            ? AppLocalizations.of(context)!.appearanceMonthlySponsorshipActive
             : 'Connected as @${status!.login}.',
       ),
       trailing: TextButton(
         onPressed: () =>
             ref.read(githubSponsorControllerProvider.notifier).disconnect(),
-        child: const Text('Disconnect'),
+        child: Text(AppLocalizations.of(context)!.appearanceDisconnect),
       ),
     );
   }
@@ -362,7 +376,7 @@ class _PalettePreview extends StatelessWidget {
     return Wrap(
       spacing: AppSpacing.sm,
       runSpacing: AppSpacing.sm,
-      children: _choices
+      children: _choices(AppLocalizations.of(context)!)
           .take(6)
           .map(
             (_ColorChoice choice) => Container(
@@ -412,7 +426,8 @@ class _ColorSelector extends StatelessWidget {
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.sm,
           children: <Widget>[
-            for (final _ColorChoice choice in _choices)
+            for (final _ColorChoice choice
+                in _choices(AppLocalizations.of(context)!))
               _ColorSwatch(
                 key: Key('custom-theme-$roleKey-${choice.id}'),
                 choice: choice,
@@ -505,15 +520,15 @@ class _ColorChoice {
   Color get color => Color(value);
 }
 
-const List<_ColorChoice> _choices = <_ColorChoice>[
-  _ColorChoice('violet', 'Violet', 0xFF7C5CFF),
-  _ColorChoice('orange', 'Orange', 0xFFFF9F43),
-  _ColorChoice('cyan', 'Cyan', 0xFF34C5FF),
-  _ColorChoice('blue', 'Blue', 0xFF4D7CFE),
-  _ColorChoice('teal', 'Teal', 0xFF22C7A9),
-  _ColorChoice('green', 'Green', 0xFF54C46F),
-  _ColorChoice('gold', 'Gold', 0xFFF5C518),
-  _ColorChoice('pink', 'Pink', 0xFFFF5DA2),
-  _ColorChoice('red', 'Red', 0xFFE85D68),
-  _ColorChoice('white', 'White', 0xFFFFFFFF),
-];
+List<_ColorChoice> _choices(AppLocalizations l10n) => <_ColorChoice>[
+      _ColorChoice('violet', l10n.appearanceColorViolet, 0xFF7C5CFF),
+      _ColorChoice('orange', l10n.appearanceColorOrange, 0xFFFF9F43),
+      _ColorChoice('cyan', l10n.appearanceColorCyan, 0xFF34C5FF),
+      _ColorChoice('blue', l10n.appearanceColorBlue, 0xFF4D7CFE),
+      _ColorChoice('teal', l10n.appearanceColorTeal, 0xFF22C7A9),
+      _ColorChoice('green', l10n.appearanceColorGreen, 0xFF54C46F),
+      _ColorChoice('gold', l10n.appearanceGold, 0xFFF5C518),
+      _ColorChoice('pink', l10n.appearanceColorPink, 0xFFFF5DA2),
+      const _ColorChoice('red', 'Red', 0xFFE85D68),
+      _ColorChoice('white', l10n.appearanceColorWhite, 0xFFFFFFFF),
+    ];

@@ -12,6 +12,8 @@ import 'package:linthra/features/settings/about/whats_new_section.dart';
 import 'package:linthra/features/settings/hub/about_screen.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 class _FakeLinkLauncher implements ExternalLinkLauncher {
   _FakeLinkLauncher({this.result = true});
 
@@ -119,7 +121,8 @@ void main() {
       expect(find.text("What's new"), findsOneWidget);
       expect(find.text('Version ${AppInfo.version}'), findsOneWidget);
       // The static highlights are shown verbatim.
-      expect(find.text(WhatsNewSection.releaseNotes.first), findsOneWidget);
+      expect(
+          find.text(WhatsNewSection.releaseNotes(_l10n).first), findsOneWidget);
     });
 
     testWidgets('can replay the welcome tour from About', (tester) async {

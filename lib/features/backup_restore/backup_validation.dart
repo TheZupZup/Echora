@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../../core/models/cache_size.dart';
 import '../../core/repositories/download_preferences.dart';
+import '../../l10n/app_localizations.dart';
 import 'backup_models.dart';
 
 /// Reading, version-gating, framing, and clamping for the Backup/Restore V1
@@ -134,24 +135,24 @@ class BackupReadFailure extends BackupReadResult {
 /// Reads backup [text]: decodes the JSON, then validates the envelope via
 /// [readBackupRoot]. Never throws — invalid JSON becomes a
 /// [BackupReadFailureReason.notJson] failure.
-BackupReadResult readBackup(String text) {
+BackupReadResult readBackup(String text, AppLocalizations l10n) {
   final Object? decoded;
   try {
     decoded = jsonDecode(text);
   } on FormatException {
-    return const BackupReadFailure(
+    return BackupReadFailure(
       BackupReadFailureReason.notJson,
-      'This file is not valid JSON, so it is not a Linthra backup.',
+      l10n.backupFileValidJsonLinthraBackup,
     );
   }
   final Map<String, dynamic>? root = backupJsonObject(decoded);
   if (root == null) {
-    return const BackupReadFailure(
+    return BackupReadFailure(
       BackupReadFailureReason.notLinthraBackup,
-      'This file does not look like a Linthra backup.',
+      l10n.backupFileLookLikeLinthraBackup,
     );
   }
-  return readBackupRoot(root);
+  return readBackupRoot(root, l10n);
 }
 
 /// Validates an already-decoded document [root] and, on success, builds the
@@ -162,22 +163,22 @@ BackupReadResult readBackup(String text) {
 /// a backup?), then `formatVersion` (can we read it?), and only then is the body
 /// parsed. A too-new version is reported as [BackupReadFailureReason.unsupportedVersion]
 /// with a clear message rather than parsed partially.
-BackupReadResult readBackupRoot(Map<String, dynamic> root) {
+BackupReadResult readBackupRoot(
+    Map<String, dynamic> root, AppLocalizations l10n) {
   final Map<String, dynamic>? inner =
       backupJsonObject(root[kBackupEnvelopeKey]);
   if (inner == null) {
-    return const BackupReadFailure(
+    return BackupReadFailure(
       BackupReadFailureReason.notLinthraBackup,
-      'This file is missing the Linthra backup marker, so it cannot be '
-      'restored.',
+      l10n.backupFileMissingLinthraBackupMarkerCannot,
     );
   }
 
   final Object? rawVersion = inner['formatVersion'];
   if (rawVersion is! int) {
-    return const BackupReadFailure(
+    return BackupReadFailure(
       BackupReadFailureReason.malformed,
-      'This backup is missing a valid format version and cannot be restored.',
+      l10n.backupBackupMissingValidFormatVersionCannot,
     );
   }
   if (rawVersion < 1) {

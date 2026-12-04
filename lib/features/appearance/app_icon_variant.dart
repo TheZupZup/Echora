@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/colors.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Which builds may offer an [AppIconVariant], and how.
 ///
@@ -42,7 +43,17 @@ class AppIconVariant {
 
   /// Stable identifier persisted in preferences and used for widget keys and
   /// tests. Never shown to users.
+  ///
+  /// Also the value-equality identity: two variants with the same id are the
+  /// same variant (the catalog builders return fresh instances, so callers
+  /// compare by id semantics rather than instance identity).
   final String id;
+
+  @override
+  bool operator ==(Object other) => other is AppIconVariant && other.id == id;
+
+  @override
+  int get hashCode => id.hashCode;
 
   /// Short, scannable name shown on the picker tile (e.g. "Neon").
   final String label;
@@ -76,67 +87,67 @@ const Color _goldDeep = Color(0xFFE6A200);
 abstract final class AppIconVariants {
   /// The default identity — today's violet→orange equalizer mark. Also the
   /// fallback for an unknown or absent stored choice (see [byId]).
-  static const AppIconVariant classic = AppIconVariant(
-    id: 'classic',
-    label: 'Classic',
-    description: "Linthra's signature violet-to-orange equalizer.",
-    tier: AppIconTier.free,
-    gradient: <Color>[AppColors.brandBright, AppColors.accent],
-    bars: <double>[0.46, 0.70, 0.56, 0.34],
-  );
+  static AppIconVariant classic(AppLocalizations l10n) => AppIconVariant(
+        id: 'classic',
+        label: l10n.appearanceClassic,
+        description: l10n.appearanceLinthraSignatureVioletOrangeEqualizer,
+        tier: AppIconTier.free,
+        gradient: <Color>[AppColors.brandBright, AppColors.accent],
+        bars: <double>[0.46, 0.70, 0.56, 0.34],
+      );
 
   /// High-energy violet into electric cyan.
-  static const AppIconVariant neon = AppIconVariant(
-    id: 'neon',
-    label: 'Neon',
-    description: 'High-energy violet into electric cyan.',
-    tier: AppIconTier.free,
-    gradient: <Color>[_neonViolet, _neonCyan],
-    bars: <double>[0.55, 0.85, 0.70, 0.45],
-  );
+  static AppIconVariant neon(AppLocalizations l10n) => AppIconVariant(
+        id: 'neon',
+        label: l10n.appearanceNeon,
+        description: l10n.appearanceHighEnergyVioletElectricCyan,
+        tier: AppIconTier.free,
+        gradient: <Color>[_neonViolet, _neonCyan],
+        bars: <double>[0.55, 0.85, 0.70, 0.45],
+      );
 
   /// A black-and-gold treatment of the mark. Free, like every variant.
-  static const AppIconVariant gold = AppIconVariant(
-    id: 'gold',
-    label: 'Gold',
-    description: 'A black-and-gold treatment of the mark.',
-    tier: AppIconTier.free,
-    gradient: <Color>[_goldBright, _goldDeep],
-    bars: <double>[0.46, 0.70, 0.56, 0.34],
-  );
+  static AppIconVariant gold(AppLocalizations l10n) => AppIconVariant(
+        id: 'gold',
+        label: l10n.appearanceGold,
+        description: l10n.appearanceBlackGoldTreatmentMark,
+        tier: AppIconTier.free,
+        gradient: <Color>[_goldBright, _goldDeep],
+        bars: <double>[0.46, 0.70, 0.56, 0.34],
+      );
 
   /// Strictly black and white — no gray, no gradient. High-contrast minimalism.
-  static const AppIconVariant blackWhite = AppIconVariant(
-    id: 'blackwhite',
-    label: 'Black & White',
-    description: 'Strictly black and white — pure, high-contrast, minimal.',
-    tier: AppIconTier.free,
-    gradient: <Color>[Colors.white, Colors.white],
-    bars: <double>[0.46, 0.70, 0.56, 0.34],
-  );
+  static AppIconVariant blackWhite(AppLocalizations l10n) => AppIconVariant(
+        id: 'blackwhite',
+        label: l10n.appearanceBlackWhite,
+        description: l10n.appearanceStrictlyBlackWhitePureHighContrast,
+        tier: AppIconTier.free,
+        gradient: <Color>[Colors.white, Colors.white],
+        bars: <double>[0.46, 0.70, 0.56, 0.34],
+      );
 
   /// Every variant in display order; Classic first.
-  static const List<AppIconVariant> all = <AppIconVariant>[
-    classic,
-    neon,
-    gold,
-    blackWhite,
-  ];
+  static List<AppIconVariant> all(AppLocalizations l10n) => <AppIconVariant>[
+        classic(l10n),
+        neon(l10n),
+        gold(l10n),
+        blackWhite(l10n),
+      ];
 
   /// Resolves a stored [id] to its variant, falling back to [classic] for a
   /// null, empty, or unrecognised value.
   ///
   /// This is the single place the "unknown selection → Classic" rule lives, so
   /// the controller and UI never have to guard for a bad id.
-  static AppIconVariant byId(String? id) {
+  static AppIconVariant byId(String? id, AppLocalizations l10n) {
     if (id == null || id.isEmpty) {
-      return classic;
+      return classic(l10n);
     }
-    for (final AppIconVariant variant in all) {
+    for (final AppIconVariant variant in all(l10n)) {
       if (variant.id == id) {
         return variant;
       }
     }
-    return classic;
+    return classic(l10n);
   }
 }

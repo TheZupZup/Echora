@@ -6,6 +6,9 @@ import 'package:linthra/core/repositories/desktop_density_store.dart';
 import 'package:linthra/data/repositories/desktop_density_store_provider.dart';
 import 'package:linthra/data/repositories/in_memory_desktop_density_store.dart';
 import 'package:linthra/features/appearance/desktop_density_controller.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A store whose reads and writes always fail, standing in for a plugin hiccup
 /// or unreadable preferences.
@@ -70,8 +73,8 @@ void main() {
 
     test('every value has a label, an icon and an explanation', () {
       for (final DesktopDensity density in DesktopDensity.values) {
-        expect(density.label, isNotEmpty);
-        expect(density.description, isNotEmpty);
+        expect(density.label(_l10n), isNotEmpty);
+        expect(density.description(_l10n), isNotEmpty);
         expect(density.icon, isNotNull);
       }
     });

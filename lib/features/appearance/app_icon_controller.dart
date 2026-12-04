@@ -1,7 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/repositories/app_icon_variant_store_provider.dart';
 import '../../data/repositories/launcher_icon_service_provider.dart';
+import '../../l10n/app_localizations.dart';
+import '../settings/hub/language_controller.dart';
 import '../support/support_actions_provider.dart';
 import 'app_icon_variant.dart';
 
@@ -14,6 +17,11 @@ import 'app_icon_variant.dart';
 /// resolves to Classic too (via [AppIconVariants.byId]) — so the mark always has
 /// a valid look and a storage hiccup can never break the UI.
 class AppIconController extends Notifier<AppIconVariant> {
+  AppLocalizations get _l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   bool _loadStarted = false;
 
   @override
@@ -22,14 +30,14 @@ class AppIconController extends Notifier<AppIconVariant> {
       _loadStarted = true;
       _load();
     }
-    return AppIconVariants.classic;
+    return AppIconVariants.classic(_l10n);
   }
 
   Future<void> _load() async {
-    AppIconVariant resolved = AppIconVariants.classic;
+    AppIconVariant resolved = AppIconVariants.classic(_l10n);
     try {
       final String? stored = await ref.read(appIconVariantStoreProvider).read();
-      resolved = AppIconVariants.byId(stored);
+      resolved = AppIconVariants.byId(stored, _l10n);
       if (resolved.id != state.id) {
         state = resolved;
       }
@@ -88,8 +96,9 @@ final appIconControllerProvider =
 /// future, Play-only PR uses to present supporter-tier styles as cosmetic
 /// rewards — purely cosmetic, never gating playback, cache, providers, Android
 /// Auto, or any core feature, and F-Droid always keeps every variant available.
-List<AppIconVariant> appIconVariantsFor(SupportDistribution distribution) {
-  return AppIconVariants.all;
+List<AppIconVariant> appIconVariantsFor(
+    SupportDistribution distribution, AppLocalizations l10n) {
+  return AppIconVariants.all(l10n);
 }
 
 /// The branding variants offered in this build, read by the Appearance screen.
@@ -98,5 +107,11 @@ List<AppIconVariant> appIconVariantsFor(SupportDistribution distribution) {
 /// touching the screen, and so widget tests can inject a fixed list. Mirrors the
 /// `supportActionsProvider` seam from the Support feature.
 final availableAppIconVariantsProvider = Provider<List<AppIconVariant>>(
-  (ref) => appIconVariantsFor(SupportDistribution.current),
+  (ref) => appIconVariantsFor(
+    SupportDistribution.current,
+    lookupAppLocalizations(
+      ref.read(languageControllerProvider).materialLocale ??
+          PlatformDispatcher.instance.locales.first,
+    ),
+  ),
 );

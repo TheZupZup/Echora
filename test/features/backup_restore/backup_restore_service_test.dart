@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/cache_size.dart';
 import 'package:linthra/core/models/jellyfin_session.dart';
@@ -10,6 +11,9 @@ import 'package:linthra/features/backup_restore/backup_import_plan.dart';
 import 'package:linthra/features/backup_restore/backup_models.dart';
 import 'package:linthra/features/backup_restore/backup_restore_service.dart';
 import 'package:linthra/features/backup_restore/backup_validation.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// Secret/excluded keys that must NEVER appear in anything the service writes
 /// or plans to apply (mirrors `backup_security_test.dart`).
@@ -55,7 +59,7 @@ BackupImportPlan _planOf(
 }) {
   const BackupRestoreService service = BackupRestoreService();
   final BackupRestorePreview preview =
-      service.previewRestore(text, existingServers: existing);
+      service.previewRestore(text, existingServers: existing, _l10n);
   expect(preview, isA<BackupRestorePreviewReady>());
   return (preview as BackupRestorePreviewReady).plan;
 }
@@ -121,7 +125,7 @@ void main() {
 
       expect(backup.servers, hasLength(4));
 
-      final BackupReadResult result = readBackup(service.encode(backup));
+      final BackupReadResult result = readBackup(service.encode(backup), _l10n);
       expect(result, isA<BackupReadSuccess>());
       expect((result as BackupReadSuccess).backup.toJson(), backup.toJson());
     });
@@ -136,7 +140,7 @@ void main() {
     test('an empty setup builds an empty (but valid) backup', () {
       final LinthraBackup backup = service.buildBackup();
       expect(backup.servers, isEmpty);
-      final BackupReadResult result = readBackup(service.encode(backup));
+      final BackupReadResult result = readBackup(service.encode(backup), _l10n);
       expect(result, isA<BackupReadSuccess>());
     });
   });
@@ -176,12 +180,13 @@ void main() {
         'servers': <Object>[],
         'preferences': <String, dynamic>{},
       });
-      expect(service.previewRestore(text), isA<BackupRestorePreviewReady>());
+      expect(service.previewRestore(text, _l10n),
+          isA<BackupRestorePreviewReady>());
     });
 
     test('not JSON → unreadable (notJson)', () {
       final BackupRestorePreview preview =
-          service.previewRestore('{not valid json');
+          service.previewRestore('{not valid json', _l10n);
       expect(preview, isA<BackupRestorePreviewUnreadable>());
       expect(
         (preview as BackupRestorePreviewUnreadable).failure.reason,
@@ -191,7 +196,7 @@ void main() {
 
     test('valid JSON without the marker → unreadable (notLinthraBackup)', () {
       final BackupRestorePreview preview =
-          service.previewRestore('{"somethingElse": true}');
+          service.previewRestore('{"somethingElse": true}', _l10n);
       expect(
         (preview as BackupRestorePreviewUnreadable).failure.reason,
         BackupReadFailureReason.notLinthraBackup,
@@ -204,7 +209,7 @@ void main() {
         'servers': <Object>[],
         'preferences': <String, dynamic>{},
       });
-      final BackupRestorePreview preview = service.previewRestore(text);
+      final BackupRestorePreview preview = service.previewRestore(text, _l10n);
       final BackupRestorePreviewUnreadable unreadable =
           preview as BackupRestorePreviewUnreadable;
       expect(
@@ -220,7 +225,7 @@ void main() {
         'preferences': <String, dynamic>{},
       });
       expect(
-        (service.previewRestore(text) as BackupRestorePreviewUnreadable)
+        (service.previewRestore(text, _l10n) as BackupRestorePreviewUnreadable)
             .failure
             .reason,
         BackupReadFailureReason.malformed,
