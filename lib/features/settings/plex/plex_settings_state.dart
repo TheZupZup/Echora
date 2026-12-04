@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../core/sources/plex/plex_exception.dart';
+import '../../../l10n/app_localizations.dart';
 
 /// Where the Plex connection is in its lifecycle.
 enum PlexConnectionPhase {
@@ -270,9 +271,11 @@ class PlexSettingsState {
       phase == PlexConnectionPhase.pickingServer;
 
   /// The "Plex" / "Plex · name" label the section header shows once connected.
-  String get displayName {
+  String displayName(AppLocalizations l10n) {
     final String? name = serverName;
-    return (name != null && name.isNotEmpty) ? 'Plex · $name' : 'Plex';
+    return (name != null && name.isNotEmpty)
+        ? l10n.plexSourceLabel(name)
+        : l10n.corePlex;
   }
 
   /// Sentinel distinguishing "not passed" from "explicitly set to null" for

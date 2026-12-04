@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/external_link_launcher_provider.dart';
@@ -34,11 +35,14 @@ import 'package:linthra/features/settings/plex/plex_settings_providers.dart';
 import 'package:linthra/features/settings/plex/plex_settings_state.dart';
 import 'package:linthra/features/settings/plex/plex_sync_controller.dart';
 import 'package:linthra/features/settings/plex/plex_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/services/remote_cache/fake_remote_cache_store.dart';
 import '../../../core/sources/plex/fake_plex_client.dart';
 import '../../../core/sources/plex/fake_plex_tv_client.dart';
 import '../../player/fake_playback_controller.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _token = 'super-secret-plex-token';
 const String _accountToken = 'super-secret-account-token';
@@ -1749,7 +1753,7 @@ void main() {
       expect(state.phase, PlexConnectionPhase.connected);
       // The plex.tv flow knows the server's name — unlike the manual flow.
       expect(state.serverName, 'Office Server');
-      expect(state.displayName, 'Plex · Office Server');
+      expect(state.displayName(_l10n), 'Plex · Office Server');
       expect(state.baseUrl, 'https://office.abc.plex.direct:32400');
       // The music libraries were fetched for the picker right away.
       expect(state.sections, const <PlexLibrarySection>[
