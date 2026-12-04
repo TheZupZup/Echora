@@ -5842,4 +5842,33 @@ class AppLocalizationsFr extends AppLocalizations {
   String diagnosticsFailureCount(Object kind, Object count) {
     return '$kind ×$count';
   }
+
+  @override
+  String coreNoSpaceForRest(Object progress, Object eviction) {
+    return '$progress There is not enough cache space for the rest. Free up space or raise the cache limit in Settings.$eviction';
+  }
+
+  @override
+  String coreOfflineStartLater(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You\'re offline. They will start automatically when you\'re back online.',
+      one:
+          'You\'re offline. It will start automatically when you\'re back online.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String core1TooLargeForCacheLimit(num count, Object cacheRefused) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $cacheRefused were too large for the cache limit.',
+      one: ' 1 was too large for the cache limit.',
+    );
+    return '$_temp0';
+  }
 }

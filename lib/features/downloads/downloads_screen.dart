@@ -325,11 +325,12 @@ class _ActiveDownloadTile extends ConsumerWidget {
   /// any other failure simply lands back in the row's failed state (which keeps
   /// offering Retry).
   Future<void> _retry(BuildContext context, WidgetRef ref) async {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     try {
       final DownloadRequestOutcome outcome =
           await ref.read(downloadRepositoryProvider).requestDownload(track);
-      final String? message = outcome.blockedMessage;
+      final String? message = outcome.blockedMessage(l10n);
       if (message != null) {
         messenger.showSnackBar(SnackBar(content: Text(message)));
       }

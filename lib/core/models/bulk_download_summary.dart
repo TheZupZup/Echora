@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../repositories/download_repository.dart';
 
 /// The state of one "Download all" batch: an album or a playlist the user
@@ -184,56 +185,49 @@ class BulkDownloadSummary {
 /// does. Like the summary itself it can only ever carry counts and the
 /// collection name, never a URL, token, or path.
 extension BulkDownloadSummaryMessage on BulkDownloadSummary {
-  String get completionMessage {
-    if (total == 0) return 'Nothing to download.';
+  String completionMessage(AppLocalizations l10n) {
+    if (total == 0) return l10n.coreNothingDownload;
     if (requested == 0) {
-      return 'Every song in “$label” is already available offline.';
+      return l10n.coreEverySongAvailableOffline(label);
     }
     // Held back before anything downloaded: lead with the reason, which is the
     // only thing the user can act on.
     if (downloaded == 0 && failed == 0 && waitingForNetwork > 0) {
-      final String queued = waitingForNetwork == 1
-          ? '1 song from “$label” is queued.'
-          : '$waitingForNetwork songs from “$label” are queued.';
-      final String advice = _waitingAdvice();
+      final String queued =
+          l10n.core1SongQueued(label, waitingForNetwork, waitingForNetwork);
+      final String advice = _waitingAdvice(l10n);
       return advice.isEmpty ? queued : '$queued $advice';
     }
     if (outOfSpace) {
-      return '${_progressSentence()} There is not enough cache space for the '
-          'rest. Free up space or raise the cache limit in Settings.'
-          '${_evictionNote()}';
+      return l10n.coreNoSpaceForRest(
+        _progressSentence(l10n),
+        _evictionNote(l10n),
+      );
     }
     if (canceled) {
-      return 'Stopped. ${_progressSentence()}${_evictionNote()}';
+      return l10n.coreStoppedSummary(
+          _progressSentence(l10n), _evictionNote(l10n));
     }
     if (offlineNow == total) {
       final String done = total == 1
-          ? '“$label” is available offline.'
-          : 'All $total songs from “$label” are available offline.';
-      return '$done${_evictionNote()}';
+          ? l10n.coreAvailableOffline(label)
+          : l10n.coreSongsAvailableOffline(total, label);
+      return '$done${_evictionNote(l10n)}';
     }
-    final StringBuffer buffer = StringBuffer(_progressSentence());
+    final StringBuffer buffer = StringBuffer(_progressSentence(l10n));
     if (waitingForNetwork > 0) {
-      buffer.write(
-        waitingForNetwork == 1
-            ? ' 1 is queued for later.'
-            : ' $waitingForNetwork are queued for later.',
-      );
+      buffer.write(l10n.core1QueuedLater(waitingForNetwork, waitingForNetwork));
     }
     if (failed > 0) {
-      buffer.write(
-        failed == 1
-            ? ' 1 failed. Retry it from Downloads.'
-            : ' $failed failed. Retry them from Downloads.',
-      );
+      buffer.write(l10n.core1FailedRetryDownloads(failed, failed));
     }
-    buffer.write(_cacheRefusedNote());
-    buffer.write(_evictionNote());
+    buffer.write(_cacheRefusedNote(l10n));
+    buffer.write(_evictionNote(l10n));
     return buffer.toString();
   }
 
-  String _progressSentence() =>
-      'Downloaded $offlineNow of $total songs from “$label”.';
+  String _progressSentence(AppLocalizations l10n) =>
+      l10n.coreDownloadedSongs(offlineNow, total, label);
 
   /// What the user can do about a batch the network policy held back.
   ///
@@ -241,38 +235,32 @@ extension BulkDownloadSummaryMessage on BulkDownloadSummary {
   /// setting that unblocks it. The offline case says what happens on its own:
   /// the repository asks again for every held download when the connection
   /// comes back, the batch's tracks included.
-  String _waitingAdvice() {
+  String _waitingAdvice(AppLocalizations l10n) {
     switch (waitingReason) {
       case null:
       case DownloadRequestOutcome.started:
         return '';
       case DownloadRequestOutcome.waitingForWifi:
-        return DownloadRequestOutcome.waitingForWifi.blockedMessage ?? '';
+        return DownloadRequestOutcome.waitingForWifi.blockedMessage(l10n) ?? '';
       case DownloadRequestOutcome.waitingForConnection:
-        return waitingForNetwork == 1
-            ? "You're offline. It will start automatically when you're back "
-                'online.'
-            : "You're offline. They will start automatically when you're back "
-                'online.';
+        return l10n.coreOfflineStartLater(waitingForNetwork);
     }
   }
 
   /// Names the tracks that simply would not fit, so "downloaded 9 of 10" does
   /// not read as an unexplained failure.
-  String _cacheRefusedNote() {
+  String _cacheRefusedNote(AppLocalizations l10n) {
     if (cacheRefused <= 0) return '';
-    return cacheRefused == 1
-        ? ' 1 was too large for the cache limit.'
-        : ' $cacheRefused were too large for the cache limit.';
+    return l10n.core1TooLargeForCacheLimit(cacheRefused, cacheRefused);
   }
 
   /// Says so when the cache limit had to evict earlier downloads to fit this
   /// batch, rather than letting the user discover it themselves.
-  String _evictionNote() {
+  String _evictionNote(AppLocalizations l10n) {
     if (evictedExisting <= 0) return '';
-    return evictedExisting == 1
-        ? ' 1 earlier download was removed to stay under the cache limit.'
-        : ' $evictedExisting earlier downloads were removed to stay under the '
-            'cache limit.';
+    return l10n.core1EarlierDownloadRemovedStayUnder(
+      evictedExisting,
+      evictedExisting,
+    );
   }
 }

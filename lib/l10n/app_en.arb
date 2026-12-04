@@ -7752,5 +7752,38 @@
         "description": "count"
       }
     }
+  },
+  "coreNoSpaceForRest": "{progress} There is not enough cache space for the rest. Free up space or raise the cache limit in Settings.{eviction}",
+  "@coreNoSpaceForRest": {
+    "description": "[core] Bulk download: out-of-space summary",
+    "placeholders": {
+      "progress": {
+        "description": "progress"
+      },
+      "eviction": {
+        "description": "eviction"
+      }
+    }
+  },
+  "coreOfflineStartLater": "{count, plural, =1{You're offline. It will start automatically when you're back online.} other{You're offline. They will start automatically when you're back online.}}",
+  "@coreOfflineStartLater": {
+    "description": "[core] Bulk download: offline advice (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "core1TooLargeForCacheLimit": "{count, plural, =1{ 1 was too large for the cache limit.} other{ {cacheRefused} were too large for the cache limit.}}",
+  "@core1TooLargeForCacheLimit": {
+    "description": "[core] Bulk download: refused-tracks note (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      },
+      "cacheRefused": {
+        "description": "cacheRefused"
+      }
+    }
   }
 }

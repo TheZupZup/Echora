@@ -1,11 +1,15 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/bulk_download_summary.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/repositories/download_repository.dart';
 import 'package:linthra/core/repositories/download_store.dart';
 import 'package:linthra/core/services/bulk_downloader.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../features/downloads/fake_download_repository.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 Track _remote(String id) =>
     Track(id: id, title: 'Song $id', uri: 'jellyfin:$id', albumName: 'Album');
@@ -27,7 +31,7 @@ void main() {
       expect(summary.downloaded, 3);
       expect(summary.failed, 0);
       expect(summary.running, isFalse);
-      expect(summary.completionMessage,
+      expect(summary.completionMessage(_l10n),
           'All 3 songs from “Album” are available offline.');
     });
 
@@ -102,7 +106,7 @@ void main() {
 
       expect(repository.requested, isEmpty);
       expect(summary.requested, 0);
-      expect(summary.completionMessage,
+      expect(summary.completionMessage(_l10n),
           'Every song in “Album” is already available offline.');
     });
 
@@ -121,7 +125,7 @@ void main() {
       expect(summary.downloaded, 2);
       expect(summary.failed, 1);
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         'Downloaded 2 of 3 songs from “Album”. 1 failed. Retry it from '
         'Downloads.',
       );
@@ -150,7 +154,7 @@ void main() {
       expect(summary.outOfSpace, isFalse);
       expect(summary.failed, 0);
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         'Downloaded 2 of 3 songs from “Album”. 1 was too large for the cache '
         'limit.',
       );
@@ -186,7 +190,7 @@ void main() {
         <String>['jellyfin:1', 'jellyfin:2', 'jellyfin:3', 'jellyfin:4'],
       );
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         'Downloaded 1 of 6 songs from “Album”. There is not enough cache space '
         'for the rest. Free up space or raise the cache limit in Settings.',
       );
@@ -212,11 +216,11 @@ void main() {
       expect(summary.failed, 0);
       expect(summary.downloaded, 0);
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         contains('2 songs from “Album” are queued.'),
       );
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         contains('Downloads are limited to Wi-Fi.'),
       );
     });
@@ -240,7 +244,7 @@ void main() {
       // comes back, so this is what happens, not advice to retry by hand
       // (a queued row offers only Cancel).
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         '2 songs from “Album” are queued. You\'re offline. They will start '
         'automatically when you\'re back online.',
       );
@@ -266,7 +270,7 @@ void main() {
       expect(summary.waitingForNetwork, 1);
       expect(summary.failed, 0);
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         'Downloaded 2 of 3 songs from “Album”. 1 is queued for later.',
       );
     });
@@ -298,7 +302,7 @@ void main() {
       expect(repository.removed, isEmpty);
       expect(summary.downloaded, 2);
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         'Stopped. Downloaded 2 of 4 songs from “Album”.',
       );
     });
@@ -353,7 +357,7 @@ void main() {
       expect(summary.downloaded, 2);
       expect(summary.evictedExisting, 1);
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         'All 2 songs from “Album” are available offline. 1 earlier download was '
         'removed to stay under the cache limit.',
       );
@@ -383,7 +387,7 @@ void main() {
       expect(summary.downloaded, 1);
       expect(summary.evictedExisting, 1);
       expect(
-        summary.completionMessage,
+        summary.completionMessage(_l10n),
         'Downloaded 1 of 2 songs from “Album”. 1 earlier download was removed '
         'to stay under the cache limit.',
       );
@@ -406,8 +410,8 @@ void main() {
       expect(summary.downloaded, 1);
       // Still downloading is not failed; the Downloads screen shows it live.
       expect(summary.failed, 0);
-      expect(
-          summary.completionMessage, 'Downloaded 1 of 2 songs from “Album”.');
+      expect(summary.completionMessage(_l10n),
+          'Downloaded 1 of 2 songs from “Album”.');
     });
 
     test('an empty collection is a no-op', () async {
@@ -421,7 +425,7 @@ void main() {
 
       expect(repository.requested, isEmpty);
       expect(summary.total, 0);
-      expect(summary.completionMessage, 'Nothing to download.');
+      expect(summary.completionMessage(_l10n), 'Nothing to download.');
     });
   });
 }

@@ -848,5 +848,38 @@
         "description": "count"
       }
     }
+  },
+  "coreNoSpaceForRest": "{progress} 其余部分的缓存空间不足。请释放空间或在设置中调高缓存上限。{eviction}",
+  "@coreNoSpaceForRest": {
+    "description": "[core] Bulk download: out-of-space summary",
+    "placeholders": {
+      "progress": {
+        "description": "progress"
+      },
+      "eviction": {
+        "description": "eviction"
+      }
+    }
+  },
+  "coreOfflineStartLater": "{count, plural, =1{你当前离线。恢复联网后将自动开始。} other{你当前离线。恢复联网后将自动开始。}}",
+  "@coreOfflineStartLater": {
+    "description": "[core] Bulk download: offline advice (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "core1TooLargeForCacheLimit": "{count, plural, =1{ 有 1 首超出缓存上限。} other{ 有 {cacheRefused} 首超出缓存上限。}}",
+  "@core1TooLargeForCacheLimit": {
+    "description": "[core] Bulk download: refused-tracks note (plural)",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      },
+      "cacheRefused": {
+        "description": "cacheRefused"
+      }
+    }
   }
 }

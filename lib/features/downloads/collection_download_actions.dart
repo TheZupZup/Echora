@@ -124,7 +124,7 @@ abstract final class CollectionDownloadActions {
     String message;
     try {
       summary = await controller.start(label: label, tracks: unique);
-      message = summary?.completionMessage ?? _busyMessage(l10n);
+      message = summary?.completionMessage(l10n) ?? _busyMessage(l10n);
     } catch (_) {
       // Individual track failures are already handled inside the batch, so
       // reaching here means the batch itself could not run. Never surface the

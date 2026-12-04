@@ -5832,4 +5832,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String diagnosticsFailureCount(Object kind, Object count) {
     return '$kind ×$count';
   }
+
+  @override
+  String coreNoSpaceForRest(Object progress, Object eviction) {
+    return '$progress 其余部分的缓存空间不足。请释放空间或在设置中调高缓存上限。$eviction';
+  }
+
+  @override
+  String coreOfflineStartLater(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '你当前离线。恢复联网后将自动开始。',
+      one: '你当前离线。恢复联网后将自动开始。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String core1TooLargeForCacheLimit(num count, Object cacheRefused) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' 有 $cacheRefused 首超出缓存上限。',
+      one: ' 有 1 首超出缓存上限。',
+    );
+    return '$_temp0';
+  }
 }

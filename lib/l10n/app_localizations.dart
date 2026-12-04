@@ -9257,6 +9257,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{kind} ×{count}'**
   String diagnosticsFailureCount(Object kind, Object count);
+
+  /// [core] Bulk download: out-of-space summary
+  ///
+  /// In en, this message translates to:
+  /// **'{progress} There is not enough cache space for the rest. Free up space or raise the cache limit in Settings.{eviction}'**
+  String coreNoSpaceForRest(Object progress, Object eviction);
+
+  /// [core] Bulk download: offline advice (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You\'re offline. It will start automatically when you\'re back online.} other{You\'re offline. They will start automatically when you\'re back online.}}'**
+  String coreOfflineStartLater(num count);
+
+  /// [core] Bulk download: refused-tracks note (plural)
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ 1 was too large for the cache limit.} other{ {cacheRefused} were too large for the cache limit.}}'**
+  String core1TooLargeForCacheLimit(num count, Object cacheRefused);
 }
 
 class _AppLocalizationsDelegate

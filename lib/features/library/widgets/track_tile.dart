@@ -143,6 +143,7 @@ class TrackTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     final track = tracks[index];
     final theme = Theme.of(context);
     // Every row on an album's page shares its cover and its album, so a
@@ -266,7 +267,7 @@ class TrackTile extends ConsumerWidget {
     final Widget menu = ContextMenuRegion<_TrackAction>(
       enabled: !selectionActive,
       itemBuilder: (BuildContext context) => _trackMenuItems(
-        l10n: AppLocalizations.of(context)!,
+        l10n: l10n,
         track: track,
         isFavorite: ref.read(isFavoriteProvider(track.uri)),
         isRemote: isRemote,
@@ -361,16 +362,16 @@ class _OverflowMenu extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = AppLocalizations.of(context)!;
     // Keyed by the provider-namespaced uri, so local/Jellyfin/Subsonic copies
     // each reflect their own heart. Watched here so the menu label/icon stay
     // live if the favourite state changes while the row is on screen.
     final bool isFavorite = ref.watch(isFavoriteProvider(track.uri));
     return PopupMenuButton<_TrackAction>(
       icon: const Icon(Icons.more_vert),
-      tooltip: AppLocalizations.of(context)!.libraryActions,
+      tooltip: l10n.libraryActions,
       onSelected: (action) => _run(context, ref, action),
-      itemBuilder: (context) =>
-          _menuItems(AppLocalizations.of(context)!, ref, isFavorite),
+      itemBuilder: (context) => _menuItems(l10n, ref, isFavorite),
     );
   }
 
@@ -514,6 +515,7 @@ Future<void> _runTrackAction(
   Track track,
   _TrackAction action,
 ) async {
+  final AppLocalizations l10n = AppLocalizations.of(context)!;
   switch (action) {
     case _TrackAction.toggleFavorite:
       // Like/unlike without touching playback or the queue. Re-read the
@@ -524,7 +526,7 @@ Future<void> _runTrackAction(
       final bool isFavorite = ref.read(isFavoriteProvider(track.uri));
       await saveOrReport(
         ScaffoldMessenger.maybeOf(context),
-        AppLocalizations.of(context)!,
+        l10n,
         () => ref
             .read(favoritesRepositoryProvider)
             .setFavorite(track, !isFavorite),
@@ -573,11 +575,12 @@ Future<void> _download(
   WidgetRef ref,
   Track track,
 ) async {
+  final AppLocalizations l10n = AppLocalizations.of(context)!;
   final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
   try {
     final DownloadRequestOutcome outcome =
         await ref.read(downloadRepositoryProvider).requestDownload(track);
-    final String? message = outcome.blockedMessage;
+    final String? message = outcome.blockedMessage(l10n);
     if (message != null) {
       messenger.showSnackBar(SnackBar(content: Text(message)));
     }

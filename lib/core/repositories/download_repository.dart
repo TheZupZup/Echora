@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import '../models/download_progress.dart';
 import '../models/track.dart';
 
@@ -25,16 +26,14 @@ enum DownloadRequestOutcome {
 /// the download started (so callers stay quiet on success). Never carries a URL,
 /// token, or path, so the UI can show it verbatim.
 extension DownloadRequestOutcomeMessage on DownloadRequestOutcome {
-  String? get blockedMessage {
+  String? blockedMessage(AppLocalizations l10n) {
     switch (this) {
       case DownloadRequestOutcome.started:
         return null;
       case DownloadRequestOutcome.waitingForWifi:
-        return 'Downloads are limited to Wi-Fi. Turn on "Allow mobile data" in '
-            'Settings to download over mobile data.';
+        return l10n.coreDownloadsLimitedWiFiTurnAllow;
       case DownloadRequestOutcome.waitingForConnection:
-        return "You're offline. This download will start automatically when "
-            "you're back online.";
+        return l10n.coreReOfflineDownloadStartAutomaticallyRe;
     }
   }
 }
