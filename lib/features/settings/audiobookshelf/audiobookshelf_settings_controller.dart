@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/audiobookshelf_session.dart';
@@ -8,6 +9,8 @@ import '../../../core/services/local_network/local_network_access.dart';
 import '../../../core/sources/audiobookshelf/audiobookshelf_api.dart';
 import '../../../core/sources/audiobookshelf/audiobookshelf_exception.dart';
 import '../../../data/repositories/audiobookshelf_session_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../hub/language_controller.dart';
 import '../local_network/local_network_providers.dart';
 import 'audiobookshelf_settings_providers.dart';
 import 'audiobookshelf_settings_state.dart';
@@ -29,6 +32,11 @@ import 'audiobookshelf_settings_state.dart';
 /// never retained.
 class AudiobookshelfSettingsController
     extends Notifier<AudiobookshelfSettingsState> {
+  AppLocalizations get _l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   AudiobookshelfSession? _session;
   late final Future<void> _initialLoad;
 
@@ -532,9 +540,8 @@ class AudiobookshelfSettingsController
         _unsavedWarning = null;
         _refused = null;
         _forgetTestedStatus();
-        state = const AudiobookshelfSettingsState(
-          statusMessage:
-              'Signed out. Your Audiobookshelf settings were cleared.',
+        state = AudiobookshelfSettingsState(
+          statusMessage: _l10n.settingsSignedAudiobookshelfSettingsCleared,
         );
       });
 
@@ -547,7 +554,7 @@ class AudiobookshelfSettingsController
   /// the keyring and what to do about it. Never carries any part of the value
   /// that was being read or written (see [SecureStorageException]).
   String _storageRemedy(Object error) =>
-      error is SecureStorageException ? error.remedy : 'Try again.';
+      error is SecureStorageException ? error.remedy : _l10n.settingsTry;
 
   /// Reports an error without dropping an existing connection: a failed test or
   /// re-auth keeps any session that's still valid, it just surfaces the message.
@@ -573,7 +580,7 @@ class AudiobookshelfSettingsController
 
   String _connectedMessage(String? userName) {
     if (userName == null || userName.isEmpty) {
-      return 'Signed in to Audiobookshelf.';
+      return _l10n.settingsSignedAudiobookshelf;
     }
     return 'Signed in as $userName.';
   }
@@ -581,7 +588,7 @@ class AudiobookshelfSettingsController
   String _reachableMessage(AudiobookshelfServerStatus status) {
     final String? version = status.serverVersion;
     if (version == null || version.isEmpty) {
-      return 'Reached an Audiobookshelf server. Sign in to continue.';
+      return _l10n.settingsReachedAudiobookshelfServerSignContinue;
     }
     return 'Reached Audiobookshelf $version. Sign in to continue.';
   }

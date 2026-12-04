@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/app_localizations.dart';
 import 'audiobookshelf_settings_controller.dart';
 import 'audiobookshelf_settings_state.dart';
 
@@ -138,15 +139,14 @@ class _AudiobookshelfSettingsSectionState
                 Icon(Icons.headphones_outlined,
                     color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Audiobookshelf', style: theme.textTheme.titleMedium),
+                Text(AppLocalizations.of(context)!.settingsAudiobookshelf,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Connect your self-hosted Audiobookshelf server to browse your '
-              'audiobooks. Your password is never stored — only the sign-in '
-              'token the server returns is kept, in encrypted storage. This '
-              'connection is separate from your music sources.',
+              AppLocalizations.of(context)!
+                  .settingsConnectSelfHostedAudiobookshelfServerBrowse,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -187,10 +187,10 @@ class _AudiobookshelfSettingsSectionState
           keyboardType: TextInputType.url,
           autocorrect: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Server URL',
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context)!.settingsServerUrl,
             hintText: 'https://audiobooks.example.com',
-            prefixIcon: Icon(Icons.dns_outlined),
+            prefixIcon: const Icon(Icons.dns_outlined),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -199,9 +199,9 @@ class _AudiobookshelfSettingsSectionState
           enabled: !busy,
           autocorrect: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Username',
-            prefixIcon: Icon(Icons.person_outline),
+          decoration: InputDecoration(
+            labelText: AppLocalizations.of(context)!.settingsUsername,
+            prefixIcon: const Icon(Icons.person_outline),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -216,7 +216,7 @@ class _AudiobookshelfSettingsSectionState
           textInputAction: TextInputAction.done,
           onSubmitted: (_canSignIn && !busy) ? (_) => _signIn() : null,
           decoration: InputDecoration(
-            labelText: 'Password',
+            labelText: AppLocalizations.of(context)!.settingsPassword,
             prefixIcon: const Icon(Icons.lock_outline),
             suffixIcon: IconButton(
               icon: Icon(
@@ -224,7 +224,9 @@ class _AudiobookshelfSettingsSectionState
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined,
               ),
-              tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+              tooltip: _obscurePassword
+                  ? AppLocalizations.of(context)!.settingsShowPassword
+                  : AppLocalizations.of(context)!.settingsHidePassword,
               onPressed: () =>
                   setState(() => _obscurePassword = !_obscurePassword),
             ),
@@ -237,7 +239,7 @@ class _AudiobookshelfSettingsSectionState
               child: OutlinedButton(
                 onPressed: (_canTest && !busy) ? _test : null,
                 child: _ButtonLabel(
-                  label: 'Test connection',
+                  label: AppLocalizations.of(context)!.settingsTestConnection,
                   busy: state.phase == AudiobookshelfConnectionPhase.testing,
                 ),
               ),
@@ -247,7 +249,7 @@ class _AudiobookshelfSettingsSectionState
               child: FilledButton(
                 onPressed: (_canSignIn && !busy) ? _signIn : null,
                 child: _ButtonLabel(
-                  label: 'Sign in',
+                  label: AppLocalizations.of(context)!.settingsSign,
                   busy: state.phase == AudiobookshelfConnectionPhase.signingIn,
                 ),
               ),
@@ -287,7 +289,8 @@ class _ConnectedView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text('Audiobookshelf', style: theme.textTheme.titleSmall),
+                  Text(AppLocalizations.of(context)!.settingsAudiobookshelf,
+                      style: theme.textTheme.titleSmall),
                   if (state.username != null && state.username!.isNotEmpty)
                     Text(
                       'Signed in as ${state.username}',
@@ -303,7 +306,8 @@ class _ConnectedView extends StatelessWidget {
                   if (state.serverVersion != null &&
                       state.serverVersion!.isNotEmpty)
                     Text(
-                      'Server ${state.serverVersion}',
+                      AppLocalizations.of(context)!.audiobookshelfServerVersion(
+                          state.serverVersion ?? ''),
                       style: theme.textTheme.bodySmall?.copyWith(color: muted),
                     ),
                 ],
@@ -324,15 +328,15 @@ class _ConnectedView extends StatelessWidget {
               : const Icon(Icons.refresh_outlined),
           label: Text(
             state.isLoadingLibraries
-                ? 'Loading libraries…'
-                : 'Refresh libraries',
+                ? AppLocalizations.of(context)!.settingsLoadingLibraries2
+                : AppLocalizations.of(context)!.settingsRefreshLibraries,
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
         OutlinedButton.icon(
           onPressed: onSignOut,
           icon: const Icon(Icons.logout_outlined),
-          label: const Text('Sign out & clear'),
+          label: Text(AppLocalizations.of(context)!.settingsSignClear),
         ),
       ],
     );
@@ -354,9 +358,9 @@ class _LibrariesView extends StatelessWidget {
     if (state.libraries.isEmpty) {
       return Text(
         state.isLoadingLibraries
-            ? 'Loading your libraries…'
-            : 'No libraries yet. Add one on your Audiobookshelf server, then '
-                'refresh.',
+            ? AppLocalizations.of(context)!.settingsLoadingLibraries
+            : AppLocalizations.of(context)!
+                .settingsLibrariesYetAddAudiobookshelfServerRefresh,
         style: theme.textTheme.bodySmall?.copyWith(color: muted),
       );
     }
@@ -365,9 +369,8 @@ class _LibrariesView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         Text(
-          state.libraries.length == 1
-              ? '1 library'
-              : '${state.libraries.length} libraries',
+          AppLocalizations.of(context)!
+              .audiobookshelfLibraryCount(state.libraries.length),
           style: theme.textTheme.labelLarge,
         ),
         const SizedBox(height: AppSpacing.xs),

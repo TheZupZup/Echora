@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/routes.dart';
+import '../../../l10n/app_localizations.dart';
 import '../source/provider_summary_cards.dart';
 import 'audiobookshelf_settings_controller.dart';
 import 'audiobookshelf_settings_section.dart';
@@ -33,26 +34,31 @@ class AudiobookshelfProviderCard extends ConsumerWidget {
     String? detail;
     bool detailIsError = false;
     if (!connected) {
-      detail = 'Sign in to browse your self-hosted audiobooks.';
+      detail =
+          AppLocalizations.of(context)!.settingsSignBrowseSelfHostedAudiobooks;
     } else if (state.errorMessage != null) {
       detail = state.errorMessage;
       detailIsError = true;
     } else if (state.isLoadingLibraries) {
-      detail = 'Loading your libraries…';
+      detail = AppLocalizations.of(context)!.settingsLoadingLibraries;
     } else if (state.libraries.isNotEmpty) {
       detail = state.libraries.length == 1
-          ? '1 library • ${state.libraries.first.name}'
-          : '${state.libraries.length} libraries';
+          ? '${AppLocalizations.of(context)!.audiobookshelfLibraryCount(1)} • ${state.libraries.first.name}'
+          : AppLocalizations.of(context)!
+              .audiobookshelfLibraryCount(state.libraries.length);
     } else if (state.username != null && state.username!.isNotEmpty) {
-      detail = 'Signed in as ${state.username}';
+      detail =
+          AppLocalizations.of(context)!.settingsSigned(state.username ?? '');
     } else {
       detail = state.baseUrl;
     }
 
     return ProviderSummaryCard(
       icon: Icons.headphones_outlined,
-      title: 'Audiobookshelf',
-      statusLabel: connected ? 'Connected' : 'Not connected',
+      title: AppLocalizations.of(context)!.settingsAudiobookshelf,
+      statusLabel: connected
+          ? AppLocalizations.of(context)!.playerConnected
+          : AppLocalizations.of(context)!.settingsConnected,
       statusTone:
           connected ? ProviderStatusTone.positive : ProviderStatusTone.neutral,
       detail: detail,
@@ -68,11 +74,13 @@ class AudiobookshelfProviderCard extends ConsumerWidget {
               // on the tracking issue.
               FilledButton(
                 onPressed: () => context.push(AppRoutes.audiobooks),
-                child: const Text('Browse'),
+                child: Text(AppLocalizations.of(context)!.settingsBrowse),
               ),
             ]
           : <Widget>[
-              FilledButton(onPressed: manage, child: const Text('Connect')),
+              FilledButton(
+                  onPressed: manage,
+                  child: Text(AppLocalizations.of(context)!.settingsConnect)),
             ],
     );
   }
@@ -88,6 +96,8 @@ class _ManageAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(onPressed: onPressed, child: const Text('Manage'));
+    return OutlinedButton(
+        onPressed: onPressed,
+        child: Text(AppLocalizations.of(context)!.settingsManage));
   }
 }
