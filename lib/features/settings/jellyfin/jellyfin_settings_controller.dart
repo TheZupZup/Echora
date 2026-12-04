@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/app_info.dart';
@@ -21,7 +22,9 @@ import '../../../data/repositories/favorites_repository_provider.dart';
 import '../../../data/repositories/jellyfin_session_store_provider.dart';
 import '../../../data/repositories/playlist_repository_provider.dart';
 import '../../../data/repositories/remote_cache_index_provider.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../library/source_preference_controller.dart';
+import '../hub/language_controller.dart';
 import '../local_network/local_network_providers.dart';
 import 'jellyfin_settings_providers.dart';
 import 'jellyfin_settings_state.dart';
@@ -39,6 +42,11 @@ import 'jellyfin_sync_controller.dart';
 /// source; it is never exposed through the public [state], never logged, and
 /// the password handed to [signIn] is forwarded once and never retained.
 class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
+  AppLocalizations get _l10n => lookupAppLocalizations(
+        ref.read(languageControllerProvider).materialLocale ??
+            PlatformDispatcher.instance.locales.first,
+      );
+
   JellyfinSession? _session;
   late final Future<void> _initialLoad;
 
@@ -279,8 +287,8 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
       // Same: never let a playlist-store hiccup block sign-out.
     }
     ref.invalidate(jellyfinSyncControllerProvider);
-    state = const JellyfinSettingsState(
-      statusMessage: 'Signed out. Your Jellyfin settings were cleared.',
+    state = JellyfinSettingsState(
+      statusMessage: _l10n.settingsSignedJellyfinSettingsCleared,
     );
     // Drop this account's prepared-track records from the durable remote cache
     // index so a signed-out library leaves no footprint. Done after the visible
@@ -295,7 +303,7 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
   /// the keyring and what to do about it. Never carries any part of the value
   /// that was being read or written (see [SecureStorageException]).
   String _storageRemedy(Object error) =>
-      error is SecureStorageException ? error.remedy : 'Try again.';
+      error is SecureStorageException ? error.remedy : _l10n.settingsTry;
 
   /// Reports an error without dropping an existing connection: a failed test or
   /// re-auth keeps any session that's still valid, it just surfaces the message
@@ -372,13 +380,13 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
             ? 'connected'
             : configuredSourceAvailabilityLabel(availability);
       case JellyfinConnectionPhase.tested:
-        return 'tested (not signed in)';
+        return _l10n.settingsTestedSigned;
       case JellyfinConnectionPhase.testing:
-        return 'testing';
+        return _l10n.settingsTesting;
       case JellyfinConnectionPhase.signingIn:
-        return 'signing in';
+        return _l10n.settingsSigning;
       case JellyfinConnectionPhase.disconnected:
-        return 'disconnected';
+        return _l10n.settingsDisconnected;
     }
   }
 
