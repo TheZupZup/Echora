@@ -1,3 +1,5 @@
+import '../../l10n/app_localizations.dart';
+
 /// What closing the desktop window does.
 ///
 /// Desktop-only: on Android the window is an Activity the platform owns, and
@@ -21,23 +23,22 @@ enum DesktopCloseBehavior {
   static const DesktopCloseBehavior defaultBehavior = DesktopCloseBehavior.quit;
 
   /// The user-facing name of this choice, in Settings.
-  String get label {
+  String label(AppLocalizations l10n) {
     switch (this) {
       case DesktopCloseBehavior.quit:
-        return 'Quit Linthra';
+        return l10n.coreQuitLinthra;
       case DesktopCloseBehavior.keepPlaying:
-        return 'Keep playing in the background';
+        return l10n.coreKeepPlayingBackground;
     }
   }
 
   /// A one-line description of what this choice does, shown under [label].
-  String get description {
+  String description(AppLocalizations l10n) {
     switch (this) {
       case DesktopCloseBehavior.quit:
-        return 'Playback stops and the app closes.';
+        return l10n.corePlaybackStopsAppCloses;
       case DesktopCloseBehavior.keepPlaying:
-        return 'The window hides while music keeps playing. Linthra quits on '
-            'its own once the queue ends.';
+        return l10n.coreWindowHidesMusicKeepsPlayingLinthra;
     }
   }
 

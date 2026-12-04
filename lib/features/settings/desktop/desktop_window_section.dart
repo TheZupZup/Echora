@@ -78,8 +78,9 @@ class DesktopWindowSettingsSection extends ConsumerWidget {
                     RadioListTile<DesktopCloseBehavior>(
                       contentPadding: EdgeInsets.zero,
                       value: option,
-                      title: Text(option.label),
-                      subtitle: Text(option.description),
+                      title: Text(option.label(AppLocalizations.of(context)!)),
+                      subtitle: Text(
+                          option.description(AppLocalizations.of(context)!)),
                     ),
                 ],
               ),
