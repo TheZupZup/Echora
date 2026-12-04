@@ -44,7 +44,7 @@
   "@settingsMusicPlayback": {
     "description": "[settings] Music & playback"
   },
-  "settingsJellyfinPlexNavidromeSubsonicLocalFiles": "Jellyfin、Plex、Navidrome/Subsonic、本地文件、有声书架",
+  "settingsJellyfinPlexNavidromeSubsonicLocalFiles": "Jellyfin、Plex、Navidrome/Subsonic、本地文件、Audiobookshelf",
   "@settingsJellyfinPlexNavidromeSubsonicLocalFiles": {
     "description": "[settings] Jellyfin, Plex, Navidrome/Subsonic, local files, Audiobookshelf"
   },
@@ -210,7 +210,7 @@
   "@libraryRemove": {
     "description": "[library] Confirm-dialog button: remove from Linthra"
   },
-  "playerRepeat": "重复",
+  "playerRepeat": "循环",
   "@playerRepeat": {
     "description": "[player] Playback control: repeat mode"
   },
@@ -222,7 +222,7 @@
   "@playerUnknown": {
     "description": "[player] Progress bar: duration not known"
   },
-  "playerAutoSkipCountdown": "{seconds, plural, =1{将在 1 秒后跳到下一首歌曲。} other{{seconds} 秒后将跳到下一首歌曲。}}",
+  "playerAutoSkipCountdown": "{seconds, plural, =1{将在 1 秒后跳到下一首歌曲。} other{将在 {seconds} 秒后跳到下一首歌曲。}}",
   "@playerAutoSkipCountdown": {
     "description": "[player] Auto-skip countdown notice (plural)",
     "placeholders": {
@@ -232,7 +232,7 @@
       }
     }
   },
-  "playerRepeatAll": "全部重复",
+  "playerRepeatAll": "列表循环",
   "@playerRepeatAll": {
     "description": "[player] Repeat mode: repeat the whole queue"
   },
@@ -294,7 +294,7 @@
       }
     }
   },
-  "downloadsDownloadingPercentOf": "正在下载… {percent}%  • {received} / {total}",
+  "downloadsDownloadingPercentOf": "正在下载… {percent}%  •  {received} / {total}",
   "@downloadsDownloadingPercentOf": {
     "description": "[downloads] Byte progress with percent",
     "placeholders": {
@@ -334,7 +334,7 @@
   "@settingsDisconnected": {
     "description": "[diagnostics] Connection-phase label"
   },
-  "plexFoundServerAcceptedToken": "已在你的 Plex 媒体服务器{version}上验证并接受了该令牌。",
+  "plexFoundServerAcceptedToken": "已找到你的 Plex 媒体服务器{version}，并接受了该令牌。",
   "@plexFoundServerAcceptedToken": {
     "description": "[plex] After token acceptance; {version} is \" (x.y)\" or empty",
     "placeholders": {
@@ -849,7 +849,7 @@
       }
     }
   },
-  "coreNoSpaceForRest": "{progress} 其余部分的缓存空间不足。请释放空间或在设置中调高缓存上限。{eviction}",
+  "coreNoSpaceForRest": "{progress}其余部分的缓存空间不足。请释放空间或在设置中调高缓存上限。{eviction}",
   "@coreNoSpaceForRest": {
     "description": "[core] Bulk download: out-of-space summary",
     "placeholders": {
@@ -870,7 +870,7 @@
       }
     }
   },
-  "core1TooLargeForCacheLimit": "{count, plural, =1{ 有 1 首超出缓存上限。} other{ 有 {cacheRefused} 首超出缓存上限。}}",
+  "core1TooLargeForCacheLimit": "{count, plural, =1{有 1 首超出缓存上限。} other{有 {cacheRefused} 首超出缓存上限。}}",
   "@core1TooLargeForCacheLimit": {
     "description": "[core] Bulk download: refused-tracks note (plural)",
     "placeholders": {
