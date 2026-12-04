@@ -23,6 +23,7 @@ void main() {
   late String fdroid;
   late String cargo;
   late String about;
+  late String arb;
   late String readme;
   late String contributing;
   late String fastlane;
@@ -33,6 +34,7 @@ void main() {
     fdroid = _read(root, 'metadata/io.github.thezupzup.linthra.yml');
     cargo = _read(root, 'native/linthra_core/Cargo.toml');
     about = _read(root, 'lib/features/settings/hub/about_screen.dart');
+    arb = _read(root, 'lib/l10n/app_en.arb');
     readme = _read(root, 'README.md');
     contributing = _read(root, 'CONTRIBUTING.md');
     const String storeDir = 'fastlane/metadata/android/en-US';
@@ -59,8 +61,11 @@ void main() {
   });
 
   test('About exposes the current license', () {
-    expect(about, contains('License ($current)'));
-    expect(about, isNot(contains('License (MPL-2.0)')));
+    // The About screen renders the license from the string catalog; the
+    // guardrail follows the string there (and keeps the old license out).
+    expect(arb, contains('License ($current)'));
+    expect(about, contains('settingsLicenseAgpl30Later'));
+    expect(arb, isNot(contains('License (MPL-2.0)')));
   });
 
   test('README and contribution terms keep the current license', () {
