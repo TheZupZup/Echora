@@ -45,6 +45,8 @@ class JellyfinMusicSource
   @override
   String get displayName {
     final String? name = session.serverName;
+    // English by the model-fallback exception: displayName is part of the
+    // shared MusicProvider interface; see extract/LEFTOVER-WIRING-PLAN.md.
     return (name != null && name.isNotEmpty) ? 'Jellyfin · $name' : 'Jellyfin';
   }
 
