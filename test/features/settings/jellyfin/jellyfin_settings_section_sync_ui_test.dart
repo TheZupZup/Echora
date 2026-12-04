@@ -21,6 +21,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import 'fake_jellyfin_authenticator.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 const _session = JellyfinSession(
   baseUrl: 'https://music.example.com',
   userId: 'user-1',
@@ -101,7 +103,7 @@ void main() {
   group('connected-view sync states', () {
     testWidgets('shows a friendly syncing line while a sync runs',
         (tester) async {
-      await _pumpConnected(tester, const JellyfinSyncState.syncing());
+      await _pumpConnected(tester, JellyfinSyncState.syncing(_l10n));
 
       expect(find.text('Syncing…'), findsOneWidget);
       expect(

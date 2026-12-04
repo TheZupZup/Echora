@@ -16,6 +16,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_music_library_repository.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// Each provider's sync controller pinned to a fixed state, so a test can put
 /// the Library in the exact "first sync in flight" moment.
 class _FixedJellyfinSync extends JellyfinSyncController {
@@ -121,7 +123,7 @@ void main() {
     });
 
     testWidgets('Jellyfin: names the source', (tester) async {
-      await _pumpLibrary(tester, jellyfin: const JellyfinSyncState.syncing());
+      await _pumpLibrary(tester, jellyfin: JellyfinSyncState.syncing(_l10n));
 
       expect(find.text('Your Jellyfin library is syncing'), findsOneWidget);
       expect(find.text('No music folder selected'), findsNothing);
@@ -156,7 +158,7 @@ void main() {
     testWidgets('several sources syncing at once stay general', (tester) async {
       await _pumpLibrary(
         tester,
-        jellyfin: const JellyfinSyncState.syncing(),
+        jellyfin: JellyfinSyncState.syncing(_l10n),
         plex: const PlexSyncState.scanning(),
       );
 

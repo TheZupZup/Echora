@@ -9,6 +9,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_music_library_repository.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 /// Holds the Jellyfin sync controller in a fixed state for the empty-state test.
 class _FixedSyncController extends JellyfinSyncController {
   _FixedSyncController(this._fixed);
@@ -46,7 +48,7 @@ void main() {
   group('Library empty state during a Jellyfin sync', () {
     testWidgets('reads as "syncing", not "no music", while a sync runs',
         (tester) async {
-      await _pumpLibrary(tester, syncState: const JellyfinSyncState.syncing());
+      await _pumpLibrary(tester, syncState: JellyfinSyncState.syncing(_l10n));
 
       expect(find.text('Your Jellyfin library is syncing'), findsOneWidget);
       expect(find.textContaining('This may take a moment'), findsOneWidget);
