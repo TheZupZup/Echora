@@ -11,6 +11,8 @@ import 'package:linthra/core/models/subsonic_session.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/native/rust_http_client.dart';
 import 'package:linthra/core/platform/host_platform.dart';
+import 'package:linthra/core/services/artwork_disk_cache.dart';
+import 'package:linthra/core/services/artwork_fetch.dart';
 import 'package:linthra/core/services/remote_track_downloader.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_api.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_exception.dart';
@@ -508,6 +510,46 @@ void main() {
       );
     }
     expect(transport(HostPlatform.ios), isNot(isA<RustHttpClient>()));
+  });
+
+  test('a cover is fetched through it into the artwork cache', () async {
+    // The smallest PNG there is: the cache checks the first bytes.
+    final List<int> png = base64.decode(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+    );
+    handle = (HttpRequest request) async {
+      request.response
+        ..headers.contentType = ContentType('image', 'png')
+        ..add(png);
+      await request.response.close();
+    };
+    final Directory dir =
+        await Directory.systemTemp.createTemp('rust_cover_test');
+    addTearDown(() => dir.delete(recursive: true));
+    final ArtworkDiskCache cache =
+        ArtworkDiskCache(directory: dir, httpClient: client);
+    final Uri cover = Uri.parse('$base/Items/a1/Images/Primary');
+    await cache.warm(cover);
+    expect(seen.single.uri.path, '/Items/a1/Images/Primary');
+    expect(await cache.cachedFile(cover)!.readAsBytes(), png);
+  });
+
+  test('a cover URL carrying the password is not sent on by a redirect',
+      () async {
+    handle = (HttpRequest request) async {
+      request.response
+        ..statusCode = 302
+        ..headers.set('location', '/elsewhere');
+      await request.response.close();
+    };
+    final http.Response answer = await getCover(
+      client,
+      Uri.parse('$base/rest/getCoverArt.view?u=alice&p=enc:736563726574&id=1'),
+    );
+    expect(answer.statusCode, 302);
+    expect(seen.map((HttpRequest r) => r.uri.path), <String>[
+      '/rest/getCoverArt.view',
+    ]);
   });
 
   test('Linux and Android send server requests through Rust', () {

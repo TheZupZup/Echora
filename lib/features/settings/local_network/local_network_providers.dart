@@ -56,8 +56,9 @@ final localNetworkAccessProvider = Provider<LocalNetworkAccess>((ref) {
 });
 
 /// How Navidrome/Subsonic, Jellyfin, Plex (server and plex.tv) and
-/// Audiobookshelf requests travel, as a new client for each user (the folder
-/// browsers close their own).
+/// Audiobookshelf requests and the covers the artwork caches fetch travel, as
+/// a new client for each user (the folder browsers and the caches close
+/// their own).
 ///
 /// On Linux and Android they go out through the Rust core ([RustHttpClient]),
 /// with TLS checked by the platform's own trust store: the system's CA bundle
