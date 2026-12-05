@@ -5,15 +5,24 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:linthra/core/models/jellyfin_session.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
 import 'package:linthra/core/native/rust_http_client.dart';
 import 'package:linthra/core/platform/host_platform.dart';
+import 'package:linthra/core/sources/jellyfin/http_jellyfin_client.dart';
+import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
+import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
 import 'package:linthra/core/sources/subsonic/http_subsonic_client.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_api.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_auth.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_exception.dart';
 import 'package:linthra/data/repositories/host_platform_provider.dart';
-import 'package:linthra/features/settings/subsonic/subsonic_settings_providers.dart';
+import 'package:linthra/features/library/folder_browser_providers.dart';
+import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.dart';
+import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.dart';
+import 'package:linthra/features/settings/jellyfin/jellyfin_settings_state.dart';
+import 'package:linthra/features/settings/local_network/local_network_providers.dart';
 
 /// Requests through the Rust core, against a server on the loopback. TLS is
 /// proven on the Rust side (native/linthra_core/tests/tls_*.rs); these check
@@ -136,54 +145,16 @@ void main() {
       'a stream probe reads the headers only, from a server that ignores '
       'the range', () async {
     // A transcode streams the whole track whatever the range says; this one
-    // never stops. The probe must come back with the headers and let go: a
-    // raw socket, so the server sees the connection close.
-    final ServerSocket raw =
-        await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
-    addTearDown(raw.close);
-    final Completer<void> connectionDropped = Completer<void>();
-    final Completer<String> requestHead = Completer<String>();
-    int sent = 0;
-    raw.listen((Socket socket) async {
-      void dropped() {
-        if (!connectionDropped.isCompleted) connectionDropped.complete();
-      }
-
-      unawaited(socket.done.then((_) => dropped(), onError: (_) => dropped()));
-      socket.listen(
-        (List<int> data) {
-          if (!requestHead.isCompleted) {
-            requestHead.complete(latin1.decode(data));
-          }
-        },
-        onDone: dropped,
-        onError: (Object _) => dropped(),
-      );
-      socket.add(
-          latin1.encode('HTTP/1.1 200 OK\r\ncontent-type: audio/mpeg\r\n\r\n'));
-      final List<int> chunk = List<int>.filled(64 * 1024, 7);
-      while (!connectionDropped.isCompleted) {
-        try {
-          socket.add(chunk);
-          sent += chunk.length;
-          await socket.flush().timeout(const Duration(milliseconds: 200));
-        } catch (_) {
-          dropped();
-        }
-        await Future<void>.delayed(const Duration(milliseconds: 1));
-      }
-    });
+    // never stops. The probe must come back with the headers and let go.
+    final _EndlessTrack track = await _EndlessTrack.serve();
+    addTearDown(track.close);
     final HttpSubsonicClient subsonic = HttpSubsonicClient(httpClient: client);
     final SubsonicStreamProbe probe = await subsonic.probeStream(
-      Uri.parse('http://127.0.0.1:${raw.port}/rest/stream.view?id=1'),
+      Uri.parse('http://127.0.0.1:${track.port}/rest/stream.view?id=1'),
     );
     expect(probe.statusCode, 200);
     expect(probe.contentType, 'audio/mpeg');
-    expect(
-        (await requestHead.future).toLowerCase(), contains('range: bytes=0-1'));
-    await connectionDropped.future.timeout(const Duration(seconds: 10));
-    // Bounded by socket buffers, not the track.
-    expect(sent, lessThan(16 * 1024 * 1024));
+    await track.expectProbedAndDropped();
   });
 
   test('the Subsonic client works end to end through it', () async {
@@ -232,13 +203,120 @@ void main() {
     );
   });
 
-  test('Linux and Android send Subsonic requests through Rust', () {
+  test(
+      'a Jellyfin stream probe reads the headers only, from a server that '
+      'ignores the range', () async {
+    final _EndlessTrack track = await _EndlessTrack.serve();
+    addTearDown(track.close);
+    final JellyfinStreamProbe probe =
+        await HttpJellyfinClient(httpClient: client).probeStream(
+      Uri.parse('http://127.0.0.1:${track.port}/Audio/1/universal?ApiKey=k'),
+    );
+    expect(probe.statusCode, 200);
+    expect(probe.contentType, 'audio/mpeg');
+    await track.expectProbedAndDropped();
+  });
+
+  test('the Jellyfin client works end to end through it', () async {
+    handle = (HttpRequest request) async {
+      if (request.uri.path == '/System/Info/Public') {
+        request.response
+          ..headers.contentType = ContentType.json
+          ..write(jsonEncode(<String, Object?>{
+            'ServerName': 'Home',
+            'Version': '10.10.0',
+            'ProductName': 'Jellyfin Server',
+          }));
+      }
+      await request.response.close();
+    };
+    final HttpJellyfinClient jellyfin = HttpJellyfinClient(httpClient: client);
+    final JellyfinServerInfo info = await jellyfin.fetchServerInfo(base);
+    expect(info.serverName, 'Home');
+    expect(info.version, '10.10.0');
+
+    // Clearing a favourite is a DELETE with the session's header.
+    final JellyfinSession session = JellyfinSession(
+      baseUrl: base,
+      userId: 'user-1',
+      accessToken: 'tok-abc',
+      deviceId: 'device-1',
+    );
+    await jellyfin.setFavorite(session, 'item-7', favorite: false);
+    expect(seen.last.method, 'DELETE');
+    expect(seen.last.uri.path, '/Users/user-1/FavoriteItems/item-7');
+    expect(seen.last.headers.value('authorization'), contains('tok-abc'));
+  });
+
+  test('an unreachable server reads as one to the Jellyfin client', () async {
+    final int port = server.port;
+    await server.close(force: true);
+    await expectLater(
+      HttpJellyfinClient(httpClient: client)
+          .fetchServerInfo('http://127.0.0.1:$port'),
+      throwsA(
+        isA<JellyfinException>().having(
+          (JellyfinException e) => e.kind,
+          'kind',
+          JellyfinErrorKind.notReachable,
+        ),
+      ),
+    );
+  });
+
+  test('the Jellyfin client and folder browser travel by the server transport',
+      () async {
+    final List<Uri> sent = <Uri>[];
+    final ProviderContainer container = ProviderContainer(
+      overrides: <Override>[
+        serverTransportProvider.overrideWithValue(
+          () => MockClient((http.Request request) async {
+            sent.add(request.url);
+            return http.Response('{}', 200);
+          }),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await expectLater(
+      container.read(jellyfinClientProvider).fetchServerInfo(base),
+      throwsA(isA<JellyfinException>()),
+    );
+    expect(sent.single.path, '/System/Info/Public');
+
+    final JellyfinSession session = JellyfinSession(
+      baseUrl: base,
+      userId: 'user-1',
+      accessToken: 'tok-abc',
+      deviceId: 'device-1',
+    );
+    final ProviderContainer browsing = ProviderContainer(
+      overrides: <Override>[
+        serverTransportProvider.overrideWithValue(
+          () => MockClient((http.Request request) async {
+            sent.add(request.url);
+            return http.Response('{"Items":[]}', 200);
+          }),
+        ),
+        jellyfinSettingsControllerProvider
+            .overrideWith(() => _ConnectedJellyfin(session)),
+      ],
+    );
+    addTearDown(browsing.dispose);
+    await browsing
+        .read(jellyfinFolderBrowserSourceProvider)!
+        .fetchRootFolders();
+    expect(sent.last.path, '/Library/MediaFolders');
+  });
+
+  test('Linux and Android send server requests through Rust', () {
     http.Client transport(HostPlatform host) {
       final ProviderContainer container = ProviderContainer(
         overrides: <Override>[hostPlatformProvider.overrideWithValue(host)],
       );
       addTearDown(container.dispose);
-      return container.read(subsonicTransportProvider)();
+      return container.read(serverTransportProvider)();
     }
 
     expect(transport(HostPlatform.linux), isA<RustHttpClient>());
@@ -262,4 +340,81 @@ void main() {
     );
     expect(config, isNot(contains('<domain-config')));
   });
+}
+
+/// A server that answers a track request with a 200 and then never stops
+/// sending, like a transcode that ignores the range. A raw socket, so it sees
+/// the connection close.
+class _EndlessTrack {
+  _EndlessTrack._(this._socket);
+
+  final ServerSocket _socket;
+  final Completer<void> _dropped = Completer<void>();
+  final Completer<String> _requestHead = Completer<String>();
+  int _sent = 0;
+
+  int get port => _socket.port;
+
+  static Future<_EndlessTrack> serve() async {
+    final _EndlessTrack track = _EndlessTrack._(
+      await ServerSocket.bind(InternetAddress.loopbackIPv4, 0),
+    );
+    track._socket.listen(track._stream);
+    return track;
+  }
+
+  void _drop() {
+    if (!_dropped.isCompleted) _dropped.complete();
+  }
+
+  Future<void> _stream(Socket socket) async {
+    unawaited(socket.done.then((_) => _drop(), onError: (_) => _drop()));
+    socket.listen(
+      (List<int> data) {
+        if (!_requestHead.isCompleted) {
+          _requestHead.complete(latin1.decode(data));
+        }
+      },
+      onDone: _drop,
+      onError: (Object _) => _drop(),
+    );
+    socket.add(
+        latin1.encode('HTTP/1.1 200 OK\r\ncontent-type: audio/mpeg\r\n\r\n'));
+    final List<int> chunk = List<int>.filled(64 * 1024, 7);
+    while (!_dropped.isCompleted) {
+      try {
+        socket.add(chunk);
+        _sent += chunk.length;
+        await socket.flush().timeout(const Duration(milliseconds: 200));
+      } catch (_) {
+        _drop();
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 1));
+    }
+  }
+
+  /// The probe asked for a range, and let go of the connection long before
+  /// the track ended: what was sent is bounded by socket buffers.
+  Future<void> expectProbedAndDropped() async {
+    expect((await _requestHead.future).toLowerCase(),
+        contains('range: bytes=0-1'));
+    await _dropped.future.timeout(const Duration(seconds: 10));
+    expect(_sent, lessThan(16 * 1024 * 1024));
+  }
+
+  Future<void> close() => _socket.close();
+}
+
+/// A Jellyfin settings controller that is signed in to [_session].
+class _ConnectedJellyfin extends JellyfinSettingsController {
+  _ConnectedJellyfin(this._session);
+
+  final JellyfinSession _session;
+
+  @override
+  JellyfinSettingsState build() =>
+      const JellyfinSettingsState(phase: JellyfinConnectionPhase.connected);
+
+  @override
+  JellyfinSession? get session => _session;
 }

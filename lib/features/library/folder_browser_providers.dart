@@ -7,8 +7,8 @@ import '../../core/services/folder_browsable_music_source.dart';
 import '../../core/sources/jellyfin/jellyfin_folder_browser_source.dart';
 import '../../core/sources/subsonic/subsonic_folder_browser_source.dart';
 import '../settings/jellyfin/jellyfin_settings_controller.dart';
+import '../settings/local_network/local_network_providers.dart';
 import '../settings/subsonic/subsonic_settings_controller.dart';
-import '../settings/subsonic/subsonic_settings_providers.dart';
 
 /// Live Jellyfin folder browser, present only while a session is connected.
 final jellyfinFolderBrowserSourceProvider =
@@ -19,8 +19,10 @@ final jellyfinFolderBrowserSourceProvider =
   if (!connected) return null;
   final session = ref.read(jellyfinSettingsControllerProvider.notifier).session;
   if (session == null) return null;
-  final JellyfinFolderBrowserSource source =
-      JellyfinFolderBrowserSource(session: session);
+  final JellyfinFolderBrowserSource source = JellyfinFolderBrowserSource(
+    session: session,
+    httpClient: ref.watch(serverTransportProvider)(),
+  );
   ref.onDispose(source.close);
   return source;
 });
@@ -36,7 +38,7 @@ final subsonicFolderBrowserSourceProvider =
   if (session == null) return null;
   final SubsonicFolderBrowserSource source = SubsonicFolderBrowserSource(
     session: session,
-    httpClient: ref.watch(subsonicTransportProvider)(),
+    httpClient: ref.watch(serverTransportProvider)(),
   );
   ref.onDispose(source.close);
   return source;

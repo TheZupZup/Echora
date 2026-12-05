@@ -53,6 +53,9 @@ pub struct Request {
 pub enum Method {
     Get,
     Post,
+    /// Jellyfin clears a favourite and deletes a playlist or its entries
+    /// with one.
+    Delete,
 }
 
 /// An answer, whatever its status.
@@ -153,6 +156,17 @@ pub fn open(request: &Request) -> Result<Opened, Failure> {
                 .max_redirects(redirects)
                 .build()
                 .send(request.body.as_deref().unwrap_or_default())
+        }
+        Method::Delete => {
+            let mut builder = agent.delete(&request.url);
+            for (name, value) in &request.headers {
+                builder = builder.header(name, value);
+            }
+            let builder = builder.config().max_redirects(redirects).build();
+            match request.body.as_deref() {
+                None | Some([]) => builder.call(),
+                Some(body) => builder.force_send_body().send(body),
+            }
         }
     };
     let response = result.map_err(|e| failure(&e))?;
@@ -258,6 +272,40 @@ mod tests {
             follow_redirects: true,
         };
         assert_eq!(send(&request), Err(Failure::BadRequest));
+    }
+
+    #[test]
+    fn a_delete_goes_out_as_one() {
+        use std::io::Write;
+        use std::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let server = std::thread::spawn(move || {
+            let (mut socket, _) = listener.accept().unwrap();
+            let mut request = [0u8; 4096];
+            let n = io::Read::read(&mut socket, &mut request).unwrap();
+            socket
+                .write_all(b"HTTP/1.1 204 No Content\r\ncontent-length: 0\r\n\r\n")
+                .unwrap();
+            String::from_utf8_lossy(&request[..n]).into_owned()
+        });
+        let answer = send(&Request {
+            method: Method::Delete,
+            url: format!("http://127.0.0.1:{port}/Users/u/FavoriteItems/i"),
+            headers: vec![("Authorization".into(), "MediaBrowser Token=\"t\"".into())],
+            body: Some(Vec::new()),
+            follow_redirects: true,
+        });
+        assert_eq!(answer.map(|r| r.status), Ok(204));
+        let seen = server.join().unwrap();
+        assert!(
+            seen.starts_with("DELETE /Users/u/FavoriteItems/i HTTP/1.1\r\n"),
+            "{seen}"
+        );
+        assert!(seen
+            .to_ascii_lowercase()
+            .contains("authorization: mediabrowser token=\"t\""));
     }
 
     #[test]
