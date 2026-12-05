@@ -10,6 +10,9 @@ import 'package:linthra/core/models/jellyfin_session.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
 import 'package:linthra/core/native/rust_http_client.dart';
 import 'package:linthra/core/platform/host_platform.dart';
+import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_api.dart';
+import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_exception.dart';
+import 'package:linthra/core/sources/audiobookshelf/http_audiobookshelf_client.dart';
 import 'package:linthra/core/sources/jellyfin/http_jellyfin_client.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
@@ -23,6 +26,7 @@ import 'package:linthra/core/sources/subsonic/subsonic_auth.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_exception.dart';
 import 'package:linthra/data/repositories/host_platform_provider.dart';
 import 'package:linthra/features/library/folder_browser_providers.dart';
+import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_providers.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_state.dart';
@@ -386,6 +390,61 @@ void main() {
     );
     expect(sent.last.method, 'POST');
     expect(sent.last.url.host, 'plex.tv');
+  });
+
+  test('the Audiobookshelf client works end to end through it', () async {
+    handle = (HttpRequest request) async {
+      request.response
+        ..headers.contentType = ContentType.json
+        ..write(jsonEncode(<String, Object?>{
+          'app': 'audiobookshelf',
+          'serverVersion': '2.19.0',
+          'isInit': true,
+        }));
+      await request.response.close();
+    };
+    final AudiobookshelfServerStatus status =
+        await HttpAudiobookshelfClient(httpClient: client)
+            .fetchServerStatus(base);
+    expect(status.serverVersion, '2.19.0');
+    expect(seen.single.uri.path, '/status');
+  });
+
+  test('an unreachable server reads as one to the Audiobookshelf client',
+      () async {
+    final int port = server.port;
+    await server.close(force: true);
+    await expectLater(
+      HttpAudiobookshelfClient(httpClient: client)
+          .fetchServerStatus('http://127.0.0.1:$port'),
+      throwsA(
+        isA<AudiobookshelfException>().having(
+          (AudiobookshelfException e) => e.kind,
+          'kind',
+          AudiobookshelfErrorKind.notReachable,
+        ),
+      ),
+    );
+  });
+
+  test('the Audiobookshelf client travels by the server transport', () async {
+    final List<Uri> sent = <Uri>[];
+    final ProviderContainer container = ProviderContainer(
+      overrides: <Override>[
+        serverTransportProvider.overrideWithValue(
+          () => MockClient((http.Request request) async {
+            sent.add(request.url);
+            return http.Response('{}', 200);
+          }),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+    await expectLater(
+      container.read(audiobookshelfClientProvider).fetchServerStatus(base),
+      throwsA(isA<AudiobookshelfException>()),
+    );
+    expect(sent.single.path, '/status');
   });
 
   test('Linux and Android send server requests through Rust', () {

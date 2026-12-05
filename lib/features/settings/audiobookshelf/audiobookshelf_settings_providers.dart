@@ -13,7 +13,12 @@ import '../local_network/local_network_providers.dart';
 /// the concrete client — `main` needs no override because the default is
 /// already the real one.
 final audiobookshelfClientProvider = Provider<AudiobookshelfClient>((ref) {
-  return HttpAudiobookshelfClient(httpClient: guardedServerHttpClient(ref));
+  return HttpAudiobookshelfClient(
+    httpClient: guardedServerHttpClient(
+      ref,
+      transport: ref.watch(serverTransportProvider)(),
+    ),
+  );
 });
 
 /// Coordinates URL validation + sign-in on top of [audiobookshelfClientProvider].
