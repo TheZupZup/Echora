@@ -8,8 +8,9 @@
 //! bundled in the app: a self-hosted server behind a private CA has to keep
 //! working.
 //!
-//! The Subsonic client sends its requests through here on Linux and Android
-//! (`RustHttpClient` in lib/core/native/). On Android that needs
+//! The Subsonic, Jellyfin, Plex and Audiobookshelf clients send their
+//! requests through here on Linux and Android (`RustHttpClient` in
+//! lib/core/native/). On Android that needs
 //! [android::init] first (see android/app/.../NativeTls.kt).
 //!
 //! Android's cleartext rule (the network security config) applies to the
