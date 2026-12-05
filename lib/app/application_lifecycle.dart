@@ -35,6 +35,7 @@ import '../features/settings/audiobookshelf/audiobookshelf_settings_controller.d
 import '../features/settings/desktop/close_behavior_controller.dart';
 import '../features/settings/desktop/desktop_window_providers.dart';
 import '../features/settings/jellyfin/jellyfin_settings_controller.dart';
+import '../features/settings/local_network/local_network_providers.dart';
 import '../features/settings/playback/audio_output_controller.dart';
 import '../features/settings/playback/auto_skip_controller.dart';
 import '../features/settings/playback/normalize_volume_controller.dart';
@@ -468,6 +469,7 @@ Future<ApplicationHandle> bootstrapApplication(
         directory:
             artworkCacheDirectory ?? await ArtworkDiskCache.defaultDirectory(),
         resolveFetchUrl: (Uri key) => resolveArtworkReference(key) ?? key,
+        httpClient: container.read(serverTransportProvider)(),
         serverOf: (Uri key) => artworkServerOf(
           key,
           subsonic: container
