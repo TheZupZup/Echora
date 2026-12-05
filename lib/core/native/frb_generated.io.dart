@@ -659,6 +659,9 @@ abstract class LinthraBridgeApiImplPlatform
       dynamic raw);
 
   @protected
+  List<RemoteCacheStamp> dco_decode_list_remote_cache_stamp(dynamic raw);
+
+  @protected
   List<SessionOwner> dco_decode_list_session_owner(dynamic raw);
 
   @protected
@@ -988,6 +991,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   RemoteCacheIndexRecord dco_decode_remote_cache_index_record(dynamic raw);
+
+  @protected
+  RemoteCacheStamp dco_decode_remote_cache_stamp(dynamic raw);
 
   @protected
   SessionCandidates dco_decode_session_candidates(dynamic raw);
@@ -1691,6 +1697,10 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<RemoteCacheStamp> sse_decode_list_remote_cache_stamp(
+      SseDeserializer deserializer);
+
+  @protected
   List<SessionOwner> sse_decode_list_session_owner(
       SseDeserializer deserializer);
 
@@ -2067,6 +2077,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   RemoteCacheIndexRecord sse_decode_remote_cache_index_record(
       SseDeserializer deserializer);
+
+  @protected
+  RemoteCacheStamp sse_decode_remote_cache_stamp(SseDeserializer deserializer);
 
   @protected
   SessionCandidates sse_decode_session_candidates(SseDeserializer deserializer);
@@ -2811,6 +2824,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<RemoteCacheIndexRecord> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_remote_cache_stamp(
+      List<RemoteCacheStamp> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_session_owner(
       List<SessionOwner> self, SseSerializer serializer);
 
@@ -3203,6 +3220,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_remote_cache_index_record(
       RemoteCacheIndexRecord self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_remote_cache_stamp(
+      RemoteCacheStamp self, SseSerializer serializer);
 
   @protected
   void sse_encode_session_candidates(

@@ -1,6 +1,6 @@
 //! The artwork disk cache and the remote stream cache's keys and index, for
-//! `ArtworkDiskCache`, `RemoteCacheKey` and `FileRemoteCacheStore` (lib/):
-//! see `artwork_cache` and `remote_cache`.
+//! `ArtworkDiskCache`, `RemoteCacheKey`, `FileRemoteCacheStore` and
+//! `RemoteCacheIndex` (lib/): see `artwork_cache` and `remote_cache`.
 
 use std::path::Path;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -129,6 +129,37 @@ pub fn read_remote_cache_index(raw: String) -> Vec<RemoteCacheIndexRecord> {
                     recorded_ms: r.recorded_ms,
                     expires_ms: r.expires_ms,
                 })
+                .collect()
+        },
+        Vec::new,
+    )
+}
+
+/// When a record of the remote cache's index was recorded and when it
+/// expires, in milliseconds.
+pub struct RemoteCacheStamp {
+    pub recorded_ms: i64,
+    pub expires_ms: i64,
+}
+
+/// The records (positions in `records`, ascending) a trim of the index
+/// drops at `now_ms` (see `remote_cache::trim_index`). A panic drops
+/// nothing: the index stays as it was.
+#[frb(sync)]
+pub fn trim_remote_cache_index(
+    records: Vec<RemoteCacheStamp>,
+    now_ms: i64,
+    max_entries: i64,
+) -> Vec<u32> {
+    fail_safe(
+        || {
+            let stamps: Vec<(i64, i64)> = records
+                .iter()
+                .map(|r| (r.recorded_ms, r.expires_ms))
+                .collect();
+            remote_cache::trim_index(&stamps, now_ms, max_entries)
+                .into_iter()
+                .filter_map(|i| u32::try_from(i).ok())
                 .collect()
         },
         Vec::new,

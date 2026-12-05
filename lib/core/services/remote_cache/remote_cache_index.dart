@@ -1,3 +1,4 @@
+import '../../native/api/caches.dart' as rust;
 import 'remote_cache_entry.dart';
 import 'remote_cache_record.dart';
 import 'remote_cache_store.dart';
@@ -53,7 +54,8 @@ class RemoteCacheIndex {
   /// underlying read runs at most once for the life of the index.
   Future<void> load() => _ensureLoaded();
 
-  /// Records [entry]'s credential-free identity into the index and persists.
+  /// Records [entry]'s credential-free identity into the index, trims it (so
+  /// a record that expired during a long session goes too) and persists.
   /// Best-effort: a failure (a full disk, a denied write) is swallowed, so a
   /// warm that can't be remembered simply isn't — playback is untouched.
   Future<void> record(RemoteCacheEntry entry) async {
@@ -65,7 +67,7 @@ class RemoteCacheIndex {
         recordedAt: now,
         expiresAt: now.add(_retention),
       );
-      _enforceCap();
+      _trim(now);
       await _persist();
     } catch (_) {
       // Non-fatal: the index is a convenience, never required for playback.
@@ -83,7 +85,7 @@ class RemoteCacheIndex {
   Future<void> sweep() async {
     try {
       await _ensureLoaded();
-      if (_pruneExpired(_now())) await _persist();
+      if (_trim(_now())) await _persist();
     } catch (_) {
       // Non-fatal.
     }
@@ -145,38 +147,33 @@ class RemoteCacheIndex {
       // Normalize the on-disk form only if loading actually changed it (dropped
       // a stale record or trimmed to the cap), so a clean manifest does no
       // redundant write.
-      final bool pruned = _pruneExpired(_now());
-      final bool capped = _enforceCap();
-      if (pruned || capped) await _persist();
+      if (_trim(_now())) await _persist();
     } catch (_) {
       // Non-fatal: an unreadable store just means a cold index.
     }
   }
 
-  /// Removes every record past its freshness window; returns whether any were
-  /// dropped, so callers can skip a redundant persist when nothing changed.
-  bool _pruneExpired(DateTime now) {
-    final int before = _records.length;
-    _records.removeWhere(
-      (_, RemoteCacheRecord record) => !record.isFresh(now),
+  /// Drops every record past its retention window, then the oldest-recorded
+  /// ones past [_maxEntries] so the manifest stays small; returns whether any
+  /// were dropped, so callers can skip a redundant persist. The rule is the
+  /// Rust core's (native/linthra_core/src/remote_cache.rs).
+  bool _trim(DateTime now) {
+    final List<RemoteCacheRecord> records = _records.values.toList();
+    final List<int> dropped = rust.trimRemoteCacheIndex(
+      records: <rust.RemoteCacheStamp>[
+        for (final RemoteCacheRecord record in records)
+          rust.RemoteCacheStamp(
+            recordedMs: record.recordedAt.millisecondsSinceEpoch,
+            expiresMs: record.expiresAt.millisecondsSinceEpoch,
+          ),
+      ],
+      nowMs: now.millisecondsSinceEpoch,
+      maxEntries: _maxEntries,
     );
-    return _records.length != before;
-  }
-
-  /// Bounds the index to [_maxEntries], evicting the oldest-recorded entries
-  /// first so the manifest stays small; returns whether any were evicted.
-  bool _enforceCap() {
-    if (_records.length <= _maxEntries) return false;
-    final List<RemoteCacheRecord> byAge = _records.values.toList()
-      ..sort((RemoteCacheRecord a, RemoteCacheRecord b) =>
-          a.recordedAt.compareTo(b.recordedAt));
-    bool evicted = false;
-    for (final RemoteCacheRecord record in byAge) {
-      if (_records.length <= _maxEntries) break;
-      _records.remove(record.value);
-      evicted = true;
+    for (final int i in dropped) {
+      _records.remove(records[i].value);
     }
-    return evicted;
+    return dropped.isNotEmpty;
   }
 
   Future<void> _persist() async {
