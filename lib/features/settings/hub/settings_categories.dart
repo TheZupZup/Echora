@@ -87,13 +87,6 @@ List<SettingsCategory> settingsCategories(
       section: SettingsSection.personalization,
     ),
     SettingsCategory(
-      icon: Icons.translate_outlined,
-      title: AppLocalizations.of(context)!.settingsLanguage,
-      subtitle: AppLocalizations.of(context)!.settingsLanguageSubtitle,
-      route: AppRoutes.settingsLanguage,
-      section: SettingsSection.personalization,
-    ),
-    SettingsCategory(
       icon: Icons.help_outline,
       title: l10n.settingsDiagnosticsSupport,
       subtitle: l10n.settingsReportBugCopyDiagnostics,

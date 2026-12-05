@@ -5182,25 +5182,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dataGithubSignCancelled => 'GitHub sign-in was cancelled.';
 
   @override
-  String get settingsLanguage => 'Language';
-
-  @override
-  String get settingsLanguageSubtitle => 'The language Linthra shows';
-
-  @override
-  String get settingsLanguageBody =>
-      'Choose the language Linthra uses. “System” follows your device.';
-
-  @override
-  String get settingsLanguageSystem => 'System';
-
-  @override
-  String get settingsLanguageEnglish => 'English';
-
-  @override
-  String get settingsLanguageSimplifiedChinese => 'Simplified Chinese';
-
-  @override
   String get settingsPersonalization => 'Personalization';
 
   @override
@@ -5871,4 +5852,81 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String diagnosticsServerAnsweredWebPageInsteadOfAudio(Object server) {
+    return '$server answered with a web page instead of the audio.';
+  }
+
+  @override
+  String diagnosticsServerAnsweredNotAudioCouldPlay(Object server) {
+    return '$server answered, but not with audio Linthra could play.';
+  }
+
+  @override
+  String diagnosticsServerNoStreamForTrack(Object server) {
+    return '$server didn\'t have a stream for this track when Linthra asked.';
+  }
+
+  @override
+  String diagnosticsServerTurnedSignInDown(Object server) {
+    return '$server turned the current sign-in down.';
+  }
+
+  @override
+  String diagnosticsOffered(Object offered) {
+    return 'Offered: $offered';
+  }
+
+  @override
+  String diagnosticsConnectionState(Object state) {
+    return 'Connection: $state';
+  }
+
+  @override
+  String diagnosticsProduct(Object name) {
+    return 'Product: $name';
+  }
+
+  @override
+  String diagnosticsCacheUsedOfMax(Object used, Object max) {
+    return '$used of $max used';
+  }
+
+  @override
+  String diagnosticsCacheAvailableFree(Object available) {
+    return '$available free';
+  }
+
+  @override
+  String get settingsBugReportSummaryHeading => '## Summary';
+
+  @override
+  String get settingsBugReportDiagnosticsHeading => '## Diagnostics';
+
+  @override
+  String get appearanceColorRed => 'Red';
+
+  @override
+  String libraryAlbumsSongsCounts(Object albums, Object songs) {
+    return '$albums • $songs';
+  }
+
+  @override
+  String libraryFoldersArentAvailable(Object count) {
+    return '$count of your music folders aren\'t available';
+  }
+
+  @override
+  String jellyfinSourceLabel(Object name) {
+    return 'Jellyfin · $name';
+  }
+
+  @override
+  String subsonicSourceLabel(Object name) {
+    return 'Subsonic · $name';
+  }
+
+  @override
+  String get settingsLanguageSystem => 'System';
 }

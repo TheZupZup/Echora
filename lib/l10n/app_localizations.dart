@@ -8276,42 +8276,6 @@ abstract class AppLocalizations {
   /// **'GitHub sign-in was cancelled.'**
   String get dataGithubSignCancelled;
 
-  /// [settings] Settings row and screen title for the language picker
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get settingsLanguage;
-
-  /// [settings] Subtitle of the Language row in the Settings hub
-  ///
-  /// In en, this message translates to:
-  /// **'The language Linthra shows'**
-  String get settingsLanguageSubtitle;
-
-  /// [settings] Explanatory text above the language options; “System” is the option label
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the language Linthra uses. “System” follows your device.'**
-  String get settingsLanguageBody;
-
-  /// [settings] Language option: follow the device language
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get settingsLanguageSystem;
-
-  /// [settings] Language option: English (endonym, kept as-is)
-  ///
-  /// In en, this message translates to:
-  /// **'English'**
-  String get settingsLanguageEnglish;
-
-  /// [settings] Language option: Simplified Chinese (endonym, kept as-is)
-  ///
-  /// In en, this message translates to:
-  /// **'Simplified Chinese'**
-  String get settingsLanguageSimplifiedChinese;
-
   /// [settings] Settings hub section name (catalog-gap fix)
   ///
   /// In en, this message translates to:
@@ -9273,6 +9237,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{ 1 was too large for the cache limit.} other{ {cacheRefused} were too large for the cache limit.}}'**
   String core1TooLargeForCacheLimit(num count, Object cacheRefused);
+
+  /// [diagnostics] Playback failure explainer
+  ///
+  /// In en, this message translates to:
+  /// **'{server} answered with a web page instead of the audio.'**
+  String diagnosticsServerAnsweredWebPageInsteadOfAudio(Object server);
+
+  /// [diagnostics] Playback failure explainer
+  ///
+  /// In en, this message translates to:
+  /// **'{server} answered, but not with audio Linthra could play.'**
+  String diagnosticsServerAnsweredNotAudioCouldPlay(Object server);
+
+  /// [diagnostics] Playback failure explainer
+  ///
+  /// In en, this message translates to:
+  /// **'{server} didn\'t have a stream for this track when Linthra asked.'**
+  String diagnosticsServerNoStreamForTrack(Object server);
+
+  /// [diagnostics] Playback failure explainer
+  ///
+  /// In en, this message translates to:
+  /// **'{server} turned the current sign-in down.'**
+  String diagnosticsServerTurnedSignInDown(Object server);
+
+  /// [diagnostics] Failure-report label
+  ///
+  /// In en, this message translates to:
+  /// **'Offered: {offered}'**
+  String diagnosticsOffered(Object offered);
+
+  /// [diagnostics] Jellyfin diagnostics line
+  ///
+  /// In en, this message translates to:
+  /// **'Connection: {state}'**
+  String diagnosticsConnectionState(Object state);
+
+  /// [diagnostics] Jellyfin diagnostics line
+  ///
+  /// In en, this message translates to:
+  /// **'Product: {name}'**
+  String diagnosticsProduct(Object name);
+
+  /// [diagnostics] Cache usage line
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {max} used'**
+  String diagnosticsCacheUsedOfMax(Object used, Object max);
+
+  /// [diagnostics] Cache free line
+  ///
+  /// In en, this message translates to:
+  /// **'{available} free'**
+  String diagnosticsCacheAvailableFree(Object available);
+
+  /// [settings] Bug-report section heading
+  ///
+  /// In en, this message translates to:
+  /// **'## Summary'**
+  String get settingsBugReportSummaryHeading;
+
+  /// [settings] Bug-report section heading
+  ///
+  /// In en, this message translates to:
+  /// **'## Diagnostics'**
+  String get settingsBugReportDiagnosticsHeading;
+
+  /// [appearance] Custom-theme color swatch
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get appearanceColorRed;
+
+  /// [library] Counts summary line
+  ///
+  /// In en, this message translates to:
+  /// **'{albums} • {songs}'**
+  String libraryAlbumsSongsCounts(Object albums, Object songs);
+
+  /// [library] Missing-folders warning
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of your music folders aren\'t available'**
+  String libraryFoldersArentAvailable(Object count);
+
+  /// [core] Source display label (shared-interface fallback)
+  ///
+  /// In en, this message translates to:
+  /// **'Jellyfin · {name}'**
+  String jellyfinSourceLabel(Object name);
+
+  /// [core] Source display label (shared-interface fallback)
+  ///
+  /// In en, this message translates to:
+  /// **'Subsonic · {name}'**
+  String subsonicSourceLabel(Object name);
+
+  /// [shared] Theme-mode / language option label: follows the system
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsLanguageSystem;
 }
 
 class _AppLocalizationsDelegate

@@ -6800,30 +6800,6 @@
   "@dataGithubSignCancelled": {
     "description": "[data] GitHub sign-in was cancelled."
   },
-  "settingsLanguage": "Language",
-  "@settingsLanguage": {
-    "description": "[settings] Settings row and screen title for the language picker"
-  },
-  "settingsLanguageSubtitle": "The language Linthra shows",
-  "@settingsLanguageSubtitle": {
-    "description": "[settings] Subtitle of the Language row in the Settings hub"
-  },
-  "settingsLanguageBody": "Choose the language Linthra uses. “System” follows your device.",
-  "@settingsLanguageBody": {
-    "description": "[settings] Explanatory text above the language options; “System” is the option label"
-  },
-  "settingsLanguageSystem": "System",
-  "@settingsLanguageSystem": {
-    "description": "[settings] Language option: follow the device language"
-  },
-  "settingsLanguageEnglish": "English",
-  "@settingsLanguageEnglish": {
-    "description": "[settings] Language option: English (endonym, kept as-is)"
-  },
-  "settingsLanguageSimplifiedChinese": "Simplified Chinese",
-  "@settingsLanguageSimplifiedChinese": {
-    "description": "[settings] Language option: Simplified Chinese (endonym, kept as-is)"
-  },
   "settingsPersonalization": "Personalization",
   "@settingsPersonalization": {
     "description": "[settings] Settings hub section name (catalog-gap fix)"
@@ -7785,5 +7761,144 @@
         "description": "cacheRefused"
       }
     }
+  },
+  "diagnosticsServerAnsweredWebPageInsteadOfAudio": "{server} answered with a web page instead of the audio.",
+  "@diagnosticsServerAnsweredWebPageInsteadOfAudio": {
+    "description": "[diagnostics] Playback failure explainer",
+    "placeholders": {
+      "server": {
+        "description": "server"
+      }
+    }
+  },
+  "diagnosticsServerAnsweredNotAudioCouldPlay": "{server} answered, but not with audio Linthra could play.",
+  "@diagnosticsServerAnsweredNotAudioCouldPlay": {
+    "description": "[diagnostics] Playback failure explainer",
+    "placeholders": {
+      "server": {
+        "description": "server"
+      }
+    }
+  },
+  "diagnosticsServerNoStreamForTrack": "{server} didn't have a stream for this track when Linthra asked.",
+  "@diagnosticsServerNoStreamForTrack": {
+    "description": "[diagnostics] Playback failure explainer",
+    "placeholders": {
+      "server": {
+        "description": "server"
+      }
+    }
+  },
+  "diagnosticsServerTurnedSignInDown": "{server} turned the current sign-in down.",
+  "@diagnosticsServerTurnedSignInDown": {
+    "description": "[diagnostics] Playback failure explainer",
+    "placeholders": {
+      "server": {
+        "description": "server"
+      }
+    }
+  },
+  "diagnosticsOffered": "Offered: {offered}",
+  "@diagnosticsOffered": {
+    "description": "[diagnostics] Failure-report label",
+    "placeholders": {
+      "offered": {
+        "description": "offered"
+      }
+    }
+  },
+  "diagnosticsConnectionState": "Connection: {state}",
+  "@diagnosticsConnectionState": {
+    "description": "[diagnostics] Jellyfin diagnostics line",
+    "placeholders": {
+      "state": {
+        "description": "state"
+      }
+    }
+  },
+  "diagnosticsProduct": "Product: {name}",
+  "@diagnosticsProduct": {
+    "description": "[diagnostics] Jellyfin diagnostics line",
+    "placeholders": {
+      "name": {
+        "description": "name"
+      }
+    }
+  },
+  "diagnosticsCacheUsedOfMax": "{used} of {max} used",
+  "@diagnosticsCacheUsedOfMax": {
+    "description": "[diagnostics] Cache usage line",
+    "placeholders": {
+      "used": {
+        "description": "used"
+      },
+      "max": {
+        "description": "max"
+      }
+    }
+  },
+  "diagnosticsCacheAvailableFree": "{available} free",
+  "@diagnosticsCacheAvailableFree": {
+    "description": "[diagnostics] Cache free line",
+    "placeholders": {
+      "available": {
+        "description": "available"
+      }
+    }
+  },
+  "settingsBugReportSummaryHeading": "## Summary",
+  "@settingsBugReportSummaryHeading": {
+    "description": "[settings] Bug-report section heading"
+  },
+  "settingsBugReportDiagnosticsHeading": "## Diagnostics",
+  "@settingsBugReportDiagnosticsHeading": {
+    "description": "[settings] Bug-report section heading"
+  },
+  "appearanceColorRed": "Red",
+  "@appearanceColorRed": {
+    "description": "[appearance] Custom-theme color swatch"
+  },
+  "libraryAlbumsSongsCounts": "{albums} • {songs}",
+  "@libraryAlbumsSongsCounts": {
+    "description": "[library] Counts summary line",
+    "placeholders": {
+      "albums": {
+        "description": "albums"
+      },
+      "songs": {
+        "description": "songs"
+      }
+    }
+  },
+  "libraryFoldersArentAvailable": "{count} of your music folders aren't available",
+  "@libraryFoldersArentAvailable": {
+    "description": "[library] Missing-folders warning",
+    "placeholders": {
+      "count": {
+        "description": "count"
+      }
+    }
+  },
+  "jellyfinSourceLabel": "Jellyfin · {name}",
+  "@jellyfinSourceLabel": {
+    "description": "[core] Source display label (shared-interface fallback)",
+    "placeholders": {
+      "name": {
+        "description": "name"
+      }
+    }
+  },
+  "subsonicSourceLabel": "Subsonic · {name}",
+  "@subsonicSourceLabel": {
+    "description": "[core] Source display label (shared-interface fallback)",
+    "placeholders": {
+      "name": {
+        "description": "name"
+      }
+    }
+  },
+  "settingsLanguageSystem": "System",
+  "@settingsLanguageSystem": {
+    "description": "[shared] Theme-mode / language option label: follows the system"
   }
 }
