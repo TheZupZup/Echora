@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import '../models/playback_source.dart';
 import '../models/track.dart';
 import '../sources/music_provider.dart';
@@ -7,16 +8,22 @@ import 'track_identity.dart';
 /// from* this time ([SourceDelivery]): a Jellyfin track played from a downloaded
 /// copy is still `jellyfin` here, with [SourceDelivery.cache] delivery.
 enum SourceProviderType {
-  jellyfin('Jellyfin'),
-  subsonic('Navidrome / Subsonic'),
-  plex('Plex'),
-  local('Local music'),
-  unknown('Unknown source');
+  jellyfin,
+  subsonic,
+  plex,
+  local,
+  unknown;
 
-  const SourceProviderType(this.displayName);
+  const SourceProviderType();
 
   /// A fixed, non-identifying display name — never a URL, host, or path.
-  final String displayName;
+  String displayName(AppLocalizations l10n) => switch (this) {
+        SourceProviderType.jellyfin => l10n.coreJellyfin,
+        SourceProviderType.subsonic => l10n.onboardingNavidromeSubsonic,
+        SourceProviderType.plex => l10n.corePlex,
+        SourceProviderType.local => l10n.coreLocalMusic,
+        SourceProviderType.unknown => l10n.coreUnknownSource,
+      };
 }
 
 /// How a candidate's audio would actually reach the player. Separate from the
