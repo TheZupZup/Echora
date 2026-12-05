@@ -178,9 +178,10 @@ class HttpPlexTvClient implements PlexTvClient {
     PlexRead what,
   ) async {
     final PlexReply reply = await readPlexAnswer(response.bodyBytes, what);
-    if (!reply.isObject)
+    if (!reply.isObject) {
       throw PlexException.plexTvUnexpected(
           lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+    }
     return reply;
   }
 }

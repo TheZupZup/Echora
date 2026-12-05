@@ -3,6 +3,7 @@ import 'dart:developer' as developer;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show MissingPluginException;
 
+import '../../l10n/app_localizations.dart';
 import '../diagnostics/linux_playback_diagnostics.dart';
 import 'playable_uri_resolver.dart';
 
@@ -178,18 +179,19 @@ abstract final class LinuxPlaybackRuntime {
   /// Fixed strings, all of them. Nothing here is built from an error, a path
   /// or an environment value.
   static String messageFor(
-    LinuxPlaybackRuntimeProblem problem, {
+    LinuxPlaybackRuntimeProblem problem,
+    AppLocalizations l10n, {
     required bool bundledRuntime,
     bool alreadyLoaded = false,
   }) =>
-      '${_diagnosisFor(problem, bundledRuntime: bundledRuntime)}'
-      '${alreadyLoaded ? restartTail : retryTail}';
+      '${_diagnosisFor(problem, l10n, bundledRuntime: bundledRuntime)}'
+      '${alreadyLoaded ? restartTail(l10n) : retryTail(l10n)}';
 
   /// How a listener gets playback back when libmpv was never loaded.
   ///
   /// Registration is re-attempted on every playback attempt until one works,
   /// so this really is the whole recovery.
-  static const String retryTail = ' Then choose Retry.';
+  static String retryTail(AppLocalizations l10n) => l10n.coreChooseRetry;
 
   /// How a listener gets playback back when libmpv *was* loaded and then
   /// turned out to be the wrong one.
@@ -198,45 +200,34 @@ abstract final class LinuxPlaybackRuntime {
   /// resolves it exactly once per process, so replacing the file on disk
   /// changes nothing until Linthra starts again. Promising Retry here would
   /// be promising something the process cannot do.
-  static const String restartTail =
-      ' Then restart Linthra: it has already loaded a copy of libmpv and '
-      'will not pick up a new one until it starts again.';
+  static String restartTail(AppLocalizations l10n) =>
+      l10n.coreRestartLinthraLoadedCopyLibmpvPick;
 
   static String _diagnosisFor(
-    LinuxPlaybackRuntimeProblem problem, {
+    LinuxPlaybackRuntimeProblem problem,
+    AppLocalizations l10n, {
     required bool bundledRuntime,
   }) {
     if (bundledRuntime) {
       return switch (problem) {
         LinuxPlaybackRuntimeProblem.libraryMissing =>
-          'The audio engine is missing from this install of Linthra, so '
-              'nothing can play. Reinstalling Linthra from Flathub restores '
-              'it.',
+          l10n.coreAudioEngineMissingInstallLinthraNothing,
         LinuxPlaybackRuntimeProblem.libraryUnloadable ||
         LinuxPlaybackRuntimeProblem.libraryIncompatible =>
-          "Linthra's bundled audio engine would not load, so nothing can "
-              'play. Reinstalling Linthra from Flathub usually fixes this.',
+          l10n.coreLinthraBundledAudioEngineWouldLoad,
         LinuxPlaybackRuntimeProblem.backendInitializationFailed =>
-          "Linthra's audio engine did not start, so nothing can play. "
-              'Reinstalling Linthra from Flathub usually fixes this.',
+          l10n.coreLinthraAudioEngineStartNothingPlay,
       };
     }
     return switch (problem) {
       LinuxPlaybackRuntimeProblem.libraryMissing =>
-        'Linthra plays audio through libmpv, and this system does not have a '
-            "copy it can use. Install or reinstall your distribution's libmpv "
-            'package (libmpv2 on Debian and Ubuntu, mpv-libs on Fedora, mpv '
-            'on Arch).',
+        l10n.coreLinthraPlaysAudioThroughLibmpvSystem,
       LinuxPlaybackRuntimeProblem.libraryUnloadable =>
-        'Linthra found libmpv on this system but could not load it, so '
-            "nothing can play. Reinstalling your distribution's libmpv "
-            'package usually fixes this.',
+        l10n.coreLinthraFoundLibmpvSystemCouldLoad,
       LinuxPlaybackRuntimeProblem.libraryIncompatible =>
-        "This system's libmpv is not compatible with Linthra, so nothing can "
-            'play. Updating it through your package manager should fix it.',
+        l10n.coreSystemLibmpvCompatibleLinthraNothingPlay,
       LinuxPlaybackRuntimeProblem.backendInitializationFailed =>
-        "Linthra's audio engine did not start, so nothing can play. Check "
-            'that libmpv is installed and working.',
+        l10n.coreLinthraAudioEngineStartNothingPlay2,
     };
   }
 

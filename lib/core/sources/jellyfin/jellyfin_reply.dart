@@ -19,9 +19,10 @@ Future<rust.JellyfinReply> readJellyfinAnswer(
 ) async {
   await LinthraBridgeLoader.ensureReady();
   final rust.JellyfinReply reply = rust.readJellyfin(body: body, what: what);
-  if (!reply.isObject)
+  if (!reply.isObject) {
     throw JellyfinException.notJellyfin(
         lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+  }
   return reply;
 }
 

@@ -287,9 +287,10 @@ class AudiobookshelfSettingsController
         rethrow;
       }
       final AudiobookshelfSession? renewed = await _renewAfter(first);
-      if (renewed == null)
+      if (renewed == null) {
         throw AudiobookshelfException.sessionExpired(
             lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+      }
       try {
         return await request(renewed);
       } on AudiobookshelfException catch (retryError) {

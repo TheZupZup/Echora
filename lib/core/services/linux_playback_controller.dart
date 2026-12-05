@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../diagnostics/linux_playback_diagnostics.dart';
 import '../lifecycle/system_sleep_watcher.dart';
 import '../models/playback_source.dart';
@@ -206,6 +207,7 @@ class LinuxPlaybackBackendInitializer {
         problem: problem,
         message: LinuxPlaybackRuntime.messageFor(
           problem,
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
           bundledRuntime: _bundledRuntime,
           alreadyLoaded: alreadyLoaded,
         ),

@@ -639,9 +639,10 @@ class HttpJellyfinClient implements JellyfinClient {
   ) async {
     final JellyfinReply reply =
         await readJellyfinAnswer(response.bodyBytes, what);
-    if (!reply.setKnown)
+    if (!reply.setKnown) {
       throw JellyfinException.unsupportedResponse(
           lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+    }
     return reply;
   }
 }

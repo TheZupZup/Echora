@@ -191,9 +191,10 @@ class PlexMusicSource
     // the song's title, so anything that says it is not a track is "not
     // available" instead. An item that names no type is taken as before.
     final String? type = item.type;
-    if (type != null && type != 'track')
+    if (type != null && type != 'track') {
       throw PlexException.notFound(
           lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+    }
     return item.firstPartKey;
   }
 

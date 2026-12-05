@@ -269,9 +269,10 @@ class HttpPlexClient implements PlexClient {
     );
     _checkStatus(response);
     final PlexReply reply = await readPlexAnswer(response.bodyBytes, what);
-    if (!reply.isObject)
+    if (!reply.isObject) {
       throw PlexException.notPlex(
           lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+    }
     return reply;
   }
 

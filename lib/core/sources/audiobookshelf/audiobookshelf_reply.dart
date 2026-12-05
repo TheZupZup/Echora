@@ -25,9 +25,10 @@ Future<rust.AbsReply> readAudiobookshelfAnswer(
     what: what,
     requestedPage: requestedPage,
   );
-  if (!reply.isObject)
+  if (!reply.isObject) {
     throw AudiobookshelfException.notAudiobookshelf(
         lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+  }
   return reply;
 }
 

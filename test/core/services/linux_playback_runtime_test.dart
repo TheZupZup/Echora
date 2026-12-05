@@ -1,8 +1,12 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/linux_playback_diagnostics.dart';
 import 'package:linthra/core/services/linux_playback_runtime.dart';
 import 'package:linthra/core/services/playable_uri_resolver.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The exact text media_kit 1.2.6 throws on Linux when no libmpv answers to any
 /// of the names it tries. Copied verbatim, because the whole classification
@@ -207,6 +211,7 @@ void main() {
         test('${problem.name} (bundled: $bundled) is actionable and safe', () {
           final String message = LinuxPlaybackRuntime.messageFor(
             problem,
+            _l10n,
             bundledRuntime: bundled,
           );
 
@@ -225,6 +230,7 @@ void main() {
     test('a distribution build points at the package manager', () {
       final String message = LinuxPlaybackRuntime.messageFor(
         LinuxPlaybackRuntimeProblem.libraryMissing,
+        _l10n,
         bundledRuntime: false,
       );
 
@@ -238,6 +244,7 @@ void main() {
       // host package is not the fix and naming it would waste the user's time.
       final String message = LinuxPlaybackRuntime.messageFor(
         LinuxPlaybackRuntimeProblem.libraryMissing,
+        _l10n,
         bundledRuntime: true,
       );
 
