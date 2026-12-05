@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:http/http.dart' as http;
 
+import '../../../l10n/app_localizations.dart';
 import '../../models/music_folder.dart';
 import '../../models/subsonic_session.dart';
 import '../../models/track.dart';
@@ -35,7 +36,7 @@ class SubsonicFolderBrowserSource implements FolderBrowsableMusicSource {
   String get id => 'subsonic';
 
   @override
-  String get displayName {
+  String displayName(AppLocalizations l10n) {
     final String? type = session.serverType;
     if (type == null || type.isEmpty) return 'Subsonic';
     return type[0].toUpperCase() + type.substring(1);

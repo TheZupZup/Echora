@@ -1,11 +1,15 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/jellyfin_session.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_music_source.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_jellyfin_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = JellyfinSession(
   baseUrl: 'https://music.example.com',
@@ -23,7 +27,7 @@ void main() {
     test('identifies itself as the jellyfin source', () {
       final source = _source(FakeJellyfinClient());
       expect(source.id, 'jellyfin');
-      expect(source.displayName, contains('My Server'));
+      expect(source.displayName(_l10n), contains('My Server'));
     });
 
     test('fetchTracks lists and maps audio items', () async {

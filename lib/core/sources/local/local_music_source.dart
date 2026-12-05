@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:path/path.dart' as p;
 
+import '../../../l10n/app_localizations.dart';
 import '../../catalog/library_grouping.dart';
 import '../../models/album.dart';
 import '../../models/artist.dart';
@@ -166,7 +167,7 @@ class LocalMusicSource implements MusicSource {
   String get id => 'local';
 
   @override
-  String get displayName => 'Local music';
+  String displayName(AppLocalizations l10n) => l10n.coreLocalMusic;
 
   @override
   Future<List<Track>> fetchTracks() async => (await scanTracks()).tracks;

@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import '../models/album.dart';
 import '../models/artist.dart';
 import '../models/track.dart';
@@ -18,7 +19,7 @@ abstract interface class MusicSource {
   String get id;
 
   /// Human-readable name for settings/UI, e.g. "Local music".
-  String get displayName;
+  String displayName(AppLocalizations l10n);
 
   Future<List<Track>> fetchTracks();
   Future<List<Album>> fetchAlbums();

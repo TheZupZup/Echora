@@ -1,3 +1,4 @@
+import '../../l10n/app_localizations.dart';
 import '../models/music_folder.dart';
 
 /// Optional capability implemented by providers that expose their server-side
@@ -11,7 +12,7 @@ abstract interface class FolderBrowsableMusicSource {
   String get id;
 
   /// Friendly source label shown above its root folders.
-  String get displayName;
+  String displayName(AppLocalizations l10n);
 
   /// Top-level music libraries/folders available to the signed-in user.
   Future<List<MusicFolder>> fetchRootFolders();

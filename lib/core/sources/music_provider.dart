@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'jellyfin/jellyfin_track_mapper.dart';
 import 'plex/plex_track_mapper.dart';
 import 'subsonic/subsonic_track_mapper.dart';
@@ -150,15 +151,26 @@ class MusicProviderCapabilities {
 class MusicProvider {
   const MusicProvider({
     required this.sourceId,
-    required this.displayName,
-    required this.serverUrlLabel,
     required this.capabilities,
   });
 
   final String sourceId;
-  final String displayName;
-  final String? serverUrlLabel;
   final MusicProviderCapabilities capabilities;
+
+  /// The display name of this provider, rendered from the catalog at use
+  /// sites so it can follow the app's language.
+  String displayName(AppLocalizations l10n) => switch (sourceId) {
+        'local' => l10n.coreLocalMusic,
+        'jellyfin' => l10n.coreJellyfin,
+        'subsonic' => l10n.onboardingNavidromeSubsonic,
+        'plex' => l10n.corePlex,
+        _ => l10n.coreUnknownSource,
+      };
+
+  /// The field label shown for the server address, or null for the
+  /// on-device source which has no server.
+  String? serverUrlLabel(AppLocalizations l10n) =>
+      sourceId == 'local' ? null : l10n.settingsServerUrl;
 }
 
 /// The registry of known providers and the lookup from a [Track.uri] to the
@@ -167,8 +179,6 @@ class MusicProvider {
 abstract final class MusicProviders {
   static const MusicProvider local = MusicProvider(
     sourceId: 'local',
-    displayName: 'Local music',
-    serverUrlLabel: null,
     capabilities: MusicProviderCapabilities(
       canStream: true,
       canCache: false,
@@ -199,8 +209,6 @@ abstract final class MusicProviders {
 
   static const MusicProvider jellyfin = MusicProvider(
     sourceId: 'jellyfin',
-    displayName: 'Jellyfin',
-    serverUrlLabel: 'Server URL',
     capabilities: MusicProviderCapabilities(
       canStream: true,
       canCache: true,
@@ -231,8 +239,6 @@ abstract final class MusicProviders {
   /// createPlaylist / updatePlaylist / deletePlaylist) are all implemented.
   static const MusicProvider subsonic = MusicProvider(
     sourceId: 'subsonic',
-    displayName: 'Navidrome / Subsonic',
-    serverUrlLabel: 'Server URL',
     capabilities: MusicProviderCapabilities(
       canStream: true,
       canCache: true,
@@ -278,8 +284,6 @@ abstract final class MusicProviders {
   /// small (a Plex stream URL carries the token as a query param).
   static const MusicProvider plex = MusicProvider(
     sourceId: 'plex',
-    displayName: 'Plex',
-    serverUrlLabel: 'Server URL',
     capabilities: MusicProviderCapabilities(
       canStream: true,
       // Offline caching fetches the original Part file into the shared cache,

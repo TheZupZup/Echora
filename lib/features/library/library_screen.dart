@@ -1073,7 +1073,8 @@ class _LibraryRootsUnavailable extends StatelessWidget {
         Text(
           faults.length == 1
               ? AppLocalizations.of(context)!.libraryMusicFolderIsnAvailable
-              : AppLocalizations.of(context)!.libraryFoldersArentAvailable(faults.length),
+              : AppLocalizations.of(context)!
+                  .libraryFoldersArentAvailable(faults.length),
           style: theme.textTheme.titleMedium,
         ),
         const SizedBox(height: AppSpacing.md),

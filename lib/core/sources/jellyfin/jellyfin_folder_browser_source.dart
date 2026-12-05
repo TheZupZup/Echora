@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:http/http.dart' as http;
 
+import '../../../l10n/app_localizations.dart';
 import '../../models/jellyfin_session.dart';
 import '../../models/music_folder.dart';
 import '../../models/track.dart';
@@ -33,9 +34,11 @@ class JellyfinFolderBrowserSource implements FolderBrowsableMusicSource {
   String get id => 'jellyfin';
 
   @override
-  String get displayName {
+  String displayName(AppLocalizations l10n) {
     final String? name = session.serverName;
-    return name == null || name.isEmpty ? 'Jellyfin' : 'Jellyfin · $name';
+    return name == null || name.isEmpty
+        ? 'Jellyfin'
+        : l10n.jellyfinSourceLabel(name);
   }
 
   @override

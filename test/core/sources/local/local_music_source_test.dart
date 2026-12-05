@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
 import 'package:linthra/core/models/track.dart';
@@ -12,8 +13,11 @@ import 'package:linthra/core/sources/local/local_metadata_reader.dart';
 import 'package:linthra/core/sources/local/local_music_source.dart';
 import 'package:linthra/core/sources/local/method_channel_saf_document_lister.dart';
 import 'package:linthra/core/sources/local/saf_document_lister.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_saf_document_lister.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _safFolder = 'content://com.android.externalstorage.documents/tree/x';
 
@@ -77,7 +81,7 @@ void main() {
     test('identifies itself as the local source', () {
       const source = LocalMusicSource(folderPath: '/music');
       expect(source.id, 'local');
-      expect(source.displayName, isNotEmpty);
+      expect(source.displayName(_l10n), isNotEmpty);
     });
 
     test('returns no tracks when no folder is set', () async {

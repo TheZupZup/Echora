@@ -1,5 +1,9 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/sources/music_provider.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   group('MusicProviders capabilities', () {
@@ -79,12 +83,13 @@ void main() {
 
     test('identity fields', () {
       expect(MusicProviders.subsonic.sourceId, 'subsonic');
-      expect(MusicProviders.subsonic.displayName, 'Navidrome / Subsonic');
-      expect(MusicProviders.subsonic.serverUrlLabel, 'Server URL');
-      expect(MusicProviders.local.serverUrlLabel, isNull);
+      expect(
+          MusicProviders.subsonic.displayName(_l10n), 'Navidrome / Subsonic');
+      expect(MusicProviders.subsonic.serverUrlLabel(_l10n), 'Server URL');
+      expect(MusicProviders.local.serverUrlLabel(_l10n), isNull);
       expect(MusicProviders.plex.sourceId, 'plex');
-      expect(MusicProviders.plex.displayName, 'Plex');
-      expect(MusicProviders.plex.serverUrlLabel, 'Server URL');
+      expect(MusicProviders.plex.displayName(_l10n), 'Plex');
+      expect(MusicProviders.plex.serverUrlLabel(_l10n), 'Server URL');
     });
 
     test('remove/delete capabilities are safe by default', () {
@@ -152,8 +157,6 @@ void main() {
       // compared without touching any feature code.
       const MusicProvider future = MusicProvider(
         sourceId: 'navidrome-future',
-        displayName: 'Future Navidrome',
-        serverUrlLabel: 'Server URL',
         capabilities: MusicProviderCapabilities(
           canStream: true,
           canCache: true,

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+
 import '../../l10n/app_localizations.dart';
 
 /// Which audio backend a Linux build is playing through.

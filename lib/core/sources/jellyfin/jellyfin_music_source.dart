@@ -1,3 +1,4 @@
+import '../../../l10n/app_localizations.dart';
 import '../../models/album.dart';
 import '../../models/artist.dart';
 import '../../models/jellyfin_session.dart';
@@ -43,11 +44,13 @@ class JellyfinMusicSource
   String get id => 'jellyfin';
 
   @override
-  String get displayName {
+  String displayName(AppLocalizations l10n) {
     final String? name = session.serverName;
     // English by the model-fallback exception: displayName is part of the
     // shared MusicProvider interface; see extract/LEFTOVER-WIRING-PLAN.md.
-    return (name != null && name.isNotEmpty) ? 'Jellyfin · $name' : 'Jellyfin';
+    return (name != null && name.isNotEmpty)
+        ? l10n.jellyfinSourceLabel(name)
+        : l10n.coreJellyfin;
   }
 
   @override

@@ -50,7 +50,7 @@ class _StubFolderSource implements FolderBrowsableMusicSource {
   String get id => 'subsonic';
 
   @override
-  String get displayName => 'Navidrome / Subsonic';
+  String displayName(AppLocalizations l10n) => 'Navidrome / Subsonic';
 
   @override
   Future<List<MusicFolder>> fetchRootFolders() async => const <MusicFolder>[];

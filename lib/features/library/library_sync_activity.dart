@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/sources/music_provider.dart';
@@ -38,10 +39,13 @@ final syncingSourceNamesProvider = Provider<List<String>>((ref) {
     plexSyncControllerProvider.select((state) => state.isSyncing),
   );
 
+  final AppLocalizations l10n = lookupAppLocalizations(
+    PlatformDispatcher.instance.locales.first,
+  );
   return <String>[
-    if (jellyfin) MusicProviders.jellyfin.displayName,
-    if (subsonic) MusicProviders.subsonic.displayName,
-    if (plex) MusicProviders.plex.displayName,
+    if (jellyfin) MusicProviders.jellyfin.displayName(l10n),
+    if (subsonic) MusicProviders.subsonic.displayName(l10n),
+    if (plex) MusicProviders.plex.displayName(l10n),
   ];
 });
 

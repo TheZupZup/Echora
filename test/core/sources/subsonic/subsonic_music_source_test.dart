@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
 import 'package:linthra/core/models/track.dart';
@@ -6,8 +7,11 @@ import 'package:linthra/core/sources/subsonic/subsonic_api.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_exception.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_music_source.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_playable_uri_resolver.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = SubsonicSession(
   baseUrl: 'https://music.example.com',
@@ -27,7 +31,7 @@ void main() {
 
   test('id is the stable "subsonic"; displayName reflects the product', () {
     expect(source().id, 'subsonic');
-    expect(source().displayName, 'Navidrome');
+    expect(source().displayName(_l10n), 'Navidrome');
   });
 
   group('fetchTracks', () {

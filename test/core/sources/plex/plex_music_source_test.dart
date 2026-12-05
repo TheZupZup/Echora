@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/plex_session.dart';
 import 'package:linthra/core/models/track.dart';
@@ -5,8 +6,11 @@ import 'package:linthra/core/services/playback_diagnostics.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
 import 'package:linthra/core/sources/plex/plex_music_source.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_plex_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _token = 'tok-secret-123';
 
@@ -40,9 +44,9 @@ void main() {
     });
 
     test('displayName names the server when known, else plain Plex', () {
-      expect(source().displayName, 'Plex · Living Room');
+      expect(source().displayName(_l10n), 'Plex · Living Room');
       // The manual /identity flow learns no server name.
-      expect(source(session: _noSelectionSession).displayName, 'Plex');
+      expect(source(session: _noSelectionSession).displayName(_l10n), 'Plex');
     });
   });
 

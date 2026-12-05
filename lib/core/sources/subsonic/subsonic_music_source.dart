@@ -1,3 +1,4 @@
+import '../../../l10n/app_localizations.dart';
 import '../../models/album.dart';
 import '../../models/artist.dart';
 import '../../models/subsonic_session.dart';
@@ -55,7 +56,7 @@ class SubsonicMusicSource implements MusicSource, SubsonicStreamSource {
   String get id => sourceId;
 
   @override
-  String get displayName {
+  String displayName(AppLocalizations l10n) {
     final String? type = session.serverType;
     if (type != null && type.isNotEmpty) {
       return type[0].toUpperCase() + type.substring(1);

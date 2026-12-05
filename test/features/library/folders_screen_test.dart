@@ -19,16 +19,18 @@ import '../player/fake_playback_controller.dart';
 class _FakeFolderSource implements FolderBrowsableMusicSource {
   _FakeFolderSource({
     required this.id,
-    required this.displayName,
+    required String displayName,
     required this.roots,
     this.children = const <String, MusicFolderListing>{},
-  });
+  }) : displayNameLabel = displayName;
 
   @override
   final String id;
 
   @override
-  final String displayName;
+  String displayName(AppLocalizations l10n) => displayNameLabel;
+
+  final String displayNameLabel;
 
   final List<MusicFolder> roots;
   final Map<String, MusicFolderListing> children;

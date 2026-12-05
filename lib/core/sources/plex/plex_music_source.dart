@@ -1,3 +1,4 @@
+import '../../../l10n/app_localizations.dart';
 import '../../models/album.dart';
 import '../../models/artist.dart';
 import '../../models/plex_session.dart';
@@ -57,9 +58,11 @@ class PlexMusicSource
   String get id => sourceId;
 
   @override
-  String get displayName {
+  String displayName(AppLocalizations l10n) {
     final String? name = session.serverName;
-    return (name != null && name.isNotEmpty) ? 'Plex · $name' : 'Plex';
+    return (name != null && name.isNotEmpty)
+        ? l10n.plexSourceLabel(name)
+        : l10n.corePlex;
   }
 
   @override

@@ -189,7 +189,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
       _trail.add(
         _FolderLocation(
           sourceId: source.id,
-          sourceName: source.displayName,
+          sourceName: source.displayName(AppLocalizations.of(context)!),
           folder: folder,
         ),
       );
@@ -427,7 +427,7 @@ class _SourceRootsSection extends ConsumerWidget {
               vertical: AppSpacing.sm,
             ),
             child: Text(
-              source.displayName,
+              source.displayName(AppLocalizations.of(context)!),
               style: theme.textTheme.titleSmall?.copyWith(
                 color: theme.colorScheme.primary,
                 fontWeight: FontWeight.w700,
@@ -441,7 +441,8 @@ class _SourceRootsSection extends ConsumerWidget {
                   label: AppLocalizations.of(context)!.libraryLoadingFolders),
             ),
             error: (_, __) => _FolderError(
-              message: 'Could not load folders from ${source.displayName}.',
+              message:
+                  'Could not load folders from ${source.displayName(AppLocalizations.of(context)!)}.',
               onRetry: () =>
                   ref.invalidate(folderRootFoldersProvider(source.id)),
             ),

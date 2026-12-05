@@ -35,7 +35,7 @@ class _FakeFolderSource implements FolderBrowsableMusicSource {
   String get id => 'subsonic';
 
   @override
-  String get displayName => 'Navidrome';
+  String displayName(AppLocalizations l10n) => 'Navidrome';
 
   @override
   Future<List<MusicFolder>> fetchRootFolders() async =>

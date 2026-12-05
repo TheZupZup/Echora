@@ -37,22 +37,24 @@ class DefaultProviderSettingsSection extends ConsumerWidget {
       ),
       (
         id: MusicProviders.jellyfin.sourceId,
-        title: MusicProviders.jellyfin.displayName,
+        title:
+            MusicProviders.jellyfin.displayName(AppLocalizations.of(context)!),
         subtitle: null,
       ),
       (
         id: MusicProviders.subsonic.sourceId,
-        title: MusicProviders.subsonic.displayName,
+        title:
+            MusicProviders.subsonic.displayName(AppLocalizations.of(context)!),
         subtitle: null,
       ),
       (
         id: MusicProviders.plex.sourceId,
-        title: MusicProviders.plex.displayName,
+        title: MusicProviders.plex.displayName(AppLocalizations.of(context)!),
         subtitle: null,
       ),
       (
         id: MusicProviders.local.sourceId,
-        title: MusicProviders.local.displayName,
+        title: MusicProviders.local.displayName(AppLocalizations.of(context)!),
         subtitle: AppLocalizations.of(context)!.settingsPreferCopyDeviceExists,
       ),
     ];
