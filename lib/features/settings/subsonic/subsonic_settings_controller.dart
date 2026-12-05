@@ -184,7 +184,7 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
         // derived salt+token is dropped here rather than kept anywhere else.
         _setFailure(
           _l10n.settingsCouldnSaveNavidromeSubsonicSignDevice(
-          _storageRemedy(error)),
+              _storageRemedy(error)),
           url: url,
           username: username,
         );
@@ -260,7 +260,7 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
       // retry after unlocking the keyring completes the same sign-out.
       _setFailure(
         _l10n.settingsCouldnRemoveNavidromeSubsonicSignDevice(
-          _storageRemedy(error)),
+            _storageRemedy(error)),
       );
       return;
     }

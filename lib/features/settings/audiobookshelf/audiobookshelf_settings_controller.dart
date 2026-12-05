@@ -115,8 +115,9 @@ class AudiobookshelfSettingsController
           state.phase == AudiobookshelfConnectionPhase.disconnected &&
           state.errorMessage == null) {
         state = AudiobookshelfSettingsState(
-          errorMessage: _l10n.settingsCouldnRestoreSavedAudiobookshelfSignDevice(
-              _storageRemedy(error)),
+          errorMessage:
+              _l10n.settingsCouldnRestoreSavedAudiobookshelfSignDevice(
+                  _storageRemedy(error)),
         );
       }
       return;
@@ -205,7 +206,7 @@ class AudiobookshelfSettingsController
           // retry. The tokens are dropped here rather than kept anywhere else.
           _setFailure(
             _l10n.settingsCouldnSaveAudiobookshelfSignDevice(
-            _storageRemedy(error)),
+                _storageRemedy(error)),
             url: url,
             username: username,
           );
@@ -383,9 +384,9 @@ class AudiobookshelfSettingsController
         // restart may need a fresh sign-in, and the card says so.
         _unsaved = renewed;
         _unsavedWarning =
-        _l10n.settingsCouldnSaveRenewedAudiobookshelfSignDevice(
-      _storageRemedy(error),
-    );
+            _l10n.settingsCouldnSaveRenewedAudiobookshelfSignDevice(
+          _storageRemedy(error),
+        );
         state = _connectedState(
           renewed,
           isLoadingLibraries: state.isLoadingLibraries,
@@ -528,7 +529,7 @@ class AudiobookshelfSettingsController
           // retry after unlocking the keyring completes the same sign-out.
           _setFailure(
             _l10n.settingsCouldnRemoveAudiobookshelfSignDevice(
-            _storageRemedy(error)),
+                _storageRemedy(error)),
           );
           return;
         }

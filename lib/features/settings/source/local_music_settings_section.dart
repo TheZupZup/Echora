@@ -512,19 +512,16 @@ class _ScanSummary extends StatelessWidget {
     if (report.isPartial) {
       // A partial scan always has at least two folders: one folder failing on
       // its own is a plain error, so the plural here is always right.
-      return '${report.rootsUnavailable} of ${report.rootsScanned} folders '
-          "couldn't be read. Their music stays in your library — reconnect the "
-          'drive or select the folder again, then rescan.';
+      return l10n.librarySomeFoldersCouldntRead(
+        report.rootsUnavailable,
+        report.rootsScanned,
+      );
     }
     // Left out rather than shown as songs that never play. Renaming
     // them is the fix, and nothing else here would say so.
     if (report.unopenableNames > 0) {
       final int count = report.unopenableNames;
-      return '$count ${count == 1 ? 'file or folder has a name' : 'files or folders have names'} '
-          "that aren't valid UTF-8, often from an old Windows copy or a share "
-          "mounted without UTF-8, so Linthra can't open "
-          '${count == 1 ? 'it' : 'them'}. Renaming '
-          '${count == 1 ? 'it' : 'them'} makes the music show up.';
+      return l10n.sourceUnopenableNames(count);
     }
     if (report.importedTracks > 0) return null;
     // A revoked Music and audio permission is recovered in Android's app
@@ -546,12 +543,14 @@ class _ScanSummary extends StatelessWidget {
     if (blocked) {
       final String sdNote =
           report.isContentUri ? l10n.settingsCommonSdCards : '';
-      return "Linthra couldn't read this folder$sdNote. Select it again with "
-          '${_chooserName(host, l10n)} to restore access.';
+      return l10n.settingsLinthraCouldnReadFolderSelectRestore(
+        sdNote,
+        _chooserName(host, l10n),
+      );
     }
-    return "This folder doesn't seem to contain audio Linthra recognizes. Check "
-        'that it has supported audio files (like MP3, M4A, FLAC, or OGG), or '
-        'select the folder again with ${_chooserName(host, l10n)}.';
+    return l10n.settingsFolderDoesnSeemContainAudioLinthra(
+      _chooserName(host, l10n),
+    );
   }
 
   static String _chooserName(HostPlatform host, AppLocalizations l10n) =>

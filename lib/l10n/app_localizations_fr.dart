@@ -5620,9 +5620,9 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count files or folders have names that aren’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open them. Renaming them makes the music show up.',
+          '$count files or folders have names that aren\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open them. Renaming them makes the music show up.',
       one:
-          '$count file or folder has a name that isn’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open it. Renaming it makes the music show up.',
+          '$count file or folder has a name that aren\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open it. Renaming it makes the music show up.',
     );
     return '$_temp0';
   }
@@ -5959,4 +5959,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coreNothing => 'nothing';
+
+  @override
+  String librarySomeFoldersCouldntRead(Object unavailable, Object scanned) {
+    return '$unavailable of $scanned folders couldn\'t be read. Their music stays in your library — reconnect the drive or select the folder again, then rescan.';
+  }
 }

@@ -8893,7 +8893,7 @@ abstract class AppLocalizations {
   /// [source] Unopenable-name explanation (plural)
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} file or folder has a name that isn’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open them. Renaming them makes the music show up.}}'**
+  /// **'{count, plural, =1{{count} file or folder has a name that aren\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open them. Renaming them makes the music show up.}}'**
   String sourceUnopenableNames(num count);
 
   /// [settings] Connections category label: music sources
@@ -9381,6 +9381,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'nothing'**
   String get coreNothing;
+
+  /// [library] Partial-scan warning: some folders unreadable
+  ///
+  /// In en, this message translates to:
+  /// **'{unavailable} of {scanned} folders couldn\'t be read. Their music stays in your library — reconnect the drive or select the folder again, then rescan.'**
+  String librarySomeFoldersCouldntRead(Object unavailable, Object scanned);
 }
 
 class _AppLocalizationsDelegate

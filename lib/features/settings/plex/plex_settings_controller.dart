@@ -969,7 +969,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       // survive a restart. The next tap builds on what was saved.
       if (identical(_requestedSelection, keys)) _requestedSelection = null;
       state = state.copyWith(
-        errorMessage: _l10n.settingsCouldnSaveLibrarySelection(_storageRemedy(error)),
+        errorMessage:
+            _l10n.settingsCouldnSaveLibrarySelection(_storageRemedy(error)),
         errorKind: null,
       );
       return;
@@ -1010,8 +1011,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     } catch (error) {
       // The token would stay in the keyring; report it rather than pretending.
       state = state.copyWith(
-        errorMessage: _l10n.settingsCouldnRemovePlexSessionDevice(
-            _storageRemedy(error)),
+        errorMessage:
+            _l10n.settingsCouldnRemovePlexSessionDevice(_storageRemedy(error)),
         errorKind: null,
       );
       return;

@@ -7406,7 +7406,7 @@
   "@sourceLastScanNoTracksFound": {
     "description": "[source] Scan result line"
   },
-  "sourceUnopenableNames": "{count, plural, =1{{count} file or folder has a name that isn’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren’t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can’t open them. Renaming them makes the music show up.}}",
+  "sourceUnopenableNames": "{count, plural, =1{{count} file or folder has a name that aren't valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can't open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren't valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can't open them. Renaming them makes the music show up.}}",
   "@sourceUnopenableNames": {
     "description": "[source] Unopenable-name explanation (plural)",
     "placeholders": {
@@ -7948,5 +7948,17 @@
   "coreNothing": "nothing",
   "@coreNothing": {
     "description": "[core] Empty-list word in reports"
+  },
+  "librarySomeFoldersCouldntRead": "{unavailable} of {scanned} folders couldn't be read. Their music stays in your library — reconnect the drive or select the folder again, then rescan.",
+  "@librarySomeFoldersCouldntRead": {
+    "description": "[library] Partial-scan warning: some folders unreadable",
+    "placeholders": {
+      "unavailable": {
+        "description": "count of unreadable folders"
+      },
+      "scanned": {
+        "description": "count of scanned folders"
+      }
+    }
   }
 }
