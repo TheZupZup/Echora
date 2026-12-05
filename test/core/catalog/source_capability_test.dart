@@ -1,7 +1,11 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/catalog/source_capability.dart';
 import 'package:linthra/core/models/playback_source.dart';
 import 'package:linthra/core/models/track.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 Track _track(
   String id,
@@ -23,14 +27,14 @@ void main() {
     test('a Navidrome/Subsonic candidate gets provider type subsonic', () {
       final cap = PlaybackSourceCapability.fromTrack(_track('s', 'subsonic:s'));
       expect(cap.providerType, SourceProviderType.subsonic);
-      expect(cap.providerType.displayName, 'Navidrome / Subsonic');
+      expect(cap.providerType.displayName(_l10n), 'Navidrome / Subsonic');
       expect(cap.isRemoteStream, isTrue);
     });
 
     test('a Plex candidate gets provider type plex and streams remotely', () {
       final cap = PlaybackSourceCapability.fromTrack(_track('p', 'plex:101'));
       expect(cap.providerType, SourceProviderType.plex);
-      expect(cap.providerType.displayName, 'Plex');
+      expect(cap.providerType.displayName(_l10n), 'Plex');
       expect(cap.sourceId, 'plex');
       expect(cap.isRemoteStream, isTrue);
       expect(cap.isLocalFile, isFalse);
