@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../models/cast_state.dart';
 
 /// The emergency security containment that keeps casting off in shipped builds.
@@ -46,14 +49,13 @@ abstract final class CastContainment {
   /// What the cast UI tells the user. Deliberately specific about what is off
   /// and what is unaffected, and deliberately free of any detail about the
   /// report — that stays in the private advisory until coordinated disclosure.
-  static const String userMessage =
-      'Casting is temporarily turned off in this version while a security fix '
-      'is finished. Everything else — local playback, downloads, and your '
-      'servers — works as usual, and your queue and settings are untouched.';
+  static String get userMessage => lookupAppLocalizations(
+        PlatformDispatcher.instance.locales.first,
+      ).castCastingTemporarilyTurnedOffVersionSecurity;
 
   /// The state the cast UI renders while contained: unavailable, with the
   /// explanation above.
-  static const CastState state = CastState(message: userMessage);
+  static final CastState state = CastState(message: userMessage);
 }
 
 /// Thrown by the fail-closed cast layers when something asks them to reach a

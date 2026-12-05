@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
 import '../../core/models/download_progress.dart';
 import '../../core/models/track.dart';
 import '../../core/native/api/downloads.dart' as rust;
@@ -17,6 +19,7 @@ import '../../core/services/offline_cache_manager.dart';
 import '../../core/services/offline_copy_origins.dart';
 import '../../core/services/remote_track_downloader.dart';
 import '../../core/services/track_prefetcher.dart';
+import '../../l10n/app_localizations.dart';
 
 /// The app's [DownloadRepository] *and* [OfflineCacheManager]: it owns the
 /// offline-cache *policy* in one place and delegates the moving parts to focused
@@ -677,7 +680,7 @@ class CacheDownloadRepository
     // the store a snapshot taken now and finishes asynchronously, so two
     // unserialized saves can land out of order and the older snapshot can
     // overwrite the newer one, losing a record. Requests arrive concurrently
-    // (several rows at once, or a "Download all"), so this has to be ordered
+    // (several rows at once, or a lookupAppLocalizations(PlatformDispatcher.instance.locales.first).downloadsDownload), so this has to be ordered
     // even though there are no bytes to fetch.
     await _commit(() async {
       final CachedTrack kept = CachedTrack(
@@ -693,7 +696,7 @@ class CacheDownloadRepository
         // wouldn't know it was kept: it isn't now either, and the request
         // says why, as a download's does (#786).
         if (identical(_downloads[key], kept)) _downloads.remove(key);
-        throw const CacheStorageException(_recordNotSavedMessage);
+        throw CacheStorageException(_recordNotSavedMessage);
       }
       // A Clear all (or a removal) that landed while the record was being
       // saved took it back out: there is nothing to call kept.
@@ -755,7 +758,7 @@ class CacheDownloadRepository
           // while it was being saved), and the request says why.
           if (_downloads.containsKey(key)) _downloads[key] = current;
           _set(key, DownloadStatus.notDownloaded);
-          throw const CacheStorageException(_recordNotSavedMessage);
+          throw CacheStorageException(_recordNotSavedMessage);
         }
         // A Clear all deleting this copy's file (or a removal) dropped the
         // record while it was being saved, so there is nothing left to call
@@ -837,7 +840,7 @@ class CacheDownloadRepository
         if (identical(_inFlight[key], operation)) {
           _set(key, DownloadStatus.notDownloaded);
         }
-        throw const CacheStorageException();
+        throw CacheStorageException();
       }
       try {
         // Commit serially so concurrent downloads can't jointly overshoot the
@@ -935,7 +938,9 @@ class CacheDownloadRepository
       // A body that ends cleanly short of the size the server announced was
       // cut off on the way, and is not the whole file.
       if (total != null && received < total) {
-        throw StateError('The download ended before all of it arrived.');
+        throw StateError(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+                .dataDownloadEndedBeforeArrived);
       }
       return _Downloaded(draft, data.fileExtension);
     } on Object {
@@ -1012,7 +1017,7 @@ class CacheDownloadRepository
     if (!plan.fits) {
       if (preloaded) return;
       _set(key, DownloadStatus.notDownloaded);
-      throw const CacheStorageException();
+      throw CacheStorageException();
     }
     bool evictedAStatus = false;
     bool evictedAny = false;
@@ -1064,7 +1069,7 @@ class CacheDownloadRepository
         }
         if (preloaded) return;
         _set(key, DownloadStatus.notDownloaded);
-        throw const CacheStorageException();
+        throw CacheStorageException();
       }
       victims = rest.evict;
     }
@@ -1148,7 +1153,7 @@ class CacheDownloadRepository
       if (identical(_inFlight[key], operation)) {
         _set(key, DownloadStatus.notDownloaded);
       }
-      throw const CacheStorageException(_recordNotSavedMessage);
+      throw CacheStorageException(_recordNotSavedMessage);
     }
     // A removal or a Clear all that landed while the record was being saved
     // took the copy, file and all, back out: there is nothing to call
@@ -1631,9 +1636,9 @@ class CacheDownloadRepository
   Future<void> _saveOrThrow() => _store.saveDownloads(_allCopies);
 
   /// What a user download whose record couldn't be saved tells the user.
-  static const String _recordNotSavedMessage =
-      "Couldn't save the download. Your device may be out of storage space. "
-      'Free up some space, then try again.';
+  static final String _recordNotSavedMessage =
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .dataCouldnSaveDownloadDeviceMayStorage;
 
   /// Moves a user download to [status] and remembers it as where that
   /// request stands, so a request that supersedes its cancellation can put

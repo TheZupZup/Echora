@@ -116,11 +116,11 @@ class FakeDownloadRepository implements DownloadRepository {
       final String key = CachedTrack.cacheKeyForTrack(track);
       if (_downloaded.contains(key)) return DownloadRequestOutcome.started;
       if (outOfSpaceAfter != null && requested.length > outOfSpaceAfter!) {
-        throw const CacheStorageException();
+        throw CacheStorageException();
       }
       if (tooLargeUris.contains(track.uri)) {
         _set(key, DownloadStatus.notDownloaded);
-        throw const CacheStorageException();
+        throw CacheStorageException();
       }
       if (inFlightElsewhereUris.contains(track.uri)) {
         _set(key, DownloadStatus.downloading);

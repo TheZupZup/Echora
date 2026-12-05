@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../../l10n/app_localizations.dart';
 import '../../models/cast_media.dart';
 import '../../models/track.dart';
 import '../../services/cast/cast_media_access.dart';
@@ -67,8 +70,9 @@ class SubsonicCastMediaResolver implements CastMediaResolver {
   Future<CastMedia> resolve(Track track) async {
     final SubsonicStreamSource? source = _source();
     if (source == null) {
-      throw const CastMediaException(
-        'Sign in to your Subsonic/Navidrome server before casting this track.',
+      throw CastMediaException(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .subsonicSignSubsonicNavidromeServerBeforeCasting,
         kind: CastMediaErrorKind.notSignedIn,
       );
     }

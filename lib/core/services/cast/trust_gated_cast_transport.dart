@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../models/cast_media.dart';
 import '../../models/cast_playback_status.dart';
 import '../../models/cast_state.dart';
@@ -307,33 +310,27 @@ class TrustGatedCastTransport implements CastTransport {
   /// The only wording a refusal ever reaches the user with. Owned here, chosen
   /// by [CastTrustFailureKind] alone, so nothing an implementation writes into
   /// an exception can travel to the cast sheet.
+  static String get _incompleteMessage => lookupAppLocalizations(
+        PlatformDispatcher.instance.locales.first,
+      ).castLinthraCouldnFinishCheckingDeviceDidn;
+
   static String _messageFor(CastTrustFailureKind kind) {
+    final AppLocalizations l10n = lookupAppLocalizations(
+      PlatformDispatcher.instance.locales.first,
+    );
     switch (kind) {
       case CastTrustFailureKind.unsupported:
-        return "Linthra can't verify this device yet, so it won't send your "
-            'music to it.';
+        return l10n.castLinthraVerifyDeviceYetWonSend;
       case CastTrustFailureKind.rejected:
-        return _rejectedMessage;
+        return l10n.castLinthraCouldnVerifyDeviceDidnSend;
       case CastTrustFailureKind.identityMismatch:
-        return "Linthra couldn't confirm that this is the device you picked, "
-            'so it stopped.';
+        return l10n.castLinthraCouldnConfirmDevicePickedStopped;
       case CastTrustFailureKind.changedReceiver:
-        return _changedReceiverMessage;
+        return l10n.castIsnDeviceLinthraCastBeforeStopped;
       case CastTrustFailureKind.incomplete:
-        return _incompleteMessage;
+        return l10n.castLinthraCouldnFinishCheckingDeviceDidn;
     }
   }
-
-  static const String _incompleteMessage =
-      "Linthra couldn't finish checking that device, so it didn't send "
-      'anything to it.';
-
-  static const String _changedReceiverMessage =
-      "This isn't the same device Linthra cast to before, so it stopped. If you "
-      'replaced it, forget it in the cast list and try again.';
-
-  static const String _rejectedMessage =
-      "Linthra couldn't verify that device, so it didn't send anything to it.";
 
   Future<void> _close(CastSessionHandle session) =>
       // Bounded and swallowed: the refusal above is what the caller needs, and
@@ -440,9 +437,9 @@ class _TrustedCastSession implements CastSessionHandle {
   /// see the session end.
   void _requireTrust() {
     if (_trusted) return;
-    throw const CastReceiverTrustException(
-      "Linthra stopped casting to that device because it couldn't keep "
-      'verifying it.',
+    throw CastReceiverTrustException(
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .castLinthraStoppedCastingDeviceBecauseCouldn,
       kind: CastTrustFailureKind.incomplete,
     );
   }

@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../models/cast_media.dart';
 import '../../models/cast_playback_status.dart';
 import '../../models/cast_state.dart';
@@ -63,12 +66,13 @@ class DefaultCastService implements CastService {
         _connectTimeout = connectTimeout,
         _relayKeepAliveInterval = relayKeepAlive;
 
-  static const String localFileLimitation =
-      'This track is a local file. Casting plays streamed (Jellyfin/Subsonic) '
-      "tracks only — a receiver can't reach files on this device.";
+  static String get localFileLimitation =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .castTrackLocalFileCastingPlaysStreamed;
 
-  static const String volumeCommandFailed =
-      "Couldn't change the cast volume. Playback is unaffected.";
+  static String get volumeCommandFailed =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .castCouldnChangeCastVolumePlaybackUnaffected;
 
   /// How far one volume nudge moves the device level (10%).
   static const double _volumeStep = 0.1;
@@ -194,10 +198,11 @@ class DefaultCastService implements CastService {
     } catch (_) {
       _discovering = false;
       if (_state.isConnecting || _state.isConnected) return;
-      _emit(const CastState(
+      _emit(CastState(
         availability: CastAvailability.error,
-        message: "Couldn't search for cast devices. Check your Wi-Fi and try "
-            'again.',
+        message:
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+                .castCouldnSearchCastDevicesCheckWi,
       ));
     }
   }
@@ -266,7 +271,9 @@ class DefaultCastService implements CastService {
       _emit(CastState(
         availability: CastAvailability.error,
         devices: _state.devices,
-        message: "Couldn't connect to ${device.name}.",
+        message:
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+                .castCouldnConnect(device.name),
       ));
       return;
     }
@@ -286,7 +293,9 @@ class DefaultCastService implements CastService {
       _emit(CastState(
         availability: CastAvailability.error,
         devices: _state.devices,
-        message: "Couldn't connect to ${device.name}.",
+        message:
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+                .castCouldnConnect(device.name),
       ));
       return;
     }
@@ -368,7 +377,10 @@ class DefaultCastService implements CastService {
     } catch (_) {
       _castingTrackUri = null;
       _emitPlayback(CastPlaybackStatus.idle);
-      _emit(_connected(device, message: "Couldn't cast this track."));
+      _emit(_connected(device,
+          message:
+              lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+                  .castCouldnCastTrack));
       return;
     }
 
@@ -417,7 +429,9 @@ class DefaultCastService implements CastService {
       _castingTrackUri = null;
       _emitPlayback(CastPlaybackStatus.idle);
       _emit(_connected(device,
-          message: "Couldn't start playback on ${device.name}."));
+          message:
+              lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+                  .castCouldnStartPlayback(device.name)));
       return;
     }
     // The previous item's token is left alone here on purpose: the LOAD was

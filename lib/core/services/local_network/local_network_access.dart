@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../l10n/app_localizations.dart';
 import 'local_network_address.dart';
 import 'local_network_permission.dart';
 
@@ -220,9 +222,8 @@ class LocalNetworkAccess {
           'a server on your network. Turn it on in Android settings: Apps > '
           'Linthra > Permissions > Nearby devices.';
     }
-    return 'Linthra needs local network access to reach a server on your '
-        'network. Allow it when Android asks, or under Settings > '
-        'Connections > Local network access.';
+    return lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+        .coreLinthraNeedsLocalNetworkAccessReach;
   }
 }
 

@@ -6,6 +6,7 @@ import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../l10n/app_localizations.dart';
 import '../lifecycle/system_sleep_watcher.dart';
 import '../models/playback_failure.dart';
 import '../models/playback_queue.dart';
@@ -67,7 +68,9 @@ class _EngineLostSource implements Exception {
   const _EngineLostSource();
 
   @override
-  String toString() => 'Source error: the engine stopped on its own';
+  String toString() =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreSourceErrorEngineStopped;
 }
 
 /// What the on-device engine should do in response to an audio-focus change.
@@ -1368,10 +1371,9 @@ class JustAudioPlaybackController implements LocalPlaybackController {
 
   /// Said of an on-device document that couldn't be read when nothing says
   /// why: gone and damaged look the same from here. Fixed text, as above.
-  static const String _unreadableDocumentMessage =
-      "Linthra couldn't read this file. It may have been moved or deleted, the "
-      "drive it lives on may not be connected, or the file may be damaged. If "
-      'it moved, rescan your music folders.';
+  static final String _unreadableDocumentMessage =
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreLinthraCouldnReadFileMayBeen;
 
   /// Classifies a mid-playback engine [error] for the source that is loaded.
   ///
@@ -1396,7 +1398,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
       return classified;
     }
     return switch (_localReadFailure()) {
-      _LocalReadFailure.missing => const StreamInterruption(
+      _LocalReadFailure.missing => StreamInterruption(
           StreamInterruptionKind.localFileUnavailable,
           LocalPlayableUriResolver.missingFileMessage,
           retryable: false,
@@ -1406,7 +1408,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
           _unreadableFileMessage,
           retryable: false,
         ),
-      _LocalReadFailure.unknown => const StreamInterruption(
+      _LocalReadFailure.unknown => StreamInterruption(
           StreamInterruptionKind.localFileUnavailable,
           _unreadableDocumentMessage,
           retryable: false,
@@ -2795,7 +2797,8 @@ class JustAudioPlaybackController implements LocalPlaybackController {
         failures.every((PlaybackResolutionException failure) =>
             failure.kind == failures.first.kind);
     throw PlaybackResolutionException(
-      "Couldn't play this track from any available source.",
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreCouldnPlayTrackAvailableSource,
       kind: sameKind
           ? failures.first.kind
           : PlaybackResolutionErrorKind.streamUnavailable,
@@ -3040,7 +3043,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
             _unreadableFileMessage,
             kind: PlaybackResolutionErrorKind.localFileMissing,
           ),
-        _LocalReadFailure.unknown => const PlaybackResolutionException(
+        _LocalReadFailure.unknown => PlaybackResolutionException(
             _unreadableDocumentMessage,
             kind: PlaybackResolutionErrorKind.localFileMissing,
           ),

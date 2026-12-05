@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../models/playback_source.dart';
 import '../../models/track.dart';
 import '../../services/playable_uri_resolver.dart';
@@ -32,8 +35,9 @@ class SubsonicPlayableUriResolver implements PlayableUriResolver {
   Future<ResolvedPlayable> resolve(Track track) async {
     final SubsonicStreamSource? source = _source();
     if (source == null) {
-      throw const PlaybackResolutionException(
-        'Sign in to your Subsonic/Navidrome server before streaming this track.',
+      throw PlaybackResolutionException(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .subsonicSignSubsonicNavidromeServerBeforeStreaming,
         kind: PlaybackResolutionErrorKind.notSignedIn,
       );
     }
@@ -49,8 +53,9 @@ class SubsonicPlayableUriResolver implements PlayableUriResolver {
     }
 
     if (uri == null) {
-      throw const PlaybackResolutionException(
-        "Couldn't stream this track.",
+      throw PlaybackResolutionException(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .coreCouldnStreamTrack,
         kind: PlaybackResolutionErrorKind.streamUnavailable,
       );
     }
@@ -63,43 +68,48 @@ class SubsonicPlayableUriResolver implements PlayableUriResolver {
   PlaybackResolutionException _mapFailure(SubsonicException error) {
     switch (error.kind) {
       case SubsonicErrorKind.unauthorized:
-        return const PlaybackResolutionException(
-          'Your Subsonic session was rejected. Sign in again.',
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .subsonicSubsonicSessionRejectedSign,
           kind: PlaybackResolutionErrorKind.sessionExpired,
         );
       case SubsonicErrorKind.notSubsonic:
-        return const PlaybackResolutionException(
-          'Your server returned a web page instead of audio. Check your '
-          'reverse proxy / Cloudflare access.',
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .subsonicServerReturnedWebPageInsteadAudio,
           kind: PlaybackResolutionErrorKind.serverReturnedWebPage,
         );
       case SubsonicErrorKind.streamUnavailable:
-        return const PlaybackResolutionException(
-          "This track isn't available from your server right now.",
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .subsonicTrackIsnAvailableServerRightNow2,
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         );
       case SubsonicErrorKind.unsupportedResponse:
-        return const PlaybackResolutionException(
-          'Your music server returned a response Linthra could not use. '
-          'It may be running an unsupported version.',
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .subsonicMusicServerReturnedResponseLinthraCould2,
           kind: PlaybackResolutionErrorKind.invalidStream,
         );
       case SubsonicErrorKind.notReachable:
       case SubsonicErrorKind.serverError:
-        return const PlaybackResolutionException(
-          "Couldn't reach your music server.",
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .subsonicCouldnReachMusicServer,
           kind: PlaybackResolutionErrorKind.serverUnreachable,
         );
       case SubsonicErrorKind.cleartextBlocked:
       case SubsonicErrorKind.insecureConnection:
-        return const PlaybackResolutionException(
-          "Couldn't make a secure connection to your music server.",
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .subsonicCouldnMakeSecureConnectionMusicServer,
           kind: PlaybackResolutionErrorKind.serverUnreachable,
         );
       case SubsonicErrorKind.invalidUrl:
       case SubsonicErrorKind.unexpected:
-        return const PlaybackResolutionException(
-          "Couldn't stream this track.",
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .coreCouldnStreamTrack,
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         );
     }

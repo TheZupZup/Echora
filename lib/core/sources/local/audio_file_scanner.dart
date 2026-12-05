@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import 'directory_readability.dart';
 import 'folder_location.dart';
 import 'folder_scan_exception.dart';
@@ -50,9 +53,8 @@ FolderScanException interruptedScanException(
   LocalRootFault fault,
 ) =>
     FolderScanException(
-      "Linthra couldn't finish reading the selected folder. The drive may "
-      'have been disconnected while it was being scanned. Reconnect it, or '
-      'try selecting the folder again.',
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .localLinthraCouldnFinishReadingSelectedFolder,
       folder: folder,
       code: fault.code,
     );
@@ -66,28 +68,21 @@ FolderScanException interruptedScanException(
 /// folder travels separately in [FolderScanException.folder], which the UI does
 /// not render.
 FolderScanException rootFaultException(String folder, LocalRootFault fault) {
+  final AppLocalizations l10n = lookupAppLocalizations(
+    PlatformDispatcher.instance.locales.first,
+  );
   final String message;
   switch (fault) {
     case LocalRootFault.missing:
-      message = "Linthra couldn't find the selected folder. It may have been "
-          'moved or removed, the drive may not be connected, or access to it '
-          'was revoked. Try selecting the folder again.';
+      message = l10n.localLinthraCouldnFindSelectedFolderMay;
     case LocalRootFault.permissionDenied:
-      message = "Linthra isn't allowed to read the selected folder. Its "
-          'permissions may have changed, or access to it was revoked. Check '
-          'the folder permissions, or select the folder again.';
+      message = l10n.localLinthraIsnAllowedReadSelectedFolder;
     case LocalRootFault.unavailable:
-      message = "Linthra couldn't reach the storage this folder is on. The "
-          'drive or network share may be disconnected. Reconnect it and try '
-          'again.';
+      message = l10n.localLinthraCouldnReachStorageFolderDrive;
     case LocalRootFault.unknown:
-      message = "Linthra couldn't read the selected folder. Access to it may "
-          'have been revoked, or the storage was removed. Try selecting the '
-          'folder again.';
+      message = l10n.localLinthraCouldnReadSelectedFolderAccess;
     case LocalRootFault.empty:
-      message = 'The selected folder is empty, though your library has music '
-          "from it. If it's a drive or network share, it may not be mounted. "
-          'Its music was kept.';
+      message = l10n.localSelectedFolderEmptyThoughLibraryMusic;
   }
   return FolderScanException(message, folder: folder, code: fault.code);
 }
@@ -133,20 +128,16 @@ class ContentUriAudioFileScanner implements AudioFileScanner {
     final String? path = _resolver.resolveToPath(folder);
     if (path == null) {
       throw FolderScanException(
-        "This folder can't be scanned yet. It was shared through Android's "
-        'Storage Access Framework, which Linthra cannot walk directly on this '
-        'device. Try selecting a folder on your phone or SD card storage.',
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .localFolderScannedYetSharedThroughAndroid,
         folder: folder,
       );
     }
     final LocalRootFault? fault = await _readability.inspect(path);
     if (fault != null) {
       throw FolderScanException(
-        'Linthra resolved this folder to "$path", but Android is not letting '
-        'it read that location. Picking a folder through the system chooser '
-        'does not by itself grant read access on Android 11+, where shared '
-        'storage is sandboxed. Choose a folder the app can already read, or '
-        'wait for the upcoming Storage Access Framework support.',
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .localLinthraResolvedFolderAndroidLettingRead(path),
         folder: folder,
         code: fault.code,
       );
@@ -200,7 +191,8 @@ class PlatformAudioFileScanner implements AudioFileScanner {
         );
       case FolderLocationKind.androidMediaStore:
         throw FolderScanException(
-          'Android MediaStore must be scanned through the media library bridge.',
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .localAndroidMediastoreMustScannedThroughMedia,
           folder: folder,
           code: 'media_store_wrong_scanner',
         );

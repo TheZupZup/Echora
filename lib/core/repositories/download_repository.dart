@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../l10n/app_localizations.dart';
 import '../models/download_progress.dart';
 import '../models/track.dart';
@@ -46,11 +48,10 @@ extension DownloadRequestOutcomeMessage on DownloadRequestOutcome {
 /// The [message] is friendly and secret-free by design — it never carries a
 /// URL, token, or file path — so the UI can show it verbatim.
 class CacheStorageException implements Exception {
-  const CacheStorageException([
-    this.message =
-        'Not enough cache space. Free up space or raise the cache limit '
-            'in Settings, then try again.',
-  ]);
+  CacheStorageException([String? message])
+      : message = message ??
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+                .coreEnoughCacheSpaceFreeSpaceRaise;
 
   final String message;
 

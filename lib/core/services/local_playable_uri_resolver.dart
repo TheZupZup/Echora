@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
+import '../../l10n/app_localizations.dart';
 import '../models/playback_source.dart';
 import '../models/track.dart';
 import '../sources/local/cue_track_uri.dart';
@@ -65,14 +68,12 @@ class LocalPlayableUriResolver implements PlayableUriResolver {
 
   /// What a listener is told when an on-device file can't be found or read.
   /// Fixed text: never a path, a document URI or an engine error.
-  static const String missingFileMessage =
-      "This file isn't where Linthra last saw it. It may have been moved or "
-      'deleted, or the drive it lives on may not be connected. Rescan your '
-      'music folders to update the library.';
+  static String missingFileMessage =
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreFileIsnWhereLinthraLastSaw;
 
   /// The failure for an on-device file that isn't there any more.
-  static const PlaybackResolutionException missingFile =
-      PlaybackResolutionException(
+  static PlaybackResolutionException missingFile = PlaybackResolutionException(
     missingFileMessage,
     kind: PlaybackResolutionErrorKind.localFileMissing,
   );

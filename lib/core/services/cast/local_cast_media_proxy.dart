@@ -243,7 +243,7 @@ class LocalCastMediaProxy implements CastMediaRelay {
     } catch (_) {
       // Which step failed, and why, is not the user's problem and may carry an
       // address: the message stays generic.
-      throw const CastMediaRelayException(
+      throw CastMediaRelayException(
         CastMediaRelayException.unavailableMessage,
       );
     }
@@ -264,7 +264,7 @@ class LocalCastMediaProxy implements CastMediaRelay {
   CastMedia publish(CastMedia media) {
     final Uri? base = _base;
     if (_server == null || base == null) {
-      throw const CastMediaRelayException(
+      throw CastMediaRelayException(
         CastMediaRelayException.unavailableMessage,
       );
     }
@@ -628,7 +628,7 @@ class LocalCastMediaProxy implements CastMediaRelay {
       ],
     );
     if (address == null) {
-      throw const CastMediaRelayException(
+      throw CastMediaRelayException(
         CastMediaRelayException.unavailableMessage,
       );
     }

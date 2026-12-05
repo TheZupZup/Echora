@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../models/playback_source.dart';
 import '../../models/track.dart';
 import '../../services/playable_uri_resolver.dart';
@@ -32,8 +35,9 @@ class JellyfinPlayableUriResolver implements PlayableUriResolver {
   Future<ResolvedPlayable> resolve(Track track) async {
     final JellyfinStreamSource? source = _source();
     if (source == null) {
-      throw const PlaybackResolutionException(
-        'Sign in to Jellyfin before streaming this track.',
+      throw PlaybackResolutionException(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .jellyfinSignJellyfinBeforeStreamingTrack,
         kind: PlaybackResolutionErrorKind.notSignedIn,
       );
     }

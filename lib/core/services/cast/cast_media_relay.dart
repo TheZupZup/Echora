@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../models/cast_media.dart';
 
 /// Why a [CastMediaRelay] could not do its job. The [message] is shown to the
@@ -8,9 +11,9 @@ class CastMediaRelayException implements Exception {
 
   /// The message the cast sheet shows when the relay cannot start. Says what
   /// happened and that nothing was sent, without any network detail.
-  static const String unavailableMessage =
-      "Couldn't start casting on this network, so casting is off for this "
-      'session. Nothing was sent to the cast device.';
+  static String get unavailableMessage =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .castCouldnStartCastingNetworkCastingOff;
 
   final String message;
 

@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../../l10n/app_localizations.dart';
 import '../../models/cast_media.dart';
 import '../../models/track.dart';
 import '../../services/cast/cast_media_access.dart';
@@ -75,8 +78,9 @@ class JellyfinCastMediaResolver implements CastMediaResolver {
   Future<CastMedia> resolve(Track track) async {
     final JellyfinStreamSource? source = _source();
     if (source == null) {
-      throw const CastMediaException(
-        'Sign in to Jellyfin before casting this track.',
+      throw CastMediaException(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .jellyfinSignJellyfinBeforeCastingTrack,
         kind: CastMediaErrorKind.notSignedIn,
       );
     }
@@ -89,8 +93,9 @@ class JellyfinCastMediaResolver implements CastMediaResolver {
       throw _mapFailure(error);
     }
     if (uri == null) {
-      throw const CastMediaException(
-        "Couldn't cast this track.",
+      throw CastMediaException(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .castCouldnCastTrack,
         kind: CastMediaErrorKind.unavailable,
       );
     }
@@ -121,8 +126,9 @@ class JellyfinCastMediaResolver implements CastMediaResolver {
   CastMediaException _mapFailure(JellyfinException error) {
     switch (error.kind) {
       case JellyfinErrorKind.unauthorized:
-        return const CastMediaException(
-          'Your Jellyfin session expired. Sign in again to cast.',
+        return CastMediaException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .jellyfinJellyfinSessionExpiredSignCast,
           kind: CastMediaErrorKind.notSignedIn,
         );
       case JellyfinErrorKind.webPage:
@@ -134,8 +140,9 @@ class JellyfinCastMediaResolver implements CastMediaResolver {
       case JellyfinErrorKind.serverError:
       case JellyfinErrorKind.invalidUrl:
       case JellyfinErrorKind.unexpected:
-        return const CastMediaException(
-          "Couldn't cast this track from your Jellyfin server.",
+        return CastMediaException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .jellyfinCouldnCastTrackJellyfinServer,
           kind: CastMediaErrorKind.unavailable,
         );
     }

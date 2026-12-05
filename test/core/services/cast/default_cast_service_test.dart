@@ -229,8 +229,7 @@ class _FakeRelay implements CastMediaRelay {
   CastMedia publish(CastMedia media) {
     if (publishError != null) throw publishError!;
     if (!running) {
-      throw const CastMediaRelayException(
-          CastMediaRelayException.unavailableMessage);
+      throw CastMediaRelayException(CastMediaRelayException.unavailableMessage);
     }
     published.add(media);
     return CastMedia(

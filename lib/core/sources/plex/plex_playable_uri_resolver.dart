@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../models/playback_source.dart';
 import '../../models/track.dart';
 import '../../services/playable_uri_resolver.dart';
@@ -34,8 +37,9 @@ class PlexPlayableUriResolver implements PlayableUriResolver {
   Future<ResolvedPlayable> resolve(Track track) async {
     final PlexStreamSource? source = _source();
     if (source == null) {
-      throw const PlaybackResolutionException(
-        'Connect to your Plex server in Settings before streaming this track.',
+      throw PlaybackResolutionException(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .plexConnectPlexServerSettingsBeforeStreaming,
         kind: PlaybackResolutionErrorKind.notSignedIn,
       );
     }
