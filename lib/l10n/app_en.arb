@@ -7900,5 +7900,53 @@
   "settingsLanguageSystem": "System",
   "@settingsLanguageSystem": {
     "description": "[shared] Theme-mode / language option label: follows the system"
+  },
+  "coreUnknown": "unknown",
+  "@coreUnknown": {
+    "description": "[core] Unknown-value word in reports"
+  },
+  "diagnosticsPlatform": "Platform: {platform}",
+  "@diagnosticsPlatform": {
+    "description": "[diagnostics] Failure-report label",
+    "placeholders": {
+      "platform": {
+        "description": "platform"
+      }
+    }
+  },
+  "diagnosticsFailureKind": "Failure: {kind}",
+  "@diagnosticsFailureKind": {
+    "description": "[diagnostics] Failure-report label",
+    "placeholders": {
+      "kind": {
+        "description": "kind"
+      }
+    }
+  },
+  "diagnosticsCause": "Cause: {cause}",
+  "@diagnosticsCause": {
+    "description": "[diagnostics] Failure-report label",
+    "placeholders": {
+      "cause": {
+        "description": "cause"
+      }
+    }
+  },
+  "diagnosticsTrackHash": "Track: {trackId}",
+  "@diagnosticsTrackHash": {
+    "description": "[diagnostics] Failure-report label",
+    "placeholders": {
+      "trackId": {
+        "description": "trackId"
+      }
+    }
+  },
+  "diagnosticsReconnectDrivePutFileBack": "Reconnect the drive or put the file back, then try again. If the file moved, a rescan of its folder finds it.",
+  "@diagnosticsReconnectDrivePutFileBack": {
+    "description": "[diagnostics] Playback failure advice: missing file"
+  },
+  "coreNothing": "nothing",
+  "@coreNothing": {
+    "description": "[core] Empty-list word in reports"
   }
 }

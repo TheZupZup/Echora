@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../l10n/app_localizations.dart';
 import '../models/playback_failure.dart';
 import '../services/playback_source_label.dart';
 import '../sources/source_availability.dart';
@@ -48,145 +49,137 @@ class PlaybackFailureDetails {
   }
 
   /// "your Jellyfin server", or "the server" when the source isn't known.
-  String get _server {
+  String _server(AppLocalizations l10n) {
     final String? name = sourceName;
     return name == null || sourceId == 'local'
-        ? 'the server'
-        : 'your $name server';
+        ? l10n.diagnosticsServer
+        : l10n.diagnosticsServer2(name);
   }
 
   /// A short name for the problem.
-  String get title => switch (failure.kind) {
+  String title(AppLocalizations l10n) => switch (failure.kind) {
         PlaybackFailureKind.temporarySource => switch (failure.cause) {
-            PlaybackFailureCause.serverUnreachable => 'Server unreachable',
-            PlaybackFailureCause.connectionDropped => 'Connection dropped',
+            PlaybackFailureCause.serverUnreachable =>
+              l10n.diagnosticsServerUnreachable,
+            PlaybackFailureCause.connectionDropped =>
+              l10n.diagnosticsConnectionDropped,
             PlaybackFailureCause.serverReturnedWebPage =>
-              'Server sent a web page',
+              l10n.diagnosticsServerSentWebPage,
             PlaybackFailureCause.invalidStream ||
             PlaybackFailureCause.streamUnavailable =>
-              'Stream not available',
-            _ => 'Server or connection problem',
+              l10n.diagnosticsStreamAvailable,
+            _ => l10n.diagnosticsServerConnectionProblem,
           },
-        PlaybackFailureKind.localFileUnavailable => 'Local file unavailable',
-        PlaybackFailureKind.sourceSignInRequired => 'Sign-in required',
+        PlaybackFailureKind.localFileUnavailable =>
+          l10n.diagnosticsLocalFileUnavailable,
+        PlaybackFailureKind.sourceSignInRequired =>
+          l10n.diagnosticsSignRequired,
         PlaybackFailureKind.unplayableMedia =>
           failure.cause == PlaybackFailureCause.audioNotDecoded
-              ? "Audio couldn't be decoded"
-              : "This track can't be played",
+              ? l10n.diagnosticsAudioCouldnDecoded
+              : l10n.diagnosticsTrackPlayed,
         PlaybackFailureKind.playbackEngineUnavailable =>
-          'Audio engine unavailable',
+          l10n.diagnosticsAudioEngineUnavailable,
       };
 
   /// What Linthra knows about what happened, beyond the panel's own message.
-  String get explanation => switch (failure.kind) {
+  String explanation(AppLocalizations l10n) => switch (failure.kind) {
         PlaybackFailureKind.temporarySource => switch (failure.cause) {
             PlaybackFailureCause.serverUnreachable =>
-              "Linthra couldn't reach $_server.",
+              l10n.diagnosticsLinthraCouldnReach(_server(l10n)),
             PlaybackFailureCause.connectionDropped =>
-              'The connection to $_server dropped while this track was '
-                  'playing.',
+              l10n.diagnosticsConnectionDroppedTrackPlaying(_server(l10n)),
             PlaybackFailureCause.serverReturnedWebPage =>
-              '${_capitalized(_server)} answered with a web page instead of '
-                  'the audio.',
+              l10n.diagnosticsServerAnsweredWebPageInsteadOfAudio(
+                _capitalized(_server(l10n)),
+              ),
             PlaybackFailureCause.invalidStream =>
-              "${_capitalized(_server)} answered, but not with audio Linthra "
-                  'could play.',
+              l10n.diagnosticsServerAnsweredNotAudioCouldPlay(
+                _capitalized(_server(l10n)),
+              ),
             PlaybackFailureCause.streamUnavailable =>
-              "${_capitalized(_server)} didn't have a stream for this track "
-                  'when Linthra asked.',
+              l10n.diagnosticsServerNoStreamForTrack(
+                _capitalized(_server(l10n)),
+              ),
             PlaybackFailureCause.unrecognized =>
-              "Playback stopped, and Linthra couldn't tell why.",
-            _ => "Linthra couldn't get this track from $_server.",
+              l10n.diagnosticsPlaybackStoppedLinthraCouldnTellWhy,
+            _ => l10n.diagnosticsLinthraCouldnGetTrack(_server(l10n)),
           },
         PlaybackFailureKind.localFileUnavailable =>
-          "The file isn't where your library has it, or can't be read there. "
-              'It may have been moved or deleted, or its drive may be '
-              'disconnected.',
+          l10n.diagnosticsFileIsnWhereLibraryReadMay,
         PlaybackFailureKind.sourceSignInRequired => switch (failure.cause) {
             PlaybackFailureCause.notSignedIn =>
-              "No account is signed in for $_server.",
-            _ => '${_capitalized(_server)} turned the current sign-in down.',
+              l10n.diagnosticsAccountSigned(_server(l10n)),
+            _ => l10n.diagnosticsServerTurnedSignInDown(
+                _capitalized(_server(l10n)),
+              ),
           },
         PlaybackFailureKind.unplayableMedia =>
-          "The audio engine couldn't play this track's audio. That can be a "
-              "format this device can't decode or a damaged file, and Linthra "
-              "can't tell which.",
+          l10n.diagnosticsAudioEngineCouldnPlayTrackAudio,
         PlaybackFailureKind.playbackEngineUnavailable =>
-          "The audio engine on this machine isn't working, so no track can "
-              'play until it is.',
+          l10n.diagnosticsAudioEngineMachineIsnWorkingTrack,
       };
 
   /// What the last check of the track's source found, when Linthra has one.
   /// Null when there's nothing known to say.
-  String? get sourceState {
+  String? sourceState(AppLocalizations l10n) {
     final String? name = sourceName;
     final SourceAvailability? state = availability;
     if (name == null || state == null) return null;
     return switch (state) {
       SourceAvailability.available =>
-        'Your $name account is set up, and the server answered the last check.',
+        l10n.diagnosticsAccountSetServerAnsweredLastCheck(name),
       SourceAvailability.unreachable =>
-        "Your $name account is still set up. The last check couldn't reach "
-            'the server.',
+        l10n.diagnosticsAccountStillSetLastCheckCouldn(name),
       SourceAvailability.authenticationError =>
-        'Your $name account is still set up, but the server turned its '
-            'sign-in down on the last check.',
-      SourceAvailability.notConfigured => 'No $name account is set up.',
+        l10n.diagnosticsAccountStillSetServerTurnedSign(name),
+      SourceAvailability.notConfigured => l10n.diagnosticsAccountSet(name),
       SourceAvailability.checking => null,
     };
   }
 
   /// What Linthra already did about it, when that shows in the failure.
   /// Null when there's nothing to say.
-  String? get attempted {
+  String? attempted(AppLocalizations l10n) {
     final PlaybackFailureKind kind = failure.kind;
     if (!kind.isWorthRetrying || kind.isEngineFailure || failure.canRetry) {
       return null;
     }
-    return 'Linthra already tried this track again as many times as it will, '
-        "so Retry isn't offered any more.";
+    return l10n.diagnosticsLinthraTriedTrackManyTimesRetry;
   }
 
   /// What the listener can do next.
-  String get nextStep => switch (failure.kind) {
+  String nextStep(AppLocalizations l10n) => switch (failure.kind) {
         PlaybackFailureKind.temporarySource => switch (failure.cause) {
             PlaybackFailureCause.serverReturnedWebPage =>
-              'A sign-in page or a proxy in front of the server answers like '
-                  'this. Check the server address in Settings.',
+              l10n.diagnosticsSignPageProxyFrontServerAnswers,
             PlaybackFailureCause.invalidStream ||
             PlaybackFailureCause.streamUnavailable =>
-              'Try again in a moment, or play another copy of the song if one '
-                  'is offered.',
-            _ => "Check this device's connection to the server, then try "
-                'again.',
+              l10n.diagnosticsTryMomentPlayAnotherCopySong,
+            _ => l10n.diagnosticsCheckDeviceConnectionServerTry,
           },
         PlaybackFailureKind.localFileUnavailable =>
-          'Reconnect the drive or put the file back, then try again. If the '
-              'file moved, a rescan of its folder finds it.',
+          l10n.diagnosticsReconnectDrivePutFileBack,
         PlaybackFailureKind.sourceSignInRequired => switch (failure.cause) {
-            PlaybackFailureCause.notSignedIn =>
-              'Sign in to ${sourceName ?? 'the server'} in Settings.',
-            _ => 'Sign in to ${sourceName ?? 'the server'} again in Settings '
-                'to continue.',
+            PlaybackFailureCause.notSignedIn => l10n
+                .diagnosticsSignSettings(sourceName ?? l10n.diagnosticsServer),
+            _ => l10n.diagnosticsSignSettingsContinue(
+                sourceName ?? l10n.diagnosticsServer,
+              ),
           },
         PlaybackFailureKind.unplayableMedia =>
-          'Play another copy of the song if one is offered, or skip it.',
+          l10n.diagnosticsPlayAnotherCopySongOfferedSkip,
         PlaybackFailureKind.playbackEngineUnavailable => switch (
               runtimeProblem) {
             LinuxPlaybackRuntimeProblem.libraryMissing =>
-              'Install libmpv from your distribution, then try again.',
+              l10n.diagnosticsInstallLibmpvDistributionTry,
             LinuxPlaybackRuntimeProblem.libraryUnloadable =>
-              "libmpv is there but couldn't be loaded. Reinstall it from your "
-                  'distribution, then try again.',
+              l10n.diagnosticsLibmpvCouldnLoadedReinstallDistributionTry,
             LinuxPlaybackRuntimeProblem.libraryIncompatible =>
-              "The libmpv on this machine doesn't match this build of "
-                  "Linthra. Install your distribution's own libmpv, then try "
-                  'again.',
+              l10n.diagnosticsLibmpvMachineDoesnMatchBuildLinthra,
             LinuxPlaybackRuntimeProblem.backendInitializationFailed =>
-              "libmpv loaded, but the audio backend didn't start. The "
-                  'diagnostics below help with a bug report.',
-            null => 'The audio runtime on this machine (libmpv) needs '
-                'attention. Fix it, then try again.',
+              l10n.diagnosticsLibmpvLoadedAudioBackendDidnStart,
+            null => l10n.diagnosticsAudioRuntimeMachineLibmpvNeedsAttention,
           },
       };
 
@@ -244,7 +237,7 @@ class PlaybackFailureReportData {
 /// The compact block "Copy diagnostics" puts on the clipboard, for pasting
 /// into an issue.
 abstract final class PlaybackFailureReport {
-  static String render(PlaybackFailureReportData data) {
+  static String render(AppLocalizations l10n, PlaybackFailureReportData data) {
     final PlaybackFailure failure = data.details.failure;
     final List<String> offered = <String>[
       for (final PlaybackRecoveryAction action in failure.actions)
@@ -257,26 +250,35 @@ abstract final class PlaybackFailureReport {
     final String? source = data.details.sourceName;
     final LinuxPlaybackRuntimeProblem? runtime = data.details.runtimeProblem;
     return <String>[
-      'Linthra playback failure',
-      'App version: ${data.appVersion}',
-      if (_has(data.platform)) 'Platform: ${data.platform}',
-      if (_has(data.androidVersion)) 'Android: ${data.androidVersion}',
-      if (data.androidSdkInt != null) 'Android SDK: ${data.androidSdkInt}',
-      'Failure: ${failure.kind.name}',
-      'Cause: ${failure.cause?.name ?? 'unknown'}',
-      if (source != null) 'Source: $source',
+      l10n.diagnosticsLinthraPlaybackFailure,
+      l10n.jellyfinAppVersion(data.appVersion),
+      if (_has(data.platform)) l10n.diagnosticsPlatform(data.platform!),
+      if (_has(data.androidVersion))
+        l10n.diagnosticsAndroidVersion(data.androidVersion!),
+      if (data.androidSdkInt != null)
+        l10n.diagnosticsAndroidSdk(data.androidSdkInt!),
+      l10n.diagnosticsFailureKind(failure.kind.name),
+      l10n.diagnosticsCause(failure.cause?.name ?? l10n.coreUnknown),
+      if (source != null) l10n.playerSource(source),
       if (source != null && _has(data.sourceStatus))
-        '$source status: ${data.sourceStatus}',
+        l10n.diagnosticsStatus(source, data.sourceStatus!),
       if (data.details.availability != null)
-        'Last source check: ${data.details.availability!.name}',
-      if (_has(data.playbackStatus)) 'Playback state: ${data.playbackStatus}',
-      if (_has(data.trackIdHash)) 'Track: ${data.trackIdHash}',
-      'Offered: ${offered.isEmpty ? 'nothing' : offered.join(', ')}',
-      if (runtime != null) 'Linux audio runtime: ${runtime.label}',
+        l10n.diagnosticsLastSourceCheck(data.details.availability!.name),
+      if (_has(data.playbackStatus))
+        l10n.diagnosticsPlaybackState(data.playbackStatus!),
+      if (_has(data.trackIdHash)) l10n.diagnosticsTrackHash(data.trackIdHash!),
+      l10n.diagnosticsOffered(
+        offered.isEmpty ? l10n.coreNothing : offered.join(', '),
+      ),
+      if (runtime != null) l10n.diagnosticsLinuxAudioRuntime(runtime.label),
       if (data.platformAudioFormats != null)
-        'Platform audio decoders: '
-            '${data.platformAudioFormats!.isEmpty ? 'none' : data.platformAudioFormats!.join(', ')}',
-      if (_has(data.flacDecoding)) 'FLAC decoding: ${data.flacDecoding}',
+        l10n.diagnosticsPlatformAudioDecodersDataPlatformaudioformatsIsempty(
+          data.platformAudioFormats!.isEmpty
+              ? l10n.coreNone
+              : data.platformAudioFormats!.join(', '),
+        ),
+      if (_has(data.flacDecoding))
+        l10n.diagnosticsFlacDecoding(data.flacDecoding!),
     ].join('\n');
   }
 

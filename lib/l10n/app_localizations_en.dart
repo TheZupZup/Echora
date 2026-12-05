@@ -5929,4 +5929,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLanguageSystem => 'System';
+
+  @override
+  String get coreUnknown => 'unknown';
+
+  @override
+  String diagnosticsPlatform(Object platform) {
+    return 'Platform: $platform';
+  }
+
+  @override
+  String diagnosticsFailureKind(Object kind) {
+    return 'Failure: $kind';
+  }
+
+  @override
+  String diagnosticsCause(Object cause) {
+    return 'Cause: $cause';
+  }
+
+  @override
+  String diagnosticsTrackHash(Object trackId) {
+    return 'Track: $trackId';
+  }
+
+  @override
+  String get diagnosticsReconnectDrivePutFileBack =>
+      'Reconnect the drive or put the file back, then try again. If the file moved, a rescan of its folder finds it.';
+
+  @override
+  String get coreNothing => 'nothing';
 }

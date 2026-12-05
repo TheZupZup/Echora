@@ -24,6 +24,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_playback_controller.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 const Track _track = Track(
   id: 'jf-item-SECRETID',
   title: 'Private Song Title',
@@ -170,11 +172,14 @@ void main() {
 
       expect(find.byKey(PlaybackFailureDetailsSheet.sheetKey), findsOneWidget,
           reason: '$kind');
-      expect(find.text(expected.title), findsOneWidget, reason: '$kind');
-      expect(find.text(expected.explanation), findsOneWidget, reason: '$kind');
-      expect(find.text(expected.nextStep), findsOneWidget, reason: '$kind');
+      expect(find.text(expected.title(_l10n)), findsOneWidget, reason: '$kind');
+      expect(find.text(expected.explanation(_l10n)), findsOneWidget,
+          reason: '$kind');
+      expect(find.text(expected.nextStep(_l10n)), findsOneWidget,
+          reason: '$kind');
       expect(find.text('Source: Jellyfin'), findsOneWidget, reason: '$kind');
-      expect(find.text(expected.sourceState!), findsOneWidget, reason: '$kind');
+      expect(find.text(expected.sourceState(_l10n)!), findsOneWidget,
+          reason: '$kind');
       expect(find.byKey(PlaybackFailureDetailsSheet.copyKey), findsOneWidget);
       // A fresh app for the next kind, without this one's sheet on top.
       await tester.pumpWidget(const SizedBox());

@@ -88,19 +88,23 @@ final playbackFailureReportBuilderProvider =
     final String? id = track?.id;
     final AppLocalizations l10n =
         lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
-    return PlaybackFailureReport.render(PlaybackFailureReportData(
-      details: details,
-      appVersion: app.appVersion,
-      platform: ref.read(hostPlatformProvider).name,
-      androidVersion: app.androidVersion,
-      androidSdkInt: app.androidSdkInt,
-      sourceStatus: _sourceStatus(details.sourceId, app, l10n),
-      playbackStatus: ref.read(playbackControllerProvider).state.status.name,
-      trackIdHash:
-          id == null || id.isEmpty ? null : PlaybackDiagnostics.redactId(id),
-      platformAudioFormats: app.platformAudioFormats,
-      flacDecoding: app.flacDecoding,
-    ));
+    return PlaybackFailureReport.render(
+        l10n,
+        PlaybackFailureReportData(
+          details: details,
+          appVersion: app.appVersion,
+          platform: ref.read(hostPlatformProvider).name,
+          androidVersion: app.androidVersion,
+          androidSdkInt: app.androidSdkInt,
+          sourceStatus: _sourceStatus(details.sourceId, app, l10n),
+          playbackStatus:
+              ref.read(playbackControllerProvider).state.status.name,
+          trackIdHash: id == null || id.isEmpty
+              ? null
+              : PlaybackDiagnostics.redactId(id),
+          platformAudioFormats: app.platformAudioFormats,
+          flacDecoding: app.flacDecoding,
+        ));
   };
 });
 

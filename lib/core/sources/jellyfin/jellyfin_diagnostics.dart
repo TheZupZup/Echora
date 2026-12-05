@@ -37,7 +37,8 @@ abstract final class JellyfinDiagnostics {
         l10n.diagnosticsProduct(productName),
       if (serverVersion != null && serverVersion.isNotEmpty)
         l10n.jellyfinServerVersion(serverVersion),
-      if (versionSupport != null) l10n.jellyfinVersionSupport(versionSupport.label),
+      if (versionSupport != null)
+        l10n.jellyfinVersionSupport(versionSupport.label),
       if (serverHost != null && serverHost.isNotEmpty)
         l10n.jellyfinServerHost(serverHost),
       l10n.jellyfinLastErrorLasterrorkind(lastErrorKind ?? l10n.coreNone),

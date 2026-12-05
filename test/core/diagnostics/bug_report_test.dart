@@ -32,7 +32,9 @@ void main() {
     });
 
     test('uses the provided field values when present', () {
-      final String report = BugReport.markdown(_l10n, summary: 'Crash on play',
+      final String report = BugReport.markdown(
+        _l10n,
+        summary: 'Crash on play',
         whatHappened: 'It crashed',
         steps: '1. open\n2. play',
         expected: 'It plays',
@@ -47,10 +49,13 @@ void main() {
     });
 
     test('appends a Recent app events section only when provided', () {
-      final String without = BugReport.markdown(_l10n, diagnostics: diagnostics);
+      final String without =
+          BugReport.markdown(_l10n, diagnostics: diagnostics);
       expect(without, isNot(contains('## Recent app events')));
 
-      final String withEvents = BugReport.markdown(_l10n, diagnostics: diagnostics,
+      final String withEvents = BugReport.markdown(
+        _l10n,
+        diagnostics: diagnostics,
         recentEvents: 'lifecycle: resumed\noutput: cast',
       );
       expect(withEvents, contains('## Recent app events'));
@@ -61,7 +66,9 @@ void main() {
     });
 
     test('treats blank recent events as absent', () {
-      final String report = BugReport.markdown(_l10n, diagnostics: diagnostics,
+      final String report = BugReport.markdown(
+        _l10n,
+        diagnostics: diagnostics,
         recentEvents: '   ',
       );
       expect(report, isNot(contains('## Recent app events')));

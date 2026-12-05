@@ -1,8 +1,12 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/linux_playback_diagnostics.dart';
 import 'package:linthra/core/diagnostics/playback_failure_report.dart';
 import 'package:linthra/core/models/playback_failure.dart';
 import 'package:linthra/core/sources/source_availability.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A message the way a careless caller might have built one: everything the
 /// details and the report must never repeat.
@@ -55,11 +59,11 @@ void main() {
                 runtimeProblem: LinuxPlaybackRuntimeProblem.libraryMissing,
               );
               final String text = <String?>[
-                details.title,
-                details.explanation,
-                details.sourceState,
-                details.attempted,
-                details.nextStep,
+                details.title(_l10n),
+                details.explanation(_l10n),
+                details.sourceState(_l10n),
+                details.attempted(_l10n),
+                details.nextStep(_l10n),
               ].join('\n');
               for (final String secret in _secrets) {
                 expect(text, isNot(contains(secret)),
@@ -81,11 +85,11 @@ void main() {
         availability: SourceAvailability.unreachable,
       );
 
-      expect(details.title, 'Server unreachable');
-      expect(
-          details.explanation, "Linthra couldn't reach your Jellyfin server.");
-      expect(details.sourceState, contains('still set up'));
-      expect(details.nextStep, contains('connection'));
+      expect(details.title(_l10n), 'Server unreachable');
+      expect(details.explanation(_l10n),
+          "Linthra couldn't reach your Jellyfin server.");
+      expect(details.sourceState(_l10n), contains('still set up'));
+      expect(details.nextStep(_l10n), contains('connection'));
     });
 
     test('each cause of a source problem gets its own words', () {
@@ -106,7 +110,7 @@ void main() {
               _failure(PlaybackFailureKind.temporarySource, cause: entry.key),
           sourceId: 'subsonic',
         );
-        expect(details.title, entry.value, reason: '${entry.key}');
+        expect(details.title(_l10n), entry.value, reason: '${entry.key}');
       }
     });
 
@@ -116,10 +120,10 @@ void main() {
         failure: _failure(PlaybackFailureKind.temporarySource),
       );
 
-      expect(details.title, 'Server or connection problem');
-      expect(details.explanation,
+      expect(details.title(_l10n), 'Server or connection problem');
+      expect(details.explanation(_l10n),
           "Linthra couldn't get this track from the server.");
-      expect(details.explanation, isNot(contains('reach')));
+      expect(details.explanation(_l10n), isNot(contains('reach')));
     });
 
     test('audio that would not decode is never called a damaged file', () {
@@ -131,11 +135,12 @@ void main() {
           failure: _failure(PlaybackFailureKind.unplayableMedia, cause: cause),
           sourceId: 'local',
         );
-        final String text = '${details.title} ${details.explanation}';
+        final String text =
+            '${details.title(_l10n)} ${details.explanation(_l10n)}';
 
         expect(text, isNot(contains('is corrupt')));
         expect(text, isNot(contains('is damaged')));
-        expect(details.explanation, contains("can't tell which"));
+        expect(details.explanation(_l10n), contains("can't tell which"));
       }
     });
 
@@ -151,11 +156,12 @@ void main() {
         sourceId: 'jellyfin',
       );
 
-      expect(none.title, 'Sign-in required');
-      expect(none.explanation, contains('No account is signed in'));
-      expect(none.nextStep, 'Sign in to Navidrome in Settings.');
-      expect(rejected.explanation, contains('turned the current sign-in down'));
-      expect(rejected.nextStep, contains('again'));
+      expect(none.title(_l10n), 'Sign-in required');
+      expect(none.explanation(_l10n), contains('No account is signed in'));
+      expect(none.nextStep(_l10n), 'Sign in to Navidrome in Settings.');
+      expect(rejected.explanation(_l10n),
+          contains('turned the current sign-in down'));
+      expect(rejected.nextStep(_l10n), contains('again'));
     });
 
     test('a missing local file names what can explain it, and no server', () {
@@ -165,10 +171,10 @@ void main() {
         sourceId: 'local',
       );
 
-      expect(details.title, 'Local file unavailable');
+      expect(details.title(_l10n), 'Local file unavailable');
       expect(details.sourceName, 'Local music');
-      expect(details.explanation, contains('drive'));
-      expect('${details.explanation} ${details.nextStep}',
+      expect(details.explanation(_l10n), contains('drive'));
+      expect('${details.explanation(_l10n)} ${details.nextStep(_l10n)}',
           isNot(contains('server')));
     });
 
@@ -178,7 +184,7 @@ void main() {
             failure: _failure(PlaybackFailureKind.playbackEngineUnavailable,
                 cause: PlaybackFailureCause.engineUnavailable),
             runtimeProblem: problem,
-          ).nextStep;
+          ).nextStep(_l10n);
 
       expect(nextFor(LinuxPlaybackRuntimeProblem.libraryMissing),
           contains('Install libmpv'));
@@ -200,17 +206,22 @@ void main() {
             availability: state,
           );
 
-      expect(detailsFor('jellyfin', null).sourceState, isNull);
+      expect(detailsFor('jellyfin', null).sourceState(_l10n), isNull);
       expect(
-          detailsFor(null, SourceAvailability.unreachable).sourceState, isNull);
-      expect(detailsFor('jellyfin', SourceAvailability.checking).sourceState,
+          detailsFor(null, SourceAvailability.unreachable).sourceState(_l10n),
+          isNull);
+      expect(
+          detailsFor('jellyfin', SourceAvailability.checking)
+              .sourceState(_l10n),
           isNull,
           reason: 'still checking is not an answer');
-      expect(detailsFor('jellyfin', SourceAvailability.available).sourceState,
+      expect(
+          detailsFor('jellyfin', SourceAvailability.available)
+              .sourceState(_l10n),
           contains('answered the last check'));
       expect(
           detailsFor('jellyfin', SourceAvailability.authenticationError)
-              .sourceState,
+              .sourceState(_l10n),
           contains('turned its sign-in down'));
     });
 
@@ -222,14 +233,14 @@ void main() {
       );
 
       expect(details.sourceName, isNull);
-      expect(details.explanation, "Linthra couldn't reach the server.");
+      expect(details.explanation(_l10n), "Linthra couldn't reach the server.");
     });
 
     test('only a spent retry budget is reported as something already tried',
         () {
       String? attempted(PlaybackFailureKind kind, {required bool canRetry}) =>
           PlaybackFailureDetails(failure: _failure(kind, canRetry: canRetry))
-              .attempted;
+              .attempted(_l10n);
 
       expect(attempted(PlaybackFailureKind.temporarySource, canRetry: false),
           contains('as many times as it will'));
@@ -266,17 +277,19 @@ void main() {
         );
 
     test('carries the safe structured fields', () {
-      final String report = PlaybackFailureReport.render(data(
-        PlaybackFailureDetails(
-          failure: _failure(PlaybackFailureKind.temporarySource,
-              cause: PlaybackFailureCause.serverUnreachable,
-              canRetry: true,
-              canSkip: true),
-          sourceId: 'jellyfin',
-          availability: SourceAvailability.unreachable,
-        ),
-        sourceStatus: 'configured (server unreachable)',
-      ));
+      final String report = PlaybackFailureReport.render(
+          _l10n,
+          data(
+            PlaybackFailureDetails(
+              failure: _failure(PlaybackFailureKind.temporarySource,
+                  cause: PlaybackFailureCause.serverUnreachable,
+                  canRetry: true,
+                  canSkip: true),
+              sourceId: 'jellyfin',
+              availability: SourceAvailability.unreachable,
+            ),
+            sourceStatus: 'configured (server unreachable)',
+          ));
 
       expect(
         report.split('\n'),
@@ -298,6 +311,7 @@ void main() {
 
     test('says unknown, or leaves a line out, rather than guess', () {
       final String report = PlaybackFailureReport.render(
+        _l10n,
         PlaybackFailureReportData(
           details: PlaybackFailureDetails(
             failure: _failure(PlaybackFailureKind.unplayableMedia),
@@ -315,19 +329,23 @@ void main() {
     });
 
     test('names the broken part of the Linux runtime when that failed', () {
-      final String report = PlaybackFailureReport.render(data(
-        PlaybackFailureDetails(
-          failure: _failure(PlaybackFailureKind.playbackEngineUnavailable,
-              cause: PlaybackFailureCause.engineUnavailable, canRetry: true),
-          runtimeProblem: LinuxPlaybackRuntimeProblem.libraryMissing,
-        ),
-      ));
+      final String report = PlaybackFailureReport.render(
+          _l10n,
+          data(
+            PlaybackFailureDetails(
+              failure: _failure(PlaybackFailureKind.playbackEngineUnavailable,
+                  cause: PlaybackFailureCause.engineUnavailable,
+                  canRetry: true),
+              runtimeProblem: LinuxPlaybackRuntimeProblem.libraryMissing,
+            ),
+          ));
 
       expect(report, contains('Linux audio runtime: libmpv not found'));
     });
 
     test('lists the decoders the device has, when known', () {
       final String report = PlaybackFailureReport.render(
+        _l10n,
         PlaybackFailureReportData(
           details: PlaybackFailureDetails(
             failure: _failure(PlaybackFailureKind.unplayableMedia,
@@ -353,13 +371,15 @@ void main() {
           null,
           ...PlaybackFailureCause.values,
         ]) {
-          final String report = PlaybackFailureReport.render(data(
-            PlaybackFailureDetails(
-              failure: _failure(kind, cause: cause, canRetry: true),
-              sourceId: 'jellyfin',
-              availability: SourceAvailability.available,
-            ),
-          ));
+          final String report = PlaybackFailureReport.render(
+              _l10n,
+              data(
+                PlaybackFailureDetails(
+                  failure: _failure(kind, cause: cause, canRetry: true),
+                  sourceId: 'jellyfin',
+                  availability: SourceAvailability.available,
+                ),
+              ));
           for (final String secret in _secrets) {
             expect(report, isNot(contains(secret)), reason: '$kind / $cause');
           }

@@ -40,7 +40,9 @@ void main() {
 
   group('JellyfinDiagnostics.describe', () {
     test('includes the app version, connection, server version, and host', () {
-      final String report = JellyfinDiagnostics.describe(_l10n, appVersion: '0.1.0-alpha.9',
+      final String report = JellyfinDiagnostics.describe(
+        _l10n,
+        appVersion: '0.1.0-alpha.9',
         connectionState: 'connected',
         serverHost: 'music.example.com',
         serverName: 'Home',
@@ -60,7 +62,9 @@ void main() {
     });
 
     test('emits the forward-tolerant label for a newer-than-tested server', () {
-      final String report = JellyfinDiagnostics.describe(_l10n, appVersion: '0.1.0',
+      final String report = JellyfinDiagnostics.describe(
+        _l10n,
+        appVersion: '0.1.0',
         connectionState: 'connected',
         serverVersion: '12.0.0',
         versionSupport: JellyfinServerSupport.newerUntested,
@@ -70,7 +74,9 @@ void main() {
     });
 
     test('reports the last error kind when present', () {
-      final String report = JellyfinDiagnostics.describe(_l10n, appVersion: '0.1.0',
+      final String report = JellyfinDiagnostics.describe(
+        _l10n,
+        appVersion: '0.1.0',
         connectionState: 'connected',
         lastErrorKind: 'unauthorized',
       );
@@ -80,7 +86,9 @@ void main() {
     test('never contains a token, password, or full authenticated URL', () {
       // Even if a caller mistakenly passed secrets, there is no field for them;
       // and the host field is host-only. This asserts the shape stays safe.
-      final String report = JellyfinDiagnostics.describe(_l10n, appVersion: '0.1.0',
+      final String report = JellyfinDiagnostics.describe(
+        _l10n,
+        appVersion: '0.1.0',
         connectionState: 'connected',
         serverHost: JellyfinDiagnostics.hostOnly(
           'https://music.example.com/Audio/t1/stream?ApiKey=tok-secret',
@@ -97,7 +105,9 @@ void main() {
     });
 
     test('omits absent optional fields', () {
-      final String report = JellyfinDiagnostics.describe(_l10n, appVersion: '0.1.0',
+      final String report = JellyfinDiagnostics.describe(
+        _l10n,
+        appVersion: '0.1.0',
         connectionState: 'disconnected',
       );
       expect(report, isNot(contains('Server name:')));

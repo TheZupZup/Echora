@@ -109,7 +109,8 @@ class _PlaybackFailureDetailsSheetState
               Expanded(
                 child: Semantics(
                   header: true,
-                  child: Text(details.title, style: theme.textTheme.titleLarge),
+                  child: Text(details.title(AppLocalizations.of(context)!),
+                      style: theme.textTheme.titleLarge),
                 ),
               ),
             ],
@@ -120,10 +121,11 @@ class _PlaybackFailureDetailsSheetState
                 style: theme.textTheme.bodySmall?.copyWith(color: muted)),
           ],
           const SizedBox(height: AppSpacing.md),
-          Text(details.explanation, style: theme.textTheme.bodyMedium),
+          Text(details.explanation(AppLocalizations.of(context)!),
+              style: theme.textTheme.bodyMedium),
           for (final String? line in <String?>[
-            details.sourceState,
-            details.attempted,
+            details.sourceState(AppLocalizations.of(context)!),
+            details.attempted(AppLocalizations.of(context)!),
           ])
             if (line != null) ...<Widget>[
               const SizedBox(height: AppSpacing.sm),
@@ -136,7 +138,8 @@ class _PlaybackFailureDetailsSheetState
                 style: theme.textTheme.titleSmall),
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(details.nextStep, style: theme.textTheme.bodyMedium),
+          Text(details.nextStep(AppLocalizations.of(context)!),
+              style: theme.textTheme.bodyMedium),
           const SizedBox(height: AppSpacing.lg),
           FilledButton.tonalIcon(
             key: PlaybackFailureDetailsSheet.copyKey,

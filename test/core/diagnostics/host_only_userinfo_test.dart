@@ -99,7 +99,9 @@ void main() {
     });
 
     test('the rendered report carries neither the password nor the key', () {
-      final String report = JellyfinDiagnostics.describe(_l10n, appVersion: '0.1.0',
+      final String report = JellyfinDiagnostics.describe(
+        _l10n,
+        appVersion: '0.1.0',
         connectionState: 'connected',
         serverHost: JellyfinDiagnostics.hostOnly(
           'https://alice:pw-secret@music.example.com/Audio/t1/stream'

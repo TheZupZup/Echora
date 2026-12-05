@@ -357,7 +357,8 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
   /// separating *configured* from *reachable*.
   String diagnosticsReport({SourceAvailability? availability}) {
     final String? version = state.serverVersion;
-    return JellyfinDiagnostics.describe(_l10n, 
+    return JellyfinDiagnostics.describe(
+      _l10n,
       appVersion: AppInfo.version,
       connectionState: _connectionStateLabel(availability),
       serverHost: JellyfinDiagnostics.hostOnly(state.baseUrl),

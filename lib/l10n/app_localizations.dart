@@ -9339,6 +9339,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System'**
   String get settingsLanguageSystem;
+
+  /// [core] Unknown-value word in reports
+  ///
+  /// In en, this message translates to:
+  /// **'unknown'**
+  String get coreUnknown;
+
+  /// [diagnostics] Failure-report label
+  ///
+  /// In en, this message translates to:
+  /// **'Platform: {platform}'**
+  String diagnosticsPlatform(Object platform);
+
+  /// [diagnostics] Failure-report label
+  ///
+  /// In en, this message translates to:
+  /// **'Failure: {kind}'**
+  String diagnosticsFailureKind(Object kind);
+
+  /// [diagnostics] Failure-report label
+  ///
+  /// In en, this message translates to:
+  /// **'Cause: {cause}'**
+  String diagnosticsCause(Object cause);
+
+  /// [diagnostics] Failure-report label
+  ///
+  /// In en, this message translates to:
+  /// **'Track: {trackId}'**
+  String diagnosticsTrackHash(Object trackId);
+
+  /// [diagnostics] Playback failure advice: missing file
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect the drive or put the file back, then try again. If the file moved, a rescan of its folder finds it.'**
+  String get diagnosticsReconnectDrivePutFileBack;
+
+  /// [core] Empty-list word in reports
+  ///
+  /// In en, this message translates to:
+  /// **'nothing'**
+  String get coreNothing;
 }
 
 class _AppLocalizationsDelegate
