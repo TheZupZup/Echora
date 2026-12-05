@@ -529,6 +529,6 @@ List<_ColorChoice> _choices(AppLocalizations l10n) => <_ColorChoice>[
       _ColorChoice('green', l10n.appearanceColorGreen, 0xFF54C46F),
       _ColorChoice('gold', l10n.appearanceGold, 0xFFF5C518),
       _ColorChoice('pink', l10n.appearanceColorPink, 0xFFFF5DA2),
-      const _ColorChoice('red', 'Red', 0xFFE85D68),
+      _ColorChoice('red', l10n.appearanceColorRed, 0xFFE85D68),
       _ColorChoice('white', l10n.appearanceColorWhite, 0xFFFFFFFF),
     ];
