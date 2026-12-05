@@ -13,6 +13,10 @@ import 'package:linthra/core/platform/host_platform.dart';
 import 'package:linthra/core/sources/jellyfin/http_jellyfin_client.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
+import 'package:linthra/core/sources/plex/http_plex_client.dart';
+import 'package:linthra/core/sources/plex/plex_api.dart';
+import 'package:linthra/core/sources/plex/plex_client.dart';
+import 'package:linthra/core/sources/plex/plex_exception.dart';
 import 'package:linthra/core/sources/subsonic/http_subsonic_client.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_api.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_auth.dart';
@@ -23,6 +27,7 @@ import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_state.dart';
 import 'package:linthra/features/settings/local_network/local_network_providers.dart';
+import 'package:linthra/features/settings/plex/plex_settings_providers.dart';
 
 /// Requests through the Rust core, against a server on the loopback. TLS is
 /// proven on the Rust side (native/linthra_core/tests/tls_*.rs); these check
@@ -310,6 +315,79 @@ void main() {
     expect(sent.last.path, '/Library/MediaFolders');
   });
 
+  test('the Plex client works end to end through it', () async {
+    handle = (HttpRequest request) async {
+      request.response
+        ..headers.contentType = ContentType.json
+        ..write(jsonEncode(<String, Object?>{
+          'MediaContainer': <String, Object?>{
+            'machineIdentifier': 'abc123def',
+            'version': '1.40.2.8395',
+          },
+        }));
+      await request.response.close();
+    };
+    final PlexServerIdentity identity =
+        await HttpPlexClient(identity: _plexIdentity, httpClient: client)
+            .fetchIdentity(baseUrl: base, token: 'plex-token');
+    expect(identity.machineIdentifier, 'abc123def');
+    expect(seen.single.uri.path, '/identity');
+    // The token rides in a header, never the URL.
+    expect(seen.single.headers.value('x-plex-token'), 'plex-token');
+    expect(seen.single.uri.query, isNot(contains('plex-token')));
+    expect(
+      seen.single.headers.value('x-plex-client-identifier'),
+      'install-uuid-1',
+    );
+  });
+
+  test('an unreachable server reads as one to the Plex client', () async {
+    final int port = server.port;
+    await server.close(force: true);
+    await expectLater(
+      HttpPlexClient(identity: _plexIdentity, httpClient: client)
+          .fetchIdentity(baseUrl: 'http://127.0.0.1:$port', token: 't'),
+      throwsA(
+        isA<PlexException>().having(
+          (PlexException e) => e.kind,
+          'kind',
+          PlexErrorKind.notReachable,
+        ),
+      ),
+    );
+  });
+
+  test('the Plex and plex.tv clients travel by the server transport', () async {
+    final List<http.BaseRequest> sent = <http.BaseRequest>[];
+    final ProviderContainer container = ProviderContainer(
+      overrides: <Override>[
+        plexClientIdentityProvider.overrideWithValue(_plexIdentity),
+        serverTransportProvider.overrideWithValue(
+          () => MockClient((http.Request request) async {
+            sent.add(request);
+            return http.Response('{}', 200);
+          }),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await expectLater(
+      container
+          .read(plexClientProvider)
+          .fetchIdentity(baseUrl: base, token: 't'),
+      throwsA(isA<PlexException>()),
+    );
+    expect(sent.single.url.path, '/identity');
+
+    await expectLater(
+      container.read(plexTvClientProvider).createPin(),
+      throwsA(isA<PlexException>()),
+    );
+    expect(sent.last.method, 'POST');
+    expect(sent.last.url.host, 'plex.tv');
+  });
+
   test('Linux and Android send server requests through Rust', () {
     http.Client transport(HostPlatform host) {
       final ProviderContainer container = ProviderContainer(
@@ -341,6 +419,14 @@ void main() {
     expect(config, isNot(contains('<domain-config')));
   });
 }
+
+const PlexClientIdentity _plexIdentity = PlexClientIdentity(
+  clientIdentifier: 'install-uuid-1',
+  product: 'Linthra',
+  version: '0.1.5',
+  platform: 'Linux',
+  device: 'Linthra',
+);
 
 /// A server that answers a track request with a 200 and then never stops
 /// sending, like a transcode that ignores the range. A raw socket, so it sees

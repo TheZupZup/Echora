@@ -98,7 +98,10 @@ String _platformName() {
 final plexClientProvider = Provider<PlexClient>((ref) {
   return HttpPlexClient(
     identity: ref.watch(plexClientIdentityProvider),
-    httpClient: guardedServerHttpClient(ref),
+    httpClient: guardedServerHttpClient(
+      ref,
+      transport: ref.watch(serverTransportProvider)(),
+    ),
   );
 });
 
@@ -122,7 +125,10 @@ final plexAuthenticatorProvider = Provider<PlexAuthenticator>((ref) {
 /// client: plex.tv binds a PIN to the `X-Plex-Client-Identifier` that minted
 /// it, so both hosts must see the same identity.
 final plexTvClientProvider = Provider<PlexTvClient>((ref) {
-  return HttpPlexTvClient(identity: ref.watch(plexClientIdentityProvider));
+  return HttpPlexTvClient(
+    identity: ref.watch(plexClientIdentityProvider),
+    httpClient: ref.watch(serverTransportProvider)(),
+  );
 });
 
 /// Coordinates the plex.tv PIN sign-in flow (mint PIN → browser → poll →
