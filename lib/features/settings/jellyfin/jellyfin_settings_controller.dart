@@ -89,8 +89,8 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
           state.phase == JellyfinConnectionPhase.disconnected &&
           state.errorMessage == null) {
         state = JellyfinSettingsState(
-          errorMessage: "Couldn't restore your saved Jellyfin sign-in from "
-              'this device. ${_storageRemedy(error)}',
+          errorMessage: _l10n.settingsCouldnRestoreSavedJellyfinSignDevice(
+              _storageRemedy(error)),
         );
       }
       return;
@@ -183,8 +183,7 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
         // don't: report it and let the user fix the keyring and retry. The
         // token is dropped here rather than kept anywhere else.
         _setFailure(
-          "Couldn't save your Jellyfin sign-in on this device. "
-          '${_storageRemedy(error)}',
+          _l10n.settingsCouldnSaveJellyfinSignDevice(_storageRemedy(error)),
           url: url,
           username: username,
         );
@@ -256,8 +255,7 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
       // the sign-out happened. Nothing else is torn down, so a retry after
       // unlocking the keyring completes the same sign-out.
       _setFailure(
-        "Couldn't remove your Jellyfin sign-in from this device. "
-        '${_storageRemedy(error)}',
+        _l10n.settingsCouldnRemoveJellyfinSignDevice(_storageRemedy(error)),
       );
       return;
     }

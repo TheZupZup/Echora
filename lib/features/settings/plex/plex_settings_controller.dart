@@ -189,9 +189,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       // keeps running.
       if (!_restoreSuperseded && _session == null && !_linkFlowOwnsCard) {
         state = PlexSettingsState(
-          errorMessage: "Couldn't restore your saved Plex connection from "
-              'this device. ${_storageRemedy(error)} If you use Plex, connect '
-              'again below.',
+          errorMessage: _l10n.settingsCouldnRestoreSavedPlexConnectionDevice(
+              _storageRemedy(error)),
         );
       }
       return;
@@ -683,8 +682,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       // shows a plain signed-out error when there is none).
       _resetLinkFlow();
       _setFailure(PlexException(
-        "Couldn't save your Plex session on this device. "
-        '${_storageRemedy(error)}',
+        _l10n.settingsCouldnSavePlexSessionDevice(_storageRemedy(error)),
       ));
       return false;
     }
@@ -971,8 +969,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       // survive a restart. The next tap builds on what was saved.
       if (identical(_requestedSelection, keys)) _requestedSelection = null;
       state = state.copyWith(
-        errorMessage:
-            "Couldn't save your library selection. ${_storageRemedy(error)}",
+        errorMessage: _l10n.settingsCouldnSaveLibrarySelection(_storageRemedy(error)),
         errorKind: null,
       );
       return;
@@ -1013,8 +1010,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     } catch (error) {
       // The token would stay in the keyring; report it rather than pretending.
       state = state.copyWith(
-        errorMessage: "Couldn't remove your Plex session from this device. "
-            '${_storageRemedy(error)}',
+        errorMessage: _l10n.settingsCouldnRemovePlexSessionDevice(
+            _storageRemedy(error)),
         errorKind: null,
       );
       return;

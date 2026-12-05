@@ -604,9 +604,8 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     final bool confirmed = await showConfirmDialog(
       context,
       title: AppLocalizations.of(context)!.playlistsDeletePlaylist,
-      message: 'Delete playlist “${playlist.name}”? This removes the playlist '
-          'from Linthra. Synced playlists may also be removed from the server '
-          'if sync is enabled.',
+      message: AppLocalizations.of(context)!
+          .playlistsDeletePlaylistRemovesPlaylistLinthraSynced(playlist.name),
       confirmLabel: AppLocalizations.of(context)!.playlistsDelete,
     );
     if (!confirmed || !mounted) return;

@@ -86,8 +86,8 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
           state.phase == SubsonicConnectionPhase.disconnected &&
           state.errorMessage == null) {
         state = SubsonicSettingsState(
-          errorMessage: "Couldn't restore your saved Navidrome/Subsonic "
-              'sign-in from this device. ${_storageRemedy(error)}',
+          errorMessage: _l10n.settingsCouldnRestoreSavedNavidromeSubsonicSign(
+              _storageRemedy(error)),
         );
       }
       return;
@@ -183,8 +183,8 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
         // don't: report it and let the user fix the keyring and retry. The
         // derived salt+token is dropped here rather than kept anywhere else.
         _setFailure(
-          "Couldn't save your Navidrome/Subsonic sign-in on this device. "
-          '${_storageRemedy(error)}',
+          _l10n.settingsCouldnSaveNavidromeSubsonicSignDevice(
+          _storageRemedy(error)),
           url: url,
           username: username,
         );
@@ -259,8 +259,8 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
       // pretending the sign-out happened. Nothing else is torn down, so a
       // retry after unlocking the keyring completes the same sign-out.
       _setFailure(
-        "Couldn't remove your Navidrome/Subsonic sign-in from this device. "
-        '${_storageRemedy(error)}',
+        _l10n.settingsCouldnRemoveNavidromeSubsonicSignDevice(
+          _storageRemedy(error)),
       );
       return;
     }

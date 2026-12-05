@@ -115,8 +115,8 @@ class AudiobookshelfSettingsController
           state.phase == AudiobookshelfConnectionPhase.disconnected &&
           state.errorMessage == null) {
         state = AudiobookshelfSettingsState(
-          errorMessage: "Couldn't restore your saved Audiobookshelf sign-in "
-              'from this device. ${_storageRemedy(error)}',
+          errorMessage: _l10n.settingsCouldnRestoreSavedAudiobookshelfSignDevice(
+              _storageRemedy(error)),
         );
       }
       return;
@@ -204,8 +204,8 @@ class AudiobookshelfSettingsController
           // gone, so don't: report it and let the user fix the keyring and
           // retry. The tokens are dropped here rather than kept anywhere else.
           _setFailure(
-            "Couldn't save your Audiobookshelf sign-in on this device. "
-            '${_storageRemedy(error)}',
+            _l10n.settingsCouldnSaveAudiobookshelfSignDevice(
+            _storageRemedy(error)),
             url: url,
             username: username,
           );
@@ -382,9 +382,10 @@ class AudiobookshelfSettingsController
         // save is tried again with the next request; until it lands, a
         // restart may need a fresh sign-in, and the card says so.
         _unsaved = renewed;
-        _unsavedWarning = "Couldn't save your renewed Audiobookshelf sign-in "
-            'on this device, so you may have to sign in again after '
-            'restarting Linthra. ${_storageRemedy(error)}';
+        _unsavedWarning =
+        _l10n.settingsCouldnSaveRenewedAudiobookshelfSignDevice(
+      _storageRemedy(error),
+    );
         state = _connectedState(
           renewed,
           isLoadingLibraries: state.isLoadingLibraries,
@@ -526,8 +527,8 @@ class AudiobookshelfSettingsController
           // pretending the sign-out happened. Nothing else is torn down, so a
           // retry after unlocking the keyring completes the same sign-out.
           _setFailure(
-            "Couldn't remove your Audiobookshelf sign-in from this device. "
-            '${_storageRemedy(error)}',
+            _l10n.settingsCouldnRemoveAudiobookshelfSignDevice(
+            _storageRemedy(error)),
           );
           return;
         }
