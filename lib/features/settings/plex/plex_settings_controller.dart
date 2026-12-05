@@ -20,7 +20,6 @@ import '../../../data/repositories/remote_cache_index_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../library/source_preference_controller.dart';
 import '../../player/queue_account_switch.dart';
-import '../hub/language_controller.dart';
 import '../local_network/local_network_providers.dart';
 import 'plex_settings_providers.dart';
 import 'plex_settings_state.dart';
@@ -52,10 +51,8 @@ import 'plex_sync_controller.dart';
 /// state comes from a static, token-free [PlexException] factory. See
 /// docs/servers/plex.md → Token safety rules.
 class PlexSettingsController extends Notifier<PlexSettingsState> {
-  AppLocalizations get _l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   PlexSession? _session;
   late final Future<void> _initialLoad;

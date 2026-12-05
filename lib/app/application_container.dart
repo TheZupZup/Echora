@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/models/desktop_density.dart';
-import '../core/models/language_preference.dart';
 import '../core/models/theme_mode_preference.dart';
 import '../core/platform/host_platform.dart';
 import '../data/repositories/app_icon_variant_store_provider.dart';
@@ -21,7 +20,6 @@ import '../data/repositories/favorites_repository_provider.dart';
 import '../data/repositories/jellyfin_auto_sync_store_provider.dart';
 import '../data/repositories/jellyfin_session_store_provider.dart';
 import '../data/repositories/keyboard_shortcut_preferences_provider.dart';
-import '../data/repositories/language_store_provider.dart';
 import '../data/repositories/launcher_icon_service_provider.dart';
 import '../data/repositories/library_added_store_provider.dart';
 import '../data/repositories/library_album_sort_store_provider.dart';
@@ -56,7 +54,6 @@ import '../features/player/favorites_providers.dart';
 import '../features/player/lyrics_providers.dart';
 import '../features/player/player_providers.dart';
 import '../features/player/song_origins_binding.dart';
-import '../features/settings/hub/language_controller.dart';
 import '../features/settings/jellyfin/jellyfin_availability_controller.dart';
 
 /// Production [ProviderContainer] overrides — the same list `main()` applies
@@ -66,7 +63,6 @@ import '../features/settings/jellyfin/jellyfin_availability_controller.dart';
 List<Override> productionApplicationOverrides({
   required ThemeModePreference storedThemeMode,
   DesktopDensity storedDesktopDensity = DesktopDensity.fallback,
-  LanguagePreference storedLanguage = LanguagePreference.fallback,
   HostPlatform? host,
 }) {
   final HostPlatform resolvedHost = host ?? HostPlatform.current;
@@ -139,8 +135,6 @@ List<Override> productionApplicationOverrides({
     sharedPreferencesAppIconVariantStoreOverride,
     sharedPreferencesThemeModeStoreOverride,
     initialThemeModeProvider.overrideWithValue(storedThemeMode),
-    sharedPreferencesLanguageStoreOverride,
-    initialLanguageProvider.overrideWithValue(storedLanguage),
     sharedPreferencesDesktopDensityStoreOverride,
     initialDesktopDensityProvider.overrideWithValue(storedDesktopDensity),
     platformLauncherIconServiceOverride,

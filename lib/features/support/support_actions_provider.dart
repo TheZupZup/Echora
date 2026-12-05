@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/app_localizations.dart';
-import '../settings/hub/language_controller.dart';
 import 'support_action.dart';
 
 /// The distribution channel a build targets, used **only** to decide which
@@ -144,10 +143,8 @@ final supportActionsProvider = Provider<List<SupportAction>>((ref) {
   if (!supportLinksEnabled) {
     return const <SupportAction>[];
   }
-  final AppLocalizations l10n = lookupAppLocalizations(
-    ref.read(languageControllerProvider).materialLocale ??
-        PlatformDispatcher.instance.locales.first,
-  );
+  final AppLocalizations l10n =
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
   return supportActionsFor(ref.watch(supportDistributionProvider), l10n);
 });
 

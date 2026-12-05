@@ -27,7 +27,6 @@ import '../../../data/repositories/subsonic_sync_pending_store_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../library/library_controller.dart';
 import '../../player/queue_account_switch.dart';
-import '../hub/language_controller.dart';
 import 'subsonic_settings_controller.dart';
 import 'subsonic_sync_state.dart';
 
@@ -70,10 +69,8 @@ import 'subsonic_sync_state.dart';
 /// use time, so nothing persisted here carries a credential. This controller
 /// never logs the session, and surfaces only friendly, secret-free messages.
 class SubsonicSyncController extends Notifier<SubsonicSyncState> {
-  AppLocalizations get _l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   /// Guards against overlapping syncs (an auto-sync racing a manual tap). Set
   /// synchronously before any await so a second concurrent call simply bails,

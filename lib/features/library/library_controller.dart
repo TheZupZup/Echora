@@ -26,7 +26,6 @@ import '../../data/repositories/pending_track_move_store_provider.dart';
 import '../../data/repositories/play_history_repository_provider.dart';
 import '../../data/repositories/playlist_repository_provider.dart';
 import '../../l10n/app_localizations.dart';
-import '../settings/hub/language_controller.dart';
 import 'library_providers.dart';
 import 'library_state.dart';
 import 'local_root_availability_controller.dart';
@@ -36,10 +35,8 @@ import 'selected_folder_controller.dart';
 /// Drives the Library screen: loads tracks from the [MusicLibraryRepository]
 /// and exposes them as a [LibraryState].
 class LibraryController extends Notifier<LibraryState> {
-  AppLocalizations get l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   int _scanGeneration = 0;
   int _loadGeneration = 0;

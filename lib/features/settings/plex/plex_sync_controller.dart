@@ -17,7 +17,6 @@ import '../../../data/repositories/music_library_repository_provider.dart';
 import '../../../data/repositories/plex_sync_cache_store_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../library/library_controller.dart';
-import '../hub/language_controller.dart';
 import 'plex_library_signature.dart';
 import 'plex_settings_controller.dart';
 import 'plex_sync_state.dart';
@@ -71,10 +70,8 @@ import 'plex_sync_state.dart';
 /// server id) holds no secret either. This controller never logs the session,
 /// and surfaces only friendly, secret-free messages through [PlexSyncState].
 class PlexSyncController extends Notifier<PlexSyncState> {
-  AppLocalizations get _l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   /// Guards against overlapping syncs (an auto-sync racing a manual tap). Set
   /// synchronously before any await so a second concurrent call simply bails,

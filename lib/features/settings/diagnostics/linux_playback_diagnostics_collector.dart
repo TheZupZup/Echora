@@ -12,7 +12,6 @@ import '../../../data/repositories/audio_output_device_service_provider.dart';
 import '../../../data/repositories/host_platform_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../player/player_providers.dart';
-import '../hub/language_controller.dart';
 import '../playback/audio_output_controller.dart';
 
 /// Reads the libmpv properties Linthra has configured, for the collector.
@@ -67,10 +66,7 @@ class LinuxPlaybackDiagnosticsCollector {
 
   /// Builds the copyable report text.
   Future<String> buildReport() async => LinuxPlaybackDiagnostics.report(
-      lookupAppLocalizations(
-        _ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      ),
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
       await collect());
 
   /// Gathers the snapshot.

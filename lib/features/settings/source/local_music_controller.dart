@@ -15,7 +15,6 @@ import '../../library/library_controller.dart';
 import '../../library/library_providers.dart';
 import '../../library/local_root_availability_controller.dart';
 import '../../library/selected_folder_controller.dart';
-import '../hub/language_controller.dart';
 
 /// Transient state for the Settings ▸ Local music card.
 class LocalMusicActionState {
@@ -42,10 +41,8 @@ class LocalMusicActionState {
 /// explicitly chooses it, and it stands alone: it already holds every folder
 /// on the device, so it replaces the folders, and folders replace it.
 class LocalMusicController extends Notifier<LocalMusicActionState> {
-  AppLocalizations get _l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   @override
   LocalMusicActionState build() => const LocalMusicActionState();

@@ -7,13 +7,11 @@ import 'app/application_lifecycle.dart';
 import 'app/linthra_app.dart';
 import 'core/app_info.dart';
 import 'core/models/desktop_density.dart';
-import 'core/models/language_preference.dart';
 import 'core/models/theme_mode_preference.dart';
 import 'core/native/linthra_bridge.dart';
 import 'core/native/linthra_core.dart';
 import 'core/services/android_user_ca_trust.dart';
 import 'data/repositories/desktop_density_store_provider.dart';
-import 'data/repositories/language_store_provider.dart';
 import 'data/repositories/linux_shared_preferences_store.dart';
 import 'data/repositories/theme_mode_store_provider.dart';
 
@@ -62,10 +60,6 @@ Future<void> main(List<String> arguments) async {
   // paints in the user's chosen mode.
   final ThemeModePreference storedThemeMode = await readStoredThemeMode();
 
-  // Same reason: the saved language is resolved before the first frame so the
-  // app boots already translated instead of flashing the device language.
-  final LanguagePreference storedLanguage = await readStoredLanguage();
-
   // Same reason, one frame later would be one relayout too many: density
   // decides every row height, so it is resolved before the first frame too.
   final DesktopDensity storedDesktopDensity = await readStoredDesktopDensity();
@@ -82,7 +76,6 @@ Future<void> main(List<String> arguments) async {
     overrides: productionApplicationOverrides(
       storedThemeMode: storedThemeMode,
       storedDesktopDensity: storedDesktopDensity,
-      storedLanguage: storedLanguage,
     ),
   );
 

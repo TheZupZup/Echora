@@ -13,7 +13,6 @@ import '../../l10n/app_localizations.dart';
 import '../library/source_availability_providers.dart';
 import '../settings/diagnostics/diagnostics_collector.dart';
 import '../settings/diagnostics/linux_playback_diagnostics_collector.dart';
-import '../settings/hub/language_controller.dart';
 import 'player_providers.dart';
 
 /// Works out the details of a failure on a track.
@@ -87,10 +86,8 @@ final playbackFailureReportBuilderProvider =
       app = AppDiagnosticsData(appVersion: AppInfo.version);
     }
     final String? id = track?.id;
-    final AppLocalizations l10n = lookupAppLocalizations(
-      ref.read(languageControllerProvider).materialLocale ??
-          PlatformDispatcher.instance.locales.first,
-    );
+    final AppLocalizations l10n =
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
     return PlaybackFailureReport.render(PlaybackFailureReportData(
       details: details,
       appVersion: app.appVersion,

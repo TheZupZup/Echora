@@ -21,7 +21,6 @@ import '../../../data/repositories/subsonic_session_store_provider.dart';
 import '../../../data/repositories/subsonic_sync_pending_store_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../library/source_preference_controller.dart';
-import '../hub/language_controller.dart';
 import '../local_network/local_network_providers.dart';
 import 'subsonic_settings_providers.dart';
 import 'subsonic_settings_state.dart';
@@ -41,10 +40,8 @@ import 'subsonic_sync_controller.dart';
 /// token) and never retained, unless the user opted into legacy sign-in, where
 /// the session keeps it, in the encrypted store only.
 class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
-  AppLocalizations get _l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   SubsonicSession? _session;
   late final Future<void> _initialLoad;

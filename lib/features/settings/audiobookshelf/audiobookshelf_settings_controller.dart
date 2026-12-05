@@ -10,7 +10,6 @@ import '../../../core/sources/audiobookshelf/audiobookshelf_api.dart';
 import '../../../core/sources/audiobookshelf/audiobookshelf_exception.dart';
 import '../../../data/repositories/audiobookshelf_session_store_provider.dart';
 import '../../../l10n/app_localizations.dart';
-import '../hub/language_controller.dart';
 import '../local_network/local_network_providers.dart';
 import 'audiobookshelf_settings_providers.dart';
 import 'audiobookshelf_settings_state.dart';
@@ -32,10 +31,8 @@ import 'audiobookshelf_settings_state.dart';
 /// never retained.
 class AudiobookshelfSettingsController
     extends Notifier<AudiobookshelfSettingsState> {
-  AppLocalizations get _l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   AudiobookshelfSession? _session;
   late final Future<void> _initialLoad;

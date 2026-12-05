@@ -20,7 +20,6 @@ import '../features/settings/hub/about_screen.dart';
 import '../features/settings/hub/connections_settings_screen.dart';
 import '../features/settings/hub/diagnostics_support_screen.dart';
 import '../features/settings/hub/downloads_storage_screen.dart';
-import '../features/settings/hub/language_settings_screen.dart';
 import '../features/settings/hub/music_and_playback_screen.dart';
 import '../features/settings/settings_panes.dart';
 import '../features/settings/settings_screen.dart';
@@ -193,11 +192,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         path: 'appearance',
                         builder: (context, state) =>
                             const AppearanceSettingsScreen(),
-                      ),
-                      GoRoute(
-                        path: 'language',
-                        builder: (context, state) =>
-                            const LanguageSettingsScreen(),
                       ),
                       GoRoute(
                         path: 'diagnostics',

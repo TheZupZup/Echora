@@ -11,7 +11,6 @@ import '../../core/services/github_sponsor_client.dart';
 import '../../data/repositories/github_sponsor_token_store_provider.dart';
 import '../../data/services/github_sponsor_client_provider.dart';
 import '../../l10n/app_localizations.dart';
-import '../settings/hub/language_controller.dart';
 
 /// How long a successful GitHub Sponsor verification may stay trusted without
 /// another check.
@@ -30,10 +29,8 @@ final githubSponsorRevalidationIntervalProvider = Provider<Duration>(
 /// when it returns, so a late answer never writes over a newer status: the
 /// newest operation decides, and a disconnect always wins.
 class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
-  AppLocalizations get l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   Timer? _revalidationTimer;
   DateTime? _lastActiveVerificationAt;

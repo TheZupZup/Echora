@@ -28,7 +28,6 @@ import '../../../data/repositories/remote_catalog_owner_store_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../library/library_controller.dart';
 import '../../player/queue_account_switch.dart';
-import '../hub/language_controller.dart';
 import 'jellyfin_settings_controller.dart';
 import 'jellyfin_sync_state.dart';
 
@@ -61,10 +60,8 @@ import 'jellyfin_sync_state.dart';
 /// the session, and surfaces only friendly, secret-free messages through
 /// [JellyfinSyncState].
 class JellyfinSyncController extends Notifier<JellyfinSyncState> {
-  AppLocalizations get _l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   /// Guards against overlapping syncs (an auto-sync racing a manual tap). Set
   /// synchronously before any await so a second concurrent call simply bails,

@@ -24,7 +24,6 @@ import '../../../data/repositories/playlist_repository_provider.dart';
 import '../../../data/repositories/remote_cache_index_provider.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../library/source_preference_controller.dart';
-import '../hub/language_controller.dart';
 import '../local_network/local_network_providers.dart';
 import 'jellyfin_settings_providers.dart';
 import 'jellyfin_settings_state.dart';
@@ -42,10 +41,8 @@ import 'jellyfin_sync_controller.dart';
 /// source; it is never exposed through the public [state], never logged, and
 /// the password handed to [signIn] is forwarded once and never retained.
 class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
-  AppLocalizations get _l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   JellyfinSession? _session;
   late final Future<void> _initialLoad;

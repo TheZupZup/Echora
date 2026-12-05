@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/repositories/app_icon_variant_store_provider.dart';
 import '../../data/repositories/launcher_icon_service_provider.dart';
 import '../../l10n/app_localizations.dart';
-import '../settings/hub/language_controller.dart';
 import '../support/support_actions_provider.dart';
 import 'app_icon_variant.dart';
 
@@ -17,10 +16,8 @@ import 'app_icon_variant.dart';
 /// resolves to Classic too (via [AppIconVariants.byId]) — so the mark always has
 /// a valid look and a storage hiccup can never break the UI.
 class AppIconController extends Notifier<AppIconVariant> {
-  AppLocalizations get _l10n => lookupAppLocalizations(
-        ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      );
+  AppLocalizations get _l10n =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
 
   bool _loadStarted = false;
 
@@ -109,9 +106,6 @@ List<AppIconVariant> appIconVariantsFor(
 final availableAppIconVariantsProvider = Provider<List<AppIconVariant>>(
   (ref) => appIconVariantsFor(
     SupportDistribution.current,
-    lookupAppLocalizations(
-      ref.read(languageControllerProvider).materialLocale ??
-          PlatformDispatcher.instance.locales.first,
-    ),
+    lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
   ),
 );

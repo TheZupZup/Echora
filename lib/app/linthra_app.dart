@@ -22,7 +22,6 @@ import '../features/appearance/theme_mode_controller.dart';
 import '../features/library/remote_library_refresher.dart';
 import '../features/onboarding/onboarding_controller.dart';
 import '../features/player/player_providers.dart';
-import '../features/settings/hub/language_controller.dart';
 import '../features/settings/jellyfin/jellyfin_availability_controller.dart';
 import '../features/settings/subsonic/subsonic_sync_controller.dart';
 import '../features/support/github_sponsor_controller.dart';
@@ -197,7 +196,6 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
   @override
   Widget build(BuildContext context) {
     final themeMode = ref.watch(themeModeControllerProvider);
-    final language = ref.watch(languageControllerProvider);
     final variant = ref.watch(appIconControllerProvider);
     final customTheme = ref.watch(customThemeControllerProvider);
     final supporterEntitlement = ref.watch(supporterEntitlementProvider);
@@ -243,7 +241,6 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
         theme: lightTheme,
         darkTheme: darkTheme,
         themeMode: themeMode.materialThemeMode,
-        locale: language.materialLocale,
         scrollBehavior: const AppScrollBehavior(),
         home: const _BootstrapSurface(),
       );
@@ -263,7 +260,6 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: themeMode.materialThemeMode,
-      locale: language.materialLocale,
       // One scroll policy for the whole app, routes and dialogs included:
       // every `Scrollable` resolves its physics and its overscroll decoration
       // through the `ScrollConfiguration` this installs, so none of them needs

@@ -31,7 +31,6 @@ import '../../library/library_providers.dart';
 import '../../library/source_availability_providers.dart';
 import '../../player/cast/cast_providers.dart';
 import '../../player/player_providers.dart';
-import '../hub/language_controller.dart';
 import '../jellyfin/jellyfin_availability_controller.dart';
 import '../jellyfin/jellyfin_settings_controller.dart';
 import '../jellyfin/jellyfin_settings_state.dart';
@@ -59,10 +58,7 @@ class DiagnosticsCollector {
   /// from the current provider state.
   Future<String> buildReport() async {
     return AppDiagnostics.report(
-      lookupAppLocalizations(
-        _ref.read(languageControllerProvider).materialLocale ??
-            PlatformDispatcher.instance.locales.first,
-      ),
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
       await collect(),
     );
   }
@@ -70,10 +66,8 @@ class DiagnosticsCollector {
   /// Gathers the live, display-safe snapshot. Public so the "Report a bug" flow
   /// can render it with its own toggles via [AppDiagnostics.report].
   Future<AppDiagnosticsData> collect() async {
-    final AppLocalizations l10n = lookupAppLocalizations(
-      _ref.read(languageControllerProvider).materialLocale ??
-          PlatformDispatcher.instance.locales.first,
-    );
+    final AppLocalizations l10n =
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
     final JellyfinSettingsState jellyfin =
         _ref.read(jellyfinSettingsControllerProvider);
     final SubsonicSettingsState subsonic =
@@ -250,10 +244,8 @@ class DiagnosticsCollector {
   /// know. Public so it can be tested without the playback/cast plugins the
   /// rest of [collect] reads. Best-effort throughout.
   Future<SubsonicSyncDiagnostics> collectSubsonicSync() async {
-    final AppLocalizations l10n = lookupAppLocalizations(
-      _ref.read(languageControllerProvider).materialLocale ??
-          PlatformDispatcher.instance.locales.first,
-    );
+    final AppLocalizations l10n =
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first);
     final SubsonicSyncState sync = _ref.read(subsonicSyncControllerProvider);
     final bool present = _subsonicStateLabel(
             _ref.read(subsonicSettingsControllerProvider), l10n) !=
@@ -271,10 +263,7 @@ class DiagnosticsCollector {
     }
     return (
       label: sync.diagnosticsLabel(
-        lookupAppLocalizations(
-          _ref.read(languageControllerProvider).materialLocale ??
-              PlatformDispatcher.instance.locales.first,
-        ),
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
         pendingRetry: pendingRetry,
       ),
       trackCount: present
