@@ -34,13 +34,17 @@ endpoint segments, DBus/MPRIS/UDisks member names), storage keys/IDs/paths,
 FFI and Rust symbol names, dlopen error-matching constants, runtime
 number/unit/time formats, and FocusNode `debugLabel`s (developer-only).
 
-## Known cleanup queue
+## Cleanup queue — CLOSED
 
-The guard currently reports the composed-message sites and the source
-exception families that are keyed in `app_en.arb` but whose call sites are
-not yet routed (211 sites), plus ~104 literals still needing classification
-(keys or exclusion). These are tracked in the work plan; the guard is the
-gate that closes when they are done.
+The guard reports **GREEN**: every user-visible string in `lib/` renders
+through the catalog. The previously-open message families (source
+exceptions, cast, resolvers, scanners, repositories, playlist add) are
+routed; the ~93 remaining literals are the documented exclusion taxonomy
+(assert/debug text, loader/dlopen matching constants, protocol/API
+identifiers, debug class names, config identifiers), recorded site-by-site
+in `extract/guard_exclusions.tsv` in the work tree. The guard is verified
+both ways: inserting a hardcoded string turns it red, removing it returns
+it to green.
 
 ## Fallback
 
