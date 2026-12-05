@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../../l10n/app_localizations.dart';
 import '../server_url_normalizer.dart';
 import 'audiobookshelf_exception.dart';
 
@@ -46,20 +49,20 @@ abstract final class AudiobookshelfServerUrl {
   }
 
   static String _messageFor(ServerUrlErrorKind kind) {
+    final AppLocalizations l10n = lookupAppLocalizations(
+      PlatformDispatcher.instance.locales.first,
+    );
     switch (kind) {
       case ServerUrlErrorKind.empty:
-        return 'Enter your Audiobookshelf server address, e.g. '
-            'https://audiobooks.example.com';
+        return l10n.audiobookshelfEnterServerAddress;
       case ServerUrlErrorKind.unparseable:
-        return "That doesn't look like a valid web address.";
+        return l10n.audiobookshelfDoesnLookLikeValidWebAddress;
       case ServerUrlErrorKind.unsupportedScheme:
-        return 'The address must start with https:// (or http:// on a '
-            'local network).';
+        return l10n.audiobookshelfAddressMustStartHttps;
       case ServerUrlErrorKind.emptyHost:
-        return 'The address is missing a server name, e.g. '
-            'audiobooks.example.com';
+        return l10n.audiobookshelfAddressMissingServerName;
       case ServerUrlErrorKind.invalidPort:
-        return 'The port must be a number from 1 to 65535, e.g. :13378';
+        return l10n.audiobookshelfPortMustNumber;
     }
   }
 }

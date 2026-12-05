@@ -4212,7 +4212,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jellyfinServerReturnedWebPageInsteadAudio =>
-      'Your server returned a web page instead of audio. Check your Cloudflare/Jellyfin access.';
+      'Your server returned a web page instead of audio. Check Cloudflare/Jellyfin access.';
 
   @override
   String get jellyfinJellyfinDidnReturnAudioStreamTrack =>
@@ -6001,4 +6001,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String subsonicMusicServerReportedError(Object http) {
     return 'Your music server reported an error$http. Try again in a moment.';
   }
+
+  @override
+  String get plexTokenStoredEncryptedNeverShown =>
+      'Already have an X-Plex-Token? Paste the server address and the token — it is stored encrypted on this device and never shown again.';
+
+  @override
+  String get audiobookshelfEnterServerAddress =>
+      'Enter your Audiobookshelf server address, e.g. https://audiobooks.example.com';
+
+  @override
+  String get audiobookshelfAddressMustStartHttps =>
+      'The address must start with https:// (or http:// on a local network).';
+
+  @override
+  String get audiobookshelfAddressMissingServerName =>
+      'The address is missing a server name, e.g. audiobooks.example.com';
+
+  @override
+  String get coreTlsHandshakeFailed =>
+      'TLS handshake failed: the server certificate is not trusted';
+
+  @override
+  String get audiobookshelfPortMustNumber =>
+      'The port must be a number from 1 to 65535, e.g. :13378';
+
+  @override
+  String get aboutShareMessage =>
+      'Linthra — a free, open-source, local-first music player. https://github.com/TheZupZup/Linthra';
+
+  @override
+  String get coreFolder => 'folder';
+
+  @override
+  String get coreFolders => 'folders';
+
+  @override
+  String get coreRequestFailedRustCore => 'The request failed in the Rust core';
+
+  @override
+  String get coreSourceCache => 'Cache';
 }

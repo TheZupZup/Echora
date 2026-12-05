@@ -6813,7 +6813,7 @@ abstract class AppLocalizations {
   /// [jellyfin] Your server returned a web page instead of audio. Check your Cloudflare/Jellyfin access.
   ///
   /// In en, this message translates to:
-  /// **'Your server returned a web page instead of audio. Check your Cloudflare/Jellyfin access.'**
+  /// **'Your server returned a web page instead of audio. Check Cloudflare/Jellyfin access.'**
   String get jellyfinServerReturnedWebPageInsteadAudio;
 
   /// [jellyfin] Jellyfin didn't return an audio stream for this track.
@@ -9435,6 +9435,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your music server reported an error{http}. Try again in a moment.'**
   String subsonicMusicServerReportedError(Object http);
+
+  /// [source] Server-address validation / token hint
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an X-Plex-Token? Paste the server address and the token — it is stored encrypted on this device and never shown again.'**
+  String get plexTokenStoredEncryptedNeverShown;
+
+  /// [source] Server-address validation / token hint
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Audiobookshelf server address, e.g. https://audiobooks.example.com'**
+  String get audiobookshelfEnterServerAddress;
+
+  /// [source] Server-address validation / token hint
+  ///
+  /// In en, this message translates to:
+  /// **'The address must start with https:// (or http:// on a local network).'**
+  String get audiobookshelfAddressMustStartHttps;
+
+  /// [source] Server-address validation / token hint
+  ///
+  /// In en, this message translates to:
+  /// **'The address is missing a server name, e.g. audiobooks.example.com'**
+  String get audiobookshelfAddressMissingServerName;
+
+  /// [core] HTTP-layer TLS failure
+  ///
+  /// In en, this message translates to:
+  /// **'TLS handshake failed: the server certificate is not trusted'**
+  String get coreTlsHandshakeFailed;
+
+  /// [x] final-cleanup message
+  ///
+  /// In en, this message translates to:
+  /// **'The port must be a number from 1 to 65535, e.g. :13378'**
+  String get audiobookshelfPortMustNumber;
+
+  /// [x] final-cleanup message
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra — a free, open-source, local-first music player. https://github.com/TheZupZup/Linthra'**
+  String get aboutShareMessage;
+
+  /// [core] folder-count noun
+  ///
+  /// In en, this message translates to:
+  /// **'folder'**
+  String get coreFolder;
+
+  /// [core] folder-count noun
+  ///
+  /// In en, this message translates to:
+  /// **'folders'**
+  String get coreFolders;
+
+  /// [core] HTTP-layer failure
+  ///
+  /// In en, this message translates to:
+  /// **'The request failed in the Rust core'**
+  String get coreRequestFailedRustCore;
+
+  /// [core] Playback-source label: cache
+  ///
+  /// In en, this message translates to:
+  /// **'Cache'**
+  String get coreSourceCache;
 }
 
 class _AppLocalizationsDelegate

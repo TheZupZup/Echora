@@ -16,7 +16,7 @@ import '../services/cast/cast_media_access.dart';
 /// own declaration, so the handoff can be described honestly rather than assumed
 /// harmless (see [CastMediaAccess] and docs/design/cast-media-access.md).
 class CastMedia {
-  const CastMedia({
+  CastMedia({
     required this.url,
     required this.contentType,
     this.title,
@@ -24,8 +24,8 @@ class CastMedia {
     this.album,
     this.duration,
     this.artworkUrl,
-    this.access = CastMediaAccess.undeclared,
-  });
+    CastMediaAccess? access,
+  }) : access = access ?? CastMediaAccess.undeclared;
 
   /// The reachable media URL the receiver fetches. May carry an access token in
   /// its query; treat as a secret (see the class doc).

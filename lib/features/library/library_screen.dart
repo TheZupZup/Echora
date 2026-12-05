@@ -1174,8 +1174,10 @@ class _LibraryEmpty extends StatelessWidget {
                   ? AppLocalizations.of(context)!
                       .libraryAndroidMusicLibraryReportedAudioDevice
                   : selectedFolders.length > 1
-                      ? 'Nothing playable turned up in your '
-                          '${selectedFolders.length} music folders.'
+                      ? AppLocalizations.of(context)!
+                          .libraryNothingPlayableTurnedMusicFolders(
+                          selectedFolders.length,
+                        )
                       : hasFolder
                           ? 'Nothing playable turned up in:\n'
                               '${location!.displayLabel}'

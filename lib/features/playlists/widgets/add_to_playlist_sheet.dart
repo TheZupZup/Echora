@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -147,7 +148,9 @@ class _AddToPlaylistSheet extends ConsumerWidget {
       ),
     );
     if (plan == null) return;
-    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage)));
+    messenger.showSnackBar(SnackBar(
+        content: Text(plan.resultMessage(lookupAppLocalizations(
+            PlatformDispatcher.instance.locales.first)))));
   }
 
   Future<void> _createAndAdd(BuildContext context, WidgetRef ref) async {
@@ -185,6 +188,8 @@ class _AddToPlaylistSheet extends ConsumerWidget {
       what: 'the songs for “${created.name}”',
     );
     if (plan == null) return;
-    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage)));
+    messenger.showSnackBar(SnackBar(
+        content: Text(plan.resultMessage(lookupAppLocalizations(
+            PlatformDispatcher.instance.locales.first)))));
   }
 }

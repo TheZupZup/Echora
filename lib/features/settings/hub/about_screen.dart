@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -40,9 +41,9 @@ class AboutScreen extends ConsumerWidget {
 
   /// The invite handed to the system share sheet — the app's name, what it is,
   /// and its public GitHub page. No tracking parameters, nothing personal.
-  static const String _shareMessage =
-      'Linthra — a free, open-source, local-first music player. '
-      'https://github.com/TheZupZup/Linthra';
+  static String get _shareMessage =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .aboutShareMessage;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

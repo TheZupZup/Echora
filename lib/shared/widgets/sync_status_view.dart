@@ -115,7 +115,7 @@ String syncTimeAgo(DateTime time, AppLocalizations l10n, {DateTime? now}) {
     return l10n.shared1MonthAgo(months);
   }
   final int years = (diff.inDays / 365).floor();
-  return years == 1 ? '1 year ago' : '$years years ago';
+  return l10n.shared1YearAgo(years);
 }
 
 /// A reusable, Material 3 sync-status block that makes a source's sync state

@@ -78,9 +78,9 @@ class JellyfinPlayableUriResolver implements PlayableUriResolver {
         );
       case JellyfinErrorKind.webPage:
       case JellyfinErrorKind.notJellyfin:
-        return const PlaybackResolutionException(
-          'Your server returned a web page instead of audio. Check '
-          'Cloudflare/Jellyfin access.',
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .jellyfinServerReturnedWebPageInsteadAudio,
           kind: PlaybackResolutionErrorKind.serverReturnedWebPage,
         );
       case JellyfinErrorKind.notAudioStream:
@@ -89,9 +89,9 @@ class JellyfinPlayableUriResolver implements PlayableUriResolver {
           kind: PlaybackResolutionErrorKind.invalidStream,
         );
       case JellyfinErrorKind.unsupportedResponse:
-        return const PlaybackResolutionException(
-          'Your Jellyfin server returned a response Linthra could not use. '
-          'It may be running an unsupported version.',
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .jellyfinJellyfinServerReturnedResponseLinthraCould2,
           kind: PlaybackResolutionErrorKind.invalidStream,
         );
       case JellyfinErrorKind.streamUnavailable:

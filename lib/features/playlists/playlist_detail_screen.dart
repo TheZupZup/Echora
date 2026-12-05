@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show PlatformDispatcher, listEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -194,7 +194,9 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
       ),
     );
     if (plan == null || !mounted) return;
-    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage)));
+    messenger.showSnackBar(SnackBar(
+        content: Text(plan.resultMessage(lookupAppLocalizations(
+            PlatformDispatcher.instance.locales.first)))));
   }
 
   void _say(String message) {
@@ -232,9 +234,8 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
               AppSpacing.sm,
             ),
             child: Text(
-              '${data.missingCount} '
-              '${data.missingCount == 1 ? 'song is' : 'songs are'} '
-              'no longer in your library.',
+              AppLocalizations.of(context)!
+                  .playlistsSongLongerLibrary(data.missingCount),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context)
                         .colorScheme

@@ -2,7 +2,9 @@ import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
+import 'package:flutter/foundation.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'linthra_core_ffi.dart';
 
 /// The Rust core (native/linthra_core), which runs Linthra's backend.
@@ -26,9 +28,8 @@ abstract final class LinthraCore {
   static void ensureAvailable() {
     if (isAvailable) return;
     throw StateError(
-      'The Rust core (liblinthra_core) is missing, or not the version this '
-      'app was built with (ABI $abiVersion). Linthra cannot run without it; '
-      'reinstall the app, or rebuild it with Rust installed.',
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreRustCoreLiblinthraCoreMissingVersion(abiVersion),
     );
   }
 

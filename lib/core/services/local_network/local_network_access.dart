@@ -218,9 +218,8 @@ class LocalNetworkAccess {
   /// what to do, and names nothing about the server itself.
   static String messageFor(LocalNetworkPermissionStatus blocker) {
     if (blocker == LocalNetworkPermissionStatus.permanentlyDenied) {
-      return 'Local network access is off for Linthra, so it can\'t reach '
-          'a server on your network. Turn it on in Android settings: Apps > '
-          'Linthra > Permissions > Nearby devices.';
+      return lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreLocalNetworkAccessOffLinthraReach;
     }
     return lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
         .coreLinthraNeedsLocalNetworkAccessReach;

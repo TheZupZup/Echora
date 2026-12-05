@@ -78,15 +78,15 @@ class PlexPlayableUriResolver implements PlayableUriResolver {
       case PlexErrorKind.unauthorized:
         // Plex has no sign-in here — the user pastes a token — so steer to the
         // connect flow, matching the Settings/sync wording.
-        return const PlaybackResolutionException(
-          'Your Plex session was rejected by the server. Connect again in '
-          'Settings with a new token.',
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .plexPlexSessionRejectedServerConnectSettings,
           kind: PlaybackResolutionErrorKind.sessionExpired,
         );
       case PlexErrorKind.notPlex:
-        return const PlaybackResolutionException(
-          'Your server returned a web page instead of audio. Check your '
-          'reverse proxy / server address.',
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .plexServerReturnedWebPageInsteadAudio,
           kind: PlaybackResolutionErrorKind.serverReturnedWebPage,
         );
       case PlexErrorKind.notFound:
@@ -95,9 +95,9 @@ class PlexPlayableUriResolver implements PlayableUriResolver {
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         );
       case PlexErrorKind.unsupportedResponse:
-        return const PlaybackResolutionException(
-          'Your Plex server returned a response Linthra could not use. '
-          'It may be running an unsupported version.',
+        return PlaybackResolutionException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .plexPlexServerReturnedResponseLinthraCould2,
           kind: PlaybackResolutionErrorKind.invalidStream,
         );
       case PlexErrorKind.notReachable:

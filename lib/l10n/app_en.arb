@@ -5611,7 +5611,7 @@
       }
     }
   },
-  "jellyfinServerReturnedWebPageInsteadAudio": "Your server returned a web page instead of audio. Check your Cloudflare/Jellyfin access.",
+  "jellyfinServerReturnedWebPageInsteadAudio": "Your server returned a web page instead of audio. Check Cloudflare/Jellyfin access.",
   "@jellyfinServerReturnedWebPageInsteadAudio": {
     "description": "[jellyfin] Your server returned a web page instead of audio. Check your Cloudflare/Jellyfin access."
   },
@@ -8017,5 +8017,49 @@
         "description": "the (HTTP n) part or empty"
       }
     }
+  },
+  "plexTokenStoredEncryptedNeverShown": "Already have an X-Plex-Token? Paste the server address and the token — it is stored encrypted on this device and never shown again.",
+  "@plexTokenStoredEncryptedNeverShown": {
+    "description": "[source] Server-address validation / token hint"
+  },
+  "audiobookshelfEnterServerAddress": "Enter your Audiobookshelf server address, e.g. https://audiobooks.example.com",
+  "@audiobookshelfEnterServerAddress": {
+    "description": "[source] Server-address validation / token hint"
+  },
+  "audiobookshelfAddressMustStartHttps": "The address must start with https:// (or http:// on a local network).",
+  "@audiobookshelfAddressMustStartHttps": {
+    "description": "[source] Server-address validation / token hint"
+  },
+  "audiobookshelfAddressMissingServerName": "The address is missing a server name, e.g. audiobooks.example.com",
+  "@audiobookshelfAddressMissingServerName": {
+    "description": "[source] Server-address validation / token hint"
+  },
+  "coreTlsHandshakeFailed": "TLS handshake failed: the server certificate is not trusted",
+  "@coreTlsHandshakeFailed": {
+    "description": "[core] HTTP-layer TLS failure"
+  },
+  "audiobookshelfPortMustNumber": "The port must be a number from 1 to 65535, e.g. :13378",
+  "@audiobookshelfPortMustNumber": {
+    "description": "[x] final-cleanup message"
+  },
+  "aboutShareMessage": "Linthra — a free, open-source, local-first music player. https://github.com/TheZupZup/Linthra",
+  "@aboutShareMessage": {
+    "description": "[x] final-cleanup message"
+  },
+  "coreFolder": "folder",
+  "@coreFolder": {
+    "description": "[core] folder-count noun"
+  },
+  "coreFolders": "folders",
+  "@coreFolders": {
+    "description": "[core] folder-count noun"
+  },
+  "coreRequestFailedRustCore": "The request failed in the Rust core",
+  "@coreRequestFailedRustCore": {
+    "description": "[core] HTTP-layer failure"
+  },
+  "coreSourceCache": "Cache",
+  "@coreSourceCache": {
+    "description": "[core] Playback-source label: cache"
   }
 }

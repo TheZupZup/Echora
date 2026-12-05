@@ -57,9 +57,8 @@ class PrecacheSettingsSection extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'This is Linthra\'s automatic song cache. Turn it off to stop '
-              'Linthra fetching song data on its own — streaming still works, '
-              'and any song you explicitly download stays available offline.',
+              AppLocalizations.of(context)!
+                  .settingsLinthraAutomaticSongCacheTurnOff,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -142,7 +141,7 @@ class _SongsToPrecacheTile extends StatelessWidget {
                       style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 2),
                   Text(
-                    count == 1 ? '1 upcoming track' : '$count upcoming tracks',
+                    AppLocalizations.of(context)!.settings1UpcomingTrack(count),
                     style: theme.textTheme.bodySmall?.copyWith(color: muted),
                   ),
                 ],

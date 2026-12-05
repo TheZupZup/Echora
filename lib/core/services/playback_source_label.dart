@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../l10n/app_localizations.dart';
 import '../models/playback_source.dart';
 import '../sources/music_provider.dart';
 
@@ -15,11 +18,21 @@ import '../sources/music_provider.dart';
 /// source". A server URL, IP, username, token, or file path is never exposed.
 abstract final class PlaybackSourceLabel {
   static const String navidrome = 'Navidrome';
-  static const String jellyfin = 'Jellyfin';
-  static const String plex = 'Plex';
-  static const String local = 'Local music';
-  static const String cache = 'Cache';
-  static const String unknown = 'Unknown source';
+  static String get jellyfin =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreJellyfin;
+  static String get plex =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .corePlex;
+  static String get local =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreLocalMusic;
+  static String get cache =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreSourceCache;
+  static String get unknown =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreUnknownSource;
 
   /// The safe display name for audio resolved from [trackUri] via [source].
   ///

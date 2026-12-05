@@ -329,9 +329,7 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
       if (_showManualSetup) ...[
         const SizedBox(height: AppSpacing.xs),
         Text(
-          'Already have an X-Plex-Token? Paste the server address and the '
-          'token — it is stored encrypted on this device and never shown '
-          'again.',
+          AppLocalizations.of(context)!.plexTokenStoredEncryptedNeverShown,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
           ),

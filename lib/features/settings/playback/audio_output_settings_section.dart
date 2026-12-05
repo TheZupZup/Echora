@@ -128,8 +128,10 @@ class _AudioOutputSettingsSectionState
               const SizedBox(height: AppSpacing.sm),
               _Note(
                 icon: Icons.error_outline,
-                text: 'That output could not be used, so playback stayed on '
-                    '${state.selected.label}. Refresh the list and try again.',
+                text: AppLocalizations.of(context)!
+                    .settingsOutputCouldUsedPlaybackStayedRefresh(
+                  state.selected.label,
+                ),
                 color: theme.colorScheme.error,
               ),
             ],

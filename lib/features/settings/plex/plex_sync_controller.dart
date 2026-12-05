@@ -524,10 +524,9 @@ class PlexSyncController extends Notifier<PlexSyncState> {
       return _l10n.plexNoTracksToSync;
     }
     if (upToDate) {
-      return 'Your Plex library is already up to date '
-          '(${_tracksLabel(trackCount)}).';
+      return _l10n.settingsPlexLibraryDate(_tracksLabel(trackCount));
     }
-    return 'Synced ${_tracksLabel(trackCount)} from your Plex libraries.';
+    return _l10n.settingsSyncedPlexLibraries(_tracksLabel(trackCount));
   }
 
   /// Turns a typed Plex failure into a friendly, actionable line. Branches on

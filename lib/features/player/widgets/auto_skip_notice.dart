@@ -107,8 +107,10 @@ class _AutoSkipNoticeState extends ConsumerState<AutoSkipNotice> {
           Semantics(
             container: true,
             liveRegion: true,
-            label: "Couldn't play this song. ${autoSkip.failure.message} "
-                'Linthra will skip to the next song shortly.',
+            label: AppLocalizations.of(context)!
+                .playerCouldnPlaySongLinthraSkipNext(
+              autoSkip.failure.message,
+            ),
             child: ExcludeSemantics(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,

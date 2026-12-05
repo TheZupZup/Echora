@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../l10n/app_localizations.dart';
+
 /// What a source hands to a receiver so it can fetch the bytes.
 ///
 /// A cast handoff is a delegation: the phone stops fetching the audio and tells
@@ -62,12 +64,11 @@ class CastMediaAccess {
   /// itself is treated as handing over an account credential rather than as
   /// harmless, so the mistake shows up as an overstatement, never as a quiet
   /// under-statement.
-  static const CastMediaAccess undeclared = CastMediaAccess(
+  static final CastMediaAccess undeclared = CastMediaAccess(
     delegation: CastMediaDelegation.accountCredential,
     scope: CastMediaScope.account,
-    summary:
-        'No source declared what this handoff delegates, so it is treated as '
-        'handing the receiver account-level access.',
+    summary: lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+        .castSourceDeclaredWhatHandoffDelegatesTreated,
   );
 
   /// Nothing is handed over.
@@ -86,12 +87,11 @@ class CastMediaAccess {
   /// account credential never leaves the phone. That is a capability Linthra
   /// issues and checks itself, not one the server does, which is why it is
   /// declared here rather than by a resolver.
-  static const CastMediaAccess localRelay = CastMediaAccess(
+  static final CastMediaAccess localRelay = CastMediaAccess(
     delegation: CastMediaDelegation.scopedCapability,
     scope: CastMediaScope.singleItem,
-    summary: 'The receiver is given a one-item address on this phone that '
-        'stops working when the cast session ends. The server credential stays '
-        'on the phone.',
+    summary: lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+        .castReceiverGivenItemAddressPhoneStops,
     revocableIndependently: true,
   );
 

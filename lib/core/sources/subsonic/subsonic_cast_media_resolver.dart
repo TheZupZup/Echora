@@ -50,12 +50,11 @@ class SubsonicCastMediaResolver implements CastMediaResolver {
   /// Navidrome and some other servers can issue their own shorter-lived tokens
   /// for their own clients, but not through the Subsonic API Linthra speaks; see
   /// docs/design/cast-media-access.md.
-  static const CastMediaAccess access = CastMediaAccess(
+  static final CastMediaAccess access = CastMediaAccess(
     delegation: CastMediaDelegation.accountCredential,
     scope: CastMediaScope.account,
-    summary: 'The receiver is given a Subsonic stream URL carrying the salted '
-        'credential, which reaches the whole account and stays valid until the '
-        'password changes.',
+    summary: lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+        .subsonicReceiverGivenSubsonicStreamUrlCarrying,
   );
 
   @override

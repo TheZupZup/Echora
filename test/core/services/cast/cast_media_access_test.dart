@@ -85,7 +85,7 @@ void main() {
       // in api_key. There is no per-item signed URL to ask for, so claiming a
       // narrower delegation would be inventing a restriction the server does
       // not enforce.
-      const CastMediaAccess access = JellyfinCastMediaResolver.access;
+      final CastMediaAccess access = JellyfinCastMediaResolver.access;
 
       expect(access.delegation, CastMediaDelegation.accountCredential);
       expect(access.scope, CastMediaScope.account);
@@ -111,7 +111,7 @@ void main() {
     });
 
     test('Subsonic delegates the salted credential, account-wide', () {
-      const CastMediaAccess access = SubsonicCastMediaResolver.access;
+      final CastMediaAccess access = SubsonicCastMediaResolver.access;
 
       expect(access.delegation, CastMediaDelegation.accountCredential);
       expect(access.scope, CastMediaScope.account);

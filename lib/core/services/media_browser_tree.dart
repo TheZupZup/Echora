@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../core/native/api/media_browser.dart' as rust;
 import '../../core/native/native_hash.dart';
+import '../../l10n/app_localizations.dart';
 import '../catalog/library_grouping.dart';
 import '../models/album.dart';
 import '../models/artist.dart';
@@ -1038,19 +1039,22 @@ class MediaBrowserTree {
 
   /// A track count for a playlist container row, e.g. "1 track" / "12 tracks".
   static String _playlistSubtitle(Playlist playlist) {
-    final int n = playlist.length;
-    return n == 1 ? '1 track' : '$n tracks';
+    final AppLocalizations l10n = lookupAppLocalizations(
+      PlatformDispatcher.instance.locales.first,
+    );
+    return l10n.sharedTrackCount(playlist.length);
   }
 
   /// "N albums • M songs" (or just the song count), like the in-app artist
   /// header, so an artist row reads at a glance.
   static String _artistSubtitle(Artist artist) {
-    final String songs =
-        artist.trackCount == 1 ? '1 song' : '${artist.trackCount} songs';
+    final AppLocalizations l10n = lookupAppLocalizations(
+      PlatformDispatcher.instance.locales.first,
+    );
+    final String songs = l10n.librarySongCount(artist.trackCount);
     if (artist.albumCount <= 0) return songs;
-    final String albums =
-        artist.albumCount == 1 ? '1 album' : '${artist.albumCount} albums';
-    return '$albums • $songs';
+    final String albums = l10n.libraryAlbumCount(artist.albumCount);
+    return l10n.libraryAlbumsSongsCounts(albums, songs);
   }
 }
 

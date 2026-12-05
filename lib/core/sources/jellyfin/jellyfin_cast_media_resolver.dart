@@ -58,12 +58,11 @@ class JellyfinCastMediaResolver implements CastMediaResolver {
   /// is a capability would be inventing a restriction the server does not
   /// enforce. What Jellyfin would need for [CastMediaDelegation.scopedCapability]
   /// is in docs/design/cast-media-access.md.
-  static const CastMediaAccess access = CastMediaAccess(
+  static final CastMediaAccess access = CastMediaAccess(
     delegation: CastMediaDelegation.accountCredential,
     scope: CastMediaScope.account,
-    summary: 'The receiver is given a Jellyfin stream URL carrying the session '
-        'access token, which reaches the whole account and keeps working until '
-        'the server revokes it.',
+    summary: lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+        .jellyfinReceiverGivenJellyfinStreamUrlCarrying,
   );
 
   @override

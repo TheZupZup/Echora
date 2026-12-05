@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../../../l10n/app_localizations.dart';
 import 'cue_sheet.dart';
 import 'folder_scan_exception.dart';
 import 'local_audio_metadata.dart';
@@ -275,15 +277,15 @@ const String safPermissionDeniedCode = 'saf_permission';
 FolderScanException safChannelFailure(String treeUri, String platformCode) {
   if (platformCode == safPermissionDeniedCode) {
     return FolderScanException(
-      "Linthra no longer has permission to read this folder through Android's "
-      'Storage Access Framework. Select it again to restore access.',
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .localLinthraLongerPermissionReadFolderThrough,
       folder: treeUri,
       code: LocalRootFault.permissionDenied.code,
     );
   }
   return FolderScanException(
-    "Couldn't read this folder through Android's Storage Access Framework. "
-    'Try selecting it again, or pick a different folder.',
+    lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+        .localCouldnReadFolderThroughAndroidStorage,
     folder: treeUri,
   );
 }

@@ -5,6 +5,7 @@ import '../../core/models/track.dart';
 import '../../core/repositories/playlist_repository.dart';
 import '../../core/sources/jellyfin/jellyfin_track_mapper.dart';
 import '../../core/sources/subsonic/subsonic_track_mapper.dart';
+import '../../l10n/app_localizations.dart';
 
 /// What adding a set of tracks to a playlist would actually do.
 ///
@@ -89,31 +90,31 @@ class PlaylistAddPlan {
   ///
   /// Only a synced playlist can refuse: a local playlist takes anything, so an
   /// empty [addable] there means an empty selection, which has nothing to say.
-  String? get refusalMessage {
+  String? refusalMessage(AppLocalizations l10n) {
     if (accepts) return null;
     final String? label = playlist.source.serverLabel;
     if (label == null) return null;
-    return 'Only $label tracks can be added to ${playlist.name}.';
+    return l10n.playlistsTracksAdded(label, playlist.name);
   }
 
   /// The line to show once the add has run. Never claims more than landed.
-  String get resultMessage {
+  String resultMessage(AppLocalizations l10n) {
     final int added = newTracks.length;
     if (added == 0) {
       // Nothing new landed. Either the whole selection was unsupported, or
       // every track was already in the playlist.
-      final String? refusal = refusalMessage;
+      final String? refusal = refusalMessage(l10n);
       if (refusal != null) return refusal;
       return requested == 1
-          ? "That song's already in ${playlist.name}."
-          : 'Those songs are already in ${playlist.name}.';
+          ? l10n.playlistsSong(playlist.name)
+          : l10n.playlistsThoseSongs(playlist.name);
     }
     final int skipped = requested - added;
     final String base = added == 1
-        ? 'Added to ${playlist.name}.'
-        : 'Added $added songs to ${playlist.name}.';
+        ? l10n.playlistsAdded(playlist.name)
+        : l10n.playlistsAddedSongs(added, playlist.name);
     if (skipped > 0) {
-      return '$base $skipped skipped (already added or not supported).';
+      return l10n.playlistsSkippedAddedSupported(base, skipped);
     }
     return base;
   }

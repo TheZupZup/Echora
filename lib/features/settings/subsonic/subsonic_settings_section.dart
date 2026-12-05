@@ -147,9 +147,10 @@ class _SubsonicSettingsSectionState
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Stream from your own Navidrome or other Subsonic-compatible '
-              'server, including one behind an HTTPS reverse proxy. '
-              '$passwordNote',
+              AppLocalizations.of(context)!
+                  .settingsStreamNavidromeSubsonicCompatibleServerIncluding(
+                passwordNote,
+              ),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),

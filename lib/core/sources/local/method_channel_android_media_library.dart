@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../../../l10n/app_localizations.dart';
 import 'android_media_library.dart';
 import 'folder_scan_exception.dart';
 import 'method_channel_saf_document_lister.dart';
@@ -77,15 +79,15 @@ class MethodChannelAndroidMediaLibrary implements AndroidMediaLibrary {
       throw const SafUnsupportedException();
     } on PlatformException catch (error) {
       if (error.code == 'permission_denied') {
-        throw const FolderScanException(
-          'Music and audio access is turned off. Enable it in Android settings '
-          'or choose a folder instead.',
+        throw FolderScanException(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+              .localMusicAudioAccessTurnedOffEnable,
           code: 'permission_denied',
         );
       }
       throw FolderScanException(
-        "Couldn't read Android's shared music library. Try again, or choose a "
-        'folder instead.',
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+            .settingsCouldnReadAndroidSharedMusicLibrary,
         code: error.code,
       );
     }

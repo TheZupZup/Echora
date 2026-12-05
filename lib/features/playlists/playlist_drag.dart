@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/models/playlist.dart';
 import '../../core/models/track.dart';
+import '../../l10n/app_localizations.dart';
 import 'playlist_add.dart';
 
 /// The tracks a drag is carrying.
@@ -201,7 +203,8 @@ class PlaylistDropRegion extends StatelessWidget {
         final PlaylistAddPlan plan =
             PlaylistAddPlan.of(playlist: playlist, tracks: dropped);
         if (!plan.accepts) {
-          final String? message = plan.refusalMessage;
+          final String? message = plan.refusalMessage(lookupAppLocalizations(
+              PlatformDispatcher.instance.locales.first));
           if (message != null) onRefused?.call(message);
           return;
         }

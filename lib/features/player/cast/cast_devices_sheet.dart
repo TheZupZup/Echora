@@ -282,9 +282,8 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
           builder: (BuildContext context) => AlertDialog(
             title: Text(AppLocalizations.of(context)!.playerForgetDevice),
             content: Text(
-              "Linthra will stop checking that $name is the same device it "
-              'cast to before, and will trust whichever device answers to that '
-              'name next time. Do this if you replaced it.',
+              AppLocalizations.of(context)!
+                  .playerLinthraStopCheckingDeviceCastBefore(name),
             ),
             actions: [
               // Cancel takes the keyboard: Enter on a dialog that just opened

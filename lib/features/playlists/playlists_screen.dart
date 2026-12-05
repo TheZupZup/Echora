@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -222,7 +223,9 @@ class _PlaylistTile extends ConsumerWidget {
       ),
     );
     if (plan == null) return;
-    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage)));
+    messenger.showSnackBar(SnackBar(
+        content: Text(plan.resultMessage(lookupAppLocalizations(
+            PlatformDispatcher.instance.locales.first)))));
   }
 
   void _say(BuildContext context, String message) {

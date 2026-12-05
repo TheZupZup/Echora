@@ -1364,10 +1364,9 @@ class JustAudioPlaybackController implements LocalPlaybackController {
 
   /// Said of an on-device file that is where it should be but couldn't be
   /// read. Fixed text: never a path, a document URI or an engine error.
-  static const String _unreadableFileMessage =
-      "This file is still there, but Linthra couldn't read it. It may be "
-      "damaged, or the drive it's on or its permissions may be getting in the "
-      'way.';
+  static String get _unreadableFileMessage =>
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreFileStillLinthraCouldnReadMay;
 
   /// Said of an on-device document that couldn't be read when nothing says
   /// why: gone and damaged look the same from here. Fixed text, as above.
@@ -1403,7 +1402,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
           LocalPlayableUriResolver.missingFileMessage,
           retryable: false,
         ),
-      _LocalReadFailure.unreadable => const StreamInterruption(
+      _LocalReadFailure.unreadable => StreamInterruption(
           StreamInterruptionKind.localFileUnavailable,
           _unreadableFileMessage,
           retryable: false,
@@ -3039,7 +3038,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
         _isSourceError(classifyEngineError(error))) {
       return switch (_localReadFailure()) {
         _LocalReadFailure.missing => LocalPlayableUriResolver.missingFile,
-        _LocalReadFailure.unreadable => const PlaybackResolutionException(
+        _LocalReadFailure.unreadable => PlaybackResolutionException(
             _unreadableFileMessage,
             kind: PlaybackResolutionErrorKind.localFileMissing,
           ),

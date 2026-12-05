@@ -1,8 +1,9 @@
 import 'dart:async';
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../l10n/app_localizations.dart';
 import 'api/http.dart' as rust;
 import 'linthra_bridge.dart';
 
@@ -70,8 +71,9 @@ class RustHttpClient extends http.BaseClient {
         bodyStream.add(part.chunk);
       },
       onError: (Object error, StackTrace stackTrace) {
-        final http.ClientException failed =
-            http.ClientException('The request failed in the Rust core');
+        final http.ClientException failed = http.ClientException(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+                .coreRequestFailedRustCore);
         if (!head.isCompleted) {
           head.completeError(failed, stackTrace);
         } else {

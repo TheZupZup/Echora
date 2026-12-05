@@ -603,9 +603,8 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
       saved == 0
           ? message
           : retry
-              ? '$message $kept saved; Linthra will try again when you come '
-                  'back to the app.'
-              : '$message $kept saved.',
+              ? _l10n.settingsSavedLinthraTryComeBackApp(message, kept)
+              : _l10n.settingsSaved2(message, kept),
       errorKind: errorKind,
       savedTrackCount: saved,
     );
@@ -743,8 +742,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
     if (unreadAlbums > 0) {
       message.write(unreadAlbums == 1
           ? _l10n.settings1AlbumCouldnReadNothingRemoved
-          : " $unreadAlbums albums couldn't be read, so nothing was removed "
-              'this time. Sync again to retry them.');
+          : _l10n.settingsAlbumsCouldnReadNothingRemovedTime(unreadAlbums));
     } else if (!complete) {
       message.write(_l10n.settingsLinthraCouldnConfirmReadWholeLibrary);
     }

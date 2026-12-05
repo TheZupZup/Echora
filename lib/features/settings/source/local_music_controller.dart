@@ -490,8 +490,9 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
       message: isDeviceLibrary
           ? _l10n.settingsMusicFoundAndroidMediastore
           : report.isPartial
-              ? 'No music found in the folders Linthra could read. '
-                  '${_unavailableSuffix(report.rootsUnavailable, _l10n)}'
+              ? _l10n.settingsMusicFoundFoldersLinthraCouldRead(
+                  _unavailableSuffix(report.rootsUnavailable, _l10n),
+                )
               : looksBlocked
                   ? _l10n.settingsMusicFoundLinthraMayAccessFolder
                   : report.rootsScanned > 1
@@ -550,9 +551,9 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
   }
 
   static String _unavailableSuffix(int unavailable, AppLocalizations l10n) {
-    final String folders = unavailable == 1 ? 'folder' : 'folders';
-    return '$unavailable $folders could not be read, so their music was kept '
-        'as it was.';
+    final String folders =
+        unavailable == 1 ? l10n.coreFolder : l10n.coreFolders;
+    return l10n.settingsCouldReadTheirMusicKept(unavailable, folders);
   }
 }
 

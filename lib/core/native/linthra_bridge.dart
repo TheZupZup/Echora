@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import '../../l10n/app_localizations.dart';
 import 'frb_generated.dart';
 import 'linthra_core.dart';
 
@@ -34,9 +36,8 @@ abstract final class LinthraBridgeLoader {
     _up = await ready();
     if (_up) return;
     throw StateError(
-      "The Rust core's async bridge did not start. Linthra cannot read local "
-      'files without it; reinstall the app, or rebuild it with Rust '
-      'installed.',
+      lookupAppLocalizations(PlatformDispatcher.instance.locales.first)
+          .coreRustCoreAsyncBridgeStartLinthra,
     );
   }
 

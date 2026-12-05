@@ -107,8 +107,8 @@ class _Body extends ConsumerWidget {
       return EmptyState(
         icon: Icons.menu_book_outlined,
         title: AppLocalizations.of(context)!.audiobooksAudiobookLibraries,
-        message: 'This account can\'t see a book library on your '
-            'Audiobookshelf server yet. Add one there, then refresh.',
+        message: AppLocalizations.of(context)!
+            .audiobooksAccountSeeBookLibraryAudiobookshelfServer,
       );
     }
 
