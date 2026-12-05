@@ -72,12 +72,16 @@ class CacheSettingsSection extends ConsumerWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '${CacheSize.formatBytes(used)} of '
-                  '${CacheSize.formatBytes(maxBytes)} used',
+                  AppLocalizations.of(context)!.diagnosticsCacheUsedOfMax(
+                    CacheSize.formatBytes(used),
+                    CacheSize.formatBytes(maxBytes),
+                  ),
                   style: theme.textTheme.bodyMedium,
                 ),
                 Text(
-                  '${CacheSize.formatBytes(available)} free',
+                  AppLocalizations.of(context)!.diagnosticsCacheAvailableFree(
+                    CacheSize.formatBytes(available),
+                  ),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
