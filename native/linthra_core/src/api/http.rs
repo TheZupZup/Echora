@@ -71,6 +71,7 @@ fn fetch(
     let method = match method {
         "GET" => Method::Get,
         "POST" => Method::Post,
+        "DELETE" => Method::Delete,
         _ => {
             let _ = sink.add(failed(Failure::BadRequest));
             return;

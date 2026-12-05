@@ -13,7 +13,12 @@ import '../local_network/local_network_providers.dart';
 /// concrete client — `main` needs no override because the default is already
 /// the real one.
 final jellyfinClientProvider = Provider<JellyfinClient>((ref) {
-  return HttpJellyfinClient(httpClient: guardedServerHttpClient(ref));
+  return HttpJellyfinClient(
+    httpClient: guardedServerHttpClient(
+      ref,
+      transport: ref.watch(serverTransportProvider)(),
+    ),
+  );
 });
 
 /// Coordinates URL validation + authentication on top of [jellyfinClientProvider].
