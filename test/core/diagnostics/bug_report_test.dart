@@ -1,5 +1,9 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/bug_report.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   const String diagnostics = 'Linthra diagnostics\n'
@@ -9,7 +13,7 @@ void main() {
 
   group('BugReport.markdown', () {
     test('lays out all sections with a fenced diagnostics block', () {
-      final String report = BugReport.markdown(diagnostics: diagnostics);
+      final String report = BugReport.markdown(_l10n, diagnostics: diagnostics);
 
       expect(report, contains('# Linthra bug report'));
       expect(report, contains('## Summary'));
@@ -21,15 +25,14 @@ void main() {
     });
 
     test('fills blank fields with a placeholder and a steps scaffold', () {
-      final String report = BugReport.markdown(diagnostics: diagnostics);
+      final String report = BugReport.markdown(_l10n, diagnostics: diagnostics);
 
       expect(report, contains(BugReport.fieldPlaceholder));
       expect(report, contains(BugReport.stepsScaffold));
     });
 
     test('uses the provided field values when present', () {
-      final String report = BugReport.markdown(
-        summary: 'Crash on play',
+      final String report = BugReport.markdown(_l10n, summary: 'Crash on play',
         whatHappened: 'It crashed',
         steps: '1. open\n2. play',
         expected: 'It plays',
@@ -44,11 +47,10 @@ void main() {
     });
 
     test('appends a Recent app events section only when provided', () {
-      final String without = BugReport.markdown(diagnostics: diagnostics);
+      final String without = BugReport.markdown(_l10n, diagnostics: diagnostics);
       expect(without, isNot(contains('## Recent app events')));
 
-      final String withEvents = BugReport.markdown(
-        diagnostics: diagnostics,
+      final String withEvents = BugReport.markdown(_l10n, diagnostics: diagnostics,
         recentEvents: 'lifecycle: resumed\noutput: cast',
       );
       expect(withEvents, contains('## Recent app events'));
@@ -59,15 +61,14 @@ void main() {
     });
 
     test('treats blank recent events as absent', () {
-      final String report = BugReport.markdown(
-        diagnostics: diagnostics,
+      final String report = BugReport.markdown(_l10n, diagnostics: diagnostics,
         recentEvents: '   ',
       );
       expect(report, isNot(contains('## Recent app events')));
     });
 
     test('embeds the diagnostics verbatim and adds nothing secret', () {
-      final String report = BugReport.markdown(diagnostics: diagnostics);
+      final String report = BugReport.markdown(_l10n, diagnostics: diagnostics);
       expect(report, isNot(contains('api_key')));
       expect(report.toLowerCase(), isNot(contains('password')));
     });

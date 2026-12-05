@@ -1,3 +1,5 @@
+import '../../../l10n/app_localizations.dart';
+
 /// Builds the Markdown "Report a bug" document and the GitHub "new issue" URL
 /// that prefills it.
 ///
@@ -25,7 +27,8 @@ abstract final class BugReport {
   /// [recentEvents], when non-null and non-blank, is appended as its own fenced
   /// "Recent app events" section. The four free-text fields fall back to a
   /// neutral placeholder (and steps to a numbered scaffold) when blank.
-  static String markdown({
+  static String markdown(
+    AppLocalizations l10n, {
     String summary = '',
     String whatHappened = '',
     String steps = '',
@@ -34,21 +37,21 @@ abstract final class BugReport {
     String? recentEvents,
   }) {
     final StringBuffer buffer = StringBuffer()
-      ..writeln('# Linthra bug report')
+      ..writeln(l10n.diagnosticsLinthraBugReport)
       ..writeln()
-      ..writeln('## Summary')
+      ..writeln(l10n.settingsBugReportSummaryHeading)
       ..writeln(_fieldOr(summary, fieldPlaceholder))
       ..writeln()
-      ..writeln('## What happened')
+      ..writeln(l10n.diagnosticsWhatHappened)
       ..writeln(_fieldOr(whatHappened, fieldPlaceholder))
       ..writeln()
-      ..writeln('## Steps to reproduce')
+      ..writeln(l10n.diagnosticsStepsReproduce)
       ..writeln(_fieldOr(steps, stepsScaffold))
       ..writeln()
-      ..writeln('## Expected behavior')
+      ..writeln(l10n.diagnosticsExpectedBehavior)
       ..writeln(_fieldOr(expected, fieldPlaceholder))
       ..writeln()
-      ..writeln('## Diagnostics')
+      ..writeln(l10n.settingsBugReportDiagnosticsHeading)
       ..writeln('```text')
       ..writeln(diagnostics.trim())
       ..writeln('```');
@@ -57,7 +60,7 @@ abstract final class BugReport {
     if (events != null) {
       buffer
         ..writeln()
-        ..writeln('## Recent app events')
+        ..writeln(l10n.diagnosticsRecentAppEvents)
         ..writeln('```text')
         ..writeln(events)
         ..writeln('```');

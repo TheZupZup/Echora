@@ -57,6 +57,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
     );
     final bool withEvents = _includeRecentEvents && bundle.hasRecentEvents;
     return BugReport.markdown(
+      AppLocalizations.of(context)!,
       summary: _summary.text,
       whatHappened: _whatHappened.text,
       steps: _steps.text,
