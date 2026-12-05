@@ -321,7 +321,10 @@ class _ArtistHeader extends StatelessWidget {
         ? AppLocalizations.of(context)!.librarySongCount(1)
         : AppLocalizations.of(context)!.librarySongCount(trackCount);
     final String summary = albumCount > 0
-        ? '${albumCount == 1 ? '1 album' : '$albumCount albums'} • $songs'
+        ? AppLocalizations.of(context)!.libraryAlbumsSongsCounts(
+            AppLocalizations.of(context)!.libraryAlbumCount(albumCount),
+            songs,
+          )
         : songs;
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.md),
