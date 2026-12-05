@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/jellyfin_session.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
@@ -13,9 +14,12 @@ import 'package:linthra/data/repositories/in_memory_favorites_store.dart';
 import 'package:linthra/data/repositories/jellyfin_favorites_gateway.dart';
 import 'package:linthra/data/repositories/subsonic_favorites_gateway.dart';
 import 'package:linthra/data/repositories/synced_favorites_repository.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../../core/sources/subsonic/fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _subsonicSession = SubsonicSession(
   baseUrl: 'https://nav.example.com',
@@ -161,7 +165,7 @@ void main() {
     });
 
     test('refreshFromRemote reports a failure on a server error', () async {
-      client.favoritesError = JellyfinException.notReachable();
+      client.favoritesError = JellyfinException.notReachable(_l10n);
       final repo = build(session: _session);
 
       final result = await repo.refreshFromRemote();
@@ -171,7 +175,7 @@ void main() {
 
     test('a server push failure keeps the optimistic local favourite',
         () async {
-      client.favoritesError = JellyfinException.notReachable();
+      client.favoritesError = JellyfinException.notReachable(_l10n);
       final repo = build(session: _session);
 
       await repo.setFavorite(_jellyfin('j1'), true);
@@ -303,7 +307,7 @@ void main() {
     });
 
     test('a failed server star keeps the optimistic local favourite', () async {
-      client.favoritesError = SubsonicException.notReachable();
+      client.favoritesError = SubsonicException.notReachable(_l10n);
       final repo = build(session: _subsonicSession);
 
       await repo.setFavorite(_subsonic('mf-1'), true);

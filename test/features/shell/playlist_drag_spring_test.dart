@@ -6,7 +6,7 @@ import 'package:linthra/features/shell/home_shell.dart';
 import 'package:linthra/features/shell/playlist_drag_spring.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
-final _l10n = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 Track _local(String id) => Track(id: id, title: id, uri: 'file:///$id.mp3');
 

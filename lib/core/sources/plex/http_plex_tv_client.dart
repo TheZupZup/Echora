@@ -45,7 +45,8 @@ class HttpPlexTvClient implements PlexTvClient {
     final PlexPin? pin = pinOf(await _readObject(response, PlexRead.pin));
     if (pin == null) {
       // A 2xx body without an id/code: nothing Linthra could poll.
-      throw PlexException.plexTvUnexpected(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+      throw PlexException.plexTvUnexpected(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return pin;
   }
@@ -76,7 +77,8 @@ class HttpPlexTvClient implements PlexTvClient {
     if (resources == null) {
       // /api/v2/resources answers a bare JSON array; anything else isn't a
       // response Linthra can use.
-      throw PlexException.plexTvUnexpected(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+      throw PlexException.plexTvUnexpected(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return resources;
   }
@@ -96,7 +98,8 @@ class HttpPlexTvClient implements PlexTvClient {
       await readPlexAnswer(response.bodyBytes, PlexRead.homeUsers),
     );
     if (users == null) {
-      throw PlexException.plexTvUnexpected(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+      throw PlexException.plexTvUnexpected(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return users;
   }
@@ -120,7 +123,8 @@ class HttpPlexTvClient implements PlexTvClient {
       return authToken;
     }
     // A 2xx switch with no token is unusable — there's nothing to connect with.
-    throw PlexException.plexTvUnexpected(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+    throw PlexException.plexTvUnexpected(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   }
 
   /// The headers every plex.tv call sends: `Accept: application/json`, the
@@ -142,12 +146,15 @@ class HttpPlexTvClient implements PlexTvClient {
     try {
       return await request().timeout(_timeout);
     } on TimeoutException {
-      throw PlexException.plexTvUnreachable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+      throw PlexException.plexTvUnreachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on http.ClientException {
-      throw PlexException.plexTvUnreachable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+      throw PlexException.plexTvUnreachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on Exception {
       // SocketException / HandshakeException and friends: all "can't reach".
-      throw PlexException.plexTvUnreachable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+      throw PlexException.plexTvUnreachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
   }
 
@@ -171,7 +178,9 @@ class HttpPlexTvClient implements PlexTvClient {
     PlexRead what,
   ) async {
     final PlexReply reply = await readPlexAnswer(response.bodyBytes, what);
-    if (!reply.isObject) throw PlexException.plexTvUnexpected(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+    if (!reply.isObject)
+      throw PlexException.plexTvUnexpected(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     return reply;
   }
 }

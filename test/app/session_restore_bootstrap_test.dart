@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/application_lifecycle.dart';
@@ -22,11 +23,14 @@ import 'package:linthra/data/repositories/jellyfin_session_store_provider.dart';
 import 'package:linthra/data/repositories/playback_session_store_provider.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../support/counting_audio_player.dart';
 import '../support/fake_local_file_presence.dart';
 import '../support/recording_media_session.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A home server at a LAN address, launched from somewhere else: its requests
 /// get no answer until they time out, the way a blackholed address behaves.
@@ -38,7 +42,7 @@ class _SilentServerClient extends FakeJellyfinClient {
   Future<void> verifySession(JellyfinSession session) async {
     asked = true;
     await answer.future;
-    throw JellyfinException.notReachable();
+    throw JellyfinException.notReachable(_l10n);
   }
 }
 

@@ -1,10 +1,14 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/audiobookshelf_session.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_api.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_authenticator.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_exception.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_audiobookshelf_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _status = AudiobookshelfServerStatus(
   serverVersion: '2.19.0',
@@ -108,7 +112,7 @@ void main() {
         'to an unconfirmed address', () async {
       final fake = FakeAudiobookshelfClient(
         authResult: _authResult,
-        serverStatusError: AudiobookshelfException.notReachable(),
+        serverStatusError: AudiobookshelfException.notReachable(_l10n),
       );
       final authenticator = AudiobookshelfAuthenticator(fake);
 
@@ -149,7 +153,7 @@ void main() {
         () async {
       final fake = FakeAudiobookshelfClient(
         serverStatus: _status,
-        authError: AudiobookshelfException.unauthorized(),
+        authError: AudiobookshelfException.unauthorized(_l10n),
       );
       final authenticator = AudiobookshelfAuthenticator(fake);
 

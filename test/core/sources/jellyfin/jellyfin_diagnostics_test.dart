@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_diagnostics.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_server_capabilities.dart';

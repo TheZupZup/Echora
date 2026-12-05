@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -15,8 +16,11 @@ import 'package:linthra/data/repositories/in_memory_audiobookshelf_session_store
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_controller.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_providers.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/audiobookshelf/fake_audiobookshelf_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = AudiobookshelfSession(
   baseUrl: 'https://audiobooks.example.com',
@@ -199,7 +203,7 @@ void main() {
     test('surfaces a friendly error on failure', () async {
       final container = _container(
         client: FakeAudiobookshelfClient(
-          serverStatusError: AudiobookshelfException.notAudiobookshelf(),
+          serverStatusError: AudiobookshelfException.notAudiobookshelf(_l10n),
         ),
       );
       final notifier =
@@ -420,7 +424,7 @@ void main() {
           container.read(audiobookshelfSettingsControllerProvider.notifier);
       await notifier.ensureLoaded();
 
-      client.authError = AudiobookshelfException.unauthorized();
+      client.authError = AudiobookshelfException.unauthorized(_l10n);
       final ok = await notifier.signIn(
         url: 'audiobooks.example.com',
         username: 'alice',
@@ -462,7 +466,7 @@ void main() {
           container.read(audiobookshelfSettingsControllerProvider.notifier);
       await notifier.ensureLoaded();
 
-      client.librariesError = AudiobookshelfException.serverError(500);
+      client.librariesError = AudiobookshelfException.serverError(_l10n, 500);
       await notifier.refreshLibraries();
 
       final state = container.read(audiobookshelfSettingsControllerProvider);
@@ -485,7 +489,7 @@ void main() {
           container.read(audiobookshelfSettingsControllerProvider.notifier);
       await notifier.ensureLoaded();
 
-      client.librariesError = AudiobookshelfException.serverError(500);
+      client.librariesError = AudiobookshelfException.serverError(_l10n, 500);
       await notifier.refreshLibraries();
       client.librariesError = null;
       await notifier.refreshLibraries();

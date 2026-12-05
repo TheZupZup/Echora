@@ -1,9 +1,13 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_authenticator.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_jellyfin_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 JellyfinAuthenticator _authenticator(
   FakeJellyfinClient client, {
@@ -105,7 +109,7 @@ void main() {
       // A public-info hiccup must not block an otherwise-valid sign-in; the
       // session just lacks the version.
       final client = FakeJellyfinClient(
-        serverInfoError: JellyfinException.notReachable(),
+        serverInfoError: JellyfinException.notReachable(_l10n),
         authResult: const JellyfinAuthResult(
           accessToken: 'tok',
           userId: 'u-1',
@@ -155,7 +159,7 @@ void main() {
 
     test('propagates an auth failure from the client', () async {
       final client =
-          FakeJellyfinClient(authError: JellyfinException.unauthorized());
+          FakeJellyfinClient(authError: JellyfinException.unauthorized(_l10n));
 
       await expectLater(
         _authenticator(client).signIn(

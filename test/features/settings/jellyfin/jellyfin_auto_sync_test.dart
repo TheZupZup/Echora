@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
@@ -33,11 +34,14 @@ import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.d
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_state.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../../downloads/fake_download_repository.dart';
 import '../../player/fake_playback_controller.dart';
 import 'fake_jellyfin_authenticator.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 JellyfinSession _sessionFor({
   String baseUrl = 'https://music.example.com',
@@ -232,7 +236,7 @@ void main() {
       final store = InMemoryJellyfinAutoSyncStore();
       final container = _container(
         authenticator: FakeJellyfinAuthenticator(
-          signInError: JellyfinException.unauthorized(),
+          signInError: JellyfinException.unauthorized(_l10n),
         ),
         repository: repo,
         autoSyncStore: store,
@@ -577,8 +581,8 @@ void main() {
         // The catalog fetch fails once connected, but the server itself stays
         // reachable (the fake's verifySession succeeds), so this is a
         // library-sync failure — not "server unreachable".
-        client:
-            FakeJellyfinClient(itemsError: JellyfinException.notReachable()),
+        client: FakeJellyfinClient(
+            itemsError: JellyfinException.notReachable(_l10n)),
       );
       container.read(jellyfinSettingsControllerProvider);
       await _settle();
@@ -757,7 +761,7 @@ void main() {
 
     test("bob's first sync fails: none of alice's tracks are left", () async {
       final ProviderContainer c = await aliceSyncedAndLeft();
-      client.itemsError = JellyfinException.serverError(500);
+      client.itemsError = JellyfinException.serverError(_l10n, 500);
 
       await signInAs(c, bob);
 
@@ -804,7 +808,7 @@ void main() {
       // hand, so alice is still the account recorded as auto-synced, but the
       // library holds bob's tracks.
       final ProviderContainer c = await aliceSyncedAndLeft();
-      client.itemsError = JellyfinException.serverError(500);
+      client.itemsError = JellyfinException.serverError(_l10n, 500);
       await signInAs(c, bob);
       client
         ..itemsError = null

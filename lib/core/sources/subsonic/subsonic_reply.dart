@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../native/api/subsonic.dart' as rust;
 import '../../native/linthra_bridge.dart';
 import 'subsonic_api.dart';
@@ -47,17 +50,26 @@ SubsonicException subsonicExceptionFor(
   int? status,
 ) =>
     switch (problem) {
-      rust.SubsonicProblem.unauthorized => SubsonicException.unauthorized(),
-      rust.SubsonicProblem.notSubsonic => SubsonicException.notSubsonic(),
-      rust.SubsonicProblem.serverError => SubsonicException.serverError(status),
+      rust.SubsonicProblem.unauthorized => SubsonicException.unauthorized(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.SubsonicProblem.notSubsonic => SubsonicException.notSubsonic(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.SubsonicProblem.serverError => SubsonicException.serverError(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          status),
       rust.SubsonicProblem.streamUnavailable =>
-        SubsonicException.streamUnavailable(),
+        SubsonicException.streamUnavailable(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
       rust.SubsonicProblem.unsupportedResponse =>
-        SubsonicException.unsupportedResponse(status),
+        SubsonicException.unsupportedResponse(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+            status),
       rust.SubsonicProblem.passwordRedirectRefused =>
-        SubsonicException.passwordRedirectRefused(),
-      rust.SubsonicProblem.playlistTooLong =>
-        SubsonicException.playlistTooLong(status!),
+        SubsonicException.passwordRedirectRefused(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.SubsonicProblem.playlistTooLong => SubsonicException.playlistTooLong(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          status!),
     };
 
 SubsonicServerInfo serverInfoOf(rust.SubsonicReply reply) => SubsonicServerInfo(

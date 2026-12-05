@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
@@ -28,8 +29,11 @@ import 'package:linthra/features/settings/subsonic/subsonic_settings_providers.d
 import 'package:linthra/features/settings/subsonic/subsonic_settings_state.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_sync_controller.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/subsonic/fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The session a sign-in to `music.example.com` as `alice` produces, for
 /// computing the expected account fingerprint (which reads only baseUrl +
@@ -223,7 +227,7 @@ void main() {
       final store = InMemorySubsonicAutoSyncStore();
       final container = _container(
         client: FakeSubsonicClient(
-          pingError: SubsonicException.unauthorized(),
+          pingError: SubsonicException.unauthorized(_l10n),
         ),
         repository: repo,
         autoSyncStore: store,
@@ -388,7 +392,7 @@ void main() {
       // became unreachable right after connecting.
       final container = _container(
         client: FakeSubsonicClient(
-          listError: SubsonicException.notReachable(),
+          listError: SubsonicException.notReachable(_l10n),
         ),
         repository: repo,
         autoSyncStore: store,

@@ -237,7 +237,8 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
       : error is LocalNetworkBlockedException
           ? SubsonicException(error.message,
               kind: SubsonicErrorKind.notReachable)
-          : SubsonicException.unsupportedResponse();
+          : SubsonicException.unsupportedResponse(lookupAppLocalizations(
+              PlatformDispatcher.instance.locales.first));
 
   /// Clears the saved session and resets to the disconnected state, also
   /// resetting the now-stale "Synced N tracks" status so it can't linger into a

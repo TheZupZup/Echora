@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/catalog/library_grouping.dart';
@@ -19,8 +20,11 @@ import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_availability_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/jellyfin/fake_jellyfin_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 // The variant of "a playback attempt from a previous sign-in cannot hide the
 // library of the server signed in now" (jellyfin_availability_test.dart) where
@@ -61,7 +65,7 @@ class _HangingTokenClient extends FakeJellyfinClient {
       final Completer<void> answer = Completer<void>();
       hanging.add(answer);
       await answer.future;
-      throw JellyfinException.notReachable();
+      throw JellyfinException.notReachable(_l10n);
     }
     return super.verifySession(session);
   }

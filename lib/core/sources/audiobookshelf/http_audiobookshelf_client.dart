@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../l10n/app_localizations.dart';
 import '../../models/audiobookshelf_session.dart';
 import 'audiobookshelf_api.dart';
 import 'audiobookshelf_client.dart';
@@ -40,7 +42,8 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
       await readAudiobookshelfAnswer(response.bodyBytes, AbsRead.status),
     );
     if (status == null) {
-      throw AudiobookshelfException.notAudiobookshelf();
+      throw AudiobookshelfException.notAudiobookshelf(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return status;
   }
@@ -77,7 +80,8 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
       await readAudiobookshelfAnswer(response.bodyBytes, AbsRead.auth),
     );
     if (result == null) {
-      throw AudiobookshelfException.notAudiobookshelf();
+      throw AudiobookshelfException.notAudiobookshelf(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return result;
   }
@@ -106,7 +110,8 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
       await readAudiobookshelfAnswer(response.bodyBytes, AbsRead.auth),
     );
     if (result == null) {
-      throw AudiobookshelfException.unsupportedResponse();
+      throw AudiobookshelfException.unsupportedResponse(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return result;
   }
@@ -165,13 +170,16 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
     try {
       return await request().timeout(_timeout);
     } on TimeoutException {
-      throw AudiobookshelfException.notReachable();
+      throw AudiobookshelfException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on http.ClientException {
-      throw AudiobookshelfException.notReachable();
+      throw AudiobookshelfException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on Exception {
       // SocketException / HandshakeException and friends: all "can't reach
       // it".
-      throw AudiobookshelfException.notReachable();
+      throw AudiobookshelfException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
   }
 

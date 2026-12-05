@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../l10n/app_localizations.dart';
 import '../../models/lyrics.dart';
 import '../../models/subsonic_session.dart';
 import '../../services/lyrics_text_parser.dart';
@@ -339,7 +341,8 @@ class HttpSubsonicClient implements SubsonicClient {
     for (final SubsonicPlaylistDto dto in playlists.reversed) {
       if (dto.name == name) return dto.id;
     }
-    throw SubsonicException.unsupportedResponse();
+    throw SubsonicException.unsupportedResponse(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   }
 
   @override
@@ -596,7 +599,8 @@ class HttpSubsonicClient implements SubsonicClient {
     try {
       return await request().timeout(_timeout);
     } on TimeoutException {
-      throw SubsonicException.notReachable();
+      throw SubsonicException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on Exception catch (error) {
       throw _classifyTransportError(error);
     }
@@ -614,16 +618,19 @@ class HttpSubsonicClient implements SubsonicClient {
   SubsonicException _classifyTransportError(Object error) {
     final String text = '${error.runtimeType} $error'.toLowerCase();
     if (text.contains('cleartext')) {
-      return SubsonicException.cleartextBlocked();
+      return SubsonicException.cleartextBlocked(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     if (text.contains('handshake') ||
         text.contains('certificate') ||
         text.contains('tlsexception')) {
-      return SubsonicException.insecureConnection();
+      return SubsonicException.insecureConnection(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     // SocketException (DNS / refused) and any other transport error: all "can't
     // reach it".
-    return SubsonicException.notReachable();
+    return SubsonicException.notReachable(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   }
 
   /// [Lyrics] from an OpenSubsonic `getLyricsBySongId` answer

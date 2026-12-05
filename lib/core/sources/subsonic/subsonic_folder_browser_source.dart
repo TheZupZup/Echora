@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../l10n/app_localizations.dart';
@@ -65,7 +66,8 @@ class SubsonicFolderBrowserSource implements FolderBrowsableMusicSource {
     if (folderId.startsWith(_directoryPrefix)) {
       return _fetchDirectory(folderId.substring(_directoryPrefix.length));
     }
-    throw SubsonicException.unsupportedResponse();
+    throw SubsonicException.unsupportedResponse(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   }
 
   Future<MusicFolderListing> _fetchIndex(String musicFolderId) async {
@@ -129,10 +131,12 @@ class SubsonicFolderBrowserSource implements FolderBrowsableMusicSource {
                 ))
           .timeout(_timeout);
     } on TimeoutException {
-      throw SubsonicException.notReachable();
+      throw SubsonicException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on Exception {
       // The URI carries a salt/token, so never echo the low-level exception.
-      throw SubsonicException.notReachable();
+      throw SubsonicException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
 
     return usableOrThrow(await readSubsonicAnswer(

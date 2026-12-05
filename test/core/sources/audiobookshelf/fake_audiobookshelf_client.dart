@@ -1,9 +1,13 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:linthra/core/models/audiobookshelf_session.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_api.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_client.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_exception.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A configurable [AudiobookshelfClient] that returns canned responses (or
 /// throws) and records what it was asked, so the authenticator can be tested
@@ -90,7 +94,7 @@ class FakeAudiobookshelfClient implements AudiobookshelfClient {
     if (serverStatusError != null) throw serverStatusError!;
     final AudiobookshelfServerStatus? status = serverStatus;
     if (status == null) {
-      throw AudiobookshelfException.notReachable();
+      throw AudiobookshelfException.notReachable(_l10n);
     }
     return status;
   }
@@ -107,7 +111,7 @@ class FakeAudiobookshelfClient implements AudiobookshelfClient {
     if (authError != null) throw authError!;
     final AudiobookshelfAuthResult? result = authResult;
     if (result == null) {
-      throw AudiobookshelfException.unauthorized();
+      throw AudiobookshelfException.unauthorized(_l10n);
     }
     return result;
   }
@@ -123,7 +127,7 @@ class FakeAudiobookshelfClient implements AudiobookshelfClient {
     if (refreshError != null) throw refreshError!;
     final AudiobookshelfAuthResult? result = refreshResult;
     if (result == null || !_spentRefreshTokens.add(refreshToken)) {
-      throw AudiobookshelfException.unauthorized();
+      throw AudiobookshelfException.unauthorized(_l10n);
     }
     acceptedAccessTokens?.add(result.accessToken);
     return result;
@@ -133,7 +137,7 @@ class FakeAudiobookshelfClient implements AudiobookshelfClient {
     requestTokens.add(session.accessToken);
     final Set<String>? accepted = acceptedAccessTokens;
     if (accepted != null && !accepted.contains(session.accessToken)) {
-      throw AudiobookshelfException.unauthorized();
+      throw AudiobookshelfException.unauthorized(_l10n);
     }
   }
 

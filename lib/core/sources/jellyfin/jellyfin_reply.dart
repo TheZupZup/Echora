@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../native/api/jellyfin.dart' as rust;
 import '../../native/linthra_bridge.dart';
 import 'jellyfin_api.dart';
@@ -16,7 +19,9 @@ Future<rust.JellyfinReply> readJellyfinAnswer(
 ) async {
   await LinthraBridgeLoader.ensureReady();
   final rust.JellyfinReply reply = rust.readJellyfin(body: body, what: what);
-  if (!reply.isObject) throw JellyfinException.notJellyfin();
+  if (!reply.isObject)
+    throw JellyfinException.notJellyfin(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   return reply;
 }
 
@@ -27,17 +32,26 @@ JellyfinException jellyfinExceptionFor(
   int? status,
 ) =>
     switch (problem) {
-      rust.JellyfinProblem.unauthorized => JellyfinException.unauthorized(),
-      rust.JellyfinProblem.notJellyfin => JellyfinException.notJellyfin(),
-      rust.JellyfinProblem.serverError =>
-        JellyfinException.serverError(status ?? 500),
-      rust.JellyfinProblem.webPage => JellyfinException.webPage(),
-      rust.JellyfinProblem.notAudioStream => JellyfinException.notAudioStream(),
+      rust.JellyfinProblem.unauthorized => JellyfinException.unauthorized(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.JellyfinProblem.notJellyfin => JellyfinException.notJellyfin(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.JellyfinProblem.serverError => JellyfinException.serverError(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          status ?? 500),
+      rust.JellyfinProblem.webPage => JellyfinException.webPage(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.JellyfinProblem.notAudioStream => JellyfinException.notAudioStream(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
       rust.JellyfinProblem.streamUnavailable =>
-        JellyfinException.streamUnavailable(),
+        JellyfinException.streamUnavailable(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
       rust.JellyfinProblem.unsupportedResponse =>
-        JellyfinException.unsupportedResponse(status),
-      rust.JellyfinProblem.notReachable => JellyfinException.notReachable(),
+        JellyfinException.unsupportedResponse(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+            status),
+      rust.JellyfinProblem.notReachable => JellyfinException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
     };
 
 JellyfinServerInfo serverInfoOf(rust.JellyfinServerInfo i) =>

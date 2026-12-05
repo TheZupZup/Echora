@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../native/api/audiobookshelf.dart' as rust;
 import '../../native/linthra_bridge.dart';
 import 'audiobookshelf_api.dart';
@@ -22,7 +25,9 @@ Future<rust.AbsReply> readAudiobookshelfAnswer(
     what: what,
     requestedPage: requestedPage,
   );
-  if (!reply.isObject) throw AudiobookshelfException.notAudiobookshelf();
+  if (!reply.isObject)
+    throw AudiobookshelfException.notAudiobookshelf(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   return reply;
 }
 
@@ -89,9 +94,13 @@ AudiobookshelfLibraryItemsPage itemsPageOf(rust.AbsReply reply) {
 AudiobookshelfException? audiobookshelfStatusProblem(int code) =>
     switch (rust.audiobookshelfStatus(code: code)) {
       rust.AbsStatus.ok => null,
-      rust.AbsStatus.unauthorized =>
-        AudiobookshelfException.unauthorized(statusCode: code),
-      rust.AbsStatus.serverError => AudiobookshelfException.serverError(code),
+      rust.AbsStatus.unauthorized => AudiobookshelfException.unauthorized(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          statusCode: code),
+      rust.AbsStatus.serverError => AudiobookshelfException.serverError(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          code),
       rust.AbsStatus.notAudiobookshelf =>
-        AudiobookshelfException.notAudiobookshelf(),
+        AudiobookshelfException.notAudiobookshelf(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
     };

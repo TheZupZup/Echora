@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../l10n/app_localizations.dart';
 import '../../models/jellyfin_session.dart';
 import '../../models/lyrics.dart';
 import '../../native/api/jellyfin.dart' as rust;
@@ -89,7 +91,8 @@ class HttpJellyfinClient implements JellyfinClient {
         (await readJellyfinAnswer(response.bodyBytes, JellyfinRead.serverInfo))
             .serverInfo;
     if (info == null) {
-      throw JellyfinException.notJellyfin();
+      throw JellyfinException.notJellyfin(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return serverInfoOf(info);
   }
@@ -122,7 +125,8 @@ class HttpJellyfinClient implements JellyfinClient {
     final rust.JellyfinAuth? result =
         (await readJellyfinAnswer(response.bodyBytes, JellyfinRead.auth)).auth;
     if (result == null) {
-      throw JellyfinException.notJellyfin();
+      throw JellyfinException.notJellyfin(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return authResultOf(result);
   }
@@ -484,7 +488,9 @@ class HttpJellyfinClient implements JellyfinClient {
         .id;
     final String? id = units == null ? null : String.fromCharCodes(units);
     if (id == null) {
-      throw JellyfinException.unsupportedResponse(response.statusCode);
+      throw JellyfinException.unsupportedResponse(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          response.statusCode);
     }
     return id;
   }
@@ -541,7 +547,8 @@ class HttpJellyfinClient implements JellyfinClient {
     if (entryIds.isEmpty) {
       // The server didn't expose entry ids (or the items are already gone):
       // surface an honest "couldn't use the response" rather than a silent ok.
-      throw JellyfinException.unsupportedResponse();
+      throw JellyfinException.unsupportedResponse(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     final Uri uri = JellyfinEndpoints.removePlaylistEntries(
       session.baseUrl,
@@ -584,12 +591,15 @@ class HttpJellyfinClient implements JellyfinClient {
     try {
       return await request().timeout(_timeout);
     } on TimeoutException {
-      throw JellyfinException.notReachable();
+      throw JellyfinException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on http.ClientException {
-      throw JellyfinException.notReachable();
+      throw JellyfinException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on Exception {
       // SocketException / HandshakeException and friends: all "can't reach it".
-      throw JellyfinException.notReachable();
+      throw JellyfinException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
   }
 
@@ -629,7 +639,9 @@ class HttpJellyfinClient implements JellyfinClient {
   ) async {
     final JellyfinReply reply =
         await readJellyfinAnswer(response.bodyBytes, what);
-    if (!reply.setKnown) throw JellyfinException.unsupportedResponse();
+    if (!reply.setKnown)
+      throw JellyfinException.unsupportedResponse(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     return reply;
   }
 }

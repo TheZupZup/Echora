@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/app_info.dart';
 import 'package:linthra/core/diagnostics/app_diagnostics.dart';

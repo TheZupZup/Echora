@@ -1,3 +1,5 @@
+import '../../../l10n/app_localizations.dart';
+
 /// The category of a [SubsonicException].
 ///
 /// Lets the UI react to the *kind* of failure (re-prompt for credentials on
@@ -67,76 +69,74 @@ class SubsonicException implements Exception {
       : kind = SubsonicErrorKind.invalidUrl,
         statusCode = null;
 
-  factory SubsonicException.notReachable() => const SubsonicException(
-        "Couldn't reach the server. Check the address and that you're online. "
-        'If your server is behind a reverse proxy or Cloudflare, make sure it '
-        'is running.',
+  factory SubsonicException.notReachable(AppLocalizations l10n) =>
+      SubsonicException(
+        l10n.subsonicCouldnReachServerCheckAddressRe,
         kind: SubsonicErrorKind.notReachable,
       );
 
-  factory SubsonicException.cleartextBlocked() => const SubsonicException(
-        'The insecure http:// connection to your server was blocked. Use an '
-        'https:// address, or allow cleartext (http) access for a server on '
-        'your local network.',
+  factory SubsonicException.cleartextBlocked(AppLocalizations l10n) =>
+      SubsonicException(
+        l10n.subsonicInsecureHttpBlocked,
         kind: SubsonicErrorKind.cleartextBlocked,
       );
 
   /// Legacy sign-in asked for on an address that isn't https. Refused before
   /// anything is sent: the password would cross the network in the clear.
-  factory SubsonicException.legacyNeedsHttps() => const SubsonicException(
-        'Legacy sign-in sends your password with every request, so it only '
-        'works with an https:// address.',
+  factory SubsonicException.legacyNeedsHttps(AppLocalizations l10n) =>
+      SubsonicException(
+        l10n.subsonicLegacySignSendsPassword,
         kind: SubsonicErrorKind.cleartextBlocked,
       );
 
   /// A redirect answered a request carrying the legacy password. It was not
   /// followed: the password goes only to the address the user entered.
-  factory SubsonicException.passwordRedirectRefused() =>
-      const SubsonicException(
-        'Your server redirected the request. With legacy sign-in, Linthra only '
-        'sends your password to the exact address you entered, so sign in with '
-        'the address your server redirects to.',
+  factory SubsonicException.passwordRedirectRefused(AppLocalizations l10n) =>
+      SubsonicException(
+        l10n.subsonicServerRedirectedRequestLegacySignLinthra,
         kind: SubsonicErrorKind.insecureConnection,
       );
 
-  factory SubsonicException.insecureConnection() => const SubsonicException(
-        "Couldn't verify your server's security certificate. If it uses a "
-        'self-signed certificate, put it behind a reverse proxy with a trusted '
-        'certificate, or use http:// on a trusted local network.',
+  factory SubsonicException.insecureConnection(AppLocalizations l10n) =>
+      SubsonicException(
+        l10n.subsonicCouldnVerifySecurityCertificate,
         kind: SubsonicErrorKind.insecureConnection,
       );
 
-  factory SubsonicException.unauthorized() => const SubsonicException(
-        'Your username or password was not accepted by the server.',
+  factory SubsonicException.unauthorized(AppLocalizations l10n) =>
+      SubsonicException(
+        l10n.audiobookshelfUsernamePasswordAcceptedServer,
         kind: SubsonicErrorKind.unauthorized,
       );
 
-  factory SubsonicException.notSubsonic() => const SubsonicException(
-        "That address responded, but it doesn't look like a Subsonic-compatible "
-        'server (such as Navidrome). Double-check the URL — point it at the '
-        'server root, not a sub-page.',
+  factory SubsonicException.notSubsonic(AppLocalizations l10n) =>
+      SubsonicException(
+        l10n.subsonicAddressRespondedDoesnLookLikeSubsonic,
         kind: SubsonicErrorKind.notSubsonic,
       );
 
-  factory SubsonicException.serverError([int? statusCode]) => SubsonicException(
-        'Your music server reported an error'
-        '${statusCode != null ? ' (HTTP $statusCode)' : ''}. '
-        'Try again in a moment.',
+  factory SubsonicException.serverError(AppLocalizations l10n,
+          [int? statusCode]) =>
+      SubsonicException(
+        l10n.subsonicMusicServerReportedError(
+          statusCode != null ? ' (HTTP $statusCode)' : '',
+        ),
         kind: SubsonicErrorKind.serverError,
         statusCode: statusCode,
       );
 
-  factory SubsonicException.streamUnavailable() => const SubsonicException(
-        "This track isn't available from your server right now. "
-        'It may have been moved or removed.',
+  factory SubsonicException.streamUnavailable(AppLocalizations l10n) =>
+      SubsonicException(
+        l10n.subsonicTrackIsnAvailableServerRightNow,
         kind: SubsonicErrorKind.streamUnavailable,
       );
 
-  factory SubsonicException.unsupportedResponse([int? statusCode]) =>
+  factory SubsonicException.unsupportedResponse(AppLocalizations l10n,
+          [int? statusCode]) =>
       SubsonicException(
-        'Your music server returned a response Linthra could not use'
-        '${statusCode != null ? ' (HTTP $statusCode)' : ''}. '
-        'It may be running an unsupported version.',
+        l10n.subsonicMusicServerReturnedResponseUse(
+          statusCode != null ? ' (HTTP $statusCode)' : '',
+        ),
         kind: SubsonicErrorKind.unsupportedResponse,
         statusCode: statusCode,
       );
@@ -145,18 +145,14 @@ class SubsonicException implements Exception {
   /// server or a proxy in front of it: the URL of a GET (HTTP 414, or 431),
   /// or the body of a form post (HTTP 413). Kept apart from [notSubsonic]:
   /// the address is right, only this request was too big.
-  factory SubsonicException.playlistTooLong(int statusCode) =>
+  factory SubsonicException.playlistTooLong(
+    AppLocalizations l10n,
+    int statusCode,
+  ) =>
       SubsonicException(
         statusCode == 413
-            ? 'This playlist has too many songs to send to your server in one '
-                'request: the server, or a proxy in front of it, turned it '
-                "down as too large (HTTP 413). Raise the proxy's request size "
-                'limit.'
-            : 'This playlist has too many songs to send to your server in one '
-                'request: the server, or a proxy in front of it, turned it '
-                "down as too long (HTTP $statusCode). Raise the proxy's URL "
-                'length limit, or use a server version that supports '
-                'OpenSubsonic form posts.',
+            ? l10n.subsonicPlaylistManySongsSendServerRequest
+            : l10n.subsonicPlaylistManySongsSendServerRequest2(statusCode),
         kind: SubsonicErrorKind.unsupportedResponse,
         statusCode: statusCode,
       );

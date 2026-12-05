@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/plex_session.dart';
@@ -15,7 +15,7 @@ import 'package:linthra/features/shell/source_status.dart';
 import 'package:linthra/features/shell/source_status_providers.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
-final _l10n = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The sidebar's source status, below the widget that draws it (#425).
 ///

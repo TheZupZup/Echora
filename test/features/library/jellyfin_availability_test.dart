@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/catalog/library_grouping.dart';
@@ -171,7 +171,8 @@ Future<void> _settle(ProviderContainer container) async {
 void main() {
   group('app starts while Jellyfin is unreachable', () {
     test('excludes Jellyfin tracks and keeps local music usable', () async {
-      final boot = await _boot(verifyError: JellyfinException.notReachable());
+      final boot =
+          await _boot(verifyError: JellyfinException.notReachable(_l10n));
       final ProviderContainer c = boot.container;
 
       expect(
@@ -193,7 +194,8 @@ void main() {
     });
 
     test('keeps the connection configured and every record intact', () async {
-      final boot = await _boot(verifyError: JellyfinException.notReachable());
+      final boot =
+          await _boot(verifyError: JellyfinException.notReachable(_l10n));
       final ProviderContainer c = boot.container;
 
       // The saved server configuration is untouched — the user does not have to
@@ -219,7 +221,8 @@ void main() {
 
     test('a rejected session reads as an authentication error, not offline',
         () async {
-      final boot = await _boot(verifyError: JellyfinException.unauthorized());
+      final boot =
+          await _boot(verifyError: JellyfinException.unauthorized(_l10n));
       expect(
         boot.container.read(jellyfinAvailabilityProvider).status,
         SourceAvailability.authenticationError,
@@ -232,7 +235,7 @@ void main() {
 
     test('keeps Jellyfin tracks that are available offline', () async {
       final boot = await _boot(
-        verifyError: JellyfinException.notReachable(),
+        verifyError: JellyfinException.notReachable(_l10n),
         offlineKeys: <String>{
           CachedTrack.cacheKeyForTrack(_jellyfinTracks.first),
         },
@@ -264,7 +267,7 @@ void main() {
       final ProviderContainer c = boot.container;
       expect(c.read(libraryUnifiedTracksProvider), hasLength(4));
 
-      boot.client.verifyError = JellyfinException.notReachable();
+      boot.client.verifyError = JellyfinException.notReachable(_l10n);
       await c.read(jellyfinAvailabilityProvider.notifier).refresh();
 
       expect(c.read(jellyfinAvailabilityProvider).status,
@@ -345,7 +348,7 @@ void main() {
           SourceAvailability.available);
 
       // The old address finally gives up.
-      client.verifyError = JellyfinException.notReachable();
+      client.verifyError = JellyfinException.notReachable(_l10n);
       client.hanging.single.complete();
       expect(await playing, isA<PlaybackResolutionException>());
       client.verifyError = null;
@@ -358,7 +361,8 @@ void main() {
 
   group('unreachable -> connected', () {
     test('tracks reappear on their own, with no reconnect or rescan', () async {
-      final boot = await _boot(verifyError: JellyfinException.notReachable());
+      final boot =
+          await _boot(verifyError: JellyfinException.notReachable(_l10n));
       final ProviderContainer c = boot.container;
       expect(c.read(libraryUnifiedTracksProvider), hasLength(2));
 
@@ -377,7 +381,8 @@ void main() {
     });
 
     test('a successful playback resolution restores them too', () async {
-      final boot = await _boot(verifyError: JellyfinException.notReachable());
+      final boot =
+          await _boot(verifyError: JellyfinException.notReachable(_l10n));
       final ProviderContainer c = boot.container;
       expect(c.read(libraryUnifiedTracksProvider), hasLength(2));
 
@@ -393,7 +398,7 @@ void main() {
       final ProviderContainer c = boot.container;
       final notifier = c.read(jellyfinAvailabilityProvider.notifier);
 
-      boot.client.verifyError = JellyfinException.notReachable();
+      boot.client.verifyError = JellyfinException.notReachable(_l10n);
       await notifier.refresh();
       expect(c.read(libraryUnifiedTracksProvider), hasLength(2));
 
@@ -401,7 +406,7 @@ void main() {
       await notifier.refresh();
       expect(c.read(libraryUnifiedTracksProvider), hasLength(4));
 
-      boot.client.verifyError = JellyfinException.notReachable();
+      boot.client.verifyError = JellyfinException.notReachable(_l10n);
       await notifier.refresh();
       expect(c.read(libraryUnifiedTracksProvider), hasLength(2));
 

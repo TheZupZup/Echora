@@ -250,7 +250,9 @@ class AudiobookshelfSettingsController
           : error is LocalNetworkBlockedException
               ? AudiobookshelfException(error.message,
                   kind: AudiobookshelfErrorKind.notReachable)
-              : AudiobookshelfException.unsupportedResponse();
+              : AudiobookshelfException.unsupportedResponse(
+                  lookupAppLocalizations(
+                      PlatformDispatcher.instance.locales.first));
 
   /// Runs [request] for [session], renewing the tokens once when the server
   /// says the access token has expired (a 401), then running [request] once
@@ -285,7 +287,9 @@ class AudiobookshelfSettingsController
         rethrow;
       }
       final AudiobookshelfSession? renewed = await _renewAfter(first);
-      if (renewed == null) throw AudiobookshelfException.sessionExpired();
+      if (renewed == null)
+        throw AudiobookshelfException.sessionExpired(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
       try {
         return await request(renewed);
       } on AudiobookshelfException catch (retryError) {
@@ -297,7 +301,8 @@ class AudiobookshelfSettingsController
         // renewing again would spend the next refresh token the same way, on
         // every request. Only a new sign-in gets past this.
         if (identical(_session, renewed)) _refused = renewed;
-        throw AudiobookshelfException.sessionExpired();
+        throw AudiobookshelfException.sessionExpired(
+            lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
       }
     }
   }
@@ -356,7 +361,8 @@ class AudiobookshelfSettingsController
     }
     if (result.userId != stale.userId) {
       // Tokens for some other account are never adopted.
-      throw AudiobookshelfException.unsupportedResponse();
+      throw AudiobookshelfException.unsupportedResponse(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     final AudiobookshelfSession renewed = AudiobookshelfSession(
       baseUrl: stale.baseUrl,

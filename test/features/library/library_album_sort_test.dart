@@ -30,7 +30,7 @@ import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
 import 'fake_remote_track_downloader.dart';
 
-final _l10n = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// "Ancient" has been on Jellyfin since 2020, but Linthra only synced it
 /// yesterday. "Brand New" went up on Jellyfin this week, one song a day later

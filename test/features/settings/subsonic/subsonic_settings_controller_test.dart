@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
@@ -14,9 +15,12 @@ import 'package:linthra/data/repositories/subsonic_session_store_provider.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_controller.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_providers.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/services/remote_cache/fake_remote_cache_store.dart';
 import '../../../core/sources/subsonic/fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = SubsonicSession(
   baseUrl: 'https://music.example.com',
@@ -152,7 +156,8 @@ void main() {
 
     test('surfaces a friendly error on failure', () async {
       final container = _container(
-        client: FakeSubsonicClient(pingError: SubsonicException.unauthorized()),
+        client: FakeSubsonicClient(
+            pingError: SubsonicException.unauthorized(_l10n)),
       );
       final notifier =
           container.read(subsonicSettingsControllerProvider.notifier);
@@ -205,7 +210,8 @@ void main() {
     test('does not persist anything on failure', () async {
       final store = InMemorySubsonicSessionStore();
       final container = _container(
-        client: FakeSubsonicClient(pingError: SubsonicException.unauthorized()),
+        client: FakeSubsonicClient(
+            pingError: SubsonicException.unauthorized(_l10n)),
         store: store,
       );
       final notifier =

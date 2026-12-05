@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -9,6 +10,9 @@ import 'package:linthra/core/services/remote_track_downloader.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_download_source.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_track_downloader.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A configurable [JellyfinDownloadSource] that drives each download outcome
 /// without a real server: verification can throw, and the minted URL can be
@@ -105,7 +109,7 @@ void main() {
 
     test('surfaces a verification failure', () async {
       final source = _FakeDownloadSource(
-        verifyError: JellyfinException.unauthorized(),
+        verifyError: JellyfinException.unauthorized(_l10n),
       );
 
       await expectLater(

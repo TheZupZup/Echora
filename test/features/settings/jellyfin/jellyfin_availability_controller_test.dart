@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/lifecycle/app_visibility.dart';
@@ -16,8 +17,11 @@ import 'package:linthra/data/repositories/jellyfin_session_store_provider.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_availability_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const JellyfinSession _session = JellyfinSession(
   baseUrl: 'http://192.168.22.1:8096',
@@ -118,7 +122,7 @@ void main() {
   test('probes a restored session at startup and records the outcome',
       () async {
     final client =
-        FakeJellyfinClient(verifyError: JellyfinException.notReachable());
+        FakeJellyfinClient(verifyError: JellyfinException.notReachable(_l10n));
     final container = _container(saved: _session, client: client);
     await _settle();
 
@@ -153,7 +157,7 @@ void main() {
   test('a stale in-flight probe cannot overwrite a newer answer', () async {
     final client = _GatedJellyfinClient()
       ..gate = Completer<void>()
-      ..verifyError = JellyfinException.notReachable();
+      ..verifyError = JellyfinException.notReachable(_l10n);
     final container = _container(saved: _session, client: client);
     await _settle();
     expect(container.read(jellyfinAvailabilityProvider).status,
@@ -189,7 +193,7 @@ void main() {
 
   test('the background poll re-probes a configured server', () async {
     final client =
-        FakeJellyfinClient(verifyError: JellyfinException.notReachable());
+        FakeJellyfinClient(verifyError: JellyfinException.notReachable(_l10n));
     final container = _container(
       saved: _session,
       client: client,
@@ -217,8 +221,8 @@ void main() {
     test('re-probes a server it found unreachable', () async {
       final _Network network = _Network();
       addTearDown(network.changes.close);
-      final client =
-          FakeJellyfinClient(verifyError: JellyfinException.notReachable());
+      final client = FakeJellyfinClient(
+          verifyError: JellyfinException.notReachable(_l10n));
       final container =
           _container(saved: _session, client: client, network: network);
       await _settle();

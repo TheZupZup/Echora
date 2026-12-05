@@ -13,6 +13,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/audiobookshelf/fake_audiobookshelf_client.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 const _session = AudiobookshelfSession(
   baseUrl: 'https://audiobooks.example.com',
   userId: 'user-1',
@@ -148,7 +150,7 @@ void main() {
   testWidgets('a failed listing offers a retry', (tester) async {
     final client = FakeAudiobookshelfClient(
       libraries: <AudiobookshelfLibraryDto>[_bookLibrary],
-      libraryItemsError: AudiobookshelfException.notReachable(),
+      libraryItemsError: AudiobookshelfException.notReachable(_l10n),
     );
     client.itemsByLibrary['lib-books'] = <AudiobookshelfLibraryItemDto>[
       _book('item-1', 'The Hobbit'),
@@ -297,7 +299,7 @@ class _OneLibraryFailsClient extends FakeAudiobookshelfClient {
     if (libraryId == failingLibraryId) {
       itemRequests.add((libraryId: libraryId, limit: limit, page: page));
       return Future<AudiobookshelfLibraryItemsPage>.error(
-        AudiobookshelfException.serverError(500),
+        AudiobookshelfException.serverError(_l10n, 500),
       );
     }
     return super.fetchLibraryItems(

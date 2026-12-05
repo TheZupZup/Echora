@@ -10,6 +10,7 @@
 // or wait on, a refresh of every server that is still out.
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/jellyfin_session.dart';
 import 'package:linthra/core/models/playlist.dart';
@@ -23,9 +24,12 @@ import 'package:linthra/data/repositories/in_memory_playlist_store.dart';
 import 'package:linthra/data/repositories/jellyfin_playlist_gateway.dart';
 import 'package:linthra/data/repositories/subsonic_playlist_gateway.dart';
 import 'package:linthra/data/repositories/synced_playlist_repository.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../../core/sources/subsonic/fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const JellyfinSession _jellyfinSession = JellyfinSession(
   baseUrl: 'https://music.example.com',
@@ -141,7 +145,7 @@ void main() {
   test(
       'Jellyfin failing keeps its playlists while Navidrome brings in a new '
       'one', () async {
-    jellyfin.playlistError = JellyfinException.notReachable();
+    jellyfin.playlistError = JellyfinException.notReachable(_l10n);
     subsonic
       ..playlists = <SubsonicPlaylistDto>[
         const SubsonicPlaylistDto(id: 's-1', name: 'Nav Mix'),
@@ -168,7 +172,7 @@ void main() {
 
   test('a refresh of Jellyfin alone that fails never asks Navidrome', () async {
     final int navidromeBefore = subsonic.listings;
-    jellyfin.playlistError = JellyfinException.notReachable();
+    jellyfin.playlistError = JellyfinException.notReachable(_l10n);
 
     final PlaylistSyncResult result =
         await repository.refreshFromRemote(source: PlaylistSource.jellyfin);
@@ -184,7 +188,7 @@ void main() {
   test('a refresh of Navidrome alone syncs while Jellyfin is failing',
       () async {
     final int jellyfinBefore = jellyfin.listings;
-    jellyfin.playlistError = JellyfinException.notReachable();
+    jellyfin.playlistError = JellyfinException.notReachable(_l10n);
     subsonic.playlistSongIds = <String, List<String>>{
       's-1': <String>['x', 'w'],
     };

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../l10n/app_localizations.dart';
@@ -98,10 +99,12 @@ class JellyfinFolderBrowserSource implements FolderBrowsableMusicSource {
         ),
       }).timeout(_timeout);
     } on TimeoutException {
-      throw JellyfinException.notReachable();
+      throw JellyfinException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on Exception {
       // Never include the low-level error: it may contain request details.
-      throw JellyfinException.notReachable();
+      throw JellyfinException.notReachable(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
 
     final rust.JellyfinVerdict verdict = rust.judgeJellyfinStatus(

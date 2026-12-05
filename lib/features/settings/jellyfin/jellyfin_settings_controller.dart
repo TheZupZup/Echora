@@ -233,7 +233,8 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
       : error is LocalNetworkBlockedException
           ? JellyfinException(error.message,
               kind: JellyfinErrorKind.notReachable)
-          : JellyfinException.unsupportedResponse();
+          : JellyfinException.unsupportedResponse(lookupAppLocalizations(
+              PlatformDispatcher.instance.locales.first));
 
   /// Clears the saved session and resets to the disconnected state.
   ///

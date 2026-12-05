@@ -10,6 +10,7 @@
 // write.
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/safe_event_log.dart';
@@ -25,8 +26,11 @@ import 'package:linthra/data/repositories/music_library_repository_provider.dart
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const JellyfinSession _alice = JellyfinSession(
   baseUrl: 'https://music.example.com',
@@ -113,7 +117,7 @@ void main() {
       'a fetch that fails after a sign-out goes idle without a probe, a '
       'breadcrumb or a write', () async {
     final _HeldClient client =
-        _HeldClient(itemsError: JellyfinException.serverError(503));
+        _HeldClient(itemsError: JellyfinException.serverError(_l10n, 503));
     final _RecordingRepository repository = _RecordingRepository();
     final ProviderContainer container = ProviderContainer(
       overrides: _overrides(
@@ -143,7 +147,7 @@ void main() {
       "a fetch that fails after a switch to another account leaves the new "
       "account's card alone", () async {
     final _HeldClient aliceClient =
-        _HeldClient(itemsError: JellyfinException.notReachable());
+        _HeldClient(itemsError: JellyfinException.notReachable(_l10n));
     final FakeJellyfinClient bobClient = FakeJellyfinClient();
     final _RecordingRepository repository = _RecordingRepository();
     final ProviderContainer container = ProviderContainer(

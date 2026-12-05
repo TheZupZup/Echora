@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/external_link_launcher_provider.dart';
@@ -606,7 +606,8 @@ void main() {
     test('surfaces a friendly, token-free error when the token is rejected',
         () async {
       final container = _container(
-        client: FakePlexClient(identityError: PlexException.unauthorized(_l10n)),
+        client:
+            FakePlexClient(identityError: PlexException.unauthorized(_l10n)),
       );
       final notifier = container.read(plexSettingsControllerProvider.notifier);
       await _settle();
@@ -721,7 +722,8 @@ void main() {
     test('does not persist anything on a rejected token', () async {
       final store = InMemoryPlexSessionStore();
       final container = _container(
-        client: FakePlexClient(identityError: PlexException.unauthorized(_l10n)),
+        client:
+            FakePlexClient(identityError: PlexException.unauthorized(_l10n)),
         store: store,
       );
       final notifier = container.read(plexSettingsControllerProvider.notifier);
@@ -1066,7 +1068,8 @@ void main() {
 
     test('a failed listing never shrinks the selection', () async {
       final container = _container(
-        client: FakePlexClient(sectionsError: PlexException.notReachable(_l10n)),
+        client:
+            FakePlexClient(sectionsError: PlexException.notReachable(_l10n)),
         store: InMemoryPlexSessionStore(
           initialSession:
               _session.copyWith(selectedSectionKeys: const <String>['5', '9']),

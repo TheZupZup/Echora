@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/playback_source.dart';
 import 'package:linthra/core/models/track.dart';
@@ -125,7 +125,8 @@ void main() {
 
   test('maps a server-side error (5xx) to serverUnreachable', () async {
     final resolver = PlexPlayableUriResolver(
-      () => _FakeStreamSource(resolveError: PlexException.serverError(_l10n, 503)),
+      () => _FakeStreamSource(
+          resolveError: PlexException.serverError(_l10n, 503)),
     );
     await expectLater(
       resolver.resolve(_track),
@@ -138,8 +139,8 @@ void main() {
     // The client reports a 2xx Plex envelope it couldn't use — e.g. a metadata
     // lookup whose MediaContainer carried no item ("missing metadata").
     final resolver = PlexPlayableUriResolver(
-      () =>
-          _FakeStreamSource(resolveError: PlexException.unsupportedResponse(_l10n)),
+      () => _FakeStreamSource(
+          resolveError: PlexException.unsupportedResponse(_l10n)),
     );
     await expectLater(
       resolver.resolve(_track),

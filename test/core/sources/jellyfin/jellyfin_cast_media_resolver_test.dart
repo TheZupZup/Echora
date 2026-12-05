@@ -1,9 +1,13 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/services/cast/cast_media_resolver.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_cast_media_resolver.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_stream_source.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A configurable [JellyfinStreamSource] driving each cast-resolution outcome
 /// without a real server, mirroring the playback resolver's fake.
@@ -102,7 +106,7 @@ void main() {
     test('maps an expired session to a "sign in again" notSignedIn error',
         () async {
       final source =
-          _FakeStreamSource(verifyError: JellyfinException.unauthorized());
+          _FakeStreamSource(verifyError: JellyfinException.unauthorized(_l10n));
       final resolver = JellyfinCastMediaResolver(() => source);
       await expectLater(
         resolver.resolve(_jellyfinTrack),
@@ -116,7 +120,7 @@ void main() {
 
     test('maps other server failures to a generic unavailable error', () async {
       final source =
-          _FakeStreamSource(streamError: JellyfinException.webPage());
+          _FakeStreamSource(streamError: JellyfinException.webPage(_l10n));
       final resolver = JellyfinCastMediaResolver(() => source);
       await expectLater(
         resolver.resolve(_jellyfinTrack),
@@ -152,8 +156,8 @@ void main() {
       }
 
       for (final source in <_FakeStreamSource>[
-        _FakeStreamSource(verifyError: JellyfinException.unauthorized()),
-        _FakeStreamSource(streamError: JellyfinException.webPage()),
+        _FakeStreamSource(verifyError: JellyfinException.unauthorized(_l10n)),
+        _FakeStreamSource(streamError: JellyfinException.webPage(_l10n)),
         _FakeStreamSource(streamUri: null),
       ]) {
         final message = await messageFor(source);

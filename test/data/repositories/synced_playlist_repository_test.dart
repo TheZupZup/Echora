@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/jellyfin_session.dart';
 import 'package:linthra/core/models/playlist.dart';
@@ -15,9 +16,12 @@ import 'package:linthra/data/repositories/in_memory_playlist_store.dart';
 import 'package:linthra/data/repositories/jellyfin_playlist_gateway.dart';
 import 'package:linthra/data/repositories/subsonic_playlist_gateway.dart';
 import 'package:linthra/data/repositories/synced_playlist_repository.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../../core/sources/subsonic/fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _token = 'super-secret-token-1234567890';
 
@@ -480,33 +484,35 @@ void main() {
 
     test('expired session maps to a friendly, secret-free sync error',
         () async {
-      client.playlistError = JellyfinException.unauthorized();
+      client.playlistError = JellyfinException.unauthorized(_l10n);
       final Playlist created = await repository.createPlaylist(
         'Server Mix',
         source: PlaylistSource.jellyfin,
       );
       expect(created.syncState, PlaylistSyncState.syncFailed);
       expect(created.lastSyncError, isNotNull);
-      expect(created.lastSyncError, JellyfinException.unauthorized().message);
+      expect(
+          created.lastSyncError, JellyfinException.unauthorized(_l10n).message);
       // The error never leaks the token, and the playlist never stores it.
       expect(created.lastSyncError, isNot(contains(_token)));
       expect(created.remoteId, isNull);
     });
 
     test('unreachable server maps to a friendly sync error', () async {
-      client.playlistError = JellyfinException.notReachable();
+      client.playlistError = JellyfinException.notReachable(_l10n);
       final Playlist created = await repository.createPlaylist(
         'Server Mix',
         source: PlaylistSource.jellyfin,
       );
       expect(created.syncState, PlaylistSyncState.syncFailed);
-      expect(created.lastSyncError, JellyfinException.notReachable().message);
+      expect(
+          created.lastSyncError, JellyfinException.notReachable(_l10n).message);
       expect(created.lastSyncError, isNot(contains(_token)));
     });
 
     group('a create that did not go through (#874)', () {
       Future<Playlist> failedCreate() async {
-        client.playlistError = JellyfinException.notReachable();
+        client.playlistError = JellyfinException.notReachable(_l10n);
         final Playlist created = await repository.createPlaylist(
           'Server Mix',
           source: PlaylistSource.jellyfin,
@@ -596,7 +602,7 @@ void main() {
         source: PlaylistSource.jellyfin,
       );
       // Now make the next server call fail.
-      client.playlistError = JellyfinException.notReachable();
+      client.playlistError = JellyfinException.notReachable(_l10n);
       await repository.addTrack(created.id, 'jellyfin:jelly-item-1');
       final Playlist? updated = await repository.getPlaylistById(created.id);
       // The local add still stands…
@@ -614,7 +620,7 @@ void main() {
         'Server Mix',
         source: PlaylistSource.jellyfin,
       );
-      client.playlistError = JellyfinException.notReachable();
+      client.playlistError = JellyfinException.notReachable(_l10n);
       await repository.addTrack(created.id, 'jellyfin:a');
       client.playlistError = null;
       await repository.addTrack(created.id, 'jellyfin:b');
@@ -656,7 +662,7 @@ void main() {
 
     test('refreshFromRemote reports a failure when the server is unreachable',
         () async {
-      client.playlistError = JellyfinException.notReachable();
+      client.playlistError = JellyfinException.notReachable(_l10n);
       final PlaylistSyncResult result = await repository.refreshFromRemote();
       expect(result.didFail, isTrue);
     });
@@ -756,7 +762,8 @@ void main() {
 
       // Mix can't be read this time; Other was renamed and Gone deleted on
       // the server meanwhile.
-      client.playlistEntriesErrors['srv-1'] = JellyfinException.notReachable();
+      client.playlistEntriesErrors['srv-1'] =
+          JellyfinException.notReachable(_l10n);
       client.playlists = const <JellyfinPlaylistDto>[
         JellyfinPlaylistDto(id: 'srv-1', name: 'Mix'),
         JellyfinPlaylistDto(id: 'srv-2', name: 'Other, renamed'),
@@ -802,8 +809,10 @@ void main() {
       final List<Playlist> before = await repository.getAllPlaylists();
 
       // The listing answered, then every track read failed.
-      client.playlistEntriesErrors['srv-1'] = JellyfinException.notReachable();
-      client.playlistEntriesErrors['srv-2'] = JellyfinException.notReachable();
+      client.playlistEntriesErrors['srv-1'] =
+          JellyfinException.notReachable(_l10n);
+      client.playlistEntriesErrors['srv-2'] =
+          JellyfinException.notReachable(_l10n);
       final PlaylistSyncResult result = await repository.refreshFromRemote();
 
       for (final List<Playlist> all in <List<Playlist>>[
@@ -829,19 +838,20 @@ void main() {
         'Mix',
         source: PlaylistSource.jellyfin,
       );
-      client.playlistError = JellyfinException.notReachable();
+      client.playlistError = JellyfinException.notReachable(_l10n);
       await repository.addTrack(created.id, 'jellyfin:a');
 
       // Back online, but this playlist's tracks still can't be read.
       client.playlistError = null;
-      client.playlistEntriesErrors['srv-1'] = JellyfinException.notReachable();
+      client.playlistEntriesErrors['srv-1'] =
+          JellyfinException.notReachable(_l10n);
       await repository.refreshFromRemote();
 
       final Playlist? kept = await repository.getPlaylistById(created.id);
       expect(kept, isNotNull);
       expect(kept!.trackIds, <String>['jellyfin:a']);
       expect(kept.syncState, PlaylistSyncState.syncFailed);
-      expect(kept.lastSyncError, JellyfinException.notReachable().message);
+      expect(kept.lastSyncError, JellyfinException.notReachable(_l10n).message);
     });
 
     test('the next good refresh updates it in place under the same id',
@@ -854,7 +864,8 @@ void main() {
       ];
       await repository.refreshFromRemote();
       final Playlist mix = (await repository.getAllPlaylists()).single;
-      client.playlistEntriesErrors['srv-1'] = JellyfinException.notReachable();
+      client.playlistEntriesErrors['srv-1'] =
+          JellyfinException.notReachable(_l10n);
       await repository.refreshFromRemote();
 
       // Readable again, and changed on the server meanwhile.
@@ -894,7 +905,7 @@ void main() {
         () async {
       // Created while the server couldn't be reached: it exists only here,
       // so signing out has nothing to drop it in favour of.
-      client.playlistError = JellyfinException.notReachable();
+      client.playlistError = JellyfinException.notReachable(_l10n);
       final Playlist created = await repository.createPlaylist(
         'Road Trip',
         source: PlaylistSource.jellyfin,
@@ -1351,7 +1362,7 @@ void main() {
         'Old',
         source: PlaylistSource.subsonic,
       );
-      client.playlistError = SubsonicException.notReachable();
+      client.playlistError = SubsonicException.notReachable(_l10n);
       await repository.renamePlaylist(created.id, 'New');
       client.playlistError = null;
       await repository.addTrack(created.id, 'subsonic:a');
@@ -1369,7 +1380,7 @@ void main() {
         'Mix',
         source: PlaylistSource.subsonic,
       );
-      client.playlistError = SubsonicException.notReachable();
+      client.playlistError = SubsonicException.notReachable(_l10n);
       await repository.addTrack(created.id, 'subsonic:a');
       final Playlist? updated = await repository.getPlaylistById(created.id);
       // The local add still stands, but the sync state is honest.
@@ -1412,7 +1423,8 @@ void main() {
 
       // Mix can't be read this time; Other was renamed and Gone deleted on
       // the server meanwhile.
-      client.playlistSongIdsErrors['p-1'] = SubsonicException.notReachable();
+      client.playlistSongIdsErrors['p-1'] =
+          SubsonicException.notReachable(_l10n);
       client.playlists = <SubsonicPlaylistDto>[
         const SubsonicPlaylistDto(id: 'p-1', name: 'Mix'),
         const SubsonicPlaylistDto(id: 'p-2', name: 'Other, renamed'),
@@ -1456,8 +1468,10 @@ void main() {
       final List<Playlist> before = await repository.getAllPlaylists();
 
       // The listing answered, then every song read failed.
-      client.playlistSongIdsErrors['p-1'] = SubsonicException.notReachable();
-      client.playlistSongIdsErrors['p-2'] = SubsonicException.notReachable();
+      client.playlistSongIdsErrors['p-1'] =
+          SubsonicException.notReachable(_l10n);
+      client.playlistSongIdsErrors['p-2'] =
+          SubsonicException.notReachable(_l10n);
       final PlaylistSyncResult result = await repository.refreshFromRemote();
 
       for (final List<Playlist> all in <List<Playlist>>[
@@ -1483,19 +1497,20 @@ void main() {
         'Mix',
         source: PlaylistSource.subsonic,
       );
-      client.playlistError = SubsonicException.notReachable();
+      client.playlistError = SubsonicException.notReachable(_l10n);
       await repository.addTrack(created.id, 'subsonic:a');
 
       // Back online, but this playlist's songs still can't be read.
       client.playlistError = null;
-      client.playlistSongIdsErrors['p-1'] = SubsonicException.notReachable();
+      client.playlistSongIdsErrors['p-1'] =
+          SubsonicException.notReachable(_l10n);
       await repository.refreshFromRemote();
 
       final Playlist? kept = await repository.getPlaylistById(created.id);
       expect(kept, isNotNull);
       expect(kept!.trackIds, <String>['subsonic:a']);
       expect(kept.syncState, PlaylistSyncState.syncFailed);
-      expect(kept.lastSyncError, SubsonicException.notReachable().message);
+      expect(kept.lastSyncError, SubsonicException.notReachable(_l10n).message);
     });
 
     test('the next good refresh updates it in place under the same id',
@@ -1508,7 +1523,8 @@ void main() {
       };
       await repository.refreshFromRemote();
       final Playlist mix = (await repository.getAllPlaylists()).single;
-      client.playlistSongIdsErrors['p-1'] = SubsonicException.notReachable();
+      client.playlistSongIdsErrors['p-1'] =
+          SubsonicException.notReachable(_l10n);
       await repository.refreshFromRemote();
 
       // Readable again, and changed on the server meanwhile.
@@ -2159,7 +2175,7 @@ void main() {
           'a push that lands while a refresh reads is not undone by its '
           'answer, on a playlist already marked sync failed', () async {
         // An earlier push failed, and the playlist says so until a refresh.
-        client.playlistError = SubsonicException.notReachable();
+        client.playlistError = SubsonicException.notReachable(_l10n);
         await repository.addTrack(id, 'subsonic:c');
         client.playlistError = null;
         expect(
@@ -2446,7 +2462,7 @@ void main() {
         final Future<void> adding =
             repository.addTrack(created.id, 'subsonic:a');
 
-        client.playlistError = SubsonicException.notReachable();
+        client.playlistError = SubsonicException.notReachable(_l10n);
         landCreate();
         await created.creating;
         await adding;
@@ -2564,7 +2580,7 @@ void main() {
         // Never reached the server, so signing out keeps it on the device.
         await repository.clearRemote(source: PlaylistSource.subsonic);
 
-        client.playlistError = SubsonicException.notReachable();
+        client.playlistError = SubsonicException.notReachable(_l10n);
         landCreate();
         await created.creating;
 

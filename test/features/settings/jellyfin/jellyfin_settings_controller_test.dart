@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/jellyfin_session.dart';
@@ -24,10 +25,13 @@ import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.d
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_state.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/services/remote_cache/fake_remote_cache_store.dart';
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import 'fake_jellyfin_authenticator.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = JellyfinSession(
   baseUrl: 'https://music.example.com',
@@ -54,7 +58,7 @@ class _TwoServerClient extends FakeJellyfinClient {
   Future<JellyfinServerInfo> fetchServerInfo(String baseUrl) async {
     lastBaseUrl = baseUrl;
     final JellyfinServerInfo? info = servers[baseUrl];
-    if (info == null) throw JellyfinException.notReachable();
+    if (info == null) throw JellyfinException.notReachable(_l10n);
     return info;
   }
 }
@@ -321,7 +325,7 @@ void main() {
 
     test('surfaces a friendly error on failure', () async {
       final auth = FakeJellyfinAuthenticator(
-          testError: JellyfinException.notReachable());
+          testError: JellyfinException.notReachable(_l10n));
       final container = _container(authenticator: auth);
       container.read(jellyfinSettingsControllerProvider);
       await _settle();
@@ -429,7 +433,7 @@ void main() {
     test('does not persist anything on failure', () async {
       final store = InMemoryJellyfinSessionStore();
       final auth = FakeJellyfinAuthenticator(
-        signInError: JellyfinException.unauthorized(),
+        signInError: JellyfinException.unauthorized(_l10n),
       );
       final container = _container(authenticator: auth, store: store);
       container.read(jellyfinSettingsControllerProvider);
@@ -663,7 +667,7 @@ void main() {
       );
 
       // Now a test of a *different* address fails.
-      auth.testError = JellyfinException.notReachable();
+      auth.testError = JellyfinException.notReachable(_l10n);
       await notifier.testConnection('other.example.com');
 
       final report = notifier.diagnosticsReport();
@@ -676,7 +680,7 @@ void main() {
     test('records the error kind for diagnostics on a failed sign-in',
         () async {
       final auth = FakeJellyfinAuthenticator(
-        signInError: JellyfinException.unauthorized(),
+        signInError: JellyfinException.unauthorized(_l10n),
       );
       final container = _container(authenticator: auth);
       final notifier =

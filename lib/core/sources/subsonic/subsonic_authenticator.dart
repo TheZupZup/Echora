@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../models/subsonic_session.dart';
 import 'subsonic_api.dart';
 import 'subsonic_auth.dart';
@@ -104,7 +107,8 @@ class SubsonicAuthenticator {
       return SubsonicAuth.credentials(password, saltGenerator: _saltGenerator);
     }
     if (!Uri.parse(baseUrl).isScheme('https')) {
-      throw SubsonicException.legacyNeedsHttps();
+      throw SubsonicException.legacyNeedsHttps(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return SubsonicCredentials.legacy(password);
   }

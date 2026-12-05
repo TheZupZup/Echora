@@ -18,7 +18,7 @@ import 'package:linthra/l10n/app_localizations.dart';
 
 import '../player/fake_playback_controller.dart';
 
-final _l10n = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The source indicators where the frame actually puts them (#425).
 ///

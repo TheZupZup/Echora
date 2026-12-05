@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/catalog/library_grouping.dart';
@@ -21,10 +22,13 @@ import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_availability_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../../support/counting_audio_player.dart';
 import '../../support/fake_local_file_presence.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 // The same songs on a home Jellyfin server and on this device. Jellyfin is the
 // preferred copy (signing in makes it so), so that is what a queue holds. Then
@@ -146,7 +150,7 @@ void main() {
     expect(playback.state.currentTrack?.uri, 'jellyfin:1');
 
     // Away from home: the server stops answering.
-    client.verifyError = JellyfinException.notReachable();
+    client.verifyError = JellyfinException.notReachable(_l10n);
 
     // The next song tries the server, can't reach it, and falls back to the
     // copy on this device. That failure also tells the library the server is

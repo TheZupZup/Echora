@@ -142,7 +142,8 @@ class PlexPinAuth {
       if (isCancelled?.call() ?? false) return null;
       await _wait(pollInterval);
     }
-    throw PlexException.signInExpired(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+    throw PlexException.signInExpired(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   }
 
   /// Lists the account's Plex Media Servers (resources that provide
@@ -289,6 +290,7 @@ class PlexPinAuth {
     if (rejected != null) {
       throw rejected;
     }
-    throw PlexException.serverUnreachable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
+    throw PlexException.serverUnreachable(
+        lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/playlist.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
@@ -5,8 +6,11 @@ import 'package:linthra/core/repositories/remote_sync_gateway.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_api.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_exception.dart';
 import 'package:linthra/data/repositories/subsonic_playlist_gateway.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/subsonic/fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = SubsonicSession(
   baseUrl: 'https://music.example.com',
@@ -66,7 +70,8 @@ void main() {
         'p-1': <String>['mf-1'],
         'p-2': <String>['mf-2'],
       };
-      client.playlistSongIdsErrors['p-1'] = SubsonicException.notReachable();
+      client.playlistSongIdsErrors['p-1'] =
+          SubsonicException.notReachable(_l10n);
 
       final RemotePlaylistListing listing =
           await build(session: _session).fetchPlaylists();
@@ -125,7 +130,7 @@ void main() {
 
     test('a server failure surfaces as a friendly RemoteSyncException',
         () async {
-      client.playlistError = SubsonicException.notReachable();
+      client.playlistError = SubsonicException.notReachable(_l10n);
       await expectLater(
         () => build(session: _session).fetchPlaylists(),
         throwsA(isA<RemoteSyncException>()),

@@ -7978,5 +7978,44 @@
         "description": "the (HTTP n) part or empty"
       }
     }
+  },
+  "subsonicInsecureHttpBlocked": "The insecure http:// connection to your server was blocked. Use an https:// address, or allow cleartext (http) access for a server on your local network.",
+  "@subsonicInsecureHttpBlocked": {
+    "description": "[subsonic] Server security message"
+  },
+  "subsonicLegacySignSendsPassword": "Legacy sign-in sends your password with every request, so it only works with an https:// address.",
+  "@subsonicLegacySignSendsPassword": {
+    "description": "[subsonic] Server security message"
+  },
+  "subsonicCouldnVerifySecurityCertificate": "Couldn't verify your server's security certificate. If it uses a self-signed certificate, put it behind a reverse proxy with a trusted certificate, or use http:// on a trusted local network.",
+  "@subsonicCouldnVerifySecurityCertificate": {
+    "description": "[subsonic] Server security message"
+  },
+  "jellyfinServerReturnedResponseUse": "Your Jellyfin server returned a response Linthra could not use{http}. It may be running an unsupported version.",
+  "@jellyfinServerReturnedResponseUse": {
+    "description": "[source] Complete response/error message with the optional HTTP part",
+    "placeholders": {
+      "http": {
+        "description": "the (HTTP n) part or empty"
+      }
+    }
+  },
+  "subsonicMusicServerReturnedResponseUse": "Your music server returned a response Linthra could not use{http}. It may be running an unsupported version.",
+  "@subsonicMusicServerReturnedResponseUse": {
+    "description": "[source] Complete response/error message with the optional HTTP part",
+    "placeholders": {
+      "http": {
+        "description": "the (HTTP n) part or empty"
+      }
+    }
+  },
+  "subsonicMusicServerReportedError": "Your music server reported an error{http}. Try again in a moment.",
+  "@subsonicMusicServerReportedError": {
+    "description": "[source] Complete response/error message with the optional HTTP part",
+    "placeholders": {
+      "http": {
+        "description": "the (HTTP n) part or empty"
+      }
+    }
   }
 }

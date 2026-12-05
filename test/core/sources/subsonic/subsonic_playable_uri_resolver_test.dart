@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/playback_source.dart';
 import 'package:linthra/core/models/track.dart';
@@ -5,6 +6,9 @@ import 'package:linthra/core/services/playable_uri_resolver.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_exception.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_playable_uri_resolver.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_stream_source.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A configurable [SubsonicStreamSource] for resolver tests.
 class _FakeStreamSource implements SubsonicStreamSource {
@@ -69,7 +73,8 @@ void main() {
 
   test('maps an unauthorized failure to sessionExpired', () async {
     final resolver = SubsonicPlayableUriResolver(
-      () => _FakeStreamSource(verifyError: SubsonicException.unauthorized()),
+      () =>
+          _FakeStreamSource(verifyError: SubsonicException.unauthorized(_l10n)),
     );
     await expectLater(
       resolver.resolve(_track),
@@ -80,7 +85,8 @@ void main() {
 
   test('maps an HTML/proxy page to serverReturnedWebPage', () async {
     final resolver = SubsonicPlayableUriResolver(
-      () => _FakeStreamSource(resolveError: SubsonicException.notSubsonic()),
+      () =>
+          _FakeStreamSource(resolveError: SubsonicException.notSubsonic(_l10n)),
     );
     await expectLater(
       resolver.resolve(_track),
@@ -91,7 +97,8 @@ void main() {
 
   test('no resolution error message leaks a token', () async {
     final resolver = SubsonicPlayableUriResolver(
-      () => _FakeStreamSource(verifyError: SubsonicException.unauthorized()),
+      () =>
+          _FakeStreamSource(verifyError: SubsonicException.unauthorized(_l10n)),
     );
     try {
       await resolver.resolve(_track);

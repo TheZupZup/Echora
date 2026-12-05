@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/settings/about/bug_report_email.dart';
 import 'package:linthra/l10n/app_localizations.dart';

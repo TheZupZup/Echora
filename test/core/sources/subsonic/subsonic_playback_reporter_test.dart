@@ -1,10 +1,14 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_exception.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_playback_reporter.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _token = 'super-secret-subsonic-token';
 
@@ -371,7 +375,7 @@ void main() {
 
     group('reporting is best-effort and never throws', () {
       test('a typed Subsonic failure is swallowed', () async {
-        client.scrobbleError = SubsonicException.notReachable();
+        client.scrobbleError = SubsonicException.notReachable(_l10n);
 
         await expectLater(
           build()
@@ -386,7 +390,7 @@ void main() {
           () async {
         // A server that doesn't implement scrobble answers with a Subsonic
         // error envelope, which the client maps to a typed exception.
-        client.scrobbleError = SubsonicException.unsupportedResponse();
+        client.scrobbleError = SubsonicException.unsupportedResponse(_l10n);
         final reporter = build();
         final Track track = _subsonicTrack('1');
 
@@ -419,10 +423,10 @@ void main() {
       // play; nothing may escape (the reporter never throws), so there is no
       // error object, message, or return value a credential could ride out on.
       for (final SubsonicException error in <SubsonicException>[
-        SubsonicException.unauthorized(),
-        SubsonicException.notReachable(),
-        SubsonicException.serverError(500),
-        SubsonicException.unsupportedResponse(),
+        SubsonicException.unauthorized(_l10n),
+        SubsonicException.notReachable(_l10n),
+        SubsonicException.serverError(_l10n, 500),
+        SubsonicException.unsupportedResponse(_l10n),
       ]) {
         client = FakeSubsonicClient()..scrobbleError = error;
         Object? escaped;

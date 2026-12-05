@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/audiobookshelf_session.dart';
@@ -13,8 +14,11 @@ import 'package:linthra/features/audiobooks/audiobooks_library_state.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_controller.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_providers.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/audiobookshelf/fake_audiobookshelf_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 // Signed in on Audiobookshelf 2.26 or later: the access token has expired,
 // the refresh token is still good.
@@ -240,7 +244,7 @@ void main() {
     await expectLater(
       c.authorized(c.session!, (AudiobookshelfSession session) async {
         attempts++;
-        throw AudiobookshelfException.unauthorized();
+        throw AudiobookshelfException.unauthorized(_l10n);
       }),
       throwsA(isA<AudiobookshelfException>().having(
           (AudiobookshelfException e) => e.kind,
@@ -257,12 +261,12 @@ void main() {
     await expectLater(
       c.authorized(c.session!, (AudiobookshelfSession session) async {
         attempts++;
-        throw AudiobookshelfException.unauthorized();
+        throw AudiobookshelfException.unauthorized(_l10n);
       }),
       throwsA(isA<AudiobookshelfException>().having(
           (AudiobookshelfException e) => e.message,
           'message',
-          AudiobookshelfException.sessionExpired().message)),
+          AudiobookshelfException.sessionExpired(_l10n).message)),
     );
     expect(attempts, 1);
     expect(client.refreshCalls, hasLength(1));
@@ -271,7 +275,7 @@ void main() {
   test('a refused refresh token asks for the password, and only once',
       () async {
     final FakeAudiobookshelfClient client = _server()
-      ..refreshError = AudiobookshelfException.unauthorized();
+      ..refreshError = AudiobookshelfException.unauthorized(_l10n);
     final _Keyring keyring = _Keyring(_expired);
     final (ProviderContainer container, AudiobookshelfSettingsController c) =
         await _start(client, keyring);
@@ -280,8 +284,8 @@ void main() {
     AudiobookshelfSettingsState state =
         container.read(audiobookshelfSettingsControllerProvider);
     expect(state.errorKind, AudiobookshelfErrorKind.unauthorized);
-    expect(
-        state.errorMessage, AudiobookshelfException.sessionExpired().message);
+    expect(state.errorMessage,
+        AudiobookshelfException.sessionExpired(_l10n).message);
     // Still connected, so the card has no password field: the message says
     // to sign out first. The saved session is left as it was.
     expect(state.errorMessage, contains('Sign out in Settings, then sign in'));
@@ -291,8 +295,8 @@ void main() {
     // The next request doesn't trade the refused token in again.
     await c.refreshLibraries();
     state = container.read(audiobookshelfSettingsControllerProvider);
-    expect(
-        state.errorMessage, AudiobookshelfException.sessionExpired().message);
+    expect(state.errorMessage,
+        AudiobookshelfException.sessionExpired(_l10n).message);
     expect(client.refreshCalls, <String>['refresh-1']);
   });
 
@@ -311,7 +315,7 @@ void main() {
 
     expect(
       container.read(audiobookshelfSettingsControllerProvider).errorMessage,
-      AudiobookshelfException.sessionExpired().message,
+      AudiobookshelfException.sessionExpired(_l10n).message,
     );
     expect(client.refreshCalls, isEmpty);
   });
@@ -326,6 +330,7 @@ void main() {
       c.authorized(
         c.session!,
         (_) async => throw AudiobookshelfException.unauthorized(
+          _l10n,
           statusCode: 403,
         ),
       ),
@@ -338,7 +343,7 @@ void main() {
   test('a renewal that cannot reach the server leaves the session alone',
       () async {
     final FakeAudiobookshelfClient client = _server()
-      ..refreshError = AudiobookshelfException.notReachable();
+      ..refreshError = AudiobookshelfException.notReachable(_l10n);
     final _Keyring keyring = _Keyring(_expired);
     final (ProviderContainer container, AudiobookshelfSettingsController c) =
         await _start(client, keyring);
@@ -433,7 +438,7 @@ void main() {
       await c.refreshLibraries();
 
       // The pair is still unsaved when the next refresh can't get through.
-      client.librariesError = AudiobookshelfException.notReachable();
+      client.librariesError = AudiobookshelfException.notReachable(_l10n);
       await c.refreshLibraries();
       await pumpEventQueue();
 
@@ -441,7 +446,7 @@ void main() {
           container.read(audiobookshelfSettingsControllerProvider);
       expect(
         state.errorMessage,
-        contains(AudiobookshelfException.notReachable().message),
+        contains(AudiobookshelfException.notReachable(_l10n).message),
       );
       expect(state.errorMessage, contains('sign in again after restarting'));
       expect(state.errorKind, AudiobookshelfErrorKind.notReachable);
@@ -455,7 +460,7 @@ void main() {
       final (ProviderContainer container, AudiobookshelfSettingsController c) =
           await _start(client, keyring);
       await c.refreshLibraries();
-      client.librariesError = AudiobookshelfException.notReachable();
+      client.librariesError = AudiobookshelfException.notReachable(_l10n);
       await c.refreshLibraries();
       await pumpEventQueue();
 
@@ -471,7 +476,7 @@ void main() {
           container.read(audiobookshelfSettingsControllerProvider);
       expect(
         state.errorMessage,
-        AudiobookshelfException.notReachable().message,
+        AudiobookshelfException.notReachable(_l10n).message,
       );
       expect(state.errorKind, AudiobookshelfErrorKind.notReachable);
     });
@@ -493,7 +498,7 @@ void main() {
 
       expect(
         container.read(audiobookshelfSettingsControllerProvider).errorMessage,
-        AudiobookshelfException.sessionExpired().message,
+        AudiobookshelfException.sessionExpired(_l10n).message,
       );
       expect(client.refreshCalls, <String>['refresh-1', 'refresh-1']);
     });
@@ -582,7 +587,7 @@ void main() {
 
   test('no token reaches an error the user can see', () async {
     final FakeAudiobookshelfClient client = _server()
-      ..refreshError = AudiobookshelfException.unauthorized();
+      ..refreshError = AudiobookshelfException.unauthorized(_l10n);
     final _Keyring keyring = _Keyring(_expired);
     final (ProviderContainer container, AudiobookshelfSettingsController c) =
         await _start(client, keyring);
@@ -639,7 +644,7 @@ void main() {
     await pumpEventQueue();
 
     // Then the old one fails.
-    client.librariesError = AudiobookshelfException.notReachable();
+    client.librariesError = AudiobookshelfException.notReachable(_l10n);
     slow.complete();
     await stale;
 
@@ -714,7 +719,7 @@ void main() {
         () async {
       final FakeAudiobookshelfClient client = _server()
         ..acceptedAccessTokens = <String>{'tok-1'}
-        ..refreshError = AudiobookshelfException.unauthorized();
+        ..refreshError = AudiobookshelfException.unauthorized(_l10n);
       client.itemsByLibrary['lib-books'] = <AudiobookshelfLibraryItemDto>[
         for (int i = 0; i < AudiobooksLibraryController.pageSize + 3; i++)
           AudiobookshelfLibraryItemDto(id: 'item-$i', title: 'Book $i'),

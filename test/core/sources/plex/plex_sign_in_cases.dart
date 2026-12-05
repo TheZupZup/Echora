@@ -4,7 +4,7 @@
 // Used by plex_sign_in_cases_test.dart.
 import 'dart:math';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:linthra/core/models/lyrics.dart';
 import 'package:linthra/core/models/plex_session.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';

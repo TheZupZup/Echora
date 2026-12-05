@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/playback_source.dart';
 import 'package:linthra/core/models/track.dart';
@@ -7,6 +8,9 @@ import 'package:linthra/core/services/playable_uri_resolver.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_playable_uri_resolver.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_stream_source.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A configurable [JellyfinStreamSource] that drives each playback outcome
 /// without a real server: verification can throw, minting can throw (as it does
@@ -119,7 +123,7 @@ void main() {
 
     test('reports an expired session on a 401', () async {
       final source = _FakeStreamSource(
-        verifyError: JellyfinException.unauthorized(),
+        verifyError: JellyfinException.unauthorized(_l10n),
       );
       final resolver = JellyfinPlayableUriResolver(() => source);
 
@@ -137,7 +141,7 @@ void main() {
 
     test('reports an unreachable server on a transport failure', () async {
       final source = _FakeStreamSource(
-        verifyError: JellyfinException.notReachable(),
+        verifyError: JellyfinException.notReachable(_l10n),
       );
       final resolver = JellyfinPlayableUriResolver(() => source);
 
@@ -158,8 +162,8 @@ void main() {
       // The session check and the probe go out together; when both fail, the
       // listener is told to sign in, as when the check ran first.
       final source = _FakeStreamSource(
-        verifyError: JellyfinException.unauthorized(),
-        streamError: JellyfinException.webPage(),
+        verifyError: JellyfinException.unauthorized(_l10n),
+        streamError: JellyfinException.webPage(_l10n),
       );
       final resolver = JellyfinPlayableUriResolver(() => source);
 
@@ -194,7 +198,7 @@ void main() {
     test('reports a web-page error when the probe sees HTML (Cloudflare)',
         () async {
       final source =
-          _FakeStreamSource(streamError: JellyfinException.webPage());
+          _FakeStreamSource(streamError: JellyfinException.webPage(_l10n));
       final resolver = JellyfinPlayableUriResolver(() => source);
 
       await expectLater(
@@ -211,8 +215,8 @@ void main() {
 
     test('reports an invalid stream when the probe sees a non-audio response',
         () async {
-      final source =
-          _FakeStreamSource(streamError: JellyfinException.notAudioStream());
+      final source = _FakeStreamSource(
+          streamError: JellyfinException.notAudioStream(_l10n));
       final resolver = JellyfinPlayableUriResolver(() => source);
 
       await expectLater(
@@ -228,8 +232,8 @@ void main() {
     });
 
     test('reports a stream-unavailable error on a 404 stream', () async {
-      final source =
-          _FakeStreamSource(streamError: JellyfinException.streamUnavailable());
+      final source = _FakeStreamSource(
+          streamError: JellyfinException.streamUnavailable(_l10n));
       final resolver = JellyfinPlayableUriResolver(() => source);
 
       await expectLater(
@@ -247,7 +251,7 @@ void main() {
     test('reports an invalid stream on an unsupported server response',
         () async {
       final source = _FakeStreamSource(
-        streamError: JellyfinException.unsupportedResponse(400),
+        streamError: JellyfinException.unsupportedResponse(_l10n, 400),
       );
       final resolver = JellyfinPlayableUriResolver(() => source);
 
@@ -277,19 +281,19 @@ void main() {
       }
 
       expect(
-        await messageFor(JellyfinException.unauthorized()),
+        await messageFor(JellyfinException.unauthorized(_l10n)),
         'Your Jellyfin session expired. Sign in again.',
       );
       expect(
-        await messageFor(JellyfinException.notReachable()),
+        await messageFor(JellyfinException.notReachable(_l10n)),
         "Couldn't reach your Jellyfin server.",
       );
       expect(
-        await messageFor(JellyfinException.notAudioStream()),
+        await messageFor(JellyfinException.notAudioStream(_l10n)),
         'Jellyfin did not return an audio stream.',
       );
       expect(
-        await messageFor(JellyfinException.webPage()),
+        await messageFor(JellyfinException.webPage(_l10n)),
         'Your server returned a web page instead of audio. Check '
         'Cloudflare/Jellyfin access.',
       );
@@ -305,7 +309,7 @@ void main() {
 
     test('no error message exposes the token', () async {
       final source = _FakeStreamSource(
-        verifyError: JellyfinException.unauthorized(),
+        verifyError: JellyfinException.unauthorized(_l10n),
       );
       final resolver = JellyfinPlayableUriResolver(() => source);
 

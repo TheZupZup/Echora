@@ -7,7 +7,7 @@
 // the preferences in the file could not be restored either.
 import 'dart:convert';
 
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/backup_restore/backup_import_plan.dart';
 import 'package:linthra/features/backup_restore/backup_restore_service.dart';

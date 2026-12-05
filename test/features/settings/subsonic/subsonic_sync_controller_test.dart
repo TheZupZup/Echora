@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
@@ -28,9 +29,12 @@ import 'package:linthra/data/repositories/synced_playlist_repository.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_settings_controller.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_sync_controller.dart';
 import 'package:linthra/features/settings/subsonic/subsonic_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../../../core/sources/subsonic/fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = SubsonicSession(
   baseUrl: 'https://music.example.com',
@@ -202,7 +206,7 @@ void main() {
     test('maps an unreachable server to a friendly message', () async {
       final container = _container(
         repository: _RecordingRepository(),
-        source: _source(listError: SubsonicException.notReachable()),
+        source: _source(listError: SubsonicException.notReachable(_l10n)),
       );
 
       await container.read(subsonicSyncControllerProvider.notifier).sync();
@@ -223,7 +227,7 @@ void main() {
       final repository = _RecordingRepository(existing: existing);
       final container = _container(
         repository: repository,
-        source: _source(listError: SubsonicException.notReachable()),
+        source: _source(listError: SubsonicException.notReachable(_l10n)),
       );
 
       await container.read(subsonicSyncControllerProvider.notifier).sync();
@@ -240,7 +244,7 @@ void main() {
     test('does not leak the credential through an error message', () async {
       final container = _container(
         repository: _RecordingRepository(),
-        source: _source(listError: SubsonicException.unauthorized()),
+        source: _source(listError: SubsonicException.unauthorized(_l10n)),
       );
 
       await container.read(subsonicSyncControllerProvider.notifier).sync();
@@ -313,7 +317,7 @@ void main() {
     test('reports a calm partial failure when favourites cannot load',
         () async {
       final syncClient = FakeSubsonicClient()
-        ..favoritesError = SubsonicException.notReachable();
+        ..favoritesError = SubsonicException.notReachable(_l10n);
       final favoritesRepo = SyncedFavoritesRepository(
         store: InMemoryFavoritesStore(),
         gateways: <RemoteFavoritesGateway>[
@@ -351,8 +355,8 @@ void main() {
         'a Jellyfin account signed in too does not answer for Navidrome '
         'playlists and favourites', () async {
       final navidrome = FakeSubsonicClient()
-        ..playlistError = SubsonicException.notReachable()
-        ..favoritesError = SubsonicException.notReachable();
+        ..playlistError = SubsonicException.notReachable(_l10n)
+        ..favoritesError = SubsonicException.notReachable(_l10n);
       final jellyfin = FakeJellyfinClient()
         ..playlists = const <JellyfinPlaylistDto>[
           JellyfinPlaylistDto(id: 'j-1', name: 'Gym'),

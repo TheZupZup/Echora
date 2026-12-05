@@ -1,9 +1,13 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/services/cast/cast_media_resolver.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_cast_media_resolver.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_exception.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_stream_source.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 class _FakeStreamSource implements SubsonicStreamSource {
   _FakeStreamSource({this.uri, this.verifyError});
@@ -85,7 +89,8 @@ void main() {
 
   test('maps an expired session to a sign-in-again cast error', () async {
     final resolver = SubsonicCastMediaResolver(
-      () => _FakeStreamSource(verifyError: SubsonicException.unauthorized()),
+      () =>
+          _FakeStreamSource(verifyError: SubsonicException.unauthorized(_l10n)),
     );
     await expectLater(
       resolver.resolve(_track),

@@ -1,4 +1,5 @@
 import '../../../l10n/app_localizations.dart';
+
 /// The category of a [PlexException].
 ///
 /// Lets the UI react to the *kind* of failure (re-prompt for the token on
@@ -66,21 +67,18 @@ class PlexException implements Exception {
       : kind = PlexErrorKind.invalidUrl,
         statusCode = null;
 
-  factory PlexException.notReachable(AppLocalizations l10n) =>
-      PlexException(
+  factory PlexException.notReachable(AppLocalizations l10n) => PlexException(
         l10n.plexCouldnReachPlexServerCheckAddress,
         kind: PlexErrorKind.notReachable,
       );
 
-  factory PlexException.unauthorized(AppLocalizations l10n) =>
-      PlexException(
+  factory PlexException.unauthorized(AppLocalizations l10n) => PlexException(
         l10n.plexPlexTokenAcceptedServerCheckToken,
         kind: PlexErrorKind.unauthorized,
         statusCode: 401,
       );
 
-  factory PlexException.notPlex(AppLocalizations l10n) =>
-      PlexException(
+  factory PlexException.notPlex(AppLocalizations l10n) => PlexException(
         l10n.plexAddressRespondedDoesnLookLikePlex,
         kind: PlexErrorKind.notPlex,
       );
@@ -92,8 +90,7 @@ class PlexException implements Exception {
         statusCode: statusCode,
       );
 
-  factory PlexException.notFound(AppLocalizations l10n) =>
-      PlexException(
+  factory PlexException.notFound(AppLocalizations l10n) => PlexException(
         l10n.plexItemIsnAvailablePlexServerRight,
         kind: PlexErrorKind.notFound,
         statusCode: 404,
@@ -147,14 +144,12 @@ class PlexException implements Exception {
   /// The browser sign-in wasn't approved in time (the plex.tv PIN lapsed or
   /// was discarded server-side). Definitive — polling the same PIN again can
   /// never succeed — so the flow restarts from "Connect with Plex".
-  factory PlexException.signInExpired(AppLocalizations l10n) =>
-      PlexException(
+  factory PlexException.signInExpired(AppLocalizations l10n) => PlexException(
         l10n.plexPlexSignExpiredBeforeFinishedChoose,
         kind: PlexErrorKind.unauthorized,
       );
 
-  factory PlexException.signInRejected(AppLocalizations l10n) =>
-      PlexException(
+  factory PlexException.signInRejected(AppLocalizations l10n) => PlexException(
         l10n.plexPlexTvDidnAcceptSignRequest,
         kind: PlexErrorKind.unauthorized,
         statusCode: 401,

@@ -5974,6 +5974,33 @@ class AppLocalizationsPt extends AppLocalizations {
   String plexPlexTvReturnedResponseUse(Object http) {
     return 'plex.tv returned a response Linthra could not use$http. Try again in a moment.';
   }
+
+  @override
+  String get subsonicInsecureHttpBlocked =>
+      'The insecure http:// connection to your server was blocked. Use an https:// address, or allow cleartext (http) access for a server on your local network.';
+
+  @override
+  String get subsonicLegacySignSendsPassword =>
+      'Legacy sign-in sends your password with every request, so it only works with an https:// address.';
+
+  @override
+  String get subsonicCouldnVerifySecurityCertificate =>
+      'Couldn\'t verify your server\'s security certificate. If it uses a self-signed certificate, put it behind a reverse proxy with a trusted certificate, or use http:// on a trusted local network.';
+
+  @override
+  String jellyfinServerReturnedResponseUse(Object http) {
+    return 'Your Jellyfin server returned a response Linthra could not use$http. It may be running an unsupported version.';
+  }
+
+  @override
+  String subsonicMusicServerReturnedResponseUse(Object http) {
+    return 'Your music server returned a response Linthra could not use$http. It may be running an unsupported version.';
+  }
+
+  @override
+  String subsonicMusicServerReportedError(Object http) {
+    return 'Your music server reported an error$http. Try again in a moment.';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

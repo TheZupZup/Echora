@@ -1,10 +1,14 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_api.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_auth.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_authenticator.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_exception.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   late FakeSubsonicClient client;
@@ -38,7 +42,7 @@ void main() {
     });
 
     test('surfaces a rejected credential as unauthorized', () async {
-      client.pingError = SubsonicException.unauthorized();
+      client.pingError = SubsonicException.unauthorized(_l10n);
       expect(
         () => auth().testConnection(
           rawUrl: 'music.example.com',

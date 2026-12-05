@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/linux_playback_diagnostics.dart';
 import 'package:linthra/l10n/app_localizations.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/jellyfin_session.dart';
 import 'package:linthra/core/models/track.dart';
@@ -113,8 +113,8 @@ void main() {
           // Tracks succeed; the secondary album/artist reads fail.
         );
         client.errorByKind = <JellyfinItemKind, JellyfinException>{
-          JellyfinItemKind.album: JellyfinException.serverError(500),
-          JellyfinItemKind.artist: JellyfinException.serverError(500),
+          JellyfinItemKind.album: JellyfinException.serverError(_l10n, 500),
+          JellyfinItemKind.artist: JellyfinException.serverError(_l10n, 500),
         };
 
         final library = await _source(client).fetchLibraryForSync();
@@ -127,7 +127,7 @@ void main() {
       test('a tracks failure propagates (so the caller preserves the catalog)',
           () async {
         final client = FakeJellyfinClient(
-          itemsError: JellyfinException.unauthorized(),
+          itemsError: JellyfinException.unauthorized(_l10n),
         );
 
         await expectLater(
@@ -303,7 +303,7 @@ void main() {
 
       test('a transport failure during the probe propagates', () async {
         final source = _source(FakeJellyfinClient(
-          probeError: JellyfinException.notReachable(),
+          probeError: JellyfinException.notReachable(_l10n),
         ));
 
         await expectLater(
@@ -342,7 +342,7 @@ void main() {
 
     test('verifyReachable surfaces a client failure', () async {
       final client = FakeJellyfinClient(
-        verifyError: JellyfinException.unauthorized(),
+        verifyError: JellyfinException.unauthorized(_l10n),
       );
 
       await expectLater(

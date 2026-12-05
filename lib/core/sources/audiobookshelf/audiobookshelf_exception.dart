@@ -1,3 +1,5 @@
+import '../../../l10n/app_localizations.dart';
+
 /// The category of an [AudiobookshelfException].
 ///
 /// Lets the UI react to the *kind* of failure (re-prompt for credentials on
@@ -48,19 +50,19 @@ class AudiobookshelfException implements Exception {
       : kind = AudiobookshelfErrorKind.invalidUrl,
         statusCode = null;
 
-  factory AudiobookshelfException.notReachable() =>
-      const AudiobookshelfException(
-        "Couldn't reach the server. Check the address and that you're "
-        'online.',
+  factory AudiobookshelfException.notReachable(AppLocalizations l10n) =>
+      AudiobookshelfException(
+        l10n.audiobookshelfCouldnReachServerCheckAddressRe,
         kind: AudiobookshelfErrorKind.notReachable,
       );
 
   /// [statusCode] is 401 (not signed in, or the access token has expired)
   /// or 403 (signed in, but not allowed to do this). Only a 401 is worth
   /// renewing the tokens for.
-  factory AudiobookshelfException.unauthorized({int statusCode = 401}) =>
+  factory AudiobookshelfException.unauthorized(AppLocalizations l10n,
+          {int statusCode = 401}) =>
       AudiobookshelfException(
-        'Your username or password was not accepted by the server.',
+        l10n.audiobookshelfUsernamePasswordAcceptedServer,
         kind: AudiobookshelfErrorKind.unauthorized,
         statusCode: statusCode,
       );
@@ -70,33 +72,30 @@ class AudiobookshelfException implements Exception {
   /// never gave one (Audiobookshelf before 2.26). The settings card stays
   /// connected then, with no password field, so the way back is spelled out:
   /// sign out (which only forgets the saved sign-in), then sign in.
-  factory AudiobookshelfException.sessionExpired() =>
-      const AudiobookshelfException(
-        'Your Audiobookshelf sign-in is no longer valid. Sign out in '
-        'Settings, then sign in again to keep browsing.',
+  factory AudiobookshelfException.sessionExpired(AppLocalizations l10n) =>
+      AudiobookshelfException(
+        l10n.audiobookshelfAudiobookshelfSignLongerValidSignSettings,
         kind: AudiobookshelfErrorKind.unauthorized,
         statusCode: 401,
       );
 
-  factory AudiobookshelfException.notAudiobookshelf() =>
-      const AudiobookshelfException(
-        "That address responded, but it doesn't look like an Audiobookshelf "
-        'server. Double-check the URL.',
+  factory AudiobookshelfException.notAudiobookshelf(AppLocalizations l10n) =>
+      AudiobookshelfException(
+        l10n.audiobookshelfAddressRespondedDoesnLookLikeAudiobookshelf,
         kind: AudiobookshelfErrorKind.notAudiobookshelf,
       );
 
-  factory AudiobookshelfException.serverError(int statusCode) =>
+  factory AudiobookshelfException.serverError(
+          AppLocalizations l10n, int statusCode) =>
       AudiobookshelfException(
-        'The Audiobookshelf server reported an error (HTTP $statusCode). '
-        'Try again in a moment.',
+        l10n.audiobookshelfAudiobookshelfServerReportedErrorHttpTry(statusCode),
         kind: AudiobookshelfErrorKind.serverError,
         statusCode: statusCode,
       );
 
-  factory AudiobookshelfException.unsupportedResponse() =>
-      const AudiobookshelfException(
-        'Your Audiobookshelf server returned a response Linthra could not '
-        'use. It may be running an unsupported version.',
+  factory AudiobookshelfException.unsupportedResponse(AppLocalizations l10n) =>
+      AudiobookshelfException(
+        l10n.audiobookshelfAudiobookshelfServerReturnedResponseLinthraCould,
         kind: AudiobookshelfErrorKind.unexpected,
       );
 

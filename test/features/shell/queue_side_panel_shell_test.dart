@@ -13,7 +13,7 @@ import 'package:linthra/shared/layout/pane_layout.dart';
 
 import '../player/fake_playback_controller.dart';
 
-final _l10n = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// The desktop queue column, as the frame hosts it (#416).
 ///

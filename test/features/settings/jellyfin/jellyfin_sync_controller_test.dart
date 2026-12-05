@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/safe_event_log.dart';
@@ -30,9 +31,12 @@ import 'package:linthra/data/repositories/synced_playlist_repository.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import '../../../core/sources/subsonic/fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = JellyfinSession(
   baseUrl: 'https://music.example.com',
@@ -238,8 +242,8 @@ void main() {
       final container = _container(
         repository: _RecordingRepository(),
         source: _source(
-          itemsError: JellyfinException.notReachable(),
-          verifyError: JellyfinException.notReachable(),
+          itemsError: JellyfinException.notReachable(_l10n),
+          verifyError: JellyfinException.notReachable(_l10n),
         ),
       );
 
@@ -262,7 +266,7 @@ void main() {
       final repository = _RecordingRepository(existing: existing);
       final container = _container(
         repository: repository,
-        source: _source(itemsError: JellyfinException.notReachable()),
+        source: _source(itemsError: JellyfinException.notReachable(_l10n)),
       );
 
       await container.read(jellyfinSyncControllerProvider.notifier).sync();
@@ -279,7 +283,7 @@ void main() {
     test('maps an expired token to a sign-in-again message', () async {
       final container = _container(
         repository: _RecordingRepository(),
-        source: _source(itemsError: JellyfinException.unauthorized()),
+        source: _source(itemsError: JellyfinException.unauthorized(_l10n)),
       );
 
       await container.read(jellyfinSyncControllerProvider.notifier).sync();
@@ -292,7 +296,7 @@ void main() {
     test('does not leak the token through an error message', () async {
       final container = _container(
         repository: _RecordingRepository(),
-        source: _source(itemsError: JellyfinException.unauthorized()),
+        source: _source(itemsError: JellyfinException.unauthorized(_l10n)),
       );
 
       await container.read(jellyfinSyncControllerProvider.notifier).sync();
@@ -354,7 +358,7 @@ void main() {
     test('an expired token reports a sign-in-required reason', () async {
       final container = _container(
         repository: _RecordingRepository(),
-        source: _source(itemsError: JellyfinException.unauthorized()),
+        source: _source(itemsError: JellyfinException.unauthorized(_l10n)),
       );
 
       await container.read(jellyfinSyncControllerProvider.notifier).sync();
@@ -370,8 +374,8 @@ void main() {
       final container = _container(
         repository: _RecordingRepository(),
         source: _source(
-          itemsError: JellyfinException.notReachable(),
-          verifyError: JellyfinException.notReachable(),
+          itemsError: JellyfinException.notReachable(_l10n),
+          verifyError: JellyfinException.notReachable(_l10n),
         ),
       );
 
@@ -387,8 +391,8 @@ void main() {
       final container = _container(
         repository: _RecordingRepository(),
         source: _source(
-          itemsError: JellyfinException.serverError(503),
-          verifyError: JellyfinException.serverError(503),
+          itemsError: JellyfinException.serverError(_l10n, 503),
+          verifyError: JellyfinException.serverError(_l10n, 503),
         ),
       );
 
@@ -412,7 +416,7 @@ void main() {
         repository: repository,
         // Items fetch fails as notReachable (a mid-sync timeout), but the
         // session probe succeeds (verifyError is null) → connection is fine.
-        source: _source(itemsError: JellyfinException.notReachable()),
+        source: _source(itemsError: JellyfinException.notReachable(_l10n)),
       );
 
       await container.read(jellyfinSyncControllerProvider.notifier).sync();
@@ -437,8 +441,8 @@ void main() {
       final container = _container(
         repository: _RecordingRepository(),
         source: _source(
-          itemsError: JellyfinException.notReachable(),
-          verifyError: JellyfinException.unauthorized(),
+          itemsError: JellyfinException.notReachable(_l10n),
+          verifyError: JellyfinException.unauthorized(_l10n),
         ),
       );
 
@@ -454,7 +458,7 @@ void main() {
       addTearDown(SafeEventLog.instance.clear);
       final container = _container(
         repository: _RecordingRepository(),
-        source: _source(itemsError: JellyfinException.notReachable()),
+        source: _source(itemsError: JellyfinException.notReachable(_l10n)),
       );
 
       await container.read(jellyfinSyncControllerProvider.notifier).sync();
@@ -634,7 +638,7 @@ void main() {
           JellyfinItemKind.audio: <JellyfinItemDto>[_audio('a'), _audio('b')],
         },
       );
-      client.playlistError = JellyfinException.notReachable();
+      client.playlistError = JellyfinException.notReachable(_l10n);
       final container = _container(
         repository: repository,
         source: _sourceOver(client),
@@ -661,7 +665,7 @@ void main() {
           JellyfinItemKind.audio: <JellyfinItemDto>[_audio('a')],
         },
       );
-      client.favoritesError = JellyfinException.notReachable();
+      client.favoritesError = JellyfinException.notReachable(_l10n);
       final container = _container(
         repository: _RecordingRepository(),
         source: _sourceOver(client),
@@ -687,8 +691,8 @@ void main() {
           JellyfinItemKind.audio: <JellyfinItemDto>[_audio('a')],
         },
       )
-        ..playlistError = JellyfinException.notReachable()
-        ..favoritesError = JellyfinException.notReachable();
+        ..playlistError = JellyfinException.notReachable(_l10n)
+        ..favoritesError = JellyfinException.notReachable(_l10n);
       final navidrome = FakeSubsonicClient()
         ..playlists = <SubsonicPlaylistDto>[
           const SubsonicPlaylistDto(id: 'n-1', name: 'Gym'),

@@ -13,6 +13,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
 import 'fake_jellyfin_authenticator.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 Future<void> _pumpSection(
   WidgetTester tester, {
   required FakeJellyfinAuthenticator authenticator,
@@ -97,7 +99,7 @@ void main() {
         'explains an unreachable server without offering sign-out as '
         'the fix', (tester) async {
       await _pumpConnected(tester,
-          verifyError: JellyfinException.notReachable());
+          verifyError: JellyfinException.notReachable(_l10n));
 
       // The user is told the tracks are hidden, not lost — the whole point of
       // #536, where removing the connection was the only apparent way out.
@@ -111,7 +113,7 @@ void main() {
 
     testWidgets('names a rejected sign-in as the reason', (tester) async {
       await _pumpConnected(tester,
-          verifyError: JellyfinException.unauthorized());
+          verifyError: JellyfinException.unauthorized(_l10n));
 
       expect(find.textContaining('rejected this sign-in'), findsOneWidget);
       expect(find.textContaining('Nothing was deleted'), findsOneWidget);
@@ -187,7 +189,7 @@ void main() {
       await _pumpSection(
         tester,
         authenticator: FakeJellyfinAuthenticator(
-          signInError: JellyfinException.unauthorized(),
+          signInError: JellyfinException.unauthorized(_l10n),
         ),
       );
       await _fillForm(

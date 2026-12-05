@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/audiobookshelf_session.dart';
@@ -12,8 +13,11 @@ import 'package:linthra/features/audiobooks/audiobooks_library_controller.dart';
 import 'package:linthra/features/audiobooks/audiobooks_library_state.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_controller.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_providers.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/audiobookshelf/fake_audiobookshelf_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = AudiobookshelfSession(
   baseUrl: 'https://audiobooks.example.com',
@@ -194,7 +198,7 @@ void main() {
     test('surfaces a failed listing without dropping the connection', () async {
       final client = FakeAudiobookshelfClient(
         libraries: <AudiobookshelfLibraryDto>[_bookLibrary],
-        libraryItemsError: AudiobookshelfException.serverError(502),
+        libraryItemsError: AudiobookshelfException.serverError(_l10n, 502),
       );
       final container = _container(client: client);
 
@@ -233,7 +237,7 @@ void main() {
         () async {
       final client = FakeAudiobookshelfClient(
         libraries: <AudiobookshelfLibraryDto>[_bookLibrary],
-        libraryItemsError: AudiobookshelfException.serverError(500),
+        libraryItemsError: AudiobookshelfException.serverError(_l10n, 500),
       );
       client.itemsByLibrary['lib-books'] = _books(1);
       final container = _container(client: client);
@@ -536,7 +540,7 @@ void main() {
           container.read(audiobooksLibraryControllerProvider.notifier);
 
       await controller.load();
-      client.libraryItemsError = AudiobookshelfException.notReachable();
+      client.libraryItemsError = AudiobookshelfException.notReachable(_l10n);
       await controller.loadMore();
 
       final AudiobooksLibraryState state =
@@ -589,7 +593,7 @@ void main() {
       final AudiobooksLibraryController controller =
           container.read(audiobooksLibraryControllerProvider.notifier);
 
-      client.librariesError = AudiobookshelfException.notReachable();
+      client.librariesError = AudiobookshelfException.notReachable(_l10n);
       await controller.refresh();
 
       AudiobooksLibraryState state =
@@ -627,7 +631,8 @@ void main() {
         _bookLibrary,
         _otherBookLibrary,
       ];
-      client.libraryItemsError = AudiobookshelfException.serverError(502);
+      client.libraryItemsError =
+          AudiobookshelfException.serverError(_l10n, 502);
       await controller.refresh();
 
       final AudiobooksLibraryState state =
@@ -660,11 +665,12 @@ void main() {
       final AudiobooksLibraryController controller =
           container.read(audiobooksLibraryControllerProvider.notifier);
 
-      client.librariesError = AudiobookshelfException.notReachable();
+      client.librariesError = AudiobookshelfException.notReachable(_l10n);
       await controller.refresh();
       await controller.refresh();
       client.librariesError = null;
-      client.libraryItemsError = AudiobookshelfException.serverError(503);
+      client.libraryItemsError =
+          AudiobookshelfException.serverError(_l10n, 503);
       await controller.refresh();
       // Reopening the screen after an error runs the same reload.
       await controller.load();
@@ -686,7 +692,7 @@ void main() {
       final AudiobooksLibraryController controller =
           container.read(audiobooksLibraryControllerProvider.notifier);
 
-      client.librariesError = AudiobookshelfException.notReachable();
+      client.librariesError = AudiobookshelfException.notReachable(_l10n);
       await controller.refresh();
       client.librariesError = null;
       await controller.refresh();
@@ -708,7 +714,7 @@ void main() {
       final Completer<void> held = Completer<void>();
       client.itemsGate = held;
       final Future<void> pending = controller.loadMore();
-      client.librariesError = AudiobookshelfException.notReachable();
+      client.librariesError = AudiobookshelfException.notReachable(_l10n);
       await controller.refresh();
       client.itemsGate = null;
       held.complete();

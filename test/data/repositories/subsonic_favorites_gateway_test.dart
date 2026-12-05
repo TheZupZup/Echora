@@ -1,10 +1,14 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
 import 'package:linthra/core/repositories/remote_sync_gateway.dart';
 import 'package:linthra/core/sources/subsonic/subsonic_exception.dart';
 import 'package:linthra/data/repositories/subsonic_favorites_gateway.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../core/sources/subsonic/fake_subsonic_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = SubsonicSession(
   baseUrl: 'https://music.example.com',
@@ -87,7 +91,7 @@ void main() {
     });
 
     test('a fetch failure raises a friendly RemoteSyncException', () async {
-      client.favoritesError = SubsonicException.notReachable();
+      client.favoritesError = SubsonicException.notReachable(_l10n);
       await expectLater(
         () => build(session: _session).fetchFavoriteUris(),
         throwsA(isA<RemoteSyncException>()),
@@ -95,7 +99,7 @@ void main() {
     });
 
     test('a push failure raises a friendly RemoteSyncException', () async {
-      client.favoritesError = SubsonicException.unauthorized();
+      client.favoritesError = SubsonicException.unauthorized(_l10n);
       await expectLater(
         () => build(session: _session).pushFavorite('subsonic:mf-1', true),
         throwsA(isA<RemoteSyncException>()),

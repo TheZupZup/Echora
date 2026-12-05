@@ -1,11 +1,15 @@
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/jellyfin_session.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_playback_reporter.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_jellyfin_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _token = 'super-secret-jellyfin-token';
 
@@ -220,7 +224,7 @@ void main() {
 
     group('reporting is best-effort and never throws', () {
       test('a typed Jellyfin failure is swallowed', () async {
-        client.playbackReportError = JellyfinException.notReachable();
+        client.playbackReportError = JellyfinException.notReachable(_l10n);
 
         await expectLater(
           build().onPlaybackStarted(_jellyfinTrack('1'), _position, _duration),
@@ -231,7 +235,7 @@ void main() {
       });
 
       test('every lifecycle event swallows a failing server', () async {
-        client.playbackReportError = JellyfinException.unauthorized();
+        client.playbackReportError = JellyfinException.unauthorized(_l10n);
         final reporter = build();
         final Track track = _jellyfinTrack('1');
 
@@ -266,10 +270,10 @@ void main() {
       // play; nothing may escape (the reporter never throws), so there is no
       // error object, message, or return value a token could ride out on.
       for (final JellyfinException error in <JellyfinException>[
-        JellyfinException.unauthorized(),
-        JellyfinException.notReachable(),
-        JellyfinException.serverError(500),
-        JellyfinException.notJellyfin(),
+        JellyfinException.unauthorized(_l10n),
+        JellyfinException.notReachable(_l10n),
+        JellyfinException.serverError(_l10n, 500),
+        JellyfinException.notJellyfin(_l10n),
       ]) {
         client = FakeJellyfinClient()..playbackReportError = error;
         Object? escaped;

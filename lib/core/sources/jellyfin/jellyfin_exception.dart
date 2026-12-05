@@ -1,3 +1,5 @@
+import '../../../l10n/app_localizations.dart';
+
 /// The category of a [JellyfinException].
 ///
 /// Lets the UI react to the *kind* of failure (re-prompt for credentials on
@@ -70,61 +72,64 @@ class JellyfinException implements Exception {
       : kind = JellyfinErrorKind.invalidUrl,
         statusCode = null;
 
-  factory JellyfinException.notReachable() => const JellyfinException(
-        "Couldn't reach the server. Check the address and that you're online. "
-        'If your server is behind Cloudflare, make sure the tunnel is running.',
+  factory JellyfinException.notReachable(AppLocalizations l10n) =>
+      JellyfinException(
+        l10n.jellyfinCouldnReachServerCheckAddressRe,
         kind: JellyfinErrorKind.notReachable,
       );
 
-  factory JellyfinException.unauthorized() => const JellyfinException(
-        'Your username or password was not accepted by the server.',
+  factory JellyfinException.unauthorized(AppLocalizations l10n) =>
+      JellyfinException(
+        l10n.audiobookshelfUsernamePasswordAcceptedServer,
         kind: JellyfinErrorKind.unauthorized,
         statusCode: 401,
       );
 
-  factory JellyfinException.notJellyfin() => const JellyfinException(
-        "That address responded, but it doesn't look like a Jellyfin server. "
-        'Double-check the URL — if you use Cloudflare, confirm the domain '
-        'points to your Jellyfin instance.',
+  factory JellyfinException.notJellyfin(AppLocalizations l10n) =>
+      JellyfinException(
+        l10n.jellyfinAddressRespondedDoesnLookLikeJellyfin,
         kind: JellyfinErrorKind.notJellyfin,
       );
 
-  factory JellyfinException.serverError(int statusCode) => JellyfinException(
-        'The Jellyfin server reported an error (HTTP $statusCode). '
-        'Try again in a moment.',
+  factory JellyfinException.serverError(
+          AppLocalizations l10n, int statusCode) =>
+      JellyfinException(
+        l10n.jellyfinJellyfinServerReportedErrorHttpTry(statusCode),
         kind: JellyfinErrorKind.serverError,
         statusCode: statusCode,
       );
 
-  factory JellyfinException.webPage() => const JellyfinException(
-        'Your server returned a web page instead of audio. Check your '
-        'Cloudflare/Jellyfin access.',
+  factory JellyfinException.webPage(AppLocalizations l10n) => JellyfinException(
+        l10n.jellyfinServerReturnedWebPageInsteadAudio,
         kind: JellyfinErrorKind.webPage,
       );
 
-  factory JellyfinException.notAudioStream() => const JellyfinException(
-        "Jellyfin didn't return an audio stream for this track.",
+  factory JellyfinException.notAudioStream(AppLocalizations l10n) =>
+      JellyfinException(
+        l10n.jellyfinJellyfinDidnReturnAudioStreamTrack,
         kind: JellyfinErrorKind.notAudioStream,
       );
 
-  factory JellyfinException.streamUnavailable() => const JellyfinException(
-        "This track isn't available to stream from your server right now. "
-        'It may have been moved or removed.',
+  factory JellyfinException.streamUnavailable(AppLocalizations l10n) =>
+      JellyfinException(
+        l10n.jellyfinTrackIsnAvailableStreamServerRight,
         kind: JellyfinErrorKind.streamUnavailable,
         statusCode: 404,
       );
 
-  factory JellyfinException.unsupportedResponse([int? statusCode]) =>
+  factory JellyfinException.unsupportedResponse(AppLocalizations l10n,
+          [int? statusCode]) =>
       JellyfinException(
-        'Your Jellyfin server returned a response Linthra could not use'
-        '${statusCode != null ? ' (HTTP $statusCode)' : ''}. '
-        'It may be running an unsupported version.',
+        l10n.jellyfinServerReturnedResponseUse(
+          statusCode != null ? ' (HTTP $statusCode)' : '',
+        ),
         kind: JellyfinErrorKind.unsupportedResponse,
         statusCode: statusCode,
       );
 
-  factory JellyfinException.unexpected(int statusCode) => JellyfinException(
-        'Unexpected response from the server (HTTP $statusCode).',
+  factory JellyfinException.unexpected(AppLocalizations l10n, int statusCode) =>
+      JellyfinException(
+        l10n.jellyfinUnexpectedResponseServerHttp(statusCode),
         kind: JellyfinErrorKind.unexpected,
         statusCode: statusCode,
       );

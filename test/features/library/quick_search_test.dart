@@ -1,4 +1,4 @@
-import 'package:flutter/widgets.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
@@ -7,7 +7,7 @@ import 'package:linthra/core/models/track.dart';
 import 'package:linthra/features/library/quick_search.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
-final _l10n = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 // ---------------------------------------------------------------------------
 // Fixtures

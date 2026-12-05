@@ -10,6 +10,7 @@
 // read failed. The existing tests pin the 401 and unreachable probes and a
 // 5xx on both; these pin the fallback and the "connected, library kept"
 // branch for the error kinds they didn't reach.
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/safe_event_log.dart';
@@ -24,8 +25,11 @@ import 'package:linthra/data/repositories/music_library_repository_provider.dart
 import 'package:linthra/features/settings/jellyfin/jellyfin_settings_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_controller.dart';
 import 'package:linthra/features/settings/jellyfin/jellyfin_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/jellyfin/fake_jellyfin_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const JellyfinSession _session = JellyfinSession(
   baseUrl: 'https://music.example.com',
@@ -107,14 +111,14 @@ void main() {
       "the error's own message", () async {
     final (JellyfinSyncState state, FakeJellyfinClient client) =
         await _syncFailing(
-      itemsError: JellyfinException.notJellyfin(),
-      verifyError: JellyfinException.notJellyfin(),
+      itemsError: JellyfinException.notJellyfin(_l10n),
+      verifyError: JellyfinException.notJellyfin(_l10n),
     );
 
     expect(client.verifyCount, 1);
     expect(state.status, JellyfinSyncStatus.error);
     expect(state.failureReason, JellyfinSyncFailureReason.generic);
-    expect(state.message, JellyfinException.notJellyfin().message);
+    expect(state.message, JellyfinException.notJellyfin(_l10n).message);
     expect(state.needsSignIn, isFalse);
     expect(state.connectionOkButSyncFailed, isFalse);
     // The probe settled nothing either way.
@@ -127,8 +131,8 @@ void main() {
       'unreachable', () async {
     final (JellyfinSyncState state, FakeJellyfinClient client) =
         await _syncFailing(
-      itemsError: JellyfinException.notReachable(),
-      verifyError: JellyfinException.serverError(502),
+      itemsError: JellyfinException.notReachable(_l10n),
+      verifyError: JellyfinException.serverError(_l10n, 502),
     );
 
     expect(client.verifyCount, 1);
@@ -151,7 +155,7 @@ void main() {
 
     final (JellyfinSyncState state, FakeJellyfinClient client) =
         await _syncFailing(
-      itemsError: JellyfinException.unsupportedResponse(),
+      itemsError: JellyfinException.unsupportedResponse(_l10n),
       repository: repository,
     );
 

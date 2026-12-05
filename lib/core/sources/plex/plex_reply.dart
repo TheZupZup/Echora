@@ -203,12 +203,23 @@ Future<Lyrics?> readPlexLyricBody(
 PlexException? plexStatusProblem(rust.PlexCall call, int code) =>
     switch (rust.plexStatus(call: call, code: code)) {
       rust.PlexStatus.ok || rust.PlexStatus.missing => null,
-      rust.PlexStatus.unauthorized => PlexException.unauthorized(lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
-      rust.PlexStatus.notFound => PlexException.notFound(lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
-      rust.PlexStatus.serverError => PlexException.serverError(lookupAppLocalizations(PlatformDispatcher.instance.locales.first), code),
-      rust.PlexStatus.notPlex => PlexException.notPlex(lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
-      rust.PlexStatus.signInRejected => PlexException.signInRejected(lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
-      rust.PlexStatus.signInExpired => PlexException.signInExpired(lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
-      rust.PlexStatus.plexTvError => PlexException.plexTvError(lookupAppLocalizations(PlatformDispatcher.instance.locales.first), code),
-      rust.PlexStatus.plexTvUnexpected => PlexException.plexTvUnexpected(lookupAppLocalizations(PlatformDispatcher.instance.locales.first), code),
+      rust.PlexStatus.unauthorized => PlexException.unauthorized(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.PlexStatus.notFound => PlexException.notFound(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.PlexStatus.serverError => PlexException.serverError(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          code),
+      rust.PlexStatus.notPlex => PlexException.notPlex(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.PlexStatus.signInRejected => PlexException.signInRejected(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.PlexStatus.signInExpired => PlexException.signInExpired(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first)),
+      rust.PlexStatus.plexTvError => PlexException.plexTvError(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          code),
+      rust.PlexStatus.plexTvUnexpected => PlexException.plexTvUnexpected(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          code),
     };

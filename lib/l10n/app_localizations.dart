@@ -9399,6 +9399,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'plex.tv returned a response Linthra could not use{http}. Try again in a moment.'**
   String plexPlexTvReturnedResponseUse(Object http);
+
+  /// [subsonic] Server security message
+  ///
+  /// In en, this message translates to:
+  /// **'The insecure http:// connection to your server was blocked. Use an https:// address, or allow cleartext (http) access for a server on your local network.'**
+  String get subsonicInsecureHttpBlocked;
+
+  /// [subsonic] Server security message
+  ///
+  /// In en, this message translates to:
+  /// **'Legacy sign-in sends your password with every request, so it only works with an https:// address.'**
+  String get subsonicLegacySignSendsPassword;
+
+  /// [subsonic] Server security message
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t verify your server\'s security certificate. If it uses a self-signed certificate, put it behind a reverse proxy with a trusted certificate, or use http:// on a trusted local network.'**
+  String get subsonicCouldnVerifySecurityCertificate;
+
+  /// [source] Complete response/error message with the optional HTTP part
+  ///
+  /// In en, this message translates to:
+  /// **'Your Jellyfin server returned a response Linthra could not use{http}. It may be running an unsupported version.'**
+  String jellyfinServerReturnedResponseUse(Object http);
+
+  /// [source] Complete response/error message with the optional HTTP part
+  ///
+  /// In en, this message translates to:
+  /// **'Your music server returned a response Linthra could not use{http}. It may be running an unsupported version.'**
+  String subsonicMusicServerReturnedResponseUse(Object http);
+
+  /// [source] Complete response/error message with the optional HTTP part
+  ///
+  /// In en, this message translates to:
+  /// **'Your music server reported an error{http}. Try again in a moment.'**
+  String subsonicMusicServerReportedError(Object http);
 }
 
 class _AppLocalizationsDelegate

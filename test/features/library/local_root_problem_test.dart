@@ -13,7 +13,7 @@ import 'package:linthra/features/library/local_root_problem.dart';
 import 'package:linthra/features/library/widgets/local_root_problem_panel.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
-final _l10n = lookupAppLocalizations(const Locale('en'));
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _safTree =
     'content://com.android.externalstorage.documents/tree/primary%3AMusic';
