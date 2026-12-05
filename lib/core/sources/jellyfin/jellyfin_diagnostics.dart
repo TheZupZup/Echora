@@ -1,3 +1,4 @@
+import '../../../l10n/app_localizations.dart';
 import 'jellyfin_server_capabilities.dart';
 
 /// Builds the secret-free text the "Copy Jellyfin diagnostics" action puts on
@@ -15,7 +16,8 @@ abstract final class JellyfinDiagnostics {
   /// Assembles the multi-line report. Every field is optional except the app
   /// version and connection state, so the report is useful even before a
   /// successful connection.
-  static String describe({
+  static String describe(
+    AppLocalizations l10n, {
     required String appVersion,
     required String connectionState,
     String? serverHost,
@@ -26,19 +28,19 @@ abstract final class JellyfinDiagnostics {
     String? lastErrorKind,
   }) {
     final List<String> lines = <String>[
-      'Linthra Jellyfin diagnostics',
-      'App version: $appVersion',
-      'Connection: $connectionState',
+      l10n.jellyfinLinthraJellyfinDiagnostics,
+      l10n.jellyfinAppVersion(appVersion),
+      l10n.diagnosticsConnectionState(connectionState),
       if (serverName != null && serverName.isNotEmpty)
-        'Server name: $serverName',
+        l10n.jellyfinServerName(serverName),
       if (productName != null && productName.isNotEmpty)
-        'Product: $productName',
+        l10n.diagnosticsProduct(productName),
       if (serverVersion != null && serverVersion.isNotEmpty)
-        'Server version: $serverVersion',
-      if (versionSupport != null) 'Version support: ${versionSupport.label}',
+        l10n.jellyfinServerVersion(serverVersion),
+      if (versionSupport != null) l10n.jellyfinVersionSupport(versionSupport.label),
       if (serverHost != null && serverHost.isNotEmpty)
-        'Server host: $serverHost',
-      'Last error: ${lastErrorKind ?? 'none'}',
+        l10n.jellyfinServerHost(serverHost),
+      l10n.jellyfinLastErrorLasterrorkind(lastErrorKind ?? l10n.coreNone),
     ];
     return lines.join('\n');
   }

@@ -1,6 +1,10 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/app_diagnostics.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_diagnostics.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 // These are what put a server address into a copyable diagnostics report, so
 // they are the last line between a credential-bearing address and the
@@ -95,8 +99,7 @@ void main() {
     });
 
     test('the rendered report carries neither the password nor the key', () {
-      final String report = JellyfinDiagnostics.describe(
-        appVersion: '0.1.0',
+      final String report = JellyfinDiagnostics.describe(_l10n, appVersion: '0.1.0',
         connectionState: 'connected',
         serverHost: JellyfinDiagnostics.hostOnly(
           'https://alice:pw-secret@music.example.com/Audio/t1/stream'
