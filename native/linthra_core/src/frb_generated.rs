@@ -4274,6 +4274,7 @@ fn wire__crate__api__http__http_fetch_impl(
             let api_headers = <Vec<crate::api::http::HttpHeader>>::sse_decode(&mut deserializer);
             let api_body = <Option<Vec<u8>>>::sse_decode(&mut deserializer);
             let api_follow_redirects = <bool>::sse_decode(&mut deserializer);
+            let api_download = <bool>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
                 crate::api::http::HttpPart,
                 flutter_rust_bridge::for_generated::SseCodec,
@@ -4288,6 +4289,7 @@ fn wire__crate__api__http__http_fetch_impl(
                             api_headers,
                             api_body,
                             api_follow_redirects,
+                            api_download,
                             api_sink,
                         );
                     })?;
