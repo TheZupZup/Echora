@@ -1,11 +1,15 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/lyrics.dart';
 import 'package:linthra/core/models/plex_session.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/services/plex_lyrics_provider.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../sources/plex/fake_plex_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = PlexSession(
   baseUrl: 'https://plex.example.com:32400',
@@ -56,7 +60,7 @@ void main() {
 
     test('a fetch failure propagates so the UI can show "couldn\'t load"',
         () async {
-      client.lyricsError = PlexException.notReachable();
+      client.lyricsError = PlexException.notReachable(_l10n);
       final provider = build(session: _session);
 
       await expectLater(

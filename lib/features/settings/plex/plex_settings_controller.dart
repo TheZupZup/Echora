@@ -303,7 +303,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       ? error
       : error is LocalNetworkBlockedException
           ? PlexException(error.message, kind: PlexErrorKind.notReachable)
-          : PlexException.unsupportedResponse();
+          : PlexException.unsupportedResponse(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
 
   /// Starts the "Connect with Plex" browser sign-in: mints a plex.tv PIN,
   /// opens the hosted approval page in the browser, polls until the user
@@ -351,7 +351,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     if (_linkAttempt != attempt) return;
     if (!opened) {
       _resetLinkFlow();
-      _setFailure(PlexException.browserUnavailable());
+      _setFailure(PlexException.browserUnavailable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first)));
       return;
     }
     state = state.copyWith(
@@ -551,7 +551,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     final bool opened =
         await ref.read(externalLinkLauncherProvider).open(link.authUrl);
     if (!opened && state.phase == PlexConnectionPhase.linking) {
-      final PlexException error = PlexException.browserUnavailable();
+      final PlexException error = PlexException.browserUnavailable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
       state = state.copyWith(
         errorMessage: error.message,
         errorKind: error.kind,

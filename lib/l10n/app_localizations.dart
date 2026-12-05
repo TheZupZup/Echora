@@ -9387,6 +9387,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{unavailable} of {scanned} folders couldn\'t be read. Their music stays in your library — reconnect the drive or select the folder again, then rescan.'**
   String librarySomeFoldersCouldntRead(Object unavailable, Object scanned);
+
+  /// [plex] Full response-not-usable message
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex server returned a response Linthra could not use{http}. It may be running an unsupported version.'**
+  String plexPlexServerReturnedResponseUse(Object http);
+
+  /// [plex] Full response-not-usable message
+  ///
+  /// In en, this message translates to:
+  /// **'plex.tv returned a response Linthra could not use{http}. Try again in a moment.'**
+  String plexPlexTvReturnedResponseUse(Object http);
 }
 
 class _AppLocalizationsDelegate

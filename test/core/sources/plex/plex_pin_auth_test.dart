@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/plex_session.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
@@ -5,9 +6,12 @@ import 'package:linthra/core/sources/plex/plex_client.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
 import 'package:linthra/core/sources/plex/plex_pin_auth.dart';
 import 'package:linthra/core/sources/plex/plex_tv_api.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_plex_client.dart';
 import 'fake_plex_tv_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _accountToken = 'super-secret-account-token';
 const String _serverToken = 'super-secret-server-token';
@@ -133,7 +137,7 @@ void main() {
 
     test('an expired pin (404) propagates as sign-in expired', () async {
       final tvClient = FakePlexTvClient(
-        checkPinScript: <Object?>[null, PlexException.signInExpired()],
+        checkPinScript: <Object?>[null, PlexException.signInExpired(_l10n)],
       );
       final PlexPinAuth auth = _auth(tvClient: tvClient);
 
@@ -149,8 +153,8 @@ void main() {
       final tvClient = FakePlexTvClient(
         checkPinScript: <Object?>[
           null,
-          PlexException.plexTvUnreachable(),
-          PlexException.plexTvError(503),
+          PlexException.plexTvUnreachable(_l10n),
+          PlexException.plexTvError(_l10n, 503),
           null,
           _accountToken,
         ],
@@ -164,7 +168,7 @@ void main() {
       final tvClient = FakePlexTvClient(
         checkPinScript: <Object?>[
           for (int i = 0; i < PlexPinAuth.maxConsecutivePollFailures; i++)
-            PlexException.plexTvUnreachable(),
+            PlexException.plexTvUnreachable(_l10n),
         ],
       );
       final PlexPinAuth auth = _auth(tvClient: tvClient);
@@ -247,7 +251,7 @@ void main() {
 
     test('propagates a plex.tv failure for the caller to handle', () async {
       final tvClient = FakePlexTvClient(
-        homeUsersError: PlexException.plexTvError(503),
+        homeUsersError: PlexException.plexTvError(_l10n, 503),
       );
       final PlexPinAuth auth = _auth(tvClient: tvClient);
 
@@ -281,7 +285,7 @@ void main() {
 
     test('propagates a rejected switch (wrong pin)', () async {
       final tvClient = FakePlexTvClient(
-        switchError: PlexException.signInRejected(),
+        switchError: PlexException.signInRejected(_l10n),
       );
       final PlexPinAuth auth = _auth(tvClient: tvClient);
 
@@ -437,7 +441,7 @@ void main() {
         probed,
         errorFor: <String, PlexException>{
           'https://10-0-0-5.abc.plex.direct:32400':
-              PlexException.unauthorized(),
+              PlexException.unauthorized(_l10n),
         },
       );
       final PlexPinAuth auth = _auth(serverClient: serverClient);
@@ -464,9 +468,9 @@ void main() {
         probed,
         errorFor: <String, PlexException>{
           'https://10-0-0-5.abc.plex.direct:32400':
-              PlexException.unauthorized(),
+              PlexException.unauthorized(_l10n),
           'https://93-184-216-34.abc.plex.direct:32400':
-              PlexException.unauthorized(),
+              PlexException.unauthorized(_l10n),
         },
       );
       final PlexPinAuth auth = _auth(serverClient: serverClient);
@@ -482,7 +486,7 @@ void main() {
 
     test('reports unreachable when no address answers', () async {
       final serverClient =
-          FakePlexClient(identityError: PlexException.notReachable());
+          FakePlexClient(identityError: PlexException.notReachable(_l10n));
       final PlexPinAuth auth = _auth(serverClient: serverClient);
 
       await expectLater(
@@ -527,7 +531,7 @@ void main() {
 
     test('failure messages never carry either token', () async {
       final serverClient =
-          FakePlexClient(identityError: PlexException.notReachable());
+          FakePlexClient(identityError: PlexException.notReachable(_l10n));
       final PlexPinAuth auth = _auth(serverClient: serverClient);
 
       try {
@@ -565,7 +569,7 @@ class _ProbeRecordingClient extends FakePlexClient {
     probed.add(baseUrl);
     final PlexException? specific = errorFor[baseUrl];
     if (specific != null) throw specific;
-    if (failFor.contains(baseUrl)) throw PlexException.notReachable();
+    if (failFor.contains(baseUrl)) throw PlexException.notReachable(_l10n);
     return const PlexServerIdentity(machineIdentifier: 'machine-abc');
   }
 }
@@ -586,7 +590,7 @@ class _IdentityByUrlClient extends FakePlexClient {
   }) async {
     probed.add(baseUrl);
     final PlexServerIdentity? id = identityFor[baseUrl];
-    if (id == null) throw PlexException.notReachable();
+    if (id == null) throw PlexException.notReachable(_l10n);
     return id;
   }
 }

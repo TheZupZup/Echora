@@ -169,7 +169,7 @@ class PlexMusicSource
       // No ratingKey can name no item; `GET /library/metadata/` (no id) is a
       // junk request, so fail as the same typed "not available" a vanished
       // item gets — friendly in the player, never a raw HTTP error.
-      throw PlexException.notFound();
+      throw PlexException.notFound(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     final PlexMetadata item = await _client.fetchMetadata(
       baseUrl: session.baseUrl,
@@ -190,7 +190,7 @@ class PlexMusicSource
     // the song's title, so anything that says it is not a track is "not
     // available" instead. An item that names no type is taken as before.
     final String? type = item.type;
-    if (type != null && type != 'track') throw PlexException.notFound();
+    if (type != null && type != 'track') throw PlexException.notFound(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     return item.firstPartKey;
   }
 
@@ -205,7 +205,7 @@ class PlexMusicSource
   /// escapes" contract instead of handing the player an untyped failure.
   Uri _mintStreamUrl(String partKey) {
     if (!partKey.startsWith('/')) {
-      throw PlexException.unsupportedResponse();
+      throw PlexException.unsupportedResponse(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     try {
       return PlexEndpoints.streamUrl(
@@ -214,7 +214,7 @@ class PlexMusicSource
         token: session.token,
       );
     } on FormatException {
-      throw PlexException.unsupportedResponse();
+      throw PlexException.unsupportedResponse(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
   }
 
@@ -225,7 +225,7 @@ class PlexMusicSource
   /// [FormatException].
   Uri _mintDownloadUrl(String partKey) {
     if (!partKey.startsWith('/')) {
-      throw PlexException.unsupportedResponse();
+      throw PlexException.unsupportedResponse(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     try {
       return PlexEndpoints.downloadUrl(
@@ -234,7 +234,7 @@ class PlexMusicSource
         token: session.token,
       );
     } on FormatException {
-      throw PlexException.unsupportedResponse();
+      throw PlexException.unsupportedResponse(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
   }
 

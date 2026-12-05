@@ -9,6 +9,7 @@
 // it, with no signature recorded for the failed run.
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -33,8 +34,11 @@ import 'package:linthra/features/settings/plex/plex_settings_controller.dart';
 import 'package:linthra/features/settings/plex/plex_settings_providers.dart';
 import 'package:linthra/features/settings/plex/plex_sync_controller.dart';
 import 'package:linthra/features/settings/plex/plex_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/plex/fake_plex_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// `machineIdentifier` matches [FakePlexClient]'s default identity.
 const PlexSession _twoSections = PlexSession(
@@ -226,7 +230,7 @@ void main() {
       'saves no signature', () async {
     final _OneSectionFails client = _OneSectionFails(
       failingSection: '9',
-      failure: PlexException.serverError(503),
+      failure: PlexException.serverError(_l10n, 503),
       itemsByType: const <PlexMetadataType, List<PlexMetadata>>{
         PlexMetadataType.track: <PlexMetadata>[
           PlexMetadata(ratingKey: '101', type: 'track', title: 'Aurora'),

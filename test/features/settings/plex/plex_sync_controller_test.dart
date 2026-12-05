@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/album.dart';
@@ -24,8 +25,11 @@ import 'package:linthra/features/settings/plex/plex_settings_controller.dart';
 import 'package:linthra/features/settings/plex/plex_settings_providers.dart';
 import 'package:linthra/features/settings/plex/plex_sync_controller.dart';
 import 'package:linthra/features/settings/plex/plex_sync_state.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import '../../../core/sources/plex/fake_plex_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _token = 'super-secret-plex-token';
 
@@ -316,7 +320,7 @@ void main() {
       ];
       final repo = _RecordingRepository(existing: existing);
       final container = _container(
-        client: FakePlexClient(itemsError: PlexException.notReachable()),
+        client: FakePlexClient(itemsError: PlexException.notReachable(_l10n)),
         session: _session,
         repository: repo,
       );
@@ -1012,12 +1016,12 @@ void main() {
   group('failures', () {
     test('maps each failure kind to a friendly, token-free message', () async {
       final cases = <PlexException, String>{
-        PlexException.notReachable(): "Couldn't reach your Plex server",
-        PlexException.unauthorized(): 'rejected by the server',
-        PlexException.notPlex(): "didn't respond like a Plex Media Server",
-        PlexException.serverError(503): 'reported an error',
-        PlexException.notFound(): "A selected library wasn't found",
-        PlexException.unsupportedResponse(): 'could not use',
+        PlexException.notReachable(_l10n): "Couldn't reach your Plex server",
+        PlexException.unauthorized(_l10n): 'rejected by the server',
+        PlexException.notPlex(_l10n): "didn't respond like a Plex Media Server",
+        PlexException.serverError(_l10n, 503): 'reported an error',
+        PlexException.notFound(_l10n): "A selected library wasn't found",
+        PlexException.unsupportedResponse(_l10n): 'could not use',
       };
       for (final MapEntry<PlexException, String> entry in cases.entries) {
         final repo = _RecordingRepository();
@@ -1169,11 +1173,11 @@ void main() {
 
       // Every typed failure.
       for (final PlexException error in <PlexException>[
-        PlexException.unauthorized(),
-        PlexException.notReachable(),
-        PlexException.notPlex(),
-        PlexException.serverError(500),
-        PlexException.notFound(),
+        PlexException.unauthorized(_l10n),
+        PlexException.notReachable(_l10n),
+        PlexException.notPlex(_l10n),
+        PlexException.serverError(_l10n, 500),
+        PlexException.notFound(_l10n),
       ]) {
         container = _container(
           client: FakePlexClient(itemsError: error),

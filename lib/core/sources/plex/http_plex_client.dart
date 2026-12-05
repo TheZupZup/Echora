@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../l10n/app_localizations.dart';
 import '../../models/lyrics.dart';
 import '../../native/api/plex.dart' as rust;
 import '../../native/linthra_bridge.dart';
@@ -90,7 +91,7 @@ class HttpPlexClient implements PlexClient {
     if (identity == null) {
       // A 200 body with no `machineIdentifier`: something answered, but it isn't
       // a recognisable Plex server.
-      throw PlexException.notPlex();
+      throw PlexException.notPlex(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return identity;
   }
@@ -145,7 +146,7 @@ class HttpPlexClient implements PlexClient {
       // Nothing more, while the server's own total says there is: returned,
       // the part read so far would replace the whole catalog. Thrown, the
       // caller keeps the one it has, as for a page that failed.
-      throw PlexException.unsupportedResponse();
+      throw PlexException.unsupportedResponse(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return items;
   }
@@ -162,7 +163,7 @@ class HttpPlexClient implements PlexClient {
     );
     if (container.metadata.isEmpty) {
       // A 200 Plex envelope that carried no item — a shape we can't use.
-      throw PlexException.unsupportedResponse();
+      throw PlexException.unsupportedResponse(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return container.metadata.first;
   }
@@ -245,7 +246,7 @@ class HttpPlexClient implements PlexClient {
             ? await _backgroundParser(bytes)
             : await readPlexContainerBody(bytes);
     if (container == null) {
-      throw PlexException.notPlex();
+      throw PlexException.notPlex(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
     return container;
   }
@@ -264,7 +265,7 @@ class HttpPlexClient implements PlexClient {
     );
     _checkStatus(response);
     final PlexReply reply = await readPlexAnswer(response.bodyBytes, what);
-    if (!reply.isObject) throw PlexException.notPlex();
+    if (!reply.isObject) throw PlexException.notPlex(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     return reply;
   }
 
@@ -302,12 +303,12 @@ class HttpPlexClient implements PlexClient {
     try {
       return await request().timeout(_timeout);
     } on TimeoutException {
-      throw PlexException.notReachable();
+      throw PlexException.notReachable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on http.ClientException {
-      throw PlexException.notReachable();
+      throw PlexException.notReachable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     } on Exception {
       // SocketException / HandshakeException and friends: all "can't reach it".
-      throw PlexException.notReachable();
+      throw PlexException.notReachable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
     }
   }
 

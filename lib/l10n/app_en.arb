@@ -7960,5 +7960,23 @@
         "description": "count of scanned folders"
       }
     }
+  },
+  "plexPlexServerReturnedResponseUse": "Your Plex server returned a response Linthra could not use{http}. It may be running an unsupported version.",
+  "@plexPlexServerReturnedResponseUse": {
+    "description": "[plex] Full response-not-usable message",
+    "placeholders": {
+      "http": {
+        "description": "the (HTTP n) part or empty"
+      }
+    }
+  },
+  "plexPlexTvReturnedResponseUse": "plex.tv returned a response Linthra could not use{http}. Try again in a moment.",
+  "@plexPlexTvReturnedResponseUse": {
+    "description": "[plex] Full response-not-usable message",
+    "placeholders": {
+      "http": {
+        "description": "the (HTTP n) part or empty"
+      }
+    }
   }
 }

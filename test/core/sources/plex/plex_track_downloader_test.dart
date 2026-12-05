@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -9,6 +10,9 @@ import 'package:linthra/core/services/remote_track_downloader.dart';
 import 'package:linthra/core/sources/plex/plex_download_source.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
 import 'package:linthra/core/sources/plex/plex_track_downloader.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A configurable [PlexDownloadSource] that drives each download outcome without
 /// a real server: verification can throw, and the minted URL can be canned or
@@ -111,7 +115,7 @@ void main() {
 
     test('surfaces a verification failure as a typed PlexException', () async {
       final source = _FakeDownloadSource(
-        verifyError: PlexException.unauthorized(),
+        verifyError: PlexException.unauthorized(_l10n),
       );
 
       await expectLater(

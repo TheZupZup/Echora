@@ -1,3 +1,6 @@
+import 'package:flutter/foundation.dart';
+
+import '../../../l10n/app_localizations.dart';
 import '../../models/plex_session.dart';
 import '../../native/api/plex.dart' as rust;
 import '../../native/linthra_bridge.dart';
@@ -139,7 +142,7 @@ class PlexPinAuth {
       if (isCancelled?.call() ?? false) return null;
       await _wait(pollInterval);
     }
-    throw PlexException.signInExpired();
+    throw PlexException.signInExpired(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   }
 
   /// Lists the account's Plex Media Servers (resources that provide
@@ -286,6 +289,6 @@ class PlexPinAuth {
     if (rejected != null) {
       throw rejected;
     }
-    throw PlexException.serverUnreachable();
+    throw PlexException.serverUnreachable(lookupAppLocalizations(PlatformDispatcher.instance.locales.first));
   }
 }

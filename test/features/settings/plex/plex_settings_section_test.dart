@@ -19,6 +19,8 @@ import 'package:linthra/l10n/app_localizations.dart';
 import '../../../core/sources/plex/fake_plex_client.dart';
 import '../../../core/sources/plex/fake_plex_tv_client.dart';
 
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
+
 const String _token = 'super-secret-plex-token';
 const String _accountToken = 'super-secret-account-token';
 
@@ -328,7 +330,7 @@ void main() {
   testWidgets('a failed library listing offers Try again and recovers',
       (tester) async {
     final client = FakePlexClient(
-      sectionsError: PlexException.serverError(503),
+      sectionsError: PlexException.serverError(_l10n, 503),
       sections: const [_movieSection, _musicSection],
     );
     await _pump(
@@ -404,7 +406,7 @@ void main() {
     await _pump(
       tester,
       client: FakePlexClient(
-        identityError: PlexException.unauthorized(),
+        identityError: PlexException.unauthorized(_l10n),
       ),
     );
     await _openManualSetup(tester);
@@ -620,7 +622,7 @@ void main() {
     await _pump(
       tester,
       tvClient: FakePlexTvClient(
-        checkPinScript: <Object?>[PlexException.signInExpired()],
+        checkPinScript: <Object?>[PlexException.signInExpired(_l10n)],
       ),
     );
 
@@ -639,7 +641,7 @@ void main() {
     // listing with a 401.
     await _pump(
       tester,
-      client: FakePlexClient(sectionsError: PlexException.unauthorized()),
+      client: FakePlexClient(sectionsError: PlexException.unauthorized(_l10n)),
       store: InMemoryPlexSessionStore(initialSession: _restoredSession),
     );
     await tester.pumpAndSettle();

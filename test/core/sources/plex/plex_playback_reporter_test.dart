@@ -1,11 +1,15 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/plex_session.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
 import 'package:linthra/core/sources/plex/plex_playback_reporter.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_plex_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const String _token = 'super-secret-plex-token';
 
@@ -280,7 +284,7 @@ void main() {
 
     group('reporting is best-effort and never throws', () {
       test('a typed Plex failure is swallowed', () async {
-        client.timelineError = PlexException.notReachable();
+        client.timelineError = PlexException.notReachable(_l10n);
 
         await expectLater(
           build().onPlaybackStarted(_plexTrack('1'), _position, _duration),
@@ -291,7 +295,7 @@ void main() {
       });
 
       test('every lifecycle event swallows a failing server', () async {
-        client.timelineError = PlexException.unauthorized();
+        client.timelineError = PlexException.unauthorized(_l10n);
         final reporter = build();
         final Track track = _plexTrack('1');
 
@@ -326,10 +330,10 @@ void main() {
       // play; nothing may escape (the reporter never throws), so there is no
       // error object, message, or return value a token could ride out on.
       for (final PlexException error in <PlexException>[
-        PlexException.unauthorized(),
-        PlexException.notReachable(),
-        PlexException.serverError(500),
-        PlexException.notFound(),
+        PlexException.unauthorized(_l10n),
+        PlexException.notReachable(_l10n),
+        PlexException.serverError(_l10n, 500),
+        PlexException.notFound(_l10n),
       ]) {
         client = FakePlexClient()..timelineError = error;
         Object? escaped;

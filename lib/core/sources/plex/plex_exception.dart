@@ -1,3 +1,4 @@
+import '../../../l10n/app_localizations.dart';
 /// The category of a [PlexException].
 ///
 /// Lets the UI react to the *kind* of failure (re-prompt for the token on
@@ -65,51 +66,52 @@ class PlexException implements Exception {
       : kind = PlexErrorKind.invalidUrl,
         statusCode = null;
 
-  factory PlexException.notReachable() => const PlexException(
-        "Couldn't reach your Plex server. Check the address and that you're "
-        'online. If your server is behind a reverse proxy or tunnel, make sure '
-        'it is running.',
+  factory PlexException.notReachable(AppLocalizations l10n) =>
+      PlexException(
+        l10n.plexCouldnReachPlexServerCheckAddress,
         kind: PlexErrorKind.notReachable,
       );
 
-  factory PlexException.unauthorized() => const PlexException(
-        'Your Plex token was not accepted by the server. Check that the token '
-        'is correct and still valid.',
+  factory PlexException.unauthorized(AppLocalizations l10n) =>
+      PlexException(
+        l10n.plexPlexTokenAcceptedServerCheckToken,
         kind: PlexErrorKind.unauthorized,
         statusCode: 401,
       );
 
-  factory PlexException.notPlex() => const PlexException(
-        "That address responded, but it doesn't look like a Plex Media Server. "
-        'Double-check the URL — point it at the server root (Plex normally '
-        'listens on port 32400).',
+  factory PlexException.notPlex(AppLocalizations l10n) =>
+      PlexException(
+        l10n.plexAddressRespondedDoesnLookLikePlex,
         kind: PlexErrorKind.notPlex,
       );
 
-  factory PlexException.serverError(int statusCode) => PlexException(
-        'Your Plex server reported an error (HTTP $statusCode). '
-        'Try again in a moment.',
+  factory PlexException.serverError(AppLocalizations l10n, int statusCode) =>
+      PlexException(
+        l10n.plexPlexServerReportedErrorHttpTry(statusCode),
         kind: PlexErrorKind.serverError,
         statusCode: statusCode,
       );
 
-  factory PlexException.notFound() => const PlexException(
-        "This item isn't available from your Plex server right now. "
-        'It may have been moved or removed.',
+  factory PlexException.notFound(AppLocalizations l10n) =>
+      PlexException(
+        l10n.plexItemIsnAvailablePlexServerRight,
         kind: PlexErrorKind.notFound,
         statusCode: 404,
       );
 
-  factory PlexException.unsupportedResponse([int? statusCode]) => PlexException(
-        'Your Plex server returned a response Linthra could not use'
-        '${statusCode != null ? ' (HTTP $statusCode)' : ''}. '
-        'It may be running an unsupported version.',
+  factory PlexException.unsupportedResponse(AppLocalizations l10n,
+          [int? statusCode]) =>
+      PlexException(
+        l10n.plexPlexServerReturnedResponseUse(
+          statusCode != null ? ' (HTTP $statusCode)' : '',
+        ),
         kind: PlexErrorKind.unsupportedResponse,
         statusCode: statusCode,
       );
 
-  factory PlexException.unexpected(int statusCode) => PlexException(
-        'Unexpected response from your Plex server (HTTP $statusCode).',
+  factory PlexException.unexpected(AppLocalizations l10n, int statusCode) =>
+      PlexException(
+        l10n.plexUnexpectedResponsePlexServerHttp(statusCode),
         kind: PlexErrorKind.unexpected,
         statusCode: statusCode,
       );
@@ -119,22 +121,25 @@ class PlexException implements Exception {
   // server, so a sign-in hiccup doesn't tell them to go check a server
   // address that was never involved.
 
-  factory PlexException.plexTvUnreachable() => const PlexException(
-        "Couldn't reach plex.tv to sign you in. Check that you're online, "
-        'then try again.',
+  factory PlexException.plexTvUnreachable(AppLocalizations l10n) =>
+      PlexException(
+        l10n.plexCouldnReachPlexTvSignCheck,
         kind: PlexErrorKind.notReachable,
       );
 
-  factory PlexException.plexTvError(int statusCode) => PlexException(
-        'plex.tv reported an error (HTTP $statusCode). Try again in a moment.',
+  factory PlexException.plexTvError(AppLocalizations l10n, int statusCode) =>
+      PlexException(
+        l10n.plexPlexTvReportedErrorHttpTry(statusCode),
         kind: PlexErrorKind.serverError,
         statusCode: statusCode,
       );
 
-  factory PlexException.plexTvUnexpected([int? statusCode]) => PlexException(
-        'plex.tv returned a response Linthra could not use'
-        '${statusCode != null ? ' (HTTP $statusCode)' : ''}. '
-        'Try again in a moment.',
+  factory PlexException.plexTvUnexpected(AppLocalizations l10n,
+          [int? statusCode]) =>
+      PlexException(
+        l10n.plexPlexTvReturnedResponseUse(
+          statusCode != null ? ' (HTTP $statusCode)' : '',
+        ),
         kind: PlexErrorKind.unexpected,
         statusCode: statusCode,
       );
@@ -142,14 +147,15 @@ class PlexException implements Exception {
   /// The browser sign-in wasn't approved in time (the plex.tv PIN lapsed or
   /// was discarded server-side). Definitive — polling the same PIN again can
   /// never succeed — so the flow restarts from "Connect with Plex".
-  factory PlexException.signInExpired() => const PlexException(
-        'Your Plex sign-in expired before it finished. '
-        'Choose "Connect with Plex" to try again.',
+  factory PlexException.signInExpired(AppLocalizations l10n) =>
+      PlexException(
+        l10n.plexPlexSignExpiredBeforeFinishedChoose,
         kind: PlexErrorKind.unauthorized,
       );
 
-  factory PlexException.signInRejected() => const PlexException(
-        "plex.tv didn't accept the sign-in request. Try connecting again.",
+  factory PlexException.signInRejected(AppLocalizations l10n) =>
+      PlexException(
+        l10n.plexPlexTvDidnAcceptSignRequest,
         kind: PlexErrorKind.unauthorized,
         statusCode: 401,
       );
@@ -157,17 +163,17 @@ class PlexException implements Exception {
   /// No advertised connection address of the chosen server answered. Worded
   /// for the picker flow ("its addresses" come from plex.tv, the user never
   /// typed one).
-  factory PlexException.serverUnreachable() => const PlexException(
-        "Couldn't reach your Plex server at any of its addresses. Make sure "
-        "it's online and reachable from this device, then try again.",
+  factory PlexException.serverUnreachable(AppLocalizations l10n) =>
+      PlexException(
+        l10n.plexCouldnReachPlexServerAddressesMake,
         kind: PlexErrorKind.notReachable,
       );
 
   /// The device has no browser to hand the plex.tv sign-in page to (or it
   /// refused the launch). Thrown by the settings flow, not the HTTP layer.
-  factory PlexException.browserUnavailable() => const PlexException(
-        "Couldn't open the Plex sign-in page in a browser on this device. "
-        'Try again, or use manual setup below.',
+  factory PlexException.browserUnavailable(AppLocalizations l10n) =>
+      PlexException(
+        l10n.plexCouldnOpenPlexSignPageBrowser,
         kind: PlexErrorKind.unexpected,
       );
 

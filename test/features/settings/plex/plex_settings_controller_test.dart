@@ -606,7 +606,7 @@ void main() {
     test('surfaces a friendly, token-free error when the token is rejected',
         () async {
       final container = _container(
-        client: FakePlexClient(identityError: PlexException.unauthorized()),
+        client: FakePlexClient(identityError: PlexException.unauthorized(_l10n)),
       );
       final notifier = container.read(plexSettingsControllerProvider.notifier);
       await _settle();
@@ -721,7 +721,7 @@ void main() {
     test('does not persist anything on a rejected token', () async {
       final store = InMemoryPlexSessionStore();
       final container = _container(
-        client: FakePlexClient(identityError: PlexException.unauthorized()),
+        client: FakePlexClient(identityError: PlexException.unauthorized(_l10n)),
         store: store,
       );
       final notifier = container.read(plexSettingsControllerProvider.notifier);
@@ -782,7 +782,7 @@ void main() {
     test('a section-listing failure keeps the connection and is retryable',
         () async {
       final client = FakePlexClient(
-        sectionsError: PlexException.serverError(503),
+        sectionsError: PlexException.serverError(_l10n, 503),
       );
       final container = _container(client: client);
       final notifier = container.read(plexSettingsControllerProvider.notifier);
@@ -991,7 +991,7 @@ void main() {
 
       // A repeat call must not refetch: were it to hit the server again, this
       // injected failure would surface as an error.
-      client.sectionsError = PlexException.serverError(500);
+      client.sectionsError = PlexException.serverError(_l10n, 500);
       await notifier.loadSectionsIfNeeded();
       final state = container.read(plexSettingsControllerProvider);
       expect(state.errorMessage, isNull);
@@ -1014,7 +1014,7 @@ void main() {
         'sectionsLoaded distinguishes a failed listing from a server with '
         'no music libraries', () async {
       final client = FakePlexClient(
-        sectionsError: PlexException.serverError(503),
+        sectionsError: PlexException.serverError(_l10n, 503),
       );
       final container = _container(
         client: client,
@@ -1066,7 +1066,7 @@ void main() {
 
     test('a failed listing never shrinks the selection', () async {
       final container = _container(
-        client: FakePlexClient(sectionsError: PlexException.notReachable()),
+        client: FakePlexClient(sectionsError: PlexException.notReachable(_l10n)),
         store: InMemoryPlexSessionStore(
           initialSession:
               _session.copyWith(selectedSectionKeys: const <String>['5', '9']),
@@ -1477,7 +1477,7 @@ void main() {
       // The server went away, so its listing hangs; the listener gives up on
       // it and disconnects before the timeout.
       final _HangingSectionsClient client =
-          _HangingSectionsClient(firstError: PlexException.notReachable());
+          _HangingSectionsClient(firstError: PlexException.notReachable(_l10n));
       final container = _container(
         client: client,
         store: InMemoryPlexSessionStore(initialSession: _session),
@@ -1695,10 +1695,10 @@ void main() {
 
     test('failure messages stay token-free on every error path', () async {
       for (final PlexException error in <PlexException>[
-        PlexException.unauthorized(),
-        PlexException.notReachable(),
-        PlexException.notPlex(),
-        PlexException.serverError(500),
+        PlexException.unauthorized(_l10n),
+        PlexException.notReachable(_l10n),
+        PlexException.notPlex(_l10n),
+        PlexException.serverError(_l10n, 500),
       ]) {
         final container = _container(
           client: FakePlexClient(identityError: error),
@@ -1843,7 +1843,7 @@ void main() {
         // Once reachable, the probe answers as the picked Attic server so the
         // identity guard accepts it.
         identity: const PlexServerIdentity(machineIdentifier: 'machine-attic'),
-        identityError: PlexException.notReachable(),
+        identityError: PlexException.notReachable(_l10n),
         sections: const [_musicSection],
       );
       final container = _container(
@@ -1972,7 +1972,7 @@ void main() {
       final container = _container(
         store: store,
         tvClient: FakePlexTvClient(
-          checkPinScript: <Object?>[null, PlexException.signInExpired()],
+          checkPinScript: <Object?>[null, PlexException.signInExpired(_l10n)],
         ),
       );
       final notifier = container.read(plexSettingsControllerProvider.notifier);
@@ -2010,7 +2010,7 @@ void main() {
       final container = _container(
         tvClient: FakePlexTvClient(
           checkPinScript: <Object?>[_accountToken],
-          resourcesError: PlexException.plexTvError(503),
+          resourcesError: PlexException.plexTvError(_l10n, 503),
         ),
       );
       final notifier = container.read(plexSettingsControllerProvider.notifier);
@@ -2430,7 +2430,7 @@ void main() {
       );
       // The PIN expires on the first poll, so the flow fails via _setFailure.
       final tvClient = _GatedPinTvClient(
-        checkPinScript: <Object?>[PlexException.signInExpired()],
+        checkPinScript: <Object?>[PlexException.signInExpired(_l10n)],
       );
       final container = _container(store: store, tvClient: tvClient);
       final notifier = container.read(plexSettingsControllerProvider.notifier);
@@ -2635,7 +2635,7 @@ void main() {
       final tvClient = FakePlexTvClient(
         checkPinScript: <Object?>[_accountToken],
         homeUsers: const <PlexHomeUser>[_ownerUser, _protectedUser],
-        switchError: PlexException.signInRejected(),
+        switchError: PlexException.signInRejected(_l10n),
         resources: const <PlexResource>[_officeResource],
       );
       final container = _container(tvClient: tvClient);
@@ -2689,7 +2689,7 @@ void main() {
         () async {
       final tvClient = FakePlexTvClient(
         checkPinScript: <Object?>[_accountToken],
-        homeUsersError: PlexException.plexTvError(503),
+        homeUsersError: PlexException.plexTvError(_l10n, 503),
         resources: const <PlexResource>[_officeResource],
       );
       final container = _container(tvClient: tvClient);

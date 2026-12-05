@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/playback_source.dart';
 import 'package:linthra/core/models/track.dart';
@@ -5,6 +6,9 @@ import 'package:linthra/core/services/playable_uri_resolver.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
 import 'package:linthra/core/sources/plex/plex_playable_uri_resolver.dart';
 import 'package:linthra/core/sources/plex/plex_stream_source.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A configurable [PlexStreamSource] for resolver tests.
 class _FakeStreamSource implements PlexStreamSource {
@@ -77,7 +81,7 @@ void main() {
 
   test('maps an unauthorized failure to sessionExpired', () async {
     final resolver = PlexPlayableUriResolver(
-      () => _FakeStreamSource(verifyError: PlexException.unauthorized()),
+      () => _FakeStreamSource(verifyError: PlexException.unauthorized(_l10n)),
     );
     await expectLater(
       resolver.resolve(_track),
@@ -88,7 +92,7 @@ void main() {
 
   test('maps an HTML/proxy page to serverReturnedWebPage', () async {
     final resolver = PlexPlayableUriResolver(
-      () => _FakeStreamSource(resolveError: PlexException.notPlex()),
+      () => _FakeStreamSource(resolveError: PlexException.notPlex(_l10n)),
     );
     await expectLater(
       resolver.resolve(_track),
@@ -99,7 +103,7 @@ void main() {
 
   test('maps a vanished item (404) to streamUnavailable', () async {
     final resolver = PlexPlayableUriResolver(
-      () => _FakeStreamSource(resolveError: PlexException.notFound()),
+      () => _FakeStreamSource(resolveError: PlexException.notFound(_l10n)),
     );
     await expectLater(
       resolver.resolve(_track),
@@ -110,7 +114,7 @@ void main() {
 
   test('maps an offline server to serverUnreachable', () async {
     final resolver = PlexPlayableUriResolver(
-      () => _FakeStreamSource(verifyError: PlexException.notReachable()),
+      () => _FakeStreamSource(verifyError: PlexException.notReachable(_l10n)),
     );
     await expectLater(
       resolver.resolve(_track),
@@ -121,7 +125,7 @@ void main() {
 
   test('maps a server-side error (5xx) to serverUnreachable', () async {
     final resolver = PlexPlayableUriResolver(
-      () => _FakeStreamSource(resolveError: PlexException.serverError(503)),
+      () => _FakeStreamSource(resolveError: PlexException.serverError(_l10n, 503)),
     );
     await expectLater(
       resolver.resolve(_track),
@@ -135,7 +139,7 @@ void main() {
     // lookup whose MediaContainer carried no item ("missing metadata").
     final resolver = PlexPlayableUriResolver(
       () =>
-          _FakeStreamSource(resolveError: PlexException.unsupportedResponse()),
+          _FakeStreamSource(resolveError: PlexException.unsupportedResponse(_l10n)),
     );
     await expectLater(
       resolver.resolve(_track),
@@ -167,13 +171,13 @@ void main() {
     // the verify and the resolve step, plus the no-part and not-signed-in
     // paths.
     final List<PlexException> failures = <PlexException>[
-      PlexException.notReachable(),
-      PlexException.unauthorized(),
-      PlexException.notPlex(),
-      PlexException.serverError(503),
-      PlexException.notFound(),
-      PlexException.unsupportedResponse(),
-      PlexException.unexpected(418),
+      PlexException.notReachable(_l10n),
+      PlexException.unauthorized(_l10n),
+      PlexException.notPlex(_l10n),
+      PlexException.serverError(_l10n, 503),
+      PlexException.notFound(_l10n),
+      PlexException.unsupportedResponse(_l10n),
+      PlexException.unexpected(_l10n, 418),
       const PlexException.invalidUrl('bad address'),
     ];
     final List<PlexPlayableUriResolver> resolvers = <PlexPlayableUriResolver>[

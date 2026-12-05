@@ -1,9 +1,13 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_authenticator.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 import 'fake_plex_client.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 void main() {
   late FakePlexClient client;
@@ -75,7 +79,7 @@ void main() {
     });
 
     test('surfaces a rejected token as unauthorized (invalid token)', () async {
-      client.identityError = PlexException.unauthorized();
+      client.identityError = PlexException.unauthorized(_l10n);
       await expectLater(
         auth().signIn(rawUrl: 'plex.example.com', token: 'bad-token'),
         throwsA(isA<PlexException>()
@@ -84,7 +88,7 @@ void main() {
     });
 
     test('surfaces an unreachable server', () async {
-      client.identityError = PlexException.notReachable();
+      client.identityError = PlexException.notReachable(_l10n);
       await expectLater(
         auth().signIn(rawUrl: 'plex.example.com', token: 'tok'),
         throwsA(isA<PlexException>()
@@ -93,7 +97,7 @@ void main() {
     });
 
     test('surfaces an address that is not a Plex server', () async {
-      client.identityError = PlexException.notPlex();
+      client.identityError = PlexException.notPlex(_l10n);
       await expectLater(
         auth().signIn(rawUrl: 'plex.example.com', token: 'tok'),
         throwsA(isA<PlexException>()
@@ -105,7 +109,7 @@ void main() {
       // A Plex-shaped body Linthra can't use (an unexpected shape from an older/
       // newer server) reaches the UI as-is; the authenticator is a transparent
       // propagator and transforms no error kinds.
-      client.identityError = PlexException.unsupportedResponse();
+      client.identityError = PlexException.unsupportedResponse(_l10n);
       await expectLater(
         auth().signIn(rawUrl: 'plex.example.com', token: 'tok'),
         throwsA(isA<PlexException>()
@@ -137,7 +141,7 @@ void main() {
     });
 
     test('a thrown error never carries the token', () async {
-      client.identityError = PlexException.unauthorized();
+      client.identityError = PlexException.unauthorized(_l10n);
 
       try {
         await auth().signIn(

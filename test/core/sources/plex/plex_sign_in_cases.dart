@@ -4,6 +4,7 @@
 // Used by plex_sign_in_cases_test.dart.
 import 'dart:math';
 
+import 'package:flutter/widgets.dart';
 import 'package:linthra/core/models/lyrics.dart';
 import 'package:linthra/core/models/plex_session.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
@@ -12,6 +13,9 @@ import 'package:linthra/core/sources/plex/plex_exception.dart';
 import 'package:linthra/core/sources/plex/plex_pin_auth.dart';
 import 'package:linthra/core/sources/plex/plex_tv_api.dart';
 import 'package:linthra/core/sources/plex/plex_tv_client.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const PlexClientIdentity _identity = PlexClientIdentity(
   clientIdentifier: 'client-1',
@@ -30,11 +34,11 @@ Object? _error(Object e) => e is PlexException
     : <String, Object?>{'threw': e.runtimeType.toString()};
 
 PlexException _failure(Random r) => switch (r.nextInt(4)) {
-      0 when r.nextInt(8) == 0 => PlexException.unauthorized(),
-      0 => PlexException.plexTvError(502),
-      1 => PlexException.serverError(503),
-      2 => PlexException.notReachable(),
-      _ => PlexException.plexTvUnreachable(),
+      0 when r.nextInt(8) == 0 => PlexException.unauthorized(_l10n),
+      0 => PlexException.plexTvError(_l10n, 502),
+      1 => PlexException.serverError(_l10n, 503),
+      2 => PlexException.notReachable(_l10n),
+      _ => PlexException.plexTvUnreachable(_l10n),
     };
 
 class _Tv implements PlexTvClient {
@@ -126,7 +130,7 @@ Future<Map<String, Object?>> runPinPoll(int seed) async {
   int cancelChecks = 0;
   final PlexPinAuth auth = PlexPinAuth(
     tvClient: tv,
-    serverClient: _Server((_) => PlexException.notReachable(), trace),
+    serverClient: _Server((_) => PlexException.notReachable(_l10n), trace),
     identity: _identity,
     wait: (Duration d) async => trace.add('wait ${d.inMilliseconds}'),
   );
@@ -211,7 +215,7 @@ Future<Map<String, Object?>> runServerList(int seed) async {
     ];
   final PlexPinAuth auth = PlexPinAuth(
     tvClient: tv,
-    serverClient: _Server((_) => PlexException.notReachable(), trace),
+    serverClient: _Server((_) => PlexException.notReachable(_l10n), trace),
     identity: _identity,
   );
   return <String, Object?>{
@@ -239,9 +243,9 @@ Future<Map<String, Object?>> runConnect(int seed) async {
             version: r.nextBool() ? '2.0' : null,
           ),
         1 => const PlexServerIdentity(machineIdentifier: 'other'),
-        2 => PlexException.unauthorized(),
-        3 => PlexException.serverError(500),
-        _ => PlexException.notReachable(),
+        2 => PlexException.unauthorized(_l10n),
+        3 => PlexException.serverError(_l10n, 500),
+        _ => PlexException.notReachable(_l10n),
       },
     ),
     trace,

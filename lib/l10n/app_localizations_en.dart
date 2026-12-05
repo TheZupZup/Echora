@@ -5964,4 +5964,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String librarySomeFoldersCouldntRead(Object unavailable, Object scanned) {
     return '$unavailable of $scanned folders couldn\'t be read. Their music stays in your library — reconnect the drive or select the folder again, then rescan.';
   }
+
+  @override
+  String plexPlexServerReturnedResponseUse(Object http) {
+    return 'Your Plex server returned a response Linthra could not use$http. It may be running an unsupported version.';
+  }
+
+  @override
+  String plexPlexTvReturnedResponseUse(Object http) {
+    return 'plex.tv returned a response Linthra could not use$http. Try again in a moment.';
+  }
 }

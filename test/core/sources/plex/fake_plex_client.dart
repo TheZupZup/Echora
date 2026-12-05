@@ -1,7 +1,11 @@
+import 'package:flutter/widgets.dart';
 import 'package:linthra/core/models/lyrics.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_client.dart';
 import 'package:linthra/core/sources/plex/plex_exception.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 /// A configurable [PlexClient] that returns canned responses (or throws) and
 /// records what it was asked, so the future authenticator / source / controllers
@@ -129,7 +133,7 @@ class FakePlexClient implements PlexClient {
     final PlexException? error = metadataError;
     if (error != null) throw error;
     final PlexMetadata? item = metadataByRatingKey[ratingKey];
-    if (item == null) throw PlexException.notFound();
+    if (item == null) throw PlexException.notFound(_l10n);
     return item;
   }
 
