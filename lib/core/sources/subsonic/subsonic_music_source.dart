@@ -61,7 +61,7 @@ class SubsonicMusicSource implements MusicSource, SubsonicStreamSource {
     if (type != null && type.isNotEmpty) {
       return type[0].toUpperCase() + type.substring(1);
     }
-    return 'Subsonic'; // model-fallback exception: shared displayName interface
+    return l10n.coreSubsonicName;
   }
 
   @override

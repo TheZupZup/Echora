@@ -46,8 +46,6 @@ class JellyfinMusicSource
   @override
   String displayName(AppLocalizations l10n) {
     final String? name = session.serverName;
-    // English by the model-fallback exception: displayName is part of the
-    // shared MusicProvider interface; see extract/LEFTOVER-WIRING-PLAN.md.
     return (name != null && name.isNotEmpty)
         ? l10n.jellyfinSourceLabel(name)
         : l10n.coreJellyfin;

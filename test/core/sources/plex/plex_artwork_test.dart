@@ -1,8 +1,12 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/plex_session.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_artwork.dart';
 import 'package:linthra/core/sources/plex/plex_track_mapper.dart';
+import 'package:linthra/l10n/app_localizations.dart';
+
+final AppLocalizations _l10n = lookupAppLocalizations(const Locale('en'));
 
 const _session = PlexSession(
   baseUrl: 'https://plex.example.com:32400',
@@ -124,8 +128,8 @@ void main() {
           '?url=http%3A%2F%2Fhost%2Fcover%3Fa%3D1%26b%3D2&width=200';
       const PlexMetadata item =
           PlexMetadata(ratingKey: '7', title: 't', thumb: nestedThumb);
-      final Uri persisted =
-          Uri.parse(PlexTrackMapper.toTrack(item).artworkUri!.toString());
+      final Uri persisted = Uri.parse(
+          PlexTrackMapper.toTrack(_l10n, item).artworkUri!.toString());
 
       final Uri? resolved = PlexArtwork.resolve(persisted, _session);
 

@@ -1,3 +1,4 @@
+import '../../../l10n/app_localizations.dart';
 import '../../catalog/library_grouping.dart';
 import '../../models/album.dart';
 import '../../models/artist.dart';
@@ -58,14 +59,6 @@ abstract final class PlexTrackMapper {
   /// diagnostics.
   static const String artworkScheme = 'plex-thumb';
 
-  /// Display fallback for the rare track whose Plex `title` is missing/blank.
-  ///
-  /// Stays English by the model-fallback exception: threading AppLocalizations
-  /// here means threading it through the shared MusicProvider fetch interface
-  /// that every source implements — the UI-layer catalog key `coreUntitled`
-  /// exists for surfaces that render titles directly.
-  static const String _untitledTrack = 'Untitled';
-
   /// Maps a **track** (Plex type 10) listing/metadata item into the canonical
   /// [Track], mirroring `JellyfinTrackMapper` / `SubsonicTrackMapper` field for
   /// field:
@@ -96,10 +89,10 @@ abstract final class PlexTrackMapper {
   /// [PlexMetadata.index]). For a single-disc album, `index` alone is the full
   /// order; a multi-disc album orders by track number within whatever order the
   /// grouping layer lists it, the same limitation every provider has today.
-  static Track toTrack(PlexMetadata item) {
+  static Track toTrack(AppLocalizations l10n, PlexMetadata item) {
     return Track(
       id: item.ratingKey,
-      title: _nonBlank(item.title) ?? _untitledTrack,
+      title: _nonBlank(item.title) ?? l10n.coreUntitled,
       uri: '$uriScheme${item.ratingKey}',
       artistName: _firstNonBlank(item.grandparentTitle, item.originalTitle),
       albumName: _nonBlank(item.parentTitle),

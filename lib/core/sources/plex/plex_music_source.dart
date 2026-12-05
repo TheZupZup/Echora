@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import '../../../l10n/app_localizations.dart';
 import '../../models/album.dart';
 import '../../models/artist.dart';
@@ -70,7 +72,11 @@ class PlexMusicSource
     final List<PlexMetadata> items =
         await _fetchSelectedSections(PlexMetadataType.track);
     return <Track>[
-      for (final PlexMetadata item in items) PlexTrackMapper.toTrack(item),
+      for (final PlexMetadata item in items)
+        PlexTrackMapper.toTrack(
+          lookupAppLocalizations(PlatformDispatcher.instance.locales.first),
+          item,
+        ),
     ];
   }
 
