@@ -16,18 +16,23 @@ import '../frb_generated.dart';
 /// as fast as Dart takes it: cancelling the stream stops the read and lets go
 /// of the connection, so a probe that wanted the headers never downloads the
 /// track.
+///
+/// A `download` has no overall time or size limit: it must start within a
+/// few minutes, and Dart stops one whose body stalls.
 Stream<HttpPart> httpFetch(
         {required String method,
         required String url,
         required List<HttpHeader> headers,
         Uint8List? body,
-        required bool followRedirects}) =>
+        required bool followRedirects,
+        required bool download}) =>
     LinthraBridge.instance.api.crateApiHttpHttpFetch(
         method: method,
         url: url,
         headers: headers,
         body: body,
-        followRedirects: followRedirects);
+        followRedirects: followRedirects,
+        download: download);
 
 /// Why a request got no answer. Never carries the URL, which can hold
 /// credentials.

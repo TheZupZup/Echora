@@ -8,14 +8,18 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:linthra/core/models/jellyfin_session.dart';
 import 'package:linthra/core/models/subsonic_session.dart';
+import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/native/rust_http_client.dart';
 import 'package:linthra/core/platform/host_platform.dart';
+import 'package:linthra/core/services/remote_track_downloader.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_api.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_exception.dart';
 import 'package:linthra/core/sources/audiobookshelf/http_audiobookshelf_client.dart';
 import 'package:linthra/core/sources/jellyfin/http_jellyfin_client.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
+import 'package:linthra/core/sources/jellyfin/jellyfin_download_source.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_exception.dart';
+import 'package:linthra/core/sources/jellyfin/jellyfin_track_downloader.dart';
 import 'package:linthra/core/sources/plex/http_plex_client.dart';
 import 'package:linthra/core/sources/plex/plex_api.dart';
 import 'package:linthra/core/sources/plex/plex_client.dart';
@@ -447,6 +451,65 @@ void main() {
     expect(sent.single.path, '/status');
   });
 
+  test(
+      'a download through Rust reads a track past the limit an API answer '
+      'gets', () async {
+    // A hi-res FLAC track runs well past 64 MB.
+    const int size = 64 * 1024 * 1024 + 512 * 1024;
+    final List<int> chunk = List<int>.filled(256 * 1024, 7);
+    handle = (HttpRequest request) async {
+      request.response
+        ..headers.contentType = ContentType('audio', 'flac')
+        ..contentLength = size;
+      int left = size;
+      while (left > 0) {
+        final int n = left < chunk.length ? left : chunk.length;
+        request.response.add(n == chunk.length ? chunk : chunk.sublist(0, n));
+        left -= n;
+        await request.response.flush();
+      }
+      await request.response.close();
+    };
+    Future<int> download(http.Client transport) async {
+      final RemoteTrackData data = await JellyfinTrackDownloader(
+        () => _DownloadSource(Uri.parse('$base/Items/t1/Download?api_key=k')),
+        httpClient: transport,
+      ).fetch(const Track(id: 't1', title: 'One', uri: 'jellyfin:t1'));
+      int received = 0;
+      await for (final List<int> part in data.body) {
+        received += part.length;
+      }
+      return received;
+    }
+
+    expect(await download(RustHttpClient.downloads()), size);
+    // The API client stops at its limit, which is why downloads have
+    // their own.
+    await expectLater(download(client), throwsA(isA<StateError>()));
+  });
+
+  test('Linux and Android download tracks through Rust', () {
+    http.Client transport(HostPlatform host) {
+      final ProviderContainer container = ProviderContainer(
+        overrides: <Override>[hostPlatformProvider.overrideWithValue(host)],
+      );
+      addTearDown(container.dispose);
+      return container.read(serverDownloadTransportProvider)();
+    }
+
+    for (final HostPlatform host in <HostPlatform>[
+      HostPlatform.linux,
+      HostPlatform.android,
+    ]) {
+      expect(
+        transport(host),
+        isA<RustHttpClient>()
+            .having((RustHttpClient c) => c.download, 'download', isTrue),
+      );
+    }
+    expect(transport(HostPlatform.ios), isNot(isA<RustHttpClient>()));
+  });
+
   test('Linux and Android send server requests through Rust', () {
     http.Client transport(HostPlatform host) {
       final ProviderContainer container = ProviderContainer(
@@ -562,4 +625,17 @@ class _ConnectedJellyfin extends JellyfinSettingsController {
 
   @override
   JellyfinSession? get session => _session;
+}
+
+/// A signed-in Jellyfin source whose download URL is [uri].
+class _DownloadSource implements JellyfinDownloadSource {
+  _DownloadSource(this.uri);
+
+  final Uri uri;
+
+  @override
+  Future<void> verifyReachable() async {}
+
+  @override
+  Future<Uri?> resolveDownloadUri(Track track) async => uri;
 }

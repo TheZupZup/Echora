@@ -419,7 +419,8 @@ abstract class LinthraBridgeApi extends BaseApi {
       required String url,
       required List<HttpHeader> headers,
       Uint8List? body,
-      required bool followRedirects});
+      required bool followRedirects,
+      required bool download});
 
   Future<bool> crateApiScanIsFileGone(
       {required String path, required String root, required int stallLimitMs});
@@ -3282,7 +3283,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       required String url,
       required List<HttpHeader> headers,
       Uint8List? body,
-      required bool followRedirects}) {
+      required bool followRedirects,
+      required bool download}) {
     final sink = RustStreamSink<HttpPart>();
     unawaited(handler.executeNormal(NormalTask(
       callFfi: (port_) {
@@ -3292,6 +3294,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_http_header(headers, serializer);
         sse_encode_opt_list_prim_u_8_strict(body, serializer);
         sse_encode_bool(followRedirects, serializer);
+        sse_encode_bool(download, serializer);
         sse_encode_StreamSink_http_part_Sse(sink, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
             funcId: 90, port: port_);
@@ -3301,7 +3304,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         decodeErrorData: null,
       ),
       constMeta: kCrateApiHttpHttpFetchConstMeta,
-      argValues: [method, url, headers, body, followRedirects, sink],
+      argValues: [method, url, headers, body, followRedirects, download, sink],
       apiImpl: this,
     )));
     return sink.stream;
@@ -3315,6 +3318,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
           "headers",
           "body",
           "followRedirects",
+          "download",
           "sink"
         ],
       );

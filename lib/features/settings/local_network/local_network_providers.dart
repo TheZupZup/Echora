@@ -74,6 +74,18 @@ final serverTransportProvider = Provider<http.Client Function()>((ref) {
   };
 });
 
+/// How tracks saved for offline use are downloaded from Jellyfin,
+/// Navidrome/Subsonic and Plex: through the Rust core on Linux and Android,
+/// as [serverTransportProvider], but with no overall time or size limit,
+/// since a lossless track can take minutes and be hundreds of megabytes. The
+/// downloaders stop a body that stalls.
+final serverDownloadTransportProvider = Provider<http.Client Function()>((ref) {
+  return switch (ref.watch(hostPlatformProvider)) {
+    HostPlatform.linux || HostPlatform.android => RustHttpClient.downloads,
+    _ => http.Client.new,
+  };
+});
+
 /// The [http.Client] a server client (Jellyfin, Navidrome/Subsonic, Plex,
 /// Audiobookshelf) talks through: a plain client behind the local network
 /// gate, so a request Android 17 would block fails at once with the reason
