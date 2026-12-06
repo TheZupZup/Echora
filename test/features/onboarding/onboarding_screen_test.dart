@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/onboarding/onboarding_screen.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 
 void main() {
+  _frenchWelcome();
+
   testWidgets('welcome moves into the music-source chooser', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
@@ -59,5 +62,36 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('Welcome to Linthra'), findsOneWidget);
+  });
+}
+
+void _frenchWelcome() {
+  testWidgets('the welcome and the source chooser read in French',
+      (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        child: MaterialApp(
+          locale: const Locale('fr'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (BuildContext context) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(disableAnimations: true),
+              child: const OnboardingScreen(),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('Bienvenue dans Linthra'), findsOneWidget);
+    await tester.tap(find.text('Commencer'));
+    await tester.pump();
+
+    expect(find.text('Où est votre musique ?'), findsOneWidget);
+    expect(find.text('Musique locale'), findsOneWidget);
+    // Server names are product names and stay as they are.
+    expect(find.text('Jellyfin'), findsOneWidget);
+    expect(find.text('Plex'), findsOneWidget);
   });
 }

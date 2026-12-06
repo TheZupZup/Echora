@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/app_info.dart';
+import '../../../l10n/l10n_context.dart';
 
-/// The "What's new" card on the About page: a short, static summary of what
+/// The context.l10n.settingsWhatsNew card on the About page: a short, static summary of what
 /// changed in the current testing build, so closed-testing testers can see at a
 /// glance what's worth a look without leaving the app.
 ///
@@ -45,11 +46,12 @@ class WhatsNewSection extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
-                  child: Text("What's new", style: theme.textTheme.titleMedium),
+                  child: Text(context.l10n.settingsWhatsNew,
+                      style: theme.textTheme.titleMedium),
                 ),
                 // Ties the highlights below to the build the tester is running.
                 Text(
-                  'Version ${AppInfo.version}',
+                  context.l10n.settingsVersionNumber(AppInfo.version),
                   style: theme.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ],

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/app_info.dart';
 import '../../../core/models/jellyfin_session.dart';
 import '../../../core/models/playlist.dart';
-import '../../../core/repositories/secure_storage_exception.dart';
 import '../../../core/services/local_network/local_network_access.dart';
 import '../../../core/services/remote_cache/remote_cache_key.dart';
 import '../../../core/sources/jellyfin/jellyfin_account_fingerprint.dart';
@@ -21,8 +20,11 @@ import '../../../data/repositories/favorites_repository_provider.dart';
 import '../../../data/repositories/jellyfin_session_store_provider.dart';
 import '../../../data/repositories/playlist_repository_provider.dart';
 import '../../../data/repositories/remote_cache_index_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../language/app_language_controller.dart';
 import '../../library/source_preference_controller.dart';
 import '../local_network/local_network_providers.dart';
+import '../source/connection_messages.dart';
 import 'jellyfin_settings_providers.dart';
 import 'jellyfin_settings_state.dart';
 import 'jellyfin_sync_controller.dart';
@@ -84,8 +86,9 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
           state.phase == JellyfinConnectionPhase.disconnected &&
           state.errorMessage == null) {
         state = JellyfinSettingsState(
-          errorMessage: "Couldn't restore your saved Jellyfin sign-in from "
-              'this device. ${_storageRemedy(error)}',
+          errorMessage: _l10n.ctrlJellyfinRestoreFailed(
+            storageRemedyMessage(_l10n, error),
+          ),
         );
       }
       return;
@@ -127,13 +130,12 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
         serverName: info.serverName,
         serverVersion: info.version,
         productName: info.productName,
-        statusMessage:
-            'Connected to ${info.serverName} (Jellyfin ${info.version}).',
+        statusMessage: _l10n.ctrlJellyfinTested(info.serverName, info.version),
       );
       return true;
     } catch (error) {
       final JellyfinException failure = _typed(error);
-      _setFailure(failure.message,
+      _setFailure(_failureMessage(error, failure),
           kind: failure.kind, url: url, username: state.username);
       return false;
     }
@@ -178,8 +180,7 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
         // don't: report it and let the user fix the keyring and retry. The
         // token is dropped here rather than kept anywhere else.
         _setFailure(
-          "Couldn't save your Jellyfin sign-in on this device. "
-          '${_storageRemedy(error)}',
+          _l10n.ctrlJellyfinSaveFailed(storageRemedyMessage(_l10n, error)),
           url: url,
           username: username,
         );
@@ -215,7 +216,7 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
       return true;
     } catch (error) {
       final JellyfinException failure = _typed(error);
-      _setFailure(failure.message,
+      _setFailure(_failureMessage(error, failure),
           kind: failure.kind, url: url, username: username);
       return false;
     }
@@ -230,6 +231,14 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
           ? JellyfinException(error.message,
               kind: JellyfinErrorKind.notReachable)
           : JellyfinException.unsupportedResponse();
+
+  /// The line shown for [error] ([failure] is [_typed] of it), in the app
+  /// language.
+  String _failureMessage(Object error, JellyfinException failure) =>
+      localNetworkBlockedMessageFor(_l10n, error) ??
+      jellyfinErrorMessage(_l10n, failure);
+
+  AppLocalizations get _l10n => ref.read(appStringsProvider);
 
   /// Clears the saved session and resets to the disconnected state.
   ///
@@ -251,8 +260,7 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
       // the sign-out happened. Nothing else is torn down, so a retry after
       // unlocking the keyring completes the same sign-out.
       _setFailure(
-        "Couldn't remove your Jellyfin sign-in from this device. "
-        '${_storageRemedy(error)}',
+        _l10n.ctrlJellyfinRemoveFailed(storageRemedyMessage(_l10n, error)),
       );
       return;
     }
@@ -279,9 +287,7 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
       // Same: never let a playlist-store hiccup block sign-out.
     }
     ref.invalidate(jellyfinSyncControllerProvider);
-    state = const JellyfinSettingsState(
-      statusMessage: 'Signed out. Your Jellyfin settings were cleared.',
-    );
+    state = JellyfinSettingsState(statusMessage: _l10n.ctrlJellyfinSignedOut);
     // Drop this account's prepared-track records from the durable remote cache
     // index so a signed-out library leaves no footprint. Done after the visible
     // state has already returned to the signed-out form so this best-effort,
@@ -290,12 +296,6 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
         .read(remoteCacheIndexProvider)
         .removeSource(RemoteCacheKey.sourceIdJellyfin);
   }
-
-  /// The user-facing tail for a secure-storage failure: what went wrong with
-  /// the keyring and what to do about it. Never carries any part of the value
-  /// that was being read or written (see [SecureStorageException]).
-  String _storageRemedy(Object error) =>
-      error is SecureStorageException ? error.remedy : 'Try again.';
 
   /// Reports an error without dropping an existing connection: a failed test or
   /// re-auth keeps any session that's still valid, it just surfaces the message
@@ -386,12 +386,11 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
     final String who =
         (session.userName != null && session.userName!.isNotEmpty)
             ? session.userName!
-            : 'you';
-    final String where =
-        (session.serverName != null && session.serverName!.isNotEmpty)
-            ? ' on ${session.serverName}'
-            : '';
-    return 'Signed in as $who$where.';
+            : _l10n.ctrlSignedInYou;
+    final String? server = session.serverName;
+    return server != null && server.isNotEmpty
+        ? _l10n.ctrlJellyfinSignedInOn(who, server)
+        : _l10n.ctrlJellyfinSignedIn(who);
   }
 }
 

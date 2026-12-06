@@ -24,10 +24,14 @@ class SubsonicSyncState {
     this.unreadAlbumCount = 0,
   });
 
-  const SubsonicSyncState.syncing({int savedTrackCount = 0})
-      : this(
+  /// A sync in progress. [message] is the status line; the controller passes
+  /// it in the app language, and the default is the English text.
+  const SubsonicSyncState.syncing({
+    int savedTrackCount = 0,
+    String message = 'Syncing your library…',
+  }) : this(
           status: SubsonicSyncStatus.syncing,
-          message: 'Syncing your library…',
+          message: message,
           savedTrackCount: savedTrackCount,
         );
 

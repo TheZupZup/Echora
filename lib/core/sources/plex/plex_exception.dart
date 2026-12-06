@@ -1,3 +1,7 @@
+import '../../services/local_network/local_network_access.dart';
+import '../../services/local_network/local_network_permission.dart';
+import '../server_url_normalizer.dart';
+
 /// The category of a [PlexException].
 ///
 /// Lets the UI react to the *kind* of failure (re-prompt for the token on
@@ -40,6 +44,37 @@ enum PlexErrorKind {
   unexpected,
 }
 
+/// A failure that its [PlexErrorKind] alone doesn't tell apart from others of
+/// the same kind, so the UI can word it in the app language.
+enum PlexFault {
+  /// plex.tv couldn't be reached to sign in.
+  plexTvUnreachable,
+
+  /// plex.tv answered with a server error.
+  plexTvError,
+
+  /// plex.tv answered with something Linthra can't use.
+  plexTvUnexpected,
+
+  /// The browser sign-in lapsed before it was approved.
+  signInExpired,
+
+  /// plex.tv refused the sign-in request.
+  signInRejected,
+
+  /// None of the chosen server's advertised addresses answered.
+  serverUnreachable,
+
+  /// There was no browser to open the plex.tv sign-in page in.
+  browserUnavailable,
+
+  /// A pasted token was empty.
+  tokenMissing,
+
+  /// Android's local network permission keeps Linthra off the server.
+  localNetworkBlocked,
+}
+
 /// The single typed error the Plex layer throws.
 ///
 /// Callers get a friendly, user-facing [message] plus a [kind] to branch on,
@@ -57,13 +92,35 @@ class PlexException implements Exception {
     this.message, {
     this.kind = PlexErrorKind.unexpected,
     this.statusCode,
-  });
+    this.fault,
+  })  : urlProblem = null,
+        blocker = null;
 
   /// The typed address-format failure. The caller supplies a specific reason
   /// (what was wrong with the input) since only it knows the context.
-  const PlexException.invalidUrl(this.message)
+  const PlexException.invalidUrl(this.message, [this.urlProblem])
       : kind = PlexErrorKind.invalidUrl,
-        statusCode = null;
+        statusCode = null,
+        fault = null,
+        blocker = null;
+
+  /// A pasted token that is empty. Caught before any request is made.
+  const PlexException.tokenMissing()
+      : message = 'Enter your Plex token.',
+        kind = PlexErrorKind.unauthorized,
+        statusCode = null,
+        urlProblem = null,
+        fault = PlexFault.tokenMissing,
+        blocker = null;
+
+  /// Android's local network permission keeps Linthra off the server. The
+  /// message is the English sentence for [blocker].
+  PlexException.localNetworkBlocked(LocalNetworkPermissionStatus this.blocker)
+      : message = LocalNetworkAccess.messageFor(blocker),
+        kind = PlexErrorKind.notReachable,
+        statusCode = null,
+        urlProblem = null,
+        fault = PlexFault.localNetworkBlocked;
 
   factory PlexException.notReachable() => const PlexException(
         "Couldn't reach your Plex server. Check the address and that you're "
@@ -123,12 +180,14 @@ class PlexException implements Exception {
         "Couldn't reach plex.tv to sign you in. Check that you're online, "
         'then try again.',
         kind: PlexErrorKind.notReachable,
+        fault: PlexFault.plexTvUnreachable,
       );
 
   factory PlexException.plexTvError(int statusCode) => PlexException(
         'plex.tv reported an error (HTTP $statusCode). Try again in a moment.',
         kind: PlexErrorKind.serverError,
         statusCode: statusCode,
+        fault: PlexFault.plexTvError,
       );
 
   factory PlexException.plexTvUnexpected([int? statusCode]) => PlexException(
@@ -137,6 +196,7 @@ class PlexException implements Exception {
         'Try again in a moment.',
         kind: PlexErrorKind.unexpected,
         statusCode: statusCode,
+        fault: PlexFault.plexTvUnexpected,
       );
 
   /// The browser sign-in wasn't approved in time (the plex.tv PIN lapsed or
@@ -146,12 +206,14 @@ class PlexException implements Exception {
         'Your Plex sign-in expired before it finished. '
         'Choose "Connect with Plex" to try again.',
         kind: PlexErrorKind.unauthorized,
+        fault: PlexFault.signInExpired,
       );
 
   factory PlexException.signInRejected() => const PlexException(
         "plex.tv didn't accept the sign-in request. Try connecting again.",
         kind: PlexErrorKind.unauthorized,
         statusCode: 401,
+        fault: PlexFault.signInRejected,
       );
 
   /// No advertised connection address of the chosen server answered. Worded
@@ -161,6 +223,7 @@ class PlexException implements Exception {
         "Couldn't reach your Plex server at any of its addresses. Make sure "
         "it's online and reachable from this device, then try again.",
         kind: PlexErrorKind.notReachable,
+        fault: PlexFault.serverUnreachable,
       );
 
   /// The device has no browser to hand the plex.tv sign-in page to (or it
@@ -169,6 +232,7 @@ class PlexException implements Exception {
         "Couldn't open the Plex sign-in page in a browser on this device. "
         'Try again, or use manual setup below.',
         kind: PlexErrorKind.unexpected,
+        fault: PlexFault.browserUnavailable,
       );
 
   /// A user-facing explanation safe to show in the UI — never carries the token.
@@ -179,6 +243,16 @@ class PlexException implements Exception {
 
   /// The HTTP status code, when the failure came from a response.
   final int? statusCode;
+
+  /// What was wrong with the typed address, for [PlexErrorKind.invalidUrl]. The
+  /// UI words it in the app language; [message] stays the English text.
+  final ServerUrlErrorKind? urlProblem;
+
+  /// Which failure this is, when [kind] alone doesn't say.
+  final PlexFault? fault;
+
+  /// The permission state behind a [PlexFault.localNetworkBlocked] failure.
+  final LocalNetworkPermissionStatus? blocker;
 
   @override
   String toString() => message;

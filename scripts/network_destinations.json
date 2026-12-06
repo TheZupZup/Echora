@@ -34,9 +34,10 @@
       "builds": "all",
       "paths": [
         "lib/core/sources/plex/plex_server_url.dart",
-        "lib/features/settings/plex/plex_settings_section.dart"
+        "lib/features/settings/plex/plex_settings_section.dart",
+        "lib/features/settings/source/connection_messages.dart"
       ],
-      "rationale": "Example LAN address in the Plex server field's hint text and validation message."
+      "rationale": "Example LAN address in the Plex server field's hint text and validation message, and in the translated version of that message."
     },
     {
       "host": "192.168.1.50",
@@ -54,7 +55,7 @@
       "trigger": "automatic-after-opt-in",
       "builds": "all",
       "paths": [
-        "lib/data/services/http_github_sponsor_client.dart"
+        "native/linthra_core/src/sponsor.rs"
       ],
       "rationale": "GitHub GraphQL call that checks whether the signed-in user sponsors the project. Only in a build compiled with the GitHub OAuth client id (the universal APK and the Play bundle), and only after the user has signed in with GitHub: from then on it runs at launch with the token they granted. F-Droid, Flatpak and the per-ABI APKs carry no client id and never make it."
     },
@@ -119,7 +120,7 @@
       "trigger": "user-action",
       "builds": "all",
       "paths": [
-        "lib/data/services/http_github_sponsor_client.dart"
+        "native/linthra_core/src/sponsor.rs"
       ],
       "rationale": "GitHub's OAuth device flow (device code request and token polling). Only in a build compiled with the GitHub OAuth client id, and only after the user taps Connect GitHub."
     },

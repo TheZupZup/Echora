@@ -15,6 +15,236 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navigationFolders => 'Dossiers';
 
   @override
+  String get downloadsDownloadAll => 'Tout télécharger';
+
+  @override
+  String get downloadsStatusQueued => 'En attente';
+
+  @override
+  String get downloadsStatusFailed => 'Échec du téléchargement';
+
+  @override
+  String get downloadsUnpin => 'Désépingler';
+
+  @override
+  String get downloadsKeepOffline => 'Garder hors ligne';
+
+  @override
+  String get downloadsDownload => 'Télécharger';
+
+  @override
+  String downloadsStarted(String label) {
+    return 'Téléchargement de « $label ».';
+  }
+
+  @override
+  String get downloadsView => 'Voir';
+
+  @override
+  String get downloadsStop => 'Arrêter';
+
+  @override
+  String get downloadsLoading => 'Chargement des téléchargements';
+
+  @override
+  String get downloadsLoadFailed => 'Impossible de charger les téléchargements';
+
+  @override
+  String get downloadsLoadFailedHint =>
+      'Un problème est survenu à la lecture de vos téléchargements. Réessayez plus tard.';
+
+  @override
+  String get downloadsNone => 'Rien de téléchargé';
+
+  @override
+  String get downloadsNoneHint =>
+      'Les téléchargements que vous lancez apparaîtront ici.';
+
+  @override
+  String get downloadsInProgress => 'En cours';
+
+  @override
+  String get downloadsDownloaded => 'Téléchargés';
+
+  @override
+  String get downloadsRetry => 'Réessayer le téléchargement';
+
+  @override
+  String get downloadsCancel => 'Annuler le téléchargement';
+
+  @override
+  String get downloadsRemove => 'Supprimer le téléchargement';
+
+  @override
+  String get downloadsWifiOnly =>
+      'Les téléchargements sont limités au Wi-Fi. Activez « Autoriser les données mobiles » dans les Réglages pour télécharger en données mobiles.';
+
+  @override
+  String get downloadsOfflineQueued =>
+      'Vous êtes hors ligne. Ce téléchargement démarrera automatiquement au retour de la connexion.';
+
+  @override
+  String downloadsOfflineQueuedMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vous êtes hors ligne. Ils démarreront automatiquement au retour de la connexion.',
+      one:
+          'Vous êtes hors ligne. Il démarrera automatiquement au retour de la connexion.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get downloadsCacheFull =>
+      'Pas assez d’espace de cache. Libérez de l’espace ou augmentez la limite du cache dans les Réglages, puis réessayez.';
+
+  @override
+  String get downloadsRecordNotSaved =>
+      'Impossible d’enregistrer le téléchargement. L’espace de stockage de votre appareil est peut-être plein. Libérez de l’espace, puis réessayez.';
+
+  @override
+  String get downloadsNothingToDownload => 'Rien à télécharger.';
+
+  @override
+  String downloadsAllAlreadyOffline(String label) {
+    return 'Tous les titres de « $label » sont déjà disponibles hors ligne.';
+  }
+
+  @override
+  String downloadsQueued(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres de « $label » sont en file d’attente.',
+      one: '1 titre de « $label » est en file d’attente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsNotEnoughSpace(String progress, String note) {
+    return '$progress Il n’y a pas assez d’espace de cache pour le reste. Libérez de l’espace ou augmentez la limite du cache dans les Réglages.$note';
+  }
+
+  @override
+  String downloadsStopped(String progress, String note) {
+    return 'Arrêté. $progress$note';
+  }
+
+  @override
+  String downloadsAllAvailable(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les $count titres de « $label » sont disponibles hors ligne.',
+      one: '« $label » est disponible hors ligne.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsProgressSentence(int done, int total, String label) {
+    return '$done titres sur $total téléchargés depuis « $label ».';
+  }
+
+  @override
+  String downloadsQueuedForLater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $count sont en file d’attente.',
+      one: ' 1 est en file d’attente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsFailedRetry(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $count ont échoué. Réessayez-les depuis Téléchargements.',
+      one: ' 1 a échoué. Réessayez-le depuis Téléchargements.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $count étaient trop volumineux pour la limite du cache.',
+      one: ' 1 était trop volumineux pour la limite du cache.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsEvicted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          ' $count téléchargements précédents ont été supprimés pour rester sous la limite du cache.',
+      one:
+          ' 1 téléchargement précédent a été supprimé pour rester sous la limite du cache.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get downloadsStartFailed =>
+      'Impossible de démarrer ce téléchargement. Réessayez dans un instant.';
+
+  @override
+  String get downloadsBusy =>
+      'Un autre téléchargement est encore en cours. Attendez qu’il se termine, ou arrêtez-le depuis l’écran Téléchargements.';
+
+  @override
+  String downloadsConfirmOne(String label) {
+    return 'Rendre 1 titre de « $label » disponible hors ligne ?';
+  }
+
+  @override
+  String downloadsConfirmMany(int count, String label) {
+    return 'Rendre les $count titres de « $label » disponibles hors ligne ?';
+  }
+
+  @override
+  String get downloadsConfirmPolicy =>
+      ' Ce qui n’est pas déjà téléchargé est récupéré en Wi-Fi (ou en données mobiles si vous l’avez autorisé) et compte dans votre limite de cache.';
+
+  @override
+  String get downloadsConfirmLarge =>
+      ' Cela fait beaucoup de titres : cela peut prendre du temps et utiliser beaucoup d’espace.';
+
+  @override
+  String downloadsProgressBatch(String label, int done, int total) {
+    return 'Téléchargement de « $label » : $done sur $total';
+  }
+
+  @override
+  String downloadsCacheUsed(String used, String max) {
+    return '$used sur $max de cache utilisés';
+  }
+
+  @override
+  String downloadsLine(int percent, String received, String total) {
+    return 'Téléchargement… $percent %  •  $received sur $total';
+  }
+
+  @override
+  String downloadsLineBytes(String received) {
+    return 'Téléchargement… $received';
+  }
+
+  @override
+  String get downloadsLinePlain => 'Téléchargement…';
+
+  @override
   String get navigationPlaylists => 'Playlists';
 
   @override
@@ -91,6 +321,68 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsAboutTitle => 'À propos';
 
   @override
+  String get onboardingWelcomeBack => 'Bon retour dans Linthra';
+
+  @override
+  String get onboardingWelcome => 'Bienvenue dans Linthra';
+
+  @override
+  String get onboardingTagline => 'Votre musique. Vos serveurs. Votre choix.';
+
+  @override
+  String get onboardingIntro =>
+      'Linthra réunit la musique locale, Jellyfin, Navidrome / Subsonic et Plex dans une seule bibliothèque privée et open source.';
+
+  @override
+  String get onboardingExploreSources => 'Explorer les sources de musique';
+
+  @override
+  String get onboardingGetStarted => 'Commencer';
+
+  @override
+  String get onboardingDone => 'Terminé';
+
+  @override
+  String get onboardingSkip => 'Passer pour l’instant';
+
+  @override
+  String get onboardingLocalTitle => 'Musique locale';
+
+  @override
+  String get onboardingLocalSubtitle =>
+      'Un dossier sur ce téléphone ou une carte SD';
+
+  @override
+  String get onboardingJellyfinSubtitle =>
+      'Écoutez votre bibliothèque musicale Jellyfin en streaming';
+
+  @override
+  String get onboardingSubsonicSubtitle =>
+      'Connectez-vous à un serveur compatible Subsonic';
+
+  @override
+  String get onboardingPlexSubtitle =>
+      'Utilisez la musique de votre serveur Plex';
+
+  @override
+  String get onboardingBack => 'Retour';
+
+  @override
+  String get onboardingWhere => 'Où est votre musique ?';
+
+  @override
+  String get onboardingPickSource =>
+      'Choisissez une source pour commencer. Vous pourrez ajouter les autres plus tard dans Réglages → Connexions.';
+
+  @override
+  String get onboardingBackToLinthra => 'Retour à Linthra';
+
+  @override
+  String onboardingCardSettingUp(String title, String subtitle) {
+    return '$title. $subtitle. Configuration en cours';
+  }
+
+  @override
   String get settingsAboutSubtitle => 'Version, aide et liens du projet';
 
   @override
@@ -129,6 +421,443 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get libraryPlayAll => 'Tout lire';
+
+  @override
+  String get settingsSectionMusic => 'Musique';
+
+  @override
+  String get settingsSectionAudiobooks => 'Livres audio';
+
+  @override
+  String get settingsDiagnosticsSupportTitle => 'Diagnostic et assistance';
+
+  @override
+  String get settingsMusicPlaybackTitle => 'Musique et lecture';
+
+  @override
+  String get settingsDownloadsStorageTitle => 'Téléchargements et stockage';
+
+  @override
+  String get settingsManageDownloads => 'Gérer les téléchargements';
+
+  @override
+  String get settingsManageDownloadsHint =>
+      'Voir et supprimer les titres conservés pour l’écoute hors ligne.';
+
+  @override
+  String get settingsWelcomeTour => 'Visite de bienvenue';
+
+  @override
+  String get settingsWelcomeTourHint => 'Revoir la présentation de Linthra';
+
+  @override
+  String get settingsShareFailed => 'Impossible d’ouvrir le menu de partage.';
+
+  @override
+  String get settingsLinkFailed => 'Impossible d’ouvrir le lien.';
+
+  @override
+  String get settingsVersion => 'Version';
+
+  @override
+  String get settingsReleaseChannel => 'Canal de version';
+
+  @override
+  String get settingsJoinCommunity => 'Rejoindre la communauté';
+
+  @override
+  String get settingsShareLinthra => 'Partager Linthra';
+
+  @override
+  String get settingsGitHub => 'GitHub';
+
+  @override
+  String get settingsLatestRelease => 'Dernière version';
+
+  @override
+  String get settingsSourceCode => 'Code source';
+
+  @override
+  String get settingsReleases => 'Versions publiées';
+
+  @override
+  String get settingsLicense => 'Licence (AGPL-3.0-or-later)';
+
+  @override
+  String get settingsSupportDescription =>
+      'Lecteur de musique open source pour les bibliothèques locales et auto-hébergées.';
+
+  @override
+  String get settingsSupportSectionTitle => 'Assistance';
+
+  @override
+  String get settingsReportBug => 'Signaler un bug';
+
+  @override
+  String get settingsReportBugHint =>
+      'Envoyez-nous un rapport prérempli par e-mail';
+
+  @override
+  String get settingsCopyAppInfo => 'Copier les infos de l’app';
+
+  @override
+  String get settingsCopyAppInfoHint =>
+      'Version et détails de l’appareil pour un rapport de bug';
+
+  @override
+  String get settingsEmailSupport => 'Écrire à l’assistance';
+
+  @override
+  String get settingsPrivacyPolicy => 'Politique de confidentialité';
+
+  @override
+  String get settingsAppInfoCopied =>
+      'Infos de l’app copiées dans le presse-papiers.';
+
+  @override
+  String get settingsWhatsNew => 'Nouveautés';
+
+  @override
+  String settingsVersionNumber(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsAudioOutput => 'Sortie audio';
+
+  @override
+  String get settingsAudioRefresh => 'Actualiser les sorties';
+
+  @override
+  String get settingsAudioIntro =>
+      'Choisissez les haut-parleurs, le casque ou le DAC utilisés par Linthra. « Par défaut du système » suit ce que votre bureau utilise.';
+
+  @override
+  String get settingsAudioGone =>
+      'La sortie audio a disparu et Linthra n’a pas pu revenir à la sortie par défaut du système, la lecture peut donc être silencieuse. Réessayez quand votre appareil sera de retour.';
+
+  @override
+  String get settingsTryAgain => 'Réessayer';
+
+  @override
+  String get settingsAudioSavedMissing =>
+      'Votre sortie enregistrée n’est pas disponible pour le moment, la lecture utilise donc la sortie par défaut du système. Elle sera réutilisée dès son retour.';
+
+  @override
+  String settingsAudioFailed(String name) {
+    return 'Cette sortie n’a pas pu être utilisée, la lecture reste donc sur $name. Actualisez la liste et réessayez.';
+  }
+
+  @override
+  String get settingsAudioHandle =>
+      'Cette sortie est désignée par un identifiant qui peut changer quand vous branchez quelque chose, elle n’est donc utilisée que pour cette session.';
+
+  @override
+  String get settingsAudioNone =>
+      'Aucune sortie n’a été signalée par le moteur audio. La lecture utilise la sortie par défaut du système.';
+
+  @override
+  String get settingsAudioLooking => 'Recherche des sorties audio…';
+
+  @override
+  String get settingsAudioDevice => 'Périphérique de sortie';
+
+  @override
+  String get settingsPlayback => 'Lecture';
+
+  @override
+  String get settingsNormalizeIntro =>
+      'La normalisation du volume uniformise le niveau sonore entre les titres grâce aux balises ReplayGain, quand un titre en a. Elle baisse seulement les titres trop forts (jamais l’inverse) et ne modifie jamais les fichiers.';
+
+  @override
+  String get settingsNormalize => 'Normaliser le volume';
+
+  @override
+  String get settingsNormalizeHint =>
+      'Lit les titres à un volume plus homogène grâce à leurs balises ReplayGain. Désactivé par défaut.';
+
+  @override
+  String get settingsAutoSkip => 'Passer automatiquement les titres illisibles';
+
+  @override
+  String get settingsAutoSkipHint =>
+      'Une fois ses tentatives de récupération terminées, Linthra passe au titre lisible suivant au lieu de s’arrêter. Il explique pourquoi et décompte d’abord, pour que vous puissiez rester sur le titre.';
+
+  @override
+  String get settingsShowQuality => 'Afficher la qualité audio';
+
+  @override
+  String get settingsShowQualityHint =>
+      'Affiche dans Lecture en cours le format, la fréquence d’échantillonnage et le débit de ce qui est lu, tels que le moteur audio les signale. Ce qu’il ne signale pas reste masqué.';
+
+  @override
+  String get settingsPrecache => 'Pré-cache intelligent';
+
+  @override
+  String get settingsPrecacheIntro =>
+      'Linthra met discrètement en cache les prochains titres de votre file pour qu’ils démarrent instantanément, même hors ligne. Les titres pré-cachés sont automatiques et peuvent être supprimés automatiquement pour rester sous votre limite de cache.';
+
+  @override
+  String get settingsPrecacheOff =>
+      'C’est le cache automatique de titres de Linthra. Désactivez-le pour que Linthra ne récupère plus de données de titres de lui-même : le streaming fonctionne toujours, et tout titre que vous téléchargez explicitement reste disponible hors ligne.';
+
+  @override
+  String get settingsPrecacheKeep =>
+      'Pour garder un titre définitivement, utilisez « Garder hors ligne » sur un téléchargement : les titres épinglés sont protégés et jamais supprimés automatiquement.';
+
+  @override
+  String get settingsPrecacheToggle => 'Pré-cacher les prochains titres';
+
+  @override
+  String get settingsPrecacheToggleHint =>
+      'Suit votre réglage de données mobiles et votre limite de cache';
+
+  @override
+  String get settingsPrecacheCount => 'Titres à pré-cacher';
+
+  @override
+  String settingsPrecacheUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prochains titres',
+      one: '1 prochain titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsChange => 'Modifier';
+
+  @override
+  String get settingsCustom => 'Personnalisé';
+
+  @override
+  String get settingsSongsField => 'Titres';
+
+  @override
+  String settingsPrecacheRange(int min, int max) {
+    return 'Entre $min et $max';
+  }
+
+  @override
+  String get settingsSave => 'Enregistrer';
+
+  @override
+  String get settingsCacheTitle => 'Téléchargements hors ligne et cache';
+
+  @override
+  String get settingsCacheIntro =>
+      'Les téléchargements hors ligne sont les titres que vous téléchargez pour les écouter sans connexion. Le cache est un espace que Linthra gère automatiquement pour accélérer la lecture et la rendre disponible hors ligne. Les deux partagent cet espace et restent sous votre limite ; quand il se remplit, le cache puis les titres écoutés le moins récemment partent en premier. Vos téléchargements hors ligne et le titre en cours sont conservés. (La musique locale reste sur l’appareil et n’est pas stockée ici.)';
+
+  @override
+  String get settingsCacheChangeLimit => 'Modifier la limite';
+
+  @override
+  String get settingsCacheFreeUp => 'Libérer de l’espace';
+
+  @override
+  String get settingsCacheMax => 'Taille maximale du cache';
+
+  @override
+  String get settingsCacheSize => 'Taille';
+
+  @override
+  String get settingsCacheClear => 'Vider le cache';
+
+  @override
+  String get settingsCacheClearHint =>
+      'Libère les titres en cache et les téléchargements, sauf les titres réglés sur « Garder hors ligne ».';
+
+  @override
+  String get settingsCacheClearAll =>
+      'Supprimer les téléchargements hors ligne';
+
+  @override
+  String get settingsCacheClearAllHint =>
+      'Supprime tous les titres téléchargés et en cache.';
+
+  @override
+  String get settingsDesktopWindow => 'Fenêtre du bureau';
+
+  @override
+  String get settingsDesktopWindowIntro =>
+      'Choisissez ce que fait la fermeture de la fenêtre. Garder la lecture en cours masque la fenêtre et laisse fonctionner les commandes multimédias de votre bureau, mais seulement pendant qu’un titre est lu : sans rien à lire, fermer la fenêtre quitte quand même l’app.';
+
+  @override
+  String get settingsDesktopWindowBlocked =>
+      'Votre bureau ne laisse pas Linthra tourner fenêtre fermée, donc fermer la fenêtre quitte l’app. Autorisez Linthra à s’exécuter en arrière-plan dans les paramètres système, puis vérifiez à nouveau.';
+
+  @override
+  String get settingsCheckAgain => 'Vérifier à nouveau';
+
+  @override
+  String get settingsQuitNow => 'Quitter Linthra maintenant';
+
+  @override
+  String get settingsQuitNowHint =>
+      'Arrête la lecture et ferme l’app, y compris la lecture en arrière-plan.';
+
+  @override
+  String get settingsDesktopNotifications => 'Notifications du bureau';
+
+  @override
+  String get settingsDesktopNotificationsIntro =>
+      'Affiche une courte notification quand le titre change, avec son titre, son artiste et sa pochette. Rien n’est affiché pour une pause, une reprise ou un déplacement dans le titre, et passer rapidement des titres n’annonce que celui sur lequel vous arrivez.';
+
+  @override
+  String get settingsNotifyOnChange => 'Me notifier quand le titre change';
+
+  @override
+  String get settingsNotifyOnChangeHint =>
+      'Désactivé par défaut. Votre bureau affiche déjà ce qui est lu grâce aux commandes multimédias de Linthra.';
+
+  @override
+  String get settingsDensity => 'Densité';
+
+  @override
+  String get settingsLocalNetwork => 'Accès au réseau local';
+
+  @override
+  String get settingsLocalNetworkOff =>
+      'L’un de vos serveurs est sur votre réseau local, et Android a désactivé l’accès au réseau local pour Linthra. Activez-le dans Autorisations > Appareils à proximité pour joindre à nouveau ce serveur. La musique de cet appareil continue de jouer dans tous les cas.';
+
+  @override
+  String get settingsLocalNetworkAsk =>
+      'L’un de vos serveurs est sur votre réseau local. Android doit d’abord obtenir votre accord pour que Linthra puisse le joindre. Linthra ne s’en sert que pour parler aux serveurs que vous avez configurés. La musique de cet appareil continue de jouer dans tous les cas.';
+
+  @override
+  String get settingsOpenAndroidSettings => 'Ouvrir les paramètres Android';
+
+  @override
+  String get settingsAllow => 'Autoriser';
+
+  @override
+  String get settingsKeyboardShortcuts => 'Raccourcis clavier';
+
+  @override
+  String get settingsClose => 'Fermer';
+
+  @override
+  String get settingsMediaKeysNote =>
+      'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
+
+  @override
+  String get settingsShortcutsChangeNote =>
+      'Les raccourcis peuvent être modifiés dans Réglages → Musique et lecture.';
+
+  @override
+  String get appearanceTitle => 'Icône et identité';
+
+  @override
+  String get appearanceIconUpdated =>
+      'Icône du lanceur mise à jour. Certains lanceurs mettent quelques secondes, ou une actualisation, à afficher la nouvelle icône.';
+
+  @override
+  String get appearanceIdea =>
+      'Une idée d’un autre thème de couleurs ? Je suis ouvert aux suggestions.';
+
+  @override
+  String get appearanceMakeYours => 'Faites de Linthra le vôtre';
+
+  @override
+  String get appearanceIntroCustom =>
+      'Choisissez l’apparence du logo Linthra dans l’app et, sur Android, sur votre écran d’accueil. Classique, Néon, Or et Noir et blanc sont gratuits pour tout le monde. La palette personnalisée ci-dessous, facultative, ne change que les couleurs, jamais la façon dont Linthra lit, synchronise ou stocke votre musique.';
+
+  @override
+  String get appearanceIntro =>
+      'Choisissez l’apparence du logo Linthra dans l’app et, sur Android, sur votre écran d’accueil. Classique, Néon, Or et Noir et blanc sont gratuits pour tout le monde.';
+
+  @override
+  String get appearanceCardTitle => 'Apparence';
+
+  @override
+  String get appearanceFollowsSystem =>
+      'Linthra suit le réglage clair/sombre de votre appareil.';
+
+  @override
+  String appearanceAlwaysTheme(String mode) {
+    return 'Linthra utilise toujours le thème $mode, quel que soit le réglage de votre appareil.';
+  }
+
+  @override
+  String get supportTitle => 'Soutenir Linthra';
+
+  @override
+  String get supportFree => 'Linthra est gratuit et open source';
+
+  @override
+  String get supportOptional =>
+      'Soutenir Linthra est entièrement facultatif et jamais obligatoire. Toutes les fonctions musicales de base sont gratuites, sans publicité et sans pistage : le soutien aide simplement le projet à continuer.';
+
+  @override
+  String get supportNoAds =>
+      'Pas de publicité. Pas de pistage. Aucune fonction de base verrouillée.';
+
+  @override
+  String get supportSponsorUnlocks =>
+      'Un parrainage mensuel actif sur GitHub débloque la palette de couleurs personnalisée. Les thèmes d’icône Classique, Néon, Or et Noir et blanc restent gratuits, tout comme la lecture, l’écoute hors ligne, les connexions aux serveurs et Android Auto. Toutes les fonctions musicales marchent sans compte GitHub.';
+
+  @override
+  String get supportWhere => 'À quoi sert votre soutien';
+
+  @override
+  String get supportWhereDev => 'Développement et nouvelles fonctions';
+
+  @override
+  String get supportWhereDevices => 'Appareils de test';
+
+  @override
+  String get supportWhereStores =>
+      'Frais de boutiques d’applications et de distribution';
+
+  @override
+  String get supportWhereMaintenance => 'Maintenance à long terme';
+
+  @override
+  String get supportComingSoon => 'Bientôt disponible';
+
+  @override
+  String get supportAllFree =>
+      'Toutes les fonctions de base et les thèmes d’icône intégrés restent gratuits et débloqués. Le parrainage GitHub peut débloquer la palette personnalisée, mais ne change jamais la façon dont l’app lit, synchronise, met en cache ou se connecte à votre musique.';
+
+  @override
+  String get supportSponsorAccount => 'Compte GitHub Sponsor';
+
+  @override
+  String get supportSponsorConnectHint =>
+      'Déjà parrain sur GitHub ? Connectez votre compte pour vérifier votre parrainage.';
+
+  @override
+  String get supportSponsorVerified => 'Parrainage mensuel vérifié.';
+
+  @override
+  String get supportConnectGitHub => 'Connecter GitHub';
+
+  @override
+  String get supportDisconnectGitHub => 'Déconnecter GitHub';
+
+  @override
+  String get supportAuthStartFailed =>
+      'Impossible de démarrer l’autorisation GitHub.';
+
+  @override
+  String get supportDialogBody =>
+      'Ouvrez GitHub, saisissez ce code et approuvez Linthra. L’app vérifiera ensuite votre parrainage mensuel actif.';
+
+  @override
+  String get supportDialogWaiting => 'En attente de l’autorisation GitHub…';
+
+  @override
+  String get supportDialogOpen => 'Ouvrir GitHub et vérifier';
+
+  @override
+  String get supportDialogOpenFailed =>
+      'Impossible d’ouvrir GitHub. Ouvrez github.com/login/device manuellement.';
+
+  @override
+  String get supportDialogNoSponsorship =>
+      'Aucun parrainage mensuel actif sur GitHub n’a été trouvé pour ce compte.';
 
   @override
   String get libraryShuffleAll => 'Tout lire en aléatoire';
@@ -301,6 +1030,573 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get foldersNoneReported => 'Aucun dossier de musique signalé';
+
+  @override
+  String get audiobooksTitle => 'Livres audio';
+
+  @override
+  String get audiobooksLoading => 'Chargement des livres audio';
+
+  @override
+  String get audiobooksNoLibraries => 'Aucune bibliothèque de livres audio';
+
+  @override
+  String get audiobooksNoLibrariesHint =>
+      'Ce compte ne voit encore aucune bibliothèque de livres sur votre serveur Audiobookshelf. Ajoutez-en une là-bas, puis actualisez.';
+
+  @override
+  String get audiobooksNoServer => 'Aucun serveur Audiobookshelf';
+
+  @override
+  String get audiobooksNoServerHint =>
+      'Connectez votre serveur Audiobookshelf auto-hébergé pour parcourir vos livres audio ici.';
+
+  @override
+  String get audiobooksSetUp => 'Configurer la connexion';
+
+  @override
+  String get audiobooksNone => 'Aucun livre audio pour l’instant';
+
+  @override
+  String get audiobooksNoneHint =>
+      'Cette bibliothèque est vide. Ajoutez des livres sur votre serveur Audiobookshelf et lancez une analyse, puis actualisez.';
+
+  @override
+  String audiobooksReadBy(String name) {
+    return 'Lu par $name';
+  }
+
+  @override
+  String get audiobooksPageUnreadable =>
+      'Rien sur cette page n’a pu être lu. Il y a pourtant d’autres livres dans cette bibliothèque.';
+
+  @override
+  String get audiobooksLoadNext => 'Charger la page suivante';
+
+  @override
+  String audiobooksLoadMore(int loaded, int total) {
+    return 'Charger plus ($loaded sur $total)';
+  }
+
+  @override
+  String get syncAgoNow => 'à l’instant';
+
+  @override
+  String syncAgoMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count minutes',
+      one: 'il y a 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncAgoHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count heures',
+      one: 'il y a 1 heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncAgoYesterday => 'hier';
+
+  @override
+  String syncAgoDays(int count) {
+    return 'il y a $count jours';
+  }
+
+  @override
+  String syncAgoWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count semaines',
+      one: 'il y a 1 semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncAgoMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count mois',
+      one: 'il y a 1 mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncAgoYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count ans',
+      one: 'il y a 1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncStatusSynced => 'Synchronisé';
+
+  @override
+  String syncStatusSyncedAgo(String when) {
+    return 'Synchronisé $when';
+  }
+
+  @override
+  String get syncStatusFailed => 'Dernière synchro échouée';
+
+  @override
+  String get syncStatusNever => 'Jamais synchronisé';
+
+  @override
+  String get syncStatusOffline => 'Hors ligne';
+
+  @override
+  String syncStatusLastSynced(String when) {
+    return 'Dernière synchro $when';
+  }
+
+  @override
+  String get syncStatusSyncNow => 'Synchroniser maintenant';
+
+  @override
+  String get providerPlexPinProtected => 'Protégé par PIN';
+
+  @override
+  String get providerJellyfinDiagCopied =>
+      'Diagnostic Jellyfin copié (sans mot de passe ni jeton).';
+
+  @override
+  String get providerJellyfinUnreachable =>
+      'Votre serveur Jellyfin est injoignable pour le moment, ses titres sont donc masqués dans votre bibliothèque. Rien n’a été supprimé : ils reviennent automatiquement quand le serveur est de nouveau joignable. Les titres téléchargés restent lisibles.';
+
+  @override
+  String get providerJellyfinRejected =>
+      'Votre serveur Jellyfin a refusé cette connexion, ses titres sont donc masqués dans votre bibliothèque. Rien n’a été supprimé : reconnectez-vous pour les restaurer. Les titres téléchargés restent lisibles.';
+
+  @override
+  String get providerJellyfinName => 'Jellyfin';
+
+  @override
+  String get providerJellyfinIntro =>
+      'Écoutez votre propre serveur de musique Jellyfin en streaming, y compris derrière un domaine Cloudflare en HTTPS.';
+
+  @override
+  String get providerJellyfinCopyDiag => 'Copier le diagnostic Jellyfin';
+
+  @override
+  String get providerServerUrl => 'Adresse du serveur';
+
+  @override
+  String get providerServerUrlHint => 'https://music.example.com';
+
+  @override
+  String get providerUsername => 'Nom d’utilisateur';
+
+  @override
+  String get providerPassword => 'Mot de passe';
+
+  @override
+  String get providerShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get providerHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get providerTestConnection => 'Tester la connexion';
+
+  @override
+  String get providerSignIn => 'Se connecter';
+
+  @override
+  String get providerConnected => 'Connecté';
+
+  @override
+  String providerSignedInAs(String name) {
+    return 'Connecté en tant que $name';
+  }
+
+  @override
+  String get providerJellyfinOld =>
+      'Cette version de Jellyfin est plus ancienne que celles avec lesquelles Linthra est testé. Le streaming devrait fonctionner, mais n’est pas testé.';
+
+  @override
+  String get providerJellyfinNew =>
+      'Cette version majeure de Jellyfin est plus récente que celles avec lesquelles Linthra est testé. Le streaming devrait fonctionner : signalez tout problème.';
+
+  @override
+  String get providerSyncing => 'Synchronisation…';
+
+  @override
+  String get providerSyncLibrary => 'Synchroniser la bibliothèque';
+
+  @override
+  String get providerJellyfinRefresh =>
+      'Vous êtes toujours connecté, mais votre session Jellyfin doit être renouvelée.';
+
+  @override
+  String get providerSyncUnfinishedKept =>
+      'Connecté : la synchronisation de la bibliothèque ne s’est pas terminée, mais votre musique existante reste disponible.';
+
+  @override
+  String get providerSyncUnfinished =>
+      'Connecté, mais la synchronisation de la bibliothèque ne s’est pas terminée.';
+
+  @override
+  String get providerRetrySync => 'Réessayer la synchronisation';
+
+  @override
+  String get providerSignOutClear => 'Se déconnecter et effacer';
+
+  @override
+  String providerJellyfinVersion(String version) {
+    return 'Jellyfin $version';
+  }
+
+  @override
+  String get providerSubsonicLegacyNote =>
+      'Avec la connexion héritée, votre mot de passe est conservé chiffré sur cet appareil et envoyé avec chaque requête.';
+
+  @override
+  String get providerSubsonicTokenNote =>
+      'Votre mot de passe n’est jamais stocké : seul un jeton dérivé est conservé.';
+
+  @override
+  String get providerSubsonicName => 'Navidrome / Subsonic';
+
+  @override
+  String providerSubsonicIntro(String note) {
+    return 'Écoutez votre propre serveur Navidrome ou autre serveur compatible Subsonic en streaming, y compris derrière un reverse proxy HTTPS. $note';
+  }
+
+  @override
+  String get providerSubsonicLegacy => 'Connexion héritée (https uniquement)';
+
+  @override
+  String get providerSubsonicLegacyHint =>
+      'Pour les serveurs qui refusent la connexion par jeton, comme Nextcloud Music. Envoie votre mot de passe avec chaque requête : utilisez un mot de passe d’application ou une clé d’API si votre serveur en propose.';
+
+  @override
+  String get providerCapStreaming => 'Streaming';
+
+  @override
+  String get providerCapOffline => 'Hors ligne';
+
+  @override
+  String get providerCapCast => 'Cast';
+
+  @override
+  String get providerCapFavorites => 'Favoris';
+
+  @override
+  String get providerCapPlaylists => 'Playlists';
+
+  @override
+  String get providerCapLyrics => 'Paroles';
+
+  @override
+  String get providerSignedInLegacy => 'Connecté avec la connexion héritée';
+
+  @override
+  String get providerSyncNavidrome => 'Synchroniser la bibliothèque Navidrome';
+
+  @override
+  String get providerPlexName => 'Plex';
+
+  @override
+  String get providerPlexIntro =>
+      'Écoutez votre propre Plex Media Server en streaming. Connectez-vous avec votre compte Plex, choisissez votre serveur et les bibliothèques musicales à lire.';
+
+  @override
+  String get providerPlexReconnect => 'Se reconnecter avec Plex';
+
+  @override
+  String get providerPlexFindingUsers => 'Recherche de vos utilisateurs Plex…';
+
+  @override
+  String get providerPlexFindingServers =>
+      'Recherche de vos Plex Media Servers…';
+
+  @override
+  String get providerPlexConnecting => 'Connexion à votre serveur Plex…';
+
+  @override
+  String get providerPlexConnect => 'Se connecter avec Plex';
+
+  @override
+  String get providerPlexBrowserHint =>
+      'Connectez-vous avec votre compte Plex dans le navigateur, sans jeton à saisir. Linthra ne voit jamais votre mot de passe et ne conserve que le jeton d’accès accordé par Plex, chiffré sur cet appareil.';
+
+  @override
+  String get providerPlexManual => 'Configuration manuelle (avancé)';
+
+  @override
+  String get providerPlexManualHint =>
+      'Vous avez déjà un X-Plex-Token ? Collez l’adresse du serveur et le jeton : il est stocké chiffré sur cet appareil et plus jamais affiché.';
+
+  @override
+  String get providerPlexToken => 'Jeton Plex';
+
+  @override
+  String get providerShowToken => 'Afficher le jeton';
+
+  @override
+  String get providerHideToken => 'Masquer le jeton';
+
+  @override
+  String get providerConnect => 'Connecter';
+
+  @override
+  String get providerPlexWaiting => 'En attente de votre connexion Plex…';
+
+  @override
+  String get providerPlexApprove =>
+      'Approuvez Linthra sur la page de connexion Plex dans votre navigateur, puis revenez ici.';
+
+  @override
+  String get providerPlexOpenAgain => 'Rouvrir la page de connexion';
+
+  @override
+  String get providerPlexUser => 'Utilisateur Plex';
+
+  @override
+  String get providerPlexChooseUser => 'Choisissez votre utilisateur Plex';
+
+  @override
+  String get providerPlexChooseUserHint =>
+      'Choisissez le profil à utiliser sur cet appareil : seule sa bibliothèque est synchronisée, pour que la prise en main reste rapide.';
+
+  @override
+  String get providerPlexOwner => 'Propriétaire du compte';
+
+  @override
+  String get providerPlexManaged => 'Profil géré';
+
+  @override
+  String providerPlexPinTitle(String title) {
+    return 'Saisissez le code PIN de $title';
+  }
+
+  @override
+  String get providerPlexPinHint =>
+      'Ce profil Plex est protégé : saisissez son code PIN pour y accéder.';
+
+  @override
+  String get providerPlexPin => 'Code PIN du profil';
+
+  @override
+  String get providerBack => 'Retour';
+
+  @override
+  String get providerContinue => 'Continuer';
+
+  @override
+  String get providerPlexNoServer => 'Aucun Plex Media Server trouvé';
+
+  @override
+  String get providerPlexNoServerHint =>
+      'Vous êtes connecté, mais aucun Plex Media Server n’est encore lié à ce compte Plex. Configurez votre serveur (ou demandez à son propriétaire de le partager avec vous), puis reconnectez-vous.';
+
+  @override
+  String get providerPlexChooseServer => 'Choisissez votre serveur Plex';
+
+  @override
+  String get providerPlexChooseServerHint =>
+      'Votre compte peut accéder à plusieurs serveurs : choisissez celui qui contient votre musique.';
+
+  @override
+  String providerPlexServerVersion(String version) {
+    return 'Plex Media Server $version';
+  }
+
+  @override
+  String get providerPlexServerName => 'Plex Media Server';
+
+  @override
+  String get providerPlexShared => 'Partagé avec vous';
+
+  @override
+  String get providerPlexLibraries => 'Bibliothèques musicales';
+
+  @override
+  String get providerRefreshLibraries => 'Actualiser les bibliothèques';
+
+  @override
+  String get providerPlexLibrariesHint =>
+      'Choisissez les bibliothèques musicales Plex que Linthra lit.';
+
+  @override
+  String get providerPlexLoadingLibraries =>
+      'Chargement des bibliothèques musicales…';
+
+  @override
+  String get providerPlexLibrariesNotLoaded =>
+      'Vos bibliothèques musicales ne sont pas encore chargées.';
+
+  @override
+  String get providerTryAgain => 'Réessayer';
+
+  @override
+  String get providerPlexNoLibraries =>
+      'Aucune bibliothèque musicale trouvée sur ce serveur. Créez une bibliothèque musicale dans Plex, puis actualisez.';
+
+  @override
+  String get providerRefresh => 'Actualiser';
+
+  @override
+  String get providerPlexNoneSelected =>
+      'Aucune bibliothèque sélectionnée : choisissez-en au moins une pour lire sa musique.';
+
+  @override
+  String get providerScanning => 'Analyse…';
+
+  @override
+  String get providerSaving => 'Enregistrement…';
+
+  @override
+  String get providerSyncPlex => 'Synchroniser la bibliothèque Plex';
+
+  @override
+  String get providerPlexDisconnect => 'Déconnecter Plex';
+
+  @override
+  String get providerAbsName => 'Audiobookshelf';
+
+  @override
+  String get providerAbsIntro =>
+      'Connectez votre serveur Audiobookshelf auto-hébergé pour parcourir vos livres audio. Votre mot de passe n’est jamais stocké : seul le jeton de connexion renvoyé par le serveur est conservé, dans un stockage chiffré. Cette connexion est distincte de vos sources de musique.';
+
+  @override
+  String get providerAbsUrlHint => 'https://audiobooks.example.com';
+
+  @override
+  String providerAbsServerVersion(String version) {
+    return 'Serveur $version';
+  }
+
+  @override
+  String get providerLoadingLibraries => 'Chargement des bibliothèques…';
+
+  @override
+  String get providerLoadingYourLibraries => 'Chargement de vos bibliothèques…';
+
+  @override
+  String get providerAbsNoLibraries =>
+      'Aucune bibliothèque pour l’instant. Ajoutez-en une sur votre serveur Audiobookshelf, puis actualisez.';
+
+  @override
+  String get providerAbsSignInHint =>
+      'Connectez-vous pour parcourir vos livres audio auto-hébergés.';
+
+  @override
+  String get providerNotConnected => 'Non connecté';
+
+  @override
+  String get providerBrowse => 'Parcourir';
+
+  @override
+  String get providerManage => 'Gérer';
+
+  @override
+  String get providerJellyfinSignInHint =>
+      'Connectez-vous pour écouter votre bibliothèque Jellyfin en streaming.';
+
+  @override
+  String get providerSyncingYourLibrary =>
+      'Synchronisation de votre bibliothèque…';
+
+  @override
+  String get providerSyncNow => 'Synchroniser maintenant';
+
+  @override
+  String get providerSubsonicSignInHint =>
+      'Connectez-vous pour écouter votre bibliothèque Navidrome / Subsonic en streaming.';
+
+  @override
+  String get providerPlexSignInHint =>
+      'Connectez votre compte Plex pour écouter votre musique en streaming.';
+
+  @override
+  String get providerScanningLibraries => 'Analyse de vos bibliothèques…';
+
+  @override
+  String get providerSavingLibraries => 'Enregistrement de vos bibliothèques…';
+
+  @override
+  String get providerLocalAll => 'Toute la musique de cet appareil';
+
+  @override
+  String get providerLocalNoFolder => 'Aucun dossier sélectionné';
+
+  @override
+  String get providerLocalPick =>
+      'Choisissez un dossier de cet appareil pour écouter votre propre musique.';
+
+  @override
+  String get providerLocalAccessOff =>
+      'Accès à la musique de l’appareil désactivé';
+
+  @override
+  String get providerLocalFolderOffline => 'Un dossier est hors ligne';
+
+  @override
+  String get providerLocalAccessLost => 'Accès au dossier perdu';
+
+  @override
+  String get providerLocalSelected => 'Musique de l’appareil sélectionnée';
+
+  @override
+  String get providerLocalFoldersSelected => 'Dossiers sélectionnés';
+
+  @override
+  String get providerLocalFolderSelected => 'Dossier sélectionné';
+
+  @override
+  String get providerLocalName => 'Musique locale';
+
+  @override
+  String get providerRescan => 'Réanalyser';
+
+  @override
+  String get providerRescanning => 'Réanalyse…';
+
+  @override
+  String get providerSelectFolder => 'Choisir un dossier';
+
+  @override
+  String get providerAutomatic => 'Automatique';
+
+  @override
+  String get providerAutomaticHint =>
+      'Utilise le serveur auquel vous vous êtes connecté le plus récemment.';
+
+  @override
+  String get providerPreferLocal =>
+      'Préfère une copie sur cet appareil quand elle existe.';
+
+  @override
+  String get providerDefaultSource => 'Source par défaut';
+
+  @override
+  String get providerDefaultSourceHint =>
+      'Quand le même titre est disponible à plusieurs endroits, il est lu depuis cette source. Si elle n’a pas le titre, Linthra utilise une autre copie disponible.';
+
+  @override
+  String get providerStrategy => 'Stratégie de source de lecture';
+
+  @override
+  String get providerStrategyHint =>
+      'Quand le même titre est disponible à plusieurs endroits, choisissez quelle copie Linthra lit en premier. Si cette copie échoue, Linthra se rabat tout de même sur une autre.';
 
   @override
   String get foldersBack => 'Retour au dossier précédent';
@@ -482,6 +1778,351 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get sortSongs => 'Trier les titres';
+
+  @override
+  String get localScanFailed => 'La dernière analyse n’a pas pu se terminer';
+
+  @override
+  String localScanAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dernière analyse : $count titres ajoutés',
+      one: 'Dernière analyse : 1 titre ajouté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get localScanNoMusic =>
+      'Dernière analyse : aucune musique sur cet appareil';
+
+  @override
+  String get localScanNoTracks => 'Dernière analyse : aucun titre trouvé';
+
+  @override
+  String localCountFoldersRead(int read, int scanned) {
+    return '$read/$scanned dossiers lus';
+  }
+
+  @override
+  String localCountFolders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dossiers',
+      one: '1 dossier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localCountFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers',
+      one: '1 fichier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localCountAudio(int count) {
+    return '$count audio';
+  }
+
+  @override
+  String localCountSkipped(int count) {
+    return '$count ignorés';
+  }
+
+  @override
+  String localCountUnreadable(int count) {
+    return '$count illisibles';
+  }
+
+  @override
+  String localCountBadNames(int count) {
+    return '$count avec des noms illisibles';
+  }
+
+  @override
+  String localHintPartial(int down, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      down,
+      locale: localeName,
+      other: '$down dossiers sur $total n’ont pas pu être lus.',
+      one: '1 dossier sur $total n’a pas pu être lu.',
+    );
+    return '$_temp0 Leur musique reste dans votre bibliothèque : reconnectez le disque ou sélectionnez à nouveau le dossier, puis relancez l’analyse.';
+  }
+
+  @override
+  String localHintBadNames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count fichiers ou dossiers ont des noms qui ne sont pas de l’UTF-8 valide, souvent à cause d’une ancienne copie Windows ou d’un partage monté sans UTF-8, donc Linthra ne peut pas les ouvrir. Les renommer fait apparaître la musique.',
+      one:
+          '1 fichier ou dossier a un nom qui n’est pas de l’UTF-8 valide, souvent à cause d’une ancienne copie Windows ou d’un partage monté sans UTF-8, donc Linthra ne peut pas l’ouvrir. Le renommer fait apparaître la musique.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get localHintPermissionOff =>
+      'L’accès à la musique de l’appareil est désactivé. Réactivez-le dans les paramètres Android ou sélectionnez plutôt un dossier.';
+
+  @override
+  String get localHintMediaStoreFailed =>
+      'Linthra n’a pas pu lire la bibliothèque musicale partagée d’Android. Relancez l’analyse de cet appareil. Votre musique déjà indexée reste telle quelle.';
+
+  @override
+  String get localHintMediaStoreEmpty =>
+      'La bibliothèque musicale d’Android ne signale aucun audio sur cet appareil. La musique ajoutée depuis la dernière analyse apparaîtra après une nouvelle analyse.';
+
+  @override
+  String localHintUnreadable(String note, String chooser) {
+    return 'Linthra n’a pas pu lire ce dossier$note. Sélectionnez-le à nouveau avec $chooser pour rétablir l’accès.';
+  }
+
+  @override
+  String get localHintSdCards => ' : fréquent avec les cartes SD';
+
+  @override
+  String localHintNoAudio(String chooser) {
+    return 'Ce dossier ne semble contenir aucun audio reconnu par Linthra. Vérifiez qu’il contient des fichiers audio pris en charge (comme MP3, M4A, FLAC ou OGG), ou sélectionnez à nouveau le dossier avec $chooser.';
+  }
+
+  @override
+  String get localChooserAndroid => 'le sélecteur de dossiers d’Android';
+
+  @override
+  String get localChooserSystem => 'le sélecteur de dossiers du système';
+
+  @override
+  String get localNoSource =>
+      'Aucune source de musique locale sélectionnée pour l’instant.';
+
+  @override
+  String get localBlurbAndroid =>
+      'Choisissez toute la musique de cet appareil pour un accès global via MediaStore, ou sélectionnez des dossiers pour un accès Android plus ciblé. Android 13+ utilise l’autorisation Musique et audio ; Android 12 et antérieur utilisent l’ancienne autorisation de lecture du stockage partagé. Linthra ne demande jamais l’accès à tous les fichiers.';
+
+  @override
+  String get localBlurbDesktop =>
+      'Écoutez la musique de dossiers de cet ordinateur ou de disques externes. Ajoutez-en autant que vous voulez : ils sont analysés ensemble comme une seule bibliothèque. Linthra ne lit que les dossiers que vous choisissez dans le sélecteur de fichiers du système : aucune autorisation large sur le système de fichiers n’est nécessaire, et vos fichiers ne sont jamais déplacés ni copiés.';
+
+  @override
+  String get localPrivacy => 'Confidentialité et autorisations';
+
+  @override
+  String localAccessLine(String status) {
+    return 'Accès à la musique de l’appareil : $status';
+  }
+
+  @override
+  String get localAndroidSettings => 'Paramètres Android';
+
+  @override
+  String get localRefreshStatus => 'Actualiser l’état';
+
+  @override
+  String get localPermAllowed => 'Autorisé';
+
+  @override
+  String get localPermDenied => 'Refusé';
+
+  @override
+  String get localPermNotRequested => 'Non demandé';
+
+  @override
+  String get localPermUnavailable => 'Indisponible';
+
+  @override
+  String get localPermChecking => 'Vérification…';
+
+  @override
+  String get localAccessMediaStore =>
+      'Mode bibliothèque locale : toute la musique de l’appareil via Android MediaStore. Android 13+ expose Musique et audio ; les versions plus anciennes d’Android utilisent l’ancienne autorisation de lecture du stockage partagé pour ce mode global. Révoquer cet accès arrête cette analyse.';
+
+  @override
+  String get localAccessSaf =>
+      'Dossier sélectionné : autorisation ciblée du Storage Access Framework. Cette autorisation de dossier peut ne pas apparaître comme une autorisation Android classique.';
+
+  @override
+  String get localAccessNote =>
+      'L’accès global n’est demandé que si vous choisissez Toute la musique de cet appareil. L’accès par dossier reste ciblé et séparé.';
+
+  @override
+  String get localRemoveFolder => 'Retirer ce dossier';
+
+  @override
+  String get localAddFolder => 'Ajouter un dossier';
+
+  @override
+  String get localUseFolder => 'Utiliser un dossier';
+
+  @override
+  String get localChangeFolder => 'Changer de dossier';
+
+  @override
+  String get localForget => 'Oublier la musique locale';
+
+  @override
+  String get bugIntro =>
+      'Linthra peut générer un rapport de diagnostic sûr pour aider à corriger les bugs. Il est créé sur votre appareil : relisez-le avant de le partager, puis copiez-le ou ouvrez un ticket GitHub prérempli.';
+
+  @override
+  String get bugCopiedReview =>
+      'Rapport de bug copié. Relisez-le avant de le partager.';
+
+  @override
+  String get bugCopiedPaste =>
+      'Rapport de bug copié : collez-le dans un e-mail, un message ou un ticket.';
+
+  @override
+  String get bugOpeningIssue =>
+      'Ouverture d’un ticket prérempli : relisez-le et envoyez-le vous-même.';
+
+  @override
+  String get bugBrowserFailed =>
+      'Impossible d’ouvrir le navigateur : le lien du ticket a été copié à la place.';
+
+  @override
+  String get bugSaveDialog => 'Enregistrer le rapport de bug';
+
+  @override
+  String diagSavedTo(String path) {
+    return 'Enregistré dans $path.';
+  }
+
+  @override
+  String get bugSaveFailed =>
+      'Impossible d’enregistrer le rapport. Essayez plutôt Copier.';
+
+  @override
+  String get bugBuilding => 'Création du rapport';
+
+  @override
+  String get bugGatherFailed =>
+      'Impossible de rassembler le diagnostic pour le moment. Vous pouvez toujours ouvrir un ticket depuis le README du projet.';
+
+  @override
+  String get bugSafeReport =>
+      'Linthra peut générer un rapport de diagnostic sûr pour aider à corriger les bugs.';
+
+  @override
+  String get bugSummary => 'Résumé';
+
+  @override
+  String get bugSummaryHint => 'Un résumé du problème en une ligne';
+
+  @override
+  String get bugWhatHappened => 'Ce qui s’est passé';
+
+  @override
+  String get bugWhatHappenedHint =>
+      'Qu’avez-vous fait, et qu’est-ce qui a mal tourné ?';
+
+  @override
+  String get bugSteps => 'Étapes pour reproduire';
+
+  @override
+  String get bugExpected => 'Comportement attendu';
+
+  @override
+  String get bugExpectedHint => 'Qu’attendiez-vous ?';
+
+  @override
+  String get bugOpenIssue => 'Ouvrir un ticket GitHub';
+
+  @override
+  String get bugCopy => 'Copier le rapport de bug';
+
+  @override
+  String get bugShare => 'Partager le rapport de bug';
+
+  @override
+  String get bugSaveFile => 'Enregistrer le fichier du rapport';
+
+  @override
+  String get bugOnDevice =>
+      'Le rapport est généré sur votre appareil. Relisez-le avant de le partager : rien n’est envoyé automatiquement.';
+
+  @override
+  String get bugIncludePlayback => 'Inclure l’état de lecture';
+
+  @override
+  String get bugIncludePlaybackHint =>
+      'Sortie, état et une étiquette de titre hachée.';
+
+  @override
+  String get bugIncludeCache => 'Inclure l’état du cache';
+
+  @override
+  String get bugIncludeCacheHint =>
+      'Quelle part de la limite du cache hors ligne est utilisée.';
+
+  @override
+  String get bugIncludeEvents => 'Inclure les événements récents de l’app';
+
+  @override
+  String get bugIncludeEventsHint =>
+      'Les derniers événements de l’app sans secret (cycle de vie, lecture).';
+
+  @override
+  String get bugNoEvents => 'Aucun événement récent enregistré pour l’instant.';
+
+  @override
+  String get bugPreview => 'Aperçu';
+
+  @override
+  String get bugPreviewHint =>
+      'Voici exactement ce qui sera copié, enregistré ou prérempli.';
+
+  @override
+  String get diagCopied =>
+      'Diagnostic copié (sans mots de passe, jetons ni URL).';
+
+  @override
+  String get diagSaveDialog => 'Enregistrer le diagnostic';
+
+  @override
+  String get diagSaveFailed =>
+      'Impossible d’enregistrer le diagnostic. Essayez plutôt Copier.';
+
+  @override
+  String get diagTitle => 'Diagnostic';
+
+  @override
+  String get diagIntro =>
+      'Copiez un instantané sûr de l’app à coller dans un rapport de bug. Il n’inclut jamais votre mot de passe, vos jetons ni les URL complètes de vos serveurs : seulement les versions, l’état des connexions, l’hôte du serveur, des compteurs et l’état des fonctions.';
+
+  @override
+  String get diagCopy => 'Copier le diagnostic';
+
+  @override
+  String get linuxDiagReadFailed =>
+      'Impossible de lire le moteur de lecture pour le moment.';
+
+  @override
+  String get linuxDiagCopied =>
+      'Diagnostic de lecture copié (sans URL, jetons ni noms d’appareils).';
+
+  @override
+  String get linuxDiagTitle => 'Lecture sous Linux';
+
+  @override
+  String get linuxDiagIntro =>
+      'Ce par quoi Linthra lit sur cette machine : le moteur, libmpv, la sortie sélectionnée et tout ce qui échoue. Il ne contient ni URL de flux, ni jetons, ni en-têtes, ni noms d’appareils, seulement le sous-système audio et le type de sortie.';
+
+  @override
+  String get linuxDiagCopy => 'Copier le rapport de lecture';
+
+  @override
+  String get linuxDiagShow => 'Afficher le rapport';
 
   @override
   String get sortAlbums => 'Trier les albums';
@@ -702,6 +2343,343 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get playerClose => 'Fermer';
+
+  @override
+  String get shortcutPlayPause => 'Lecture / pause';
+
+  @override
+  String get shortcutPlayPauseHint =>
+      'Lance ou met en pause ce qui est chargé.';
+
+  @override
+  String get shortcutNext => 'Titre suivant';
+
+  @override
+  String get shortcutNextHint => 'Passe au titre suivant de la file.';
+
+  @override
+  String get shortcutPrevious => 'Titre précédent';
+
+  @override
+  String get shortcutPreviousHint => 'Revient au titre précédent.';
+
+  @override
+  String get shortcutSearch => 'Rechercher';
+
+  @override
+  String get shortcutSearchHint => 'Ouvre la recherche rapide.';
+
+  @override
+  String get shortcutLibrary => 'Bibliothèque';
+
+  @override
+  String get shortcutLibraryHint => 'Va à l’onglet Bibliothèque.';
+
+  @override
+  String get shortcutQueue => 'File d’attente';
+
+  @override
+  String get shortcutQueueHint => 'Affiche ou masque la suite.';
+
+  @override
+  String get shortcutNowPlaying => 'Lecture en cours';
+
+  @override
+  String get shortcutNowPlayingHint => 'Ouvre le lecteur plein écran.';
+
+  @override
+  String get shortcutHelp => 'Aide des raccourcis';
+
+  @override
+  String get shortcutHelpHint => 'Affiche chaque raccourci et sa touche.';
+
+  @override
+  String get shortcutGroupPlayback => 'Lecture';
+
+  @override
+  String get shortcutGroupNavigation => 'Navigation';
+
+  @override
+  String get shortcutGroupLibrary => 'Bibliothèque';
+
+  @override
+  String get shortcutGroupHelp => 'Aide';
+
+  @override
+  String get shortcutProblemModifierOnly =>
+      'Ajoutez une touche au modificateur, par exemple Ctrl et K.';
+
+  @override
+  String get shortcutProblemNeedsModifier =>
+      'Ajoutez Ctrl, Alt ou Super, pour que la touche fonctionne encore quand vous écrivez.';
+
+  @override
+  String get shortcutProblemReserved =>
+      'Linthra utilise cette touche pour naviguer et fermer des éléments.';
+
+  @override
+  String get shortcutProblemMedia =>
+      'Les touches multimédias parviennent déjà à Linthra via votre bureau.';
+
+  @override
+  String get shortcutProblemControl =>
+      'Une ligne ayant le focus l’utilise déjà pour se réordonner ou ouvrir son menu.';
+
+  @override
+  String get shortcutProblemDesktop =>
+      'Votre bureau l’utilise pour fermer la fenêtre.';
+
+  @override
+  String shortcutAlreadyUsed(String other) {
+    return 'Déjà utilisé par $other.';
+  }
+
+  @override
+  String get shortcutResetNotSavedAll =>
+      'Réinitialisés pour l’instant, mais l’écriture a échoué. Vos anciens raccourcis reviendront au redémarrage.';
+
+  @override
+  String shortcutResetNotSaved(String name) {
+    return '$name réinitialisé pour l’instant, mais l’écriture a échoué. Votre ancien raccourci reviendra au redémarrage.';
+  }
+
+  @override
+  String shortcutResetFailed(String name, String reason) {
+    return 'Impossible de réinitialiser $name. $reason';
+  }
+
+  @override
+  String get shortcutsTitle => 'Raccourcis clavier';
+
+  @override
+  String get shortcutsMediaKeys =>
+      'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
+
+  @override
+  String get shortcutsResetAll => 'Tout remettre par défaut';
+
+  @override
+  String get shortcutsShowAll => 'Afficher tous les raccourcis';
+
+  @override
+  String shortcutChange(String name) {
+    return 'Changer le raccourci $name';
+  }
+
+  @override
+  String shortcutResetOne(String name) {
+    return 'Remettre $name par défaut';
+  }
+
+  @override
+  String get shortcutSaveFailed =>
+      'Impossible d’enregistrer. Il fonctionnera jusqu’au redémarrage.';
+
+  @override
+  String get shortcutPressKeys => 'Appuyez sur les touches à utiliser';
+
+  @override
+  String shortcutRecorded(String keys) {
+    return '$keys enregistré';
+  }
+
+  @override
+  String get meteredTitleDesktop => 'Connexions limitées';
+
+  @override
+  String get meteredTitleMobile => 'Wi-Fi et données mobiles';
+
+  @override
+  String get meteredIntroDesktop =>
+      'Choisissez comment Linthra utilise les connexions que votre système marque comme limitées, comme le partage de connexion d’un téléphone. Les connexions hors ligne et inconnues restent protégées.';
+
+  @override
+  String get meteredIntroMobile =>
+      'Choisissez comment Linthra utilise les réseaux limités comme la 4G, la 5G ou un point d’accès Wi-Fi limité. Les connexions hors ligne et inconnues restent protégées.';
+
+  @override
+  String get meteredSettingDesktop => 'Téléchargements sur connexions limitées';
+
+  @override
+  String get meteredSettingMobile => 'Utilisation des données mobiles';
+
+  @override
+  String get meteredWifiOnlyDesktop => 'Connexions illimitées seulement';
+
+  @override
+  String get meteredWifiOnlyMobile => 'Wi-Fi uniquement';
+
+  @override
+  String get meteredSaveData => 'Économiser les données';
+
+  @override
+  String get meteredUnlimitedDesktop => 'Illimité';
+
+  @override
+  String get meteredUnlimitedMobile => 'Forfait illimité';
+
+  @override
+  String get meteredWifiOnlyHintDesktop =>
+      'Les téléchargements et le pré-cache intelligent attendent une connexion illimitée.';
+
+  @override
+  String get meteredWifiOnlyHintMobile =>
+      'Les téléchargements et le pré-cache intelligent attendent un réseau illimité.';
+
+  @override
+  String get meteredSaveDataHintDesktop =>
+      'Les téléchargements manuels peuvent utiliser une connexion limitée. Le pré-cache intelligent est en pause.';
+
+  @override
+  String get meteredSaveDataHintMobile =>
+      'Les téléchargements manuels peuvent utiliser les données mobiles. Le pré-cache intelligent est en pause.';
+
+  @override
+  String get meteredUnlimitedHintDesktop =>
+      'Les téléchargements et le pré-cache intelligent peuvent utiliser une connexion limitée.';
+
+  @override
+  String get meteredUnlimitedHintMobile =>
+      'Les téléchargements et le pré-cache intelligent peuvent utiliser les données mobiles.';
+
+  @override
+  String get colorViolet => 'Violet';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorCyan => 'Cyan';
+
+  @override
+  String get colorBlue => 'Bleu';
+
+  @override
+  String get colorTeal => 'Sarcelle';
+
+  @override
+  String get colorGreen => 'Vert';
+
+  @override
+  String get colorGold => 'Or';
+
+  @override
+  String get colorPink => 'Rose';
+
+  @override
+  String get colorRed => 'Rouge';
+
+  @override
+  String get colorWhite => 'Blanc';
+
+  @override
+  String get themeModeSystem => 'Système';
+
+  @override
+  String get themeModeLight => 'Clair';
+
+  @override
+  String get themeModeDark => 'Sombre';
+
+  @override
+  String get densityCompact => 'Compacte';
+
+  @override
+  String get densityComfortable => 'Confortable';
+
+  @override
+  String get densityCompactHint =>
+      'Lignes et grilles plus serrées, pour afficher plus de votre bibliothèque à l’écran.';
+
+  @override
+  String get densityComfortableHint =>
+      'Lignes et grilles plus aérées, plus faciles à lire et à viser.';
+
+  @override
+  String get iconClassic => 'Classique';
+
+  @override
+  String get iconClassicHint =>
+      'L’égaliseur signature de Linthra, du violet à l’orange.';
+
+  @override
+  String get iconNeon => 'Néon';
+
+  @override
+  String get iconNeonHint => 'Du violet plein d’énergie au cyan électrique.';
+
+  @override
+  String get iconGold => 'Or';
+
+  @override
+  String get iconGoldHint => 'Le logo en noir et or.';
+
+  @override
+  String get iconBlackWhite => 'Noir et blanc';
+
+  @override
+  String get iconBlackWhiteHint =>
+      'Strictement noir et blanc : pur, très contrasté, minimal.';
+
+  @override
+  String get customThemeIntro =>
+      'Choisissez des couleurs séparées pour l’identité de Linthra et l’accent de lecture. Cela ne change que l’apparence, jamais les fonctions musicales.';
+
+  @override
+  String get customThemeUse => 'Utiliser la palette personnalisée';
+
+  @override
+  String get customThemeUseHint =>
+      'Remplace les couleurs choisies par le thème d’icône de l’app.';
+
+  @override
+  String get customThemeIdentity => 'Couleur d’identité';
+
+  @override
+  String get customThemeAccent => 'Accent de lecture';
+
+  @override
+  String get customThemeReset => 'Réinitialiser les couleurs';
+
+  @override
+  String get customThemeBadgeIncluded => 'Inclus';
+
+  @override
+  String get customThemeBadgeSponsor => 'GitHub Sponsor';
+
+  @override
+  String get customThemeBadgeMonthly => 'Parrain mensuel';
+
+  @override
+  String get customThemeTitle => 'Palette de couleurs personnalisée';
+
+  @override
+  String get customThemeLocked =>
+      'Les couleurs personnalisées se débloquent pour les parrains GitHub mensuels actifs. Tous les thèmes d’icône intégrés et toutes les fonctions musicales de base restent gratuits.';
+
+  @override
+  String get customThemeSponsor => 'Parrainer chaque mois sur GitHub';
+
+  @override
+  String get customThemeChecking => 'Vérification de GitHub…';
+
+  @override
+  String get customThemeUnlocked =>
+      'Parrainage GitHub vérifié. Couleurs personnalisées débloquées.';
+
+  @override
+  String get customThemeVerified => 'Parrainage GitHub vérifié';
+
+  @override
+  String get customThemeActive => 'Le parrainage mensuel est actif.';
+
+  @override
+  String customThemeConnectedAs(String login) {
+    return 'Connecté en tant que @$login.';
+  }
+
+  @override
+  String get customThemeDisconnect => 'Déconnecter';
 
   @override
   String get playerNothingPlayingTitle => 'Aucune lecture';
@@ -1256,6 +3234,710 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get ctrlStorageUnavailable =>
+      'Cet appareil n’a pas de trousseau de clés pour le stocker de façon sécurisée.';
+
+  @override
+  String get ctrlStorageLocked =>
+      'Déverrouillez votre trousseau de clés et réessayez.';
+
+  @override
+  String get ctrlStorageDenied =>
+      'Votre trousseau de clés a refusé l’accès à Linthra.';
+
+  @override
+  String get ctrlStorageUnknown => 'Réessayez.';
+
+  @override
+  String get ctrlLocalNetworkPermanent =>
+      'L’accès au réseau local est désactivé pour Linthra, qui ne peut donc pas joindre un serveur de votre réseau. Activez-le dans les paramètres Android : Applications > Linthra > Autorisations > Appareils à proximité.';
+
+  @override
+  String get ctrlLocalNetworkNeeded =>
+      'Linthra a besoin de l’accès au réseau local pour joindre un serveur de votre réseau. Autorisez-le quand Android le demande, ou dans Paramètres > Connexions > Accès au réseau local.';
+
+  @override
+  String get ctrlUrlUnparseable =>
+      'Cela ne ressemble pas à une adresse web valide.';
+
+  @override
+  String get ctrlUrlScheme =>
+      'L’adresse doit commencer par https:// (ou http:// sur un réseau local).';
+
+  @override
+  String ctrlUrlEmpty(String provider, String example) {
+    return 'Saisissez l’adresse de votre serveur $provider, par exemple $example';
+  }
+
+  @override
+  String ctrlUrlEmptyGeneric(String example) {
+    return 'Saisissez l’adresse de votre serveur, par exemple $example';
+  }
+
+  @override
+  String ctrlUrlEmptyHost(String example) {
+    return 'Il manque le nom du serveur dans l’adresse, par exemple $example';
+  }
+
+  @override
+  String ctrlUrlInvalidPort(String example) {
+    return 'Le port doit être un nombre de 1 à 65535, par exemple $example';
+  }
+
+  @override
+  String ctrlListAnd(String head, String last) {
+    return '$head et $last';
+  }
+
+  @override
+  String ctrlSyncTracks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres',
+      one: '1 titre',
+      zero: '0 titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ctrlSyncPlaylists(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count playlists',
+      one: '1 playlist',
+      zero: '0 playlist',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ctrlSyncFavorites(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count favoris',
+      one: '1 favori',
+      zero: '0 favori',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ctrlSyncPlaylistsFailed =>
+      'Les playlists n’ont pas pu être chargées.';
+
+  @override
+  String get ctrlSyncFavoritesFailed =>
+      'Les favoris n’ont pas pu être synchronisés.';
+
+  @override
+  String get ctrlSyncBothFailed =>
+      'Les playlists n’ont pas pu être chargées et les favoris n’ont pas pu être synchronisés.';
+
+  @override
+  String get ctrlSyncSomeSkipped =>
+      'Certains éléments n’ont pas pu être synchronisés.';
+
+  @override
+  String ctrlJellyfinRestoreFailed(String remedy) {
+    return 'Impossible de restaurer votre connexion Jellyfin enregistrée depuis cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlJellyfinSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre connexion Jellyfin sur cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlJellyfinRemoveFailed(String remedy) {
+    return 'Impossible de supprimer votre connexion Jellyfin de cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlJellyfinTested(String server, String version) {
+    return 'Connecté à $server (Jellyfin $version).';
+  }
+
+  @override
+  String get ctrlJellyfinSignedOut =>
+      'Déconnecté. Vos réglages Jellyfin ont été effacés.';
+
+  @override
+  String ctrlJellyfinSignedIn(String who) {
+    return 'Connecté en tant que $who.';
+  }
+
+  @override
+  String ctrlJellyfinSignedInOn(String who, String server) {
+    return 'Connecté en tant que $who sur $server.';
+  }
+
+  @override
+  String get ctrlSignedInYou => 'vous';
+
+  @override
+  String get ctrlJellyfinNotReachable =>
+      'Impossible de joindre le serveur. Vérifiez l’adresse et que vous êtes en ligne. Si votre serveur est derrière Cloudflare, vérifiez que le tunnel fonctionne.';
+
+  @override
+  String get ctrlJellyfinUnauthorized =>
+      'Le serveur n’a pas accepté votre nom d’utilisateur ou votre mot de passe.';
+
+  @override
+  String get ctrlJellyfinUsernameMissing =>
+      'Saisissez votre nom d’utilisateur Jellyfin.';
+
+  @override
+  String get ctrlJellyfinNotJellyfin =>
+      'Cette adresse a répondu, mais ce n’est pas un serveur Jellyfin. Vérifiez l’URL. Si vous utilisez Cloudflare, vérifiez que le domaine pointe vers votre instance Jellyfin.';
+
+  @override
+  String ctrlJellyfinServerError(int status) {
+    return 'Le serveur Jellyfin a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlJellyfinWebPage =>
+      'Votre serveur a renvoyé une page web au lieu de l’audio. Vérifiez votre accès Cloudflare/Jellyfin.';
+
+  @override
+  String get ctrlJellyfinNotAudio =>
+      'Jellyfin n’a pas renvoyé de flux audio pour ce titre.';
+
+  @override
+  String get ctrlJellyfinStreamUnavailable =>
+      'Ce titre n’est pas disponible en streaming depuis votre serveur pour le moment. Il a peut-être été déplacé ou supprimé.';
+
+  @override
+  String get ctrlJellyfinUnsupported =>
+      'Votre serveur Jellyfin a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
+  String ctrlJellyfinUnsupportedStatus(int status) {
+    return 'Votre serveur Jellyfin a renvoyé une réponse que Linthra ne peut pas utiliser (HTTP $status). Il utilise peut-être une version non prise en charge.';
+  }
+
+  @override
+  String ctrlJellyfinUnexpected(int status) {
+    return 'Réponse inattendue du serveur (HTTP $status).';
+  }
+
+  @override
+  String get ctrlJellyfinSyncConnectFirst =>
+      'Connectez-vous à votre serveur Jellyfin dans les Paramètres avant de synchroniser.';
+
+  @override
+  String get ctrlJellyfinSyncSaveFailed =>
+      'Un problème est survenu lors de l’enregistrement de votre bibliothèque Jellyfin. Réessayez.';
+
+  @override
+  String get ctrlJellyfinSyncing =>
+      'Synchronisation de votre bibliothèque Jellyfin…';
+
+  @override
+  String get ctrlJellyfinSyncEmpty =>
+      'Votre bibliothèque Jellyfin semble vide. Rien à synchroniser pour l’instant.';
+
+  @override
+  String ctrlJellyfinSynced(String parts) {
+    return 'Synchronisé depuis votre bibliothèque Jellyfin : $parts.';
+  }
+
+  @override
+  String get ctrlJellyfinSkippedAll =>
+      'Certains éléments de votre bibliothèque Jellyfin n’ont pas pu être synchronisés.';
+
+  @override
+  String get ctrlJellyfinSyncUnreachable =>
+      'Impossible de joindre votre serveur Jellyfin. Vérifiez votre connexion et que le serveur est en ligne.';
+
+  @override
+  String get ctrlJellyfinSyncSignIn =>
+      'Votre session Jellyfin a expiré. Déconnectez-vous puis reconnectez-vous pour la renouveler.';
+
+  @override
+  String get ctrlJellyfinSyncPartial =>
+      'Votre serveur est connecté, mais la bibliothèque n’a pas pu être entièrement synchronisée pour le moment. Votre musique existante est toujours là. Réessayez dans un instant.';
+
+  @override
+  String get ctrlJellyfinSyncRetry =>
+      'Votre serveur Jellyfin a signalé une erreur. Réessayez dans un instant.';
+
+  @override
+  String ctrlSubsonicRestoreFailed(String remedy) {
+    return 'Impossible de restaurer votre connexion Navidrome/Subsonic enregistrée depuis cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlSubsonicSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre connexion Navidrome/Subsonic sur cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlSubsonicRemoveFailed(String remedy) {
+    return 'Impossible de supprimer votre connexion Navidrome/Subsonic de cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlSubsonicTested(String product) {
+    return 'Connecté à $product.';
+  }
+
+  @override
+  String ctrlSubsonicTestedVersion(String product, String version) {
+    return 'Connecté à $product $version.';
+  }
+
+  @override
+  String get ctrlSubsonicSignedOut =>
+      'Déconnecté. Vos réglages Subsonic ont été effacés.';
+
+  @override
+  String ctrlSubsonicSignedIn(String who) {
+    return 'Connecté en tant que $who.';
+  }
+
+  @override
+  String ctrlSubsonicSignedInOn(String who, String server) {
+    return 'Connecté en tant que $who sur $server.';
+  }
+
+  @override
+  String get ctrlSubsonicNotReachable =>
+      'Impossible de joindre le serveur. Vérifiez l’adresse et que vous êtes en ligne. Si votre serveur est derrière un proxy inverse ou Cloudflare, vérifiez qu’il fonctionne.';
+
+  @override
+  String get ctrlSubsonicCleartext =>
+      'La connexion http:// non sécurisée vers votre serveur a été bloquée. Utilisez une adresse https://, ou autorisez l’accès en clair (http) pour un serveur de votre réseau local.';
+
+  @override
+  String get ctrlSubsonicLegacyHttps =>
+      'La connexion héritée envoie votre mot de passe à chaque requête : elle ne fonctionne donc qu’avec une adresse https://.';
+
+  @override
+  String get ctrlSubsonicRedirect =>
+      'Votre serveur a redirigé la requête. Avec la connexion héritée, Linthra n’envoie votre mot de passe qu’à l’adresse exacte que vous avez saisie : connectez-vous avec l’adresse vers laquelle votre serveur redirige.';
+
+  @override
+  String get ctrlSubsonicInsecure =>
+      'Impossible de vérifier le certificat de sécurité de votre serveur. S’il utilise un certificat auto-signé, placez-le derrière un proxy inverse avec un certificat de confiance, ou utilisez http:// sur un réseau local de confiance.';
+
+  @override
+  String get ctrlSubsonicUnauthorized =>
+      'Le serveur n’a pas accepté votre nom d’utilisateur ou votre mot de passe.';
+
+  @override
+  String get ctrlSubsonicUsernameMissing =>
+      'Saisissez votre nom d’utilisateur.';
+
+  @override
+  String get ctrlSubsonicPasswordMissing => 'Saisissez votre mot de passe.';
+
+  @override
+  String get ctrlSubsonicNotSubsonic =>
+      'Cette adresse a répondu, mais ce n’est pas un serveur compatible Subsonic (comme Navidrome). Vérifiez l’URL : elle doit pointer vers la racine du serveur, pas vers une sous-page.';
+
+  @override
+  String get ctrlSubsonicServerError =>
+      'Votre serveur de musique a signalé une erreur. Réessayez dans un instant.';
+
+  @override
+  String ctrlSubsonicServerErrorStatus(int status) {
+    return 'Votre serveur de musique a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlSubsonicStreamUnavailable =>
+      'Ce titre n’est pas disponible sur votre serveur pour le moment. Il a peut-être été déplacé ou supprimé.';
+
+  @override
+  String get ctrlSubsonicUnsupported =>
+      'Votre serveur de musique a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
+  String ctrlSubsonicUnsupportedStatus(int status) {
+    return 'Votre serveur de musique a renvoyé une réponse que Linthra ne peut pas utiliser (HTTP $status). Il utilise peut-être une version non prise en charge.';
+  }
+
+  @override
+  String get ctrlSubsonicPlaylistTooLarge =>
+      'Cette playlist contient trop de titres pour être envoyée à votre serveur en une seule requête : le serveur, ou un proxy placé devant, l’a refusée comme trop volumineuse (HTTP 413). Augmentez la limite de taille des requêtes du proxy.';
+
+  @override
+  String ctrlSubsonicPlaylistTooLong(int status) {
+    return 'Cette playlist contient trop de titres pour être envoyée à votre serveur en une seule requête : le serveur, ou un proxy placé devant, l’a refusée comme trop longue (HTTP $status). Augmentez la limite de longueur d’URL du proxy, ou utilisez une version du serveur qui prend en charge les envois de formulaires OpenSubsonic.';
+  }
+
+  @override
+  String get ctrlSubsonicSyncConnectFirst =>
+      'Connectez-vous à votre serveur Subsonic/Navidrome dans les Paramètres avant de synchroniser.';
+
+  @override
+  String get ctrlSubsonicSyncSaveFailed =>
+      'Un problème est survenu lors de l’enregistrement de votre bibliothèque. Réessayez.';
+
+  @override
+  String ctrlSubsonicSavedKept(String message, int saved) {
+    String _temp0 = intl.Intl.pluralLogic(
+      saved,
+      locale: localeName,
+      other: '$saved titres ont été enregistrés',
+      one: '1 titre a été enregistré',
+    );
+    return '$message $_temp0.';
+  }
+
+  @override
+  String ctrlSubsonicSavedRetry(String message, int saved) {
+    String _temp0 = intl.Intl.pluralLogic(
+      saved,
+      locale: localeName,
+      other: '$saved titres ont été enregistrés',
+      one: '1 titre a été enregistré',
+    );
+    return '$message $_temp0 ; Linthra réessaiera à votre retour dans l’app.';
+  }
+
+  @override
+  String get ctrlSubsonicSyncing => 'Synchronisation de votre bibliothèque…';
+
+  @override
+  String get ctrlSubsonicSyncEmpty =>
+      'Votre bibliothèque semble vide. Rien à synchroniser pour l’instant.';
+
+  @override
+  String get ctrlSubsonicSyncedLibrary => 'Bibliothèque synchronisée.';
+
+  @override
+  String ctrlSubsonicSynced(String parts) {
+    return 'Synchronisé : $parts.';
+  }
+
+  @override
+  String ctrlSubsonicUnreadAlbums(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count albums n’ont pas pu être lus, donc rien n’a été supprimé cette fois. Synchronisez à nouveau pour les réessayer.',
+      one:
+          '1 album n’a pas pu être lu, donc rien n’a été supprimé cette fois. Synchronisez à nouveau pour le réessayer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ctrlSubsonicIncomplete =>
+      'Linthra n’a pas pu confirmer qu’elle avait lu toute votre bibliothèque, donc rien n’a été supprimé cette fois.';
+
+  @override
+  String ctrlSubsonicSomeFailed(String failures) {
+    return 'Certains éléments n’ont pas pu être synchronisés ($failures).';
+  }
+
+  @override
+  String get ctrlSubsonicPlaylistsPart =>
+      'les playlists n’ont pas pu être chargées';
+
+  @override
+  String get ctrlSubsonicFavoritesPart =>
+      'les favoris n’ont pas pu être synchronisés';
+
+  @override
+  String get ctrlSubsonicSyncUnreachable =>
+      'Impossible de joindre votre serveur de musique. Vérifiez votre connexion et que le serveur est en ligne.';
+
+  @override
+  String get ctrlSubsonicSyncRejected =>
+      'Votre session a été refusée. Déconnectez-vous puis reconnectez-vous pour la renouveler.';
+
+  @override
+  String get ctrlSubsonicSyncNotSubsonic =>
+      'Ce serveur n’a pas répondu comme Subsonic. Vérifiez l’adresse du serveur dans les Paramètres.';
+
+  @override
+  String ctrlPlexRestoreFailed(String remedy) {
+    return 'Impossible de restaurer votre connexion Plex enregistrée depuis cet appareil. $remedy Si vous utilisez Plex, reconnectez-vous ci-dessous.';
+  }
+
+  @override
+  String get ctrlPlexTested =>
+      'Votre serveur Plex Media Server a été trouvé et il a accepté le jeton.';
+
+  @override
+  String ctrlPlexTestedVersion(String version) {
+    return 'Votre serveur Plex Media Server ($version) a été trouvé et il a accepté le jeton.';
+  }
+
+  @override
+  String get ctrlPlexContacting => 'Connexion à plex.tv…';
+
+  @override
+  String get ctrlPlexApprove =>
+      'Autorisez Linthra sur la page de connexion Plex qui vient de s’ouvrir, puis revenez ici.';
+
+  @override
+  String get ctrlPlexFindingUsers =>
+      'Connecté. Recherche de vos utilisateurs Plex…';
+
+  @override
+  String get ctrlPlexFindingServers =>
+      'Recherche de vos serveurs Plex Media Server…';
+
+  @override
+  String ctrlPlexSwitching(String who) {
+    return 'Passage à $who…';
+  }
+
+  @override
+  String get ctrlPlexYourUser => 'votre utilisateur Plex';
+
+  @override
+  String get ctrlPlexUserFallback => 'Utilisateur Plex';
+
+  @override
+  String get ctrlPlexPinRejected =>
+      'Ce code PIN n’a pas été accepté. Vérifiez-le et réessayez.';
+
+  @override
+  String ctrlPlexConnectingTo(String server) {
+    return 'Connexion à $server…';
+  }
+
+  @override
+  String get ctrlPlexYourServer => 'votre serveur Plex';
+
+  @override
+  String ctrlPlexSessionSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre session Plex sur cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlPlexSelectionSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre sélection de bibliothèques. $remedy';
+  }
+
+  @override
+  String ctrlPlexRemoveFailed(String remedy) {
+    return 'Impossible de supprimer votre session Plex de cet appareil. $remedy';
+  }
+
+  @override
+  String get ctrlPlexDisconnectedAll =>
+      'Déconnecté. Votre session Plex et les titres Plex synchronisés ont été supprimés de cet appareil.';
+
+  @override
+  String get ctrlPlexDisconnected =>
+      'Déconnecté. Votre session Plex a été supprimée de cet appareil.';
+
+  @override
+  String ctrlPlexConnected(String where) {
+    return 'Connecté à $where.';
+  }
+
+  @override
+  String ctrlPlexConnectedVersion(String where, String version) {
+    return 'Connecté à $where (Plex Media Server $version).';
+  }
+
+  @override
+  String get ctrlPlexNotReachable =>
+      'Impossible de joindre votre serveur Plex. Vérifiez l’adresse et que vous êtes en ligne. Si votre serveur est derrière un proxy inverse ou un tunnel, vérifiez qu’il fonctionne.';
+
+  @override
+  String get ctrlPlexUnauthorized =>
+      'Le serveur n’a pas accepté votre jeton Plex. Vérifiez que le jeton est correct et toujours valide.';
+
+  @override
+  String get ctrlPlexNotPlex =>
+      'Cette adresse a répondu, mais ce n’est pas un Plex Media Server. Vérifiez l’URL : elle doit pointer vers la racine du serveur (Plex écoute normalement sur le port 32400).';
+
+  @override
+  String ctrlPlexServerError(int status) {
+    return 'Votre serveur Plex a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlPlexNotFound =>
+      'Cet élément n’est pas disponible sur votre serveur Plex pour le moment. Il a peut-être été déplacé ou supprimé.';
+
+  @override
+  String get ctrlPlexUnsupported =>
+      'Votre serveur Plex a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
+  String ctrlPlexUnsupportedStatus(int status) {
+    return 'Votre serveur Plex a renvoyé une réponse que Linthra ne peut pas utiliser (HTTP $status). Il utilise peut-être une version non prise en charge.';
+  }
+
+  @override
+  String ctrlPlexUnexpected(int status) {
+    return 'Réponse inattendue de votre serveur Plex (HTTP $status).';
+  }
+
+  @override
+  String get ctrlPlexTvUnreachable =>
+      'Impossible de joindre plex.tv pour vous connecter. Vérifiez que vous êtes en ligne, puis réessayez.';
+
+  @override
+  String ctrlPlexTvError(int status) {
+    return 'plex.tv a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlPlexTvUnexpected =>
+      'plex.tv a renvoyé une réponse que Linthra ne peut pas utiliser. Réessayez dans un instant.';
+
+  @override
+  String ctrlPlexTvUnexpectedStatus(int status) {
+    return 'plex.tv a renvoyé une réponse que Linthra ne peut pas utiliser (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlPlexSignInExpired =>
+      'Votre connexion Plex a expiré avant d’aboutir. Choisissez « Se connecter avec Plex » pour réessayer.';
+
+  @override
+  String get ctrlPlexSignInRejected =>
+      'plex.tv n’a pas accepté la demande de connexion. Essayez de vous reconnecter.';
+
+  @override
+  String get ctrlPlexServerUnreachable =>
+      'Impossible de joindre votre serveur Plex à aucune de ses adresses. Vérifiez qu’il est en ligne et joignable depuis cet appareil, puis réessayez.';
+
+  @override
+  String get ctrlPlexBrowserUnavailable =>
+      'Impossible d’ouvrir la page de connexion Plex dans un navigateur sur cet appareil. Réessayez, ou utilisez la configuration manuelle ci-dessous.';
+
+  @override
+  String get ctrlPlexTokenMissing => 'Saisissez votre jeton Plex.';
+
+  @override
+  String get ctrlPlexSyncConnectFirst =>
+      'Connectez-vous à votre serveur Plex dans les Paramètres avant de synchroniser.';
+
+  @override
+  String get ctrlPlexSyncSaveFailed =>
+      'Un problème est survenu lors de l’enregistrement de votre bibliothèque Plex. Réessayez.';
+
+  @override
+  String get ctrlPlexSyncNoLibraries =>
+      'Aucune bibliothèque musicale n’est sélectionnée. Choisissez-en au moins une ci-dessus pour synchroniser sa musique.';
+
+  @override
+  String get ctrlPlexSyncNoTracks =>
+      'Vos bibliothèques sélectionnées ne contiennent encore aucun titre. Rien à synchroniser.';
+
+  @override
+  String ctrlPlexSyncUpToDate(String tracks) {
+    return 'Votre bibliothèque Plex est déjà à jour ($tracks).';
+  }
+
+  @override
+  String ctrlPlexSynced(String tracks) {
+    return 'Synchronisé depuis vos bibliothèques Plex : $tracks.';
+  }
+
+  @override
+  String get ctrlPlexSyncUnreachable =>
+      'Impossible de joindre votre serveur Plex. Vérifiez votre connexion et que le serveur est en ligne.';
+
+  @override
+  String get ctrlPlexSyncRejected =>
+      'Votre session Plex a été refusée par le serveur. Déconnectez-vous puis reconnectez-vous avec un nouveau jeton.';
+
+  @override
+  String get ctrlPlexSyncNotPlex =>
+      'Ce serveur n’a pas répondu comme un Plex Media Server. Vérifiez l’adresse du serveur dans les Paramètres.';
+
+  @override
+  String get ctrlPlexSyncServerError =>
+      'Votre serveur Plex a signalé une erreur. Réessayez dans un instant.';
+
+  @override
+  String get ctrlPlexSyncSectionMissing =>
+      'Une bibliothèque sélectionnée est introuvable sur votre serveur Plex. Actualisez vos bibliothèques musicales dans les Paramètres, puis synchronisez à nouveau.';
+
+  @override
+  String get ctrlPlexScanning => 'Analyse de vos bibliothèques Plex…';
+
+  @override
+  String get ctrlPlexSaving => 'Enregistrement de vos bibliothèques Plex…';
+
+  @override
+  String ctrlAbsRestoreFailed(String remedy) {
+    return 'Impossible de restaurer votre connexion Audiobookshelf enregistrée depuis cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlAbsSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre connexion Audiobookshelf sur cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlAbsRenewSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre connexion Audiobookshelf renouvelée sur cet appareil : vous devrez peut-être vous reconnecter après un redémarrage de Linthra. $remedy';
+  }
+
+  @override
+  String ctrlAbsRemoveFailed(String remedy) {
+    return 'Impossible de supprimer votre connexion Audiobookshelf de cet appareil. $remedy';
+  }
+
+  @override
+  String get ctrlAbsSignedOut =>
+      'Déconnecté. Vos réglages Audiobookshelf ont été effacés.';
+
+  @override
+  String get ctrlAbsSignedIn => 'Connecté à Audiobookshelf.';
+
+  @override
+  String ctrlAbsSignedInAs(String who) {
+    return 'Connecté en tant que $who.';
+  }
+
+  @override
+  String get ctrlAbsReached =>
+      'Serveur Audiobookshelf joint. Connectez-vous pour continuer.';
+
+  @override
+  String ctrlAbsReachedVersion(String version) {
+    return 'Audiobookshelf $version joint. Connectez-vous pour continuer.';
+  }
+
+  @override
+  String get ctrlAbsNotReachable =>
+      'Impossible de joindre le serveur. Vérifiez l’adresse et que vous êtes en ligne.';
+
+  @override
+  String get ctrlAbsUnauthorized =>
+      'Le serveur n’a pas accepté votre nom d’utilisateur ou votre mot de passe.';
+
+  @override
+  String get ctrlAbsUsernameMissing =>
+      'Saisissez votre nom d’utilisateur Audiobookshelf.';
+
+  @override
+  String get ctrlAbsSessionExpired =>
+      'Votre connexion Audiobookshelf n’est plus valide. Déconnectez-vous dans les Paramètres, puis reconnectez-vous pour continuer à parcourir.';
+
+  @override
+  String get ctrlAbsNotAbs =>
+      'Cette adresse a répondu, mais ce n’est pas un serveur Audiobookshelf. Vérifiez l’URL.';
+
+  @override
+  String ctrlAbsServerError(int status) {
+    return 'Le serveur Audiobookshelf a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlAbsUnsupported =>
+      'Votre serveur Audiobookshelf a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
   String get autoSkipIntroDetails =>
       'Avant de passer au suivant, Linthra affiche la raison et fait un décompte de quelques secondes, pour que vous puissiez rester sur le titre. Réessayer, une autre source et Passer restent disponibles quand la lecture s’arrête. Vous pouvez changer ce réglage à tout moment dans Paramètres, section Lecture.';
 
@@ -1291,6 +3973,90 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get queueUpNext => 'À suivre';
+
+  @override
+  String get mediaSongs => 'Titres';
+
+  @override
+  String get mediaAlbums => 'Albums';
+
+  @override
+  String get mediaArtists => 'Artistes';
+
+  @override
+  String get mediaPlaylists => 'Playlists';
+
+  @override
+  String get mediaFavorites => 'Favoris';
+
+  @override
+  String get mediaOffline => 'Hors ligne';
+
+  @override
+  String get mediaQueue => 'File d’attente';
+
+  @override
+  String get mediaSyncFirst => 'Synchronisez d’abord votre bibliothèque';
+
+  @override
+  String get mediaNoAlbums => 'Aucun album pour l’instant';
+
+  @override
+  String get mediaNoArtists => 'Aucun artiste pour l’instant';
+
+  @override
+  String get mediaNoPlaylists => 'Aucune playlist pour l’instant';
+
+  @override
+  String get mediaNoFavorites => 'Aucun favori pour l’instant';
+
+  @override
+  String get mediaNoOffline => 'Aucun titre hors ligne pour l’instant';
+
+  @override
+  String mediaTrackCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres',
+      one: '1 titre',
+      zero: '0 titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSongCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres',
+      one: '1 titre',
+      zero: '0 titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaAlbumCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count albums',
+      one: '1 album',
+      zero: '0 album',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mediaShuffleAction => 'Aléatoire';
+
+  @override
+  String get mediaFavoriteAction => 'Favori';
+
+  @override
+  String get mediaPlaybackChannel => 'Lecture Linthra';
 
   @override
   String get queueRecentlyPlayed => 'Écoutés récemment';

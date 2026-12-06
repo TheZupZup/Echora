@@ -30,7 +30,10 @@ abstract final class PlexServerUrl {
     try {
       parsed = ServerUrlNormalizer.parse(input);
     } on ServerUrlParseFailure catch (failure) {
-      throw PlexException.invalidUrl(_messageFor(failure.kind));
+      throw PlexException.invalidUrl(
+        _messageFor(failure.kind),
+        failure.kind,
+      );
     }
     return parsed.toBase();
   }

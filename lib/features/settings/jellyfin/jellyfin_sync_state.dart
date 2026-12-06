@@ -53,10 +53,13 @@ class JellyfinSyncState {
     this.failureReason,
   });
 
-  const JellyfinSyncState.syncing()
-      : this(
+  /// A sync in progress. [message] is the status line; the controller passes
+  /// it in the app language, and the default is the English text.
+  const JellyfinSyncState.syncing({
+    String message = 'Syncing your Jellyfin library…',
+  }) : this(
           status: JellyfinSyncStatus.syncing,
-          message: 'Syncing your Jellyfin library…',
+          message: message,
         );
 
   const JellyfinSyncState.success({

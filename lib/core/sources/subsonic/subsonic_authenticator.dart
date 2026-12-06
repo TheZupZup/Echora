@@ -112,20 +112,14 @@ class SubsonicAuthenticator {
   String _requireUsername(String username) {
     final String trimmed = username.trim();
     if (trimmed.isEmpty) {
-      throw const SubsonicException(
-        'Enter your username.',
-        kind: SubsonicErrorKind.unauthorized,
-      );
+      throw const SubsonicException.inputMissing(SubsonicFault.usernameMissing);
     }
     return trimmed;
   }
 
   void _requirePassword(String password) {
     if (password.isEmpty) {
-      throw const SubsonicException(
-        'Enter your password.',
-        kind: SubsonicErrorKind.unauthorized,
-      );
+      throw const SubsonicException.inputMissing(SubsonicFault.passwordMissing);
     }
   }
 }

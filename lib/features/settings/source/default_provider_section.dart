@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/sources/music_provider.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../library/source_preference_controller.dart';
 
 /// One choice in the "Default source" card.
@@ -31,8 +32,8 @@ class DefaultProviderSettingsSection extends ConsumerWidget {
     final List<_SourceOption> options = <_SourceOption>[
       (
         id: null,
-        title: 'Automatic',
-        subtitle: 'Use the server you most recently signed into.',
+        title: context.l10n.providerAutomatic,
+        subtitle: context.l10n.providerAutomaticHint,
       ),
       (
         id: MusicProviders.jellyfin.sourceId,
@@ -52,7 +53,7 @@ class DefaultProviderSettingsSection extends ConsumerWidget {
       (
         id: MusicProviders.local.sourceId,
         title: MusicProviders.local.displayName,
-        subtitle: 'Prefer a copy on this device when one exists.',
+        subtitle: context.l10n.providerPreferLocal,
       ),
     ];
 
@@ -78,14 +79,13 @@ class DefaultProviderSettingsSection extends ConsumerWidget {
                 Icon(Icons.library_music_outlined,
                     color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Default source', style: theme.textTheme.titleMedium),
+                Text(context.l10n.providerDefaultSource,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'When the same song is available from more than one place, play it '
-              'from this source. If that source does not have the song, Linthra '
-              'uses another available copy.',
+              context.l10n.providerDefaultSourceHint,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.xs),

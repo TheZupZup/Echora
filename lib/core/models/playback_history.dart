@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'persisted_playback_session.dart' show isLogicalTrackUri;
+import '../native/api/playback_policy.dart';
 import 'track.dart';
 
 /// Why a track left the player.
@@ -124,17 +124,24 @@ class PlaybackHistory {
     required PlaybackHistoryOutcome outcome,
     required DateTime at,
   }) {
-    if (!isLogicalTrackUri(track.uri)) return this;
+    // Which old entries stay is decided in the Rust core
+    // (native/linthra_core/src/recent_history.rs), by uri and not by
+    // `Track`'s `==`, which keys on the bare id: two providers' copies of one
+    // song can share an id, and they are different rows in a history that
+    // exists to be replayed.
+    final HistoryKeeps kept = historyRecordKeeps(
+      existing: <String>[
+        for (final PlaybackHistoryEntry e in entries) e.track.uri
+      ],
+      uri: track.uri,
+      limit: limit,
+    );
+    if (!kept.recorded) return this;
 
     final List<PlaybackHistoryEntry> next = <PlaybackHistoryEntry>[
       PlaybackHistoryEntry(track: track, outcome: outcome, playedAt: at),
-      // Compared by uri, not by `Track`'s `==` (which keys on the bare id): two
-      // providers' copies of one song can share an id, and they are different
-      // rows in a history that exists to be replayed.
-      for (final PlaybackHistoryEntry entry in entries)
-        if (entry.track.uri != track.uri) entry,
+      for (final int i in kept.keep) entries[i],
     ];
-    if (next.length > limit) next.removeRange(limit, next.length);
     return PlaybackHistory(entries: next, limit: limit);
   }
 

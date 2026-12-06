@@ -29,7 +29,10 @@ abstract final class AudiobookshelfServerUrl {
     try {
       parsed = ServerUrlNormalizer.parse(input);
     } on ServerUrlParseFailure catch (failure) {
-      throw AudiobookshelfException.invalidUrl(_messageFor(failure.kind));
+      throw AudiobookshelfException.invalidUrl(
+        _messageFor(failure.kind),
+        failure.kind,
+      );
     }
     return parsed.toBase();
   }

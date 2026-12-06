@@ -34,7 +34,10 @@ abstract final class SubsonicServerUrl {
     try {
       parsed = ServerUrlNormalizer.parse(input);
     } on ServerUrlParseFailure catch (failure) {
-      throw SubsonicException.invalidUrl(_messageFor(failure.kind));
+      throw SubsonicException.invalidUrl(
+        _messageFor(failure.kind),
+        failure.kind,
+      );
     }
     return parsed.toBase(pathOverride: _stripRestSuffix(parsed.path));
   }

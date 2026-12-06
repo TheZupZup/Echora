@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/sources/music_provider.dart';
 import '../../../core/sources/plex/plex_exception.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import 'plex_settings_controller.dart';
 import 'plex_settings_state.dart';
 import 'plex_sync_controller.dart';
@@ -169,15 +171,16 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
               children: [
                 Icon(Icons.dns_outlined, color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text(state.isConnected ? state.displayName : 'Plex',
+                Text(
+                    state.isConnected
+                        ? state.displayName
+                        : context.l10n.providerPlexName,
                     style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Stream from your own Plex Media Server. Connect with your '
-              'Plex account, pick your server, and choose which music '
-              'libraries to play.',
+              context.l10n.providerPlexIntro,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -197,7 +200,7 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
                 FilledButton.icon(
                   onPressed: state.isBusy ? null : _connectWithPlex,
                   icon: const Icon(Icons.link_outlined),
-                  label: const Text('Reconnect with Plex'),
+                  label: Text(context.l10n.providerPlexReconnect),
                 ),
               ],
             ] else if (state.statusMessage != null &&
@@ -242,7 +245,8 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
       case PlexConnectionPhase.loadingUsers:
         return [
           _FlowBusyView(
-            message: state.statusMessage ?? 'Finding your Plex users…',
+            message:
+                state.statusMessage ?? context.l10n.providerPlexFindingUsers,
             onCancel: _cancelLink,
           ),
         ];
@@ -257,7 +261,8 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
       case PlexConnectionPhase.loadingServers:
         return [
           _FlowBusyView(
-            message: state.statusMessage ?? 'Finding your Plex Media Servers…',
+            message:
+                state.statusMessage ?? context.l10n.providerPlexFindingServers,
             onCancel: _cancelLink,
           ),
         ];
@@ -274,7 +279,7 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
         // in-button spinner for a form connect instead).
         return [
           _FlowBusyView(
-            message: state.statusMessage ?? 'Connecting to your Plex server…',
+            message: state.statusMessage ?? context.l10n.providerPlexConnecting,
             onCancel: null,
           ),
         ];
@@ -295,13 +300,11 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
       FilledButton.icon(
         onPressed: busy ? null : _connectWithPlex,
         icon: const Icon(Icons.link_outlined),
-        label: const Text('Connect with Plex'),
+        label: Text(context.l10n.providerPlexConnect),
       ),
       const SizedBox(height: AppSpacing.xs),
       Text(
-        'Sign in with your Plex account in the browser — no token needed. '
-        'Linthra never sees your password and stores only the access '
-        'token Plex grants, encrypted on this device.',
+        context.l10n.providerPlexBrowserHint,
         style: theme.textTheme.bodySmall?.copyWith(
           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
         ),
@@ -317,15 +320,13 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
                 : Icons.expand_more_outlined,
             size: 18,
           ),
-          label: const Text('Manual setup (advanced)'),
+          label: Text(context.l10n.providerPlexManual),
         ),
       ),
       if (_showManualSetup) ...[
         const SizedBox(height: AppSpacing.xs),
         Text(
-          'Already have an X-Plex-Token? Paste the server address and the '
-          'token — it is stored encrypted on this device and never shown '
-          'again.',
+          context.l10n.providerPlexManualHint,
           style: theme.textTheme.bodySmall?.copyWith(
             color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
           ),
@@ -347,10 +348,10 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
           keyboardType: TextInputType.url,
           autocorrect: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Server URL',
+          decoration: InputDecoration(
+            labelText: context.l10n.providerServerUrl,
             hintText: 'http://192.168.1.10:32400',
-            prefixIcon: Icon(Icons.dns_outlined),
+            prefixIcon: const Icon(Icons.dns_outlined),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -365,7 +366,7 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
           textInputAction: TextInputAction.done,
           onSubmitted: (_canSubmit && !busy) ? (_) => _connect() : null,
           decoration: InputDecoration(
-            labelText: 'Plex token',
+            labelText: context.l10n.providerPlexToken,
             prefixIcon: const Icon(Icons.key_outlined),
             suffixIcon: IconButton(
               icon: Icon(
@@ -373,7 +374,9 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined,
               ),
-              tooltip: _obscureToken ? 'Show token' : 'Hide token',
+              tooltip: _obscureToken
+                  ? context.l10n.providerShowToken
+                  : context.l10n.providerHideToken,
               onPressed: () => setState(() => _obscureToken = !_obscureToken),
             ),
           ),
@@ -385,7 +388,7 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
               child: OutlinedButton(
                 onPressed: (_canSubmit && !busy) ? _test : null,
                 child: _ButtonLabel(
-                  label: 'Test connection',
+                  label: context.l10n.providerTestConnection,
                   busy: state.phase == PlexConnectionPhase.testing,
                 ),
               ),
@@ -395,7 +398,7 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
               child: FilledButton(
                 onPressed: (_canSubmit && !busy) ? _connect : null,
                 child: _ButtonLabel(
-                  label: 'Connect',
+                  label: context.l10n.providerConnect,
                   busy: state.phase == PlexConnectionPhase.connecting,
                 ),
               ),
@@ -417,13 +420,21 @@ class _CapabilityChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final MusicProviderCapabilities caps = MusicProviders.plex.capabilities;
     final List<({IconData icon, String label})> supported = [
-      if (caps.canStream) (icon: Icons.play_circle_outline, label: 'Streaming'),
+      if (caps.canStream)
+        (
+          icon: Icons.play_circle_outline,
+          label: context.l10n.providerCapStreaming
+        ),
       if (caps.canCache)
-        (icon: Icons.download_for_offline_outlined, label: 'Offline'),
-      if (caps.canCast) (icon: Icons.cast, label: 'Cast'),
+        (
+          icon: Icons.download_for_offline_outlined,
+          label: context.l10n.providerCapOffline
+        ),
+      if (caps.canCast) (icon: Icons.cast, label: context.l10n.providerCapCast),
       if (caps.canFavoriteTracks)
-        (icon: Icons.favorite_border, label: 'Favorites'),
-      if (caps.canLyrics) (icon: Icons.lyrics_outlined, label: 'Lyrics'),
+        (icon: Icons.favorite_border, label: context.l10n.providerCapFavorites),
+      if (caps.canLyrics)
+        (icon: Icons.lyrics_outlined, label: context.l10n.providerCapLyrics),
     ];
     return Wrap(
       spacing: AppSpacing.sm,
@@ -470,16 +481,14 @@ class _LinkingView extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
-              child: Text('Waiting for your Plex sign-in…',
+              child: Text(context.l10n.providerPlexWaiting,
                   style: theme.textTheme.titleSmall),
             ),
           ],
         ),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          statusMessage ??
-              'Approve Linthra on the Plex sign-in page in your browser, '
-                  'then come back here.',
+          statusMessage ?? context.l10n.providerPlexApprove,
           style: theme.textTheme.bodySmall?.copyWith(color: muted),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -488,13 +497,13 @@ class _LinkingView extends StatelessWidget {
           child: TextButton.icon(
             onPressed: onReopen,
             icon: const Icon(Icons.open_in_new_outlined, size: 18),
-            label: const Text('Open the sign-in page again'),
+            label: Text(context.l10n.providerPlexOpenAgain),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
         OutlinedButton(
           onPressed: onCancel,
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
       ],
     );
@@ -531,7 +540,7 @@ class _FlowBusyView extends StatelessWidget {
           const SizedBox(height: AppSpacing.md),
           OutlinedButton(
             onPressed: onCancel,
-            child: const Text('Cancel'),
+            child: Text(context.l10n.commonCancel),
           ),
         ],
       ],
@@ -595,7 +604,8 @@ class _UserPickerViewState extends State<_UserPickerView> {
     if (pinUuid != null) {
       final PlexUserChoice user = widget.users.firstWhere(
         (PlexUserChoice u) => u.uuid == pinUuid,
-        orElse: () => PlexUserChoice(uuid: pinUuid, title: 'Plex user'),
+        orElse: () =>
+            PlexUserChoice(uuid: pinUuid, title: context.l10n.providerPlexUser),
       );
       return _PinEntry(
         title: user.title,
@@ -608,11 +618,11 @@ class _UserPickerViewState extends State<_UserPickerView> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Choose your Plex user', style: theme.textTheme.titleSmall),
+        Text(context.l10n.providerPlexChooseUser,
+            style: theme.textTheme.titleSmall),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          'Pick the profile to use on this device — only its library is '
-          'synced, so onboarding stays fast.',
+          context.l10n.providerPlexChooseUserHint,
           style: theme.textTheme.bodySmall?.copyWith(color: muted),
         ),
         const SizedBox(height: AppSpacing.xs),
@@ -635,7 +645,7 @@ class _UserPickerViewState extends State<_UserPickerView> {
         const SizedBox(height: AppSpacing.sm),
         OutlinedButton(
           onPressed: widget.onCancel,
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
       ],
     );
@@ -643,8 +653,11 @@ class _UserPickerViewState extends State<_UserPickerView> {
 
   String _subtitleFor(PlexUserChoice user) {
     final List<String> parts = <String>[
-      if (user.admin) 'Account owner' else 'Managed profile',
-      if (user.protected) 'PIN protected',
+      if (user.admin)
+        context.l10n.providerPlexOwner
+      else
+        context.l10n.providerPlexManaged,
+      if (user.protected) context.l10n.providerPlexPinProtected,
     ];
     return parts.join(' · ');
   }
@@ -672,10 +685,11 @@ class _PinEntry extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Enter the PIN for $title', style: theme.textTheme.titleSmall),
+        Text(context.l10n.providerPlexPinTitle(title),
+            style: theme.textTheme.titleSmall),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          'This Plex profile is protected — enter its PIN to switch into it.',
+          context.l10n.providerPlexPinHint,
           style: theme.textTheme.bodySmall?.copyWith(color: muted),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -690,9 +704,9 @@ class _PinEntry extends StatelessWidget {
           enableSuggestions: false,
           textInputAction: TextInputAction.done,
           onSubmitted: onSubmit == null ? null : (_) => onSubmit!(),
-          decoration: const InputDecoration(
-            labelText: 'Profile PIN',
-            prefixIcon: Icon(Icons.lock_outline),
+          decoration: InputDecoration(
+            labelText: context.l10n.providerPlexPin,
+            prefixIcon: const Icon(Icons.lock_outline),
           ),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -701,14 +715,14 @@ class _PinEntry extends StatelessWidget {
             Expanded(
               child: OutlinedButton(
                 onPressed: onBack,
-                child: const Text('Back'),
+                child: Text(context.l10n.providerBack),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: FilledButton(
                 onPressed: onSubmit,
-                child: const Text('Continue'),
+                child: Text(context.l10n.providerContinue),
               ),
             ),
           ],
@@ -740,18 +754,17 @@ class _ServerPickerView extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('No Plex Media Server found', style: theme.textTheme.titleSmall),
+          Text(context.l10n.providerPlexNoServer,
+              style: theme.textTheme.titleSmall),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            "You're signed in, but this Plex account has no Plex Media "
-            'Server linked to it yet. Set up your server (or ask its owner '
-            'to share it with you), then connect again.',
+            context.l10n.providerPlexNoServerHint,
             style: theme.textTheme.bodySmall?.copyWith(color: muted),
           ),
           const SizedBox(height: AppSpacing.md),
           OutlinedButton(
             onPressed: onCancel,
-            child: const Text('Back'),
+            child: Text(context.l10n.providerBack),
           ),
         ],
       );
@@ -759,11 +772,11 @@ class _ServerPickerView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Choose your Plex server', style: theme.textTheme.titleSmall),
+        Text(context.l10n.providerPlexChooseServer,
+            style: theme.textTheme.titleSmall),
         const SizedBox(height: AppSpacing.xs),
         Text(
-          'Your account can reach more than one server — pick the one with '
-          'your music.',
+          context.l10n.providerPlexChooseServerHint,
           style: theme.textTheme.bodySmall?.copyWith(color: muted),
         ),
         const SizedBox(height: AppSpacing.xs),
@@ -773,7 +786,7 @@ class _ServerPickerView extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.dns_outlined),
             title: Text(server.name),
-            subtitle: Text(_subtitleFor(server)),
+            subtitle: Text(_subtitleFor(context.l10n, server)),
             trailing: const Icon(Icons.chevron_right_outlined),
             onTap: onSelect == null
                 ? null
@@ -782,19 +795,19 @@ class _ServerPickerView extends StatelessWidget {
         const SizedBox(height: AppSpacing.sm),
         OutlinedButton(
           onPressed: onCancel,
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
       ],
     );
   }
 
-  String _subtitleFor(PlexServerChoice server) {
+  String _subtitleFor(AppLocalizations l10n, PlexServerChoice server) {
     final List<String> parts = <String>[
       if (server.productVersion != null && server.productVersion!.isNotEmpty)
-        'Plex Media Server ${server.productVersion}'
+        l10n.providerPlexServerVersion(server.productVersion!)
       else
-        'Plex Media Server',
-      if (!server.owned) 'Shared with you',
+        l10n.providerPlexServerName,
+      if (!server.owned) l10n.providerPlexShared,
     ];
     return parts.join(' · ');
   }
@@ -847,7 +860,8 @@ class _ConnectedView extends StatelessWidget {
                   if (state.serverVersion != null &&
                       state.serverVersion!.isNotEmpty)
                     Text(
-                      'Plex Media Server ${state.serverVersion}',
+                      context.l10n
+                          .providerPlexServerVersion(state.serverVersion ?? ''),
                       style: theme.textTheme.bodySmall?.copyWith(color: muted),
                     ),
                 ],
@@ -859,17 +873,18 @@ class _ConnectedView extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              child: Text('Music libraries', style: theme.textTheme.titleSmall),
+              child: Text(context.l10n.providerPlexLibraries,
+                  style: theme.textTheme.titleSmall),
             ),
             IconButton(
               onPressed: onRefreshSections,
-              tooltip: 'Refresh libraries',
+              tooltip: context.l10n.providerRefreshLibraries,
               icon: const Icon(Icons.refresh_outlined),
             ),
           ],
         ),
         Text(
-          'Choose which Plex music libraries Linthra plays from.',
+          context.l10n.providerPlexLibrariesHint,
           style: theme.textTheme.bodySmall?.copyWith(color: muted),
         ),
         const SizedBox(height: AppSpacing.xs),
@@ -885,7 +900,7 @@ class _ConnectedView extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Text(
-                  'Loading music libraries…',
+                  context.l10n.providerPlexLoadingLibraries,
                   style: theme.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ],
@@ -896,15 +911,14 @@ class _ConnectedView extends StatelessWidget {
           // specific reason, e.g. "couldn't reach", is in the error line
           // below) — offer a retry instead of a misleading "no libraries".
           _PickerNotice(
-            message: "Your music libraries haven't loaded yet.",
-            actionLabel: 'Try again',
+            message: context.l10n.providerPlexLibrariesNotLoaded,
+            actionLabel: context.l10n.providerTryAgain,
             onAction: onRefreshSections,
           )
         else if (state.sections.isEmpty)
           _PickerNotice(
-            message: 'No music libraries found on this server. Create a '
-                'music library in Plex, then refresh.',
-            actionLabel: 'Refresh',
+            message: context.l10n.providerPlexNoLibraries,
+            actionLabel: context.l10n.providerRefresh,
             onAction: onRefreshSections,
           )
         else ...[
@@ -924,8 +938,7 @@ class _ConnectedView extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.xs),
               child: Text(
-                'No libraries selected yet — select at least one to play '
-                'its music.',
+                context.l10n.providerPlexNoneSelected,
                 style: theme.textTheme.bodySmall?.copyWith(color: muted),
               ),
             ),
@@ -941,10 +954,10 @@ class _ConnectedView extends StatelessWidget {
               : const Icon(Icons.sync_outlined),
           label: Text(
             syncState.isScanning
-                ? 'Scanning…'
+                ? context.l10n.providerScanning
                 : syncState.isWriting
-                    ? 'Saving…'
-                    : 'Sync Plex library',
+                    ? context.l10n.providerSaving
+                    : context.l10n.providerSyncPlex,
           ),
         ),
         if (syncState.message != null && !syncState.isSyncing) ...[
@@ -955,7 +968,7 @@ class _ConnectedView extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onDisconnect,
           icon: const Icon(Icons.logout_outlined),
-          label: const Text('Disconnect Plex'),
+          label: Text(context.l10n.providerPlexDisconnect),
         ),
       ],
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/l10n_context.dart';
 import '../audiobookshelf/audiobookshelf_provider_card.dart';
 import '../local_network/local_network_access_card.dart';
 import '../source/provider_summary_cards.dart';
@@ -18,30 +19,30 @@ class ConnectionsSettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SettingsDetailScaffold(
-      title: 'Connections',
+    return SettingsDetailScaffold(
+      title: context.l10n.settingsConnectionsTitle,
       children: <Widget>[
         // Empty unless Android 17's local network access is missing for a
         // server the user set up on their own network.
-        LocalNetworkAccessCard(),
-        _SectionHeading('Music'),
-        JellyfinProviderCard(),
-        SizedBox(height: AppSpacing.md),
-        SubsonicProviderCard(),
-        SizedBox(height: AppSpacing.md),
+        const LocalNetworkAccessCard(),
+        _SectionHeading(context.l10n.settingsSectionMusic),
+        const JellyfinProviderCard(),
+        const SizedBox(height: AppSpacing.md),
+        const SubsonicProviderCard(),
+        const SizedBox(height: AppSpacing.md),
         // Plex supports streaming, lyrics, and offline caching; advanced
         // features (cast, favorites, playlists) are not offered until they ship.
-        PlexProviderCard(),
-        SizedBox(height: AppSpacing.md),
+        const PlexProviderCard(),
+        const SizedBox(height: AppSpacing.md),
         // Local music is a connection here, deliberately kept away from the
         // offline-downloads page so it is not confused with offline downloads.
-        LocalMusicProviderCard(),
-        SizedBox(height: AppSpacing.lg),
+        const LocalMusicProviderCard(),
+        const SizedBox(height: AppSpacing.lg),
         // Audiobooks are their own thing, not a music source: Audiobookshelf
         // has its own session and never syncs into the music catalog, so it
         // gets its own heading instead of sitting in the list above.
-        _SectionHeading('Audiobooks'),
-        AudiobookshelfProviderCard(),
+        _SectionHeading(context.l10n.settingsSectionAudiobooks),
+        const AudiobookshelfProviderCard(),
       ],
     );
   }

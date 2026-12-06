@@ -7,6 +7,7 @@ import '../../../app/dimens.dart';
 import '../../../core/models/cache_size.dart';
 import '../../../core/services/offline_cache_manager.dart';
 import '../../../data/repositories/download_repository_provider.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../downloads/bulk_download_controller.dart';
 import '../../downloads/download_providers.dart';
 
@@ -44,18 +45,13 @@ class CacheSettingsSection extends ConsumerWidget {
                 Icon(Icons.sd_storage_outlined,
                     color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Offline downloads & cache',
+                Text(context.l10n.settingsCacheTitle,
                     style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Offline downloads are songs you download to play offline. Cache '
-              'is storage Linthra manages automatically to make playback faster '
-              'and available offline. Both share this space and stay under your '
-              'limit; when it fills, cached then least-recently-played tracks go '
-              'first — your offline downloads and the track playing now are '
-              'kept. (Local music lives on the device and is not stored here.)',
+              context.l10n.settingsCacheIntro,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -93,7 +89,7 @@ class CacheSettingsSection extends ConsumerWidget {
                   child: OutlinedButton.icon(
                     onPressed: () => _changeLimit(context, ref, maxBytes),
                     icon: const Icon(Icons.tune_outlined),
-                    label: const Text('Change limit'),
+                    label: Text(context.l10n.settingsCacheChangeLimit),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
@@ -106,7 +102,7 @@ class CacheSettingsSection extends ConsumerWidget {
                             ? null
                             : () => _clearCache(context, ref),
                     icon: const Icon(Icons.delete_sweep_outlined),
-                    label: const Text('Free up storage'),
+                    label: Text(context.l10n.settingsCacheFreeUp),
                   ),
                 ),
               ],
@@ -216,7 +212,7 @@ class _CacheLimitDialogState extends State<_CacheLimitDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Maximum cache size'),
+      title: Text(context.l10n.settingsCacheMax),
       content: SingleChildScrollView(
         child: RadioGroup<Object>(
           groupValue: _selectedChoice,
@@ -245,8 +241,8 @@ class _CacheLimitDialogState extends State<_CacheLimitDialog> {
                     keyboardType:
                         const TextInputType.numberWithOptions(decimal: true),
                     onChanged: (_) => setState(() {}),
-                    decoration: const InputDecoration(
-                      labelText: 'Size',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.settingsCacheSize,
                       suffixText: 'GB',
                     ),
                   ),
@@ -280,26 +276,25 @@ class _ClearCacheDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Free up storage'),
+      title: Text(context.l10n.settingsCacheFreeUp),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.cleaning_services_outlined),
-            title: const Text('Clear cache'),
-            subtitle: const Text(
-              'Free cached tracks and downloads, except songs set to '
-              '"Keep offline".',
+            title: Text(context.l10n.settingsCacheClear),
+            subtitle: Text(
+              context.l10n.settingsCacheClearHint,
             ),
             onTap: () => Navigator.of(context).pop(_ClearChoice.unpinned),
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.delete_forever_outlined),
-            title: const Text('Clear offline downloads'),
-            subtitle: const Text(
-              'Remove every downloaded and cached track.',
+            title: Text(context.l10n.settingsCacheClearAll),
+            subtitle: Text(
+              context.l10n.settingsCacheClearAllHint,
             ),
             onTap: () => Navigator.of(context).pop(_ClearChoice.all),
           ),

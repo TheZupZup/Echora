@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/native/api/store_documents.dart';
+import '../../core/native/linthra_bridge.dart';
 import '../../core/repositories/favorites_store.dart';
 import '../../core/repositories/local_store_write_exception.dart';
 import '../../core/sources/jellyfin/jellyfin_track_mapper.dart';
@@ -47,6 +49,7 @@ class SharedPreferencesFavoritesStore implements FavoritesStore {
   Future<FavoritesData> load() async {
     final prefs = await SharedPreferences.getInstance();
     final String? raw = prefs.getString(_key);
+    await LinthraBridgeLoader.ensureReady();
     if (raw != null && raw.isNotEmpty) {
       return _decode(raw) ?? FavoritesData.empty;
     }
@@ -95,54 +98,23 @@ class SharedPreferencesFavoritesStore implements FavoritesStore {
           ? id
           : '${JellyfinTrackMapper.uriScheme}$id';
 
+  /// The favourites in [raw], read in the Rust core
+  /// (native/linthra_core/src/store_documents.rs), or null when it isn't
+  /// readable: a corrupt record reads as no favourites rather than crashing.
   static FavoritesData? _decode(String raw) {
-    Object? decoded;
-    try {
-      decoded = jsonDecode(raw);
-    } on FormatException {
-      // A corrupt record reads as "no favourites" rather than crashing.
-      return null;
-    }
-    if (decoded is! Map<String, dynamic>) return null;
-    // Without owners there is no telling whose queued writes these are.
-    final bool ownersKept = decoded.containsKey('owners');
+    final StoredFavorites stored = readFavoritesDocument(text: raw);
+    if (!stored.readable) return null;
     return FavoritesData(
-      localIds: _ids(decoded['local']),
-      remoteIds: _ids(decoded['remote']),
-      pendingWrites:
-          ownersKept ? _pending(decoded['pending']) : <String, bool>{},
-      owners: _owners(decoded['owners']),
+      localIds: stored.local.toSet(),
+      remoteIds: stored.remote.toSet(),
+      pendingWrites: <String, bool>{
+        for (int i = 0; i < stored.pendingIds.length; i++)
+          stored.pendingIds[i]: stored.pendingValues[i],
+      },
+      owners: <String, String>{
+        for (int i = 0; i < stored.ownerIds.length; i++)
+          stored.ownerIds[i]: stored.ownerAccounts[i],
+      },
     );
-  }
-
-  static Map<String, String> _owners(Object? value) {
-    if (value is! Map) return <String, String>{};
-    return <String, String>{
-      for (final MapEntry<Object?, Object?> entry in value.entries)
-        if (entry.key is String &&
-            (entry.key as String).isNotEmpty &&
-            entry.value is String &&
-            (entry.value as String).isNotEmpty)
-          entry.key as String: entry.value as String,
-    };
-  }
-
-  static Map<String, bool> _pending(Object? value) {
-    if (value is! Map) return <String, bool>{};
-    return <String, bool>{
-      for (final MapEntry<Object?, Object?> entry in value.entries)
-        if (entry.key is String &&
-            (entry.key as String).isNotEmpty &&
-            entry.value is bool)
-          entry.key as String: entry.value as bool,
-    };
-  }
-
-  static Set<String> _ids(Object? value) {
-    if (value is! List) return <String>{};
-    return <String>{
-      for (final Object? id in value)
-        if (id is String && id.isNotEmpty) id,
-    };
   }
 }

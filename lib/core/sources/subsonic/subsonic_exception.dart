@@ -1,3 +1,5 @@
+import '../server_url_normalizer.dart';
+
 /// The category of a [SubsonicException].
 ///
 /// Lets the UI react to the *kind* of failure (re-prompt for credentials on
@@ -44,6 +46,25 @@ enum SubsonicErrorKind {
   unexpected,
 }
 
+/// A failure that its [SubsonicErrorKind] alone doesn't tell apart from others
+/// of the same kind, so the UI can word it in the app language.
+enum SubsonicFault {
+  /// Legacy sign-in on an address that isn't https.
+  legacyNeedsHttps,
+
+  /// A redirect answered a request carrying the legacy password.
+  passwordRedirectRefused,
+
+  /// A playlist write too big for the server or a proxy (HTTP 413, 414, 431).
+  playlistTooLong,
+
+  /// Sign-in attempted with an empty username.
+  usernameMissing,
+
+  /// Sign-in attempted with an empty password.
+  passwordMissing,
+}
+
 /// The single typed error the Subsonic layer throws.
 ///
 /// Mirrors [JellyfinException]: callers get a friendly, user-facing [message]
@@ -59,13 +80,25 @@ class SubsonicException implements Exception {
     this.message, {
     this.kind = SubsonicErrorKind.unexpected,
     this.statusCode,
-  });
+    this.fault,
+  }) : urlProblem = null;
 
   /// The typed address-format failure. The caller supplies a specific reason
   /// since only it knows what was wrong with the input.
-  const SubsonicException.invalidUrl(this.message)
+  const SubsonicException.invalidUrl(this.message, [this.urlProblem])
       : kind = SubsonicErrorKind.invalidUrl,
-        statusCode = null;
+        statusCode = null,
+        fault = null;
+
+  /// Sign-in without a username or without a password. Caught before any
+  /// request is made.
+  const SubsonicException.inputMissing(this.fault)
+      : message = fault == SubsonicFault.usernameMissing
+            ? 'Enter your username.'
+            : 'Enter your password.',
+        kind = SubsonicErrorKind.unauthorized,
+        statusCode = null,
+        urlProblem = null;
 
   factory SubsonicException.notReachable() => const SubsonicException(
         "Couldn't reach the server. Check the address and that you're online. "
@@ -87,6 +120,7 @@ class SubsonicException implements Exception {
         'Legacy sign-in sends your password with every request, so it only '
         'works with an https:// address.',
         kind: SubsonicErrorKind.cleartextBlocked,
+        fault: SubsonicFault.legacyNeedsHttps,
       );
 
   /// A redirect answered a request carrying the legacy password. It was not
@@ -97,6 +131,7 @@ class SubsonicException implements Exception {
         'sends your password to the exact address you entered, so sign in with '
         'the address your server redirects to.',
         kind: SubsonicErrorKind.insecureConnection,
+        fault: SubsonicFault.passwordRedirectRefused,
       );
 
   factory SubsonicException.insecureConnection() => const SubsonicException(
@@ -159,6 +194,7 @@ class SubsonicException implements Exception {
                 'OpenSubsonic form posts.',
         kind: SubsonicErrorKind.unsupportedResponse,
         statusCode: statusCode,
+        fault: SubsonicFault.playlistTooLong,
       );
 
   /// A user-facing explanation safe to show in the UI.
@@ -169,6 +205,13 @@ class SubsonicException implements Exception {
 
   /// The HTTP status code, when the failure came from a transport response.
   final int? statusCode;
+
+  /// What was wrong with the typed address, for [SubsonicErrorKind.invalidUrl].
+  /// The UI words it in the app language; [message] stays the English text.
+  final ServerUrlErrorKind? urlProblem;
+
+  /// Which failure this is, when [kind] alone doesn't say.
+  final SubsonicFault? fault;
 
   @override
   String toString() => message;
