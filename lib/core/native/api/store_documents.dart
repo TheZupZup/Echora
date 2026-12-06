@@ -7,6 +7,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
+// These functions are ignored because they are not marked as `pub`: `unreadable_favorites`
+
 /// The entries the play history document holds. A panic reads as no history.
 List<StoredPlayStats> readPlayHistoryDocument({required String text}) =>
     LinthraBridge.instance.api
@@ -23,6 +25,16 @@ List<StoredAddedAt> readLibraryAddedDocument({required String text}) =>
 List<StoredTrackMove>? readPendingMovesDocument({required String text}) =>
     LinthraBridge.instance.api
         .crateApiStoreDocumentsReadPendingMovesDocument(text: text);
+
+/// What the favourites document says. A panic reads as an unreadable one.
+StoredFavorites readFavoritesDocument({required String text}) =>
+    LinthraBridge.instance.api
+        .crateApiStoreDocumentsReadFavoritesDocument(text: text);
+
+/// The playlists a document holds. A panic reads as none.
+List<StoredPlaylist> readPlaylistsDocument({required String text}) =>
+    LinthraBridge.instance.api
+        .crateApiStoreDocumentsReadPlaylistsDocument(text: text);
 
 /// A track id and when it was added.
 class StoredAddedAt {
@@ -44,6 +56,51 @@ class StoredAddedAt {
           runtimeType == other.runtimeType &&
           id == other.id &&
           addedMs == other.addedMs;
+}
+
+/// A saved favourites document.
+class StoredFavorites {
+  /// False when the document isn't readable (a JSON object): no favourites.
+  final bool readable;
+  final List<String> local;
+  final List<String> remote;
+  final List<String> pendingIds;
+  final List<bool> pendingValues;
+  final List<String> ownerIds;
+  final List<String> ownerAccounts;
+
+  const StoredFavorites({
+    required this.readable,
+    required this.local,
+    required this.remote,
+    required this.pendingIds,
+    required this.pendingValues,
+    required this.ownerIds,
+    required this.ownerAccounts,
+  });
+
+  @override
+  int get hashCode =>
+      readable.hashCode ^
+      local.hashCode ^
+      remote.hashCode ^
+      pendingIds.hashCode ^
+      pendingValues.hashCode ^
+      ownerIds.hashCode ^
+      ownerAccounts.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StoredFavorites &&
+          runtimeType == other.runtimeType &&
+          readable == other.readable &&
+          local == other.local &&
+          remote == other.remote &&
+          pendingIds == other.pendingIds &&
+          pendingValues == other.pendingValues &&
+          ownerIds == other.ownerIds &&
+          ownerAccounts == other.ownerAccounts;
 }
 
 /// A track's saved play count.
@@ -69,6 +126,75 @@ class StoredPlayStats {
           key == other.key &&
           count == other.count &&
           lastPlayedMs == other.lastPlayedMs;
+}
+
+/// A saved playlist. `source`, `sync_state` and the dates are as written:
+/// Dart maps the first two and parses the dates.
+class StoredPlaylist {
+  final String id;
+  final String name;
+  final String? description;
+  final String? source;
+  final String? remoteId;
+  final List<String> trackIds;
+  final String? createdAt;
+  final String? updatedAt;
+  final String? syncState;
+  final String? lastSyncError;
+  final String? owner;
+  final List<String> originKeys;
+  final List<String> originValues;
+
+  const StoredPlaylist({
+    required this.id,
+    required this.name,
+    this.description,
+    this.source,
+    this.remoteId,
+    required this.trackIds,
+    this.createdAt,
+    this.updatedAt,
+    this.syncState,
+    this.lastSyncError,
+    this.owner,
+    required this.originKeys,
+    required this.originValues,
+  });
+
+  @override
+  int get hashCode =>
+      id.hashCode ^
+      name.hashCode ^
+      description.hashCode ^
+      source.hashCode ^
+      remoteId.hashCode ^
+      trackIds.hashCode ^
+      createdAt.hashCode ^
+      updatedAt.hashCode ^
+      syncState.hashCode ^
+      lastSyncError.hashCode ^
+      owner.hashCode ^
+      originKeys.hashCode ^
+      originValues.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StoredPlaylist &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          name == other.name &&
+          description == other.description &&
+          source == other.source &&
+          remoteId == other.remoteId &&
+          trackIds == other.trackIds &&
+          createdAt == other.createdAt &&
+          updatedAt == other.updatedAt &&
+          syncState == other.syncState &&
+          lastSyncError == other.lastSyncError &&
+          owner == other.owner &&
+          originKeys == other.originKeys &&
+          originValues == other.originValues;
 }
 
 class StoredTrackMove {

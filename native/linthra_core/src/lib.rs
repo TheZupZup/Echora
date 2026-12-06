@@ -84,6 +84,8 @@ pub mod sponsor;
 mod sponsor_cases_test;
 pub mod store_documents;
 #[cfg(test)]
+mod store_documents_cases2_test;
+#[cfg(test)]
 mod store_documents_cases_test;
 #[cfg(test)]
 mod stream_probe_cases_test;

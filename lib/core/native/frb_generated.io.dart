@@ -692,6 +692,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<StoredPlayStats> dco_decode_list_stored_play_stats(dynamic raw);
 
   @protected
+  List<StoredPlaylist> dco_decode_list_stored_playlist(dynamic raw);
+
+  @protected
   List<StoredTrackMove> dco_decode_list_stored_track_move(dynamic raw);
 
   @protected
@@ -1065,7 +1068,13 @@ abstract class LinthraBridgeApiImplPlatform
   StoredAddedAt dco_decode_stored_added_at(dynamic raw);
 
   @protected
+  StoredFavorites dco_decode_stored_favorites(dynamic raw);
+
+  @protected
   StoredPlayStats dco_decode_stored_play_stats(dynamic raw);
+
+  @protected
+  StoredPlaylist dco_decode_stored_playlist(dynamic raw);
 
   @protected
   StoredTrackMove dco_decode_stored_track_move(dynamic raw);
@@ -1796,6 +1805,10 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<StoredPlaylist> sse_decode_list_stored_playlist(
+      SseDeserializer deserializer);
+
+  @protected
   List<StoredTrackMove> sse_decode_list_stored_track_move(
       SseDeserializer deserializer);
 
@@ -2218,7 +2231,13 @@ abstract class LinthraBridgeApiImplPlatform
   StoredAddedAt sse_decode_stored_added_at(SseDeserializer deserializer);
 
   @protected
+  StoredFavorites sse_decode_stored_favorites(SseDeserializer deserializer);
+
+  @protected
   StoredPlayStats sse_decode_stored_play_stats(SseDeserializer deserializer);
+
+  @protected
+  StoredPlaylist sse_decode_stored_playlist(SseDeserializer deserializer);
 
   @protected
   StoredTrackMove sse_decode_stored_track_move(SseDeserializer deserializer);
@@ -2991,6 +3010,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<StoredPlayStats> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_stored_playlist(
+      List<StoredPlaylist> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_stored_track_move(
       List<StoredTrackMove> self, SseSerializer serializer);
 
@@ -3436,8 +3459,16 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_stored_added_at(StoredAddedAt self, SseSerializer serializer);
 
   @protected
+  void sse_encode_stored_favorites(
+      StoredFavorites self, SseSerializer serializer);
+
+  @protected
   void sse_encode_stored_play_stats(
       StoredPlayStats self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_stored_playlist(
+      StoredPlaylist self, SseSerializer serializer);
 
   @protected
   void sse_encode_stored_track_move(

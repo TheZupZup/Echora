@@ -77,3 +77,93 @@ pub fn read_pending_moves_document(text: String) -> Option<Vec<StoredTrackMove>>
         || None,
     )
 }
+
+/// A saved favourites document.
+pub struct StoredFavorites {
+    /// False when the document isn't readable (a JSON object): no favourites.
+    pub readable: bool,
+    pub local: Vec<String>,
+    pub remote: Vec<String>,
+    pub pending_ids: Vec<String>,
+    pub pending_values: Vec<bool>,
+    pub owner_ids: Vec<String>,
+    pub owner_accounts: Vec<String>,
+}
+
+fn unreadable_favorites() -> StoredFavorites {
+    StoredFavorites {
+        readable: false,
+        local: Vec::new(),
+        remote: Vec::new(),
+        pending_ids: Vec::new(),
+        pending_values: Vec::new(),
+        owner_ids: Vec::new(),
+        owner_accounts: Vec::new(),
+    }
+}
+
+/// What the favourites document says. A panic reads as an unreadable one.
+#[frb(sync)]
+pub fn read_favorites_document(text: String) -> StoredFavorites {
+    crate::ffi::fail_safe(
+        || match docs::favorites(&text) {
+            None => unreadable_favorites(),
+            Some(f) => StoredFavorites {
+                readable: true,
+                local: f.local,
+                remote: f.remote,
+                pending_ids: f.pending.iter().map(|(k, _)| k.clone()).collect(),
+                pending_values: f.pending.iter().map(|(_, v)| *v).collect(),
+                owner_ids: f.owners.iter().map(|(k, _)| k.clone()).collect(),
+                owner_accounts: f.owners.into_iter().map(|(_, v)| v).collect(),
+            },
+        },
+        unreadable_favorites,
+    )
+}
+
+/// A saved playlist. `source`, `sync_state` and the dates are as written:
+/// Dart maps the first two and parses the dates.
+pub struct StoredPlaylist {
+    pub id: String,
+    pub name: String,
+    pub description: Option<String>,
+    pub source: Option<String>,
+    pub remote_id: Option<String>,
+    pub track_ids: Vec<String>,
+    pub created_at: Option<String>,
+    pub updated_at: Option<String>,
+    pub sync_state: Option<String>,
+    pub last_sync_error: Option<String>,
+    pub owner: Option<String>,
+    pub origin_keys: Vec<String>,
+    pub origin_values: Vec<String>,
+}
+
+/// The playlists a document holds. A panic reads as none.
+#[frb(sync)]
+pub fn read_playlists_document(text: String) -> Vec<StoredPlaylist> {
+    crate::ffi::fail_safe(
+        || {
+            docs::playlists(&text)
+                .into_iter()
+                .map(|p| StoredPlaylist {
+                    id: p.id,
+                    name: p.name,
+                    description: p.description,
+                    source: p.source,
+                    remote_id: p.remote_id,
+                    track_ids: p.track_ids,
+                    created_at: p.created_at,
+                    updated_at: p.updated_at,
+                    sync_state: p.sync_state,
+                    last_sync_error: p.last_sync_error,
+                    owner: p.owner,
+                    origin_keys: p.origins.iter().map(|(k, _)| k.clone()).collect(),
+                    origin_values: p.origins.into_iter().map(|(_, v)| v).collect(),
+                })
+                .collect()
+        },
+        Vec::new,
+    )
+}
