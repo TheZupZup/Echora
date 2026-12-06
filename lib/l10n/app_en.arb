@@ -2477,5 +2477,90 @@
       }
     }
   },
-  "autoSkipStay": "Stay on this track"
+  "autoSkipStay": "Stay on this track",
+  "localMusicDeviceAlreadyAdded": "All music on this device is already in your library. Use Change to pick folders instead.",
+  "localMusicFolderAlreadyAdded": "That folder is already part of your library.",
+  "localMusicFolderRemoved": "Folder removed. Your files were not deleted.",
+  "localMusicDevicePermissionDenied": "Device music access was not granted. You can keep using a selected folder instead.",
+  "localMusicForgotten": "Local music forgotten. Your files were not deleted.",
+  "localMusicLibraryUpdateFailed": "Couldn't update your library, so nothing was changed. Try again.",
+  "localMusicScanDevicePermission": "Could not scan the device music library. Check device music access in Android settings, or choose a folder instead.",
+  "localMusicScanDeviceFailed": "Couldn't read Android's shared music library. Try again, or choose a folder instead.",
+  "localMusicScanAllFoldersFailed": "Couldn't read any of your music folders. Check that the drives are connected, or select them again.",
+  "localMusicScanFolderFailed": "Couldn't scan that folder. Try selecting it again.",
+  "localMusicSourceDevice": "this device",
+  "localMusicSourceThisFolder": "this folder",
+  "localMusicSourceFolders": "{count, plural, =1{1 folder} other{{count} folders}}",
+  "@localMusicSourceFolders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localMusicTracksCount": "{count, plural, =1{1 track} other{{count} tracks}}",
+  "@localMusicTracksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localMusicAdded": "Added {tracks} from {source}.",
+  "@localMusicAdded": {
+    "placeholders": {
+      "tracks": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "localMusicAddedPartial": "Added {tracks} from {source}. {note}",
+  "@localMusicAddedPartial": {
+    "placeholders": {
+      "tracks": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "localMusicUnavailableNote": "{count, plural, =1{1 folder could not be read, so their music was kept as it was.} other{{count} folders could not be read, so their music was kept as it was.}}",
+  "@localMusicUnavailableNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localMusicNoneInMediaStore": "No music was found in Android MediaStore.",
+  "localMusicNonePartial": "No music found in the folders Linthra could read. {note}",
+  "@localMusicNonePartial": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "localMusicNoneMaybeBlocked": "No music found. Linthra may not have access to that folder — try selecting it again.",
+  "localMusicNoneInFolders": "No playable audio found in those folders.",
+  "localMusicNoneInFolder": "No playable audio found in that folder.",
+  "localMusicStillDevicePermission": "Linthra still isn't allowed to read this device's music library. Re-enable music access in Android settings, or use a folder instead.",
+  "localMusicStillDeviceFailed": "Linthra still couldn't read this device's music library. Try again, or use a folder instead.",
+  "localMusicStillMissing": "That folder still isn't there. Reconnect the drive, or select the folder again if the music moved.",
+  "localMusicStillPermission": "Linthra still isn't allowed to read that folder. Check its permissions, or select the folder again.",
+  "localMusicStillUnavailable": "That storage still is not responding. Reconnect it and try again.",
+  "localMusicStillUnknown": "Linthra still couldn't read that folder. Try selecting it again.",
+  "localMusicStillEmpty": "That folder is still empty. Mount the drive or share it's on, or tell Linthra it is empty on purpose.",
+  "localMusicReplaceMissing": "Linthra can't find that folder, so your library was left as it was. Reconnect the drive, or pick another folder.",
+  "localMusicReplacePermission": "Linthra isn't allowed to read that folder, so your library was left as it was. Check its permissions, or pick another folder.",
+  "localMusicReplaceUnavailable": "That folder's storage isn't responding, so your library was left as it was. Reconnect it, or pick another folder.",
+  "localMusicReplaceUnknown": "Linthra couldn't read that folder, so your library was left as it was. Try again, or pick another folder.",
+  "localMusicReplaceEmpty": "That folder is empty, so your library was left as it was. Mount the drive or share it is on, or pick another folder."
 }
