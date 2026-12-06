@@ -68,4 +68,23 @@ void main() {
       reason: 'Android SAF and Dart local-audio formats must stay in sync',
     );
   });
+
+  test('the Rust core decides Android documents from the same formats', () {
+    final String source =
+        File('native/linthra_core/src/scan/documents.rs').readAsStringSync();
+    final RegExpMatch? declaration = RegExp(
+      r'pub const AUDIO_EXTENSIONS: \[&str; \d+\] = \[([^\]]*)\];',
+    ).firstMatch(source);
+    expect(declaration, isNotNull);
+    final List<String> rustExtensions = RegExp(r'"([^"]+)"')
+        .allMatches(declaration!.group(1)!)
+        .map((RegExpMatch match) => match.group(1)!)
+        .toList(growable: false);
+    expect(rustExtensions.toSet(), hasLength(rustExtensions.length));
+    expect(
+      rustExtensions,
+      unorderedEquals(AudioFileTypes.supportedExtensions),
+      reason: 'Rust and Dart local-audio formats must stay in sync',
+    );
+  });
 }
