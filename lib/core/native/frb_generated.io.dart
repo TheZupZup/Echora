@@ -26,6 +26,7 @@ import 'api/playlists.dart';
 import 'api/plex.dart';
 import 'api/scan.dart';
 import 'api/session.dart';
+import 'api/sponsor.dart';
 import 'api/subsonic.dart';
 import 'frb_generated.dart';
 
@@ -1012,6 +1013,21 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SheetCut dco_decode_sheet_cut(dynamic raw);
+
+  @protected
+  SponsorDeviceReply dco_decode_sponsor_device_reply(dynamic raw);
+
+  @protected
+  SponsorPollKind dco_decode_sponsor_poll_kind(dynamic raw);
+
+  @protected
+  SponsorPollReply dco_decode_sponsor_poll_reply(dynamic raw);
+
+  @protected
+  SponsorRequests dco_decode_sponsor_requests(dynamic raw);
+
+  @protected
+  SponsorVerifyReply dco_decode_sponsor_verify_reply(dynamic raw);
 
   @protected
   SubsonicAlbum dco_decode_subsonic_album(dynamic raw);
@@ -2104,6 +2120,23 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SheetCut sse_decode_sheet_cut(SseDeserializer deserializer);
+
+  @protected
+  SponsorDeviceReply sse_decode_sponsor_device_reply(
+      SseDeserializer deserializer);
+
+  @protected
+  SponsorPollKind sse_decode_sponsor_poll_kind(SseDeserializer deserializer);
+
+  @protected
+  SponsorPollReply sse_decode_sponsor_poll_reply(SseDeserializer deserializer);
+
+  @protected
+  SponsorRequests sse_decode_sponsor_requests(SseDeserializer deserializer);
+
+  @protected
+  SponsorVerifyReply sse_decode_sponsor_verify_reply(
+      SseDeserializer deserializer);
 
   @protected
   SubsonicAlbum sse_decode_subsonic_album(SseDeserializer deserializer);
@@ -3256,6 +3289,26 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_sheet_cut(SheetCut self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sponsor_device_reply(
+      SponsorDeviceReply self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sponsor_poll_kind(
+      SponsorPollKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sponsor_poll_reply(
+      SponsorPollReply self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sponsor_requests(
+      SponsorRequests self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sponsor_verify_reply(
+      SponsorVerifyReply self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_album(SubsonicAlbum self, SseSerializer serializer);

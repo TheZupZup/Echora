@@ -44,7 +44,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1073883026;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1332712157;
 
 // Section: executor
 
@@ -6621,6 +6621,109 @@ fn wire__crate__api__session__read_session_track_impl(
         },
     )
 }
+fn wire__crate__api__sponsor__read_sponsor_device_code_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_sponsor_device_code",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_status = <i64>::sse_decode(&mut deserializer);
+            let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::sponsor::read_sponsor_device_code(api_status, api_body),
+                )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__sponsor__read_sponsor_poll_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_sponsor_poll",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_status = <i64>::sse_decode(&mut deserializer);
+            let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::sponsor::read_sponsor_poll(
+                    api_status, api_body,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__sponsor__read_sponsor_verification_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_sponsor_verification",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_status = <i64>::sse_decode(&mut deserializer);
+            let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
+            let api_sponsorable_login = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::sponsor::read_sponsor_verification(
+                        api_status,
+                        api_body,
+                        api_sponsorable_login,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__subsonic__read_subsonic_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -6861,6 +6964,35 @@ fn wire__crate__api__session__session_uri_is_logical_impl(
             transform_result_sse::<_, ()>((move || {
                 let output_ok =
                     Result::<_, ()>::Ok(crate::api::session::session_uri_is_logical(api_uri))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__sponsor__sponsor_requests_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "sponsor_requests",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::sponsor::sponsor_requests())?;
                 Ok(output_ok)
             })())
         },
@@ -10528,6 +10660,88 @@ impl SseDecode for crate::api::scan::SheetCut {
     }
 }
 
+impl SseDecode for crate::api::sponsor::SponsorDeviceReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_error = <Option<String>>::sse_decode(deserializer);
+        let mut var_deviceCode = <String>::sse_decode(deserializer);
+        let mut var_userCode = <String>::sse_decode(deserializer);
+        let mut var_verificationUri = <String>::sse_decode(deserializer);
+        let mut var_expiresIn = <i64>::sse_decode(deserializer);
+        let mut var_interval = <i64>::sse_decode(deserializer);
+        return crate::api::sponsor::SponsorDeviceReply {
+            error: var_error,
+            device_code: var_deviceCode,
+            user_code: var_userCode,
+            verification_uri: var_verificationUri,
+            expires_in: var_expiresIn,
+            interval: var_interval,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sponsor::SponsorPollKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sponsor::SponsorPollKind::Token,
+            1 => crate::api::sponsor::SponsorPollKind::Pending,
+            2 => crate::api::sponsor::SponsorPollKind::SlowDown,
+            3 => crate::api::sponsor::SponsorPollKind::Failed,
+            _ => unreachable!("Invalid variant for SponsorPollKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::sponsor::SponsorPollReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::api::sponsor::SponsorPollKind>::sse_decode(deserializer);
+        let mut var_text = <String>::sse_decode(deserializer);
+        return crate::api::sponsor::SponsorPollReply {
+            kind: var_kind,
+            text: var_text,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sponsor::SponsorRequests {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_deviceCodeUrl = <String>::sse_decode(deserializer);
+        let mut var_accessTokenUrl = <String>::sse_decode(deserializer);
+        let mut var_graphqlUrl = <String>::sse_decode(deserializer);
+        let mut var_scope = <String>::sse_decode(deserializer);
+        let mut var_deviceGrant = <String>::sse_decode(deserializer);
+        let mut var_verifyQuery = <String>::sse_decode(deserializer);
+        let mut var_notConfigured = <String>::sse_decode(deserializer);
+        return crate::api::sponsor::SponsorRequests {
+            device_code_url: var_deviceCodeUrl,
+            access_token_url: var_accessTokenUrl,
+            graphql_url: var_graphqlUrl,
+            scope: var_scope,
+            device_grant: var_deviceGrant,
+            verify_query: var_verifyQuery,
+            not_configured: var_notConfigured,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sponsor::SponsorVerifyReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_error = <Option<String>>::sse_decode(deserializer);
+        let mut var_login = <String>::sse_decode(deserializer);
+        let mut var_hasActiveMonthlySponsorship = <bool>::sse_decode(deserializer);
+        return crate::api::sponsor::SponsorVerifyReply {
+            error: var_error,
+            login: var_login,
+            has_active_monthly_sponsorship: var_hasActiveMonthlySponsorship,
+        };
+    }
+}
+
 impl SseDecode for crate::api::subsonic::SubsonicAlbum {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -11014,16 +11228,16 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        161 => wire__crate__api__offline_files__remove_abandoned_offline_files_impl(
+        164 => wire__crate__api__offline_files__remove_abandoned_offline_files_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        166 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
-        167 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
-        171 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
-        172 => {
+        170 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
+        171 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
+        175 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
+        176 => {
             wire__crate__api__caches__write_artwork_cover_impl(port, ptr, rust_vec_len, data_len)
         }
         _ => unreachable!(),
@@ -11312,19 +11526,27 @@ fn pde_ffi_dispatcher_sync_impl(
         156 => wire__crate__api__caches__read_remote_cache_index_impl(ptr, rust_vec_len, data_len),
         157 => wire__crate__api__session__read_session_impl(ptr, rust_vec_len, data_len),
         158 => wire__crate__api__session__read_session_track_impl(ptr, rust_vec_len, data_len),
-        159 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
-        160 => wire__crate__api__caches__remote_cache_key_source_impl(ptr, rust_vec_len, data_len),
-        162 => wire__crate__api__session__session_artwork_is_persistable_impl(
+        159 => {
+            wire__crate__api__sponsor__read_sponsor_device_code_impl(ptr, rust_vec_len, data_len)
+        }
+        160 => wire__crate__api__sponsor__read_sponsor_poll_impl(ptr, rust_vec_len, data_len),
+        161 => {
+            wire__crate__api__sponsor__read_sponsor_verification_impl(ptr, rust_vec_len, data_len)
+        }
+        162 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
+        163 => wire__crate__api__caches__remote_cache_key_source_impl(ptr, rust_vec_len, data_len),
+        165 => wire__crate__api__session__session_artwork_is_persistable_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        163 => wire__crate__api__session__session_candidates_impl(ptr, rust_vec_len, data_len),
-        164 => wire__crate__api__session__session_safe_owners_impl(ptr, rust_vec_len, data_len),
-        165 => wire__crate__api__session__session_uri_is_logical_impl(ptr, rust_vec_len, data_len),
-        168 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
-        169 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
-        170 => wire__crate__api__caches__trim_remote_cache_index_impl(ptr, rust_vec_len, data_len),
+        166 => wire__crate__api__session__session_candidates_impl(ptr, rust_vec_len, data_len),
+        167 => wire__crate__api__session__session_safe_owners_impl(ptr, rust_vec_len, data_len),
+        168 => wire__crate__api__session__session_uri_is_logical_impl(ptr, rust_vec_len, data_len),
+        169 => wire__crate__api__sponsor__sponsor_requests_impl(ptr, rust_vec_len, data_len),
+        172 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
+        173 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
+        174 => wire__crate__api__caches__trim_remote_cache_index_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -14029,6 +14251,125 @@ impl flutter_rust_bridge::IntoDart for crate::api::scan::SheetCut {
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for crate::api::scan::SheetCut {}
 impl flutter_rust_bridge::IntoIntoDart<crate::api::scan::SheetCut> for crate::api::scan::SheetCut {
     fn into_into_dart(self) -> crate::api::scan::SheetCut {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorDeviceReply {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.error.into_into_dart().into_dart(),
+            self.device_code.into_into_dart().into_dart(),
+            self.user_code.into_into_dart().into_dart(),
+            self.verification_uri.into_into_dart().into_dart(),
+            self.expires_in.into_into_dart().into_dart(),
+            self.interval.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::sponsor::SponsorDeviceReply
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sponsor::SponsorDeviceReply>
+    for crate::api::sponsor::SponsorDeviceReply
+{
+    fn into_into_dart(self) -> crate::api::sponsor::SponsorDeviceReply {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorPollKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Token => 0.into_dart(),
+            Self::Pending => 1.into_dart(),
+            Self::SlowDown => 2.into_dart(),
+            Self::Failed => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::sponsor::SponsorPollKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sponsor::SponsorPollKind>
+    for crate::api::sponsor::SponsorPollKind
+{
+    fn into_into_dart(self) -> crate::api::sponsor::SponsorPollKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorPollReply {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.text.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::sponsor::SponsorPollReply
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sponsor::SponsorPollReply>
+    for crate::api::sponsor::SponsorPollReply
+{
+    fn into_into_dart(self) -> crate::api::sponsor::SponsorPollReply {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorRequests {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.device_code_url.into_into_dart().into_dart(),
+            self.access_token_url.into_into_dart().into_dart(),
+            self.graphql_url.into_into_dart().into_dart(),
+            self.scope.into_into_dart().into_dart(),
+            self.device_grant.into_into_dart().into_dart(),
+            self.verify_query.into_into_dart().into_dart(),
+            self.not_configured.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::sponsor::SponsorRequests
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sponsor::SponsorRequests>
+    for crate::api::sponsor::SponsorRequests
+{
+    fn into_into_dart(self) -> crate::api::sponsor::SponsorRequests {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorVerifyReply {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.error.into_into_dart().into_dart(),
+            self.login.into_into_dart().into_dart(),
+            self.has_active_monthly_sponsorship
+                .into_into_dart()
+                .into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::sponsor::SponsorVerifyReply
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sponsor::SponsorVerifyReply>
+    for crate::api::sponsor::SponsorVerifyReply
+{
+    fn into_into_dart(self) -> crate::api::sponsor::SponsorVerifyReply {
         self
     }
 }
@@ -17101,6 +17442,66 @@ impl SseEncode for crate::api::scan::SheetCut {
         <Option<String>>::sse_encode(self.performer, serializer);
         <Option<String>>::sse_encode(self.album, serializer);
         <Option<String>>::sse_encode(self.album_performer, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sponsor::SponsorDeviceReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<String>>::sse_encode(self.error, serializer);
+        <String>::sse_encode(self.device_code, serializer);
+        <String>::sse_encode(self.user_code, serializer);
+        <String>::sse_encode(self.verification_uri, serializer);
+        <i64>::sse_encode(self.expires_in, serializer);
+        <i64>::sse_encode(self.interval, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sponsor::SponsorPollKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sponsor::SponsorPollKind::Token => 0,
+                crate::api::sponsor::SponsorPollKind::Pending => 1,
+                crate::api::sponsor::SponsorPollKind::SlowDown => 2,
+                crate::api::sponsor::SponsorPollKind::Failed => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::sponsor::SponsorPollReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sponsor::SponsorPollKind>::sse_encode(self.kind, serializer);
+        <String>::sse_encode(self.text, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sponsor::SponsorRequests {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.device_code_url, serializer);
+        <String>::sse_encode(self.access_token_url, serializer);
+        <String>::sse_encode(self.graphql_url, serializer);
+        <String>::sse_encode(self.scope, serializer);
+        <String>::sse_encode(self.device_grant, serializer);
+        <String>::sse_encode(self.verify_query, serializer);
+        <String>::sse_encode(self.not_configured, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sponsor::SponsorVerifyReply {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<String>>::sse_encode(self.error, serializer);
+        <String>::sse_encode(self.login, serializer);
+        <bool>::sse_encode(self.has_active_monthly_sponsorship, serializer);
     }
 }
 

@@ -14,6 +14,8 @@ import '../../../core/repositories/download_repository.dart';
 import '../../../core/repositories/download_store.dart';
 import '../../../data/repositories/download_repository_provider.dart';
 import '../../../data/repositories/favorites_repository_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/focus/focus_ring.dart';
 import '../../../shared/layout/desktop_presentation.dart';
 import '../../../shared/widgets/context_menu_region.dart';
@@ -265,6 +267,7 @@ class TrackTile extends ConsumerWidget {
     final Widget menu = ContextMenuRegion<_TrackAction>(
       enabled: !selectionActive,
       itemBuilder: (BuildContext context) => _trackMenuItems(
+        context.l10n,
         track: track,
         isFavorite: ref.read(isFavoriteProvider(track.uri)),
         isRemote: isRemote,
@@ -365,9 +368,9 @@ class _OverflowMenu extends ConsumerWidget {
     final bool isFavorite = ref.watch(isFavoriteProvider(track.uri));
     return PopupMenuButton<_TrackAction>(
       icon: const Icon(Icons.more_vert),
-      tooltip: 'More actions',
+      tooltip: context.l10n.libraryMoreActions,
       onSelected: (action) => _run(context, ref, action),
-      itemBuilder: (context) => _menuItems(ref, isFavorite),
+      itemBuilder: (context) => _menuItems(context, ref, isFavorite),
     );
   }
 
@@ -375,10 +378,12 @@ class _OverflowMenu extends ConsumerWidget {
   /// rest depend on the track's [DownloadStatus]. The favourite toggle, queue,
   /// add-to-playlist, and remove-from-Linthra actions are always available.
   List<PopupMenuEntry<_TrackAction>> _menuItems(
+    BuildContext context,
     WidgetRef ref,
     bool isFavorite,
   ) {
     return _trackMenuItems(
+      context.l10n,
       track: track,
       isFavorite: isFavorite,
       isRemote: isRemote,
@@ -420,7 +425,8 @@ bool _hasArtistPage(WidgetRef ref, Track track) =>
 /// Shared by the trailing 3-dot button and the row's right-click menu:
 /// one list, one dispatcher, so a right-click can never offer an action a tap
 /// cannot — or run it differently.
-List<PopupMenuEntry<_TrackAction>> _trackMenuItems({
+List<PopupMenuEntry<_TrackAction>> _trackMenuItems(
+  AppLocalizations l10n, {
   required Track track,
   required bool isFavorite,
   required bool isRemote,
@@ -432,27 +438,30 @@ List<PopupMenuEntry<_TrackAction>> _trackMenuItems({
     _item(
       _TrackAction.toggleFavorite,
       isFavorite ? Icons.favorite : Icons.favorite_border,
-      isFavorite ? 'Remove from favorites' : 'Add to favorites',
+      isFavorite ? l10n.playerRemoveFavorite : l10n.libraryAddToFavorites,
     ),
-    _item(_TrackAction.playNext, Icons.queue_music, 'Play next'),
-    _item(_TrackAction.addToQueue, Icons.add_to_queue, 'Add to queue'),
-    _item(_TrackAction.addToPlaylist, Icons.playlist_add, 'Add to playlist'),
+    _item(_TrackAction.playNext, Icons.queue_music, l10n.libraryPlayNext),
+    _item(_TrackAction.addToQueue, Icons.add_to_queue, l10n.libraryAddToQueue),
+    _item(_TrackAction.addToPlaylist, Icons.playlist_add,
+        l10n.playerAddToPlaylist),
   ];
   if (isRemote) {
     switch (status) {
       case DownloadStatus.notDownloaded:
         items.add(_item(_TrackAction.download, Icons.download_outlined,
-            'Download for offline'));
+            l10n.libraryDownloadOffline));
       case DownloadStatus.queued:
       case DownloadStatus.downloading:
-        items.add(_item(_TrackAction.cancel, Icons.close, 'Cancel download'));
+        items.add(_item(
+            _TrackAction.cancel, Icons.close, l10n.libraryCancelDownload));
       case DownloadStatus.downloaded:
         items.add(_item(_TrackAction.removeOffline, Icons.delete_outline,
-            'Remove offline copy'));
+            l10n.libraryRemoveOfflineCopy));
       case DownloadStatus.failed:
-        items.add(
-            _item(_TrackAction.retryDownload, Icons.refresh, 'Retry download'));
-        items.add(_item(_TrackAction.cancel, Icons.close, 'Cancel download'));
+        items.add(_item(_TrackAction.retryDownload, Icons.refresh,
+            l10n.libraryRetryDownload));
+        items.add(_item(
+            _TrackAction.cancel, Icons.close, l10n.libraryCancelDownload));
     }
   }
   // Navigation, last before the destructive action and separated from the
@@ -467,17 +476,17 @@ List<PopupMenuEntry<_TrackAction>> _trackMenuItems({
   if (hasAlbum || hasArtist) {
     items.add(const PopupMenuDivider());
     if (hasAlbum) {
-      items.add(
-          _item(_TrackAction.showAlbum, Icons.album_outlined, 'Show album'));
+      items.add(_item(
+          _TrackAction.showAlbum, Icons.album_outlined, l10n.libraryShowAlbum));
     }
     if (hasArtist) {
-      items.add(
-          _item(_TrackAction.showArtist, Icons.person_outline, 'Show artist'));
+      items.add(_item(_TrackAction.showArtist, Icons.person_outline,
+          l10n.libraryShowArtist));
     }
     items.add(const PopupMenuDivider());
   }
   items.add(_item(_TrackAction.removeFromLibrary, Icons.remove_circle_outline,
-      'Remove from Linthra'));
+      l10n.libraryRemoveFromLinthra));
   return items;
 }
 

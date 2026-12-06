@@ -9,6 +9,7 @@ import '../../../core/sources/local/local_music_roots.dart';
 import '../../../core/sources/local/local_root_fault.dart';
 import '../../../core/sources/local/local_scan_report.dart';
 import '../../../data/repositories/host_platform_provider.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../library/library_providers.dart';
 import '../../library/local_root_problem.dart';
 import '../../library/local_scan_report_provider.dart';
@@ -407,6 +408,7 @@ class _SelectedFolderRow extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           LocalRootProblemPanel(
             presentation: localRootProblemPresentation(
+              context.l10n,
               fault,
               location: location,
             ),

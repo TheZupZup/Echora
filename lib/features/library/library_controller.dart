@@ -24,6 +24,7 @@ import '../../data/repositories/music_library_repository_provider.dart';
 import '../../data/repositories/pending_track_move_store_provider.dart';
 import '../../data/repositories/play_history_repository_provider.dart';
 import '../../data/repositories/playlist_repository_provider.dart';
+import '../language/app_language_controller.dart';
 import 'library_providers.dart';
 import 'library_state.dart';
 import 'local_root_availability_controller.dart';
@@ -671,13 +672,11 @@ class LibraryController extends Notifier<LibraryState> {
 
   static const String _localSourceId = 'local';
 
-  static const String _scanFailedMessage =
-      "Couldn't scan that folder. Try selecting it again, or pick a different "
-      'folder.';
+  String get _scanFailedMessage =>
+      ref.read(appStringsProvider).libraryScanFailed;
 
-  static const String _loadFailedMessage =
-      "Couldn't open your music library. Try again, or rescan your music "
-      'folder.';
+  String get _loadFailedMessage =>
+      ref.read(appStringsProvider).libraryOpenFailed;
 
   /// Shows the loading state, unless the library already has music on screen.
   ///
@@ -710,7 +709,7 @@ class LibraryController extends Notifier<LibraryState> {
       }
     } catch (_) {
       if (generation == _loadGeneration) {
-        state = const LibraryState.error(_loadFailedMessage);
+        state = LibraryState.error(_loadFailedMessage);
       }
     }
   }

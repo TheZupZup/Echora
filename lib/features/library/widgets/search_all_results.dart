@@ -4,6 +4,7 @@ import '../../../core/catalog/search_rank.dart';
 import '../../../core/models/album.dart';
 import '../../../core/models/artist.dart';
 import '../../../core/models/track.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/layout/adaptive_layout.dart';
 import 'album_tile.dart';
 import 'artist_tile.dart';
@@ -51,13 +52,13 @@ class SearchAllResults extends StatelessWidget {
           final Artist artist => ArtistTile(
               key: ValueKey<String>('artist:${artist.id}'),
               artist: artist,
-              kindLabel: 'Artist',
+              kindLabel: context.l10n.searchKindArtist,
               onTap: () => onOpenArtist(artist),
             ),
           final Album album => AlbumTile(
               key: ValueKey<String>('album:${album.id}'),
               album: album,
-              kindLabel: 'Album',
+              kindLabel: context.l10n.searchKindAlbum,
               onTap: () => onOpenAlbum(album),
             ),
           final Track track => TrackTile(
