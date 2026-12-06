@@ -29,7 +29,10 @@ abstract final class JellyfinServerUrl {
     try {
       parsed = ServerUrlNormalizer.parse(input);
     } on ServerUrlParseFailure catch (failure) {
-      throw JellyfinException.invalidUrl(_messageFor(failure.kind));
+      throw JellyfinException.invalidUrl(
+        _messageFor(failure.kind),
+        failure.kind,
+      );
     }
     return parsed.toBase();
   }

@@ -2195,6 +2195,294 @@ abstract class AppLocalizations {
   /// **'What happened: {reason}.'**
   String autoSkipWhatHappened(String reason);
 
+  /// No description provided for @ctrlStorageUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no keyring available to store it securely.'**
+  String get ctrlStorageUnavailable;
+
+  /// No description provided for @ctrlStorageLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock your keyring and try again.'**
+  String get ctrlStorageLocked;
+
+  /// No description provided for @ctrlStorageDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Your keyring refused access to Linthra.'**
+  String get ctrlStorageDenied;
+
+  /// No description provided for @ctrlStorageUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again.'**
+  String get ctrlStorageUnknown;
+
+  /// No description provided for @ctrlLocalNetworkPermanent.
+  ///
+  /// In en, this message translates to:
+  /// **'Local network access is off for Linthra, so it can\'t reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.'**
+  String get ctrlLocalNetworkPermanent;
+
+  /// No description provided for @ctrlLocalNetworkNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra needs local network access to reach a server on your network. Allow it when Android asks, or under Settings > Connections > Local network access.'**
+  String get ctrlLocalNetworkNeeded;
+
+  /// No description provided for @ctrlUrlUnparseable.
+  ///
+  /// In en, this message translates to:
+  /// **'That doesn\'t look like a valid web address.'**
+  String get ctrlUrlUnparseable;
+
+  /// No description provided for @ctrlUrlScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'The address must start with https:// (or http:// on a local network).'**
+  String get ctrlUrlScheme;
+
+  /// No description provided for @ctrlUrlEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your {provider} server address, e.g. {example}'**
+  String ctrlUrlEmpty(String provider, String example);
+
+  /// No description provided for @ctrlUrlEmptyGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your server address, e.g. {example}'**
+  String ctrlUrlEmptyGeneric(String example);
+
+  /// No description provided for @ctrlUrlEmptyHost.
+  ///
+  /// In en, this message translates to:
+  /// **'The address is missing a server name, e.g. {example}'**
+  String ctrlUrlEmptyHost(String example);
+
+  /// No description provided for @ctrlUrlInvalidPort.
+  ///
+  /// In en, this message translates to:
+  /// **'The port must be a number from 1 to 65535, e.g. {example}'**
+  String ctrlUrlInvalidPort(String example);
+
+  /// No description provided for @ctrlListAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'{head} and {last}'**
+  String ctrlListAnd(String head, String last);
+
+  /// No description provided for @ctrlSyncTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 track} other{{count} tracks}}'**
+  String ctrlSyncTracks(int count);
+
+  /// No description provided for @ctrlSyncPlaylists.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 playlist} other{{count} playlists}}'**
+  String ctrlSyncPlaylists(int count);
+
+  /// No description provided for @ctrlSyncFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 favorite} other{{count} favorites}}'**
+  String ctrlSyncFavorites(int count);
+
+  /// No description provided for @ctrlSyncPlaylistsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlists could not be loaded.'**
+  String get ctrlSyncPlaylistsFailed;
+
+  /// No description provided for @ctrlSyncFavoritesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites could not be synced.'**
+  String get ctrlSyncFavoritesFailed;
+
+  /// No description provided for @ctrlSyncBothFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlists could not be loaded and favorites could not be synced.'**
+  String get ctrlSyncBothFailed;
+
+  /// No description provided for @ctrlSyncSomeSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Some items could not be synced.'**
+  String get ctrlSyncSomeSkipped;
+
+  /// No description provided for @ctrlJellyfinRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore your saved Jellyfin sign-in from this device. {remedy}'**
+  String ctrlJellyfinRestoreFailed(String remedy);
+
+  /// No description provided for @ctrlJellyfinSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your Jellyfin sign-in on this device. {remedy}'**
+  String ctrlJellyfinSaveFailed(String remedy);
+
+  /// No description provided for @ctrlJellyfinRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove your Jellyfin sign-in from this device. {remedy}'**
+  String ctrlJellyfinRemoveFailed(String remedy);
+
+  /// No description provided for @ctrlJellyfinTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {server} (Jellyfin {version}).'**
+  String ctrlJellyfinTested(String server, String version);
+
+  /// No description provided for @ctrlJellyfinSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. Your Jellyfin settings were cleared.'**
+  String get ctrlJellyfinSignedOut;
+
+  /// No description provided for @ctrlJellyfinSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {who}.'**
+  String ctrlJellyfinSignedIn(String who);
+
+  /// No description provided for @ctrlJellyfinSignedInOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {who} on {server}.'**
+  String ctrlJellyfinSignedInOn(String who, String server);
+
+  /// No description provided for @ctrlSignedInYou.
+  ///
+  /// In en, this message translates to:
+  /// **'you'**
+  String get ctrlSignedInYou;
+
+  /// No description provided for @ctrlJellyfinNotReachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the server. Check the address and that you\'re online. If your server is behind Cloudflare, make sure the tunnel is running.'**
+  String get ctrlJellyfinNotReachable;
+
+  /// No description provided for @ctrlJellyfinUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your username or password was not accepted by the server.'**
+  String get ctrlJellyfinUnauthorized;
+
+  /// No description provided for @ctrlJellyfinNotJellyfin.
+  ///
+  /// In en, this message translates to:
+  /// **'That address responded, but it doesn\'t look like a Jellyfin server. Double-check the URL — if you use Cloudflare, confirm the domain points to your Jellyfin instance.'**
+  String get ctrlJellyfinNotJellyfin;
+
+  /// No description provided for @ctrlJellyfinServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The Jellyfin server reported an error (HTTP {status}). Try again in a moment.'**
+  String ctrlJellyfinServerError(int status);
+
+  /// No description provided for @ctrlJellyfinWebPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server returned a web page instead of audio. Check your Cloudflare/Jellyfin access.'**
+  String get ctrlJellyfinWebPage;
+
+  /// No description provided for @ctrlJellyfinNotAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Jellyfin didn\'t return an audio stream for this track.'**
+  String get ctrlJellyfinNotAudio;
+
+  /// No description provided for @ctrlJellyfinStreamUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This track isn\'t available to stream from your server right now. It may have been moved or removed.'**
+  String get ctrlJellyfinStreamUnavailable;
+
+  /// No description provided for @ctrlJellyfinUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Jellyfin server returned a response Linthra could not use. It may be running an unsupported version.'**
+  String get ctrlJellyfinUnsupported;
+
+  /// No description provided for @ctrlJellyfinUnsupportedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Jellyfin server returned a response Linthra could not use (HTTP {status}). It may be running an unsupported version.'**
+  String ctrlJellyfinUnsupportedStatus(int status);
+
+  /// No description provided for @ctrlJellyfinUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected response from the server (HTTP {status}).'**
+  String ctrlJellyfinUnexpected(int status);
+
+  /// No description provided for @ctrlJellyfinSyncConnectFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to your Jellyfin server in Settings before syncing.'**
+  String get ctrlJellyfinSyncConnectFirst;
+
+  /// No description provided for @ctrlJellyfinSyncSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong saving your Jellyfin library. Please try again.'**
+  String get ctrlJellyfinSyncSaveFailed;
+
+  /// No description provided for @ctrlJellyfinSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing your Jellyfin library…'**
+  String get ctrlJellyfinSyncing;
+
+  /// No description provided for @ctrlJellyfinSyncEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Jellyfin library looks empty — nothing to sync yet.'**
+  String get ctrlJellyfinSyncEmpty;
+
+  /// No description provided for @ctrlJellyfinSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {parts} from your Jellyfin library.'**
+  String ctrlJellyfinSynced(String parts);
+
+  /// No description provided for @ctrlJellyfinSkippedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Some items in your Jellyfin library could not be synced.'**
+  String get ctrlJellyfinSkippedAll;
+
+  /// No description provided for @ctrlJellyfinSyncUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your Jellyfin server. Check your connection and that the server is online.'**
+  String get ctrlJellyfinSyncUnreachable;
+
+  /// No description provided for @ctrlJellyfinSyncSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Jellyfin session has expired. Sign out and sign in again to refresh it.'**
+  String get ctrlJellyfinSyncSignIn;
+
+  /// No description provided for @ctrlJellyfinSyncPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server is connected, but the library could not be fully synced just now. Your existing music is still here — try again in a moment.'**
+  String get ctrlJellyfinSyncPartial;
+
+  /// No description provided for @ctrlJellyfinSyncRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Jellyfin server reported an error. Try again in a moment.'**
+  String get ctrlJellyfinSyncRetry;
+
   /// No description provided for @autoSkipIntroDetails.
   ///
   /// In en, this message translates to:

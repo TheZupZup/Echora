@@ -1256,6 +1256,235 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get ctrlStorageUnavailable =>
+      'Cet appareil n’a pas de trousseau de clés pour le stocker de façon sécurisée.';
+
+  @override
+  String get ctrlStorageLocked =>
+      'Déverrouillez votre trousseau de clés et réessayez.';
+
+  @override
+  String get ctrlStorageDenied =>
+      'Votre trousseau de clés a refusé l’accès à Linthra.';
+
+  @override
+  String get ctrlStorageUnknown => 'Réessayez.';
+
+  @override
+  String get ctrlLocalNetworkPermanent =>
+      'L’accès au réseau local est désactivé pour Linthra, qui ne peut donc pas joindre un serveur de votre réseau. Activez-le dans les paramètres Android : Applications > Linthra > Autorisations > Appareils à proximité.';
+
+  @override
+  String get ctrlLocalNetworkNeeded =>
+      'Linthra a besoin de l’accès au réseau local pour joindre un serveur de votre réseau. Autorisez-le quand Android le demande, ou dans Paramètres > Connexions > Accès au réseau local.';
+
+  @override
+  String get ctrlUrlUnparseable =>
+      'Cela ne ressemble pas à une adresse web valide.';
+
+  @override
+  String get ctrlUrlScheme =>
+      'L’adresse doit commencer par https:// (ou http:// sur un réseau local).';
+
+  @override
+  String ctrlUrlEmpty(String provider, String example) {
+    return 'Saisissez l’adresse de votre serveur $provider, par exemple $example';
+  }
+
+  @override
+  String ctrlUrlEmptyGeneric(String example) {
+    return 'Saisissez l’adresse de votre serveur, par exemple $example';
+  }
+
+  @override
+  String ctrlUrlEmptyHost(String example) {
+    return 'Il manque le nom du serveur dans l’adresse, par exemple $example';
+  }
+
+  @override
+  String ctrlUrlInvalidPort(String example) {
+    return 'Le port doit être un nombre de 1 à 65535, par exemple $example';
+  }
+
+  @override
+  String ctrlListAnd(String head, String last) {
+    return '$head et $last';
+  }
+
+  @override
+  String ctrlSyncTracks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres',
+      one: '1 titre',
+      zero: '0 titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ctrlSyncPlaylists(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count playlists',
+      one: '1 playlist',
+      zero: '0 playlist',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ctrlSyncFavorites(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count favoris',
+      one: '1 favori',
+      zero: '0 favori',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ctrlSyncPlaylistsFailed =>
+      'Les playlists n’ont pas pu être chargées.';
+
+  @override
+  String get ctrlSyncFavoritesFailed =>
+      'Les favoris n’ont pas pu être synchronisés.';
+
+  @override
+  String get ctrlSyncBothFailed =>
+      'Les playlists n’ont pas pu être chargées et les favoris n’ont pas pu être synchronisés.';
+
+  @override
+  String get ctrlSyncSomeSkipped =>
+      'Certains éléments n’ont pas pu être synchronisés.';
+
+  @override
+  String ctrlJellyfinRestoreFailed(String remedy) {
+    return 'Impossible de restaurer votre connexion Jellyfin enregistrée depuis cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlJellyfinSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre connexion Jellyfin sur cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlJellyfinRemoveFailed(String remedy) {
+    return 'Impossible de supprimer votre connexion Jellyfin de cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlJellyfinTested(String server, String version) {
+    return 'Connecté à $server (Jellyfin $version).';
+  }
+
+  @override
+  String get ctrlJellyfinSignedOut =>
+      'Déconnecté. Vos réglages Jellyfin ont été effacés.';
+
+  @override
+  String ctrlJellyfinSignedIn(String who) {
+    return 'Connecté en tant que $who.';
+  }
+
+  @override
+  String ctrlJellyfinSignedInOn(String who, String server) {
+    return 'Connecté en tant que $who sur $server.';
+  }
+
+  @override
+  String get ctrlSignedInYou => 'vous';
+
+  @override
+  String get ctrlJellyfinNotReachable =>
+      'Impossible de joindre le serveur. Vérifiez l’adresse et que vous êtes en ligne. Si votre serveur est derrière Cloudflare, vérifiez que le tunnel fonctionne.';
+
+  @override
+  String get ctrlJellyfinUnauthorized =>
+      'Le serveur n’a pas accepté votre nom d’utilisateur ou votre mot de passe.';
+
+  @override
+  String get ctrlJellyfinNotJellyfin =>
+      'Cette adresse a répondu, mais ce n’est pas un serveur Jellyfin. Vérifiez l’URL. Si vous utilisez Cloudflare, vérifiez que le domaine pointe vers votre instance Jellyfin.';
+
+  @override
+  String ctrlJellyfinServerError(int status) {
+    return 'Le serveur Jellyfin a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlJellyfinWebPage =>
+      'Votre serveur a renvoyé une page web au lieu de l’audio. Vérifiez votre accès Cloudflare/Jellyfin.';
+
+  @override
+  String get ctrlJellyfinNotAudio =>
+      'Jellyfin n’a pas renvoyé de flux audio pour ce titre.';
+
+  @override
+  String get ctrlJellyfinStreamUnavailable =>
+      'Ce titre n’est pas disponible en streaming depuis votre serveur pour le moment. Il a peut-être été déplacé ou supprimé.';
+
+  @override
+  String get ctrlJellyfinUnsupported =>
+      'Votre serveur Jellyfin a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
+  String ctrlJellyfinUnsupportedStatus(int status) {
+    return 'Votre serveur Jellyfin a renvoyé une réponse que Linthra ne peut pas utiliser (HTTP $status). Il utilise peut-être une version non prise en charge.';
+  }
+
+  @override
+  String ctrlJellyfinUnexpected(int status) {
+    return 'Réponse inattendue du serveur (HTTP $status).';
+  }
+
+  @override
+  String get ctrlJellyfinSyncConnectFirst =>
+      'Connectez-vous à votre serveur Jellyfin dans les Paramètres avant de synchroniser.';
+
+  @override
+  String get ctrlJellyfinSyncSaveFailed =>
+      'Un problème est survenu lors de l’enregistrement de votre bibliothèque Jellyfin. Réessayez.';
+
+  @override
+  String get ctrlJellyfinSyncing =>
+      'Synchronisation de votre bibliothèque Jellyfin…';
+
+  @override
+  String get ctrlJellyfinSyncEmpty =>
+      'Votre bibliothèque Jellyfin semble vide. Rien à synchroniser pour l’instant.';
+
+  @override
+  String ctrlJellyfinSynced(String parts) {
+    return 'Synchronisé depuis votre bibliothèque Jellyfin : $parts.';
+  }
+
+  @override
+  String get ctrlJellyfinSkippedAll =>
+      'Certains éléments de votre bibliothèque Jellyfin n’ont pas pu être synchronisés.';
+
+  @override
+  String get ctrlJellyfinSyncUnreachable =>
+      'Impossible de joindre votre serveur Jellyfin. Vérifiez votre connexion et que le serveur est en ligne.';
+
+  @override
+  String get ctrlJellyfinSyncSignIn =>
+      'Votre session Jellyfin a expiré. Déconnectez-vous puis reconnectez-vous pour la renouveler.';
+
+  @override
+  String get ctrlJellyfinSyncPartial =>
+      'Votre serveur est connecté, mais la bibliothèque n’a pas pu être entièrement synchronisée pour le moment. Votre musique existante est toujours là. Réessayez dans un instant.';
+
+  @override
+  String get ctrlJellyfinSyncRetry =>
+      'Votre serveur Jellyfin a signalé une erreur. Réessayez dans un instant.';
+
+  @override
   String get autoSkipIntroDetails =>
       'Avant de passer au suivant, Linthra affiche la raison et fait un décompte de quelques secondes, pour que vous puissiez rester sur le titre. Réessayer, une autre source et Passer restent disponibles quand la lecture s’arrête. Vous pouvez changer ce réglage à tout moment dans Paramètres, section Lecture.';
 

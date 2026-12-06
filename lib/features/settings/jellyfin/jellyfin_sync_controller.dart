@@ -24,8 +24,11 @@ import '../../../data/repositories/jellyfin_auto_sync_store_provider.dart';
 import '../../../data/repositories/music_library_repository_provider.dart';
 import '../../../data/repositories/playlist_repository_provider.dart';
 import '../../../data/repositories/remote_catalog_owner_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../language/app_language_controller.dart';
 import '../../library/library_controller.dart';
 import '../../player/queue_account_switch.dart';
+import '../source/connection_messages.dart';
 import 'jellyfin_settings_controller.dart';
 import 'jellyfin_sync_state.dart';
 
@@ -358,14 +361,12 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
   Future<void> _syncOnce({String? recordFingerprint}) async {
     final JellyfinMusicSource? source = ref.read(jellyfinMusicSourceProvider);
     if (source == null) {
-      state = const JellyfinSyncState.error(
-        'Connect to your Jellyfin server in Settings before syncing.',
-      );
+      state = JellyfinSyncState.error(_l10n.ctrlJellyfinSyncConnectFirst);
       return;
     }
 
     _runningSession = source.session;
-    state = const JellyfinSyncState.syncing();
+    state = JellyfinSyncState.syncing(message: _l10n.ctrlJellyfinSyncing);
     try {
       // Normally done at sign-in already. Here too, so another account's
       // tracks are gone before this sync can fail or come back empty.
@@ -480,9 +481,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
     } catch (_) {
       // A non-Jellyfin failure (e.g. the local store): keep it generic and
       // secret-free rather than dumping a raw error.
-      state = const JellyfinSyncState.error(
-        "Something went wrong saving your Jellyfin library. Please try again.",
-      );
+      state = JellyfinSyncState.error(_l10n.ctrlJellyfinSyncSaveFailed);
     }
   }
 
@@ -524,32 +523,33 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
     required PlaylistSyncResult playlists,
     required FavoritesSyncResult favorites,
   }) {
+    final AppLocalizations l10n = _l10n;
     final List<String> synced = <String>[];
-    if (trackCount > 0) {
-      synced.add(trackCount == 1 ? '1 track' : '$trackCount tracks');
-    }
+    if (trackCount > 0) synced.add(l10n.ctrlSyncTracks(trackCount));
     if (playlists.didSync && playlists.playlistCount > 0) {
-      final int n = playlists.playlistCount;
-      synced.add(n == 1 ? '1 playlist' : '$n playlists');
+      synced.add(l10n.ctrlSyncPlaylists(playlists.playlistCount));
     }
     if (favorites.didSync && favorites.favoriteCount > 0) {
-      final int n = favorites.favoriteCount;
-      synced.add(n == 1 ? '1 favorite' : '$n favorites');
+      synced.add(l10n.ctrlSyncFavorites(favorites.favoriteCount));
     }
 
-    final List<String> failures = <String>[];
-    if (playlists.didFail) failures.add('playlists could not be loaded');
-    if (favorites.didFail) failures.add('favorites could not be synced');
+    final String? failures = playlists.didFail && favorites.didFail
+        ? l10n.ctrlSyncBothFailed
+        : playlists.didFail
+            ? l10n.ctrlSyncPlaylistsFailed
+            : favorites.didFail
+                ? l10n.ctrlSyncFavoritesFailed
+                : null;
 
     // Nothing came across, nothing was skipped, nothing failed: a genuinely
     // empty library.
-    if (synced.isEmpty && skippedCount == 0 && failures.isEmpty) {
-      return 'Your Jellyfin library looks empty — nothing to sync yet.';
+    if (synced.isEmpty && skippedCount == 0 && failures == null) {
+      return l10n.ctrlJellyfinSyncEmpty;
     }
 
     final StringBuffer message = StringBuffer();
     if (synced.isNotEmpty) {
-      message.write('Synced ${_joinAnd(synced)} from your Jellyfin library.');
+      message.write(l10n.ctrlJellyfinSynced(_joinAnd(synced)));
     }
 
     // A calm, non-scary note for entries that couldn't be mapped — never a raw
@@ -557,15 +557,13 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
     if (skippedCount > 0) {
       if (message.isNotEmpty) message.write(' ');
       message.write(
-        synced.isEmpty
-            ? 'Some items in your Jellyfin library could not be synced.'
-            : 'Some items could not be synced.',
+        synced.isEmpty ? l10n.ctrlJellyfinSkippedAll : l10n.ctrlSyncSomeSkipped,
       );
     }
 
-    if (failures.isNotEmpty) {
+    if (failures != null) {
       if (message.isNotEmpty) message.write(' ');
-      message.write('${_capitalize(_joinAnd(failures))}.');
+      message.write(failures);
     }
     return message.toString();
   }
@@ -664,13 +662,11 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
   /// `["a", "b"]` → "a and b"; `["a", "b", "c"]` → "a, b and c".
   String _joinAnd(List<String> parts) {
     if (parts.length == 1) return parts.first;
-    if (parts.length == 2) return '${parts[0]} and ${parts[1]}';
     final String head = parts.sublist(0, parts.length - 1).join(', ');
-    return '$head and ${parts.last}';
+    return _l10n.ctrlListAnd(head, parts.last);
   }
 
-  String _capitalize(String text) =>
-      text.isEmpty ? text : '${text[0].toUpperCase()}${text.substring(1)}';
+  AppLocalizations get _l10n => ref.read(appStringsProvider);
 
   /// The friendly, secret-free line for a classified failure [reason]. Branches
   /// on the *reason* (the probe-informed classification) rather than the raw
@@ -682,21 +678,17 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
   ) {
     switch (reason) {
       case JellyfinSyncFailureReason.serverUnreachable:
-        return "Couldn't reach your Jellyfin server. Check your connection and "
-            'that the server is online.';
+        return _l10n.ctrlJellyfinSyncUnreachable;
       case JellyfinSyncFailureReason.signInRequired:
-        return 'Your Jellyfin session has expired. Sign out and sign in again '
-            'to refresh it.';
+        return _l10n.ctrlJellyfinSyncSignIn;
       case JellyfinSyncFailureReason.librarySyncFailed:
-        return 'Your server is connected, but the library could not be fully '
-            'synced just now. Your existing music is still here — try again in '
-            'a moment.';
+        return _l10n.ctrlJellyfinSyncPartial;
       case JellyfinSyncFailureReason.retryLater:
-        return 'Your Jellyfin server reported an error. Try again in a moment.';
+        return _l10n.ctrlJellyfinSyncRetry;
       case JellyfinSyncFailureReason.generic:
         // Fall back to the typed error's own friendly, secret-free message
         // (e.g. "doesn't look like a Jellyfin server").
-        return error.message;
+        return jellyfinErrorMessage(_l10n, error);
     }
   }
 }

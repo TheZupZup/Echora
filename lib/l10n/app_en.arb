@@ -738,6 +738,192 @@
       }
     }
   },
+  "ctrlStorageUnavailable": "This device has no keyring available to store it securely.",
+  "ctrlStorageLocked": "Unlock your keyring and try again.",
+  "ctrlStorageDenied": "Your keyring refused access to Linthra.",
+  "ctrlStorageUnknown": "Try again.",
+  "ctrlLocalNetworkPermanent": "Local network access is off for Linthra, so it can't reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.",
+  "ctrlLocalNetworkNeeded": "Linthra needs local network access to reach a server on your network. Allow it when Android asks, or under Settings > Connections > Local network access.",
+  "ctrlUrlUnparseable": "That doesn't look like a valid web address.",
+  "ctrlUrlScheme": "The address must start with https:// (or http:// on a local network).",
+  "ctrlUrlEmpty": "Enter your {provider} server address, e.g. {example}",
+  "@ctrlUrlEmpty": {
+    "placeholders": {
+      "provider": {
+        "type": "String"
+      },
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlUrlEmptyGeneric": "Enter your server address, e.g. {example}",
+  "@ctrlUrlEmptyGeneric": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlUrlEmptyHost": "The address is missing a server name, e.g. {example}",
+  "@ctrlUrlEmptyHost": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlUrlInvalidPort": "The port must be a number from 1 to 65535, e.g. {example}",
+  "@ctrlUrlInvalidPort": {
+    "placeholders": {
+      "example": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlListAnd": "{head} and {last}",
+  "@ctrlListAnd": {
+    "placeholders": {
+      "head": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlSyncTracks": "{count, plural, =1{1 track} other{{count} tracks}}",
+  "@ctrlSyncTracks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlSyncPlaylists": "{count, plural, =1{1 playlist} other{{count} playlists}}",
+  "@ctrlSyncPlaylists": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlSyncFavorites": "{count, plural, =1{1 favorite} other{{count} favorites}}",
+  "@ctrlSyncFavorites": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlSyncPlaylistsFailed": "Playlists could not be loaded.",
+  "ctrlSyncFavoritesFailed": "Favorites could not be synced.",
+  "ctrlSyncBothFailed": "Playlists could not be loaded and favorites could not be synced.",
+  "ctrlSyncSomeSkipped": "Some items could not be synced.",
+  "ctrlJellyfinRestoreFailed": "Couldn't restore your saved Jellyfin sign-in from this device. {remedy}",
+  "@ctrlJellyfinRestoreFailed": {
+    "placeholders": {
+      "remedy": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlJellyfinSaveFailed": "Couldn't save your Jellyfin sign-in on this device. {remedy}",
+  "@ctrlJellyfinSaveFailed": {
+    "placeholders": {
+      "remedy": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlJellyfinRemoveFailed": "Couldn't remove your Jellyfin sign-in from this device. {remedy}",
+  "@ctrlJellyfinRemoveFailed": {
+    "placeholders": {
+      "remedy": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlJellyfinTested": "Connected to {server} (Jellyfin {version}).",
+  "@ctrlJellyfinTested": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlJellyfinSignedOut": "Signed out. Your Jellyfin settings were cleared.",
+  "ctrlJellyfinSignedIn": "Signed in as {who}.",
+  "@ctrlJellyfinSignedIn": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlJellyfinSignedInOn": "Signed in as {who} on {server}.",
+  "@ctrlJellyfinSignedInOn": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlSignedInYou": "you",
+  "ctrlJellyfinNotReachable": "Couldn't reach the server. Check the address and that you're online. If your server is behind Cloudflare, make sure the tunnel is running.",
+  "ctrlJellyfinUnauthorized": "Your username or password was not accepted by the server.",
+  "ctrlJellyfinNotJellyfin": "That address responded, but it doesn't look like a Jellyfin server. Double-check the URL — if you use Cloudflare, confirm the domain points to your Jellyfin instance.",
+  "ctrlJellyfinServerError": "The Jellyfin server reported an error (HTTP {status}). Try again in a moment.",
+  "@ctrlJellyfinServerError": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlJellyfinWebPage": "Your server returned a web page instead of audio. Check your Cloudflare/Jellyfin access.",
+  "ctrlJellyfinNotAudio": "Jellyfin didn't return an audio stream for this track.",
+  "ctrlJellyfinStreamUnavailable": "This track isn't available to stream from your server right now. It may have been moved or removed.",
+  "ctrlJellyfinUnsupported": "Your Jellyfin server returned a response Linthra could not use. It may be running an unsupported version.",
+  "ctrlJellyfinUnsupportedStatus": "Your Jellyfin server returned a response Linthra could not use (HTTP {status}). It may be running an unsupported version.",
+  "@ctrlJellyfinUnsupportedStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlJellyfinUnexpected": "Unexpected response from the server (HTTP {status}).",
+  "@ctrlJellyfinUnexpected": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlJellyfinSyncConnectFirst": "Connect to your Jellyfin server in Settings before syncing.",
+  "ctrlJellyfinSyncSaveFailed": "Something went wrong saving your Jellyfin library. Please try again.",
+  "ctrlJellyfinSyncing": "Syncing your Jellyfin library…",
+  "ctrlJellyfinSyncEmpty": "Your Jellyfin library looks empty — nothing to sync yet.",
+  "ctrlJellyfinSynced": "Synced {parts} from your Jellyfin library.",
+  "@ctrlJellyfinSynced": {
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlJellyfinSkippedAll": "Some items in your Jellyfin library could not be synced.",
+  "ctrlJellyfinSyncUnreachable": "Couldn't reach your Jellyfin server. Check your connection and that the server is online.",
+  "ctrlJellyfinSyncSignIn": "Your Jellyfin session has expired. Sign out and sign in again to refresh it.",
+  "ctrlJellyfinSyncPartial": "Your server is connected, but the library could not be fully synced just now. Your existing music is still here — try again in a moment.",
+  "ctrlJellyfinSyncRetry": "Your Jellyfin server reported an error. Try again in a moment.",
   "autoSkipIntroDetails": "Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.",
   "autoSkipAllow": "Allow automatic skip",
   "commonNotNow": "Not now",
@@ -831,7 +1017,6 @@
       }
     }
   },
-  "commonRetry": "Retry",
   "failureTryAnotherSource": "Try another source",
   "failureSkip": "Skip",
   "failureTryingAgain": "Trying again…",

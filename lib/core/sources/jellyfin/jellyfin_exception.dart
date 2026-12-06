@@ -1,3 +1,5 @@
+import '../server_url_normalizer.dart';
+
 /// The category of a [JellyfinException].
 ///
 /// Lets the UI react to the *kind* of failure (re-prompt for credentials on
@@ -62,11 +64,11 @@ class JellyfinException implements Exception {
     this.message, {
     this.kind = JellyfinErrorKind.unexpected,
     this.statusCode,
-  });
+  }) : urlProblem = null;
 
   /// The typed address-format failure. The caller supplies a specific reason
   /// (what was wrong with the input) since only it knows the context.
-  const JellyfinException.invalidUrl(this.message)
+  const JellyfinException.invalidUrl(this.message, [this.urlProblem])
       : kind = JellyfinErrorKind.invalidUrl,
         statusCode = null;
 
@@ -137,6 +139,10 @@ class JellyfinException implements Exception {
 
   /// The HTTP status code, when the failure came from a response.
   final int? statusCode;
+
+  /// What was wrong with the typed address, for [JellyfinErrorKind.invalidUrl].
+  /// The UI words it in the app language; [message] stays the English text.
+  final ServerUrlErrorKind? urlProblem;
 
   @override
   String toString() => message;
