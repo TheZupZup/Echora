@@ -7,6 +7,7 @@ import '../../models/album.dart';
 import '../../models/artist.dart';
 import '../../models/local_file_stamp.dart';
 import '../../models/track.dart';
+import '../../native/native_document_plan.dart';
 import '../../native/native_scan_plan.dart';
 import '../../services/local_playable_uri_resolver.dart';
 import '../../services/music_source.dart';
@@ -218,71 +219,37 @@ class LocalMusicSource implements MusicSource {
   /// Turns content-resolver rows (SAF or MediaStore) into local tracks using the
   /// same mapper, so title/artist/album/duration/track-number behavior stays
   /// identical across Android's two local-library modes.
+  ///
+  /// Which rows are audio, and which tracks a SAF tree's CUE sheets cut from
+  /// them, is decided in the Rust core
+  /// (native/linthra_core/src/scan/documents.rs).
   LocalScan _scanDocuments(
     SafScanResult result, {
     required bool isContentUri,
     bool isDeviceLibrary = false,
   }) {
-    final List<Track> tracks = <Track>[];
-    if (isContentUri && !isDeviceLibrary && result.cueSheets.isNotEmpty) {
-      final Map<String, SafAudioDocument> audioByRelativePath =
-          <String, SafAudioDocument>{
-        for (final SafAudioDocument document in result.documents)
-          if (AudioFileTypes.isSupportedDocument(
-            document.name,
-            document.mimeType,
-          ))
-            p.normalize(document.relativePath ?? document.name): document,
-      };
-      final Set<String> cueBackedAudioUris = <String>{};
-      for (final SafCueSheet cueSheet in result.cueSheets) {
-        for (final CueSheetTrack cueTrack
-            in CueSheet.parse(cueSheet.relativePath, cueSheet.contents)) {
-          final SafAudioDocument? audio =
-              audioByRelativePath[p.normalize(cueTrack.audioPath)];
-          if (audio == null) continue;
-          cueBackedAudioUris.add(audio.uri);
-          tracks.add(
-            LocalTrackMapper.fromCueTrack(
-              CueSheetTrack(
-                number: cueTrack.number,
-                audioPath: audio.uri,
-                start: cueTrack.start,
-                end: cueTrack.end,
-                title: cueTrack.title,
-                performer: cueTrack.performer,
-                album: cueTrack.album,
-                albumPerformer: cueTrack.albumPerformer,
-              ),
-              cuePath: cueSheet.uri,
-              metadata: audio.metadata,
-              scanRoot: '',
-              cueSheetSizeBytes: cueSheet.sizeBytes,
-              cueSheetModifiedAtMs: cueSheet.modifiedAtMs,
-            ),
-          );
-        }
-      }
-      for (final SafAudioDocument document in result.documents) {
-        if (cueBackedAudioUris.contains(document.uri) ||
-            !AudioFileTypes.isSupportedDocument(
-              document.name,
-              document.mimeType,
-            )) {
-          continue;
-        }
-        tracks.add(LocalTrackMapper.fromSafDocument(document));
-      }
-    } else {
-      for (final SafAudioDocument document in result.documents) {
-        if (AudioFileTypes.isSupportedDocument(
-          document.name,
-          document.mimeType,
-        )) {
-          tracks.add(LocalTrackMapper.fromSafDocument(document));
-        }
-      }
-    }
+    final List<SafAudioDocument> documents = result.documents;
+    final List<SafCueSheet> sheets = result.cueSheets;
+    final List<NativeDocumentEntry> plan = NativeDocumentPlan.plan(
+      documents: <NativeListedDocument>[
+        for (final SafAudioDocument d in documents)
+          (
+            uri: d.uri,
+            name: d.name,
+            relativePath: d.relativePath,
+            mimeType: d.mimeType,
+          ),
+      ],
+      sheets: <NativeListedSheet>[
+        for (final SafCueSheet s in sheets)
+          (relativePath: s.relativePath, contents: s.contents),
+      ],
+      splitBySheets: isContentUri && !isDeviceLibrary,
+    );
+    final List<Track> tracks = <Track>[
+      for (final NativeDocumentEntry entry in plan)
+        _documentTrack(entry, documents, sheets),
+    ];
     final int candidates = result.documents.length;
     final int imported = tracks.length;
     final int skipped =
@@ -304,6 +271,38 @@ class LocalMusicSource implements MusicSource {
         skippedUnsupported: skipped,
         readFailures: result.readFailures,
       ),
+    );
+  }
+
+  static Track _documentTrack(
+    NativeDocumentEntry entry,
+    List<SafAudioDocument> documents,
+    List<SafCueSheet> sheets,
+  ) {
+    final SafAudioDocument audio = documents[entry.document];
+    final NativeDocumentCue? cue = entry.cue;
+    final int? sheetIndex = entry.sheet;
+    if (cue == null || sheetIndex == null) {
+      return LocalTrackMapper.fromSafDocument(audio);
+    }
+    final SafCueSheet sheet = sheets[sheetIndex];
+    final int? endMs = cue.endMs;
+    return LocalTrackMapper.fromCueTrack(
+      CueSheetTrack(
+        number: cue.number,
+        audioPath: audio.uri,
+        start: Duration(milliseconds: cue.startMs),
+        end: endMs == null ? null : Duration(milliseconds: endMs),
+        title: cue.title,
+        performer: cue.performer,
+        album: cue.album,
+        albumPerformer: cue.albumPerformer,
+      ),
+      cuePath: sheet.uri,
+      metadata: audio.metadata,
+      scanRoot: '',
+      cueSheetSizeBytes: sheet.sizeBytes,
+      cueSheetModifiedAtMs: sheet.modifiedAtMs,
     );
   }
 

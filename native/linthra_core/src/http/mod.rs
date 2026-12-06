@@ -8,8 +8,9 @@
 //! bundled in the app: a self-hosted server behind a private CA has to keep
 //! working.
 //!
-//! The Subsonic client sends its requests through here on Linux and Android
-//! (`RustHttpClient` in lib/core/native/). On Android that needs
+//! The Subsonic, Jellyfin, Plex and Audiobookshelf clients send their
+//! requests through here on Linux and Android (`RustHttpClient` in
+//! lib/core/native/). On Android that needs
 //! [android::init] first (see android/app/.../NativeTls.kt).
 //!
 //! Android's cleartext rule (the network security config) applies to the
@@ -29,6 +30,10 @@ use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 /// How long a whole request may take, the same as the Dart clients' timeout.
 pub const TIMEOUT: Duration = Duration::from_secs(20);
 
+/// How long a download may wait for its answer to start, the same as the
+/// Dart downloaders' timeout.
+pub const DOWNLOAD_HEAD_TIMEOUT: Duration = Duration::from_secs(5 * 60);
+
 /// The largest body read into memory. A library page is a few hundred
 /// kilobytes; this only stops a runaway answer.
 pub const BODY_LIMIT: u64 = 64 * 1024 * 1024;
@@ -47,12 +52,29 @@ pub struct Request {
     /// (one carrying a password in its query, say): a redirect then comes
     /// back as its own 3xx.
     pub follow_redirects: bool,
+    pub transfer: Transfer,
+}
+
+/// What a request is for, which decides how long it may take and how much
+/// of its body is read.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Transfer {
+    /// An API answer: the whole request within [TIMEOUT], at most
+    /// [BODY_LIMIT] of body.
+    Answer,
+    /// A track saved for offline use: the answer has to start within
+    /// [DOWNLOAD_HEAD_TIMEOUT], and the body then takes as long and is as
+    /// large as the track is. The caller watches for a body that stalls.
+    Download,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Method {
     Get,
     Post,
+    /// Jellyfin clears a favourite and deletes a playlist or its entries
+    /// with one.
+    Delete,
 }
 
 /// An answer, whatever its status.
@@ -127,6 +149,21 @@ pub fn send(request: &Request) -> Result<Response, Failure> {
     })
 }
 
+/// A request builder's redirects and timeouts, as `request` asks for.
+macro_rules! limits {
+    ($builder:expr, $request:expr, $redirects:expr) => {
+        match $request.transfer {
+            Transfer::Answer => $builder.config().max_redirects($redirects).build(),
+            Transfer::Download => $builder
+                .config()
+                .max_redirects($redirects)
+                .timeout_global(None)
+                .timeout_recv_response(Some(DOWNLOAD_HEAD_TIMEOUT))
+                .build(),
+        }
+    };
+}
+
 /// Sends `request` and reads its answer as far as the headers.
 pub fn open(request: &Request) -> Result<Opened, Failure> {
     let agent = agent();
@@ -141,18 +178,25 @@ pub fn open(request: &Request) -> Result<Opened, Failure> {
             for (name, value) in &request.headers {
                 builder = builder.header(name, value);
             }
-            builder.config().max_redirects(redirects).build().call()
+            limits!(builder, request, redirects).call()
         }
         Method::Post => {
             let mut builder = agent.post(&request.url);
             for (name, value) in &request.headers {
                 builder = builder.header(name, value);
             }
-            builder
-                .config()
-                .max_redirects(redirects)
-                .build()
-                .send(request.body.as_deref().unwrap_or_default())
+            limits!(builder, request, redirects).send(request.body.as_deref().unwrap_or_default())
+        }
+        Method::Delete => {
+            let mut builder = agent.delete(&request.url);
+            for (name, value) in &request.headers {
+                builder = builder.header(name, value);
+            }
+            let builder = limits!(builder, request, redirects);
+            match request.body.as_deref() {
+                None | Some([]) => builder.call(),
+                Some(body) => builder.force_send_body().send(body),
+            }
         }
     };
     let response = result.map_err(|e| failure(&e))?;
@@ -169,10 +213,14 @@ pub fn open(request: &Request) -> Result<Opened, Failure> {
             })
             .collect(),
     };
+    let limit = match request.transfer {
+        Transfer::Answer => BODY_LIMIT,
+        Transfer::Download => u64::MAX,
+    };
     let body = response
         .into_body()
         .into_with_config()
-        .limit(BODY_LIMIT)
+        .limit(limit)
         .reader();
     Ok(Opened {
         head,
@@ -244,6 +292,7 @@ mod tests {
             headers: Vec::new(),
             body: None,
             follow_redirects: true,
+            transfer: Transfer::Answer,
         };
         assert_eq!(send(&request), Err(Failure::Unreachable));
     }
@@ -256,8 +305,99 @@ mod tests {
             headers: Vec::new(),
             body: None,
             follow_redirects: true,
+            transfer: Transfer::Answer,
         };
         assert_eq!(send(&request), Err(Failure::BadRequest));
+    }
+
+    #[test]
+    fn a_delete_goes_out_as_one() {
+        use std::io::Write;
+        use std::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let server = std::thread::spawn(move || {
+            let (mut socket, _) = listener.accept().unwrap();
+            let mut request = [0u8; 4096];
+            let n = io::Read::read(&mut socket, &mut request).unwrap();
+            socket
+                .write_all(b"HTTP/1.1 204 No Content\r\ncontent-length: 0\r\n\r\n")
+                .unwrap();
+            String::from_utf8_lossy(&request[..n]).into_owned()
+        });
+        let answer = send(&Request {
+            method: Method::Delete,
+            url: format!("http://127.0.0.1:{port}/Users/u/FavoriteItems/i"),
+            headers: vec![("Authorization".into(), "MediaBrowser Token=\"t\"".into())],
+            body: Some(Vec::new()),
+            follow_redirects: true,
+            transfer: Transfer::Answer,
+        });
+        assert_eq!(answer.map(|r| r.status), Ok(204));
+        let seen = server.join().unwrap();
+        assert!(
+            seen.starts_with("DELETE /Users/u/FavoriteItems/i HTTP/1.1\r\n"),
+            "{seen}"
+        );
+        assert!(seen
+            .to_ascii_lowercase()
+            .contains("authorization: mediabrowser token=\"t\""));
+    }
+
+    /// Serves one answer of `size` bytes, in 64 KiB writes.
+    fn serve_body(size: usize) -> u16 {
+        use std::io::Write;
+        use std::net::TcpListener;
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        std::thread::spawn(move || {
+            let (mut socket, _) = listener.accept().unwrap();
+            let mut request = [0u8; 4096];
+            let _ = io::Read::read(&mut socket, &mut request);
+            let head = format!(
+                "HTTP/1.1 200 OK\r\ncontent-type: audio/flac\r\ncontent-length: {size}\r\n\r\n"
+            );
+            socket.write_all(head.as_bytes()).unwrap();
+            let chunk = vec![7u8; 64 * 1024];
+            let mut left = size;
+            while left > 0 {
+                let n = left.min(chunk.len());
+                if socket.write_all(&chunk[..n]).is_err() {
+                    return;
+                }
+                left -= n;
+            }
+        });
+        port
+    }
+
+    fn read_all(transfer: Transfer, port: u16) -> Result<usize, Failure> {
+        let mut opened = open(&Request {
+            method: Method::Get,
+            url: format!("http://127.0.0.1:{port}/track.flac"),
+            headers: Vec::new(),
+            body: None,
+            follow_redirects: true,
+            transfer,
+        })?;
+        let mut buf = vec![0u8; 64 * 1024];
+        let mut total = 0;
+        loop {
+            match opened.read(&mut buf)? {
+                0 => return Ok(total),
+                n => total += n,
+            }
+        }
+    }
+
+    #[test]
+    fn a_download_reads_past_the_answer_limit() {
+        // A hi-res FLAC track is well over the limit an API answer gets.
+        let size = BODY_LIMIT as usize + 1024 * 1024;
+        assert_eq!(read_all(Transfer::Download, serve_body(size)), Ok(size));
+        assert!(read_all(Transfer::Answer, serve_body(size)).is_err());
     }
 
     #[test]
@@ -295,6 +435,7 @@ mod tests {
             headers: Vec::new(),
             body: None,
             follow_redirects: true,
+            transfer: Transfer::Answer,
         })
         .unwrap();
         assert_eq!(opened.head.header("content-type"), Some("audio/mpeg"));

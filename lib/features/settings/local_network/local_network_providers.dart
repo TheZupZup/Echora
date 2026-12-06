@@ -2,6 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../core/lifecycle/app_visibility.dart';
+import '../../../core/native/rust_http_client.dart';
+import '../../../core/platform/host_platform.dart';
 import '../../../core/services/local_network/local_network_access.dart';
 import '../../../core/services/local_network/local_network_address.dart';
 import '../../../core/services/local_network/local_network_permission.dart';
@@ -53,6 +55,38 @@ final localNetworkAccessProvider = Provider<LocalNetworkAccess>((ref) {
   return access;
 });
 
+/// How Navidrome/Subsonic, Jellyfin, Plex (server and plex.tv) and
+/// Audiobookshelf requests and the covers the artwork caches fetch travel, as
+/// a new client for each user (the folder browsers and the caches close
+/// their own).
+///
+/// On Linux and Android they go out through the Rust core ([RustHttpClient]),
+/// with TLS checked by the platform's own trust store: the system's CA bundle
+/// on Linux (native/linthra_core/tests/tls_*.rs), Android's trust manager on
+/// Android, which follows network_security_config.xml and so trusts the CAs
+/// the user installed. That config also allows cleartext app-wide, which the
+/// Rust core matches: it sends plain `http://` to whatever address it is
+/// given, as the platform's HTTP stack did here. Elsewhere through
+/// `package:http`.
+final serverTransportProvider = Provider<http.Client Function()>((ref) {
+  return switch (ref.watch(hostPlatformProvider)) {
+    HostPlatform.linux || HostPlatform.android => RustHttpClient.new,
+    _ => http.Client.new,
+  };
+});
+
+/// How tracks saved for offline use are downloaded from Jellyfin,
+/// Navidrome/Subsonic and Plex: through the Rust core on Linux and Android,
+/// as [serverTransportProvider], but with no overall time or size limit,
+/// since a lossless track can take minutes and be hundreds of megabytes. The
+/// downloaders stop a body that stalls.
+final serverDownloadTransportProvider = Provider<http.Client Function()>((ref) {
+  return switch (ref.watch(hostPlatformProvider)) {
+    HostPlatform.linux || HostPlatform.android => RustHttpClient.downloads,
+    _ => http.Client.new,
+  };
+});
+
 /// The [http.Client] a server client (Jellyfin, Navidrome/Subsonic, Plex,
 /// Audiobookshelf) talks through: a plain client behind the local network
 /// gate, so a request Android 17 would block fails at once with the reason
@@ -60,7 +94,7 @@ final localNetworkAccessProvider = Provider<LocalNetworkAccess>((ref) {
 /// own actions.
 ///
 /// [transport] is how the requests travel: a plain `package:http` client
-/// unless the caller hands another (see `subsonicTransportProvider`).
+/// unless the caller hands another (see [serverTransportProvider]).
 http.Client guardedServerHttpClient(Ref ref, {http.Client? transport}) =>
     LocalNetworkGuardedClient(
         transport ?? http.Client(), ref.watch(localNetworkAccessProvider));

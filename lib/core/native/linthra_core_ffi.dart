@@ -916,11 +916,16 @@ external Pointer<Uint16> linthraCueText(
 )
 external void linthraCueTextFree(Pointer<LinthraCueText> text);
 
-@Native<Pointer<LinthraCueTracks> Function(Pointer<Uint8>, Size)>(
-  symbol: 'linthra_cue_parse',
-  isLeaf: true,
-)
+@Native<
+    Pointer<LinthraCueTracks> Function(
+      Pointer<Uint8>,
+      Size,
+      Pointer<Uint8>,
+      Size,
+    )>(symbol: 'linthra_cue_parse', isLeaf: true)
 external Pointer<LinthraCueTracks> linthraCueParse(
+  Pointer<Uint8> path,
+  int pathLength,
   Pointer<Uint8> text,
   int length,
 );
@@ -943,6 +948,16 @@ external int linthraCueNumber(Pointer<LinthraCueTracks> tracks, int index);
 )
 external int linthraCueStartMs(Pointer<LinthraCueTracks> tracks, int index);
 
+@Native<Int64 Function(Pointer<LinthraCueTracks>, Size, Pointer<Uint8>)>(
+  symbol: 'linthra_cue_end_ms',
+  isLeaf: true,
+)
+external int linthraCueEndMs(
+  Pointer<LinthraCueTracks> tracks,
+  int index,
+  Pointer<Uint8> present,
+);
+
 @Native<
     Pointer<Uint8> Function(Pointer<LinthraCueTracks>, Size, Uint8,
         Pointer<Size>)>(symbol: 'linthra_cue_field', isLeaf: true)
@@ -958,6 +973,67 @@ external Pointer<Uint8> linthraCueField(
   isLeaf: true,
 )
 external void linthraCueTracksFree(Pointer<LinthraCueTracks> tracks);
+
+/// `DocumentPlan` on the Rust side (native/linthra_core/src/ffi/documents.rs).
+final class LinthraDocumentPlan extends Opaque {}
+
+/// The texts per document and per sheet, and the fields of an entry, of
+/// [linthraDocumentPlan], as in native/linthra_core/src/ffi/documents.rs.
+abstract final class LinthraDocuments {
+  static const int documentTexts = 4;
+  static const int sheetTexts = 2;
+  static const int entryFields = 6;
+}
+
+@Native<
+    Pointer<LinthraDocumentPlan> Function(
+      Pointer<Uint8>,
+      Size,
+      Pointer<Int64>,
+      Size,
+      Size,
+      Bool,
+    )>(symbol: 'linthra_document_plan', isLeaf: true)
+external Pointer<LinthraDocumentPlan> linthraDocumentPlan(
+  Pointer<Uint8> text,
+  int textLength,
+  Pointer<Int64> bounds,
+  int documents,
+  int sheets,
+  bool splitBySheets,
+);
+
+@Native<Size Function(Pointer<LinthraDocumentPlan>)>(
+  symbol: 'linthra_document_plan_count',
+  isLeaf: true,
+)
+external int linthraDocumentPlanCount(Pointer<LinthraDocumentPlan> plan);
+
+@Native<Bool Function(Pointer<LinthraDocumentPlan>, Size, Pointer<Int64>)>(
+  symbol: 'linthra_document_entry',
+  isLeaf: true,
+)
+external bool linthraDocumentEntry(
+  Pointer<LinthraDocumentPlan> plan,
+  int index,
+  Pointer<Int64> out,
+);
+
+@Native<
+    Pointer<Uint8> Function(Pointer<LinthraDocumentPlan>, Size, Uint8,
+        Pointer<Size>)>(symbol: 'linthra_document_cue_field', isLeaf: true)
+external Pointer<Uint8> linthraDocumentCueField(
+  Pointer<LinthraDocumentPlan> plan,
+  int index,
+  int field,
+  Pointer<Size> length,
+);
+
+@Native<Void Function(Pointer<LinthraDocumentPlan>)>(
+  symbol: 'linthra_document_plan_free',
+  isLeaf: true,
+)
+external void linthraDocumentPlanFree(Pointer<LinthraDocumentPlan> plan);
 
 @Native<Uint8 Function(Bool, Bool, Bool, Uint8)>(
   symbol: 'linthra_track_availability',

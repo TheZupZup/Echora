@@ -3,7 +3,7 @@
 //! with TLS checked by the platform's trust store.
 
 use crate::frb_generated::StreamSink;
-use crate::http::{self, Failure, Method, Request};
+use crate::http::{self, Failure, Method, Request, Transfer};
 
 pub struct HttpHeader {
     pub name: String,
@@ -41,17 +41,29 @@ const CHUNK: usize = 64 * 1024;
 /// as fast as Dart takes it: cancelling the stream stops the read and lets go
 /// of the connection, so a probe that wanted the headers never downloads the
 /// track.
+///
+/// A `download` has no overall time or size limit: it must start within a
+/// few minutes, and Dart stops one whose body stalls.
 pub fn http_fetch(
     method: String,
     url: String,
     headers: Vec<HttpHeader>,
     body: Option<Vec<u8>>,
     follow_redirects: bool,
+    download: bool,
     sink: StreamSink<HttpPart>,
 ) {
     std::thread::spawn(move || {
         let fetched = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-            fetch(&method, url, headers, body, follow_redirects, &sink)
+            fetch(
+                &method,
+                url,
+                headers,
+                body,
+                follow_redirects,
+                download,
+                &sink,
+            )
         }));
         if fetched.is_err() {
             // A panic is an answer that broke: say so, as a failure.
@@ -66,11 +78,13 @@ fn fetch(
     headers: Vec<HttpHeader>,
     body: Option<Vec<u8>>,
     follow_redirects: bool,
+    download: bool,
     sink: &StreamSink<HttpPart>,
 ) {
     let method = match method {
         "GET" => Method::Get,
         "POST" => Method::Post,
+        "DELETE" => Method::Delete,
         _ => {
             let _ = sink.add(failed(Failure::BadRequest));
             return;
@@ -82,6 +96,11 @@ fn fetch(
         headers: headers.into_iter().map(|h| (h.name, h.value)).collect(),
         body,
         follow_redirects,
+        transfer: if download {
+            Transfer::Download
+        } else {
+            Transfer::Answer
+        },
     };
     let mut opened = match http::open(&request) {
         Ok(opened) => opened,

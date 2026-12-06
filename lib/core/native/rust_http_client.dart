@@ -19,6 +19,17 @@ import 'linthra_bridge.dart';
 /// never carries the URL, which can hold credentials. A TLS failure reads as
 /// one (`handshake`, `certificate`) to the clients' classifiers.
 class RustHttpClient extends http.BaseClient {
+  /// An API client: each request has 20 seconds and at most 64 MB of body.
+  RustHttpClient() : download = false;
+
+  /// A client for tracks saved offline: no overall time or size limit, an
+  /// answer that starts within a few minutes. The caller stops a body that
+  /// stalls (see `downloadResponseBody`).
+  RustHttpClient.downloads() : download = true;
+
+  /// Whether requests are downloads (see [RustHttpClient.downloads]).
+  final bool download;
+
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     await LinthraBridgeLoader.ensureReady();
@@ -32,6 +43,7 @@ class RustHttpClient extends http.BaseClient {
       ],
       body: body.isEmpty && request.method == 'GET' ? null : body,
       followRedirects: request.followRedirects,
+      download: download,
     );
 
     final Completer<http.StreamedResponse> head =

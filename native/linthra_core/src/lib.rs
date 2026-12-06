@@ -66,6 +66,8 @@ pub mod queue_moves;
 #[cfg(test)]
 mod queue_moves_cases_test;
 pub mod remote_cache;
+#[cfg(test)]
+mod remote_cache_trim_cases_test;
 pub mod scan;
 pub mod search_rank;
 #[cfg(test)]

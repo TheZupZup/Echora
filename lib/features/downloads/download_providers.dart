@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 
 import '../../core/models/cache_size.dart';
 import '../../core/models/download_progress.dart';
@@ -17,6 +18,7 @@ import '../../core/sources/subsonic/subsonic_track_downloader.dart';
 import '../../data/repositories/download_repository_provider.dart';
 import '../../data/repositories/music_library_repository_provider.dart';
 import '../settings/jellyfin/jellyfin_settings_controller.dart';
+import '../settings/local_network/local_network_providers.dart';
 import '../settings/plex/plex_settings_controller.dart';
 import '../settings/subsonic/subsonic_settings_controller.dart';
 import 'download_catalog.dart';
@@ -228,9 +230,20 @@ final remoteTrackDownloaderOverride =
   // Read (not watch) the live sources lazily at fetch time, mirroring the
   // playback resolver — so the downloader is built once and signing in/out
   // doesn't rebuild it (which would reset in-flight download state).
+  final http.Client Function() transport =
+      ref.read(serverDownloadTransportProvider);
   return RoutingRemoteTrackDownloader(<RemoteTrackDownloader>[
-    JellyfinTrackDownloader(() => ref.read(jellyfinMusicSourceProvider)),
-    SubsonicTrackDownloader(() => ref.read(subsonicMusicSourceProvider)),
-    PlexTrackDownloader(() => ref.read(plexMusicSourceProvider)),
+    JellyfinTrackDownloader(
+      () => ref.read(jellyfinMusicSourceProvider),
+      httpClient: transport(),
+    ),
+    SubsonicTrackDownloader(
+      () => ref.read(subsonicMusicSourceProvider),
+      httpClient: transport(),
+    ),
+    PlexTrackDownloader(
+      () => ref.read(plexMusicSourceProvider),
+      httpClient: transport(),
+    ),
   ]);
 });

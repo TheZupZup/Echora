@@ -8,6 +8,7 @@ import '../../core/services/media_artwork_cache.dart';
 import '../../core/services/media_artwork_prewarm_service.dart';
 import '../../core/sources/plex/plex_artwork.dart';
 import '../../core/sources/subsonic/subsonic_artwork.dart';
+import '../settings/local_network/local_network_providers.dart';
 import '../settings/plex/plex_settings_controller.dart';
 import '../settings/subsonic/subsonic_settings_controller.dart';
 import 'player_providers.dart';
@@ -74,6 +75,7 @@ Uri? resolveMediaSessionArtworkUrl(
 /// fetch failure, it yields no artwork and playback is unaffected.
 final mediaArtworkCacheProvider = Provider<MediaArtworkCache>((ref) {
   final cache = MediaArtworkCache(
+    httpClient: ref.read(serverTransportProvider)(),
     resolveUrl: (Uri reference) => resolveMediaSessionArtworkUrl(
       reference,
       subsonic: ref.read(subsonicSettingsControllerProvider.notifier).session,

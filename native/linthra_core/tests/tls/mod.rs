@@ -167,5 +167,6 @@ pub fn get(url: &str) -> Result<linthra_core::http::Response, linthra_core::http
         headers: Vec::new(),
         body: None,
         follow_redirects: true,
+        transfer: linthra_core::http::Transfer::Answer,
     })
 }

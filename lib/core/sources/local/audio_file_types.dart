@@ -2,10 +2,11 @@ import 'package:path/path.dart' as p;
 
 /// The audio file extensions Linthra's local scanner recognizes.
 ///
-/// This is the Dart catalog's source of truth. Android's SAF scanner mirrors
-/// these values for its filename fallback because Kotlin cannot import a Dart
-/// constant; `audio_format_parity_test.dart` compares the two definitions so
-/// future additions cannot silently drift across the platform boundary.
+/// Android's SAF scanner (Kotlin) and the Rust core, which decides which
+/// Android documents are audio (`AUDIO_EXTENSIONS` in
+/// native/linthra_core/src/scan/documents.rs), hold the same list;
+/// `audio_format_parity_test.dart` compares the three so an addition can't
+/// drift across a platform boundary.
 abstract final class AudioFileTypes {
   /// Recognized extensions, lower-case and *without* the leading dot.
   static const Set<String> supportedExtensions = <String>{
@@ -36,24 +37,4 @@ abstract final class AudioFileTypes {
   /// files are represented in the local library.
   static bool isCueSheet(String path) =>
       p.extension(path).toLowerCase() == '.cue';
-
-  /// Whether [mimeType] denotes audio content (an `audio/*` type), regardless of
-  /// the file name. Lets the scanner keep a file the platform recognized by
-  /// content type even when its display name lacks a known extension. Matching
-  /// is case-insensitive; null/blank is not audio.
-  static bool isAudioMimeType(String? mimeType) {
-    if (mimeType == null) {
-      return false;
-    }
-    return mimeType.trim().toLowerCase().startsWith('audio/');
-  }
-
-  /// Whether a discovered document should be treated as audio: either its [name]
-  /// carries a recognized extension or its [mimeType] is `audio/*`.
-  ///
-  /// This keeps the supported-types decision in one place while accepting both
-  /// signals a content provider can offer, so neither an unknown MIME with a
-  /// valid extension nor a valid audio MIME with an odd extension is dropped.
-  static bool isSupportedDocument(String name, String? mimeType) =>
-      isSupported(name) || isAudioMimeType(mimeType);
 }

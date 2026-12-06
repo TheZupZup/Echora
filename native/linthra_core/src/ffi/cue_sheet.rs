@@ -3,9 +3,10 @@
 
 use std::ptr;
 
-use crate::cue_sheet::{decode, parse, CueTrack};
+use crate::cue_sheet::{decode, tracks as sheet_tracks, SheetTrack};
 
-/// Field index for [linthra_cue_field]: the FILE name (always there), then
+/// Field index for [linthra_cue_field]: the FILE joined to the sheet's
+/// folder (always there), then
 /// the title, performer, album and album performer (each may be absent).
 pub const CUE_FILE: u8 = 0;
 pub const CUE_TITLE: u8 = 1;
@@ -22,7 +23,7 @@ pub struct CueText {
 
 /// A parsed sheet, kept until freed.
 pub struct CueTracks {
-    tracks: Vec<CueTrack>,
+    tracks: Vec<SheetTrack>,
 }
 
 /// Decodes a sheet's bytes as `CueSheet.decode` does. Returns null only when
@@ -87,33 +88,34 @@ pub unsafe extern "C" fn linthra_cue_text_free(text: *mut CueText) {
     })
 }
 
-/// Parses a sheet's text (`len` bytes of UTF-8). Returns null when `text` is
-/// null with a non-zero length or is not UTF-8. Free it with
+/// Parses the text (`len` bytes of UTF-8) of the sheet at `path`
+/// (`path_len` bytes of UTF-8) as `CueSheet.parse` does. Returns null when
+/// either is null with a non-zero length or is not UTF-8. Free it with
 /// [linthra_cue_tracks_free].
 ///
 /// # Safety
 ///
-/// `text` must be null or valid for reads of `len` bytes.
+/// `path` and `text` must each be null or valid for reads of their length.
 #[no_mangle]
-pub unsafe extern "C" fn linthra_cue_parse(text: *const u8, len: usize) -> *mut CueTracks {
+pub unsafe extern "C" fn linthra_cue_parse(
+    path: *const u8,
+    path_len: usize,
+    text: *const u8,
+    len: usize,
+) -> *mut CueTracks {
     crate::ffi::guard(ptr::null_mut(), || {
-        crate::ffi::fail_safe(
-            || {
-                match array(text, len).and_then(|b| std::str::from_utf8(b).ok()) {
-                    // A sheet the parser panics on has no tracks: its audio file is
+        let utf8 = |bytes, n| array(bytes, n).and_then(|b| std::str::from_utf8(b).ok());
+        match (utf8(path, path_len), utf8(text, len)) {
+            (Some(path), Some(text)) => Box::into_raw(Box::new(CueTracks {
+                tracks: crate::ffi::fail_safe(
+                    || sheet_tracks(path, text),
+                    // Safe answer: a sheet with no tracks; its audio file is
                     // listed on its own, as for a sheet that can't be read.
-                    Some(text) => Box::into_raw(Box::new(CueTracks {
-                        tracks: crate::ffi::guard(Vec::new(), || parse(text)),
-                    })),
-                    None => ptr::null_mut(),
-                }
-            },
-            || match array(text, len) {
-                // Safe answer: a sheet with no tracks; its audio file is listed alone.
-                Some(_) => Box::into_raw(Box::new(CueTracks { tracks: Vec::new() })),
-                None => ptr::null_mut(),
-            },
-        )
+                    Vec::new,
+                ),
+            })),
+            _ => ptr::null_mut(),
+        }
     })
 }
 
@@ -134,7 +136,7 @@ pub unsafe extern "C" fn linthra_cue_track_count(tracks: *const CueTracks) -> us
 /// `tracks` must be null or live from [linthra_cue_parse].
 #[no_mangle]
 pub unsafe extern "C" fn linthra_cue_number(tracks: *const CueTracks, i: usize) -> i64 {
-    crate::ffi::guard(0, || track(tracks, i).map_or(0, |t| t.number))
+    crate::ffi::guard(0, || track(tracks, i).map_or(0, |t| t.track.number))
 }
 
 /// Track `i`'s start in milliseconds. 0 when `i` is out of range or `tracks`
@@ -145,7 +147,30 @@ pub unsafe extern "C" fn linthra_cue_number(tracks: *const CueTracks, i: usize) 
 /// `tracks` must be null or live from [linthra_cue_parse].
 #[no_mangle]
 pub unsafe extern "C" fn linthra_cue_start_ms(tracks: *const CueTracks, i: usize) -> i64 {
-    crate::ffi::guard(0, || track(tracks, i).map_or(0, |t| t.start_ms))
+    crate::ffi::guard(0, || track(tracks, i).map_or(0, |t| t.track.start_ms))
+}
+
+/// Track `i`'s end in milliseconds, where the next track cuts the same file
+/// later on; `present` is set to 1 then and to 0 when the end isn't known
+/// (or `i` is out of range, or `tracks` null).
+///
+/// # Safety
+///
+/// `tracks` must be null or live from [linthra_cue_parse]; `present` must be
+/// null or valid for one write.
+#[no_mangle]
+pub unsafe extern "C" fn linthra_cue_end_ms(
+    tracks: *const CueTracks,
+    i: usize,
+    present: *mut u8,
+) -> i64 {
+    crate::ffi::guard(0, || {
+        let end = track(tracks, i).and_then(|t| t.end_ms);
+        if !present.is_null() {
+            *present = u8::from(end.is_some());
+        }
+        end.unwrap_or(0)
+    })
 }
 
 /// One text field of track `i` as UTF-8 bytes, its length written to `len`.
@@ -164,14 +189,16 @@ pub unsafe extern "C" fn linthra_cue_field(
     len: *mut usize,
 ) -> *const u8 {
     crate::ffi::guard(ptr::null(), || {
-        let text = track(tracks, i).and_then(|t| match field {
-            CUE_FILE => Some(t.file.as_str()),
-            CUE_TITLE => t.title.as_deref(),
-            CUE_PERFORMER => t.performer.as_deref(),
-            CUE_ALBUM => t.album.as_deref(),
-            CUE_ALBUM_PERFORMER => t.album_performer.as_deref(),
-            _ => None,
-        });
+        let text = track(tracks, i)
+            .map(|t| &t.track)
+            .and_then(|t| match field {
+                CUE_FILE => Some(t.file.as_str()),
+                CUE_TITLE => t.title.as_deref(),
+                CUE_PERFORMER => t.performer.as_deref(),
+                CUE_ALBUM => t.album.as_deref(),
+                CUE_ALBUM_PERFORMER => t.album_performer.as_deref(),
+                _ => None,
+            });
         if !len.is_null() {
             *len = text.map_or(0, str::len);
         }
@@ -194,7 +221,7 @@ pub unsafe extern "C" fn linthra_cue_tracks_free(tracks: *mut CueTracks) {
     })
 }
 
-unsafe fn track<'a>(tracks: *const CueTracks, i: usize) -> Option<&'a CueTrack> {
+unsafe fn track<'a>(tracks: *const CueTracks, i: usize) -> Option<&'a SheetTrack> {
     tracks.as_ref()?.tracks.get(i)
 }
 
@@ -219,15 +246,22 @@ mod tests {
 
     #[test]
     fn parses_through_the_abi() {
-        let sheet = b"FILE a.flac WAVE\nTRACK 01 AUDIO\nINDEX 01 00:02:00\n";
+        let sheet = b"FILE a.flac WAVE\nTRACK 01 AUDIO\nINDEX 01 00:02:00\n\
+                      TRACK 02 AUDIO\nINDEX 01 00:03:00\n";
+        let path = b"/m/A/disc.cue";
         unsafe {
-            let tracks = linthra_cue_parse(sheet.as_ptr(), sheet.len());
-            assert_eq!(linthra_cue_track_count(tracks), 1);
+            let tracks = linthra_cue_parse(path.as_ptr(), path.len(), sheet.as_ptr(), sheet.len());
+            assert_eq!(linthra_cue_track_count(tracks), 2);
             assert_eq!(linthra_cue_number(tracks, 0), 1);
             assert_eq!(linthra_cue_start_ms(tracks, 0), 2000);
+            let mut present = 9;
+            assert_eq!(linthra_cue_end_ms(tracks, 0, &mut present), 3000);
+            assert_eq!(present, 1);
+            assert_eq!(linthra_cue_end_ms(tracks, 1, &mut present), 0);
+            assert_eq!(present, 0);
             let mut len = 99;
             let file = linthra_cue_field(tracks, 0, CUE_FILE, &mut len);
-            assert_eq!(std::slice::from_raw_parts(file, len), b"a.flac");
+            assert_eq!(std::slice::from_raw_parts(file, len), b"/m/A/a.flac");
             assert!(linthra_cue_field(tracks, 0, CUE_TITLE, &mut len).is_null());
             assert_eq!(len, 0);
             linthra_cue_tracks_free(tracks);
@@ -236,7 +270,9 @@ mod tests {
 
     #[test]
     fn refuses_text_that_is_not_utf8() {
-        let tracks = unsafe { linthra_cue_parse([0xFFu8].as_ptr(), 1) };
+        let tracks = unsafe { linthra_cue_parse(ptr::null(), 0, [0xFFu8].as_ptr(), 1) };
+        assert!(tracks.is_null());
+        let tracks = unsafe { linthra_cue_parse([0xFFu8].as_ptr(), 1, ptr::null(), 0) };
         assert!(tracks.is_null());
     }
 

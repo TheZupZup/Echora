@@ -487,6 +487,45 @@ void main() {
       expect(c.read(localScanReportProvider)?.readFailures, 2);
     });
 
+    test('keeps the tracks a CUE sheet cut when the card goes mid-walk',
+        () async {
+      const SafAudioDocument rip = SafAudioDocument(
+        uri: '$tree/document/primary%3AMusic%2FB%2Frip.flac',
+        name: 'rip.flac',
+        relativePath: 'B/rip.flac',
+      );
+      const SafCueSheet sheet = SafCueSheet(
+        uri: '$tree/document/primary%3AMusic%2FB%2Frip.cue',
+        relativePath: 'B/rip.cue',
+        contents: 'FILE "rip.flac" WAVE\n'
+            'TRACK 01 AUDIO\nTITLE "One"\nINDEX 01 00:00:00\n'
+            'TRACK 02 AUDIO\nTITLE "Two"\nINDEX 01 03:00:00\n',
+      );
+      saf.documents = <SafAudioDocument>[inA, rip];
+      saf.cueSheets = <SafCueSheet>[sheet];
+      final ProviderContainer c = container();
+      await scan(c);
+      final List<String> indexed = await catalogUris();
+      expect(indexed, hasLength(3));
+      expect(
+        (await stored.getAllTracks()).map((Track t) => t.title),
+        containsAll(<String>['One', 'Two']),
+      );
+
+      // The card goes after the sheet was read but before its audio was
+      // listed: the sheet now names nothing, and the walk counts the folder
+      // it lost. Neither half of the rip may be dropped.
+      saf.documents = <SafAudioDocument>[inA];
+      saf.readFailures = 1;
+      await scan(c);
+      expect(await catalogUris(), indexed);
+
+      // Gone entirely, sheet included, on a walk that still lost a folder.
+      saf.cueSheets = <SafCueSheet>[];
+      await scan(c);
+      expect(await catalogUris(), indexed);
+    });
+
     test('a walk that reads the whole tree again removes what is gone',
         () async {
       final ProviderContainer c = container();

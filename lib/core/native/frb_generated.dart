@@ -88,7 +88,7 @@ class LinthraBridge extends BaseEntrypoint<LinthraBridgeApi,
   String get codegenVersion => '2.11.1';
 
   @override
-  int get rustContentHash => 492605082;
+  int get rustContentHash => 1644360311;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -419,7 +419,8 @@ abstract class LinthraBridgeApi extends BaseApi {
       required String url,
       required List<HttpHeader> headers,
       Uint8List? body,
-      required bool followRedirects});
+      required bool followRedirects,
+      required bool download});
 
   Future<bool> crateApiScanIsFileGone(
       {required String path, required String root, required int stallLimitMs});
@@ -696,6 +697,11 @@ abstract class LinthraBridgeApi extends BaseApi {
       required String method,
       required SubsonicLogin login,
       required List<SubsonicParam> params});
+
+  Uint32List crateApiCachesTrimRemoteCacheIndex(
+      {required List<RemoteCacheStamp> records,
+      required PlatformInt64 nowMs,
+      required PlatformInt64 maxEntries});
 
   Future<FolderWalk> crateApiScanWalkFolder(
       {required String folder, required int stallLimitMs});
@@ -3282,7 +3288,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       required String url,
       required List<HttpHeader> headers,
       Uint8List? body,
-      required bool followRedirects}) {
+      required bool followRedirects,
+      required bool download}) {
     final sink = RustStreamSink<HttpPart>();
     unawaited(handler.executeNormal(NormalTask(
       callFfi: (port_) {
@@ -3292,6 +3299,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_list_http_header(headers, serializer);
         sse_encode_opt_list_prim_u_8_strict(body, serializer);
         sse_encode_bool(followRedirects, serializer);
+        sse_encode_bool(download, serializer);
         sse_encode_StreamSink_http_part_Sse(sink, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
             funcId: 90, port: port_);
@@ -3301,7 +3309,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         decodeErrorData: null,
       ),
       constMeta: kCrateApiHttpHttpFetchConstMeta,
-      argValues: [method, url, headers, body, followRedirects, sink],
+      argValues: [method, url, headers, body, followRedirects, download, sink],
       apiImpl: this,
     )));
     return sink.stream;
@@ -3315,6 +3323,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
           "headers",
           "body",
           "followRedirects",
+          "download",
           "sink"
         ],
       );
@@ -5447,6 +5456,35 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       );
 
   @override
+  Uint32List crateApiCachesTrimRemoteCacheIndex(
+      {required List<RemoteCacheStamp> records,
+      required PlatformInt64 nowMs,
+      required PlatformInt64 maxEntries}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_list_remote_cache_stamp(records, serializer);
+        sse_encode_i_64(nowMs, serializer);
+        sse_encode_i_64(maxEntries, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 170)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_list_prim_u_32_strict,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiCachesTrimRemoteCacheIndexConstMeta,
+      argValues: [records, nowMs, maxEntries],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiCachesTrimRemoteCacheIndexConstMeta =>
+      const TaskConstMeta(
+        debugName: "trim_remote_cache_index",
+        argNames: ["records", "nowMs", "maxEntries"],
+      );
+
+  @override
   Future<FolderWalk> crateApiScanWalkFolder(
       {required String folder, required int stallLimitMs}) {
     return handler.executeNormal(NormalTask(
@@ -5455,7 +5493,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(folder, serializer);
         sse_encode_u_32(stallLimitMs, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 170, port: port_);
+            funcId: 171, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_folder_walk,
@@ -5482,7 +5520,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         sse_encode_String(name, serializer);
         sse_encode_list_prim_u_8_loose(bytes, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 171, port: port_);
+            funcId: 172, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_unit,
@@ -7004,6 +7042,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  List<RemoteCacheStamp> dco_decode_list_remote_cache_stamp(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_remote_cache_stamp).toList();
+  }
+
+  @protected
   List<SessionOwner> dco_decode_list_session_owner(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_session_owner).toList();
@@ -8016,6 +8060,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       source: dco_decode_String(arr[1]),
       recordedMs: dco_decode_i_64(arr[2]),
       expiresMs: dco_decode_i_64(arr[3]),
+    );
+  }
+
+  @protected
+  RemoteCacheStamp dco_decode_remote_cache_stamp(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return RemoteCacheStamp(
+      recordedMs: dco_decode_i_64(arr[0]),
+      expiresMs: dco_decode_i_64(arr[1]),
     );
   }
 
@@ -10105,6 +10161,19 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  List<RemoteCacheStamp> sse_decode_list_remote_cache_stamp(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    final len_ = sse_decode_i_32(deserializer);
+    final ans_ = <RemoteCacheStamp>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_remote_cache_stamp(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<SessionOwner> sse_decode_list_session_owner(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -11382,6 +11451,15 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         source: var_source,
         recordedMs: var_recordedMs,
         expiresMs: var_expiresMs);
+  }
+
+  @protected
+  RemoteCacheStamp sse_decode_remote_cache_stamp(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_recordedMs = sse_decode_i_64(deserializer);
+    final var_expiresMs = sse_decode_i_64(deserializer);
+    return RemoteCacheStamp(
+        recordedMs: var_recordedMs, expiresMs: var_expiresMs);
   }
 
   @protected
@@ -13253,6 +13331,16 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_list_remote_cache_stamp(
+      List<RemoteCacheStamp> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_remote_cache_stamp(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_session_owner(
       List<SessionOwner> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -14304,6 +14392,14 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_list_prim_u_16_strict(self.key, serializer);
     sse_encode_String(self.source, serializer);
+    sse_encode_i_64(self.recordedMs, serializer);
+    sse_encode_i_64(self.expiresMs, serializer);
+  }
+
+  @protected
+  void sse_encode_remote_cache_stamp(
+      RemoteCacheStamp self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_64(self.recordedMs, serializer);
     sse_encode_i_64(self.expiresMs, serializer);
   }
