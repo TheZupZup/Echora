@@ -4,8 +4,11 @@
 pub mod documents;
 pub mod files;
 pub mod incremental;
+pub mod listing;
 pub mod mapper;
 pub mod walk;
 
 #[cfg(test)]
 mod documents_cases_test;
+#[cfg(test)]
+mod listing_cases_test;

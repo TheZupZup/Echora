@@ -40,12 +40,17 @@ Future<bool> isFileGone(
     LinthraBridge.instance.api.crateApiScanIsFileGone(
         path: path, root: root, stallLimitMs: stallLimitMs);
 
-/// The bytes of the file at `path`, or `None` when it can't be read in full
-/// within `stall_limit_ms`.
-Future<Uint8List?> readFile(
-        {required String path, required int stallLimitMs}) =>
-    LinthraBridge.instance.api
-        .crateApiScanReadFile(path: path, stallLimitMs: stallLimitMs);
+/// Reads each of `sheets` (waiting at most `stall_limit_ms` for each) and
+/// gives the tracks they cut from `audio`, for `LocalMusicSource._scanFiles`
+/// (see `scan::listing::cuts`). A sheet that can't be read cuts nothing, and
+/// so does every sheet if the rule panics: the audio then stays listed on
+/// its own, never dropped.
+Future<List<SheetCut>> cutBySheets(
+        {required List<String> audio,
+        required List<String> sheets,
+        required int stallLimitMs}) =>
+    LinthraBridge.instance.api.crateApiScanCutBySheets(
+        audio: audio, sheets: sheets, stallLimitMs: stallLimitMs);
 
 /// A file's size and last-modified time (`LocalFileStamp`).
 class FileStamp {
@@ -106,6 +111,74 @@ class FolderWalk {
           unreadable == other.unreadable &&
           unopenable == other.unopenable &&
           failure == other.failure;
+}
+
+/// One track a CUE sheet cuts from a listed audio file.
+class SheetCut {
+  /// The audio file, as an index into the audio paths given.
+  final int audio;
+
+  /// The sheet, as an index into the sheet paths given.
+  final int sheet;
+
+  /// The key the catalog may already hold the track under
+  /// (`CueTrackUri.forTrack` of the audio path as listed).
+  final String uri;
+  final PlatformInt64 number;
+
+  /// The sheet's FILE, joined to its folder and normalized.
+  final String file;
+  final PlatformInt64 startMs;
+  final PlatformInt64? endMs;
+  final String? title;
+  final String? performer;
+  final String? album;
+  final String? albumPerformer;
+
+  const SheetCut({
+    required this.audio,
+    required this.sheet,
+    required this.uri,
+    required this.number,
+    required this.file,
+    required this.startMs,
+    this.endMs,
+    this.title,
+    this.performer,
+    this.album,
+    this.albumPerformer,
+  });
+
+  @override
+  int get hashCode =>
+      audio.hashCode ^
+      sheet.hashCode ^
+      uri.hashCode ^
+      number.hashCode ^
+      file.hashCode ^
+      startMs.hashCode ^
+      endMs.hashCode ^
+      title.hashCode ^
+      performer.hashCode ^
+      album.hashCode ^
+      albumPerformer.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SheetCut &&
+          runtimeType == other.runtimeType &&
+          audio == other.audio &&
+          sheet == other.sheet &&
+          uri == other.uri &&
+          number == other.number &&
+          file == other.file &&
+          startMs == other.startMs &&
+          endMs == other.endMs &&
+          title == other.title &&
+          performer == other.performer &&
+          album == other.album &&
+          albumPerformer == other.albumPerformer;
 }
 
 /// Why a walk failed, for Dart to classify into a `LocalRootFault`.

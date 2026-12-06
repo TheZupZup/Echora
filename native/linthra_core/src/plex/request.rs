@@ -214,32 +214,15 @@ fn is_js_space(c: char) -> bool {
     )
 }
 
-/// Appends `text` as `Uri.encodeComponent` writes it: ASCII letters, digits
-/// and `-_.!~*'()` as they are, every other UTF-8 byte as `%XX`.
-fn component(out: &mut String, text: &str) {
-    for b in text.bytes() {
-        if b.is_ascii_alphanumeric()
-            || matches!(
-                b,
-                b'-' | b'_' | b'.' | b'!' | b'~' | b'*' | b'\'' | b'(' | b')'
-            )
-        {
-            out.push(char::from(b));
-        } else {
-            out.push_str(&format!("%{b:02X}"));
-        }
-    }
-}
-
 /// plex.tv: the path (and query) switching to the home user `uuid`, with the
 /// profile's `pin` when it has one.
 pub fn tv_switch_user(uuid: &str, pin: Option<&str>) -> String {
     let mut out = String::from("/api/v2/home/users/");
-    component(&mut out, uuid);
+    url::component(&mut out, uuid);
     out.push_str("/switch");
     if let Some(pin) = pin.filter(|p| !p.is_empty()) {
         out.push_str("?pin=");
-        component(&mut out, pin);
+        url::component(&mut out, pin);
     }
     out
 }
@@ -247,11 +230,11 @@ pub fn tv_switch_user(uuid: &str, pin: Option<&str>) -> String {
 /// plex.tv's sign-in page: the parameters it reads from the fragment.
 pub fn tv_auth_app(client_identifier: &str, code: &str, product: &str) -> String {
     let mut out = String::from("clientID=");
-    component(&mut out, client_identifier);
+    url::component(&mut out, client_identifier);
     out.push_str("&code=");
-    component(&mut out, code);
+    url::component(&mut out, code);
     out.push_str("&context%5Bdevice%5D%5Bproduct%5D=");
-    component(&mut out, product);
+    url::component(&mut out, product);
     out
 }
 
