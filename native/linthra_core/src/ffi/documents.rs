@@ -86,7 +86,7 @@ unsafe fn listing<'a>(
         std::slice::from_raw_parts(bounds, pairs.checked_mul(2)?)
     };
     let mut texts = Vec::with_capacity(pairs);
-    for pair in bounds.chunks_exact(2) {
+    for pair in bounds.as_chunks::<2>().0 {
         let (start, len) = (pair[0], pair[1]);
         if len < 0 {
             texts.push(None);
@@ -98,7 +98,9 @@ unsafe fn listing<'a>(
     }
     let (doc_texts, sheet_texts) = texts.split_at(documents * DOCUMENT_TEXTS);
     let docs = doc_texts
-        .chunks_exact(DOCUMENT_TEXTS)
+        .as_chunks::<DOCUMENT_TEXTS>()
+        .0
+        .iter()
         .map(|t| {
             Some(Document {
                 uri: t[0]?,
@@ -109,7 +111,9 @@ unsafe fn listing<'a>(
         })
         .collect::<Option<Vec<_>>>()?;
     let cue_sheets = sheet_texts
-        .chunks_exact(SHEET_TEXTS)
+        .as_chunks::<SHEET_TEXTS>()
+        .0
+        .iter()
         .map(|t| {
             Some(Sheet {
                 relative_path: t[0]?,
