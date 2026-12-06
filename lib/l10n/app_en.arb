@@ -56,6 +56,274 @@
   "settingsSupportTitle": "Support Linthra",
   "settingsSupportSubtitle": "Help keep Linthra free and open source",
   "settingsSupportCardBody": "Help keep Linthra free and open source. Support is always optional.",
+  "libraryLoadingArtist": "Loading artist",
+  "libraryArtistNotFound": "Artist not found",
+  "libraryArtistRemoved": "They may have been removed from your library.",
+  "libraryAddAllToPlaylist": "Add all songs to playlist",
+  "libraryAlbums": "Albums",
+  "librarySongs": "Songs",
+  "libraryCancelSelection": "Cancel selection",
+  "libraryPlayAll": "Play all",
+  "libraryShuffleAll": "Shuffle all",
+  "libraryArtists": "Artists",
+  "libraryAll": "All",
+  "libraryNoSyncedSongs": "No songs in the synced catalog",
+  "libraryBrowseFromFolders": "You can still browse the connected server from Folders.",
+  "libraryNoSyncedAlbums": "No albums in the synced catalog",
+  "librarySortingAlbums": "Sorting your albums",
+  "libraryPickAlbum": "Pick an album to see its songs here.",
+  "libraryNoSyncedArtists": "No artists in the synced catalog",
+  "libraryPickArtist": "Pick an artist to see their albums here.",
+  "librarySortingSongs": "Sorting your songs",
+  "libraryRemoveOfflineCopies": "Remove offline copies",
+  "libraryRemoveFromLinthra": "Remove from Linthra",
+  "librarySyncingMessage": "Your songs will appear here as soon as they’re in. You can browse the connected server from Folders meanwhile.",
+  "libraryNoResults": "No results found.",
+  "libraryTryDifferentSearch": "Try a different search.",
+  "libraryScanningMessage": "This may take a moment. Your songs will appear here as soon as they're in.",
+  "libraryFoldersUnavailable": "{count, plural, =1{Your music folder isn't available} other{{count} of your music folders aren't available}}",
+  "@libraryFoldersUnavailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryNoMusicFound": "No music found",
+  "libraryNoFolderSelected": "No music folder selected",
+  "libraryDeviceNoAudio": "Android's music library reported no audio on this device.",
+  "libraryNothingInFolders": "Nothing playable turned up in your {count} music folders.",
+  "@libraryNothingInFolders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryNothingInFolder": "Nothing playable turned up in:\n{folder}",
+  "@libraryNothingInFolder": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryChooseFolderHint": "Choose a folder on your device to scan for music.",
+  "libraryChooseFolderAgain": "Choose the folder again so Linthra can read it.",
+  "libraryRescanDevice": "Rescan this device",
+  "libraryRescanFolders": "Rescan folders",
+  "libraryRescanFolder": "Rescan folder",
+  "libraryUseFolderInstead": "Use a folder instead",
+  "libraryAddAFolder": "Add a folder",
+  "libraryChangeFolder": "Change folder",
+  "librarySelectFolder": "Select a folder",
+  "libraryLoadFailed": "Couldn't load your library",
+  "commonRetry": "Retry",
+  "libraryLoadingAlbum": "Loading album",
+  "libraryAlbumNotFound": "Album not found",
+  "libraryAlbumRemoved": "It may have been removed from your library.",
+  "libraryDownloadAll": "Download all songs",
+  "libraryMoreAlbumActions": "More album actions",
+  "foldersAddMusicFolder": "Add music folder",
+  "foldersLoading": "Loading folders",
+  "foldersNone": "No music folders yet",
+  "foldersNoneHint": "Add a folder from this device, or connect Jellyfin or Navidrome / Subsonic to browse its folder hierarchy.",
+  "foldersAddFolder": "Add folder",
+  "foldersOnThisDevice": "On this device",
+  "foldersManageHint": "Rescan, remove or forget these in Settings ▸ Connections ▸ Local music.",
+  "foldersLoadFailed": "Could not load folders from {source}.",
+  "@foldersLoadFailed": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "foldersNoneReported": "No music folders reported",
+  "foldersBack": "Back to previous folder",
+  "foldersOpenFailed": "Could not open this folder.",
+  "foldersEmpty": "This folder is empty",
+  "foldersEmptyHint": "No child folders or playable songs were found.",
+  "commonTryAgain": "Try again",
+  "libraryRemoveOneQuestion": "Remove “{title}” from Linthra? This will not delete the original file or server item.",
+  "@libraryRemoveOneQuestion": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryRemoveManyQuestion": "Remove {count} songs from Linthra? This will not delete the original files or server items.",
+  "@libraryRemoveManyQuestion": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonRemove": "Remove",
+  "libraryRemovedOne": "Removed “{title}” from Linthra.",
+  "@libraryRemovedOne": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryRemovedMany": "Removed {count} songs from Linthra.",
+  "@libraryRemovedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryRemoveOfflineCopy": "Remove offline copy",
+  "libraryRemoveOfflineOneQuestion": "Remove offline copy of “{title}”? You can still stream it if your server is available.",
+  "@libraryRemoveOfflineOneQuestion": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryRemoveOfflineManyQuestion": "Remove offline copies for {count} songs?",
+  "@libraryRemoveOfflineManyQuestion": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryRemovedOffline": "{count, plural, =1{Removed offline copy for 1 song.} other{Removed offline copies for {count} songs.}}",
+  "@libraryRemovedOffline": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryRemovedOfflineFailed": " {count} failed.",
+  "@libraryRemovedOfflineFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryRemovedOfflineSkipped": " {count} skipped (currently playing).",
+  "@libraryRemovedOfflineSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alphabetJumpSymbol": "{kind, select, artists{Jump to artists starting with a number or symbol} albums{Jump to albums starting with a number or symbol} other{Jump to songs starting with a number or symbol}}",
+  "@alphabetJumpSymbol": {
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "alphabetJumpNoAlbum": "Jump to songs with no album",
+  "alphabetJumpNoArtist": "Jump to songs with no artist",
+  "alphabetJumpTo": "Jump to {letter}",
+  "@alphabetJumpTo": {
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryPlayNext": "Play next",
+  "libraryAddToQueue": "Add to queue",
+  "libraryMoreActions": "More actions",
+  "libraryAddToFavorites": "Add to favorites",
+  "libraryDownloadOffline": "Download for offline",
+  "libraryCancelDownload": "Cancel download",
+  "libraryRetryDownload": "Retry download",
+  "libraryShowAlbum": "Show album",
+  "libraryShowArtist": "Show artist",
+  "localRootSelectAgain": "Select folder again",
+  "localRootEmptyOnPurpose": "It's empty on purpose",
+  "localRootRemoveFolder": "Remove folder",
+  "localRootRemoveHint": "Removing a folder only takes it out of Linthra. Your files are never deleted.",
+  "trackStatusQueued": "Queued",
+  "trackStatusDownloading": "Downloading",
+  "trackStatusDownloadFailed": "Download failed",
+  "trackStatusDownloaded": "Downloaded",
+  "trackStatusCached": "Cached for offline play",
+  "trackStatusOfflineCopy": "Playing from offline copy",
+  "sortTitleAsc": "Title (A to Z)",
+  "sortTitleDesc": "Title (Z to A)",
+  "sortArtistAsc": "Artist (A to Z)",
+  "sortArtistDesc": "Artist (Z to A)",
+  "sortAlbumAsc": "Album (A to Z)",
+  "sortAlbumDesc": "Album (Z to A)",
+  "sortNewest": "Date added (newest first)",
+  "sortOldest": "Date added (oldest first)",
+  "sortSongs": "Sort songs",
+  "sortAlbums": "Sort albums",
+  "searchKindArtist": "Artist",
+  "searchKindAlbum": "Album",
+  "searchQuick": "Quick search",
+  "searchHintAll": "Search songs, albums, artists, playlists",
+  "searchClear": "Clear search",
+  "searchLoadingLibrary": "Loading your library…",
+  "searchReadySoon": "Search will be ready in a moment.",
+  "searchYourLibrary": "Search your library",
+  "searchScope": "Songs, albums, artists and playlists.",
+  "searchSearching": "Searching…",
+  "searchPartialTitle": "Some of your library could not be loaded",
+  "searchPartialMessage": "Search results are incomplete until it loads again.",
+  "searchNoResultsFor": "No results for “{query}”",
+  "@searchNoResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTryFewer": "Try fewer words, or part of a name.",
+  "searchKeyboardHint": "↑ ↓ to move · Enter to open · Esc to close",
+  "searchHintLibrary": "Search songs, albums, artists",
+  "librarySyncingOne": "Your {source} library is syncing",
+  "@librarySyncingOne": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySyncingMany": "Your libraries are syncing",
+  "localRootMediaOffTitle": "Device music access is off",
+  "localRootMediaOffExplanation": "Linthra can no longer read this device's music library. The music it already indexed stays in your library.",
+  "localRootMediaOffGuidance": "Re-enable music access in Android settings, then retry. You can use a folder instead at any time.",
+  "localRootMediaErrorTitle": "Device music can't be read",
+  "localRootMediaErrorExplanation": "Linthra couldn't read this device's music library, and Android didn't say why. The music it already indexed stays in your library.",
+  "localRootMediaErrorGuidance": "Retry. You can select a folder instead at any time.",
+  "localRootRevokedTitle": "Folder access was revoked",
+  "localRootRevokedExplanation": "Linthra no longer has permission to read this folder. Its music stays in your library.",
+  "localRootRevokedGuidance": "Select the folder again with the system folder chooser to restore access.",
+  "localRootMissingTitle": "Folder not found",
+  "localRootMissingExplanation": "Linthra can't find this folder any more. The drive may be disconnected, or the folder may have been moved, renamed or deleted. Its music stays in your library either way.",
+  "localRootMissingGuidance": "Reconnect the drive and retry, or select the folder again if the music moved.",
+  "localRootDeniedTitle": "Permission denied",
+  "localRootDeniedExplanation": "This folder is still there, but Linthra isn't allowed to read it. Its permissions may have changed, or the access Linthra was given was withdrawn. Its music stays in your library.",
+  "localRootDeniedGuidance": "Check the folder's permissions and retry, or select the folder again to grant access.",
+  "localRootUnavailableTitle": "Storage isn't responding",
+  "localRootUnavailableExplanation": "The drive or network share this folder lives on isn't responding right now. Nothing about your setup changed, and its music stays in your library.",
+  "localRootUnavailableGuidance": "Reconnect it, or wait for it to come back: Linthra retries on its own and picks the folder up as soon as it answers.",
+  "localRootUnknownTitle": "Folder can't be read",
+  "localRootUnknownExplanation": "Linthra couldn't read this folder, and the system didn't say why. Its music stays in your library.",
+  "localRootUnknownGuidance": "Retry, or select the folder again to restore access.",
+  "localRootEmptyTitle": "Folder is empty",
+  "localRootEmptyExplanation": "This folder is there but empty, though your library has music from it. If it's a drive or network share, it may not be mounted. Its music stays in your library.",
+  "localRootEmptyGuidance": "Mount the drive or share and Linthra picks the folder up on its own. If you emptied it on purpose, say so to take its music out of your library.",
+  "libraryScanFailed": "Couldn't scan that folder. Try selecting it again, or pick a different folder.",
+  "libraryOpenFailed": "Couldn't open your music library. Try again, or rescan your music folder.",
   "languageSystemDefault": "System default",
   "@languageSystemDefault": {
     "description": "Language option that follows the device language."
@@ -211,6 +479,210 @@
     }
   },
   "commonCancel": "Cancel",
+  "playlistNotFound": "Playlist not found",
+  "playlistMaybeDeleted": "It may have been deleted.",
+  "playlistActions": "Playlist actions",
+  "playlistRename": "Rename",
+  "playlistDownloadAll": "Download all",
+  "playlistDelete": "Delete playlist",
+  "playlistLoading": "Loading playlist",
+  "playlistLoadFailed": "Couldn't load this playlist",
+  "commonTryAgainInAMoment": "Try again in a moment.",
+  "playlistNoSongs": "No songs yet",
+  "playlistMissingSongs": "{count, plural, =1{1 song is no longer in your library.} other{{count} songs are no longer in your library.}}",
+  "@playlistMissingSongs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistAddSongsHint": "Add songs from your library or the Now Playing screen.",
+  "playlistTrackActions": "Track actions",
+  "playlistAddToFavorites": "Add to favorites",
+  "playlistPlayNext": "Play next",
+  "playlistAddToQueue": "Add to queue",
+  "playlistRemoveFrom": "Remove from playlist",
+  "playlistCancelSelection": "Cancel selection",
+  "playlistRemoveOfflineCopies": "Remove offline copies",
+  "playlistRemoveFromLinthra": "Remove from Linthra",
+  "playlistDeleteQuestion": "Delete playlist “{name}”? This removes the playlist from Linthra. Synced playlists may also be removed from the server if sync is enabled.",
+  "@playlistDeleteQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistDeleteConfirm": "Delete",
+  "playlistRemovedOne": "Removed “{title}” from playlist.",
+  "@playlistRemovedOne": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistUndo": "Undo",
+  "playlistRemoveOneQuestion": "Remove “{title}” from this playlist?",
+  "@playlistRemoveOneQuestion": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistRemoveManyQuestion": "Remove {count} songs from this playlist?",
+  "@playlistRemoveManyQuestion": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistRemoveConfirm": "Remove",
+  "playlistRemovedSingle": "Removed 1 song from playlist.",
+  "playlistRemovedMany": "Removed {count} songs from playlist.",
+  "@playlistRemovedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistNew": "New playlist",
+  "favoritesTitle": "Favorites",
+  "mixFavoritesDescription": "Tracks you’ve liked",
+  "mixesTitle": "Smart mixes",
+  "mixesMadeByLinthra": "Made by Linthra",
+  "playlistsLoading": "Loading playlists",
+  "playlistsNone": "No playlists yet",
+  "playlistsNoneSynced": "Create one with “New playlist”. Your server playlists appear here after you sync your library.",
+  "playlistsNoneLocal": "Create one with “New playlist”, or sign in to Jellyfin or Navidrome in Settings to import your server playlists.",
+  "playlistsLoadFailed": "Couldn't load your playlists",
+  "playlistAddManyTitle": "Add {count} songs to playlist",
+  "@playlistAddManyTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistsCreateToAdd": "Create one to start adding songs.",
+  "playlistCreate": "Create",
+  "playlistRenameTitle": "Rename playlist",
+  "playlistSave": "Save",
+  "playlistName": "Name",
+  "playlistNameHint": "My playlist",
+  "playlistDescription": "Description (optional)",
+  "playlistSyncWith": "Sync with {server}",
+  "@playlistSyncWith": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistSyncWithHint": "Create this playlist on your server too.",
+  "playlistSyncTo": "Sync to",
+  "playlistDeviceOnly": "On this device only",
+  "favoritesLoading": "Loading favorites",
+  "favoritesNone": "No favorites yet",
+  "favoritesNoneHint": "Use the heart on a track to add it here.",
+  "favoritesLoadFailed": "Couldn't load your favorites",
+  "mixNotFound": "Mix not found",
+  "mixNoLongerAvailable": "This smart mix is no longer available.",
+  "mixLoadingTracks": "Loading tracks",
+  "mixBuildFailed": "Couldn't build this mix",
+  "mixEmpty": "Nothing here yet",
+  "mixesLoading": "Loading smart mixes",
+  "mixesBuildFailed": "Couldn't build your mixes",
+  "playlistOnlyServerTracks": "Only {server} tracks can be added to {name}.",
+  "@playlistOnlyServerTracks": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAlreadyHasOne": "That song's already in {name}.",
+  "@playlistAlreadyHasOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAlreadyHasMany": "Those songs are already in {name}.",
+  "@playlistAlreadyHasMany": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAddedOne": "Added to {name}.",
+  "@playlistAddedOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAddedMany": "Added {count} songs to {name}.",
+  "@playlistAddedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAddedWithSkipped": "{base} {count} skipped (already added or not supported).",
+  "@playlistAddedWithSkipped": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistSongCount": "{count, plural, =1{1 song} other{{count} songs}}",
+  "@playlistSongCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistSyncFailed": "Sync failed",
+  "mixRecentlyAddedTitle": "Recently added",
+  "mixRecentlyAddedDescription": "New in your library",
+  "mixRecentlyAddedEmptyHint": "Add a music folder or sync a server to fill your library.",
+  "mixRecentlyPlayedTitle": "Recently played",
+  "mixRecentlyPlayedDescription": "Jump back in",
+  "mixRecentlyPlayedEmptyHint": "Play some music and it’ll show up here.",
+  "mixMostPlayedTitle": "Most played",
+  "mixMostPlayedDescription": "The songs you reach for",
+  "mixMostPlayedEmptyHint": "Your most-played tracks appear here as you listen.",
+  "mixFavoritesTitle": "Favorites",
+  "mixFavoritesEmptyHint": "Use the heart on a track to add it here.",
+  "mixDownloadedTitle": "Downloaded",
+  "mixDownloadedDescription": "Available offline",
+  "mixDownloadedEmptyHint": "Download tracks for offline and they’ll appear here.",
+  "mixRandomTitle": "Random mix",
+  "mixRandomDescription": "A fresh shuffle every time",
+  "mixRandomEmptyHint": "Add some music and Linthra will shuffle up a mix.",
+  "mixNeverPlayedTitle": "Never played",
+  "mixNeverPlayedDescription": "Hidden gems you haven’t heard yet",
+  "mixNeverPlayedEmptyHint": "Once you’ve heard everything, this mix will be empty.",
   "castForget": "Forget",
   "castForgetFailed": "Linthra couldn't forget {device}.",
   "@castForgetFailed": {

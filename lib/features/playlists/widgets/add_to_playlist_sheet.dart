@@ -57,8 +57,8 @@ class _AddToPlaylistSheet extends ConsumerWidget {
               ),
               child: Text(
                 tracks.length == 1
-                    ? 'Add to playlist'
-                    : 'Add ${tracks.length} songs to playlist',
+                    ? context.l10n.playerAddToPlaylist
+                    : context.l10n.playlistAddManyTitle(tracks.length),
                 style: theme.textTheme.titleMedium,
               ),
             ),
@@ -69,18 +69,19 @@ class _AddToPlaylistSheet extends ConsumerWidget {
                 ),
                 child: Icon(Icons.add, color: theme.colorScheme.primary),
               ),
-              title: const Text('New playlist'),
+              title: Text(context.l10n.playlistNew),
               onTap: () => _createAndAdd(context, ref),
             ),
             const Divider(height: 0),
             Flexible(
               child: playlists.isEmpty
-                  ? const Padding(
-                      padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+                  ? Padding(
+                      padding:
+                          const EdgeInsets.symmetric(vertical: AppSpacing.lg),
                       child: EmptyState(
                         icon: Icons.queue_music_outlined,
-                        title: 'No playlists yet',
-                        message: 'Create one to start adding songs.',
+                        title: context.l10n.playlistsNone,
+                        message: context.l10n.playlistsCreateToAdd,
                       ),
                     )
                   : ListView.builder(
@@ -131,6 +132,7 @@ class _AddToPlaylistSheet extends ConsumerWidget {
     WidgetRef ref,
     Playlist playlist,
   ) async {
+    final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final repository = ref.read(playlistRepositoryProvider);
     // A tap that lands while the sheet is already closing adds nothing.
@@ -144,7 +146,7 @@ class _AddToPlaylistSheet extends ConsumerWidget {
       ),
     );
     if (plan == null) return;
-    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage)));
+    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage(l10n))));
   }
 
   Future<void> _createAndAdd(BuildContext context, WidgetRef ref) async {
@@ -181,6 +183,6 @@ class _AddToPlaylistSheet extends ConsumerWidget {
       failureMessage: l10n.unsavedPlaylistSongs(created.name),
     );
     if (plan == null) return;
-    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage)));
+    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage(l10n))));
   }
 }

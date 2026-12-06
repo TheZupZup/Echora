@@ -5,6 +5,7 @@ import '../../app/dimens.dart';
 import '../../core/models/music_folder.dart';
 import '../../core/services/folder_browsable_music_source.dart';
 import '../../core/sources/local/folder_location.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/loading_indicator.dart';
 import '../settings/source/local_music_controller.dart';
@@ -75,14 +76,14 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Folders'),
+        title: Text(context.l10n.navigationFolders),
         actions: <Widget>[
           IconButton(
             key: const Key('folders_add_folder'),
             icon: const Icon(Icons.create_new_folder_outlined),
             // Icon-only, so this label is the only name the action has, for
             // a pointer hovering it and for a screen reader alike.
-            tooltip: 'Add music folder',
+            tooltip: context.l10n.foldersAddMusicFolder,
             onPressed: onAddFolder,
           ),
         ],
@@ -125,7 +126,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) setState(_trail.clear);
       });
-      return const LoadingIndicator(label: 'Loading folders');
+      return LoadingIndicator(label: context.l10n.foldersLoading);
     }
 
     if (_trail.isEmpty) {
@@ -244,22 +245,21 @@ class _FolderRoots extends ConsumerWidget {
       // Nothing to show yet and nothing true to say about it: a spinner that
       // names itself beats an empty state that claims a library is empty when
       // it may be about to list three folders.
-      return const LoadingIndicator(label: 'Loading folders');
+      return LoadingIndicator(label: context.l10n.foldersLoading);
     }
 
     if (sources.isEmpty && localFolders!.isEmpty) {
       return EmptyState(
         icon: Icons.folder_off_outlined,
-        title: 'No music folders yet',
-        message: 'Add a folder from this device, or connect Jellyfin or '
-            'Navidrome / Subsonic to browse its folder hierarchy.',
+        title: context.l10n.foldersNone,
+        message: context.l10n.foldersNoneHint,
         // The same command as the header action: one way to add a folder, so
         // whichever one the user finds first behaves identically.
         action: FilledButton.icon(
           key: const Key('folders_empty_add_folder'),
           onPressed: onAddFolder,
           icon: const Icon(Icons.create_new_folder_outlined),
-          label: const Text('Add folder'),
+          label: Text(context.l10n.foldersAddFolder),
         ),
       );
     }
@@ -316,7 +316,7 @@ class _LocalFoldersSection extends StatelessWidget {
               vertical: AppSpacing.sm,
             ),
             child: Text(
-              'On this device',
+              context.l10n.foldersOnThisDevice,
               style: theme.textTheme.titleSmall?.copyWith(
                 color: theme.colorScheme.primary,
                 fontWeight: FontWeight.w700,
@@ -336,8 +336,7 @@ class _LocalFoldersSection extends StatelessWidget {
               0,
             ),
             child: Text(
-              'Rescan, remove or forget these in '
-              'Settings ▸ Connections ▸ Local music.',
+              context.l10n.foldersManageHint,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -432,20 +431,20 @@ class _SourceRootsSection extends ConsumerWidget {
             ),
           ),
           roots.when(
-            loading: () => const Padding(
-              padding: EdgeInsets.all(AppSpacing.lg),
-              child: LoadingIndicator(label: 'Loading folders'),
+            loading: () => Padding(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              child: LoadingIndicator(label: context.l10n.foldersLoading),
             ),
             error: (_, __) => _FolderError(
-              message: 'Could not load folders from ${source.displayName}.',
+              message: context.l10n.foldersLoadFailed(source.displayName),
               onRetry: () =>
                   ref.invalidate(folderRootFoldersProvider(source.id)),
             ),
             data: (List<MusicFolder> folders) {
               if (folders.isEmpty) {
-                return const ListTile(
-                  leading: Icon(Icons.folder_off_outlined),
-                  title: Text('No music folders reported'),
+                return ListTile(
+                  leading: const Icon(Icons.folder_off_outlined),
+                  title: Text(context.l10n.foldersNoneReported),
                 );
               }
               return Column(
@@ -519,7 +518,7 @@ class _FolderContents extends ConsumerWidget {
             key: const Key('folder_browser_header'),
             leading: IconButton(
               icon: const Icon(Icons.arrow_back),
-              tooltip: 'Back to previous folder',
+              tooltip: context.l10n.foldersBack,
               onPressed: onBack,
             ),
             title: Text(
@@ -536,9 +535,9 @@ class _FolderContents extends ConsumerWidget {
         ),
         Expanded(
           child: listing.when(
-            loading: () => const LoadingIndicator(label: 'Loading folders'),
+            loading: () => LoadingIndicator(label: context.l10n.foldersLoading),
             error: (_, __) => _FolderError(
-              message: 'Could not open this folder.',
+              message: context.l10n.foldersOpenFailed,
               onRetry: () => ref.invalidate(folderListingProvider(request)),
             ),
             data: (MusicFolderListing data) {
@@ -561,12 +560,10 @@ class _FolderContents extends ConsumerWidget {
                         children: <Widget>[
                           SizedBox(
                             height: MediaQuery.sizeOf(context).height * 0.5,
-                            child: const EmptyState(
+                            child: EmptyState(
                               icon: Icons.folder_open_outlined,
-                              title: 'This folder is empty',
-                              message:
-                                  'No child folders or playable songs were '
-                                  'found.',
+                              title: context.l10n.foldersEmpty,
+                              message: context.l10n.foldersEmptyHint,
                             ),
                           ),
                         ],
@@ -631,7 +628,7 @@ class _FolderError extends StatelessWidget {
           FilledButton.icon(
             onPressed: onRetry,
             icon: const Icon(Icons.refresh),
-            label: const Text('Try again'),
+            label: Text(context.l10n.commonTryAgain),
           ),
         ],
       ),
