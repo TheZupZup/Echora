@@ -5,18 +5,28 @@ import '../../core/models/app_language.dart';
 import '../../data/repositories/app_language_store_provider.dart';
 import '../../l10n/app_localizations.dart';
 
-/// The language the controller starts from. `main` overrides it with the
-/// stored value before `runApp`.
+/// The language read from storage at startup. `main` overrides it before
+/// `runApp`.
 final initialAppLanguageProvider = Provider<AppLanguage>((ref) {
   return AppLanguage.fallback;
 });
 
-/// Holds the user's language choice and persists every change.
+/// The language the interface is rendered in for this whole session.
+///
+/// It is the startup value and never changes while the app runs: a new choice
+/// is saved and applied at the next launch. Every string is then built once in
+/// one language, including ones cached outside the widget tree (media
+/// notification, Android Auto, tray), so nothing is left half translated.
+final appliedAppLanguageProvider = Provider<AppLanguage>((ref) {
+  return ref.watch(initialAppLanguageProvider);
+});
+
+/// The language the user picked, which may still be waiting for a restart.
 class AppLanguageController extends Notifier<AppLanguage> {
   @override
   AppLanguage build() => ref.read(initialAppLanguageProvider);
 
-  /// Applies [language] right away and persists it best-effort.
+  /// Records [language] for the next launch and persists it best-effort.
   Future<void> select(AppLanguage language) async {
     if (language == state) {
       return;
@@ -25,18 +35,25 @@ class AppLanguageController extends Notifier<AppLanguage> {
     try {
       await ref.read(appLanguageStoreProvider).write(language);
     } catch (_) {
-      // A failed write keeps the visible choice; it just won't survive a
+      // A failed write keeps the visible choice; it just won't survive the
       // restart.
     }
   }
 }
 
-/// The interface language. `LinthraApp` watches it, so a change re-renders
-/// every screen at once.
+/// The picked language. Only the Language page watches it; the app itself
+/// renders in [appliedAppLanguageProvider].
 final appLanguageControllerProvider =
     NotifierProvider<AppLanguageController, AppLanguage>(
   AppLanguageController.new,
 );
+
+/// Whether the picked language differs from the one on screen, so a restart
+/// is needed to see it.
+final appLanguageRestartPendingProvider = Provider<bool>((ref) {
+  return ref.watch(appLanguageControllerProvider) !=
+      ref.watch(appliedAppLanguageProvider);
+});
 
 extension AppLanguageLocale on AppLanguage {
   /// The locale `MaterialApp.locale` is given: `null` follows the device.

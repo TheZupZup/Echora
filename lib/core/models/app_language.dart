@@ -7,13 +7,14 @@
 /// Only languages with a maintained translation are offered here. A locale the
 /// ARB files cover only partly can still be reached through [system].
 enum AppLanguage {
-  /// Follow the device's language when Linthra has a translation for it, and
-  /// English otherwise. The default.
-  system('system', null),
-
+  /// The default, also for a fresh install.
   english('en', 'en'),
 
-  french('fr', 'fr');
+  french('fr', 'fr'),
+
+  /// Follow the device's language when Linthra has a translation for it, and
+  /// English otherwise. Only used when picked explicitly.
+  system('system', null);
 
   const AppLanguage(this.storageId, this.languageCode);
 
@@ -23,8 +24,9 @@ enum AppLanguage {
   /// The language code this choice forces, or `null` to follow the device.
   final String? languageCode;
 
-  /// What an absent or unrecognised stored value resolves to.
-  static const AppLanguage fallback = AppLanguage.system;
+  /// What an absent or unrecognised stored value resolves to: English, so a
+  /// fresh install starts in English whatever the device language is.
+  static const AppLanguage fallback = AppLanguage.english;
 
   /// Resolves a stored [storageId], falling back to [fallback] for anything
   /// unknown, so a downgrade or a hand-edited file can't break startup.
