@@ -1,4 +1,4 @@
-import 'dart:math' as math;
+import '../native/api/playback_policy.dart';
 
 /// Which ReplayGain reference to normalize against.
 ///
@@ -87,20 +87,18 @@ class ReplayGain {
     ReplayGainMode mode = ReplayGainMode.track,
     double maxVolume = 1.0,
   }) {
-    final double ceiling = maxVolume.clamp(0.0, 1.0).toDouble();
-    final double? gainDb = gainDbFor(mode);
-    if (gainDb == null) return ceiling;
-
-    double linear = math.pow(10, gainDb / 20).toDouble();
-
-    final double? peak = peakFor(mode);
-    if (peak != null && peak > 0) {
-      // Peak limiting: keep peak * gain ≤ full scale so applying the gain can
-      // never push a sample into clipping.
-      linear = math.min(linear, 1.0 / peak);
-    }
-
-    return linear.clamp(0.0, ceiling).toDouble();
+    // The rules above are written in the Rust core
+    // (native/linthra_core/src/replay_gain.rs).
+    return replayGainVolume(
+      gain: ReplayGainValues(
+        trackGainDb: trackGainDb,
+        trackPeak: trackPeak,
+        albumGainDb: albumGainDb,
+        albumPeak: albumPeak,
+      ),
+      albumMode: mode == ReplayGainMode.album,
+      maxVolume: maxVolume,
+    );
   }
 
   @override

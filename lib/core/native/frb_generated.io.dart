@@ -22,6 +22,7 @@ import 'api/media.dart';
 import 'api/media_browser.dart';
 import 'api/mpris.dart';
 import 'api/offline_files.dart';
+import 'api/playback_policy.dart';
 import 'api/playlists.dart';
 import 'api/plex.dart';
 import 'api/scan.dart';
@@ -317,6 +318,9 @@ abstract class LinthraBridgeApiImplPlatform
   CatalogRow dco_decode_box_autoadd_catalog_row(dynamic raw);
 
   @protected
+  double dco_decode_box_autoadd_f_64(dynamic raw);
+
+  @protected
   FavGateway dco_decode_box_autoadd_fav_gateway(dynamic raw);
 
   @protected
@@ -370,6 +374,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   PlexContainerRead dco_decode_box_autoadd_plex_container_read(dynamic raw);
+
+  @protected
+  ReplayGainValues dco_decode_box_autoadd_replay_gain_values(dynamic raw);
 
   @protected
   SessionCandidates dco_decode_box_autoadd_session_candidates(dynamic raw);
@@ -442,6 +449,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   FolderWalk dco_decode_folder_walk(dynamic raw);
+
+  @protected
+  HistoryKeeps dco_decode_history_keeps(dynamic raw);
 
   @protected
   HttpFailure dco_decode_http_failure(dynamic raw);
@@ -639,6 +649,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<PlexResourceRead> dco_decode_list_plex_resource_read(dynamic raw);
 
   @protected
+  Int32List dco_decode_list_prim_i_32_strict(dynamic raw);
+
+  @protected
   List<int> dco_decode_list_prim_u_16_loose(dynamic raw);
 
   @protected
@@ -788,6 +801,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   CatalogRow? dco_decode_opt_box_autoadd_catalog_row(dynamic raw);
+
+  @protected
+  double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
 
   @protected
   FavGateway? dco_decode_opt_box_autoadd_fav_gateway(dynamic raw);
@@ -1011,6 +1027,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   RemoteCacheStamp dco_decode_remote_cache_stamp(dynamic raw);
+
+  @protected
+  ReplayGainValues dco_decode_replay_gain_values(dynamic raw);
 
   @protected
   SessionCandidates dco_decode_session_candidates(dynamic raw);
@@ -1360,6 +1379,9 @@ abstract class LinthraBridgeApiImplPlatform
   CatalogRow sse_decode_box_autoadd_catalog_row(SseDeserializer deserializer);
 
   @protected
+  double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
   FavGateway sse_decode_box_autoadd_fav_gateway(SseDeserializer deserializer);
 
   @protected
@@ -1419,6 +1441,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   PlexContainerRead sse_decode_box_autoadd_plex_container_read(
+      SseDeserializer deserializer);
+
+  @protected
+  ReplayGainValues sse_decode_box_autoadd_replay_gain_values(
       SseDeserializer deserializer);
 
   @protected
@@ -1497,6 +1523,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   FolderWalk sse_decode_folder_walk(SseDeserializer deserializer);
+
+  @protected
+  HistoryKeeps sse_decode_history_keeps(SseDeserializer deserializer);
 
   @protected
   HttpFailure sse_decode_http_failure(SseDeserializer deserializer);
@@ -1719,6 +1748,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  Int32List sse_decode_list_prim_i_32_strict(SseDeserializer deserializer);
+
+  @protected
   List<int> sse_decode_list_prim_u_16_loose(SseDeserializer deserializer);
 
   @protected
@@ -1889,6 +1921,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   CatalogRow? sse_decode_opt_box_autoadd_catalog_row(
       SseDeserializer deserializer);
+
+  @protected
+  double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
   FavGateway? sse_decode_opt_box_autoadd_fav_gateway(
@@ -2143,6 +2178,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   RemoteCacheStamp sse_decode_remote_cache_stamp(SseDeserializer deserializer);
+
+  @protected
+  ReplayGainValues sse_decode_replay_gain_values(SseDeserializer deserializer);
 
   @protected
   SessionCandidates sse_decode_session_candidates(SseDeserializer deserializer);
@@ -2503,6 +2541,9 @@ abstract class LinthraBridgeApiImplPlatform
       CatalogRow self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_fav_gateway(
       FavGateway self, SseSerializer serializer);
 
@@ -2571,6 +2612,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_plex_container_read(
       PlexContainerRead self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_replay_gain_values(
+      ReplayGainValues self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_session_candidates(
@@ -2653,6 +2698,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_folder_walk(FolderWalk self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_history_keeps(HistoryKeeps self, SseSerializer serializer);
 
   @protected
   void sse_encode_http_failure(HttpFailure self, SseSerializer serializer);
@@ -2889,6 +2937,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<PlexResourceRead> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_prim_i_32_strict(
+      Int32List self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_prim_u_16_loose(
       List<int> self, SseSerializer serializer);
 
@@ -3072,6 +3124,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_catalog_row(
       CatalogRow? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_fav_gateway(
@@ -3335,6 +3390,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_remote_cache_stamp(
       RemoteCacheStamp self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_replay_gain_values(
+      ReplayGainValues self, SseSerializer serializer);
 
   @protected
   void sse_encode_session_candidates(

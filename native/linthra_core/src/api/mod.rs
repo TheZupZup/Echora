@@ -15,6 +15,7 @@ pub mod media;
 pub mod media_browser;
 pub mod mpris;
 pub mod offline_files;
+pub mod playback_policy;
 pub mod playlists;
 pub mod plex;
 pub mod scan;

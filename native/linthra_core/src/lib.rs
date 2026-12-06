@@ -53,6 +53,8 @@ pub mod offline_files;
 pub mod optical;
 pub mod ordered;
 pub mod paging;
+#[cfg(test)]
+mod playback_policy_cases_test;
 pub mod playback_rules;
 pub mod playback_session;
 #[cfg(test)]
@@ -65,9 +67,11 @@ mod queue_edits_cases_test;
 pub mod queue_moves;
 #[cfg(test)]
 mod queue_moves_cases_test;
+pub mod recent_history;
 pub mod remote_cache;
 #[cfg(test)]
 mod remote_cache_trim_cases_test;
+pub mod replay_gain;
 pub mod scan;
 pub mod search_rank;
 #[cfg(test)]
@@ -75,12 +79,12 @@ mod search_rank_cases_test;
 #[cfg(test)]
 mod shared_cases_test;
 pub mod song_sort;
-pub mod store_documents;
-#[cfg(test)]
-mod store_documents_cases_test;
 pub mod sponsor;
 #[cfg(test)]
 mod sponsor_cases_test;
+pub mod store_documents;
+#[cfg(test)]
+mod store_documents_cases_test;
 #[cfg(test)]
 mod stream_probe_cases_test;
 pub mod stream_recovery;
