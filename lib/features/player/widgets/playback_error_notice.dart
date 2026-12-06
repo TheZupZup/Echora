@@ -6,6 +6,8 @@ import '../../../core/models/playback_failure.dart';
 import '../../../core/models/playback_state.dart';
 import '../../../core/services/playback_controller.dart';
 import '../../../core/services/playback_source_label.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import '../player_providers.dart';
 import 'playback_failure_details_sheet.dart';
 
@@ -106,7 +108,10 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
             ),
             if (running != null) ...<Widget>[
               const SizedBox(height: AppSpacing.sm),
-              _BusyRow(label: _busyLabelFor(running), color: onError),
+              _BusyRow(
+                label: _busyLabelFor(context.l10n, running),
+                color: onError,
+              ),
             ] else ...<Widget>[
               const SizedBox(height: AppSpacing.xs),
               // Wraps rather than scrolls: at a large text scale the buttons
@@ -122,7 +127,7 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
                       key: PlaybackErrorNotice.keyForAction(action),
                       onPressed: () => _run(action),
                       icon: Icon(_actionIconFor(action), size: 18),
-                      label: Text(_actionLabelFor(action)),
+                      label: Text(_actionLabelFor(context.l10n, action)),
                       style: TextButton.styleFrom(foregroundColor: onError),
                     ),
                   // Last, after every way to get the music going again, and
@@ -132,8 +137,8 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
                     key: PlaybackErrorNotice.detailsKey,
                     onPressed: _showDetails,
                     icon: const Icon(Icons.info_outline, size: 18),
-                    label: const Text('Details',
-                        semanticsLabel: 'Details about this problem'),
+                    label: Text(context.l10n.commonDetails,
+                        semanticsLabel: context.l10n.failureDetailsSemantics),
                     style: TextButton.styleFrom(foregroundColor: onError),
                   ),
                 ],
@@ -195,10 +200,8 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
     messenger.showSnackBar(
       SnackBar(
         content: Text(
-          'Playing from ${PlaybackSourceLabel.of(
-            trackUri: after.currentTrack?.uri,
-            source: after.source,
-          )}.',
+          messenger.context.l10n.failurePlayingFrom(PlaybackSourceLabel.of(
+              trackUri: after.currentTrack?.uri, source: after.source)),
         ),
       ),
     );
@@ -211,18 +214,25 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
         PlaybackRecoveryAction.skip => Icons.skip_next,
       };
 
-  static String _actionLabelFor(PlaybackRecoveryAction action) =>
+  static String _actionLabelFor(
+    AppLocalizations l10n,
+    PlaybackRecoveryAction action,
+  ) =>
       switch (action) {
-        PlaybackRecoveryAction.retry => 'Retry',
-        PlaybackRecoveryAction.tryAnotherSource => 'Try another source',
-        PlaybackRecoveryAction.skip => 'Skip',
+        PlaybackRecoveryAction.retry => l10n.commonRetry,
+        PlaybackRecoveryAction.tryAnotherSource => l10n.failureTryAnotherSource,
+        PlaybackRecoveryAction.skip => l10n.failureSkip,
       };
 
-  static String _busyLabelFor(PlaybackRecoveryAction action) =>
+  static String _busyLabelFor(
+    AppLocalizations l10n,
+    PlaybackRecoveryAction action,
+  ) =>
       switch (action) {
-        PlaybackRecoveryAction.retry => 'Trying again…',
-        PlaybackRecoveryAction.tryAnotherSource => 'Trying another source…',
-        PlaybackRecoveryAction.skip => 'Skipping…',
+        PlaybackRecoveryAction.retry => l10n.failureTryingAgain,
+        PlaybackRecoveryAction.tryAnotherSource =>
+          l10n.failureTryingAnotherSource,
+        PlaybackRecoveryAction.skip => l10n.failureSkipping,
       };
 }
 

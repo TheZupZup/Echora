@@ -18,6 +18,7 @@ import '../../shared/widgets/unsaved_change_notice.dart';
 import '../../shared/widgets/wavy_progress_indicator.dart';
 import 'cast/cast_providers.dart';
 import 'favorites_providers.dart';
+import 'playback_failure_label.dart';
 import 'player_providers.dart';
 import 'widgets/album_artwork.dart';
 import 'widgets/playback_progress_bar.dart';
@@ -336,8 +337,9 @@ class _MiniFailureLine extends StatelessWidget {
         Flexible(
           child: Text(
             skipping
-                ? '${failure.shortLabel}, skipping to the next song'
-                : failure.shortLabel,
+                ? context.l10n.playerFailureSkipping(
+                    playbackFailureLabel(context.l10n, failure.kind))
+                : playbackFailureLabel(context.l10n, failure.kind),
             style: theme.textTheme.bodySmall?.copyWith(color: color),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,

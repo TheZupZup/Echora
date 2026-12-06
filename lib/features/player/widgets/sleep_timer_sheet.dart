@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/l10n_context.dart';
 import '../sleep_timer_controller.dart';
 
 /// Opens the Sleep Timer as a compact Material 3 bottom sheet.
@@ -62,7 +63,8 @@ class SleepTimerSheet extends ConsumerWidget {
               children: <Widget>[
                 Icon(Icons.bedtime_outlined, color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Sleep timer', style: theme.textTheme.titleMedium),
+                Text(context.l10n.playerSleepTimer,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.md),
@@ -89,7 +91,7 @@ class _TimerOptions extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Text(
-          'Pause playback after',
+          context.l10n.sleepTimerPauseAfter,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -108,7 +110,7 @@ class _TimerOptions extends ConsumerWidget {
               ),
             ActionChip(
               avatar: const Icon(Icons.edit_outlined, size: 18),
-              label: const Text('Custom'),
+              label: Text(context.l10n.sleepTimerCustom),
               onPressed: () => _pickCustom(context, ref),
             ),
           ],
@@ -140,7 +142,7 @@ class _ActiveTimer extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         Text(
-          'Pausing playback in',
+          context.l10n.sleepTimerPausingIn,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
@@ -162,7 +164,7 @@ class _ActiveTimer extends ConsumerWidget {
           onPressed: () =>
               ref.read(sleepTimerControllerProvider.notifier).cancel(),
           icon: const Icon(Icons.close),
-          label: const Text('Cancel timer'),
+          label: Text(context.l10n.sleepTimerCancel),
         ),
       ],
     );
@@ -198,7 +200,7 @@ class _CustomMinutesDialogState extends State<_CustomMinutesDialog> {
   void _submit() {
     final int? minutes = int.tryParse(_controller.text.trim());
     if (minutes == null || minutes <= 0) {
-      setState(() => _error = 'Enter a whole number of minutes.');
+      setState(() => _error = context.l10n.sleepTimerInvalidMinutes);
       return;
     }
     Navigator.of(context).pop(minutes);
@@ -207,7 +209,7 @@ class _CustomMinutesDialogState extends State<_CustomMinutesDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Custom sleep timer'),
+      title: Text(context.l10n.sleepTimerCustomTitle),
       content: TextField(
         controller: _controller,
         autofocus: true,
@@ -216,7 +218,7 @@ class _CustomMinutesDialogState extends State<_CustomMinutesDialog> {
           FilteringTextInputFormatter.digitsOnly,
         ],
         decoration: InputDecoration(
-          labelText: 'Minutes',
+          labelText: context.l10n.sleepTimerMinutes,
           suffixText: 'min',
           errorText: _error,
         ),
@@ -225,11 +227,11 @@ class _CustomMinutesDialogState extends State<_CustomMinutesDialog> {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
         FilledButton(
           onPressed: _submit,
-          child: const Text('Start'),
+          child: Text(context.l10n.sleepTimerStart),
         ),
       ],
     );

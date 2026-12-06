@@ -11,6 +11,8 @@ import '../../../core/models/track.dart';
 import '../../../core/repositories/playlist_repository.dart';
 import '../../../data/repositories/host_platform_provider.dart';
 import '../../../data/repositories/playlist_repository_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/focus/list_keyboard_navigation.dart';
 import '../../../shared/layout/desktop_presentation.dart';
 import '../../../shared/widgets/now_playing_indicator.dart';
@@ -275,7 +277,7 @@ class QueueSheet extends ConsumerWidget {
               // reachable, so the title is the part that yields.
               Expanded(
                 child: Text(
-                  'Queue',
+                  context.l10n.playerQueue,
                   style: theme.textTheme.titleMedium,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -284,7 +286,7 @@ class QueueSheet extends ConsumerWidget {
               IconButton(
                 onPressed: canSave ? () => _saveAsPlaylist(context, ref) : null,
                 icon: const Icon(Icons.playlist_add),
-                tooltip: 'Save queue as playlist',
+                tooltip: context.l10n.queueSaveAsPlaylist,
               ),
               TextButton(
                 onPressed: canClear
@@ -299,13 +301,13 @@ class QueueSheet extends ConsumerWidget {
                         }
                       }
                     : null,
-                child: const Text('Clear'),
+                child: Text(context.l10n.queueClear),
               ),
               if (onClose != null)
                 IconButton(
                   onPressed: onClose,
                   icon: const Icon(Icons.close),
-                  tooltip: 'Close queue',
+                  tooltip: context.l10n.queueClose,
                 ),
             ],
           ),
@@ -320,7 +322,8 @@ class QueueSheet extends ConsumerWidget {
                   child: CustomScrollView(
                     slivers: <Widget>[
                       if (!showRecentHistory && history.isNotEmpty) ...<Widget>[
-                        const _SectionLabel(label: 'Previously played'),
+                        _SectionLabel(
+                            label: context.l10n.queuePreviouslyPlayed),
                         SliverList.builder(
                           itemCount: history.length,
                           itemBuilder: (context, index) => _HistoryTile(
@@ -331,17 +334,17 @@ class QueueSheet extends ConsumerWidget {
                           ),
                         ),
                       ],
-                      const _SectionLabel(label: 'Now playing'),
+                      _SectionLabel(label: context.l10n.queueNowPlaying),
                       SliverToBoxAdapter(
                         child: _CurrentTile(track: current),
                       ),
-                      const _SectionLabel(label: 'Up next'),
+                      _SectionLabel(label: context.l10n.queueUpNext),
                       if (upNext.isEmpty)
                         const SliverToBoxAdapter(child: _NothingUpNext())
                       else
                         _UpNextList(tracks: upNext),
                       if (showRecentHistory && recent.isNotEmpty) ...<Widget>[
-                        const _SectionLabel(label: 'Recently played'),
+                        _SectionLabel(label: context.l10n.queueRecentlyPlayed),
                         SliverList.builder(
                           itemCount: recent.length,
                           itemBuilder: (context, index) => _RecentlyPlayedTile(
@@ -392,6 +395,7 @@ class QueueSheet extends ConsumerWidget {
     // the save reaching through a disposed ref on submit.
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final PlaylistRepository repository = ref.read(playlistRepositoryProvider);
+    final AppLocalizations l10n = context.l10n;
     // Read the freshest full queue at tap time rather than capturing it in
     // build — build now selects only the queue identity (see above), and a save
     // is a one-off action, not a hot path.
@@ -435,15 +439,13 @@ class QueueSheet extends ConsumerWidget {
         return true;
       },
       // The playlist itself was saved, and is in the list empty.
-      what: 'the songs for “${edit.name}”',
+      failureMessage: l10n.unsavedPlaylistSongs(edit.name),
     );
     if (saved == null) return;
     messenger.showSnackBar(
       SnackBar(
         content: Text(
-          uniqueTracks.length == 1
-              ? 'Saved 1 song to “${edit.name}”.'
-              : 'Saved ${uniqueTracks.length} songs to “${edit.name}”.',
+          l10n.playlistSavedSongs(uniqueTracks.length, edit.name),
         ),
       ),
     );
@@ -604,7 +606,9 @@ class _RecentlyPlayedTile extends StatelessWidget {
           ? null
           : Text(artist, maxLines: 1, overflow: TextOverflow.ellipsis),
       trailing: Tooltip(
-        message: entry.wasCompleted ? 'Played to the end' : 'Skipped',
+        message: entry.wasCompleted
+            ? context.l10n.queuePlayedToEnd
+            : context.l10n.queueSkipped,
         child: Icon(
           entry.wasCompleted
               ? Icons.check_circle_outline
@@ -635,7 +639,7 @@ class _RecentHistoryFootnote extends StatelessWidget {
         0,
       ),
       child: Text(
-        'The last $limit tracks of this session. Nothing is saved to disk.',
+        context.l10n.queueHistoryNote(limit),
         style: theme.textTheme.bodySmall?.copyWith(
           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
         ),
@@ -801,7 +805,7 @@ class _UpNextTile extends StatelessWidget {
           children: <Widget>[
             IconButton(
               icon: const Icon(Icons.close),
-              tooltip: 'Remove from queue',
+              tooltip: context.l10n.queueRemove,
               onPressed: onRemove,
             ),
             ReorderHandle(
@@ -832,7 +836,7 @@ class _NothingUpNext extends StatelessWidget {
         AppSpacing.md,
       ),
       child: Text(
-        'Nothing up next. Use “Play next” or “Add to queue” from any song.',
+        context.l10n.queueEmptyUpNext,
         style: theme.textTheme.bodyMedium?.copyWith(
           color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
         ),
@@ -859,10 +863,11 @@ class _EmptyQueue extends StatelessWidget {
             color: theme.colorScheme.primary,
           ),
           const SizedBox(height: AppSpacing.md),
-          Text('Nothing playing', style: theme.textTheme.titleMedium),
+          Text(context.l10n.playerNothingPlayingTitle,
+              style: theme.textTheme.titleMedium),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Pick a track to start a queue.',
+            context.l10n.queueEmptyMessage,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),

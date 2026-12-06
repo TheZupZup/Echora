@@ -129,17 +129,6 @@ extension PlaybackFailureKindRecovery on PlaybackFailureKind {
   /// leave a dead player and nothing to press.
   bool get isEngineFailure =>
       this == PlaybackFailureKind.playbackEngineUnavailable;
-
-  /// A few words for a surface with one line to spare (the mini-player), where
-  /// the full [PlaybackFailure.message] would be cut off mid-sentence.
-  String get shortLabel => switch (this) {
-        PlaybackFailureKind.temporarySource => 'Playback problem',
-        PlaybackFailureKind.localFileUnavailable => 'File unavailable',
-        PlaybackFailureKind.sourceSignInRequired => 'Sign-in needed',
-        PlaybackFailureKind.unplayableMedia => "Can't play this track",
-        PlaybackFailureKind.playbackEngineUnavailable =>
-          'Audio engine unavailable',
-      };
 }
 
 /// Why the current track isn't playing, and what the listener can do about it.
@@ -214,9 +203,6 @@ class PlaybackFailure {
 
   /// Whether any recovery is on offer.
   bool get hasActions => actions.isNotEmpty;
-
-  /// A few words for a one-line surface; the full [message] everywhere else.
-  String get shortLabel => kind.shortLabel;
 
   @override
   bool operator ==(Object other) =>

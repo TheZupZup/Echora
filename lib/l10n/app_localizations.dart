@@ -562,6 +562,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown'**
   String get playerPositionUnknown;
+
+  /// No description provided for @castTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast'**
+  String get castTitle;
+
+  /// No description provided for @castTemporarilyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting is temporarily unavailable'**
+  String get castTemporarilyUnavailable;
+
+  /// No description provided for @castNotAvailableHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting isn\'t available here'**
+  String get castNotAvailableHere;
+
+  /// No description provided for @castNeedsMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming to Chromecast needs Android or iOS. The control is here; pick a device on a supported platform to cast.'**
+  String get castNeedsMobile;
+
+  /// No description provided for @castNoDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'No cast devices'**
+  String get castNoDevices;
+
+  /// No description provided for @castSameWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure a cast device is on the same Wi-Fi network.'**
+  String get castSameWifi;
+
+  /// No description provided for @castSearchAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Search again'**
+  String get castSearchAgain;
+
+  /// No description provided for @castConnectingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to {device}…'**
+  String castConnectingTo(String device);
+
+  /// No description provided for @castSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for devices…'**
+  String get castSearching;
+
+  /// No description provided for @castNoDevicesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices found'**
+  String get castNoDevicesFound;
+
+  /// No description provided for @castForgetDeviceQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this device?'**
+  String get castForgetDeviceQuestion;
+
+  /// No description provided for @castForgetDeviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra will stop checking that {device} is the same device it cast to before, and will trust whichever device answers to that name next time. Do this if you replaced it.'**
+  String castForgetDeviceBody(String device);
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @castForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get castForget;
+
+  /// No description provided for @castForgetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra couldn\'t forget {device}.'**
+  String castForgetFailed(String device);
+
+  /// No description provided for @castForgotten.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra will check {device} again when it connects.'**
+  String castForgotten(String device);
+
+  /// No description provided for @castConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get castConnected;
+
+  /// No description provided for @castDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get castDisconnect;
+
+  /// No description provided for @castMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options for {device}'**
+  String castMoreOptions(String device);
+
+  /// No description provided for @castForgetDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this device'**
+  String get castForgetDevice;
+
+  /// No description provided for @castVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast volume'**
+  String get castVolume;
+
+  /// No description provided for @castNoVolumeControl.
+  ///
+  /// In en, this message translates to:
+  /// **'This device doesn\'t support volume control from Linthra.'**
+  String get castNoVolumeControl;
+
+  /// No description provided for @castTooltipUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast (temporarily unavailable)'**
+  String get castTooltipUnavailable;
+
+  /// No description provided for @castTooltipComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast (coming soon)'**
+  String get castTooltipComingSoon;
+
+  /// No description provided for @playerFailureSkipping.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason}, skipping to the next song'**
+  String playerFailureSkipping(String reason);
+
+  /// No description provided for @failureKindPlaybackProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback problem'**
+  String get failureKindPlaybackProblem;
+
+  /// No description provided for @failureKindFileUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'File unavailable'**
+  String get failureKindFileUnavailable;
+
+  /// No description provided for @failureKindSignInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in needed'**
+  String get failureKindSignInNeeded;
+
+  /// No description provided for @failureKindCantPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t play this track'**
+  String get failureKindCantPlay;
+
+  /// No description provided for @failureKindEngineUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio engine unavailable'**
+  String get failureKindEngineUnavailable;
+
+  /// No description provided for @autoSkipIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, Linthra couldn\'t play this song'**
+  String get autoSkipIntroTitle;
+
+  /// No description provided for @autoSkipIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra can automatically move to the next song when a track can\'t be played after its recovery attempts, so your music doesn\'t stop.'**
+  String get autoSkipIntroBody;
+
+  /// No description provided for @autoSkipWhatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened: {reason}.'**
+  String autoSkipWhatHappened(String reason);
+
+  /// No description provided for @autoSkipIntroDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.'**
+  String get autoSkipIntroDetails;
+
+  /// No description provided for @autoSkipAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow automatic skip'**
+  String get autoSkipAllow;
+
+  /// No description provided for @commonNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get commonNotNow;
+
+  /// No description provided for @commonHideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide details'**
+  String get commonHideDetails;
+
+  /// No description provided for @commonDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get commonDetails;
+
+  /// No description provided for @lyricsPlayFromLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from this line'**
+  String get lyricsPlayFromLine;
+
+  /// No description provided for @queueSaveAsPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Save queue as playlist'**
+  String get queueSaveAsPlaylist;
+
+  /// No description provided for @queueClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get queueClear;
+
+  /// No description provided for @queueClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close queue'**
+  String get queueClose;
+
+  /// No description provided for @queuePreviouslyPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously played'**
+  String get queuePreviouslyPlayed;
+
+  /// No description provided for @queueNowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
+  String get queueNowPlaying;
+
+  /// No description provided for @queueUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get queueUpNext;
+
+  /// No description provided for @queueRecentlyPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently played'**
+  String get queueRecentlyPlayed;
+
+  /// No description provided for @playlistSavedSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Saved 1 song to “{playlist}”.} other{Saved {count} songs to “{playlist}”.}}'**
+  String playlistSavedSongs(int count, String playlist);
+
+  /// No description provided for @queuePlayedToEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Played to the end'**
+  String get queuePlayedToEnd;
+
+  /// No description provided for @queueSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get queueSkipped;
+
+  /// No description provided for @queueHistoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The last {count} tracks of this session. Nothing is saved to disk.'**
+  String queueHistoryNote(int count);
+
+  /// No description provided for @queueRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from queue'**
+  String get queueRemove;
+
+  /// No description provided for @queueEmptyUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing up next. Use “Play next” or “Add to queue” from any song.'**
+  String get queueEmptyUpNext;
+
+  /// No description provided for @queueEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a track to start a queue.'**
+  String get queueEmptyMessage;
+
+  /// No description provided for @unsavedPlaylistSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the songs for “{playlist}”. Check that your device has free storage, then try again.'**
+  String unsavedPlaylistSongs(String playlist);
+
+  /// No description provided for @unsavedFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save that favorite. Check that your device has free storage, then try again.'**
+  String get unsavedFavorite;
+
+  /// No description provided for @unsavedPlaylistChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save that playlist change. Check that your device has free storage, then try again.'**
+  String get unsavedPlaylistChange;
+
+  /// No description provided for @unsavedPlayHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your listening history. Check that your device has free storage, then try again.'**
+  String get unsavedPlayHistory;
+
+  /// No description provided for @unsavedLibraryAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save when your songs were added. Check that your device has free storage, then try again.'**
+  String get unsavedLibraryAdded;
+
+  /// No description provided for @unsavedTrackMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save where your moved songs went. Check that your device has free storage, then try again.'**
+  String get unsavedTrackMoves;
+
+  /// No description provided for @unsavedOtherRemovals.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Couldn\'t save the other removal. Check that your device has free storage, then try again.} other{Couldn\'t save the other {count} removals. Check that your device has free storage, then try again.}}'**
+  String unsavedOtherRemovals(int count);
+
+  /// No description provided for @lyricsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading lyrics'**
+  String get lyricsLoading;
+
+  /// No description provided for @lyricsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load lyrics'**
+  String get lyricsLoadFailed;
+
+  /// No description provided for @commonCheckConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get commonCheckConnection;
+
+  /// No description provided for @lyricsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No lyrics available yet.'**
+  String get lyricsNone;
+
+  /// No description provided for @lyricsNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'ll appear here when your server has them.'**
+  String get lyricsNoneHint;
+
+  /// No description provided for @failureSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String failureSource(String source);
+
+  /// No description provided for @failureWhatYouCanDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What you can do'**
+  String get failureWhatYouCanDo;
+
+  /// No description provided for @commonCopyDiagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy diagnostics'**
+  String get commonCopyDiagnostics;
+
+  /// No description provided for @failureDiagnosticsCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it into a bug report.'**
+  String get failureDiagnosticsCopied;
+
+  /// No description provided for @failureDiagnosticsCopyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t copy the diagnostics.'**
+  String get failureDiagnosticsCopyFailed;
+
+  /// No description provided for @failureDiagnosticsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For a bug report: versions, what failed and the source\'s state. Never passwords, tokens, server addresses or file paths.'**
+  String get failureDiagnosticsHint;
+
+  /// No description provided for @sleepTimerPauseAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause playback after'**
+  String get sleepTimerPauseAfter;
+
+  /// No description provided for @sleepTimerCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get sleepTimerCustom;
+
+  /// No description provided for @sleepTimerPausingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausing playback in'**
+  String get sleepTimerPausingIn;
+
+  /// No description provided for @sleepTimerCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel timer'**
+  String get sleepTimerCancel;
+
+  /// No description provided for @sleepTimerInvalidMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number of minutes.'**
+  String get sleepTimerInvalidMinutes;
+
+  /// No description provided for @sleepTimerCustomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom sleep timer'**
+  String get sleepTimerCustomTitle;
+
+  /// No description provided for @sleepTimerMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes'**
+  String get sleepTimerMinutes;
+
+  /// No description provided for @sleepTimerStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get sleepTimerStart;
+
+  /// No description provided for @failureDetailsSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Details about this problem'**
+  String get failureDetailsSemantics;
+
+  /// No description provided for @failurePlayingFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing from {source}.'**
+  String failurePlayingFrom(String source);
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// No description provided for @failureTryAnotherSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another source'**
+  String get failureTryAnotherSource;
+
+  /// No description provided for @failureSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get failureSkip;
+
+  /// No description provided for @failureTryingAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying again…'**
+  String get failureTryingAgain;
+
+  /// No description provided for @failureTryingAnotherSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Trying another source…'**
+  String get failureTryingAnotherSource;
+
+  /// No description provided for @failureSkipping.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipping…'**
+  String get failureSkipping;
+
+  /// No description provided for @autoSkipCountdown.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds, plural, =0{Skipping to the next song…} =1{Skipping to the next song in 1 second.} other{Skipping to the next song in {seconds} seconds.}}'**
+  String autoSkipCountdown(int seconds);
+
+  /// No description provided for @autoSkipAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play this song. {reason} Linthra will skip to the next song shortly.'**
+  String autoSkipAnnouncement(String reason);
+
+  /// No description provided for @autoSkipStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay on this track'**
+  String get autoSkipStay;
 }
 
 class _AppLocalizationsDelegate

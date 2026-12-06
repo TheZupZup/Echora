@@ -183,5 +183,203 @@
   "playerPositionUnknown": "Unknown",
   "@playerPositionUnknown": {
     "description": "Seek bar value when the track length isn't known yet."
-  }
+  },
+  "castTitle": "Cast",
+  "castTemporarilyUnavailable": "Casting is temporarily unavailable",
+  "castNotAvailableHere": "Casting isn't available here",
+  "castNeedsMobile": "Streaming to Chromecast needs Android or iOS. The control is here; pick a device on a supported platform to cast.",
+  "castNoDevices": "No cast devices",
+  "castSameWifi": "Make sure a cast device is on the same Wi-Fi network.",
+  "castSearchAgain": "Search again",
+  "castConnectingTo": "Connecting to {device}…",
+  "@castConnectingTo": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castSearching": "Searching for devices…",
+  "castNoDevicesFound": "No devices found",
+  "castForgetDeviceQuestion": "Forget this device?",
+  "castForgetDeviceBody": "Linthra will stop checking that {device} is the same device it cast to before, and will trust whichever device answers to that name next time. Do this if you replaced it.",
+  "@castForgetDeviceBody": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "commonCancel": "Cancel",
+  "castForget": "Forget",
+  "castForgetFailed": "Linthra couldn't forget {device}.",
+  "@castForgetFailed": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castForgotten": "Linthra will check {device} again when it connects.",
+  "@castForgotten": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castConnected": "Connected",
+  "castDisconnect": "Disconnect",
+  "castMoreOptions": "More options for {device}",
+  "@castMoreOptions": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "castForgetDevice": "Forget this device",
+  "castVolume": "Cast volume",
+  "castNoVolumeControl": "This device doesn't support volume control from Linthra.",
+  "castTooltipUnavailable": "Cast (temporarily unavailable)",
+  "castTooltipComingSoon": "Cast (coming soon)",
+  "playerFailureSkipping": "{reason}, skipping to the next song",
+  "@playerFailureSkipping": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "failureKindPlaybackProblem": "Playback problem",
+  "failureKindFileUnavailable": "File unavailable",
+  "failureKindSignInNeeded": "Sign-in needed",
+  "failureKindCantPlay": "Can't play this track",
+  "failureKindEngineUnavailable": "Audio engine unavailable",
+  "autoSkipIntroTitle": "Sorry, Linthra couldn't play this song",
+  "autoSkipIntroBody": "Linthra can automatically move to the next song when a track can't be played after its recovery attempts, so your music doesn't stop.",
+  "autoSkipWhatHappened": "What happened: {reason}.",
+  "@autoSkipWhatHappened": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "autoSkipIntroDetails": "Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.",
+  "autoSkipAllow": "Allow automatic skip",
+  "commonNotNow": "Not now",
+  "commonHideDetails": "Hide details",
+  "commonDetails": "Details",
+  "lyricsPlayFromLine": "Play from this line",
+  "queueSaveAsPlaylist": "Save queue as playlist",
+  "queueClear": "Clear",
+  "queueClose": "Close queue",
+  "queuePreviouslyPlayed": "Previously played",
+  "queueNowPlaying": "Now playing",
+  "queueUpNext": "Up next",
+  "queueRecentlyPlayed": "Recently played",
+  "playlistSavedSongs": "{count, plural, =1{Saved 1 song to “{playlist}”.} other{Saved {count} songs to “{playlist}”.}}",
+  "@playlistSavedSongs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "playlist": {
+        "type": "String"
+      }
+    }
+  },
+  "queuePlayedToEnd": "Played to the end",
+  "queueSkipped": "Skipped",
+  "queueHistoryNote": "The last {count} tracks of this session. Nothing is saved to disk.",
+  "@queueHistoryNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "queueRemove": "Remove from queue",
+  "queueEmptyUpNext": "Nothing up next. Use “Play next” or “Add to queue” from any song.",
+  "queueEmptyMessage": "Pick a track to start a queue.",
+  "unsavedPlaylistSongs": "Couldn't save the songs for “{playlist}”. Check that your device has free storage, then try again.",
+  "@unsavedPlaylistSongs": {
+    "placeholders": {
+      "playlist": {
+        "type": "String"
+      }
+    }
+  },
+  "unsavedFavorite": "Couldn't save that favorite. Check that your device has free storage, then try again.",
+  "unsavedPlaylistChange": "Couldn't save that playlist change. Check that your device has free storage, then try again.",
+  "unsavedPlayHistory": "Couldn't save your listening history. Check that your device has free storage, then try again.",
+  "unsavedLibraryAdded": "Couldn't save when your songs were added. Check that your device has free storage, then try again.",
+  "unsavedTrackMoves": "Couldn't save where your moved songs went. Check that your device has free storage, then try again.",
+  "unsavedOtherRemovals": "{count, plural, =1{Couldn't save the other removal. Check that your device has free storage, then try again.} other{Couldn't save the other {count} removals. Check that your device has free storage, then try again.}}",
+  "@unsavedOtherRemovals": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lyricsLoading": "Loading lyrics",
+  "lyricsLoadFailed": "Couldn't load lyrics",
+  "commonCheckConnection": "Check your connection and try again.",
+  "lyricsNone": "No lyrics available yet.",
+  "lyricsNoneHint": "They'll appear here when your server has them.",
+  "failureSource": "Source: {source}",
+  "@failureSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "failureWhatYouCanDo": "What you can do",
+  "commonCopyDiagnostics": "Copy diagnostics",
+  "failureDiagnosticsCopied": "Copied. Paste it into a bug report.",
+  "failureDiagnosticsCopyFailed": "Couldn't copy the diagnostics.",
+  "failureDiagnosticsHint": "For a bug report: versions, what failed and the source's state. Never passwords, tokens, server addresses or file paths.",
+  "sleepTimerPauseAfter": "Pause playback after",
+  "sleepTimerCustom": "Custom",
+  "sleepTimerPausingIn": "Pausing playback in",
+  "sleepTimerCancel": "Cancel timer",
+  "sleepTimerInvalidMinutes": "Enter a whole number of minutes.",
+  "sleepTimerCustomTitle": "Custom sleep timer",
+  "sleepTimerMinutes": "Minutes",
+  "sleepTimerStart": "Start",
+  "failureDetailsSemantics": "Details about this problem",
+  "failurePlayingFrom": "Playing from {source}.",
+  "@failurePlayingFrom": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "commonRetry": "Retry",
+  "failureTryAnotherSource": "Try another source",
+  "failureSkip": "Skip",
+  "failureTryingAgain": "Trying again…",
+  "failureTryingAnotherSource": "Trying another source…",
+  "failureSkipping": "Skipping…",
+  "autoSkipCountdown": "{seconds, plural, =0{Skipping to the next song…} =1{Skipping to the next song in 1 second.} other{Skipping to the next song in {seconds} seconds.}}",
+  "@autoSkipCountdown": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "autoSkipAnnouncement": "Couldn't play this song. {reason} Linthra will skip to the next song shortly.",
+  "@autoSkipAnnouncement": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "autoSkipStay": "Stay on this track"
 }
