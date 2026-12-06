@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/platform/host_platform.dart';
 import '../../../data/repositories/host_platform_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import 'linux_playback_diagnostics_collector.dart';
 
 /// The "Linux playback" card on Settings ▸ Diagnostics & support.
@@ -49,7 +51,7 @@ class _LinuxPlaybackDiagnosticsSectionState
       // reaching here is unexpected and still not worth a dialog.
       if (mounted) {
         setState(() => _report = null);
-        _showSnack("Couldn't read the playback backend just now.");
+        _showSnack(context.l10n.linuxDiagReadFailed);
       }
       return null;
     } finally {
@@ -58,11 +60,11 @@ class _LinuxPlaybackDiagnosticsSectionState
   }
 
   Future<void> _copy() async {
+    final AppLocalizations l10n = context.l10n;
     final String? report = _report ?? await _build();
     if (report == null) return;
     await Clipboard.setData(ClipboardData(text: report));
-    _showSnack(
-        'Playback diagnostics copied (no URLs, tokens or device names).');
+    _showSnack(l10n.linuxDiagCopied);
   }
 
   void _showSnack(String message) {
@@ -94,7 +96,7 @@ class _LinuxPlaybackDiagnosticsSectionState
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'Linux playback',
+                    context.l10n.linuxDiagTitle,
                     style: theme.textTheme.titleMedium,
                   ),
                 ),
@@ -102,10 +104,7 @@ class _LinuxPlaybackDiagnosticsSectionState
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'What Linthra is playing through on this machine: the backend, '
-              'libmpv, the selected output and anything that has been failing. '
-              'It carries no stream URLs, tokens, headers or device names — '
-              'only the audio subsystem and the kind of output.',
+              context.l10n.linuxDiagIntro,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -117,12 +116,14 @@ class _LinuxPlaybackDiagnosticsSectionState
               copy: FilledButton.tonalIcon(
                 onPressed: _busy ? null : _copy,
                 icon: const Icon(Icons.copy_outlined),
-                label: const Text('Copy playback report'),
+                label: Text(context.l10n.linuxDiagCopy),
               ),
               show: OutlinedButton.icon(
                 onPressed: _busy ? null : _build,
                 icon: const Icon(Icons.refresh),
-                label: Text(report == null ? 'Show report' : 'Refresh'),
+                label: Text(report == null
+                    ? context.l10n.linuxDiagShow
+                    : context.l10n.providerRefresh),
               ),
             ),
           ],

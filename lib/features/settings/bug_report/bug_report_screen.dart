@@ -7,6 +7,8 @@ import '../../../app/text_file_saver_provider.dart';
 import '../../../core/diagnostics/app_diagnostics.dart';
 import '../../../core/diagnostics/bug_report.dart';
 import '../../../core/services/text_file_saver.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import 'bug_report_providers.dart';
 
@@ -65,18 +67,21 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
   }
 
   Future<void> _copy(BugReportDiagnostics bundle) async {
+    final AppLocalizations l10n = context.l10n;
     await Clipboard.setData(ClipboardData(text: _composeReport(bundle)));
-    _showSnack('Bug report copied. Review it before sharing.');
+    _showSnack(l10n.bugCopiedReview);
   }
 
   Future<void> _share(BugReportDiagnostics bundle) async {
+    final AppLocalizations l10n = context.l10n;
     // No share-sheet plugin is bundled, so "Share" copies the report and tells
     // the user they can paste it wherever they like. Nothing is sent for them.
     await Clipboard.setData(ClipboardData(text: _composeReport(bundle)));
-    _showSnack('Bug report copied — paste it into an email, chat, or issue.');
+    _showSnack(l10n.bugCopiedPaste);
   }
 
   Future<void> _openIssue(BugReportDiagnostics bundle) async {
+    final AppLocalizations l10n = context.l10n;
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -87,11 +92,10 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
       final bool opened =
           await ref.read(externalLinkLauncherProvider).open(url);
       if (opened) {
-        _showSnack(
-            'Opening a prefilled issue — review and submit it yourself.');
+        _showSnack(l10n.bugOpeningIssue);
       } else {
         await Clipboard.setData(ClipboardData(text: url.toString()));
-        _showSnack("Couldn't open the browser — issue link copied instead.");
+        _showSnack(l10n.bugBrowserFailed);
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -99,6 +103,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
   }
 
   Future<void> _save(BugReportDiagnostics bundle) async {
+    final AppLocalizations l10n = context.l10n;
     if (_busy) return;
     setState(() => _busy = true);
     try {
@@ -106,20 +111,20 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
           await ref.read(textFileSaverProvider).save(
                 suggestedName: 'linthra-bug-report.md',
                 contents: _composeReport(bundle),
-                dialogTitle: 'Save bug report',
+                dialogTitle: l10n.bugSaveDialog,
               );
       switch (result) {
         case TextFileSaved(:final String path):
           // Show only the redacted basename, never the directories to it.
-          _showSnack('Saved to ${AppDiagnostics.redactPath(path)}.');
+          _showSnack(l10n.diagSavedTo(AppDiagnostics.redactPath(path) ?? ''));
         case TextFileSaveCancelled():
           // The save dialog was closed: nothing happened, nothing to say.
           break;
         case TextFileSaveFailed():
-          _showSnack("Couldn't save the report. Try Copy instead.");
+          _showSnack(l10n.bugSaveFailed);
       }
     } catch (_) {
-      _showSnack("Couldn't save the report. Try Copy instead.");
+      _showSnack(l10n.bugSaveFailed);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -136,15 +141,14 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
     final AsyncValue<BugReportDiagnostics> snapshot =
         ref.watch(bugReportDiagnosticsProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Report a bug')),
+      appBar: AppBar(title: Text(context.l10n.settingsReportBug)),
       body: snapshot.when(
-        loading: () => const LoadingIndicator(label: 'Building report'),
-        error: (Object error, StackTrace _) => const Center(
+        loading: () => LoadingIndicator(label: context.l10n.bugBuilding),
+        error: (Object error, StackTrace _) => Center(
           child: Padding(
-            padding: EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Text(
-              "Couldn't gather diagnostics right now. You can still open an "
-              'issue from the project README.',
+              context.l10n.bugGatherFailed,
               textAlign: TextAlign.center,
             ),
           ),
@@ -163,7 +167,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
       padding: const EdgeInsets.all(AppSpacing.md),
       children: [
         Text(
-          'Linthra can generate a safe diagnostic report to help fix bugs.',
+          context.l10n.bugSafeReport,
           style: theme.textTheme.bodyMedium,
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -171,28 +175,28 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
         const SizedBox(height: AppSpacing.md),
         _field(
           controller: _summary,
-          label: 'Summary',
-          hint: 'A one-line summary of the problem',
+          label: context.l10n.bugSummary,
+          hint: context.l10n.bugSummaryHint,
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
           controller: _whatHappened,
-          label: 'What happened',
-          hint: 'What did you do, and what went wrong?',
+          label: context.l10n.bugWhatHappened,
+          hint: context.l10n.bugWhatHappenedHint,
           maxLines: 3,
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
           controller: _steps,
-          label: 'Steps to reproduce',
+          label: context.l10n.bugSteps,
           hint: '1. …\n2. …\n3. …',
           maxLines: 4,
         ),
         const SizedBox(height: AppSpacing.md),
         _field(
           controller: _expected,
-          label: 'Expected behavior',
-          hint: 'What did you expect to happen?',
+          label: context.l10n.bugExpected,
+          hint: context.l10n.bugExpectedHint,
           maxLines: 2,
         ),
         const SizedBox(height: AppSpacing.md),
@@ -241,7 +245,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
         FilledButton.icon(
           onPressed: _busy ? null : () => _openIssue(bundle),
           icon: const Icon(Icons.open_in_new),
-          label: const Text('Open GitHub issue'),
+          label: Text(context.l10n.bugOpenIssue),
         ),
         const SizedBox(height: AppSpacing.sm),
         Row(
@@ -250,7 +254,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
               child: FilledButton.tonalIcon(
                 onPressed: _busy ? null : () => _copy(bundle),
                 icon: const Icon(Icons.copy_outlined),
-                label: const Text('Copy bug report'),
+                label: Text(context.l10n.bugCopy),
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
@@ -258,7 +262,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
               child: OutlinedButton.icon(
                 onPressed: _busy ? null : () => _share(bundle),
                 icon: const Icon(Icons.ios_share),
-                label: const Text('Share bug report'),
+                label: Text(context.l10n.bugShare),
               ),
             ),
           ],
@@ -267,7 +271,7 @@ class _BugReportScreenState extends ConsumerState<BugReportScreen> {
         OutlinedButton.icon(
           onPressed: _busy ? null : () => _save(bundle),
           icon: const Icon(Icons.save_alt_outlined),
-          label: const Text('Save report file'),
+          label: Text(context.l10n.bugSaveFile),
         ),
       ],
     );
@@ -290,8 +294,7 @@ class _PrivacyNote extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            'The report is generated on your device. Review it before sharing — '
-            'nothing is sent anywhere automatically.',
+            context.l10n.bugOnDevice,
             style: theme.textTheme.bodySmall?.copyWith(color: muted),
           ),
         ),
@@ -330,25 +333,23 @@ class _IncludeOptions extends StatelessWidget {
             SwitchListTile(
               value: includePlayback,
               onChanged: onPlaybackChanged,
-              title: const Text('Include playback state'),
-              subtitle: const Text('Output, status, and a hashed track tag.'),
+              title: Text(context.l10n.bugIncludePlayback),
+              subtitle: Text(context.l10n.bugIncludePlaybackHint),
             ),
             SwitchListTile(
               value: includeCache,
               onChanged: onCacheChanged,
-              title: const Text('Include cache state'),
-              subtitle:
-                  const Text('How much offline cache is used of the limit.'),
+              title: Text(context.l10n.bugIncludeCache),
+              subtitle: Text(context.l10n.bugIncludeCacheHint),
             ),
             SwitchListTile(
               value: includeRecentEvents,
               onChanged: onRecentEventsChanged,
-              title: const Text('Include recent app events'),
+              title: Text(context.l10n.bugIncludeEvents),
               subtitle: Text(
                 hasRecentEvents
-                    ? 'The last few secret-free app events (lifecycle, '
-                        'playback).'
-                    : 'No recent events recorded yet.',
+                    ? context.l10n.bugIncludeEventsHint
+                    : context.l10n.bugNoEvents,
               ),
             ),
           ],
@@ -381,12 +382,13 @@ class _PreviewCard extends StatelessWidget {
                   color: theme.colorScheme.primary,
                 ),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Preview', style: theme.textTheme.titleMedium),
+                Text(context.l10n.bugPreview,
+                    style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'This is exactly what will be copied, saved, or prefilled.',
+              context.l10n.bugPreviewHint,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.sm),

@@ -1470,6 +1470,366 @@ class AppLocalizationsPt extends AppLocalizations {
   String get sortSongs => 'Sort songs';
 
   @override
+  String get localScanFailed => 'Last scan couldn\'t finish';
+
+  @override
+  String localScanAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Last scan: $count tracks added',
+      one: 'Last scan: 1 track added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get localScanNoMusic => 'Last scan: no music on this device';
+
+  @override
+  String get localScanNoTracks => 'Last scan: no tracks found';
+
+  @override
+  String localCountFoldersRead(int read, int scanned) {
+    return '$read/$scanned folders read';
+  }
+
+  @override
+  String localCountFolders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count folders',
+      one: '1 folder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localCountFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files',
+      one: '1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localCountAudio(int count) {
+    return '$count audio';
+  }
+
+  @override
+  String localCountSkipped(int count) {
+    return '$count skipped';
+  }
+
+  @override
+  String localCountUnreadable(int count) {
+    return '$count unreadable';
+  }
+
+  @override
+  String localCountBadNames(int count) {
+    return '$count with unreadable names';
+  }
+
+  @override
+  String localHintPartial(int down, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      down,
+      locale: localeName,
+      other: '$down of $total folders couldn\'t be read.',
+      one: '1 of $total folders couldn\'t be read.',
+    );
+    return '$_temp0 Their music stays in your library — reconnect the drive or select the folder again, then rescan.';
+  }
+
+  @override
+  String localHintBadNames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count files or folders have names that aren\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open them. Renaming them makes the music show up.',
+      one:
+          '1 file or folder has a name that isn\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open it. Renaming it makes the music show up.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get localHintPermissionOff =>
+      'Device music access is off. Re-enable it in Android settings or select a folder instead.';
+
+  @override
+  String get localHintMediaStoreFailed =>
+      'Linthra couldn\'t read Android\'s shared music library. Try scanning this device again. Your indexed music stays as it is.';
+
+  @override
+  String get localHintMediaStoreEmpty =>
+      'Android\'s music library reported no audio on this device. Music added since the last scan shows up after another scan.';
+
+  @override
+  String localHintUnreadable(String note, String chooser) {
+    return 'Linthra couldn\'t read this folder$note. Select it again with $chooser to restore access.';
+  }
+
+  @override
+  String get localHintSdCards => ' — common with SD cards';
+
+  @override
+  String localHintNoAudio(String chooser) {
+    return 'This folder doesn\'t seem to contain audio Linthra recognizes. Check that it has supported audio files (like MP3, M4A, FLAC, or OGG), or select the folder again with $chooser.';
+  }
+
+  @override
+  String get localChooserAndroid => 'Android\'s folder chooser';
+
+  @override
+  String get localChooserSystem => 'the system folder chooser';
+
+  @override
+  String get providerLocalName => 'Local music';
+
+  @override
+  String get localNoSource => 'No local music source selected yet.';
+
+  @override
+  String get providerLocalAll => 'All music on this device';
+
+  @override
+  String get providerSelectFolder => 'Select a folder';
+
+  @override
+  String get localBlurbAndroid =>
+      'Choose all music on this device for device-wide MediaStore access, or select folders for narrower Android folder access. Android 13+ uses the Music and audio permission; Android 12 and older use the legacy shared-storage read permission. Linthra never requests All files access.';
+
+  @override
+  String get localBlurbDesktop =>
+      'Play music from folders on this computer or on external drives. Add as many as you like — they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.';
+
+  @override
+  String get localPrivacy => 'Privacy & permissions';
+
+  @override
+  String localAccessLine(String status) {
+    return 'Device music access: $status';
+  }
+
+  @override
+  String get localAndroidSettings => 'Android settings';
+
+  @override
+  String get localRefreshStatus => 'Refresh status';
+
+  @override
+  String get localPermAllowed => 'Allowed';
+
+  @override
+  String get localPermDenied => 'Denied';
+
+  @override
+  String get localPermNotRequested => 'Not requested';
+
+  @override
+  String get localPermUnavailable => 'Unavailable';
+
+  @override
+  String get localPermChecking => 'Checking…';
+
+  @override
+  String get localAccessMediaStore =>
+      'Local library mode: all device music through Android MediaStore. Android 13+ exposes Music and audio; older Android versions use the legacy shared-storage read permission for this device-wide mode. Revoking that access stops this scan.';
+
+  @override
+  String get localAccessSaf =>
+      'Selected folder: targeted Storage Access Framework grant. This folder grant may not appear as a normal Android runtime permission.';
+
+  @override
+  String get localAccessNote =>
+      'Device-wide access is requested only if you choose All music on this device. Folder access stays targeted and separate.';
+
+  @override
+  String get localRemoveFolder => 'Remove this folder';
+
+  @override
+  String get providerRescan => 'Rescan';
+
+  @override
+  String get localAddFolder => 'Add a folder';
+
+  @override
+  String get localUseFolder => 'Use a folder';
+
+  @override
+  String get settingsChange => 'Change';
+
+  @override
+  String get localChangeFolder => 'Change folder';
+
+  @override
+  String get localForget => 'Forget local music';
+
+  @override
+  String get settingsReportBug => 'Report a bug';
+
+  @override
+  String get bugIntro =>
+      'Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device — review it before sharing, then copy it or open a prefilled GitHub issue.';
+
+  @override
+  String get bugCopiedReview => 'Bug report copied. Review it before sharing.';
+
+  @override
+  String get bugCopiedPaste =>
+      'Bug report copied — paste it into an email, chat, or issue.';
+
+  @override
+  String get bugOpeningIssue =>
+      'Opening a prefilled issue — review and submit it yourself.';
+
+  @override
+  String get bugBrowserFailed =>
+      'Couldn\'t open the browser — issue link copied instead.';
+
+  @override
+  String get bugSaveDialog => 'Save bug report';
+
+  @override
+  String diagSavedTo(String path) {
+    return 'Saved to $path.';
+  }
+
+  @override
+  String get bugSaveFailed => 'Couldn\'t save the report. Try Copy instead.';
+
+  @override
+  String get bugBuilding => 'Building report';
+
+  @override
+  String get bugGatherFailed =>
+      'Couldn\'t gather diagnostics right now. You can still open an issue from the project README.';
+
+  @override
+  String get bugSafeReport =>
+      'Linthra can generate a safe diagnostic report to help fix bugs.';
+
+  @override
+  String get bugSummary => 'Summary';
+
+  @override
+  String get bugSummaryHint => 'A one-line summary of the problem';
+
+  @override
+  String get bugWhatHappened => 'What happened';
+
+  @override
+  String get bugWhatHappenedHint => 'What did you do, and what went wrong?';
+
+  @override
+  String get bugSteps => 'Steps to reproduce';
+
+  @override
+  String get bugExpected => 'Expected behavior';
+
+  @override
+  String get bugExpectedHint => 'What did you expect to happen?';
+
+  @override
+  String get bugOpenIssue => 'Open GitHub issue';
+
+  @override
+  String get bugCopy => 'Copy bug report';
+
+  @override
+  String get bugShare => 'Share bug report';
+
+  @override
+  String get bugSaveFile => 'Save report file';
+
+  @override
+  String get bugOnDevice =>
+      'The report is generated on your device. Review it before sharing — nothing is sent anywhere automatically.';
+
+  @override
+  String get bugIncludePlayback => 'Include playback state';
+
+  @override
+  String get bugIncludePlaybackHint =>
+      'Output, status, and a hashed track tag.';
+
+  @override
+  String get bugIncludeCache => 'Include cache state';
+
+  @override
+  String get bugIncludeCacheHint =>
+      'How much offline cache is used of the limit.';
+
+  @override
+  String get bugIncludeEvents => 'Include recent app events';
+
+  @override
+  String get bugIncludeEventsHint =>
+      'The last few secret-free app events (lifecycle, playback).';
+
+  @override
+  String get bugNoEvents => 'No recent events recorded yet.';
+
+  @override
+  String get bugPreview => 'Preview';
+
+  @override
+  String get bugPreviewHint =>
+      'This is exactly what will be copied, saved, or prefilled.';
+
+  @override
+  String get diagCopied =>
+      'Diagnostics copied (no passwords, tokens, or URLs).';
+
+  @override
+  String get diagSaveDialog => 'Save diagnostics';
+
+  @override
+  String get diagSaveFailed => 'Couldn\'t save diagnostics. Try Copy instead.';
+
+  @override
+  String get diagTitle => 'Diagnostics';
+
+  @override
+  String get diagIntro =>
+      'Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs — just versions, connection state, server host, counts, and feature status.';
+
+  @override
+  String get diagCopy => 'Copy diagnostics';
+
+  @override
+  String get linuxDiagReadFailed =>
+      'Couldn\'t read the playback backend just now.';
+
+  @override
+  String get linuxDiagCopied =>
+      'Playback diagnostics copied (no URLs, tokens or device names).';
+
+  @override
+  String get linuxDiagTitle => 'Linux playback';
+
+  @override
+  String get linuxDiagIntro =>
+      'What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names — only the audio subsystem and the kind of output.';
+
+  @override
+  String get linuxDiagCopy => 'Copy playback report';
+
+  @override
+  String get linuxDiagShow => 'Show report';
+
+  @override
+  String get providerRefresh => 'Refresh';
+
+  @override
   String get sortAlbums => 'Sort albums';
 
   @override
