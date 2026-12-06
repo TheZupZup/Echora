@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/dimens.dart';
 import '../../app/routes.dart';
+import '../../l10n/l10n_context.dart';
 import '../appearance/selected_logo_mark.dart';
 import '../library/selected_folder_controller.dart';
 import '../settings/jellyfin/jellyfin_settings_controller.dart';
@@ -257,7 +258,7 @@ class _WelcomePage extends StatelessWidget {
                   begin: .18,
                   end: .7,
                   child: Text(
-                    replay ? 'Welcome back to Linthra' : 'Welcome to Linthra',
+                    replay ? context.l10n.onboardingWelcomeBack : context.l10n.onboardingWelcome,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w800,
@@ -271,7 +272,7 @@ class _WelcomePage extends StatelessWidget {
                   begin: .3,
                   end: .8,
                   child: Text(
-                    'Your music. Your servers. Your choice.',
+                    context.l10n.onboardingTagline,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.titleMedium?.copyWith(color: muted),
                   ),
@@ -282,8 +283,7 @@ class _WelcomePage extends StatelessWidget {
                   begin: .4,
                   end: .88,
                   child: Text(
-                    'Linthra brings local music, Jellyfin, Navidrome / Subsonic and '
-                    'Plex into one private, open-source library.',
+                    context.l10n.onboardingIntro,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyLarge?.copyWith(
                       color: muted,
@@ -300,7 +300,7 @@ class _WelcomePage extends StatelessWidget {
                     onPressed: onStart,
                     icon: const Icon(Icons.arrow_forward_rounded),
                     label:
-                        Text(replay ? 'Explore music sources' : 'Get started'),
+                        Text(replay ? context.l10n.onboardingExploreSources : context.l10n.onboardingGetStarted),
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(54),
                     ),
@@ -313,7 +313,7 @@ class _WelcomePage extends StatelessWidget {
                   end: 1,
                   child: TextButton(
                     onPressed: onSkip,
-                    child: Text(replay ? 'Done' : 'Skip for now'),
+                    child: Text(replay ? context.l10n.onboardingDone : context.l10n.onboardingSkip),
                   ),
                 ),
               ],
@@ -362,26 +362,26 @@ class _SourcePage extends StatelessWidget {
       (
         source: _OnboardingSource.local,
         icon: Icons.folder_special_outlined,
-        title: 'Local music',
-        subtitle: 'A folder on this phone or an SD card',
+        title: context.l10n.onboardingLocalTitle,
+        subtitle: context.l10n.onboardingLocalSubtitle,
       ),
       (
         source: _OnboardingSource.jellyfin,
         icon: Icons.cloud_outlined,
         title: 'Jellyfin',
-        subtitle: 'Stream your personal Jellyfin music library',
+        subtitle: context.l10n.onboardingJellyfinSubtitle,
       ),
       (
         source: _OnboardingSource.subsonic,
         icon: Icons.dns_outlined,
         title: 'Navidrome / Subsonic',
-        subtitle: 'Connect to a Subsonic-compatible server',
+        subtitle: context.l10n.onboardingSubsonicSubtitle,
       ),
       (
         source: _OnboardingSource.plex,
         icon: Icons.video_library_outlined,
         title: 'Plex',
-        subtitle: 'Use music from your Plex server',
+        subtitle: context.l10n.onboardingPlexSubtitle,
       ),
     ];
 
@@ -399,7 +399,7 @@ class _SourcePage extends StatelessWidget {
             alignment: Alignment.centerLeft,
             child: IconButton(
               onPressed: onBack,
-              tooltip: 'Back',
+              tooltip: context.l10n.onboardingBack,
               icon: const Icon(Icons.arrow_back_rounded),
             ),
           ),
@@ -409,7 +409,7 @@ class _SourcePage extends StatelessWidget {
             begin: 0,
             end: .45,
             child: Text(
-              'Where is your music?',
+              context.l10n.onboardingWhere,
               style: theme.textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w800,
                 letterSpacing: -.45,
@@ -422,8 +422,7 @@ class _SourcePage extends StatelessWidget {
             begin: .08,
             end: .52,
             child: Text(
-              'Pick one source to start. You can add the others later from '
-              'Settings → Connections.',
+              context.l10n.onboardingPickSource,
               style: theme.textTheme.bodyLarge?.copyWith(
                 color: muted,
                 height: 1.4,
@@ -455,7 +454,7 @@ class _SourcePage extends StatelessWidget {
             end: 1,
             child: TextButton(
               onPressed: busySource == null ? onSkip : null,
-              child: Text(replay ? 'Back to Linthra' : 'Skip for now'),
+              child: Text(replay ? context.l10n.onboardingBackToLinthra : context.l10n.onboardingSkip),
             ),
           ),
         ],
@@ -510,7 +509,7 @@ class _SourceCardState extends State<_SourceCard> {
           // Every card reports disabled while one of them is working, so
           // without this the card actually doing the work is indistinguishable
           // from the three that are merely waiting on it.
-          ? '${widget.title}. ${widget.subtitle}. Setting up'
+          ? context.l10n.onboardingCardSettingUp(widget.title, widget.subtitle)
           : '${widget.title}. ${widget.subtitle}',
       child: AnimatedScale(
         scale: _pressed ? .985 : 1,
