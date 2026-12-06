@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/sources/source_availability.dart';
+import '../../l10n/app_localizations.dart';
 
 /// The visual weight one source's status carries in the sidebar.
 ///
@@ -33,15 +34,18 @@ enum SourceStatusTone {
 /// caller's [sourceName], which callers take from `PlaybackSourceLabel`'s fixed
 /// vocabulary ("Jellyfin", "Navidrome", "Plex"). There is no field a server URL,
 /// hostname, username, token or exception string could travel in, and
-/// [describe] composes its sentence from that name and a constant — so no
-/// call site can widen it by passing something richer.
+/// [description] composes its sentence from that name and a translated
+/// constant — so no call site can widen it by passing something richer.
+///
+/// The words are resolved by the widget that shows them, from [availability],
+/// so this stays free of a `BuildContext` and of any one language.
 @immutable
 class SourceStatusPresentation {
   const SourceStatusPresentation({
     required this.icon,
     required this.tone,
-    required this.label,
-    required this.description,
+    required this.availability,
+    required this.sourceName,
     required this.needsAttention,
   });
 
@@ -52,13 +56,35 @@ class SourceStatusPresentation {
 
   final SourceStatusTone tone;
 
+  /// The state this presents. Never [SourceAvailability.notConfigured].
+  final SourceAvailability availability;
+
+  /// The source's fixed display name ("Jellyfin", "Navidrome", "Plex").
+  final String sourceName;
+
   /// One word for the state ("Connected", "Unreachable"), for a compact chip or
   /// a test to assert on.
-  final String label;
+  String label(AppLocalizations l10n) => switch (availability) {
+        SourceAvailability.available => l10n.sourceStatusConnected,
+        SourceAvailability.checking => l10n.sourceStatusChecking,
+        SourceAvailability.unreachable => l10n.sourceStatusUnreachable,
+        SourceAvailability.authenticationError => l10n.sourceStatusSignInNeeded,
+        SourceAvailability.notConfigured => '',
+      };
 
-  /// The full sentence — "Jellyfin unavailable" — used as the tooltip and as
+  /// The full sentence ("Jellyfin unavailable") used as the tooltip and as
   /// the accessible label. Already contains the source name.
-  final String description;
+  String description(AppLocalizations l10n) => switch (availability) {
+        SourceAvailability.available =>
+          l10n.sourceStatusConnectedDescription(sourceName),
+        SourceAvailability.checking =>
+          l10n.sourceStatusCheckingDescription(sourceName),
+        SourceAvailability.unreachable =>
+          l10n.sourceStatusUnreachableDescription(sourceName),
+        SourceAvailability.authenticationError =>
+          l10n.sourceStatusSignInNeededDescription(sourceName),
+        SourceAvailability.notConfigured => '',
+      };
 
   /// Whether this state is the user's to fix. Drives whether the sidebar draws
   /// a coloured badge or stays quiet, and whether the row offers to open the
@@ -71,16 +97,17 @@ class SourceStatusPresentation {
       (other is SourceStatusPresentation &&
           other.icon == icon &&
           other.tone == tone &&
-          other.label == label &&
-          other.description == description &&
+          other.availability == availability &&
+          other.sourceName == sourceName &&
           other.needsAttention == needsAttention);
 
   @override
   int get hashCode =>
-      Object.hash(icon, tone, label, description, needsAttention);
+      Object.hash(icon, tone, availability, sourceName, needsAttention);
 
   @override
-  String toString() => 'SourceStatusPresentation($label)';
+  String toString() =>
+      'SourceStatusPresentation(${availability.name}, $sourceName)';
 }
 
 /// How [availability] should read for a source called [sourceName], or `null`
@@ -107,32 +134,32 @@ SourceStatusPresentation? sourceStatusPresentation(
       return SourceStatusPresentation(
         icon: Icons.cloud_done_outlined,
         tone: SourceStatusTone.healthy,
-        label: 'Connected',
-        description: '$sourceName connected',
+        availability: availability,
+        sourceName: sourceName,
         needsAttention: false,
       );
     case SourceAvailability.checking:
       return SourceStatusPresentation(
         icon: Icons.cloud_sync_outlined,
         tone: SourceStatusTone.neutral,
-        label: 'Checking',
-        description: 'Checking $sourceName',
+        availability: availability,
+        sourceName: sourceName,
         needsAttention: false,
       );
     case SourceAvailability.unreachable:
       return SourceStatusPresentation(
         icon: Icons.cloud_off_outlined,
         tone: SourceStatusTone.attention,
-        label: 'Unreachable',
-        description: '$sourceName unavailable',
+        availability: availability,
+        sourceName: sourceName,
         needsAttention: true,
       );
     case SourceAvailability.authenticationError:
       return SourceStatusPresentation(
         icon: Icons.lock_outline,
         tone: SourceStatusTone.attention,
-        label: 'Sign-in needed',
-        description: '$sourceName sign-in needed',
+        availability: availability,
+        sourceName: sourceName,
         needsAttention: true,
       );
   }

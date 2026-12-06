@@ -292,6 +292,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Translations are still in progress. Anything not translated yet is shown in English.'**
   String get languageTranslationNote;
+
+  /// No description provided for @sourceStatusConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get sourceStatusConnected;
+
+  /// No description provided for @sourceStatusChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking'**
+  String get sourceStatusChecking;
+
+  /// No description provided for @sourceStatusUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreachable'**
+  String get sourceStatusUnreachable;
+
+  /// No description provided for @sourceStatusSignInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in needed'**
+  String get sourceStatusSignInNeeded;
+
+  /// Sidebar tooltip and screen reader label. {source} is a server type like Jellyfin or Plex.
+  ///
+  /// In en, this message translates to:
+  /// **'{source} connected'**
+  String sourceStatusConnectedDescription(String source);
+
+  /// No description provided for @sourceStatusCheckingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking {source}'**
+  String sourceStatusCheckingDescription(String source);
+
+  /// No description provided for @sourceStatusUnreachableDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{source} unavailable'**
+  String sourceStatusUnreachableDescription(String source);
+
+  /// No description provided for @sourceStatusSignInNeededDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{source} sign-in needed'**
+  String sourceStatusSignInNeededDescription(String source);
+
+  /// Screen reader hint on a sidebar server row.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens connection settings'**
+  String get sourceStatusOpenConnectionsHint;
+
+  /// Title above the artwork on the full player.
+  ///
+  /// In en, this message translates to:
+  /// **'Now Playing'**
+  String get playerNowPlaying;
+
+  /// No description provided for @playerClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get playerClose;
+
+  /// No description provided for @playerNothingPlayingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing playing'**
+  String get playerNothingPlayingTitle;
+
+  /// No description provided for @playerNothingPlayingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a track to start listening.'**
+  String get playerNothingPlayingMessage;
+
+  /// No description provided for @playerPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playerPlay;
+
+  /// No description provided for @playerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get playerPause;
+
+  /// No description provided for @playerPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get playerPrevious;
+
+  /// No description provided for @playerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get playerNext;
+
+  /// Screen reader label for the spinner that replaces play/pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffering'**
+  String get playerBuffering;
+
+  /// Small status line on the full player during a re-buffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffering…'**
+  String get playerBufferingHint;
+
+  /// No description provided for @playerReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get playerReconnecting;
+
+  /// No description provided for @playerShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get playerShuffle;
+
+  /// No description provided for @playerShuffleOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle on'**
+  String get playerShuffleOn;
+
+  /// Repeat button when repeat is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get playerRepeatOff;
+
+  /// No description provided for @playerRepeatAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat all'**
+  String get playerRepeatAll;
+
+  /// No description provided for @playerRepeatOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat one'**
+  String get playerRepeatOne;
+
+  /// No description provided for @playerFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get playerFavorite;
+
+  /// No description provided for @playerRemoveFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get playerRemoveFavorite;
+
+  /// No description provided for @playerAddToPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to playlist'**
+  String get playerAddToPlaylist;
+
+  /// No description provided for @playerQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get playerQueue;
+
+  /// No description provided for @playerShowQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Show queue'**
+  String get playerShowQueue;
+
+  /// No description provided for @playerHideQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide queue'**
+  String get playerHideQueue;
+
+  /// No description provided for @playerLyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics'**
+  String get playerLyrics;
+
+  /// No description provided for @playerHideLyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide lyrics'**
+  String get playerHideLyrics;
+
+  /// No description provided for @playerSleepTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer'**
+  String get playerSleepTimer;
+
+  /// No description provided for @playerSleepTimerOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer (on)'**
+  String get playerSleepTimerOn;
+
+  /// No description provided for @playerMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get playerMute;
+
+  /// No description provided for @playerUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get playerUnmute;
+
+  /// No description provided for @playerVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get playerVolume;
+
+  /// Volume level read by screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String playerVolumePercent(int percent);
+
+  /// No description provided for @playerCasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting'**
+  String get playerCasting;
+
+  /// {device} is the name the cast device reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting to {device}'**
+  String playerCastingTo(String device);
+
+  /// No description provided for @playerPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback position'**
+  String get playerPosition;
+
+  /// Screen reader value of the seek bar, e.g. 1:05 of 3:40.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {duration}'**
+  String playerPositionOf(String position, String duration);
+
+  /// Seek bar value when the track length isn't known yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get playerPositionUnknown;
 }
 
 class _AppLocalizationsDelegate

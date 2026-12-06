@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/format/playback_time.dart';
 import '../../../shared/scroll/pointer_scroll_adjust.dart';
 import 'wavy_seek_bar.dart';
@@ -275,9 +276,12 @@ class _PlaybackProgressBarState extends State<PlaybackProgressBar> {
                   // nothing saying what it measures. `label` is semantics-only
                   // here: the value indicator it can also drive is shown
                   // `onlyForDiscrete`, and this slider is continuous.
-                  label: _positionLabel,
-                  semanticFormatterCallback: (double value) =>
-                      _semanticValue(value, hasDuration ? totalMs : 0),
+                  label: context.l10n.playerPosition,
+                  semanticFormatterCallback: (double value) => _semanticValue(
+                    context,
+                    value,
+                    hasDuration ? totalMs : 0,
+                  ),
                 ),
               ),
           },
@@ -302,15 +306,18 @@ class _PlaybackProgressBarState extends State<PlaybackProgressBar> {
     );
   }
 
-  /// The name both renderers announce, so the bar reads the same whichever
-  /// style is in use.
-  static const String _positionLabel = 'Playback position';
-
   /// The spoken position, in the same `elapsed of total` shape [WavySeekBar]
   /// uses. An unknown duration says so rather than implying a length.
-  static String _semanticValue(double milliseconds, int totalMs) {
-    if (totalMs <= 0) return 'Unknown';
-    return '${_formatMs(milliseconds)} of ${_formatMs(totalMs.toDouble())}';
+  static String _semanticValue(
+    BuildContext context,
+    double milliseconds,
+    int totalMs,
+  ) {
+    if (totalMs <= 0) return context.l10n.playerPositionUnknown;
+    return context.l10n.playerPositionOf(
+      _formatMs(milliseconds),
+      _formatMs(totalMs.toDouble()),
+    );
   }
 
   static String _formatMs(double milliseconds) =>

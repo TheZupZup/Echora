@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/models/playback_state.dart';
 import '../../../core/models/track.dart';
 import '../../../data/repositories/favorites_repository_provider.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/widgets/unsaved_change_notice.dart';
 import '../../playlists/widgets/add_to_playlist_sheet.dart';
 import '../favorites_providers.dart';
@@ -107,14 +108,16 @@ class NowPlayingActions extends ConsumerWidget {
           icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
           color: isFavorite ? theme.colorScheme.primary : muted,
           isSelected: isFavorite,
-          tooltip: isFavorite ? 'Remove from favorites' : 'Favorite',
+          tooltip: isFavorite
+              ? context.l10n.playerRemoveFavorite
+              : context.l10n.playerFavorite,
         ),
         IconButton(
           iconSize: 22,
           onPressed: () => showAddToPlaylistSheet(context, <Track>[track]),
           icon: const Icon(Icons.playlist_add),
           color: muted,
-          tooltip: 'Add to playlist',
+          tooltip: context.l10n.playerAddToPlaylist,
         ),
         IconButton(
           iconSize: 22,
@@ -126,9 +129,9 @@ class NowPlayingActions extends ConsumerWidget {
           color: queueVisible ? theme.colorScheme.primary : muted,
           isSelected: onToggleQueue == null ? null : queueVisible,
           tooltip: switch ((onToggleQueue != null, queueVisible)) {
-            (true, true) => 'Hide queue',
-            (true, false) => 'Show queue',
-            _ => 'Queue',
+            (true, true) => context.l10n.playerHideQueue,
+            (true, false) => context.l10n.playerShowQueue,
+            _ => context.l10n.playerQueue,
           },
         ),
         IconButton(
@@ -139,7 +142,9 @@ class NowPlayingActions extends ConsumerWidget {
           ),
           color: lyricsVisible ? theme.colorScheme.primary : muted,
           isSelected: lyricsVisible,
-          tooltip: lyricsVisible ? 'Hide lyrics' : 'Lyrics',
+          tooltip: lyricsVisible
+              ? context.l10n.playerHideLyrics
+              : context.l10n.playerLyrics,
         ),
         IconButton(
           iconSize: 22,
@@ -149,7 +154,9 @@ class NowPlayingActions extends ConsumerWidget {
           ),
           color: sleepTimerActive ? theme.colorScheme.primary : muted,
           isSelected: sleepTimerActive,
-          tooltip: sleepTimerActive ? 'Sleep timer (on)' : 'Sleep timer',
+          tooltip: sleepTimerActive
+              ? context.l10n.playerSleepTimerOn
+              : context.l10n.playerSleepTimer,
         ),
       ],
     );

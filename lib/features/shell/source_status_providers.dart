@@ -42,7 +42,7 @@ class ConfiguredSourceStatus {
 
   @override
   String toString() =>
-      'ConfiguredSourceStatus($sourceId, ${presentation.label})';
+      'ConfiguredSourceStatus($sourceId, ${presentation.availability.name})';
 }
 
 /// The self-hosted sources the sidebar may show, in a fixed order.

@@ -9,6 +9,7 @@ import '../../core/models/playback_failure.dart';
 import '../../core/models/playback_state.dart';
 import '../../core/models/track.dart';
 import '../../data/repositories/host_platform_provider.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/focus/focus_handoff.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/layout/desktop_presentation.dart';
@@ -126,13 +127,13 @@ class _Header extends StatelessWidget {
           IconButton(
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.keyboard_arrow_down),
-            tooltip: 'Close',
+            tooltip: context.l10n.playerClose,
           ),
           Expanded(
             // A calm, tracked eyebrow rather than a heavy title, so the artwork
             // below is unmistakably the hero of the screen.
             child: Text(
-              'Now Playing',
+              context.l10n.playerNowPlaying,
               textAlign: TextAlign.center,
               style: theme.textTheme.labelLarge?.copyWith(
                 fontWeight: FontWeight.w600,
@@ -155,10 +156,10 @@ class _EmptyNowPlaying extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const EmptyState(
+    return EmptyState(
       icon: Icons.music_note_outlined,
-      title: 'Nothing playing',
-      message: 'Pick a track to start listening.',
+      title: context.l10n.playerNothingPlayingTitle,
+      message: context.l10n.playerNothingPlayingMessage,
     );
   }
 }
@@ -858,7 +859,7 @@ class _BufferingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const _BusyStatusIndicator(label: 'Buffering…');
+    return _BusyStatusIndicator(label: context.l10n.playerBufferingHint);
   }
 }
 
@@ -870,7 +871,7 @@ class _ReconnectingIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const _BusyStatusIndicator(label: 'Reconnecting…');
+    return _BusyStatusIndicator(label: context.l10n.playerReconnecting);
   }
 }
 
@@ -928,7 +929,7 @@ class _CastingIndicator extends StatelessWidget {
         const SizedBox(width: AppSpacing.xs),
         Flexible(
           child: Text(
-            'Casting to $deviceName',
+            context.l10n.playerCastingTo(deviceName),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.labelLarge?.copyWith(
