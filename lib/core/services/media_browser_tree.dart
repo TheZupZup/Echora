@@ -15,6 +15,7 @@ import '../repositories/download_store.dart';
 import '../repositories/favorites_repository.dart';
 import '../repositories/music_library_repository.dart';
 import '../repositories/playlist_repository.dart';
+import 'media_labels.dart';
 
 /// Stable media IDs for the browsable tree exposed to Android Auto and other
 /// media browsers.
@@ -428,10 +429,15 @@ class MediaBrowserTree {
     FavoritesRepository? favorites,
     DownloadRepository? downloads,
     Duration catalogSnapshotTtl = _defaultCatalogSnapshotTtl,
+    MediaLabels labels = MediaLabels.english,
   })  : _playlists = playlists,
         _favorites = favorites,
         _downloads = downloads,
-        _catalogSnapshotTtl = catalogSnapshotTtl;
+        _catalogSnapshotTtl = catalogSnapshotTtl,
+        _labels = labels;
+
+  /// The words shown for categories, placeholders and counts.
+  final MediaLabels _labels;
 
   /// The largest number of children this tree ever returns for one browse
   /// request. Sections bigger than this are served as `page/` containers.
@@ -742,16 +748,16 @@ class MediaBrowserTree {
   /// Always non-empty.
   Future<List<MediaNode>> _rootNodes() async {
     return <MediaNode>[
-      const MediaNode(id: MediaId.library, title: 'Songs'),
-      const MediaNode(id: MediaId.albums, title: 'Albums'),
-      const MediaNode(id: MediaId.artists, title: 'Artists'),
+      MediaNode(id: MediaId.library, title: _labels.songs),
+      MediaNode(id: MediaId.albums, title: _labels.albums),
+      MediaNode(id: MediaId.artists, title: _labels.artists),
       if (await _hasPlaylists())
-        const MediaNode(id: MediaId.playlists, title: 'Playlists'),
+        MediaNode(id: MediaId.playlists, title: _labels.playlists),
       if (await _hasFavorites())
-        const MediaNode(id: MediaId.favorites, title: 'Favorites'),
+        MediaNode(id: MediaId.favorites, title: _labels.favorites),
       if (await _hasOffline())
-        const MediaNode(id: MediaId.offline, title: 'Offline'),
-      const MediaNode(id: MediaId.queue, title: 'Queue'),
+        MediaNode(id: MediaId.offline, title: _labels.offline),
+      MediaNode(id: MediaId.queue, title: _labels.queue),
     ];
   }
 
@@ -768,7 +774,7 @@ class MediaBrowserTree {
   Future<_Section> _songSection() async {
     final List<Track> tracks = await _allTracks();
     if (tracks.isEmpty) {
-      return _Section.of(_placeholder('Sync your library first'));
+      return _Section.of(_placeholder(_labels.syncFirst));
     }
     return _Section(
       tracks.length,
@@ -781,7 +787,7 @@ class MediaBrowserTree {
 
   Future<List<MediaNode>> _albumCategoryNodes() async {
     final List<Album> albums = groupAlbums(await _allTracks());
-    if (albums.isEmpty) return _placeholder('No albums yet');
+    if (albums.isEmpty) return _placeholder(_labels.noAlbums);
     return <MediaNode>[
       for (final Album album in albums)
         MediaNode(
@@ -803,7 +809,7 @@ class MediaBrowserTree {
 
   Future<List<MediaNode>> _artistCategoryNodes() async {
     final List<Artist> artists = groupArtists(await _allTracks());
-    if (artists.isEmpty) return _placeholder('No artists yet');
+    if (artists.isEmpty) return _placeholder(_labels.noArtists);
     return <MediaNode>[
       for (final Artist artist in artists)
         MediaNode(
@@ -836,7 +842,7 @@ class MediaBrowserTree {
 
   Future<List<MediaNode>> _playlistCategoryNodes() async {
     final List<Playlist> playlists = await _allPlaylists();
-    if (playlists.isEmpty) return _placeholder('No playlists yet');
+    if (playlists.isEmpty) return _placeholder(_labels.noPlaylists);
     return <MediaNode>[
       for (final Playlist playlist in playlists)
         MediaNode(
@@ -857,7 +863,7 @@ class MediaBrowserTree {
 
   Future<List<MediaNode>> _favoriteNodes() async {
     final List<Track> tracks = await _favoriteTracks();
-    if (tracks.isEmpty) return _placeholder('No favorites yet');
+    if (tracks.isEmpty) return _placeholder(_labels.noFavorites);
     return <MediaNode>[
       for (int i = 0; i < tracks.length; i++)
         _trackNode(MediaId.favoriteItem(i), tracks[i]),
@@ -866,7 +872,7 @@ class MediaBrowserTree {
 
   Future<List<MediaNode>> _offlineNodes() async {
     final List<Track> tracks = await _offlineTracks();
-    if (tracks.isEmpty) return _placeholder('No offline tracks yet');
+    if (tracks.isEmpty) return _placeholder(_labels.noOffline);
     return <MediaNode>[
       for (int i = 0; i < tracks.length; i++)
         _trackNode(MediaId.offlineItem(i), tracks[i]),
@@ -1037,19 +1043,15 @@ class MediaBrowserTree {
   }
 
   /// A track count for a playlist container row, e.g. "1 track" / "12 tracks".
-  static String _playlistSubtitle(Playlist playlist) {
-    final int n = playlist.length;
-    return n == 1 ? '1 track' : '$n tracks';
-  }
+  String _playlistSubtitle(Playlist playlist) =>
+      _labels.trackCount(playlist.length);
 
   /// "N albums • M songs" (or just the song count), like the in-app artist
   /// header, so an artist row reads at a glance.
-  static String _artistSubtitle(Artist artist) {
-    final String songs =
-        artist.trackCount == 1 ? '1 song' : '${artist.trackCount} songs';
+  String _artistSubtitle(Artist artist) {
+    final String songs = _labels.songCount(artist.trackCount);
     if (artist.albumCount <= 0) return songs;
-    final String albums =
-        artist.albumCount == 1 ? '1 album' : '${artist.albumCount} albums';
+    final String albums = _labels.albumCount(artist.albumCount);
     return '$albums • $songs';
   }
 }

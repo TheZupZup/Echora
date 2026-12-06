@@ -6401,6 +6401,120 @@ abstract class AppLocalizations {
   /// **'Up next'**
   String get queueUpNext;
 
+  /// No description provided for @mediaSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs'**
+  String get mediaSongs;
+
+  /// No description provided for @mediaAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'Albums'**
+  String get mediaAlbums;
+
+  /// No description provided for @mediaArtists.
+  ///
+  /// In en, this message translates to:
+  /// **'Artists'**
+  String get mediaArtists;
+
+  /// No description provided for @mediaPlaylists.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlists'**
+  String get mediaPlaylists;
+
+  /// No description provided for @mediaFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get mediaFavorites;
+
+  /// No description provided for @mediaOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get mediaOffline;
+
+  /// No description provided for @mediaQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get mediaQueue;
+
+  /// No description provided for @mediaSyncFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync your library first'**
+  String get mediaSyncFirst;
+
+  /// No description provided for @mediaNoAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'No albums yet'**
+  String get mediaNoAlbums;
+
+  /// No description provided for @mediaNoArtists.
+  ///
+  /// In en, this message translates to:
+  /// **'No artists yet'**
+  String get mediaNoArtists;
+
+  /// No description provided for @mediaNoPlaylists.
+  ///
+  /// In en, this message translates to:
+  /// **'No playlists yet'**
+  String get mediaNoPlaylists;
+
+  /// No description provided for @mediaNoFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get mediaNoFavorites;
+
+  /// No description provided for @mediaNoOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No offline tracks yet'**
+  String get mediaNoOffline;
+
+  /// No description provided for @mediaTrackCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 track} other{{count} tracks}}'**
+  String mediaTrackCount(int count);
+
+  /// No description provided for @mediaSongCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 song} other{{count} songs}}'**
+  String mediaSongCount(int count);
+
+  /// No description provided for @mediaAlbumCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 album} other{{count} albums}}'**
+  String mediaAlbumCount(int count);
+
+  /// No description provided for @mediaShuffleAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get mediaShuffleAction;
+
+  /// No description provided for @mediaFavoriteAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get mediaFavoriteAction;
+
+  /// No description provided for @mediaPlaybackChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra playback'**
+  String get mediaPlaybackChannel;
+
   /// No description provided for @queueRecentlyPlayed.
   ///
   /// In en, this message translates to:
