@@ -9,6 +9,7 @@ import '../../../core/repositories/download_repository.dart';
 import '../../../core/repositories/download_store.dart';
 import '../../../core/services/playback_source_label.dart';
 import '../../../core/sources/source_availability.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../downloads/download_providers.dart';
 import '../source_availability_providers.dart';
 
@@ -76,12 +77,12 @@ class TrackStatusGlyph extends ConsumerWidget {
           Icons.schedule,
           size: 18,
           color: muted,
-          semanticLabel: 'Queued',
+          semanticLabel: context.l10n.trackStatusQueued,
         );
       case DownloadStatus.downloading:
         // The other states name themselves; this one is a bare ring.
         return Semantics(
-          label: 'Downloading',
+          label: context.l10n.trackStatusDownloading,
           child: SizedBox.square(
             dimension: 16,
             child: CircularProgressIndicator(
@@ -95,7 +96,7 @@ class TrackStatusGlyph extends ConsumerWidget {
           Icons.error_outline,
           size: 18,
           color: theme.colorScheme.error,
-          semanticLabel: 'Download failed',
+          semanticLabel: context.l10n.trackStatusDownloadFailed,
         );
       case DownloadStatus.downloaded:
       case DownloadStatus.notDownloaded:
@@ -148,14 +149,14 @@ class TrackStatusGlyph extends ConsumerWidget {
           Icons.download_done,
           size: 18,
           color: theme.colorScheme.primary,
-          semanticLabel: 'Downloaded',
+          semanticLabel: context.l10n.trackStatusDownloaded,
         );
       case TrackAvailabilityStatus.cached:
         return Icon(
           Icons.offline_pin_outlined,
           size: 18,
           color: theme.colorScheme.primary,
-          semanticLabel: 'Cached for offline play',
+          semanticLabel: context.l10n.trackStatusCached,
         );
       case TrackAvailabilityStatus.offlineCopy:
         // Filled where the cached state is outlined: this copy is not a
@@ -164,28 +165,30 @@ class TrackStatusGlyph extends ConsumerWidget {
           Icons.offline_pin,
           size: 18,
           color: theme.colorScheme.primary,
-          semanticLabel: 'Playing from offline copy',
+          semanticLabel: context.l10n.trackStatusOfflineCopy,
         );
       case TrackAvailabilityStatus.checking:
         return Icon(
           Icons.cloud_sync_outlined,
           size: 18,
           color: muted,
-          semanticLabel: 'Checking $server',
+          semanticLabel: context.l10n.sourceStatusCheckingDescription(server),
         );
       case TrackAvailabilityStatus.unreachable:
         return Icon(
           Icons.cloud_off_outlined,
           size: 18,
           color: theme.colorScheme.error,
-          semanticLabel: '$server unavailable',
+          semanticLabel:
+              context.l10n.sourceStatusUnreachableDescription(server),
         );
       case TrackAvailabilityStatus.sessionRejected:
         return Icon(
           Icons.lock_outline,
           size: 18,
           color: theme.colorScheme.error,
-          semanticLabel: '$server sign-in needed',
+          semanticLabel:
+              context.l10n.sourceStatusSignInNeededDescription(server),
         );
     }
   }

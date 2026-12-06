@@ -11,12 +11,16 @@ import 'package:linthra/core/sources/local/folder_location.dart';
 import 'package:linthra/core/sources/local/local_root_fault.dart';
 import 'package:linthra/features/library/local_root_problem.dart';
 import 'package:linthra/features/library/widgets/local_root_problem_panel.dart';
+import 'package:linthra/l10n/app_localizations_en.dart';
+
+final AppLocalizationsEn _l10n = AppLocalizationsEn();
 
 const String _safTree =
     'content://com.android.externalstorage.documents/tree/primary%3AMusic';
 
 LocalRootProblemPresentation _forPath(LocalRootFault fault) {
   return localRootProblemPresentation(
+    _l10n,
     fault,
     location: FolderLocation.parse('/media/usb/Music'),
   );
@@ -95,6 +99,7 @@ void main() {
       for (final LocalRootFault fault in LocalRootFault.values) {
         final LocalRootProblemPresentation presentation =
             localRootProblemPresentation(
+          _l10n,
           fault,
           location: FolderLocation.parse('/media/usb/Secret Album'),
         );
@@ -112,6 +117,7 @@ void main() {
       // refused means the grant went, and the way back is the chooser.
       final LocalRootProblemPresentation presentation =
           localRootProblemPresentation(
+        _l10n,
         LocalRootFault.permissionDenied,
         location: FolderLocation.parse(_safTree),
       );
@@ -129,6 +135,7 @@ void main() {
       // the user can follow twice.
       final LocalRootProblemPresentation presentation =
           localRootProblemPresentation(
+        _l10n,
         LocalRootFault.unknown,
         location: FolderLocation.parse(_safTree),
       );
@@ -142,6 +149,7 @@ void main() {
       // would be answering a question the user did not ask.
       final LocalRootProblemPresentation presentation =
           localRootProblemPresentation(
+        _l10n,
         LocalRootFault.permissionDenied,
         location: FolderLocation.parse(FolderLocation.androidMediaStoreAudio),
       );
@@ -159,6 +167,7 @@ void main() {
       // permission screen would be wrong, and the scan summary right below
       // would be saying something else.
       final LocalRootProblemPresentation unknown = localRootProblemPresentation(
+        _l10n,
         LocalRootFault.unknown,
         location: FolderLocation.parse(FolderLocation.androidMediaStoreAudio),
       );
@@ -171,6 +180,7 @@ void main() {
         unknown.title,
         isNot(
           localRootProblemPresentation(
+            _l10n,
             LocalRootFault.permissionDenied,
             location:
                 FolderLocation.parse(FolderLocation.androidMediaStoreAudio),
@@ -183,6 +193,7 @@ void main() {
       for (final LocalRootFault fault in LocalRootFault.values) {
         final LocalRootProblemPresentation presentation =
             localRootProblemPresentation(
+          _l10n,
           fault,
           location: FolderLocation.parse(FolderLocation.androidMediaStoreAudio),
         );
