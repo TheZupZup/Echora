@@ -7,17 +7,23 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `file_stamp`
+// These functions are ignored because they are not marked as `pub`: `failed_walk`, `file_stamp`, `folder_walk`, `is_file_gone_with`, `stamp_file_with`, `stamp_files_with`, `walk_folder_with`
 
 /// Walks `folder` for `NativeAudioFileScanner.listFiles` (see
 /// `scan::walk`), waiting at most `stall_limit_ms` for each next entry.
+///
+/// A panic in the walk reads as a folder that stopped answering: Dart then
+/// reports it unavailable and keeps every track it already has, as for a NAS
+/// that dropped, rather than taking an empty or partial list for the truth.
 Future<FolderWalk> walkFolder(
         {required String folder, required int stallLimitMs}) =>
     LinthraBridge.instance.api
         .crateApiScanWalkFolder(folder: folder, stallLimitMs: stallLimitMs);
 
 /// The stamp of the file at `path`, or `None` when it isn't a file, can't be
-/// stat'ed, or the `stat` takes longer than `stall_limit_ms`.
+/// stat'ed, or the `stat` takes longer than `stall_limit_ms`. A panic reads
+/// as a `stat` that failed: the scan then asks [`is_file_gone`] before it
+/// drops anything.
 Future<FileStamp?> stampFile(
         {required String path, required int stallLimitMs}) =>
     LinthraBridge.instance.api
@@ -25,7 +31,8 @@ Future<FileStamp?> stampFile(
 
 /// [`stamp_file`] for each of `paths`, in order, in one call. A `stat` that
 /// takes longer than `stall_limit_ms` ends the list, with `None` for its
-/// path; the caller asks for the rest one by one.
+/// path; the caller asks for the rest one by one. A panic answers an empty
+/// list, so the caller asks for every path one by one.
 Future<List<FileStamp?>> stampFiles(
         {required List<String> paths, required int stallLimitMs}) =>
     LinthraBridge.instance.api
@@ -33,6 +40,7 @@ Future<List<FileStamp?>> stampFiles(
 
 /// Whether `path`, inside the selected folder `root`, is gone: the nearest
 /// folder on the way up to `root` that can be listed answers without it.
+/// A panic answers not gone: a track is never dropped on a guess.
 Future<bool> isFileGone(
         {required String path,
         required String root,

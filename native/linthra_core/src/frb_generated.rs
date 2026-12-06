@@ -8246,6 +8246,7 @@ impl SseDecode for crate::api::http::HttpFailure {
             2 => crate::api::http::HttpFailure::Insecure,
             3 => crate::api::http::HttpFailure::BadResponse,
             4 => crate::api::http::HttpFailure::BadRequest,
+            5 => crate::api::http::HttpFailure::Internal,
             _ => unreachable!("Invalid variant for HttpFailure: {}", inner),
         };
     }
@@ -12809,6 +12810,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::http::HttpFailure {
             Self::Insecure => 2.into_dart(),
             Self::BadResponse => 3.into_dart(),
             Self::BadRequest => 4.into_dart(),
+            Self::Internal => 5.into_dart(),
             _ => unreachable!(),
         }
     }
@@ -16022,6 +16024,7 @@ impl SseEncode for crate::api::http::HttpFailure {
                 crate::api::http::HttpFailure::Insecure => 2,
                 crate::api::http::HttpFailure::BadResponse => 3,
                 crate::api::http::HttpFailure::BadRequest => 4,
+                crate::api::http::HttpFailure::Internal => 5,
                 _ => {
                     unimplemented!("");
                 }

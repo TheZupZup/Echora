@@ -23,9 +23,10 @@ Stays in Dart or Kotlin, because the platform owns it:
 
 ## Rules for every phase
 
-- **The Rust core is required.** The hook fails a build without it and the app checks it at startup, so a rule lives in Rust only: no Dart copy is kept as a fallback.
+- **The Rust core is required.** The hook fails a build without it and the app checks it at startup, so a rule lives in Rust only: no Dart copy of a rule is kept as a fallback (see the rails below for what is).
 - **Parity first.** A port is written against the Dart rules it replaces: the existing Dart tests run through Rust, and a test compares both on generated input. Before the Dart copy is deleted (in the same PR or the next), what it answered is recorded as fixed cases under `test/fixtures/`, so the Rust rule stays held to it. A change of behaviour is its own PR with its own reason, never a side effect of the port.
 - **A panic has a Rust answer.** Every rule's entry point runs it through `fail_safe` (`src/ffi.rs`): a rule that panics gets a simple safe answer written in Rust (keep the order, refuse the input, do nothing), and the app goes on. Dart throws only when that panicked too.
+- **Where the core itself can break, a rail switches to a second path.** Some failures have no Rust answer: the bridge not starting, a panic on a thread of the core's own, a stream that ends with nothing in it. For a path that has a cheap second track, `RustRail` (`lib/core/native/rust_rail.dart`) runs the call on Rust until the first such failure, then answers that same call on the second track and keeps every later call there for the session, with no retry and no wait. Only the core breaking switches it (`RustCoreFault`, or a bridge `PanicException`); a server that is down or a file that can't be read is an answer and goes to the caller as before. The switch is logged once (developer log and the bug report's event log, by kind only). HTTP is the first rail: `RustHttpClient` falls back to `package:http`. A rail never means a Dart copy of a rule: the second track is something that already exists (the platform's stack, a last known answer, a safe default).
 - **Break it on purpose.** Each parity and fixed-case test is checked by mutating the Rust rule and watching the test fail.
 - **CI's Rust.** Checks run on the toolchain pinned in `.rust-version`, not whatever is installed locally.
 

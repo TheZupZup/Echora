@@ -2,6 +2,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'frb_generated.dart';
 import 'linthra_core.dart';
+import 'rust_rail.dart';
 
 /// The async side of the Rust core, through flutter_rust_bridge
 /// (native/linthra_core/src/api/, bindings in lib/core/native/).
@@ -33,7 +34,7 @@ abstract final class LinthraBridgeLoader {
     if (_up) return;
     _up = await ready();
     if (_up) return;
-    throw StateError(
+    throw RustCoreUnavailable(
       "The Rust core's async bridge did not start. Linthra cannot read local "
       'files without it; reinstall the app, or rebuild it with Rust '
       'installed.',
