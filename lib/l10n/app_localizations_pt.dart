@@ -4331,6 +4331,53 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get localMusicReplaceEmpty =>
       'That folder is empty, so your library was left as it was. Mount the drive or share it is on, or pick another folder.';
+
+  @override
+  String get commonLoading => 'Loading';
+
+  @override
+  String get libraryLoadingLibrary => 'Loading your library';
+
+  @override
+  String get nowPlayingIndicator => 'Now playing';
+
+  @override
+  String get nowPlayingIndicatorPaused => 'Now playing, paused';
+
+  @override
+  String get reorderMoveUp => 'Move up';
+
+  @override
+  String get reorderMoveDown => 'Move down';
+
+  @override
+  String get reorderHandleLabel => 'Reorder';
+
+  @override
+  String reorderHandleTooltip(String modifier) {
+    return 'Reorder (drag, or $modifier + ↑ / ↓)';
+  }
+
+  @override
+  String get audioQualityLossless => 'Lossless';
+
+  @override
+  String get audioQualityLosslessSpoken => 'lossless';
+
+  @override
+  String audioQualityKilohertzSpoken(String value) {
+    return '$value kilohertz';
+  }
+
+  @override
+  String audioQualityBitrateSpoken(int value) {
+    return '$value kilobits per second';
+  }
+
+  @override
+  String audioQualitySpoken(String parts) {
+    return 'Audio quality: $parts';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

@@ -4397,4 +4397,51 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get localMusicReplaceEmpty =>
       'Ce dossier est vide, votre bibliothèque est donc restée telle quelle. Montez le disque ou le partage sur lequel il se trouve, ou choisissez un autre dossier.';
+
+  @override
+  String get commonLoading => 'Chargement';
+
+  @override
+  String get libraryLoadingLibrary => 'Chargement de votre bibliothèque';
+
+  @override
+  String get nowPlayingIndicator => 'En cours de lecture';
+
+  @override
+  String get nowPlayingIndicatorPaused => 'En cours de lecture, en pause';
+
+  @override
+  String get reorderMoveUp => 'Monter';
+
+  @override
+  String get reorderMoveDown => 'Descendre';
+
+  @override
+  String get reorderHandleLabel => 'Réorganiser';
+
+  @override
+  String reorderHandleTooltip(String modifier) {
+    return 'Réorganiser (glisser, ou $modifier + ↑ / ↓)';
+  }
+
+  @override
+  String get audioQualityLossless => 'Sans perte';
+
+  @override
+  String get audioQualityLosslessSpoken => 'sans perte';
+
+  @override
+  String audioQualityKilohertzSpoken(String value) {
+    return '$value kilohertz';
+  }
+
+  @override
+  String audioQualityBitrateSpoken(int value) {
+    return '$value kilobits par seconde';
+  }
+
+  @override
+  String audioQualitySpoken(String parts) {
+    return 'Qualité audio : $parts';
+  }
 }

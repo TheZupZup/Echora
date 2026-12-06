@@ -137,9 +137,7 @@ class _SongsToPrecacheTile extends StatelessWidget {
                       style: theme.textTheme.bodyLarge),
                   const SizedBox(height: 2),
                   Text(
-                    count == 1
-                        ? context.l10n.settingsPrecacheUpcoming(count)
-                        : '$count upcoming tracks',
+                    context.l10n.settingsPrecacheUpcoming(count),
                     style: theme.textTheme.bodySmall?.copyWith(color: muted),
                   ),
                 ],

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n_context.dart';
+
 /// Shows a confirmation dialog and resolves to `true` only when the user taps
 /// the confirm action (a dismiss/back/Cancel resolves to `false`).
 ///
@@ -19,7 +21,7 @@ Future<bool> showConfirmDialog(
   required String title,
   required String message,
   required String confirmLabel,
-  String cancelLabel = 'Cancel',
+  String? cancelLabel,
   bool destructive = true,
 }) async {
   final bool? result = await showDialog<bool>(
@@ -33,7 +35,7 @@ Future<bool> showConfirmDialog(
           TextButton(
             autofocus: destructive,
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(cancelLabel),
+            child: Text(cancelLabel ?? dialogContext.l10n.commonCancel),
           ),
           FilledButton(
             autofocus: !destructive,

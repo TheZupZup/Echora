@@ -6940,6 +6940,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That folder is empty, so your library was left as it was. Mount the drive or share it is on, or pick another folder.'**
   String get localMusicReplaceEmpty;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get commonLoading;
+
+  /// No description provided for @libraryLoadingLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your library'**
+  String get libraryLoadingLibrary;
+
+  /// No description provided for @nowPlayingIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
+  String get nowPlayingIndicator;
+
+  /// No description provided for @nowPlayingIndicatorPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing, paused'**
+  String get nowPlayingIndicatorPaused;
+
+  /// No description provided for @reorderMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get reorderMoveUp;
+
+  /// No description provided for @reorderMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get reorderMoveDown;
+
+  /// No description provided for @reorderHandleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder'**
+  String get reorderHandleLabel;
+
+  /// No description provided for @reorderHandleTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder (drag, or {modifier} + ↑ / ↓)'**
+  String reorderHandleTooltip(String modifier);
+
+  /// No description provided for @audioQualityLossless.
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless'**
+  String get audioQualityLossless;
+
+  /// No description provided for @audioQualityLosslessSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'lossless'**
+  String get audioQualityLosslessSpoken;
+
+  /// No description provided for @audioQualityKilohertzSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kilohertz'**
+  String audioQualityKilohertzSpoken(String value);
+
+  /// No description provided for @audioQualityBitrateSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kilobits per second'**
+  String audioQualityBitrateSpoken(int value);
+
+  /// No description provided for @audioQualitySpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio quality: {parts}'**
+  String audioQualitySpoken(String parts);
 }
 
 class _AppLocalizationsDelegate

@@ -1139,5 +1139,18 @@
   "localMusicReplacePermission": "Linthra n’est pas autorisé à lire ce dossier, votre bibliothèque est donc restée telle quelle. Vérifiez ses autorisations, ou choisissez un autre dossier.",
   "localMusicReplaceUnavailable": "Le stockage de ce dossier ne répond pas, votre bibliothèque est donc restée telle quelle. Reconnectez-le, ou choisissez un autre dossier.",
   "localMusicReplaceUnknown": "Linthra n’a pas pu lire ce dossier, votre bibliothèque est donc restée telle quelle. Réessayez, ou choisissez un autre dossier.",
-  "localMusicReplaceEmpty": "Ce dossier est vide, votre bibliothèque est donc restée telle quelle. Montez le disque ou le partage sur lequel il se trouve, ou choisissez un autre dossier."
+  "localMusicReplaceEmpty": "Ce dossier est vide, votre bibliothèque est donc restée telle quelle. Montez le disque ou le partage sur lequel il se trouve, ou choisissez un autre dossier.",
+  "commonLoading": "Chargement",
+  "libraryLoadingLibrary": "Chargement de votre bibliothèque",
+  "nowPlayingIndicator": "En cours de lecture",
+  "nowPlayingIndicatorPaused": "En cours de lecture, en pause",
+  "reorderMoveUp": "Monter",
+  "reorderMoveDown": "Descendre",
+  "reorderHandleLabel": "Réorganiser",
+  "reorderHandleTooltip": "Réorganiser (glisser, ou {modifier} + ↑ / ↓)",
+  "audioQualityLossless": "Sans perte",
+  "audioQualityLosslessSpoken": "sans perte",
+  "audioQualityKilohertzSpoken": "{value} kilohertz",
+  "audioQualityBitrateSpoken": "{value} kilobits par seconde",
+  "audioQualitySpoken": "Qualité audio : {parts}"
 }

@@ -2562,5 +2562,46 @@
   "localMusicReplacePermission": "Linthra isn't allowed to read that folder, so your library was left as it was. Check its permissions, or pick another folder.",
   "localMusicReplaceUnavailable": "That folder's storage isn't responding, so your library was left as it was. Reconnect it, or pick another folder.",
   "localMusicReplaceUnknown": "Linthra couldn't read that folder, so your library was left as it was. Try again, or pick another folder.",
-  "localMusicReplaceEmpty": "That folder is empty, so your library was left as it was. Mount the drive or share it is on, or pick another folder."
+  "localMusicReplaceEmpty": "That folder is empty, so your library was left as it was. Mount the drive or share it is on, or pick another folder.",
+  "commonLoading": "Loading",
+  "libraryLoadingLibrary": "Loading your library",
+  "nowPlayingIndicator": "Now playing",
+  "nowPlayingIndicatorPaused": "Now playing, paused",
+  "reorderMoveUp": "Move up",
+  "reorderMoveDown": "Move down",
+  "reorderHandleLabel": "Reorder",
+  "reorderHandleTooltip": "Reorder (drag, or {modifier} + ↑ / ↓)",
+  "@reorderHandleTooltip": {
+    "placeholders": {
+      "modifier": {
+        "type": "String"
+      }
+    }
+  },
+  "audioQualityLossless": "Lossless",
+  "audioQualityLosslessSpoken": "lossless",
+  "audioQualityKilohertzSpoken": "{value} kilohertz",
+  "@audioQualityKilohertzSpoken": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "audioQualityBitrateSpoken": "{value} kilobits per second",
+  "@audioQualityBitrateSpoken": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "audioQualitySpoken": "Audio quality: {parts}",
+  "@audioQualitySpoken": {
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  }
 }
