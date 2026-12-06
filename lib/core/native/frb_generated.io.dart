@@ -13,6 +13,7 @@ import 'api/audiobookshelf.dart';
 import 'api/caches.dart';
 import 'api/catalog.dart';
 import 'api/core.dart';
+import 'api/diagnostics.dart';
 import 'api/downloads.dart';
 import 'api/favorites.dart';
 import 'api/http.dart';
@@ -318,6 +319,9 @@ abstract class LinthraBridgeApiImplPlatform
   CatalogRow dco_decode_box_autoadd_catalog_row(dynamic raw);
 
   @protected
+  DiagnosticsData dco_decode_box_autoadd_diagnostics_data(dynamic raw);
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw);
 
   @protected
@@ -416,6 +420,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   CatalogRow dco_decode_catalog_row(dynamic raw);
+
+  @protected
+  DiagnosticsData dco_decode_diagnostics_data(dynamic raw);
 
   @protected
   DownloadRecord dco_decode_download_record(dynamic raw);
@@ -886,6 +893,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   WalkFault? dco_decode_opt_box_autoadd_walk_fault(dynamic raw);
+
+  @protected
+  List<String>? dco_decode_opt_list_String(dynamic raw);
 
   @protected
   List<bool>? dco_decode_opt_list_bool(dynamic raw);
@@ -1388,6 +1398,10 @@ abstract class LinthraBridgeApiImplPlatform
   CatalogRow sse_decode_box_autoadd_catalog_row(SseDeserializer deserializer);
 
   @protected
+  DiagnosticsData sse_decode_box_autoadd_diagnostics_data(
+      SseDeserializer deserializer);
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
 
   @protected
@@ -1499,6 +1513,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   CatalogRow sse_decode_catalog_row(SseDeserializer deserializer);
+
+  @protected
+  DiagnosticsData sse_decode_diagnostics_data(SseDeserializer deserializer);
 
   @protected
   DownloadRecord sse_decode_download_record(SseDeserializer deserializer);
@@ -2033,6 +2050,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<String>? sse_decode_opt_list_String(SseDeserializer deserializer);
+
+  @protected
   List<bool>? sse_decode_opt_list_bool(SseDeserializer deserializer);
 
   @protected
@@ -2560,6 +2580,10 @@ abstract class LinthraBridgeApiImplPlatform
       CatalogRow self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_diagnostics_data(
+      DiagnosticsData self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
 
   @protected
@@ -2681,6 +2705,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_catalog_row(CatalogRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_diagnostics_data(
+      DiagnosticsData self, SseSerializer serializer);
 
   @protected
   void sse_encode_download_record(
@@ -3247,6 +3275,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_walk_fault(
       WalkFault? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_list_String(List<String>? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_list_bool(List<bool>? self, SseSerializer serializer);

@@ -1,4 +1,4 @@
-import '../models/cache_size.dart';
+import '../native/api/diagnostics.dart' as rust;
 
 /// An immutable, display-safe snapshot of everything the diagnostics report can
 /// show. Built by the collector from live app state and rendered by
@@ -227,234 +227,91 @@ class AppDiagnosticsData {
   /// Whether smart pre-cache is on, when the preference is known. Null when not
   /// loaded.
   final bool? smartPrecacheEnabled;
+
+  rust.DiagnosticsData _toRust() => rust.DiagnosticsData(
+        appVersion: appVersion,
+        androidVersion: androidVersion,
+        androidSdkInt: androidSdkInt,
+        androidAbis: androidAbis,
+        flacDecoding: flacDecoding,
+        platformAudioFormats: platformAudioFormats,
+        deviceModel: deviceModel,
+        jellyfinState: jellyfinState,
+        jellyfinHost: jellyfinHost,
+        subsonicState: subsonicState,
+        subsonicHost: subsonicHost,
+        subsonicSyncState: subsonicSyncState,
+        subsonicTrackCount: subsonicTrackCount,
+        libraryTrackCount: libraryTrackCount,
+        unavailableTrackCount: unavailableTrackCount,
+        localFolderSelected: localFolderSelected,
+        localPersistedPermission: localPersistedPermission,
+        localScanFilesVisited: localScanFilesVisited,
+        localScanFoldersVisited: localScanFoldersVisited,
+        localScanAudioCandidates: localScanAudioCandidates,
+        localScanImportedTracks: localScanImportedTracks,
+        localScanSkippedUnsupported: localScanSkippedUnsupported,
+        localScanReadFailures: localScanReadFailures,
+        localScanUnopenableNames: localScanUnopenableNames,
+        localScanRecursive: localScanRecursive,
+        localSupportedExtensions: localSupportedExtensions,
+        localScanError: localScanError,
+        cacheUsedBytes: cacheUsedBytes,
+        cacheLimitBytes: cacheLimitBytes,
+        playbackOutput: playbackOutput,
+        playbackStatus: playbackStatus,
+        currentTrackIdHash: currentTrackIdHash,
+        lastErrorKind: lastErrorKind,
+        notificationPermission: notificationPermission,
+        lastLifecycleState: lastLifecycleState,
+        playbackStateAtBackground: playbackStateAtBackground,
+        lastInterruptionKind: lastInterruptionKind,
+        castAvailable: castAvailable,
+        castConnected: castConnected,
+        androidAutoSupported: androidAutoSupported,
+        offlineCacheEnabled: offlineCacheEnabled,
+        smartPrecacheEnabled: smartPrecacheEnabled,
+      );
 }
 
 /// Builds the secret-free text the Settings ▸ Diagnostics "Copy"/"Save" actions
 /// produce, so a user can paste it into a bug report without leaking anything
-/// sensitive.
+/// sensitive. The text is written in the Rust core
+/// (native/linthra_core/src/diagnostics.rs, where the rules are explained).
 ///
 /// Security invariant: every field is rendered from the display-safe
-/// [AppDiagnosticsData], and the two server-address fields are always passed
-/// through [describeServer] here. The report usually ends up in a public
-/// issue, so not even the host of an address can reach the output, let alone
-/// the credentials of a full authenticated URL a caller handed in by mistake.
-/// There is no parameter for a password, token, `Authorization` header, or raw
-/// server response.
+/// [AppDiagnosticsData], and the two server-address fields are only ever
+/// described ([describeServer]), never copied. The report usually ends up in
+/// a public issue, so not even the host of an address can reach the output.
 abstract final class AppDiagnostics {
   /// Assembles the multi-line report. Only [AppDiagnosticsData.appVersion] is
   /// guaranteed present; every other line is emitted only when its value is
-  /// known, so the report is useful even before a connection or a library sync.
+  /// known.
   ///
   /// [includePlayback] and [includeCache] let the "Report a bug" flow drop the
   /// playback (output/state/current-track) and cache lines when the user turns
-  /// those toggles off. Both default to true, so the plain Diagnostics export is
-  /// unchanged.
+  /// those toggles off.
   static String report(
     AppDiagnosticsData data, {
     bool includePlayback = true,
     bool includeCache = true,
-  }) {
-    final String? jellyfinServer = describeServer(data.jellyfinHost);
-    final String? subsonicServer = describeServer(data.subsonicHost);
-    final String? cache = includeCache ? _cacheLine(data) : null;
-    final List<String> lines = <String>[
-      'Linthra diagnostics',
-      'App version: ${data.appVersion}',
-      if (_has(data.androidVersion)) 'Android: ${data.androidVersion}',
-      if (data.androidSdkInt != null) 'Android SDK: ${data.androidSdkInt}',
-      if (data.androidAbis != null && data.androidAbis!.isNotEmpty)
-        'ABI: ${data.androidAbis!.join(', ')}',
-      if (_has(data.flacDecoding)) 'FLAC decoding: ${data.flacDecoding}',
-      if (data.platformAudioFormats != null)
-        'Platform audio decoders: '
-            '${data.platformAudioFormats!.isEmpty ? 'none' : data.platformAudioFormats!.join(', ')}',
-      if (_has(data.deviceModel)) 'Device: ${data.deviceModel}',
-      if (data.jellyfinState != null) 'Jellyfin: ${data.jellyfinState}',
-      if (jellyfinServer != null) 'Jellyfin server: $jellyfinServer',
-      if (data.subsonicState != null) 'Subsonic: ${data.subsonicState}',
-      if (subsonicServer != null) 'Subsonic server: $subsonicServer',
-      if (_has(data.subsonicSyncState))
-        'Subsonic sync: ${data.subsonicSyncState}',
-      if (data.subsonicTrackCount != null)
-        'Subsonic tracks: ${data.subsonicTrackCount}',
-      if (data.libraryTrackCount != null)
-        'Library tracks: ${data.libraryTrackCount}',
-      if (data.unavailableTrackCount != null && data.unavailableTrackCount! > 0)
-        'Unavailable tracks (hidden, not deleted): '
-            '${data.unavailableTrackCount}',
-      if (data.localFolderSelected != null)
-        'Local folder: ${data.localFolderSelected! ? 'selected' : 'not selected'}',
-      if (data.localPersistedPermission != null)
-        'Local folder access: '
-            '${data.localPersistedPermission! ? 'persisted' : 'not persisted'}',
-      if (data.localScanFilesVisited != null) _localScanLine(data),
-      if (data.localScanRecursive != null)
-        'Local scan recursive: ${_yesNo(data.localScanRecursive!)}',
-      if (data.localSupportedExtensions != null &&
-          data.localSupportedExtensions!.isNotEmpty)
-        'Local supported types: ${data.localSupportedExtensions!.join(', ')}',
-      if (_has(data.localScanError))
-        'Local scan error: ${data.localScanError}'
-      else if (data.localScanFilesVisited != null)
-        'Local scan status: ok',
-      if (cache != null) cache,
-      if (includePlayback && data.playbackOutput != null)
-        'Playback output: ${data.playbackOutput}',
-      if (includePlayback && data.playbackStatus != null)
-        'Playback state: ${data.playbackStatus}',
-      if (includePlayback && data.currentTrackIdHash != null)
-        'Current track: ${data.currentTrackIdHash}',
-      if (includePlayback && data.playbackStateAtBackground != null)
-        'Playback at last background: ${data.playbackStateAtBackground}',
-      if (_has(data.lastLifecycleState))
-        'Last lifecycle: ${data.lastLifecycleState}',
-      if (_has(data.notificationPermission))
-        'Notification permission: ${data.notificationPermission}',
-      'Last error: ${data.lastErrorKind ?? 'none'}',
-      if (includePlayback && _has(data.lastInterruptionKind))
-        'Last interruption: ${data.lastInterruptionKind}',
-      'Cast available: ${_yesNo(data.castAvailable)}',
-      'Cast connected: ${_yesNo(data.castConnected)}',
-      'Android Auto supported: ${_yesNo(data.androidAutoSupported)}',
-      'Offline cache: ${_enabledDisabled(data.offlineCacheEnabled)}',
-      if (data.smartPrecacheEnabled != null)
-        'Smart pre-cache: ${_enabledDisabled(data.smartPrecacheEnabled!)}',
-    ];
-    return lines.join('\n');
-  }
-
-  /// The single-line local-scan summary: how many files and folders the last
-  /// scan walked, how many looked like audio, how many were imported, how many
-  /// were skipped as unsupported, and how many could not be read. Only counts —
-  /// never a path or file name.
-  static String _localScanLine(AppDiagnosticsData data) {
-    final int audio = data.localScanAudioCandidates ?? 0;
-    return 'Local scan: visited ${data.localScanFilesVisited ?? 0} files, '
-        '${data.localScanFoldersVisited ?? 0} folders, '
-        'audio $audio, '
-        'imported ${data.localScanImportedTracks ?? audio}, '
-        'skipped ${data.localScanSkippedUnsupported ?? 0}, '
-        'read failures ${data.localScanReadFailures ?? 0}'
-        '${(data.localScanUnopenableNames ?? 0) > 0 ? ', unopenable names ${data.localScanUnopenableNames}' : ''}';
-  }
-
-  static String? _cacheLine(AppDiagnosticsData data) {
-    final int? used = data.cacheUsedBytes;
-    final int? limit = data.cacheLimitBytes;
-    if (used == null || limit == null) return null;
-    return 'Cache: ${CacheSize.formatBytes(used)} of '
-        '${CacheSize.formatBytes(limit)}';
-  }
-
-  static bool _has(String? value) => value != null && value.isNotEmpty;
+  }) =>
+      rust.diagnosticsReport(
+        data: data._toRust(),
+        includePlayback: includePlayback,
+        includeCache: includeCache,
+      );
 
   /// Describes a server address in fixed words: its scheme, the kind of
   /// network it is on, and whether it uses the scheme's default port, e.g.
-  /// `https, public network, default port`. Returns null when [value] is
-  /// empty or has no host.
-  ///
-  /// Nothing from the address itself is copied out: not the host or IP, not
-  /// the port number, userinfo, path or query. The network is only named when
-  /// the address proves it (an IP literal in a known range, `localhost`, or an
-  /// mDNS `.local` name). Any other hostname could resolve anywhere, so it
-  /// reads `unknown network (hostname)`.
-  static String? describeServer(String? value) {
-    final Uri? uri = _serverUri(value);
-    if (uri == null) return null;
-    final String scheme = switch (uri.scheme) {
-      'http' || 'https' => uri.scheme,
-      _ => 'unknown scheme',
-    };
-    // Uri drops a port that matches the scheme's default, so hasPort means
-    // the address names a port of its own.
-    final String port = uri.hasPort ? 'custom port' : 'default port';
-    return '$scheme, ${_networkKind(uri.host)}, $port';
-  }
+  /// `https, public network, default port`. Null when [value] is empty or
+  /// has no host. Nothing from the address itself is copied out.
+  static String? describeServer(String? value) =>
+      rust.describeDiagnosticsServer(value: value);
 
-  /// Parses a server address, accepting a bare `host[:port]` too. Null when
-  /// [value] is empty or has no host.
-  static Uri? _serverUri(String? value) {
-    if (value == null) return null;
-    final String trimmed = value.trim();
-    if (trimmed.isEmpty) return null;
-    Uri? uri = Uri.tryParse(trimmed);
-    if (uri == null || uri.host.isEmpty) {
-      // No scheme present: re-parse as a bare authority so a value like
-      // `music.example.com:8096` (or one with a stray path) still has a host.
-      uri = Uri.tryParse('//$trimmed');
-    }
-    if (uri == null || uri.host.isEmpty) return null;
-    return uri;
-  }
-
-  static String _networkKind(String host) {
-    final List<int>? ip = _ipAddress(host);
-    if (ip == null) {
-      if (host == 'localhost') return 'loopback';
-      if (host.endsWith('.local')) return 'local network (.local name)';
-      return 'unknown network (hostname)';
-    }
-    return ip.length == 4 ? _ipv4Network(ip) : _ipv6Network(ip);
-  }
-
-  /// The bytes of [host] when it is an IP literal, or null for a hostname.
-  static List<int>? _ipAddress(String host) {
-    try {
-      // An IPv6 zone id (the `%25eth0` after a link-local address) names an
-      // interface, not a network.
-      return host.contains(':')
-          ? Uri.parseIPv6Address(host.split('%').first)
-          : Uri.parseIPv4Address(host);
-    } on FormatException {
-      return null;
-    }
-  }
-
-  static String _ipv4Network(List<int> ip) {
-    final int a = ip[0];
-    final int b = ip[1];
-    if (a == 127) return 'loopback';
-    if (a == 10 ||
-        (a == 172 && b >= 16 && b <= 31) ||
-        (a == 192 && b == 168) ||
-        (a == 169 && b == 254)) {
-      return 'local network';
-    }
-    // The RFC 6598 shared space: carrier-grade NAT, and the range Tailscale
-    // hands out.
-    if (a == 100 && b >= 64 && b <= 127) return 'VPN/CGNAT range';
-    // "This network", multicast and reserved space are no server's address.
-    if (a == 0 || a >= 224) return 'unknown network';
-    return 'public network';
-  }
-
-  static String _ipv6Network(List<int> ip) {
-    if (ip.last == 1 && ip.take(15).every((int byte) => byte == 0)) {
-      return 'loopback';
-    }
-    // Unique local and link-local addresses.
-    if ((ip[0] & 0xfe) == 0xfc || (ip[0] == 0xfe && (ip[1] & 0xc0) == 0x80)) {
-      return 'local network';
-    }
-    // The global unicast space.
-    if ((ip[0] & 0xe0) == 0x20) return 'public network';
-    return 'unknown network';
-  }
-
-  /// Redacts a local filesystem path to just its basename behind a `…/` marker,
-  /// so a diagnostic that must mention a file never reveals the private,
-  /// user-identifying directory tree leading to it. Returns null for null/empty.
-  static String? redactPath(String? path) {
-    if (path == null) return null;
-    final String trimmed = path.trim();
-    if (trimmed.isEmpty) return null;
-    final int slash = trimmed.lastIndexOf(RegExp(r'[/\\]'));
-    if (slash < 0) return trimmed;
-    final String basename = trimmed.substring(slash + 1);
-    return basename.isEmpty ? '…' : '…/$basename';
-  }
-
-  static String _yesNo(bool value) => value ? 'yes' : 'no';
-
-  static String _enabledDisabled(bool value) => value ? 'enabled' : 'disabled';
+  /// Redacts a local filesystem path to just its basename behind a `…/`
+  /// marker, so a diagnostic that must mention a file never reveals the
+  /// directory tree leading to it. Null for null/empty.
+  static String? redactPath(String? path) =>
+      rust.redactDiagnosticsPath(path: path);
 }
