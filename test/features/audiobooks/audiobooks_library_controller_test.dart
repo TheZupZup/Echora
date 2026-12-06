@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/core/models/app_language.dart';
 import 'package:linthra/core/models/audiobookshelf_session.dart';
 import 'package:linthra/core/repositories/audiobookshelf_session_store.dart';
 import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_api.dart';
@@ -9,6 +11,8 @@ import 'package:linthra/core/sources/audiobookshelf/audiobookshelf_exception.dar
 import 'package:linthra/data/repositories/audiobookshelf_session_store_provider.dart';
 import 'package:linthra/data/repositories/in_memory_audiobookshelf_session_store.dart';
 import 'package:linthra/features/audiobooks/audiobooks_library_controller.dart';
+import 'package:linthra/features/language/app_language_controller.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/features/audiobooks/audiobooks_library_state.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_controller.dart';
 import 'package:linthra/features/settings/audiobookshelf/audiobookshelf_settings_providers.dart';
@@ -57,9 +61,12 @@ List<AudiobookshelfLibraryItemDto> _books(int count) =>
 ProviderContainer _container({
   required FakeAudiobookshelfClient client,
   AudiobookshelfSessionStore? store,
+  AppLanguage? language,
 }) {
   final container = ProviderContainer(
     overrides: <Override>[
+      if (language != null)
+        initialAppLanguageProvider.overrideWithValue(language),
       audiobookshelfClientProvider.overrideWithValue(client),
       audiobookshelfSessionStoreProvider.overrideWithValue(
         store ?? InMemoryAudiobookshelfSessionStore(initialSession: _session),
@@ -206,6 +213,22 @@ void main() {
       expect(state.isLoading, isFalse);
       expect(state.errorMessage, contains('HTTP 502'));
       expect(state.errorKind, AudiobookshelfErrorKind.serverError);
+    });
+
+    test('a failed library read is worded in French when the app is', () async {
+      final client = FakeAudiobookshelfClient(
+        libraries: <AudiobookshelfLibraryDto>[_bookLibrary],
+        libraryItemsError: AudiobookshelfException.serverError(502),
+      );
+      final container =
+          _container(client: client, language: AppLanguage.french);
+
+      await container.read(audiobooksLibraryControllerProvider.notifier).load();
+
+      expect(
+        container.read(audiobooksLibraryControllerProvider).errorMessage,
+        lookupAppLocalizations(const Locale('fr')).ctrlAbsServerError(502),
+      );
     });
 
     test('a second load keeps what is there, a refresh re-fetches', () async {
