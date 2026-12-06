@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/sources/music_provider.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../library/remote_library_refresher.dart';
 import 'subsonic_settings_controller.dart';
 import 'subsonic_settings_state.dart';
@@ -125,9 +126,8 @@ class _SubsonicSettingsSectionState
     // connected, the checkbox's before that.
     final bool legacy = state.isConnected ? state.isLegacy : _useLegacy;
     final String passwordNote = legacy
-        ? 'With legacy sign-in, your password is kept encrypted on this '
-            'device and sent with every request.'
-        : 'Your password is never stored — only a derived token is kept.';
+        ? context.l10n.providerSubsonicLegacyNote
+        : context.l10n.providerSubsonicTokenNote;
 
     return Card(
       child: Padding(
@@ -139,15 +139,13 @@ class _SubsonicSettingsSectionState
               children: [
                 Icon(Icons.dns_outlined, color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Navidrome / Subsonic',
+                Text(context.l10n.providerSubsonicName,
                     style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Stream from your own Navidrome or other Subsonic-compatible '
-              'server, including one behind an HTTPS reverse proxy. '
-              '$passwordNote',
+              context.l10n.providerSubsonicIntro(passwordNote),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -189,10 +187,10 @@ class _SubsonicSettingsSectionState
           keyboardType: TextInputType.url,
           autocorrect: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Server URL',
-            hintText: 'https://music.example.com',
-            prefixIcon: Icon(Icons.dns_outlined),
+          decoration: InputDecoration(
+            labelText: context.l10n.providerServerUrl,
+            hintText: context.l10n.providerServerUrlHint,
+            prefixIcon: const Icon(Icons.dns_outlined),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -201,9 +199,9 @@ class _SubsonicSettingsSectionState
           enabled: !busy,
           autocorrect: false,
           textInputAction: TextInputAction.next,
-          decoration: const InputDecoration(
-            labelText: 'Username',
-            prefixIcon: Icon(Icons.person_outline),
+          decoration: InputDecoration(
+            labelText: context.l10n.providerUsername,
+            prefixIcon: const Icon(Icons.person_outline),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -218,7 +216,7 @@ class _SubsonicSettingsSectionState
           textInputAction: TextInputAction.done,
           onSubmitted: (_canSubmit && !busy) ? (_) => _signIn() : null,
           decoration: InputDecoration(
-            labelText: 'Password',
+            labelText: context.l10n.providerPassword,
             prefixIcon: const Icon(Icons.lock_outline),
             suffixIcon: IconButton(
               icon: Icon(
@@ -226,7 +224,9 @@ class _SubsonicSettingsSectionState
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined,
               ),
-              tooltip: _obscurePassword ? 'Show password' : 'Hide password',
+              tooltip: _obscurePassword
+                  ? context.l10n.providerShowPassword
+                  : context.l10n.providerHidePassword,
               onPressed: () =>
                   setState(() => _obscurePassword = !_obscurePassword),
             ),
@@ -235,11 +235,9 @@ class _SubsonicSettingsSectionState
         const SizedBox(height: AppSpacing.sm),
         // --- Legacy / Plaintext Authentication Toggle ---
         CheckboxListTile(
-          title: const Text('Legacy sign-in (https only)'),
-          subtitle: const Text(
-            'For servers that refuse token sign-in, like Nextcloud Music. '
-            'Sends your password with every request, so use an app password '
-            'or API key if your server has one.',
+          title: Text(context.l10n.providerSubsonicLegacy),
+          subtitle: Text(
+            context.l10n.providerSubsonicLegacyHint,
           ),
           value: _useLegacy,
           onChanged: busy
@@ -259,7 +257,7 @@ class _SubsonicSettingsSectionState
               child: OutlinedButton(
                 onPressed: (_canSubmit && !busy) ? _test : null,
                 child: _ButtonLabel(
-                  label: 'Test connection',
+                  label: context.l10n.providerTestConnection,
                   busy: state.phase == SubsonicConnectionPhase.testing,
                 ),
               ),
@@ -269,7 +267,7 @@ class _SubsonicSettingsSectionState
               child: FilledButton(
                 onPressed: (_canSubmit && !busy) ? _signIn : null,
                 child: _ButtonLabel(
-                  label: 'Sign in',
+                  label: context.l10n.providerSignIn,
                   busy: state.phase == SubsonicConnectionPhase.signingIn,
                 ),
               ),
@@ -291,15 +289,26 @@ class _CapabilityChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final MusicProviderCapabilities caps = MusicProviders.subsonic.capabilities;
     final List<({IconData icon, String label})> supported = [
-      if (caps.canStream) (icon: Icons.play_circle_outline, label: 'Streaming'),
+      if (caps.canStream)
+        (
+          icon: Icons.play_circle_outline,
+          label: context.l10n.providerCapStreaming
+        ),
       if (caps.canCache)
-        (icon: Icons.download_for_offline_outlined, label: 'Offline'),
-      if (caps.canCast) (icon: Icons.cast, label: 'Cast'),
+        (
+          icon: Icons.download_for_offline_outlined,
+          label: context.l10n.providerCapOffline
+        ),
+      if (caps.canCast) (icon: Icons.cast, label: context.l10n.providerCapCast),
       if (caps.canFavoriteTracks)
-        (icon: Icons.favorite_border, label: 'Favorites'),
+        (icon: Icons.favorite_border, label: context.l10n.providerCapFavorites),
       if (caps.canListPlaylists)
-        (icon: Icons.queue_music_outlined, label: 'Playlists'),
-      if (caps.canLyrics) (icon: Icons.lyrics_outlined, label: 'Lyrics'),
+        (
+          icon: Icons.queue_music_outlined,
+          label: context.l10n.providerCapPlaylists
+        ),
+      if (caps.canLyrics)
+        (icon: Icons.lyrics_outlined, label: context.l10n.providerCapLyrics),
     ];
     return Wrap(
       spacing: AppSpacing.sm,
@@ -349,12 +358,12 @@ class _ConnectedView extends StatelessWidget {
                   Text(state.productLabel, style: theme.textTheme.titleSmall),
                   if (state.username != null && state.username!.isNotEmpty)
                     Text(
-                      'Signed in as ${state.username}',
+                      context.l10n.providerSignedInAs(state.username ?? ''),
                       style: theme.textTheme.bodySmall,
                     ),
                   if (state.isLegacy)
                     Text(
-                      'Signed in with legacy sign-in',
+                      context.l10n.providerSignedInLegacy,
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: theme.colorScheme.primary,
                       ),
@@ -392,8 +401,9 @@ class _ConnectedView extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : const Icon(Icons.sync_outlined),
-          label:
-              Text(syncState.isSyncing ? 'Syncing…' : 'Sync Navidrome library'),
+          label: Text(syncState.isSyncing
+              ? context.l10n.providerSyncing
+              : context.l10n.providerSyncNavidrome),
         ),
         if (syncState.message != null && !syncState.isSyncing) ...[
           const SizedBox(height: AppSpacing.sm),
@@ -403,7 +413,7 @@ class _ConnectedView extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: onSignOut,
           icon: const Icon(Icons.logout_outlined),
-          label: const Text('Sign out & clear'),
+          label: Text(context.l10n.providerSignOutClear),
         ),
       ],
     );

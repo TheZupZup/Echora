@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app/dimens.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_context.dart';
 
 /// Where a music source's library sync is in its lifecycle, unified across every
 /// provider so the UI can present one consistent status regardless of which
@@ -90,31 +92,20 @@ class SyncStatusData {
 /// [now] is injectable so the relative phrasing is deterministic in tests; it
 /// defaults to the wall clock. A [time] in the (near) future — clock skew, or a
 /// just-stamped value — clamps to "just now" rather than reading as negative.
-String syncTimeAgo(DateTime time, {DateTime? now}) {
+String syncTimeAgo(AppLocalizations l10n, DateTime time, {DateTime? now}) {
   final DateTime reference = now ?? DateTime.now();
   final Duration diff = reference.difference(time);
 
-  if (diff.inSeconds < 45) return 'just now';
+  if (diff.inSeconds < 45) return l10n.syncAgoNow;
   if (diff.inMinutes < 60) {
-    final int minutes = diff.inMinutes < 1 ? 1 : diff.inMinutes;
-    return minutes == 1 ? '1 minute ago' : '$minutes minutes ago';
+    return l10n.syncAgoMinutes(diff.inMinutes < 1 ? 1 : diff.inMinutes);
   }
-  if (diff.inHours < 24) {
-    final int hours = diff.inHours;
-    return hours == 1 ? '1 hour ago' : '$hours hours ago';
-  }
-  if (diff.inDays == 1) return 'yesterday';
-  if (diff.inDays < 7) return '${diff.inDays} days ago';
-  if (diff.inDays < 30) {
-    final int weeks = (diff.inDays / 7).floor();
-    return weeks == 1 ? '1 week ago' : '$weeks weeks ago';
-  }
-  if (diff.inDays < 365) {
-    final int months = (diff.inDays / 30).floor();
-    return months == 1 ? '1 month ago' : '$months months ago';
-  }
-  final int years = (diff.inDays / 365).floor();
-  return years == 1 ? '1 year ago' : '$years years ago';
+  if (diff.inHours < 24) return l10n.syncAgoHours(diff.inHours);
+  if (diff.inDays == 1) return l10n.syncAgoYesterday;
+  if (diff.inDays < 7) return l10n.syncAgoDays(diff.inDays);
+  if (diff.inDays < 30) return l10n.syncAgoWeeks((diff.inDays / 7).floor());
+  if (diff.inDays < 365) return l10n.syncAgoMonths((diff.inDays / 30).floor());
+  return l10n.syncAgoYears((diff.inDays / 365).floor());
 }
 
 /// A reusable, Material 3 sync-status block that makes a source's sync state
@@ -143,7 +134,7 @@ class SyncStatusView extends StatelessWidget {
   const SyncStatusView({
     required this.status,
     this.onSync,
-    this.syncLabel = 'Sync now',
+    this.syncLabel,
     this.now,
     super.key,
   });
@@ -157,7 +148,7 @@ class SyncStatusView extends StatelessWidget {
 
   /// The idle sync button label (e.g. "Sync library"). While a sync runs the
   /// button always reads "Syncing…".
-  final String syncLabel;
+  final String? syncLabel;
 
   /// Injectable clock for the relative "… ago" phrasing; defaults to the wall
   /// clock. Exists so widget tests can render a deterministic time.
@@ -172,7 +163,7 @@ class SyncStatusView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        _statusLine(theme),
+        _statusLine(context, theme),
         if (onSync != null) ...[
           const SizedBox(height: AppSpacing.md),
           FilledButton.tonalIcon(
@@ -183,16 +174,21 @@ class SyncStatusView extends StatelessWidget {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.sync_outlined),
-            label: Text(syncing ? 'Syncing…' : syncLabel),
+            label: Text(
+              syncing
+                  ? context.l10n.providerSyncing
+                  : syncLabel ?? context.l10n.syncStatusSyncNow,
+            ),
           ),
         ],
       ],
     );
   }
 
-  Widget _statusLine(ThemeData theme) {
+  Widget _statusLine(BuildContext context, ThemeData theme) {
     final Color color = _color(theme);
-    final String? subline = _subline();
+    final AppLocalizations l10n = context.l10n;
+    final String? subline = _subline(l10n);
     final bool showError = status.state == SyncState.failed &&
         status.lastError != null &&
         status.lastError!.isNotEmpty;
@@ -208,7 +204,7 @@ class SyncStatusView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                _headline(),
+                _headline(l10n),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: color,
                   fontWeight: FontWeight.w600,
@@ -250,30 +246,32 @@ class SyncStatusView extends StatelessWidget {
     return Icon(_icon(), size: 20, color: color);
   }
 
-  String _headline() {
+  String _headline(AppLocalizations l10n) {
     switch (status.state) {
       case SyncState.syncing:
-        return 'Syncing…';
+        return l10n.providerSyncing;
       case SyncState.synced:
         final DateTime? at = status.lastSyncedAt;
-        return at == null ? 'Synced' : 'Synced ${syncTimeAgo(at, now: now)}';
+        return at == null
+            ? l10n.syncStatusSynced
+            : l10n.syncStatusSyncedAgo(syncTimeAgo(l10n, at, now: now));
       case SyncState.failed:
-        return 'Last sync failed';
+        return l10n.syncStatusFailed;
       case SyncState.neverSynced:
-        return 'Never synced';
+        return l10n.syncStatusNever;
       case SyncState.offline:
-        return 'Offline';
+        return l10n.syncStatusOffline;
     }
   }
 
   /// A quiet "Last synced …" line for states whose headline isn't already the
   /// time but that have synced successfully before (a later failure, or going
   /// offline). [SyncState.synced] shows the time in its headline instead.
-  String? _subline() {
+  String? _subline(AppLocalizations l10n) {
     final DateTime? at = status.lastSyncedAt;
     if (at == null) return null;
     if (status.state == SyncState.failed || status.state == SyncState.offline) {
-      return 'Last synced ${syncTimeAgo(at, now: now)}';
+      return l10n.syncStatusLastSynced(syncTimeAgo(l10n, at, now: now));
     }
     return null;
   }

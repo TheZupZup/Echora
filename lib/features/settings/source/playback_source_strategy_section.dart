@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/catalog/source_strategy.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../library/playback_source_strategy_controller.dart';
 
 /// The "Playback source strategy" card on the Settings screen.
@@ -42,15 +43,13 @@ class PlaybackSourceStrategySettingsSection extends ConsumerWidget {
               children: [
                 Icon(Icons.tune_outlined, color: theme.colorScheme.primary),
                 const SizedBox(width: AppSpacing.sm),
-                Text('Playback source strategy',
+                Text(context.l10n.providerStrategy,
                     style: theme.textTheme.titleMedium),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'When the same song is available from more than one place, choose '
-              'which copy Linthra plays first. If that copy fails, Linthra still '
-              'falls back to another one.',
+              context.l10n.providerStrategyHint,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.xs),
