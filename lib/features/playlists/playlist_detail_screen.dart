@@ -13,6 +13,8 @@ import '../../core/services/bulk_track_actions.dart';
 import '../../data/repositories/download_repository_provider.dart';
 import '../../data/repositories/favorites_repository_provider.dart';
 import '../../data/repositories/playlist_repository_provider.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/loading_indicator.dart';
@@ -671,6 +673,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
   }
 
   Future<void> _removeFromPlaylist(List<Track> selected) async {
+    final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final repository = ref.read(playlistRepositoryProvider);
     final bool confirmed = await showConfirmDialog(
@@ -689,9 +692,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
         messenger,
         () => repository.removeTrack(widget.playlistId, selected[i].uri),
         // The ones removed before it are gone from the list already.
-        what: i == 0
-            ? null
-            : 'the other ${left == 1 ? 'removal' : '$left removals'}',
+        failureMessage: i == 0 ? null : l10n.unsavedOtherRemovals(left),
       );
       // The rest would most likely be refused too.
       if (removed == null) return;
