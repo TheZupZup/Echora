@@ -6736,6 +6736,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stay on this track'**
   String get autoSkipStay;
+
+  /// No description provided for @localMusicDeviceAlreadyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'All music on this device is already in your library. Use Change to pick folders instead.'**
+  String get localMusicDeviceAlreadyAdded;
+
+  /// No description provided for @localMusicFolderAlreadyAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'That folder is already part of your library.'**
+  String get localMusicFolderAlreadyAdded;
+
+  /// No description provided for @localMusicFolderRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder removed. Your files were not deleted.'**
+  String get localMusicFolderRemoved;
+
+  /// No description provided for @localMusicDevicePermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Device music access was not granted. You can keep using a selected folder instead.'**
+  String get localMusicDevicePermissionDenied;
+
+  /// No description provided for @localMusicForgotten.
+  ///
+  /// In en, this message translates to:
+  /// **'Local music forgotten. Your files were not deleted.'**
+  String get localMusicForgotten;
+
+  /// No description provided for @localMusicLibraryUpdateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update your library, so nothing was changed. Try again.'**
+  String get localMusicLibraryUpdateFailed;
+
+  /// No description provided for @localMusicScanDevicePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not scan the device music library. Check device music access in Android settings, or choose a folder instead.'**
+  String get localMusicScanDevicePermission;
+
+  /// No description provided for @localMusicScanDeviceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read Android\'s shared music library. Try again, or choose a folder instead.'**
+  String get localMusicScanDeviceFailed;
+
+  /// No description provided for @localMusicScanAllFoldersFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read any of your music folders. Check that the drives are connected, or select them again.'**
+  String get localMusicScanAllFoldersFailed;
+
+  /// No description provided for @localMusicScanFolderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t scan that folder. Try selecting it again.'**
+  String get localMusicScanFolderFailed;
+
+  /// No description provided for @localMusicSourceDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'this device'**
+  String get localMusicSourceDevice;
+
+  /// No description provided for @localMusicSourceThisFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'this folder'**
+  String get localMusicSourceThisFolder;
+
+  /// No description provided for @localMusicSourceFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 folder} other{{count} folders}}'**
+  String localMusicSourceFolders(int count);
+
+  /// No description provided for @localMusicTracksCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 track} other{{count} tracks}}'**
+  String localMusicTracksCount(int count);
+
+  /// No description provided for @localMusicAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {tracks} from {source}.'**
+  String localMusicAdded(String tracks, String source);
+
+  /// No description provided for @localMusicAddedPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {tracks} from {source}. {note}'**
+  String localMusicAddedPartial(String tracks, String source, String note);
+
+  /// No description provided for @localMusicUnavailableNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 folder could not be read, so their music was kept as it was.} other{{count} folders could not be read, so their music was kept as it was.}}'**
+  String localMusicUnavailableNote(int count);
+
+  /// No description provided for @localMusicNoneInMediaStore.
+  ///
+  /// In en, this message translates to:
+  /// **'No music was found in Android MediaStore.'**
+  String get localMusicNoneInMediaStore;
+
+  /// No description provided for @localMusicNonePartial.
+  ///
+  /// In en, this message translates to:
+  /// **'No music found in the folders Linthra could read. {note}'**
+  String localMusicNonePartial(String note);
+
+  /// No description provided for @localMusicNoneMaybeBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'No music found. Linthra may not have access to that folder — try selecting it again.'**
+  String get localMusicNoneMaybeBlocked;
+
+  /// No description provided for @localMusicNoneInFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'No playable audio found in those folders.'**
+  String get localMusicNoneInFolders;
+
+  /// No description provided for @localMusicNoneInFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'No playable audio found in that folder.'**
+  String get localMusicNoneInFolder;
+
+  /// No description provided for @localMusicStillDevicePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra still isn\'t allowed to read this device\'s music library. Re-enable music access in Android settings, or use a folder instead.'**
+  String get localMusicStillDevicePermission;
+
+  /// No description provided for @localMusicStillDeviceFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra still couldn\'t read this device\'s music library. Try again, or use a folder instead.'**
+  String get localMusicStillDeviceFailed;
+
+  /// No description provided for @localMusicStillMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'That folder still isn\'t there. Reconnect the drive, or select the folder again if the music moved.'**
+  String get localMusicStillMissing;
+
+  /// No description provided for @localMusicStillPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra still isn\'t allowed to read that folder. Check its permissions, or select the folder again.'**
+  String get localMusicStillPermission;
+
+  /// No description provided for @localMusicStillUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'That storage still is not responding. Reconnect it and try again.'**
+  String get localMusicStillUnavailable;
+
+  /// No description provided for @localMusicStillUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra still couldn\'t read that folder. Try selecting it again.'**
+  String get localMusicStillUnknown;
+
+  /// No description provided for @localMusicStillEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'That folder is still empty. Mount the drive or share it\'s on, or tell Linthra it is empty on purpose.'**
+  String get localMusicStillEmpty;
+
+  /// No description provided for @localMusicReplaceMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra can\'t find that folder, so your library was left as it was. Reconnect the drive, or pick another folder.'**
+  String get localMusicReplaceMissing;
+
+  /// No description provided for @localMusicReplacePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra isn\'t allowed to read that folder, so your library was left as it was. Check its permissions, or pick another folder.'**
+  String get localMusicReplacePermission;
+
+  /// No description provided for @localMusicReplaceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'That folder\'s storage isn\'t responding, so your library was left as it was. Reconnect it, or pick another folder.'**
+  String get localMusicReplaceUnavailable;
+
+  /// No description provided for @localMusicReplaceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra couldn\'t read that folder, so your library was left as it was. Try again, or pick another folder.'**
+  String get localMusicReplaceUnknown;
+
+  /// No description provided for @localMusicReplaceEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'That folder is empty, so your library was left as it was. Mount the drive or share it is on, or pick another folder.'**
+  String get localMusicReplaceEmpty;
+
+  /// No description provided for @commonLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get commonLoading;
+
+  /// No description provided for @libraryLoadingLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your library'**
+  String get libraryLoadingLibrary;
+
+  /// No description provided for @nowPlayingIndicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
+  String get nowPlayingIndicator;
+
+  /// No description provided for @nowPlayingIndicatorPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing, paused'**
+  String get nowPlayingIndicatorPaused;
+
+  /// No description provided for @reorderMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get reorderMoveUp;
+
+  /// No description provided for @reorderMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get reorderMoveDown;
+
+  /// No description provided for @reorderHandleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder'**
+  String get reorderHandleLabel;
+
+  /// No description provided for @reorderHandleTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder (drag, or {modifier} + ↑ / ↓)'**
+  String reorderHandleTooltip(String modifier);
+
+  /// No description provided for @audioQualityLossless.
+  ///
+  /// In en, this message translates to:
+  /// **'Lossless'**
+  String get audioQualityLossless;
+
+  /// No description provided for @audioQualityLosslessSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'lossless'**
+  String get audioQualityLosslessSpoken;
+
+  /// No description provided for @audioQualityKilohertzSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kilohertz'**
+  String audioQualityKilohertzSpoken(String value);
+
+  /// No description provided for @audioQualityBitrateSpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} kilobits per second'**
+  String audioQualityBitrateSpoken(int value);
+
+  /// No description provided for @audioQualitySpoken.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio quality: {parts}'**
+  String audioQualitySpoken(String parts);
+
+  /// No description provided for @supportActionSponsorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Sponsors'**
+  String get supportActionSponsorsTitle;
+
+  /// No description provided for @supportActionSponsorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsor Linthra on GitHub — one-off or monthly.'**
+  String get supportActionSponsorsHint;
+
+  /// No description provided for @supportActionModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding & supporter model'**
+  String get supportActionModelTitle;
+
+  /// No description provided for @supportActionModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How support is used and what is planned.'**
+  String get supportActionModelHint;
+
+  /// No description provided for @supportActionSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View source code'**
+  String get supportActionSourceTitle;
+
+  /// No description provided for @supportActionSourceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra is open source — read, build, and contribute.'**
+  String get supportActionSourceHint;
+
+  /// No description provided for @supportActionPlayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a supporter'**
+  String get supportActionPlayTitle;
+
+  /// No description provided for @supportActionPlayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time supporter purchases are coming to the Play Store edition.'**
+  String get supportActionPlayHint;
+
+  /// No description provided for @sponsorNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub sponsor verification is not configured in this build.'**
+  String get sponsorNotConfigured;
+
+  /// No description provided for @sponsorRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove the GitHub authorization from this device. Try again.'**
+  String get sponsorRemoveFailed;
+
+  /// No description provided for @sponsorNoActive.
+  ///
+  /// In en, this message translates to:
+  /// **'This GitHub account does not have an active monthly sponsorship.'**
+  String get sponsorNoActive;
+
+  /// No description provided for @sponsorAuthChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub authorization changed while checking. Try again.'**
+  String get sponsorAuthChanged;
+
+  /// No description provided for @sponsorVerifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub sponsor verification failed. Try again.'**
+  String get sponsorVerifyFailed;
+
+  /// No description provided for @sponsorSignInCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub sign-in was cancelled.'**
+  String get sponsorSignInCancelled;
+
+  /// No description provided for @sponsorAuthorizationCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub authorization was cancelled.'**
+  String get sponsorAuthorizationCancelled;
+
+  /// No description provided for @sponsorCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The GitHub sign-in code expired. Start again.'**
+  String get sponsorCodeExpired;
 }
 
 class _AppLocalizationsDelegate

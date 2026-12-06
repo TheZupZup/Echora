@@ -1,49 +1,78 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/audio_stream_quality.dart';
+import 'package:linthra/l10n/app_localizations.dart';
 import 'package:linthra/shared/format/audio_quality_label.dart';
 
 void main() {
+  final AppLocalizations en = lookupAppLocalizations(const Locale('en'));
+  final AppLocalizations fr = lookupAppLocalizations(const Locale('fr'));
+
+  test('reads in French when the app is', () {
+    const AudioStreamQuality quality = AudioStreamQuality(
+      codec: 'flac',
+      sampleRateHz: 44100,
+      bitrateKbps: 900,
+    );
+    expect(
+      AudioQualityLabel.text(fr, quality),
+      'FLAC · Sans perte · 44.1 kHz · 900 kbps',
+    );
+    expect(
+      AudioQualityLabel.semantics(fr, quality),
+      'Qualité audio : FLAC, sans perte, 44.1 kilohertz, '
+      '900 kilobits par seconde',
+    );
+  });
+
   group('AudioQualityLabel.text', () {
     test('joins only what was reported', () {
       expect(
         AudioQualityLabel.text(
+          en,
           const AudioStreamQuality(codec: 'flac', sampleRateHz: 44100),
         ),
         'FLAC · Lossless · 44.1 kHz',
       );
       expect(
-        AudioQualityLabel.text(const AudioStreamQuality(
-          codec: 'mp3',
-          sampleRateHz: 48000,
-          bitrateKbps: 320,
-        )),
+        AudioQualityLabel.text(
+            en,
+            const AudioStreamQuality(
+              codec: 'mp3',
+              sampleRateHz: 48000,
+              bitrateKbps: 320,
+            )),
         'MP3 · 48 kHz · 320 kbps',
       );
       expect(
-        AudioQualityLabel.text(const AudioStreamQuality(
-          codec: 'pcm_s24le',
-          sampleRateHz: 96000,
-          bitDepth: 24,
-        )),
+        AudioQualityLabel.text(
+            en,
+            const AudioStreamQuality(
+              codec: 'pcm_s24le',
+              sampleRateHz: 96000,
+              bitDepth: 24,
+            )),
         'PCM · Lossless · 96 kHz · 24-bit',
       );
     });
 
     test('without a codec there is no lossless claim', () {
       expect(
-        AudioQualityLabel.text(const AudioStreamQuality(sampleRateHz: 44100)),
+        AudioQualityLabel.text(
+            en, const AudioStreamQuality(sampleRateHz: 44100)),
         '44.1 kHz',
       );
     });
 
     test('nothing known is no label at all', () {
-      expect(AudioQualityLabel.text(const AudioStreamQuality()), isNull);
-      expect(AudioQualityLabel.semantics(const AudioStreamQuality()), isNull);
+      expect(AudioQualityLabel.text(en, const AudioStreamQuality()), isNull);
+      expect(
+          AudioQualityLabel.semantics(en, const AudioStreamQuality()), isNull);
     });
 
     test('formats sample rates without trailing zeros', () {
       String rate(int hz) =>
-          AudioQualityLabel.text(AudioStreamQuality(sampleRateHz: hz))!;
+          AudioQualityLabel.text(en, AudioStreamQuality(sampleRateHz: hz))!;
       expect(rate(44100), '44.1 kHz');
       expect(rate(48000), '48 kHz');
       expect(rate(22050), '22.05 kHz');
@@ -55,11 +84,13 @@ void main() {
 
   test('semantics spell the units out', () {
     expect(
-      AudioQualityLabel.semantics(const AudioStreamQuality(
-        codec: 'flac',
-        sampleRateHz: 44100,
-        bitrateKbps: 900,
-      )),
+      AudioQualityLabel.semantics(
+          en,
+          const AudioStreamQuality(
+            codec: 'flac',
+            sampleRateHz: 44100,
+            bitrateKbps: 900,
+          )),
       'Audio quality: FLAC, lossless, 44.1 kilohertz, '
       '900 kilobits per second',
     );
@@ -74,11 +105,13 @@ void main() {
   test('floating-point PCM is named apart from integer PCM', () {
     expect(AudioQualityLabel.codecName('pcm_f32le'), 'PCM float');
     expect(
-      AudioQualityLabel.text(const AudioStreamQuality(
-        codec: 'pcm_f32le',
-        sampleRateHz: 48000,
-        bitDepth: 32,
-      )),
+      AudioQualityLabel.text(
+          en,
+          const AudioStreamQuality(
+            codec: 'pcm_f32le',
+            sampleRateHz: 48000,
+            bitDepth: 32,
+          )),
       'PCM float · Lossless · 48 kHz · 32-bit',
     );
   });

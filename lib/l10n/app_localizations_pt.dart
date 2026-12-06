@@ -4172,6 +4172,271 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get autoSkipStay => 'Stay on this track';
+
+  @override
+  String get localMusicDeviceAlreadyAdded =>
+      'All music on this device is already in your library. Use Change to pick folders instead.';
+
+  @override
+  String get localMusicFolderAlreadyAdded =>
+      'That folder is already part of your library.';
+
+  @override
+  String get localMusicFolderRemoved =>
+      'Folder removed. Your files were not deleted.';
+
+  @override
+  String get localMusicDevicePermissionDenied =>
+      'Device music access was not granted. You can keep using a selected folder instead.';
+
+  @override
+  String get localMusicForgotten =>
+      'Local music forgotten. Your files were not deleted.';
+
+  @override
+  String get localMusicLibraryUpdateFailed =>
+      'Couldn\'t update your library, so nothing was changed. Try again.';
+
+  @override
+  String get localMusicScanDevicePermission =>
+      'Could not scan the device music library. Check device music access in Android settings, or choose a folder instead.';
+
+  @override
+  String get localMusicScanDeviceFailed =>
+      'Couldn\'t read Android\'s shared music library. Try again, or choose a folder instead.';
+
+  @override
+  String get localMusicScanAllFoldersFailed =>
+      'Couldn\'t read any of your music folders. Check that the drives are connected, or select them again.';
+
+  @override
+  String get localMusicScanFolderFailed =>
+      'Couldn\'t scan that folder. Try selecting it again.';
+
+  @override
+  String get localMusicSourceDevice => 'this device';
+
+  @override
+  String get localMusicSourceThisFolder => 'this folder';
+
+  @override
+  String localMusicSourceFolders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count folders',
+      one: '1 folder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localMusicTracksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks',
+      one: '1 track',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localMusicAdded(String tracks, String source) {
+    return 'Added $tracks from $source.';
+  }
+
+  @override
+  String localMusicAddedPartial(String tracks, String source, String note) {
+    return 'Added $tracks from $source. $note';
+  }
+
+  @override
+  String localMusicUnavailableNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count folders could not be read, so their music was kept as it was.',
+      one: '1 folder could not be read, so their music was kept as it was.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get localMusicNoneInMediaStore =>
+      'No music was found in Android MediaStore.';
+
+  @override
+  String localMusicNonePartial(String note) {
+    return 'No music found in the folders Linthra could read. $note';
+  }
+
+  @override
+  String get localMusicNoneMaybeBlocked =>
+      'No music found. Linthra may not have access to that folder — try selecting it again.';
+
+  @override
+  String get localMusicNoneInFolders =>
+      'No playable audio found in those folders.';
+
+  @override
+  String get localMusicNoneInFolder =>
+      'No playable audio found in that folder.';
+
+  @override
+  String get localMusicStillDevicePermission =>
+      'Linthra still isn\'t allowed to read this device\'s music library. Re-enable music access in Android settings, or use a folder instead.';
+
+  @override
+  String get localMusicStillDeviceFailed =>
+      'Linthra still couldn\'t read this device\'s music library. Try again, or use a folder instead.';
+
+  @override
+  String get localMusicStillMissing =>
+      'That folder still isn\'t there. Reconnect the drive, or select the folder again if the music moved.';
+
+  @override
+  String get localMusicStillPermission =>
+      'Linthra still isn\'t allowed to read that folder. Check its permissions, or select the folder again.';
+
+  @override
+  String get localMusicStillUnavailable =>
+      'That storage still is not responding. Reconnect it and try again.';
+
+  @override
+  String get localMusicStillUnknown =>
+      'Linthra still couldn\'t read that folder. Try selecting it again.';
+
+  @override
+  String get localMusicStillEmpty =>
+      'That folder is still empty. Mount the drive or share it\'s on, or tell Linthra it is empty on purpose.';
+
+  @override
+  String get localMusicReplaceMissing =>
+      'Linthra can\'t find that folder, so your library was left as it was. Reconnect the drive, or pick another folder.';
+
+  @override
+  String get localMusicReplacePermission =>
+      'Linthra isn\'t allowed to read that folder, so your library was left as it was. Check its permissions, or pick another folder.';
+
+  @override
+  String get localMusicReplaceUnavailable =>
+      'That folder\'s storage isn\'t responding, so your library was left as it was. Reconnect it, or pick another folder.';
+
+  @override
+  String get localMusicReplaceUnknown =>
+      'Linthra couldn\'t read that folder, so your library was left as it was. Try again, or pick another folder.';
+
+  @override
+  String get localMusicReplaceEmpty =>
+      'That folder is empty, so your library was left as it was. Mount the drive or share it is on, or pick another folder.';
+
+  @override
+  String get commonLoading => 'Loading';
+
+  @override
+  String get libraryLoadingLibrary => 'Loading your library';
+
+  @override
+  String get nowPlayingIndicator => 'Now playing';
+
+  @override
+  String get nowPlayingIndicatorPaused => 'Now playing, paused';
+
+  @override
+  String get reorderMoveUp => 'Move up';
+
+  @override
+  String get reorderMoveDown => 'Move down';
+
+  @override
+  String get reorderHandleLabel => 'Reorder';
+
+  @override
+  String reorderHandleTooltip(String modifier) {
+    return 'Reorder (drag, or $modifier + ↑ / ↓)';
+  }
+
+  @override
+  String get audioQualityLossless => 'Lossless';
+
+  @override
+  String get audioQualityLosslessSpoken => 'lossless';
+
+  @override
+  String audioQualityKilohertzSpoken(String value) {
+    return '$value kilohertz';
+  }
+
+  @override
+  String audioQualityBitrateSpoken(int value) {
+    return '$value kilobits per second';
+  }
+
+  @override
+  String audioQualitySpoken(String parts) {
+    return 'Audio quality: $parts';
+  }
+
+  @override
+  String get supportActionSponsorsTitle => 'GitHub Sponsors';
+
+  @override
+  String get supportActionSponsorsHint =>
+      'Sponsor Linthra on GitHub — one-off or monthly.';
+
+  @override
+  String get supportActionModelTitle => 'Funding & supporter model';
+
+  @override
+  String get supportActionModelHint =>
+      'How support is used and what is planned.';
+
+  @override
+  String get supportActionSourceTitle => 'View source code';
+
+  @override
+  String get supportActionSourceHint =>
+      'Linthra is open source — read, build, and contribute.';
+
+  @override
+  String get supportActionPlayTitle => 'Become a supporter';
+
+  @override
+  String get supportActionPlayHint =>
+      'One-time supporter purchases are coming to the Play Store edition.';
+
+  @override
+  String get sponsorNotConfigured =>
+      'GitHub sponsor verification is not configured in this build.';
+
+  @override
+  String get sponsorRemoveFailed =>
+      'Could not remove the GitHub authorization from this device. Try again.';
+
+  @override
+  String get sponsorNoActive =>
+      'This GitHub account does not have an active monthly sponsorship.';
+
+  @override
+  String get sponsorAuthChanged =>
+      'GitHub authorization changed while checking. Try again.';
+
+  @override
+  String get sponsorVerifyFailed =>
+      'GitHub sponsor verification failed. Try again.';
+
+  @override
+  String get sponsorSignInCancelled => 'GitHub sign-in was cancelled.';
+
+  @override
+  String get sponsorAuthorizationCancelled =>
+      'GitHub authorization was cancelled.';
+
+  @override
+  String get sponsorCodeExpired =>
+      'The GitHub sign-in code expired. Start again.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

@@ -9,6 +9,8 @@ import '../../../core/sources/local/local_root_availability.dart';
 import '../../../core/sources/local/local_root_fault.dart';
 import '../../../core/sources/local/local_scan_report.dart';
 import '../../../data/repositories/host_platform_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../language/app_language_controller.dart';
 import '../../library/library_controller.dart';
 import '../../library/library_providers.dart';
 import '../../library/local_root_availability_controller.dart';
@@ -41,6 +43,10 @@ class LocalMusicActionState {
 class LocalMusicController extends Notifier<LocalMusicActionState> {
   @override
   LocalMusicActionState build() => const LocalMusicActionState();
+
+  // The language is fixed for the session, so the controller can read it
+  // whenever it needs to say something.
+  AppLocalizations get _l10n => ref.read(appStringsProvider);
 
   /// Picks a folder and makes it the only local source: the first-run and
   /// empty-library prompt, and the card's Change button.
@@ -79,7 +85,7 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
         (await ref.read(localRootProbeProvider).inspect(picked))?.fault;
     if (unreadable != null) {
       state = LocalMusicActionState(
-        message: _replacementUnreadable(unreadable),
+        message: _replacementUnreadable(_l10n, unreadable),
         isError: true,
       );
       return;
@@ -108,10 +114,8 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
     if (before.any(
       (String folder) => FolderLocation.parse(folder).isAndroidMediaStore,
     )) {
-      state = const LocalMusicActionState(
-        message: 'All music on this device is already in your library. Use '
-            'Change to pick folders instead.',
-      );
+      state =
+          LocalMusicActionState(message: _l10n.localMusicDeviceAlreadyAdded);
       return;
     }
     state = const LocalMusicActionState(busy: true);
@@ -125,9 +129,8 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
       // Adding a folder already covered by another one would scan the same
       // files twice, so the selection was left alone. Say so, rather than
       // looking like nothing happened.
-      state = const LocalMusicActionState(
-        message: 'That folder is already part of your library.',
-      );
+      state =
+          LocalMusicActionState(message: _l10n.localMusicFolderAlreadyAdded);
       return;
     }
     await _scan(_selectedFolders());
@@ -149,9 +152,7 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
             .removeAndPersist(folder),
       );
       if (!cleared) return;
-      state = const LocalMusicActionState(
-        message: 'Folder removed. Your files were not deleted.',
-      );
+      state = LocalMusicActionState(message: _l10n.localMusicFolderRemoved);
       return;
     }
     await ref
@@ -168,9 +169,7 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
     // Keep the scan's own message when it has something to warn about; the
     // removal succeeded either way.
     if (report == null || report.hadError || report.isPartial) return;
-    state = const LocalMusicActionState(
-      message: 'Folder removed. Your files were not deleted.',
-    );
+    state = LocalMusicActionState(message: _l10n.localMusicFolderRemoved);
   }
 
   /// Asks one folder again, because the user says it should be back.
@@ -198,7 +197,7 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
     final LocalRootFault? fault = availability.faultFor(folder);
     if (fault != null) {
       state = LocalMusicActionState(
-        message: _stillUnreachable(fault, FolderLocation.parse(folder)),
+        message: _stillUnreachable(_l10n, fault, FolderLocation.parse(folder)),
         isError: true,
       );
       return;
@@ -291,7 +290,7 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
         (await ref.read(localRootProbeProvider).inspect(picked))?.fault;
     if (unreadable != null) {
       state = LocalMusicActionState(
-        message: _replacementUnreadable(unreadable),
+        message: _replacementUnreadable(_l10n, unreadable),
         isError: true,
       );
       return;
@@ -335,9 +334,8 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
     ref.invalidate(androidMusicPermissionStatusProvider);
     unawaited(ref.read(localRootAvailabilityProvider.notifier).refresh());
     if (status != AndroidMusicPermissionStatus.allowed) {
-      state = const LocalMusicActionState(
-        message: 'Device music access was not granted. You can keep using a '
-            'selected folder instead.',
+      state = LocalMusicActionState(
+        message: _l10n.localMusicDevicePermissionDenied,
         isError: true,
       );
       return;
@@ -388,9 +386,7 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
       ref.read(selectedFolderControllerProvider.notifier).clear,
     );
     if (!cleared) return;
-    state = const LocalMusicActionState(
-      message: 'Local music forgotten. Your files were not deleted.',
-    );
+    state = LocalMusicActionState(message: _l10n.localMusicForgotten);
   }
 
   /// Clears the local catalog and, only once that write went through,
@@ -414,9 +410,8 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
       try {
         await library.clearLocalCatalog();
       } catch (_) {
-        state = const LocalMusicActionState(
-          message: "Couldn't update your library, so nothing was changed. "
-              'Try again.',
+        state = LocalMusicActionState(
+          message: _l10n.localMusicLibraryUpdateFailed,
           isError: true,
         );
         return;
@@ -451,33 +446,32 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
       final String message;
       if (isDeviceLibrary) {
         message = report.error == LocalScanError.mediaPermission
-            ? 'Could not scan the device music library. Check device music '
-                'access in Android settings, or choose a folder instead.'
-            : "Couldn't read Android's shared music library. Try again, or "
-                'choose a folder instead.';
+            ? _l10n.localMusicScanDevicePermission
+            : _l10n.localMusicScanDeviceFailed;
       } else if (report.rootsScanned > 1) {
-        message = "Couldn't read any of your music folders. Check that the "
-            'drives are connected, or select them again.';
+        message = _l10n.localMusicScanAllFoldersFailed;
       } else {
-        message = "Couldn't scan that folder. Try selecting it again.";
+        message = _l10n.localMusicScanFolderFailed;
       }
       state = LocalMusicActionState(message: message, isError: true);
       return report;
     }
     if (report.importedTracks > 0) {
+      final AppLocalizations l10n = _l10n;
       final String source = isDeviceLibrary
-          ? 'this device'
+          ? l10n.localMusicSourceDevice
           : report.rootsScanned > 1
-              ? '${report.rootsAvailable} '
-                  '${report.rootsAvailable == 1 ? 'folder' : 'folders'}'
-              : 'this folder';
-      final String tracks = '${report.importedTracks} '
-          '${report.importedTracks == 1 ? 'track' : 'tracks'}';
+              ? l10n.localMusicSourceFolders(report.rootsAvailable)
+              : l10n.localMusicSourceThisFolder;
+      final String tracks = l10n.localMusicTracksCount(report.importedTracks);
       state = LocalMusicActionState(
         message: report.isPartial
-            ? 'Added $tracks from $source. '
-                '${_unavailableSuffix(report.rootsUnavailable)}'
-            : 'Added $tracks from $source.',
+            ? l10n.localMusicAddedPartial(
+                tracks,
+                source,
+                l10n.localMusicUnavailableNote(report.rootsUnavailable),
+              )
+            : l10n.localMusicAdded(tracks, source),
         isError: report.isPartial,
       );
       return report;
@@ -487,18 +481,19 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
     final bool looksBlocked = report.readFailures > 0 ||
         report.isPartial ||
         (isContentUri && report.filesVisited == 0);
+    final AppLocalizations l10n = _l10n;
     state = LocalMusicActionState(
       message: isDeviceLibrary
-          ? 'No music was found in Android MediaStore.'
+          ? l10n.localMusicNoneInMediaStore
           : report.isPartial
-              ? 'No music found in the folders Linthra could read. '
-                  '${_unavailableSuffix(report.rootsUnavailable)}'
+              ? l10n.localMusicNonePartial(
+                  l10n.localMusicUnavailableNote(report.rootsUnavailable),
+                )
               : looksBlocked
-                  ? 'No music found. Linthra may not have access to that '
-                      'folder — try selecting it again.'
+                  ? l10n.localMusicNoneMaybeBlocked
                   : report.rootsScanned > 1
-                      ? 'No playable audio found in those folders.'
-                      : 'No playable audio found in that folder.',
+                      ? l10n.localMusicNoneInFolders
+                      : l10n.localMusicNoneInFolder,
       isError: looksBlocked,
     );
     return report;
@@ -507,7 +502,11 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
   /// What Retry says when the folder is still away. Worded from the fault, so
   /// "put the drive back" and "fix the permissions" are never swapped, and
   /// never carrying an OS message, only the kind.
-  static String _stillUnreachable(LocalRootFault fault, FolderLocation from) {
+  static String _stillUnreachable(
+    AppLocalizations l10n,
+    LocalRootFault fault,
+    FolderLocation from,
+  ) {
     // Android's device-wide library is not a folder: it has no permissions to
     // check and no chooser to be picked in again, and the panel beside this
     // message deliberately offers no Reselect. Sending that user to a folder
@@ -515,57 +514,41 @@ class LocalMusicController extends Notifier<LocalMusicActionState> {
     // about, said one layer down.
     if (from.isAndroidMediaStore) {
       return fault == LocalRootFault.permissionDenied
-          ? "Linthra still isn't allowed to read this device's music library. "
-              'Re-enable music access in Android settings, or use a folder '
-              'instead.'
-          : "Linthra still couldn't read this device's music library. Try "
-              'again, or use a folder instead.';
+          ? l10n.localMusicStillDevicePermission
+          : l10n.localMusicStillDeviceFailed;
     }
     switch (fault) {
       case LocalRootFault.missing:
-        return "That folder still isn't there. Reconnect the drive, or select "
-            'the folder again if the music moved.';
+        return l10n.localMusicStillMissing;
       case LocalRootFault.permissionDenied:
-        return "Linthra still isn't allowed to read that folder. Check its "
-            'permissions, or select the folder again.';
+        return l10n.localMusicStillPermission;
       case LocalRootFault.unavailable:
-        return 'That storage still is not responding. Reconnect it and try '
-            'again.';
+        return l10n.localMusicStillUnavailable;
       case LocalRootFault.unknown:
-        return "Linthra still couldn't read that folder. Try selecting it "
-            'again.';
+        return l10n.localMusicStillUnknown;
       case LocalRootFault.empty:
-        return "That folder is still empty. Mount the drive or share it's "
-            'on, or tell Linthra it is empty on purpose.';
+        return l10n.localMusicStillEmpty;
     }
   }
 
   /// Why a folder the user just picked was not taken. Said before anything is
   /// stored or written, so it promises nothing changed and means it.
-  static String _replacementUnreadable(LocalRootFault fault) {
+  static String _replacementUnreadable(
+    AppLocalizations l10n,
+    LocalRootFault fault,
+  ) {
     switch (fault) {
       case LocalRootFault.missing:
-        return "Linthra can't find that folder, so your library was left as it "
-            'was. Reconnect the drive, or pick another folder.';
+        return l10n.localMusicReplaceMissing;
       case LocalRootFault.permissionDenied:
-        return "Linthra isn't allowed to read that folder, so your library was "
-            'left as it was. Check its permissions, or pick another folder.';
+        return l10n.localMusicReplacePermission;
       case LocalRootFault.unavailable:
-        return "That folder's storage isn't responding, so your library was "
-            'left as it was. Reconnect it, or pick another folder.';
+        return l10n.localMusicReplaceUnavailable;
       case LocalRootFault.unknown:
-        return "Linthra couldn't read that folder, so your library was left as "
-            'it was. Try again, or pick another folder.';
+        return l10n.localMusicReplaceUnknown;
       case LocalRootFault.empty:
-        return 'That folder is empty, so your library was left as it was. '
-            'Mount the drive or share it is on, or pick another folder.';
+        return l10n.localMusicReplaceEmpty;
     }
-  }
-
-  static String _unavailableSuffix(int unavailable) {
-    final String folders = unavailable == 1 ? 'folder' : 'folders';
-    return '$unavailable $folders could not be read, so their music was kept '
-        'as it was.';
   }
 }
 

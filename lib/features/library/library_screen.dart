@@ -415,7 +415,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     // after a problem they do not have, and bury the one they do.
     switch (state.status) {
       case LibraryStatus.loading:
-        return const LoadingIndicator(label: 'Loading your library');
+        return LoadingIndicator(label: context.l10n.libraryLoadingLibrary);
       case LibraryStatus.error:
         if (state.localRootsUnreadable && faults.isNotEmpty) {
           return _rootsUnavailable(faults);
