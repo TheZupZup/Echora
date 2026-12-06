@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../app/external_link_launcher_provider.dart';
 import '../../../core/app_info.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import 'app_info_report.dart';
 import 'bug_report_email.dart';
 
@@ -28,10 +30,6 @@ import 'bug_report_email.dart';
 /// tester fills in.
 class SupportSection extends ConsumerWidget {
   const SupportSection({super.key});
-
-  /// One-line description of the app, shown above the support links.
-  static const String _description =
-      'Open-source music player for local and self-hosted libraries.';
 
   /// Where support and privacy questions go (also the contact in PRIVACY.md).
   static const String _supportEmail = 'support@linthra.ca';
@@ -66,12 +64,13 @@ class SupportSection extends ConsumerWidget {
                       color: theme.colorScheme.primary,
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    Text('Support', style: theme.textTheme.titleMedium),
+                    Text(context.l10n.settingsSupportSectionTitle,
+                        style: theme.textTheme.titleMedium),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  _description,
+                  context.l10n.settingsSupportDescription,
                   style: theme.textTheme.bodySmall?.copyWith(color: muted),
                 ),
               ],
@@ -80,22 +79,22 @@ class SupportSection extends ConsumerWidget {
           const Divider(height: 0),
           _SupportRow(
             icon: Icons.bug_report_outlined,
-            label: 'Report a bug',
-            value: 'Email us a prefilled report',
+            label: context.l10n.settingsReportBug,
+            value: context.l10n.settingsReportBugHint,
             onTap: () => _open(context, ref, BugReportEmail.mailtoUri()),
           ),
           const Divider(height: 0),
           _SupportRow(
             icon: Icons.info_outline,
-            label: 'Copy app info',
-            value: 'Version & device details for a bug report',
+            label: context.l10n.settingsCopyAppInfo,
+            value: context.l10n.settingsCopyAppInfoHint,
             trailingIcon: Icons.copy_outlined,
             onTap: () => _copyAppInfo(context),
           ),
           const Divider(height: 0),
           _SupportRow(
             icon: Icons.mail_outline,
-            label: 'Email support',
+            label: context.l10n.settingsEmailSupport,
             value: _supportEmail,
             onTap: () => _open(
               context,
@@ -106,7 +105,7 @@ class SupportSection extends ConsumerWidget {
           const Divider(height: 0),
           _SupportRow(
             icon: Icons.privacy_tip_outlined,
-            label: 'Privacy policy',
+            label: context.l10n.settingsPrivacyPolicy,
             onTap: () => _open(context, ref, Uri.parse(_privacyPolicyUrl)),
           ),
         ],
@@ -119,12 +118,13 @@ class SupportSection extends ConsumerWidget {
   /// before the await so we don't touch [context] across an async gap — the same
   /// guard the About page's own link rows use.
   Future<void> _open(BuildContext context, WidgetRef ref, Uri url) async {
+    final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final bool launched =
         await ref.read(externalLinkLauncherProvider).open(url);
     if (!launched) {
       messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't open the link.")),
+        SnackBar(content: Text(l10n.settingsLinkFailed)),
       );
     }
   }
@@ -137,6 +137,7 @@ class SupportSection extends ConsumerWidget {
   /// messenger is captured before the await so we don't touch [context] across
   /// an async gap — the same guard the link rows use.
   Future<void> _copyAppInfo(BuildContext context) async {
+    final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final String info = AppInfoReport.build(
       linthraVersion: AppInfo.version,
@@ -145,7 +146,7 @@ class SupportSection extends ConsumerWidget {
     );
     await Clipboard.setData(ClipboardData(text: info));
     messenger.showSnackBar(
-      const SnackBar(content: Text('App info copied to the clipboard.')),
+      SnackBar(content: Text(l10n.settingsAppInfoCopied)),
     );
   }
 }

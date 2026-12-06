@@ -7,7 +7,9 @@ import '../../app/dimens.dart';
 import '../../app/shortcuts/keyboard_shortcuts_controller.dart';
 import '../../app/shortcuts/shortcut_action.dart';
 import '../../app/shortcuts/shortcut_binding.dart';
+import '../../app/shortcuts/shortcut_labels.dart';
 import '../../data/repositories/host_platform_provider.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/widgets/settings_section_header.dart';
 
 /// Shows the keyboard shortcuts help window and returns when it closes.
@@ -78,7 +80,7 @@ class KeyboardShortcutsHelpDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final double available = MediaQuery.sizeOf(context).width - _dialogChrome;
     return AlertDialog(
-      title: const Text('Keyboard shortcuts'),
+      title: Text(context.l10n.settingsKeyboardShortcuts),
       content: SizedBox(
         width: math.max(0, math.min(_preferredWidth, available)),
         child: const KeyboardShortcutsHelpList(),
@@ -86,7 +88,7 @@ class KeyboardShortcutsHelpDialog extends StatelessWidget {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Close'),
+          child: Text(context.l10n.settingsClose),
         ),
       ],
     );
@@ -147,7 +149,9 @@ class _KeyboardShortcutsHelpListState
             children: <Widget>[
               for (final ShortcutGroupListing listing
                   in ShortcutActions.grouped) ...<Widget>[
-                SettingsSectionHeader(listing.group.label),
+                SettingsSectionHeader(
+                  shortcutGroupLabel(context.l10n, listing.group),
+                ),
                 for (final ShortcutActionDefinition definition
                     in listing.actions)
                   _ShortcutHelpRow(
@@ -162,10 +166,8 @@ class _KeyboardShortcutsHelpListState
               const SizedBox(height: AppSpacing.md),
               Text(
                 <String>[
-                  'Media keys are handled by your desktop, so they are not '
-                      'listed here.',
-                  if (canRemap)
-                    'Shortcuts can be changed in Settings → Music & playback.',
+                  context.l10n.settingsMediaKeysNote,
+                  if (canRemap) context.l10n.settingsShortcutsChangeNote,
                 ].join(' '),
                 style: theme.textTheme.bodySmall?.copyWith(color: muted),
               ),
@@ -210,9 +212,12 @@ class _ShortcutHelpRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(definition.label, style: theme.textTheme.bodyMedium),
                   Text(
-                    definition.description,
+                    shortcutLabel(context.l10n, definition.action),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  Text(
+                    shortcutDescription(context.l10n, definition.action),
                     style: theme.textTheme.bodySmall?.copyWith(color: muted),
                   ),
                 ],

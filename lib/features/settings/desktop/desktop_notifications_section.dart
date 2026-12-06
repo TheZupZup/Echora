@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../data/repositories/desktop_notifier_provider.dart';
+import '../../../l10n/l10n_context.dart';
 import 'track_change_notifications_controller.dart';
 
 /// The "Desktop notifications" card on the Music & playback settings page.
@@ -50,17 +51,14 @@ class DesktopNotificationsSettingsSection extends ConsumerWidget {
                 ),
                 const SizedBox(width: AppSpacing.sm),
                 Text(
-                  'Desktop notifications',
+                  context.l10n.settingsDesktopNotifications,
                   style: theme.textTheme.titleMedium,
                 ),
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Show a short notification when the song changes, with its '
-              'title, artist and cover. Nothing is shown for pausing, '
-              'resuming or moving through a track, and skipping quickly only '
-              'announces the song you land on.',
+              context.l10n.settingsDesktopNotificationsIntro,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             SwitchListTile(
@@ -74,10 +72,9 @@ class DesktopNotificationsSettingsSection extends ConsumerWidget {
                   : (bool value) => ref
                       .read(trackChangeNotificationsControllerProvider.notifier)
                       .setEnabled(value),
-              title: const Text('Notify me when the track changes'),
-              subtitle: const Text(
-                'Off by default. Your desktop already shows what is playing '
-                'through Linthra’s media controls.',
+              title: Text(context.l10n.settingsNotifyOnChange),
+              subtitle: Text(
+                context.l10n.settingsNotifyOnChangeHint,
               ),
             ),
           ],

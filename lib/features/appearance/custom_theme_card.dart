@@ -7,6 +7,8 @@ import '../../app/routes.dart';
 import '../../core/models/custom_theme_settings.dart';
 import '../../core/models/github_device_authorization.dart';
 import '../../core/models/github_sponsor_status.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_context.dart';
 import '../support/github_sponsor_controller.dart';
 import '../support/github_sponsor_unlock_dialog.dart';
 import '../support/supporter_entitlement.dart';
@@ -35,8 +37,7 @@ class CustomThemeCard extends ConsumerWidget {
             _Header(entitlement: entitlement),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Choose separate colors for Linthra’s identity and playback '
-              'accent. This changes appearance only — never music features.',
+              context.l10n.customThemeIntro,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: Theme.of(context)
                         .colorScheme
@@ -52,9 +53,9 @@ class CustomThemeCard extends ConsumerWidget {
               SwitchListTile(
                 key: const Key('custom-theme-enabled'),
                 contentPadding: EdgeInsets.zero,
-                title: const Text('Use custom palette'),
-                subtitle: const Text(
-                  'Override the colors selected by the app icon theme.',
+                title: Text(context.l10n.customThemeUse),
+                subtitle: Text(
+                  context.l10n.customThemeUseHint,
                 ),
                 value: settings.enabled,
                 onChanged: (bool enabled) {
@@ -63,7 +64,7 @@ class CustomThemeCard extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
               _ColorSelector(
-                label: 'Identity color',
+                label: context.l10n.customThemeIdentity,
                 roleKey: 'primary',
                 selectedValue: settings.primaryColorValue,
                 onSelected: (int value) {
@@ -72,7 +73,7 @@ class CustomThemeCard extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.md),
               _ColorSelector(
-                label: 'Playback accent',
+                label: context.l10n.customThemeAccent,
                 roleKey: 'accent',
                 selectedValue: settings.accentColorValue,
                 onSelected: (int value) {
@@ -90,7 +91,7 @@ class CustomThemeCard extends ConsumerWidget {
                           controller.reset();
                         },
                   icon: const Icon(Icons.restart_alt),
-                  label: const Text('Reset colors'),
+                  label: Text(context.l10n.customThemeReset),
                 ),
               ),
             ],
@@ -110,9 +111,9 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     final String badge = switch (entitlement) {
-      SupporterEntitlement.included => 'Included',
-      SupporterEntitlement.unlocked => 'GitHub Sponsor',
-      SupporterEntitlement.locked => 'Monthly sponsor',
+      SupporterEntitlement.included => context.l10n.customThemeBadgeIncluded,
+      SupporterEntitlement.unlocked => context.l10n.customThemeBadgeSponsor,
+      SupporterEntitlement.locked => context.l10n.customThemeBadgeMonthly,
     };
 
     return Row(
@@ -121,7 +122,7 @@ class _Header extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            'Custom color palette',
+            context.l10n.customThemeTitle,
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w600,
             ),
@@ -169,10 +170,8 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
       children: <Widget>[
         const _PalettePreview(),
         const SizedBox(height: AppSpacing.md),
-        const _LockExplanation(
-          text: 'Custom colors unlock for active monthly GitHub Sponsors. '
-              'Every built-in icon theme and every core music feature remain '
-              'free.',
+        _LockExplanation(
+          text: context.l10n.customThemeLocked,
         ),
         if (message != null) ...<Widget>[
           const SizedBox(height: AppSpacing.sm),
@@ -189,7 +188,7 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
             key: const Key('custom-theme-github-sponsors'),
             onPressed: () => context.push(AppRoutes.settingsSupport),
             icon: const Icon(Icons.favorite_outline),
-            label: const Text('Sponsor monthly on GitHub'),
+            label: Text(context.l10n.customThemeSponsor),
           ),
         ),
         const SizedBox(height: AppSpacing.sm),
@@ -206,7 +205,9 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
                 : const Icon(Icons.login),
-            label: Text(checking ? 'Checking GitHub…' : 'Connect GitHub'),
+            label: Text(checking
+                ? context.l10n.customThemeChecking
+                : context.l10n.supportConnectGitHub),
           ),
         ),
         if (status?.access == GitHubSponsorAccess.inactive ||
@@ -231,7 +232,7 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
                             .read(githubSponsorControllerProvider.notifier)
                             .disconnect(),
                     icon: const Icon(Icons.logout),
-                    label: const Text('Disconnect GitHub'),
+                    label: Text(context.l10n.supportDisconnectGitHub),
                   ),
                 TextButton.icon(
                   key: const Key('custom-theme-refresh-sponsorship'),
@@ -241,7 +242,7 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
                           .read(githubSponsorControllerProvider.notifier)
                           .refresh(),
                   icon: const Icon(Icons.refresh),
-                  label: const Text('Check again'),
+                  label: Text(context.l10n.settingsCheckAgain),
                 ),
               ],
             ),
@@ -284,15 +285,15 @@ class _GitHubSponsorLockedContent extends ConsumerWidget {
       }
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('GitHub Sponsor verified. Custom colors unlocked.'),
+        SnackBar(
+          content: Text(context.l10n.customThemeUnlocked),
         ),
       );
     } on Object {
       if (!context.mounted) return;
       final String message =
           ref.read(githubSponsorControllerProvider).valueOrNull?.message ??
-              'Could not start GitHub authorization.';
+              context.l10n.supportAuthStartFailed;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(message)),
       );
@@ -314,16 +315,16 @@ class _VerifiedGitHubSponsorRow extends ConsumerWidget {
         Icons.verified_outlined,
         color: Theme.of(context).colorScheme.primary,
       ),
-      title: const Text('GitHub Sponsor verified'),
+      title: Text(context.l10n.customThemeVerified),
       subtitle: Text(
         status?.login == null
-            ? 'Monthly sponsorship is active.'
-            : 'Connected as @${status!.login}.',
+            ? context.l10n.customThemeActive
+            : context.l10n.customThemeConnectedAs(status!.login!),
       ),
       trailing: TextButton(
         onPressed: () =>
             ref.read(githubSponsorControllerProvider.notifier).disconnect(),
-        child: const Text('Disconnect'),
+        child: Text(context.l10n.customThemeDisconnect),
       ),
     );
   }
@@ -444,7 +445,7 @@ class _ColorSwatch extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: choice.label,
+      label: choice.name(context.l10n),
       // The tooltip carries the same words, and on Android a tooltip becomes
       // `tooltipText` beside the content description — the swatch announced
       // its colour name twice. The tooltip stays for the mouse; the screen
@@ -452,7 +453,7 @@ class _ColorSwatch extends StatelessWidget {
       excludeSemantics: true,
       onTap: onTap,
       child: Tooltip(
-        message: choice.label,
+        message: choice.name(context.l10n),
         child: InkResponse(
           onTap: onTap,
           radius: 24,
@@ -503,6 +504,20 @@ class _ColorChoice {
   final int value;
 
   Color get color => Color(value);
+
+  String name(AppLocalizations l10n) => switch (id) {
+        'violet' => l10n.colorViolet,
+        'orange' => l10n.colorOrange,
+        'cyan' => l10n.colorCyan,
+        'blue' => l10n.colorBlue,
+        'teal' => l10n.colorTeal,
+        'green' => l10n.colorGreen,
+        'gold' => l10n.colorGold,
+        'pink' => l10n.colorPink,
+        'red' => l10n.colorRed,
+        'white' => l10n.colorWhite,
+        _ => label,
+      };
 }
 
 const List<_ColorChoice> _choices = <_ColorChoice>[

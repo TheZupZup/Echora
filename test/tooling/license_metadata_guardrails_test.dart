@@ -32,7 +32,10 @@ void main() {
     license = _read(root, 'LICENSE');
     fdroid = _read(root, 'metadata/io.github.thezupzup.linthra.yml');
     cargo = _read(root, 'native/linthra_core/Cargo.toml');
-    about = _read(root, 'lib/features/settings/hub/about_screen.dart');
+    // The About page's license label lives in the English strings now, so the
+    // check reads the screen together with them.
+    about = _read(root, 'lib/features/settings/hub/about_screen.dart') +
+        _read(root, 'lib/l10n/app_en.arb');
     readme = _read(root, 'README.md');
     contributing = _read(root, 'CONTRIBUTING.md');
     const String storeDir = 'fastlane/metadata/android/en-US';

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/repositories/download_preferences.dart';
 import '../../../data/repositories/download_repository_provider.dart';
+import '../../../l10n/l10n_context.dart';
 import 'metered_network_wording.dart';
 
 /// Loads and persists the user's metered-network profile.
@@ -163,7 +164,7 @@ class _MobileDataProfileDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
       ],
     );

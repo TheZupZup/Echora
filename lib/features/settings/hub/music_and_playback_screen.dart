@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/platform/host_platform.dart';
 import '../../../data/repositories/host_platform_provider.dart';
+import '../../../l10n/l10n_context.dart';
 import '../desktop/desktop_notifications_section.dart';
 import '../desktop/desktop_window_section.dart';
 import '../desktop/keyboard_shortcuts_section.dart';
@@ -41,7 +42,7 @@ class MusicAndPlaybackScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final HostPlatform host = ref.watch(hostPlatformProvider);
     return SettingsDetailScaffold(
-      title: 'Music & playback',
+      title: context.l10n.settingsMusicPlaybackTitle,
       children: <Widget>[
         const DefaultProviderSettingsSection(),
         const SizedBox(height: AppSpacing.md),
