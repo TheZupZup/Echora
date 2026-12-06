@@ -127,6 +127,437 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryPlayAll => 'Play all';
 
   @override
+  String get settingsSectionMusic => 'Music';
+
+  @override
+  String get settingsSectionAudiobooks => 'Audiobooks';
+
+  @override
+  String get settingsDiagnosticsSupportTitle => 'Diagnostics & support';
+
+  @override
+  String get settingsMusicPlaybackTitle => 'Music & playback';
+
+  @override
+  String get settingsDownloadsStorageTitle => 'Downloads & storage';
+
+  @override
+  String get settingsManageDownloads => 'Manage downloads';
+
+  @override
+  String get settingsManageDownloadsHint =>
+      'See and remove the tracks you kept for offline play.';
+
+  @override
+  String get settingsWelcomeTour => 'Welcome tour';
+
+  @override
+  String get settingsWelcomeTourHint => 'Replay the Linthra introduction';
+
+  @override
+  String get settingsShareFailed => 'Couldn\'t open the share sheet.';
+
+  @override
+  String get settingsLinkFailed => 'Couldn\'t open the link.';
+
+  @override
+  String get settingsVersion => 'Version';
+
+  @override
+  String get settingsReleaseChannel => 'Release channel';
+
+  @override
+  String get settingsJoinCommunity => 'Join the community';
+
+  @override
+  String get settingsShareLinthra => 'Share Linthra';
+
+  @override
+  String get settingsGitHub => 'GitHub';
+
+  @override
+  String get settingsLatestRelease => 'Latest release';
+
+  @override
+  String get settingsSourceCode => 'Source code';
+
+  @override
+  String get settingsReleases => 'Releases';
+
+  @override
+  String get settingsLicense => 'License (AGPL-3.0-or-later)';
+
+  @override
+  String get settingsSupportDescription =>
+      'Open-source music player for local and self-hosted libraries.';
+
+  @override
+  String get settingsSupportSectionTitle => 'Support';
+
+  @override
+  String get settingsReportBug => 'Report a bug';
+
+  @override
+  String get settingsReportBugHint => 'Email us a prefilled report';
+
+  @override
+  String get settingsCopyAppInfo => 'Copy app info';
+
+  @override
+  String get settingsCopyAppInfoHint =>
+      'Version & device details for a bug report';
+
+  @override
+  String get settingsEmailSupport => 'Email support';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privacy policy';
+
+  @override
+  String get settingsAppInfoCopied => 'App info copied to the clipboard.';
+
+  @override
+  String get settingsWhatsNew => 'What\'s new';
+
+  @override
+  String settingsVersionNumber(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsAudioOutput => 'Audio output';
+
+  @override
+  String get settingsAudioRefresh => 'Refresh outputs';
+
+  @override
+  String get settingsAudioIntro =>
+      'Choose which speakers, headset or DAC Linthra plays through. \"System default\" follows whatever your desktop is using.';
+
+  @override
+  String get settingsAudioGone =>
+      'The audio output went away and Linthra could not fall back to the system default, so playback may be silent. Try again once your device is back.';
+
+  @override
+  String get settingsTryAgain => 'Try again';
+
+  @override
+  String get settingsAudioSavedMissing =>
+      'Your saved output is not available right now, so playback is using the system default. It will be used again as soon as it is back.';
+
+  @override
+  String settingsAudioFailed(String name) {
+    return 'That output could not be used, so playback stayed on $name. Refresh the list and try again.';
+  }
+
+  @override
+  String get settingsAudioHandle =>
+      'This output is named by a handle that can change when you plug something in, so it is used for this session only.';
+
+  @override
+  String get settingsAudioNone =>
+      'No outputs were reported by the audio backend. Playback uses the system default.';
+
+  @override
+  String get settingsAudioLooking => 'Looking for audio outputs…';
+
+  @override
+  String get settingsAudioDevice => 'Output device';
+
+  @override
+  String get settingsPlayback => 'Playback';
+
+  @override
+  String get settingsNormalizeIntro =>
+      'Normalize volume evens out loudness between tracks using ReplayGain tags when a track has them. It only turns loud tracks down (never up) and never changes the files themselves.';
+
+  @override
+  String get settingsNormalize => 'Normalize volume';
+
+  @override
+  String get settingsNormalizeHint =>
+      'Play tracks at a more even loudness using their ReplayGain tags. Off by default.';
+
+  @override
+  String get settingsAutoSkip => 'Automatically skip tracks that can\'t play';
+
+  @override
+  String get settingsAutoSkipHint =>
+      'After Linthra finishes its recovery attempts, continue with the next playable track instead of stopping. It shows why and counts down first, so you can stay on the track.';
+
+  @override
+  String get settingsShowQuality => 'Show audio quality';
+
+  @override
+  String get settingsShowQualityHint =>
+      'Show the format, sample rate and bitrate of what is playing on Now Playing, as the audio engine reports them. Anything it does not report stays hidden.';
+
+  @override
+  String get settingsPrecache => 'Smart pre-cache';
+
+  @override
+  String get settingsPrecacheIntro =>
+      'Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.';
+
+  @override
+  String get settingsPrecacheOff =>
+      'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.';
+
+  @override
+  String get settingsPrecacheKeep =>
+      'To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.';
+
+  @override
+  String get settingsPrecacheToggle => 'Pre-cache upcoming tracks';
+
+  @override
+  String get settingsPrecacheToggleHint =>
+      'Follows your mobile-data setting and cache limit';
+
+  @override
+  String get settingsPrecacheCount => 'Songs to pre-cache';
+
+  @override
+  String settingsPrecacheUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count upcoming tracks',
+      one: '1 upcoming track',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsChange => 'Change';
+
+  @override
+  String get settingsCustom => 'Custom';
+
+  @override
+  String get settingsSongsField => 'Songs';
+
+  @override
+  String settingsPrecacheRange(int min, int max) {
+    return 'Between $min and $max';
+  }
+
+  @override
+  String get settingsSave => 'Save';
+
+  @override
+  String get settingsCacheTitle => 'Offline downloads & cache';
+
+  @override
+  String get settingsCacheIntro =>
+      'Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)';
+
+  @override
+  String get settingsCacheChangeLimit => 'Change limit';
+
+  @override
+  String get settingsCacheFreeUp => 'Free up storage';
+
+  @override
+  String get settingsCacheMax => 'Maximum cache size';
+
+  @override
+  String get settingsCacheSize => 'Size';
+
+  @override
+  String get settingsCacheClear => 'Clear cache';
+
+  @override
+  String get settingsCacheClearHint =>
+      'Free cached tracks and downloads, except songs set to \"Keep offline\".';
+
+  @override
+  String get settingsCacheClearAll => 'Clear offline downloads';
+
+  @override
+  String get settingsCacheClearAllHint =>
+      'Remove every downloaded and cached track.';
+
+  @override
+  String get settingsDesktopWindow => 'Desktop window';
+
+  @override
+  String get settingsDesktopWindowIntro =>
+      'Choose what closing the window does. Keeping playback running hides the window and leaves your desktop media controls working, but only while something is playing: with nothing to play, closing the window still quits.';
+
+  @override
+  String get settingsDesktopWindowBlocked =>
+      'Your desktop isn\'t letting Linthra run with its window closed, so closing the window quits instead. Allow Linthra to run in the background in your system settings, then check again.';
+
+  @override
+  String get settingsCheckAgain => 'Check again';
+
+  @override
+  String get settingsQuitNow => 'Quit Linthra now';
+
+  @override
+  String get settingsQuitNowHint =>
+      'Stops playback and closes the app, background playback included.';
+
+  @override
+  String get settingsDesktopNotifications => 'Desktop notifications';
+
+  @override
+  String get settingsDesktopNotificationsIntro =>
+      'Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.';
+
+  @override
+  String get settingsNotifyOnChange => 'Notify me when the track changes';
+
+  @override
+  String get settingsNotifyOnChangeHint =>
+      'Off by default. Your desktop already shows what is playing through Linthra’s media controls.';
+
+  @override
+  String get settingsDensity => 'Density';
+
+  @override
+  String get settingsLocalNetwork => 'Local network access';
+
+  @override
+  String get settingsLocalNetworkOff =>
+      'One of your servers is on your local network, and Android has local network access turned off for Linthra. Turn it on under Permissions > Nearby devices to reach that server again. Music on this device keeps playing either way.';
+
+  @override
+  String get settingsLocalNetworkAsk =>
+      'One of your servers is on your local network. Android needs your OK before Linthra can reach it. Linthra only uses this to talk to the servers you set up. Music on this device keeps playing either way.';
+
+  @override
+  String get settingsOpenAndroidSettings => 'Open Android settings';
+
+  @override
+  String get settingsAllow => 'Allow';
+
+  @override
+  String get settingsKeyboardShortcuts => 'Keyboard shortcuts';
+
+  @override
+  String get settingsClose => 'Close';
+
+  @override
+  String get settingsMediaKeysNote =>
+      'Media keys are handled by your desktop, so they are not listed here.';
+
+  @override
+  String get settingsShortcutsChangeNote =>
+      'Shortcuts can be changed in Settings → Music & playback.';
+
+  @override
+  String get appearanceTitle => 'App icon & branding';
+
+  @override
+  String get appearanceIconUpdated =>
+      'Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.';
+
+  @override
+  String get appearanceIdea =>
+      'Have an idea for another color theme? I\'m open to suggestions.';
+
+  @override
+  String get appearanceMakeYours => 'Make Linthra yours';
+
+  @override
+  String get appearanceIntroCustom =>
+      'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only — never how Linthra plays, syncs, or stores your music.';
+
+  @override
+  String get appearanceIntro =>
+      'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone.';
+
+  @override
+  String get appearanceCardTitle => 'Appearance';
+
+  @override
+  String get appearanceFollowsSystem =>
+      'Linthra follows your device’s light/dark setting.';
+
+  @override
+  String appearanceAlwaysTheme(String mode) {
+    return 'Linthra always uses the $mode theme, whatever your device is set to.';
+  }
+
+  @override
+  String get supportTitle => 'Support Linthra';
+
+  @override
+  String get supportFree => 'Linthra is free and open source';
+
+  @override
+  String get supportOptional =>
+      'Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking — support simply helps the project keep going.';
+
+  @override
+  String get supportNoAds => 'No ads. No tracking. No locked core features.';
+
+  @override
+  String get supportSponsorUnlocks =>
+      'An active monthly GitHub sponsorship unlocks the custom color palette. Classic, Neon, Gold, and Black & White icon themes stay free, alongside playback, offline listening, server connections, and Android Auto. Every music feature works without a GitHub account.';
+
+  @override
+  String get supportWhere => 'Where your support goes';
+
+  @override
+  String get supportWhereDev => 'Development and new features';
+
+  @override
+  String get supportWhereDevices => 'Testing devices';
+
+  @override
+  String get supportWhereStores => 'App store and distribution costs';
+
+  @override
+  String get supportWhereMaintenance => 'Long-term maintenance';
+
+  @override
+  String get supportComingSoon => 'Coming soon';
+
+  @override
+  String get supportAllFree =>
+      'All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette — never change how the app plays, syncs, caches, or connects to your music.';
+
+  @override
+  String get supportSponsorAccount => 'GitHub Sponsor account';
+
+  @override
+  String get supportSponsorConnectHint =>
+      'Already a GitHub Sponsor? Connect your account to verify your sponsorship.';
+
+  @override
+  String get supportSponsorVerified => 'Monthly sponsorship verified.';
+
+  @override
+  String get supportConnectGitHub => 'Connect GitHub';
+
+  @override
+  String get supportDisconnectGitHub => 'Disconnect GitHub';
+
+  @override
+  String get supportAuthStartFailed => 'Could not start GitHub authorization.';
+
+  @override
+  String get supportDialogBody =>
+      'Open GitHub, enter this code, and approve Linthra. The app will then verify your active monthly sponsorship.';
+
+  @override
+  String get supportDialogWaiting => 'Waiting for GitHub authorization…';
+
+  @override
+  String get supportDialogOpen => 'Open GitHub and verify';
+
+  @override
+  String get supportDialogOpenFailed =>
+      'Could not open GitHub. Open github.com/login/device manually.';
+
+  @override
+  String get supportDialogNoSponsorship =>
+      'No active monthly GitHub sponsorship was found for this account.';
+
+  @override
   String get libraryShuffleAll => 'Shuffle all';
 
   @override
@@ -1304,437 +1735,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get queueEmptyMessage => 'Pick a track to start a queue.';
-
-  @override
-  String get settingsSectionMusic => 'Music';
-
-  @override
-  String get settingsSectionAudiobooks => 'Audiobooks';
-
-  @override
-  String get settingsDiagnosticsSupportTitle => 'Diagnostics & support';
-
-  @override
-  String get settingsMusicPlaybackTitle => 'Music & playback';
-
-  @override
-  String get settingsDownloadsStorageTitle => 'Downloads & storage';
-
-  @override
-  String get settingsManageDownloads => 'Manage downloads';
-
-  @override
-  String get settingsManageDownloadsHint =>
-      'See and remove the tracks you kept for offline play.';
-
-  @override
-  String get settingsWelcomeTour => 'Welcome tour';
-
-  @override
-  String get settingsWelcomeTourHint => 'Replay the Linthra introduction';
-
-  @override
-  String get settingsShareFailed => 'Couldn\'t open the share sheet.';
-
-  @override
-  String get settingsLinkFailed => 'Couldn\'t open the link.';
-
-  @override
-  String get settingsVersion => 'Version';
-
-  @override
-  String get settingsReleaseChannel => 'Release channel';
-
-  @override
-  String get settingsJoinCommunity => 'Join the community';
-
-  @override
-  String get settingsShareLinthra => 'Share Linthra';
-
-  @override
-  String get settingsGitHub => 'GitHub';
-
-  @override
-  String get settingsLatestRelease => 'Latest release';
-
-  @override
-  String get settingsSourceCode => 'Source code';
-
-  @override
-  String get settingsReleases => 'Releases';
-
-  @override
-  String get settingsLicense => 'License (AGPL-3.0-or-later)';
-
-  @override
-  String get settingsSupportDescription =>
-      'Open-source music player for local and self-hosted libraries.';
-
-  @override
-  String get settingsSupportSectionTitle => 'Support';
-
-  @override
-  String get settingsReportBug => 'Report a bug';
-
-  @override
-  String get settingsReportBugHint => 'Email us a prefilled report';
-
-  @override
-  String get settingsCopyAppInfo => 'Copy app info';
-
-  @override
-  String get settingsCopyAppInfoHint =>
-      'Version & device details for a bug report';
-
-  @override
-  String get settingsEmailSupport => 'Email support';
-
-  @override
-  String get settingsPrivacyPolicy => 'Privacy policy';
-
-  @override
-  String get settingsAppInfoCopied => 'App info copied to the clipboard.';
-
-  @override
-  String get settingsWhatsNew => 'What\'s new';
-
-  @override
-  String settingsVersionNumber(String version) {
-    return 'Version $version';
-  }
-
-  @override
-  String get settingsAudioOutput => 'Audio output';
-
-  @override
-  String get settingsAudioRefresh => 'Refresh outputs';
-
-  @override
-  String get settingsAudioIntro =>
-      'Choose which speakers, headset or DAC Linthra plays through. \"System default\" follows whatever your desktop is using.';
-
-  @override
-  String get settingsAudioGone =>
-      'The audio output went away and Linthra could not fall back to the system default, so playback may be silent. Try again once your device is back.';
-
-  @override
-  String get settingsTryAgain => 'Try again';
-
-  @override
-  String get settingsAudioSavedMissing =>
-      'Your saved output is not available right now, so playback is using the system default. It will be used again as soon as it is back.';
-
-  @override
-  String settingsAudioFailed(String name) {
-    return 'That output could not be used, so playback stayed on $name. Refresh the list and try again.';
-  }
-
-  @override
-  String get settingsAudioHandle =>
-      'This output is named by a handle that can change when you plug something in, so it is used for this session only.';
-
-  @override
-  String get settingsAudioNone =>
-      'No outputs were reported by the audio backend. Playback uses the system default.';
-
-  @override
-  String get settingsAudioLooking => 'Looking for audio outputs…';
-
-  @override
-  String get settingsAudioDevice => 'Output device';
-
-  @override
-  String get settingsPlayback => 'Playback';
-
-  @override
-  String get settingsNormalizeIntro =>
-      'Normalize volume evens out loudness between tracks using ReplayGain tags when a track has them. It only turns loud tracks down (never up) and never changes the files themselves.';
-
-  @override
-  String get settingsNormalize => 'Normalize volume';
-
-  @override
-  String get settingsNormalizeHint =>
-      'Play tracks at a more even loudness using their ReplayGain tags. Off by default.';
-
-  @override
-  String get settingsAutoSkip => 'Automatically skip tracks that can\'t play';
-
-  @override
-  String get settingsAutoSkipHint =>
-      'After Linthra finishes its recovery attempts, continue with the next playable track instead of stopping. It shows why and counts down first, so you can stay on the track.';
-
-  @override
-  String get settingsShowQuality => 'Show audio quality';
-
-  @override
-  String get settingsShowQualityHint =>
-      'Show the format, sample rate and bitrate of what is playing on Now Playing, as the audio engine reports them. Anything it does not report stays hidden.';
-
-  @override
-  String get settingsPrecache => 'Smart pre-cache';
-
-  @override
-  String get settingsPrecacheIntro =>
-      'Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.';
-
-  @override
-  String get settingsPrecacheOff =>
-      'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.';
-
-  @override
-  String get settingsPrecacheKeep =>
-      'To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.';
-
-  @override
-  String get settingsPrecacheToggle => 'Pre-cache upcoming tracks';
-
-  @override
-  String get settingsPrecacheToggleHint =>
-      'Follows your mobile-data setting and cache limit';
-
-  @override
-  String get settingsPrecacheCount => 'Songs to pre-cache';
-
-  @override
-  String settingsPrecacheUpcoming(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count upcoming tracks',
-      one: '1 upcoming track',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get settingsChange => 'Change';
-
-  @override
-  String get settingsCustom => 'Custom';
-
-  @override
-  String get settingsSongsField => 'Songs';
-
-  @override
-  String settingsPrecacheRange(int min, int max) {
-    return 'Between $min and $max';
-  }
-
-  @override
-  String get settingsSave => 'Save';
-
-  @override
-  String get settingsCacheTitle => 'Offline downloads & cache';
-
-  @override
-  String get settingsCacheIntro =>
-      'Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)';
-
-  @override
-  String get settingsCacheChangeLimit => 'Change limit';
-
-  @override
-  String get settingsCacheFreeUp => 'Free up storage';
-
-  @override
-  String get settingsCacheMax => 'Maximum cache size';
-
-  @override
-  String get settingsCacheSize => 'Size';
-
-  @override
-  String get settingsCacheClear => 'Clear cache';
-
-  @override
-  String get settingsCacheClearHint =>
-      'Free cached tracks and downloads, except songs set to \"Keep offline\".';
-
-  @override
-  String get settingsCacheClearAll => 'Clear offline downloads';
-
-  @override
-  String get settingsCacheClearAllHint =>
-      'Remove every downloaded and cached track.';
-
-  @override
-  String get settingsDesktopWindow => 'Desktop window';
-
-  @override
-  String get settingsDesktopWindowIntro =>
-      'Choose what closing the window does. Keeping playback running hides the window and leaves your desktop media controls working, but only while something is playing: with nothing to play, closing the window still quits.';
-
-  @override
-  String get settingsDesktopWindowBlocked =>
-      'Your desktop isn\'t letting Linthra run with its window closed, so closing the window quits instead. Allow Linthra to run in the background in your system settings, then check again.';
-
-  @override
-  String get settingsCheckAgain => 'Check again';
-
-  @override
-  String get settingsQuitNow => 'Quit Linthra now';
-
-  @override
-  String get settingsQuitNowHint =>
-      'Stops playback and closes the app, background playback included.';
-
-  @override
-  String get settingsDesktopNotifications => 'Desktop notifications';
-
-  @override
-  String get settingsDesktopNotificationsIntro =>
-      'Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.';
-
-  @override
-  String get settingsNotifyOnChange => 'Notify me when the track changes';
-
-  @override
-  String get settingsNotifyOnChangeHint =>
-      'Off by default. Your desktop already shows what is playing through Linthra’s media controls.';
-
-  @override
-  String get settingsDensity => 'Density';
-
-  @override
-  String get settingsLocalNetwork => 'Local network access';
-
-  @override
-  String get settingsLocalNetworkOff =>
-      'One of your servers is on your local network, and Android has local network access turned off for Linthra. Turn it on under Permissions > Nearby devices to reach that server again. Music on this device keeps playing either way.';
-
-  @override
-  String get settingsLocalNetworkAsk =>
-      'One of your servers is on your local network. Android needs your OK before Linthra can reach it. Linthra only uses this to talk to the servers you set up. Music on this device keeps playing either way.';
-
-  @override
-  String get settingsOpenAndroidSettings => 'Open Android settings';
-
-  @override
-  String get settingsAllow => 'Allow';
-
-  @override
-  String get settingsKeyboardShortcuts => 'Keyboard shortcuts';
-
-  @override
-  String get settingsClose => 'Close';
-
-  @override
-  String get settingsMediaKeysNote =>
-      'Media keys are handled by your desktop, so they are not listed here.';
-
-  @override
-  String get settingsShortcutsChangeNote =>
-      'Shortcuts can be changed in Settings → Music & playback.';
-
-  @override
-  String get appearanceTitle => 'App icon & branding';
-
-  @override
-  String get appearanceIconUpdated =>
-      'Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.';
-
-  @override
-  String get appearanceIdea =>
-      'Have an idea for another color theme? I\'m open to suggestions.';
-
-  @override
-  String get appearanceMakeYours => 'Make Linthra yours';
-
-  @override
-  String get appearanceIntroCustom =>
-      'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only — never how Linthra plays, syncs, or stores your music.';
-
-  @override
-  String get appearanceIntro =>
-      'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone.';
-
-  @override
-  String get appearanceCardTitle => 'Appearance';
-
-  @override
-  String get appearanceFollowsSystem =>
-      'Linthra follows your device’s light/dark setting.';
-
-  @override
-  String appearanceAlwaysTheme(String mode) {
-    return 'Linthra always uses the $mode theme, whatever your device is set to.';
-  }
-
-  @override
-  String get supportTitle => 'Support Linthra';
-
-  @override
-  String get supportFree => 'Linthra is free and open source';
-
-  @override
-  String get supportOptional =>
-      'Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking — support simply helps the project keep going.';
-
-  @override
-  String get supportNoAds => 'No ads. No tracking. No locked core features.';
-
-  @override
-  String get supportSponsorUnlocks =>
-      'An active monthly GitHub sponsorship unlocks the custom color palette. Classic, Neon, Gold, and Black & White icon themes stay free, alongside playback, offline listening, server connections, and Android Auto. Every music feature works without a GitHub account.';
-
-  @override
-  String get supportWhere => 'Where your support goes';
-
-  @override
-  String get supportWhereDev => 'Development and new features';
-
-  @override
-  String get supportWhereDevices => 'Testing devices';
-
-  @override
-  String get supportWhereStores => 'App store and distribution costs';
-
-  @override
-  String get supportWhereMaintenance => 'Long-term maintenance';
-
-  @override
-  String get supportComingSoon => 'Coming soon';
-
-  @override
-  String get supportAllFree =>
-      'All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette — never change how the app plays, syncs, caches, or connects to your music.';
-
-  @override
-  String get supportSponsorAccount => 'GitHub Sponsor account';
-
-  @override
-  String get supportSponsorConnectHint =>
-      'Already a GitHub Sponsor? Connect your account to verify your sponsorship.';
-
-  @override
-  String get supportSponsorVerified => 'Monthly sponsorship verified.';
-
-  @override
-  String get supportConnectGitHub => 'Connect GitHub';
-
-  @override
-  String get supportDisconnectGitHub => 'Disconnect GitHub';
-
-  @override
-  String get supportAuthStartFailed => 'Could not start GitHub authorization.';
-
-  @override
-  String get supportDialogBody =>
-      'Open GitHub, enter this code, and approve Linthra. The app will then verify your active monthly sponsorship.';
-
-  @override
-  String get supportDialogWaiting => 'Waiting for GitHub authorization…';
-
-  @override
-  String get supportDialogOpen => 'Open GitHub and verify';
-
-  @override
-  String get supportDialogOpenFailed =>
-      'Could not open GitHub. Open github.com/login/device manually.';
-
-  @override
-  String get supportDialogNoSponsorship =>
-      'No active monthly GitHub sponsorship was found for this account.';
 
   @override
   String unsavedPlaylistSongs(String playlist) {

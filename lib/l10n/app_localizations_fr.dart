@@ -131,6 +131,443 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryPlayAll => 'Tout lire';
 
   @override
+  String get settingsSectionMusic => 'Musique';
+
+  @override
+  String get settingsSectionAudiobooks => 'Livres audio';
+
+  @override
+  String get settingsDiagnosticsSupportTitle => 'Diagnostic et assistance';
+
+  @override
+  String get settingsMusicPlaybackTitle => 'Musique et lecture';
+
+  @override
+  String get settingsDownloadsStorageTitle => 'Téléchargements et stockage';
+
+  @override
+  String get settingsManageDownloads => 'Gérer les téléchargements';
+
+  @override
+  String get settingsManageDownloadsHint =>
+      'Voir et supprimer les titres conservés pour l’écoute hors ligne.';
+
+  @override
+  String get settingsWelcomeTour => 'Visite de bienvenue';
+
+  @override
+  String get settingsWelcomeTourHint => 'Revoir la présentation de Linthra';
+
+  @override
+  String get settingsShareFailed => 'Impossible d’ouvrir le menu de partage.';
+
+  @override
+  String get settingsLinkFailed => 'Impossible d’ouvrir le lien.';
+
+  @override
+  String get settingsVersion => 'Version';
+
+  @override
+  String get settingsReleaseChannel => 'Canal de version';
+
+  @override
+  String get settingsJoinCommunity => 'Rejoindre la communauté';
+
+  @override
+  String get settingsShareLinthra => 'Partager Linthra';
+
+  @override
+  String get settingsGitHub => 'GitHub';
+
+  @override
+  String get settingsLatestRelease => 'Dernière version';
+
+  @override
+  String get settingsSourceCode => 'Code source';
+
+  @override
+  String get settingsReleases => 'Versions publiées';
+
+  @override
+  String get settingsLicense => 'Licence (AGPL-3.0-or-later)';
+
+  @override
+  String get settingsSupportDescription =>
+      'Lecteur de musique open source pour les bibliothèques locales et auto-hébergées.';
+
+  @override
+  String get settingsSupportSectionTitle => 'Assistance';
+
+  @override
+  String get settingsReportBug => 'Signaler un bug';
+
+  @override
+  String get settingsReportBugHint =>
+      'Envoyez-nous un rapport prérempli par e-mail';
+
+  @override
+  String get settingsCopyAppInfo => 'Copier les infos de l’app';
+
+  @override
+  String get settingsCopyAppInfoHint =>
+      'Version et détails de l’appareil pour un rapport de bug';
+
+  @override
+  String get settingsEmailSupport => 'Écrire à l’assistance';
+
+  @override
+  String get settingsPrivacyPolicy => 'Politique de confidentialité';
+
+  @override
+  String get settingsAppInfoCopied =>
+      'Infos de l’app copiées dans le presse-papiers.';
+
+  @override
+  String get settingsWhatsNew => 'Nouveautés';
+
+  @override
+  String settingsVersionNumber(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get settingsAudioOutput => 'Sortie audio';
+
+  @override
+  String get settingsAudioRefresh => 'Actualiser les sorties';
+
+  @override
+  String get settingsAudioIntro =>
+      'Choisissez les haut-parleurs, le casque ou le DAC utilisés par Linthra. « Par défaut du système » suit ce que votre bureau utilise.';
+
+  @override
+  String get settingsAudioGone =>
+      'La sortie audio a disparu et Linthra n’a pas pu revenir à la sortie par défaut du système, la lecture peut donc être silencieuse. Réessayez quand votre appareil sera de retour.';
+
+  @override
+  String get settingsTryAgain => 'Réessayer';
+
+  @override
+  String get settingsAudioSavedMissing =>
+      'Votre sortie enregistrée n’est pas disponible pour le moment, la lecture utilise donc la sortie par défaut du système. Elle sera réutilisée dès son retour.';
+
+  @override
+  String settingsAudioFailed(String name) {
+    return 'Cette sortie n’a pas pu être utilisée, la lecture reste donc sur $name. Actualisez la liste et réessayez.';
+  }
+
+  @override
+  String get settingsAudioHandle =>
+      'Cette sortie est désignée par un identifiant qui peut changer quand vous branchez quelque chose, elle n’est donc utilisée que pour cette session.';
+
+  @override
+  String get settingsAudioNone =>
+      'Aucune sortie n’a été signalée par le moteur audio. La lecture utilise la sortie par défaut du système.';
+
+  @override
+  String get settingsAudioLooking => 'Recherche des sorties audio…';
+
+  @override
+  String get settingsAudioDevice => 'Périphérique de sortie';
+
+  @override
+  String get settingsPlayback => 'Lecture';
+
+  @override
+  String get settingsNormalizeIntro =>
+      'La normalisation du volume uniformise le niveau sonore entre les titres grâce aux balises ReplayGain, quand un titre en a. Elle baisse seulement les titres trop forts (jamais l’inverse) et ne modifie jamais les fichiers.';
+
+  @override
+  String get settingsNormalize => 'Normaliser le volume';
+
+  @override
+  String get settingsNormalizeHint =>
+      'Lit les titres à un volume plus homogène grâce à leurs balises ReplayGain. Désactivé par défaut.';
+
+  @override
+  String get settingsAutoSkip => 'Passer automatiquement les titres illisibles';
+
+  @override
+  String get settingsAutoSkipHint =>
+      'Une fois ses tentatives de récupération terminées, Linthra passe au titre lisible suivant au lieu de s’arrêter. Il explique pourquoi et décompte d’abord, pour que vous puissiez rester sur le titre.';
+
+  @override
+  String get settingsShowQuality => 'Afficher la qualité audio';
+
+  @override
+  String get settingsShowQualityHint =>
+      'Affiche dans Lecture en cours le format, la fréquence d’échantillonnage et le débit de ce qui est lu, tels que le moteur audio les signale. Ce qu’il ne signale pas reste masqué.';
+
+  @override
+  String get settingsPrecache => 'Pré-cache intelligent';
+
+  @override
+  String get settingsPrecacheIntro =>
+      'Linthra met discrètement en cache les prochains titres de votre file pour qu’ils démarrent instantanément, même hors ligne. Les titres pré-cachés sont automatiques et peuvent être supprimés automatiquement pour rester sous votre limite de cache.';
+
+  @override
+  String get settingsPrecacheOff =>
+      'C’est le cache automatique de titres de Linthra. Désactivez-le pour que Linthra ne récupère plus de données de titres de lui-même : le streaming fonctionne toujours, et tout titre que vous téléchargez explicitement reste disponible hors ligne.';
+
+  @override
+  String get settingsPrecacheKeep =>
+      'Pour garder un titre définitivement, utilisez « Garder hors ligne » sur un téléchargement : les titres épinglés sont protégés et jamais supprimés automatiquement.';
+
+  @override
+  String get settingsPrecacheToggle => 'Pré-cacher les prochains titres';
+
+  @override
+  String get settingsPrecacheToggleHint =>
+      'Suit votre réglage de données mobiles et votre limite de cache';
+
+  @override
+  String get settingsPrecacheCount => 'Titres à pré-cacher';
+
+  @override
+  String settingsPrecacheUpcoming(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prochains titres',
+      one: '1 prochain titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsChange => 'Modifier';
+
+  @override
+  String get settingsCustom => 'Personnalisé';
+
+  @override
+  String get settingsSongsField => 'Titres';
+
+  @override
+  String settingsPrecacheRange(int min, int max) {
+    return 'Entre $min et $max';
+  }
+
+  @override
+  String get settingsSave => 'Enregistrer';
+
+  @override
+  String get settingsCacheTitle => 'Téléchargements hors ligne et cache';
+
+  @override
+  String get settingsCacheIntro =>
+      'Les téléchargements hors ligne sont les titres que vous téléchargez pour les écouter sans connexion. Le cache est un espace que Linthra gère automatiquement pour accélérer la lecture et la rendre disponible hors ligne. Les deux partagent cet espace et restent sous votre limite ; quand il se remplit, le cache puis les titres écoutés le moins récemment partent en premier. Vos téléchargements hors ligne et le titre en cours sont conservés. (La musique locale reste sur l’appareil et n’est pas stockée ici.)';
+
+  @override
+  String get settingsCacheChangeLimit => 'Modifier la limite';
+
+  @override
+  String get settingsCacheFreeUp => 'Libérer de l’espace';
+
+  @override
+  String get settingsCacheMax => 'Taille maximale du cache';
+
+  @override
+  String get settingsCacheSize => 'Taille';
+
+  @override
+  String get settingsCacheClear => 'Vider le cache';
+
+  @override
+  String get settingsCacheClearHint =>
+      'Libère les titres en cache et les téléchargements, sauf les titres réglés sur « Garder hors ligne ».';
+
+  @override
+  String get settingsCacheClearAll =>
+      'Supprimer les téléchargements hors ligne';
+
+  @override
+  String get settingsCacheClearAllHint =>
+      'Supprime tous les titres téléchargés et en cache.';
+
+  @override
+  String get settingsDesktopWindow => 'Fenêtre du bureau';
+
+  @override
+  String get settingsDesktopWindowIntro =>
+      'Choisissez ce que fait la fermeture de la fenêtre. Garder la lecture en cours masque la fenêtre et laisse fonctionner les commandes multimédias de votre bureau, mais seulement pendant qu’un titre est lu : sans rien à lire, fermer la fenêtre quitte quand même l’app.';
+
+  @override
+  String get settingsDesktopWindowBlocked =>
+      'Votre bureau ne laisse pas Linthra tourner fenêtre fermée, donc fermer la fenêtre quitte l’app. Autorisez Linthra à s’exécuter en arrière-plan dans les paramètres système, puis vérifiez à nouveau.';
+
+  @override
+  String get settingsCheckAgain => 'Vérifier à nouveau';
+
+  @override
+  String get settingsQuitNow => 'Quitter Linthra maintenant';
+
+  @override
+  String get settingsQuitNowHint =>
+      'Arrête la lecture et ferme l’app, y compris la lecture en arrière-plan.';
+
+  @override
+  String get settingsDesktopNotifications => 'Notifications du bureau';
+
+  @override
+  String get settingsDesktopNotificationsIntro =>
+      'Affiche une courte notification quand le titre change, avec son titre, son artiste et sa pochette. Rien n’est affiché pour une pause, une reprise ou un déplacement dans le titre, et passer rapidement des titres n’annonce que celui sur lequel vous arrivez.';
+
+  @override
+  String get settingsNotifyOnChange => 'Me notifier quand le titre change';
+
+  @override
+  String get settingsNotifyOnChangeHint =>
+      'Désactivé par défaut. Votre bureau affiche déjà ce qui est lu grâce aux commandes multimédias de Linthra.';
+
+  @override
+  String get settingsDensity => 'Densité';
+
+  @override
+  String get settingsLocalNetwork => 'Accès au réseau local';
+
+  @override
+  String get settingsLocalNetworkOff =>
+      'L’un de vos serveurs est sur votre réseau local, et Android a désactivé l’accès au réseau local pour Linthra. Activez-le dans Autorisations > Appareils à proximité pour joindre à nouveau ce serveur. La musique de cet appareil continue de jouer dans tous les cas.';
+
+  @override
+  String get settingsLocalNetworkAsk =>
+      'L’un de vos serveurs est sur votre réseau local. Android doit d’abord obtenir votre accord pour que Linthra puisse le joindre. Linthra ne s’en sert que pour parler aux serveurs que vous avez configurés. La musique de cet appareil continue de jouer dans tous les cas.';
+
+  @override
+  String get settingsOpenAndroidSettings => 'Ouvrir les paramètres Android';
+
+  @override
+  String get settingsAllow => 'Autoriser';
+
+  @override
+  String get settingsKeyboardShortcuts => 'Raccourcis clavier';
+
+  @override
+  String get settingsClose => 'Fermer';
+
+  @override
+  String get settingsMediaKeysNote =>
+      'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
+
+  @override
+  String get settingsShortcutsChangeNote =>
+      'Les raccourcis peuvent être modifiés dans Réglages → Musique et lecture.';
+
+  @override
+  String get appearanceTitle => 'Icône et identité';
+
+  @override
+  String get appearanceIconUpdated =>
+      'Icône du lanceur mise à jour. Certains lanceurs mettent quelques secondes, ou une actualisation, à afficher la nouvelle icône.';
+
+  @override
+  String get appearanceIdea =>
+      'Une idée d’un autre thème de couleurs ? Je suis ouvert aux suggestions.';
+
+  @override
+  String get appearanceMakeYours => 'Faites de Linthra le vôtre';
+
+  @override
+  String get appearanceIntroCustom =>
+      'Choisissez l’apparence du logo Linthra dans l’app et, sur Android, sur votre écran d’accueil. Classique, Néon, Or et Noir et blanc sont gratuits pour tout le monde. La palette personnalisée ci-dessous, facultative, ne change que les couleurs, jamais la façon dont Linthra lit, synchronise ou stocke votre musique.';
+
+  @override
+  String get appearanceIntro =>
+      'Choisissez l’apparence du logo Linthra dans l’app et, sur Android, sur votre écran d’accueil. Classique, Néon, Or et Noir et blanc sont gratuits pour tout le monde.';
+
+  @override
+  String get appearanceCardTitle => 'Apparence';
+
+  @override
+  String get appearanceFollowsSystem =>
+      'Linthra suit le réglage clair/sombre de votre appareil.';
+
+  @override
+  String appearanceAlwaysTheme(String mode) {
+    return 'Linthra utilise toujours le thème $mode, quel que soit le réglage de votre appareil.';
+  }
+
+  @override
+  String get supportTitle => 'Soutenir Linthra';
+
+  @override
+  String get supportFree => 'Linthra est gratuit et open source';
+
+  @override
+  String get supportOptional =>
+      'Soutenir Linthra est entièrement facultatif et jamais obligatoire. Toutes les fonctions musicales de base sont gratuites, sans publicité et sans pistage : le soutien aide simplement le projet à continuer.';
+
+  @override
+  String get supportNoAds =>
+      'Pas de publicité. Pas de pistage. Aucune fonction de base verrouillée.';
+
+  @override
+  String get supportSponsorUnlocks =>
+      'Un parrainage mensuel actif sur GitHub débloque la palette de couleurs personnalisée. Les thèmes d’icône Classique, Néon, Or et Noir et blanc restent gratuits, tout comme la lecture, l’écoute hors ligne, les connexions aux serveurs et Android Auto. Toutes les fonctions musicales marchent sans compte GitHub.';
+
+  @override
+  String get supportWhere => 'À quoi sert votre soutien';
+
+  @override
+  String get supportWhereDev => 'Développement et nouvelles fonctions';
+
+  @override
+  String get supportWhereDevices => 'Appareils de test';
+
+  @override
+  String get supportWhereStores =>
+      'Frais de boutiques d’applications et de distribution';
+
+  @override
+  String get supportWhereMaintenance => 'Maintenance à long terme';
+
+  @override
+  String get supportComingSoon => 'Bientôt disponible';
+
+  @override
+  String get supportAllFree =>
+      'Toutes les fonctions de base et les thèmes d’icône intégrés restent gratuits et débloqués. Le parrainage GitHub peut débloquer la palette personnalisée, mais ne change jamais la façon dont l’app lit, synchronise, met en cache ou se connecte à votre musique.';
+
+  @override
+  String get supportSponsorAccount => 'Compte GitHub Sponsor';
+
+  @override
+  String get supportSponsorConnectHint =>
+      'Déjà parrain sur GitHub ? Connectez votre compte pour vérifier votre parrainage.';
+
+  @override
+  String get supportSponsorVerified => 'Parrainage mensuel vérifié.';
+
+  @override
+  String get supportConnectGitHub => 'Connecter GitHub';
+
+  @override
+  String get supportDisconnectGitHub => 'Déconnecter GitHub';
+
+  @override
+  String get supportAuthStartFailed =>
+      'Impossible de démarrer l’autorisation GitHub.';
+
+  @override
+  String get supportDialogBody =>
+      'Ouvrez GitHub, saisissez ce code et approuvez Linthra. L’app vérifiera ensuite votre parrainage mensuel actif.';
+
+  @override
+  String get supportDialogWaiting => 'En attente de l’autorisation GitHub…';
+
+  @override
+  String get supportDialogOpen => 'Ouvrir GitHub et vérifier';
+
+  @override
+  String get supportDialogOpenFailed =>
+      'Impossible d’ouvrir GitHub. Ouvrez github.com/login/device manuellement.';
+
+  @override
+  String get supportDialogNoSponsorship =>
+      'Aucun parrainage mensuel actif sur GitHub n’a été trouvé pour ce compte.';
+
+  @override
   String get libraryShuffleAll => 'Tout lire en aléatoire';
 
   @override
@@ -1327,443 +1764,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get queueEmptyMessage =>
       'Choisissez un titre pour lancer une file d’attente.';
-
-  @override
-  String get settingsSectionMusic => 'Musique';
-
-  @override
-  String get settingsSectionAudiobooks => 'Livres audio';
-
-  @override
-  String get settingsDiagnosticsSupportTitle => 'Diagnostic et assistance';
-
-  @override
-  String get settingsMusicPlaybackTitle => 'Musique et lecture';
-
-  @override
-  String get settingsDownloadsStorageTitle => 'Téléchargements et stockage';
-
-  @override
-  String get settingsManageDownloads => 'Gérer les téléchargements';
-
-  @override
-  String get settingsManageDownloadsHint =>
-      'Voir et supprimer les titres conservés pour l’écoute hors ligne.';
-
-  @override
-  String get settingsWelcomeTour => 'Visite de bienvenue';
-
-  @override
-  String get settingsWelcomeTourHint => 'Revoir la présentation de Linthra';
-
-  @override
-  String get settingsShareFailed => 'Impossible d’ouvrir le menu de partage.';
-
-  @override
-  String get settingsLinkFailed => 'Impossible d’ouvrir le lien.';
-
-  @override
-  String get settingsVersion => 'Version';
-
-  @override
-  String get settingsReleaseChannel => 'Canal de version';
-
-  @override
-  String get settingsJoinCommunity => 'Rejoindre la communauté';
-
-  @override
-  String get settingsShareLinthra => 'Partager Linthra';
-
-  @override
-  String get settingsGitHub => 'GitHub';
-
-  @override
-  String get settingsLatestRelease => 'Dernière version';
-
-  @override
-  String get settingsSourceCode => 'Code source';
-
-  @override
-  String get settingsReleases => 'Versions publiées';
-
-  @override
-  String get settingsLicense => 'Licence (AGPL-3.0-or-later)';
-
-  @override
-  String get settingsSupportDescription =>
-      'Lecteur de musique open source pour les bibliothèques locales et auto-hébergées.';
-
-  @override
-  String get settingsSupportSectionTitle => 'Assistance';
-
-  @override
-  String get settingsReportBug => 'Signaler un bug';
-
-  @override
-  String get settingsReportBugHint =>
-      'Envoyez-nous un rapport prérempli par e-mail';
-
-  @override
-  String get settingsCopyAppInfo => 'Copier les infos de l’app';
-
-  @override
-  String get settingsCopyAppInfoHint =>
-      'Version et détails de l’appareil pour un rapport de bug';
-
-  @override
-  String get settingsEmailSupport => 'Écrire à l’assistance';
-
-  @override
-  String get settingsPrivacyPolicy => 'Politique de confidentialité';
-
-  @override
-  String get settingsAppInfoCopied =>
-      'Infos de l’app copiées dans le presse-papiers.';
-
-  @override
-  String get settingsWhatsNew => 'Nouveautés';
-
-  @override
-  String settingsVersionNumber(String version) {
-    return 'Version $version';
-  }
-
-  @override
-  String get settingsAudioOutput => 'Sortie audio';
-
-  @override
-  String get settingsAudioRefresh => 'Actualiser les sorties';
-
-  @override
-  String get settingsAudioIntro =>
-      'Choisissez les haut-parleurs, le casque ou le DAC utilisés par Linthra. « Par défaut du système » suit ce que votre bureau utilise.';
-
-  @override
-  String get settingsAudioGone =>
-      'La sortie audio a disparu et Linthra n’a pas pu revenir à la sortie par défaut du système, la lecture peut donc être silencieuse. Réessayez quand votre appareil sera de retour.';
-
-  @override
-  String get settingsTryAgain => 'Réessayer';
-
-  @override
-  String get settingsAudioSavedMissing =>
-      'Votre sortie enregistrée n’est pas disponible pour le moment, la lecture utilise donc la sortie par défaut du système. Elle sera réutilisée dès son retour.';
-
-  @override
-  String settingsAudioFailed(String name) {
-    return 'Cette sortie n’a pas pu être utilisée, la lecture reste donc sur $name. Actualisez la liste et réessayez.';
-  }
-
-  @override
-  String get settingsAudioHandle =>
-      'Cette sortie est désignée par un identifiant qui peut changer quand vous branchez quelque chose, elle n’est donc utilisée que pour cette session.';
-
-  @override
-  String get settingsAudioNone =>
-      'Aucune sortie n’a été signalée par le moteur audio. La lecture utilise la sortie par défaut du système.';
-
-  @override
-  String get settingsAudioLooking => 'Recherche des sorties audio…';
-
-  @override
-  String get settingsAudioDevice => 'Périphérique de sortie';
-
-  @override
-  String get settingsPlayback => 'Lecture';
-
-  @override
-  String get settingsNormalizeIntro =>
-      'La normalisation du volume uniformise le niveau sonore entre les titres grâce aux balises ReplayGain, quand un titre en a. Elle baisse seulement les titres trop forts (jamais l’inverse) et ne modifie jamais les fichiers.';
-
-  @override
-  String get settingsNormalize => 'Normaliser le volume';
-
-  @override
-  String get settingsNormalizeHint =>
-      'Lit les titres à un volume plus homogène grâce à leurs balises ReplayGain. Désactivé par défaut.';
-
-  @override
-  String get settingsAutoSkip => 'Passer automatiquement les titres illisibles';
-
-  @override
-  String get settingsAutoSkipHint =>
-      'Une fois ses tentatives de récupération terminées, Linthra passe au titre lisible suivant au lieu de s’arrêter. Il explique pourquoi et décompte d’abord, pour que vous puissiez rester sur le titre.';
-
-  @override
-  String get settingsShowQuality => 'Afficher la qualité audio';
-
-  @override
-  String get settingsShowQualityHint =>
-      'Affiche dans Lecture en cours le format, la fréquence d’échantillonnage et le débit de ce qui est lu, tels que le moteur audio les signale. Ce qu’il ne signale pas reste masqué.';
-
-  @override
-  String get settingsPrecache => 'Pré-cache intelligent';
-
-  @override
-  String get settingsPrecacheIntro =>
-      'Linthra met discrètement en cache les prochains titres de votre file pour qu’ils démarrent instantanément, même hors ligne. Les titres pré-cachés sont automatiques et peuvent être supprimés automatiquement pour rester sous votre limite de cache.';
-
-  @override
-  String get settingsPrecacheOff =>
-      'C’est le cache automatique de titres de Linthra. Désactivez-le pour que Linthra ne récupère plus de données de titres de lui-même : le streaming fonctionne toujours, et tout titre que vous téléchargez explicitement reste disponible hors ligne.';
-
-  @override
-  String get settingsPrecacheKeep =>
-      'Pour garder un titre définitivement, utilisez « Garder hors ligne » sur un téléchargement : les titres épinglés sont protégés et jamais supprimés automatiquement.';
-
-  @override
-  String get settingsPrecacheToggle => 'Pré-cacher les prochains titres';
-
-  @override
-  String get settingsPrecacheToggleHint =>
-      'Suit votre réglage de données mobiles et votre limite de cache';
-
-  @override
-  String get settingsPrecacheCount => 'Titres à pré-cacher';
-
-  @override
-  String settingsPrecacheUpcoming(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count prochains titres',
-      one: '1 prochain titre',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get settingsChange => 'Modifier';
-
-  @override
-  String get settingsCustom => 'Personnalisé';
-
-  @override
-  String get settingsSongsField => 'Titres';
-
-  @override
-  String settingsPrecacheRange(int min, int max) {
-    return 'Entre $min et $max';
-  }
-
-  @override
-  String get settingsSave => 'Enregistrer';
-
-  @override
-  String get settingsCacheTitle => 'Téléchargements hors ligne et cache';
-
-  @override
-  String get settingsCacheIntro =>
-      'Les téléchargements hors ligne sont les titres que vous téléchargez pour les écouter sans connexion. Le cache est un espace que Linthra gère automatiquement pour accélérer la lecture et la rendre disponible hors ligne. Les deux partagent cet espace et restent sous votre limite ; quand il se remplit, le cache puis les titres écoutés le moins récemment partent en premier. Vos téléchargements hors ligne et le titre en cours sont conservés. (La musique locale reste sur l’appareil et n’est pas stockée ici.)';
-
-  @override
-  String get settingsCacheChangeLimit => 'Modifier la limite';
-
-  @override
-  String get settingsCacheFreeUp => 'Libérer de l’espace';
-
-  @override
-  String get settingsCacheMax => 'Taille maximale du cache';
-
-  @override
-  String get settingsCacheSize => 'Taille';
-
-  @override
-  String get settingsCacheClear => 'Vider le cache';
-
-  @override
-  String get settingsCacheClearHint =>
-      'Libère les titres en cache et les téléchargements, sauf les titres réglés sur « Garder hors ligne ».';
-
-  @override
-  String get settingsCacheClearAll =>
-      'Supprimer les téléchargements hors ligne';
-
-  @override
-  String get settingsCacheClearAllHint =>
-      'Supprime tous les titres téléchargés et en cache.';
-
-  @override
-  String get settingsDesktopWindow => 'Fenêtre du bureau';
-
-  @override
-  String get settingsDesktopWindowIntro =>
-      'Choisissez ce que fait la fermeture de la fenêtre. Garder la lecture en cours masque la fenêtre et laisse fonctionner les commandes multimédias de votre bureau, mais seulement pendant qu’un titre est lu : sans rien à lire, fermer la fenêtre quitte quand même l’app.';
-
-  @override
-  String get settingsDesktopWindowBlocked =>
-      'Votre bureau ne laisse pas Linthra tourner fenêtre fermée, donc fermer la fenêtre quitte l’app. Autorisez Linthra à s’exécuter en arrière-plan dans les paramètres système, puis vérifiez à nouveau.';
-
-  @override
-  String get settingsCheckAgain => 'Vérifier à nouveau';
-
-  @override
-  String get settingsQuitNow => 'Quitter Linthra maintenant';
-
-  @override
-  String get settingsQuitNowHint =>
-      'Arrête la lecture et ferme l’app, y compris la lecture en arrière-plan.';
-
-  @override
-  String get settingsDesktopNotifications => 'Notifications du bureau';
-
-  @override
-  String get settingsDesktopNotificationsIntro =>
-      'Affiche une courte notification quand le titre change, avec son titre, son artiste et sa pochette. Rien n’est affiché pour une pause, une reprise ou un déplacement dans le titre, et passer rapidement des titres n’annonce que celui sur lequel vous arrivez.';
-
-  @override
-  String get settingsNotifyOnChange => 'Me notifier quand le titre change';
-
-  @override
-  String get settingsNotifyOnChangeHint =>
-      'Désactivé par défaut. Votre bureau affiche déjà ce qui est lu grâce aux commandes multimédias de Linthra.';
-
-  @override
-  String get settingsDensity => 'Densité';
-
-  @override
-  String get settingsLocalNetwork => 'Accès au réseau local';
-
-  @override
-  String get settingsLocalNetworkOff =>
-      'L’un de vos serveurs est sur votre réseau local, et Android a désactivé l’accès au réseau local pour Linthra. Activez-le dans Autorisations > Appareils à proximité pour joindre à nouveau ce serveur. La musique de cet appareil continue de jouer dans tous les cas.';
-
-  @override
-  String get settingsLocalNetworkAsk =>
-      'L’un de vos serveurs est sur votre réseau local. Android doit d’abord obtenir votre accord pour que Linthra puisse le joindre. Linthra ne s’en sert que pour parler aux serveurs que vous avez configurés. La musique de cet appareil continue de jouer dans tous les cas.';
-
-  @override
-  String get settingsOpenAndroidSettings => 'Ouvrir les paramètres Android';
-
-  @override
-  String get settingsAllow => 'Autoriser';
-
-  @override
-  String get settingsKeyboardShortcuts => 'Raccourcis clavier';
-
-  @override
-  String get settingsClose => 'Fermer';
-
-  @override
-  String get settingsMediaKeysNote =>
-      'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
-
-  @override
-  String get settingsShortcutsChangeNote =>
-      'Les raccourcis peuvent être modifiés dans Réglages → Musique et lecture.';
-
-  @override
-  String get appearanceTitle => 'Icône et identité';
-
-  @override
-  String get appearanceIconUpdated =>
-      'Icône du lanceur mise à jour. Certains lanceurs mettent quelques secondes, ou une actualisation, à afficher la nouvelle icône.';
-
-  @override
-  String get appearanceIdea =>
-      'Une idée d’un autre thème de couleurs ? Je suis ouvert aux suggestions.';
-
-  @override
-  String get appearanceMakeYours => 'Faites de Linthra le vôtre';
-
-  @override
-  String get appearanceIntroCustom =>
-      'Choisissez l’apparence du logo Linthra dans l’app et, sur Android, sur votre écran d’accueil. Classique, Néon, Or et Noir et blanc sont gratuits pour tout le monde. La palette personnalisée ci-dessous, facultative, ne change que les couleurs, jamais la façon dont Linthra lit, synchronise ou stocke votre musique.';
-
-  @override
-  String get appearanceIntro =>
-      'Choisissez l’apparence du logo Linthra dans l’app et, sur Android, sur votre écran d’accueil. Classique, Néon, Or et Noir et blanc sont gratuits pour tout le monde.';
-
-  @override
-  String get appearanceCardTitle => 'Apparence';
-
-  @override
-  String get appearanceFollowsSystem =>
-      'Linthra suit le réglage clair/sombre de votre appareil.';
-
-  @override
-  String appearanceAlwaysTheme(String mode) {
-    return 'Linthra utilise toujours le thème $mode, quel que soit le réglage de votre appareil.';
-  }
-
-  @override
-  String get supportTitle => 'Soutenir Linthra';
-
-  @override
-  String get supportFree => 'Linthra est gratuit et open source';
-
-  @override
-  String get supportOptional =>
-      'Soutenir Linthra est entièrement facultatif et jamais obligatoire. Toutes les fonctions musicales de base sont gratuites, sans publicité et sans pistage : le soutien aide simplement le projet à continuer.';
-
-  @override
-  String get supportNoAds =>
-      'Pas de publicité. Pas de pistage. Aucune fonction de base verrouillée.';
-
-  @override
-  String get supportSponsorUnlocks =>
-      'Un parrainage mensuel actif sur GitHub débloque la palette de couleurs personnalisée. Les thèmes d’icône Classique, Néon, Or et Noir et blanc restent gratuits, tout comme la lecture, l’écoute hors ligne, les connexions aux serveurs et Android Auto. Toutes les fonctions musicales marchent sans compte GitHub.';
-
-  @override
-  String get supportWhere => 'À quoi sert votre soutien';
-
-  @override
-  String get supportWhereDev => 'Développement et nouvelles fonctions';
-
-  @override
-  String get supportWhereDevices => 'Appareils de test';
-
-  @override
-  String get supportWhereStores =>
-      'Frais de boutiques d’applications et de distribution';
-
-  @override
-  String get supportWhereMaintenance => 'Maintenance à long terme';
-
-  @override
-  String get supportComingSoon => 'Bientôt disponible';
-
-  @override
-  String get supportAllFree =>
-      'Toutes les fonctions de base et les thèmes d’icône intégrés restent gratuits et débloqués. Le parrainage GitHub peut débloquer la palette personnalisée, mais ne change jamais la façon dont l’app lit, synchronise, met en cache ou se connecte à votre musique.';
-
-  @override
-  String get supportSponsorAccount => 'Compte GitHub Sponsor';
-
-  @override
-  String get supportSponsorConnectHint =>
-      'Déjà parrain sur GitHub ? Connectez votre compte pour vérifier votre parrainage.';
-
-  @override
-  String get supportSponsorVerified => 'Parrainage mensuel vérifié.';
-
-  @override
-  String get supportConnectGitHub => 'Connecter GitHub';
-
-  @override
-  String get supportDisconnectGitHub => 'Déconnecter GitHub';
-
-  @override
-  String get supportAuthStartFailed =>
-      'Impossible de démarrer l’autorisation GitHub.';
-
-  @override
-  String get supportDialogBody =>
-      'Ouvrez GitHub, saisissez ce code et approuvez Linthra. L’app vérifiera ensuite votre parrainage mensuel actif.';
-
-  @override
-  String get supportDialogWaiting => 'En attente de l’autorisation GitHub…';
-
-  @override
-  String get supportDialogOpen => 'Ouvrir GitHub et vérifier';
-
-  @override
-  String get supportDialogOpenFailed =>
-      'Impossible d’ouvrir GitHub. Ouvrez github.com/login/device manuellement.';
-
-  @override
-  String get supportDialogNoSponsorship =>
-      'Aucun parrainage mensuel actif sur GitHub n’a été trouvé pour ce compte.';
 
   @override
   String unsavedPlaylistSongs(String playlist) {
