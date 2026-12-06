@@ -130,6 +130,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get navigationSettings;
+
+  /// App bar title of the Settings hub.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// Placeholder in the empty detail pane on wide layouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category to see its settings.'**
+  String get settingsPickCategory;
+
+  /// Settings group heading, shown upper-cased.
+  ///
+  /// In en, this message translates to:
+  /// **'Music & library'**
+  String get settingsSectionMusicLibrary;
+
+  /// Settings group heading, shown upper-cased.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage & offline'**
+  String get settingsSectionStorageOffline;
+
+  /// Settings group heading, shown upper-cased.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalization'**
+  String get settingsSectionPersonalization;
+
+  /// Settings group heading, shown upper-cased.
+  ///
+  /// In en, this message translates to:
+  /// **'About & help'**
+  String get settingsSectionAboutHelp;
+
+  /// No description provided for @settingsConnectionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connections'**
+  String get settingsConnectionsTitle;
+
+  /// Product names stay as they are.
+  ///
+  /// In en, this message translates to:
+  /// **'Jellyfin, Plex, Navidrome/Subsonic, local files, Audiobookshelf'**
+  String get settingsConnectionsSubtitle;
+
+  /// No description provided for @settingsPlaybackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Music & playback'**
+  String get settingsPlaybackTitle;
+
+  /// No description provided for @settingsPlaybackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Default source and playback behaviour'**
+  String get settingsPlaybackSubtitle;
+
+  /// No description provided for @settingsStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads & storage'**
+  String get settingsStorageTitle;
+
+  /// Phones and tablets.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline downloads, cache and mobile data'**
+  String get settingsStorageSubtitleMobile;
+
+  /// Desktop, where there is no mobile data, only connections the system marks as metered.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline downloads, cache and metered connections'**
+  String get settingsStorageSubtitleDesktop;
+
+  /// No description provided for @settingsLanguageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguageTitle;
+
+  /// No description provided for @settingsLanguageSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the app language'**
+  String get settingsLanguageSubtitle;
+
+  /// No description provided for @settingsAppearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceTitle;
+
+  /// No description provided for @settingsAppearanceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon and in-app branding'**
+  String get settingsAppearanceSubtitle;
+
+  /// No description provided for @settingsDiagnosticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics & support'**
+  String get settingsDiagnosticsTitle;
+
+  /// No description provided for @settingsDiagnosticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a bug, copy diagnostics'**
+  String get settingsDiagnosticsSubtitle;
+
+  /// No description provided for @settingsAboutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutTitle;
+
+  /// No description provided for @settingsAboutSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Version, help, and project links'**
+  String get settingsAboutSubtitle;
+
+  /// No description provided for @settingsSupportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Linthra'**
+  String get settingsSupportTitle;
+
+  /// No description provided for @settingsSupportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help keep Linthra free and open source'**
+  String get settingsSupportSubtitle;
+
+  /// No description provided for @settingsSupportCardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Help keep Linthra free and open source. Support is always optional.'**
+  String get settingsSupportCardBody;
+
+  /// Language option that follows the device language.
+  ///
+  /// In en, this message translates to:
+  /// **'System default'**
+  String get languageSystemDefault;
+
+  /// No description provided for @languageSystemDefaultDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses your device language when Linthra has it, English otherwise.'**
+  String get languageSystemDefaultDescription;
+
+  /// No description provided for @languageTranslationNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Translations are still in progress. Anything not translated yet is shown in English.'**
+  String get languageTranslationNote;
 }
 
 class _AppLocalizationsDelegate

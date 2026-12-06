@@ -19,6 +19,7 @@ import '../features/appearance/custom_theme_controller.dart';
 import '../features/appearance/desktop_density_controller.dart';
 import '../features/appearance/selected_logo_mark.dart';
 import '../features/appearance/theme_mode_controller.dart';
+import '../features/language/app_language_controller.dart';
 import '../features/library/remote_library_refresher.dart';
 import '../features/onboarding/onboarding_controller.dart';
 import '../features/player/player_providers.dart';
@@ -200,6 +201,9 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
     final customTheme = ref.watch(customThemeControllerProvider);
     final supporterEntitlement = ref.watch(supporterEntitlementProvider);
     final onboardingBootstrap = ref.watch(onboardingBootstrapProvider);
+    // `null` follows the device; the resolution callback below keeps an
+    // unsupported device language on English instead of failing the lookup.
+    final Locale? locale = ref.watch(appLanguageControllerProvider).locale;
 
     BrandPalette paletteFor(Brightness brightness) {
       final bool mayApplyCustomPalette =
@@ -235,8 +239,10 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
     if (onboardingBootstrap.isLoading) {
       return MaterialApp(
         title: AppInfo.name,
+        locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
+        localeListResolutionCallback: resolveAppLocale,
         debugShowCheckedModeBanner: false,
         theme: lightTheme,
         darkTheme: darkTheme,
@@ -254,8 +260,10 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
 
     return MaterialApp.router(
       title: AppInfo.name,
+      locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: resolveAppLocale,
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
       darkTheme: darkTheme,

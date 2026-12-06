@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/dimens.dart';
 import '../../core/app_info.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/layout/pane_layout.dart';
 import '../appearance/selected_logo_mark.dart';
@@ -23,16 +24,16 @@ class SettingsScreen extends ConsumerWidget {
 
     if (SettingsPanesScope.isSplit(context)) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Settings')),
-        body: const DetailPanePlaceholder(
+        appBar: AppBar(title: Text(context.l10n.settingsTitle)),
+        body: DetailPanePlaceholder(
           icon: Icons.settings_outlined,
-          message: 'Pick a category to see its settings.',
+          message: context.l10n.settingsPickCategory,
         ),
       );
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(context.l10n.settingsTitle)),
       body: AdaptiveContentWidth(
         maxWidth: maxFormWidth,
         child: ListView(
@@ -81,7 +82,7 @@ class _SettingsGroup extends StatelessWidget {
               bottom: AppSpacing.sm,
             ),
             child: Text(
-              section.title.toUpperCase(),
+              section.title(context.l10n).toUpperCase(),
               style: Theme.of(context).textTheme.labelMedium?.copyWith(
                     color: Theme.of(context).colorScheme.primary,
                     fontWeight: FontWeight.w600,
@@ -154,15 +155,14 @@ class _SupportCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      'Support Linthra',
+                      context.l10n.settingsSupportTitle,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     Text(
-                      'Help keep Linthra free and open source. '
-                      'Support is always optional.',
+                      context.l10n.settingsSupportCardBody,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                             color: muted,
                           ),

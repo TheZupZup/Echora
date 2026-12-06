@@ -80,6 +80,9 @@ abstract final class AppRoutes {
   /// Wi-Fi / mobile-data download policy. A child of [settings].
   static const String settingsStorage = '/settings/storage';
 
+  /// "Language" — the interface language. A child of [settings].
+  static const String settingsLanguage = '/settings/language';
+
   /// "Appearance" — pick an in-app branding variant for the Linthra mark. Purely
   /// cosmetic; a child of [settings].
   static const String settingsAppearance = '/settings/appearance';
