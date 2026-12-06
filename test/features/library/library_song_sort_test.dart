@@ -19,10 +19,13 @@ import 'package:linthra/features/library/widgets/alphabet_track_list.dart';
 import 'package:linthra/features/library/widgets/song_sort_button.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations_en.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
 import 'fake_remote_track_downloader.dart';
+
+final AppLocalizationsEn _l10n = AppLocalizationsEn();
 
 const List<Track> _tracks = <Track>[
   Track(
@@ -258,7 +261,7 @@ Future<void> _sortBy(WidgetTester tester, SongSort sort) async {
   await tester.tap(_sortButton);
   await tester.pumpAndSettle();
   // The current order's label is on the button too; the menu is drawn last.
-  await tester.tap(find.text(songSortLabel(sort)).last);
+  await tester.tap(find.text(songSortLabel(_l10n, sort)).last);
   await tester.pumpAndSettle();
 }
 
@@ -316,7 +319,7 @@ void main() {
       for (final SongSort sort in SongSort.values) {
         await _sortBy(tester, sort);
 
-        expect(_buttonLabel(tester), songSortLabel(sort));
+        expect(_buttonLabel(tester), songSortLabel(_l10n, sort));
         final List<String> shown = _rows(tester);
         expect(shown, _expected[sort], reason: '$sort');
         // The rail indexes letters; a timeline has none to jump to.
