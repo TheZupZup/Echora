@@ -459,6 +459,372 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez un titre pour lancer une file d’attente.';
 
   @override
+  String get localScanFailed => 'La dernière analyse n’a pas pu se terminer';
+
+  @override
+  String localScanAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dernière analyse : $count titres ajoutés',
+      one: 'Dernière analyse : 1 titre ajouté',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get localScanNoMusic =>
+      'Dernière analyse : aucune musique sur cet appareil';
+
+  @override
+  String get localScanNoTracks => 'Dernière analyse : aucun titre trouvé';
+
+  @override
+  String localCountFoldersRead(int read, int scanned) {
+    return '$read/$scanned dossiers lus';
+  }
+
+  @override
+  String localCountFolders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dossiers',
+      one: '1 dossier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localCountFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fichiers',
+      one: '1 fichier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localCountAudio(int count) {
+    return '$count audio';
+  }
+
+  @override
+  String localCountSkipped(int count) {
+    return '$count ignorés';
+  }
+
+  @override
+  String localCountUnreadable(int count) {
+    return '$count illisibles';
+  }
+
+  @override
+  String localCountBadNames(int count) {
+    return '$count avec des noms illisibles';
+  }
+
+  @override
+  String localHintPartial(int down, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      down,
+      locale: localeName,
+      other: '$down dossiers sur $total n’ont pas pu être lus.',
+      one: '1 dossier sur $total n’a pas pu être lu.',
+    );
+    return '$_temp0 Leur musique reste dans votre bibliothèque : reconnectez le disque ou sélectionnez à nouveau le dossier, puis relancez l’analyse.';
+  }
+
+  @override
+  String localHintBadNames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count fichiers ou dossiers ont des noms qui ne sont pas de l’UTF-8 valide, souvent à cause d’une ancienne copie Windows ou d’un partage monté sans UTF-8, donc Linthra ne peut pas les ouvrir. Les renommer fait apparaître la musique.',
+      one:
+          '1 fichier ou dossier a un nom qui n’est pas de l’UTF-8 valide, souvent à cause d’une ancienne copie Windows ou d’un partage monté sans UTF-8, donc Linthra ne peut pas l’ouvrir. Le renommer fait apparaître la musique.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get localHintPermissionOff =>
+      'L’accès à la musique de l’appareil est désactivé. Réactivez-le dans les paramètres Android ou sélectionnez plutôt un dossier.';
+
+  @override
+  String get localHintMediaStoreFailed =>
+      'Linthra n’a pas pu lire la bibliothèque musicale partagée d’Android. Relancez l’analyse de cet appareil. Votre musique déjà indexée reste telle quelle.';
+
+  @override
+  String get localHintMediaStoreEmpty =>
+      'La bibliothèque musicale d’Android ne signale aucun audio sur cet appareil. La musique ajoutée depuis la dernière analyse apparaîtra après une nouvelle analyse.';
+
+  @override
+  String localHintUnreadable(String note, String chooser) {
+    return 'Linthra n’a pas pu lire ce dossier$note. Sélectionnez-le à nouveau avec $chooser pour rétablir l’accès.';
+  }
+
+  @override
+  String get localHintSdCards => ' : fréquent avec les cartes SD';
+
+  @override
+  String localHintNoAudio(String chooser) {
+    return 'Ce dossier ne semble contenir aucun audio reconnu par Linthra. Vérifiez qu’il contient des fichiers audio pris en charge (comme MP3, M4A, FLAC ou OGG), ou sélectionnez à nouveau le dossier avec $chooser.';
+  }
+
+  @override
+  String get localChooserAndroid => 'le sélecteur de dossiers d’Android';
+
+  @override
+  String get localChooserSystem => 'le sélecteur de dossiers du système';
+
+  @override
+  String get providerLocalName => 'Musique locale';
+
+  @override
+  String get localNoSource =>
+      'Aucune source de musique locale sélectionnée pour l’instant.';
+
+  @override
+  String get providerLocalAll => 'Toute la musique de cet appareil';
+
+  @override
+  String get providerSelectFolder => 'Choisir un dossier';
+
+  @override
+  String get localBlurbAndroid =>
+      'Choisissez toute la musique de cet appareil pour un accès global via MediaStore, ou sélectionnez des dossiers pour un accès Android plus ciblé. Android 13+ utilise l’autorisation Musique et audio ; Android 12 et antérieur utilisent l’ancienne autorisation de lecture du stockage partagé. Linthra ne demande jamais l’accès à tous les fichiers.';
+
+  @override
+  String get localBlurbDesktop =>
+      'Écoutez la musique de dossiers de cet ordinateur ou de disques externes. Ajoutez-en autant que vous voulez : ils sont analysés ensemble comme une seule bibliothèque. Linthra ne lit que les dossiers que vous choisissez dans le sélecteur de fichiers du système : aucune autorisation large sur le système de fichiers n’est nécessaire, et vos fichiers ne sont jamais déplacés ni copiés.';
+
+  @override
+  String get localPrivacy => 'Confidentialité et autorisations';
+
+  @override
+  String localAccessLine(String status) {
+    return 'Accès à la musique de l’appareil : $status';
+  }
+
+  @override
+  String get localAndroidSettings => 'Paramètres Android';
+
+  @override
+  String get localRefreshStatus => 'Actualiser l’état';
+
+  @override
+  String get localPermAllowed => 'Autorisé';
+
+  @override
+  String get localPermDenied => 'Refusé';
+
+  @override
+  String get localPermNotRequested => 'Non demandé';
+
+  @override
+  String get localPermUnavailable => 'Indisponible';
+
+  @override
+  String get localPermChecking => 'Vérification…';
+
+  @override
+  String get localAccessMediaStore =>
+      'Mode bibliothèque locale : toute la musique de l’appareil via Android MediaStore. Android 13+ expose Musique et audio ; les versions plus anciennes d’Android utilisent l’ancienne autorisation de lecture du stockage partagé pour ce mode global. Révoquer cet accès arrête cette analyse.';
+
+  @override
+  String get localAccessSaf =>
+      'Dossier sélectionné : autorisation ciblée du Storage Access Framework. Cette autorisation de dossier peut ne pas apparaître comme une autorisation Android classique.';
+
+  @override
+  String get localAccessNote =>
+      'L’accès global n’est demandé que si vous choisissez Toute la musique de cet appareil. L’accès par dossier reste ciblé et séparé.';
+
+  @override
+  String get localRemoveFolder => 'Retirer ce dossier';
+
+  @override
+  String get providerRescan => 'Réanalyser';
+
+  @override
+  String get localAddFolder => 'Ajouter un dossier';
+
+  @override
+  String get localUseFolder => 'Utiliser un dossier';
+
+  @override
+  String get settingsChange => 'Modifier';
+
+  @override
+  String get localChangeFolder => 'Changer de dossier';
+
+  @override
+  String get localForget => 'Oublier la musique locale';
+
+  @override
+  String get settingsReportBug => 'Signaler un bug';
+
+  @override
+  String get bugIntro =>
+      'Linthra peut générer un rapport de diagnostic sûr pour aider à corriger les bugs. Il est créé sur votre appareil : relisez-le avant de le partager, puis copiez-le ou ouvrez un ticket GitHub prérempli.';
+
+  @override
+  String get bugCopiedReview =>
+      'Rapport de bug copié. Relisez-le avant de le partager.';
+
+  @override
+  String get bugCopiedPaste =>
+      'Rapport de bug copié : collez-le dans un e-mail, un message ou un ticket.';
+
+  @override
+  String get bugOpeningIssue =>
+      'Ouverture d’un ticket prérempli : relisez-le et envoyez-le vous-même.';
+
+  @override
+  String get bugBrowserFailed =>
+      'Impossible d’ouvrir le navigateur : le lien du ticket a été copié à la place.';
+
+  @override
+  String get bugSaveDialog => 'Enregistrer le rapport de bug';
+
+  @override
+  String diagSavedTo(String path) {
+    return 'Enregistré dans $path.';
+  }
+
+  @override
+  String get bugSaveFailed =>
+      'Impossible d’enregistrer le rapport. Essayez plutôt Copier.';
+
+  @override
+  String get bugBuilding => 'Création du rapport';
+
+  @override
+  String get bugGatherFailed =>
+      'Impossible de rassembler le diagnostic pour le moment. Vous pouvez toujours ouvrir un ticket depuis le README du projet.';
+
+  @override
+  String get bugSafeReport =>
+      'Linthra peut générer un rapport de diagnostic sûr pour aider à corriger les bugs.';
+
+  @override
+  String get bugSummary => 'Résumé';
+
+  @override
+  String get bugSummaryHint => 'Un résumé du problème en une ligne';
+
+  @override
+  String get bugWhatHappened => 'Ce qui s’est passé';
+
+  @override
+  String get bugWhatHappenedHint =>
+      'Qu’avez-vous fait, et qu’est-ce qui a mal tourné ?';
+
+  @override
+  String get bugSteps => 'Étapes pour reproduire';
+
+  @override
+  String get bugExpected => 'Comportement attendu';
+
+  @override
+  String get bugExpectedHint => 'Qu’attendiez-vous ?';
+
+  @override
+  String get bugOpenIssue => 'Ouvrir un ticket GitHub';
+
+  @override
+  String get bugCopy => 'Copier le rapport de bug';
+
+  @override
+  String get bugShare => 'Partager le rapport de bug';
+
+  @override
+  String get bugSaveFile => 'Enregistrer le fichier du rapport';
+
+  @override
+  String get bugOnDevice =>
+      'Le rapport est généré sur votre appareil. Relisez-le avant de le partager : rien n’est envoyé automatiquement.';
+
+  @override
+  String get bugIncludePlayback => 'Inclure l’état de lecture';
+
+  @override
+  String get bugIncludePlaybackHint =>
+      'Sortie, état et une étiquette de titre hachée.';
+
+  @override
+  String get bugIncludeCache => 'Inclure l’état du cache';
+
+  @override
+  String get bugIncludeCacheHint =>
+      'Quelle part de la limite du cache hors ligne est utilisée.';
+
+  @override
+  String get bugIncludeEvents => 'Inclure les événements récents de l’app';
+
+  @override
+  String get bugIncludeEventsHint =>
+      'Les derniers événements de l’app sans secret (cycle de vie, lecture).';
+
+  @override
+  String get bugNoEvents => 'Aucun événement récent enregistré pour l’instant.';
+
+  @override
+  String get bugPreview => 'Aperçu';
+
+  @override
+  String get bugPreviewHint =>
+      'Voici exactement ce qui sera copié, enregistré ou prérempli.';
+
+  @override
+  String get diagCopied =>
+      'Diagnostic copié (sans mots de passe, jetons ni URL).';
+
+  @override
+  String get diagSaveDialog => 'Enregistrer le diagnostic';
+
+  @override
+  String get diagSaveFailed =>
+      'Impossible d’enregistrer le diagnostic. Essayez plutôt Copier.';
+
+  @override
+  String get diagTitle => 'Diagnostic';
+
+  @override
+  String get diagIntro =>
+      'Copiez un instantané sûr de l’app à coller dans un rapport de bug. Il n’inclut jamais votre mot de passe, vos jetons ni les URL complètes de vos serveurs : seulement les versions, l’état des connexions, l’hôte du serveur, des compteurs et l’état des fonctions.';
+
+  @override
+  String get diagCopy => 'Copier le diagnostic';
+
+  @override
+  String get linuxDiagReadFailed =>
+      'Impossible de lire le moteur de lecture pour le moment.';
+
+  @override
+  String get linuxDiagCopied =>
+      'Diagnostic de lecture copié (sans URL, jetons ni noms d’appareils).';
+
+  @override
+  String get linuxDiagTitle => 'Lecture sous Linux';
+
+  @override
+  String get linuxDiagIntro =>
+      'Ce par quoi Linthra lit sur cette machine : le moteur, libmpv, la sortie sélectionnée et tout ce qui échoue. Il ne contient ni URL de flux, ni jetons, ni en-têtes, ni noms d’appareils, seulement le sous-système audio et le type de sortie.';
+
+  @override
+  String get linuxDiagCopy => 'Copier le rapport de lecture';
+
+  @override
+  String get linuxDiagShow => 'Afficher le rapport';
+
+  @override
+  String get providerRefresh => 'Actualiser';
+
+  @override
   String unsavedPlaylistSongs(String playlist) {
     return 'Impossible d’enregistrer les titres de « $playlist ». Vérifiez qu’il reste de l’espace sur l’appareil, puis réessayez.';
   }
