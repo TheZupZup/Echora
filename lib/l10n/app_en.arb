@@ -4,5 +4,62 @@
   "navigationFolders": "Folders",
   "navigationPlaylists": "Playlists",
   "navigationDownloads": "Downloads",
-  "navigationSettings": "Settings"
+  "navigationSettings": "Settings",
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "App bar title of the Settings hub."
+  },
+  "settingsPickCategory": "Pick a category to see its settings.",
+  "@settingsPickCategory": {
+    "description": "Placeholder in the empty detail pane on wide layouts."
+  },
+  "settingsSectionMusicLibrary": "Music & library",
+  "@settingsSectionMusicLibrary": {
+    "description": "Settings group heading, shown upper-cased."
+  },
+  "settingsSectionStorageOffline": "Storage & offline",
+  "@settingsSectionStorageOffline": {
+    "description": "Settings group heading, shown upper-cased."
+  },
+  "settingsSectionPersonalization": "Personalization",
+  "@settingsSectionPersonalization": {
+    "description": "Settings group heading, shown upper-cased."
+  },
+  "settingsSectionAboutHelp": "About & help",
+  "@settingsSectionAboutHelp": {
+    "description": "Settings group heading, shown upper-cased."
+  },
+  "settingsConnectionsTitle": "Connections",
+  "settingsConnectionsSubtitle": "Jellyfin, Plex, Navidrome/Subsonic, local files, Audiobookshelf",
+  "@settingsConnectionsSubtitle": {
+    "description": "Product names stay as they are."
+  },
+  "settingsPlaybackTitle": "Music & playback",
+  "settingsPlaybackSubtitle": "Default source and playback behaviour",
+  "settingsStorageTitle": "Downloads & storage",
+  "settingsStorageSubtitleMobile": "Offline downloads, cache and mobile data",
+  "@settingsStorageSubtitleMobile": {
+    "description": "Phones and tablets."
+  },
+  "settingsStorageSubtitleDesktop": "Offline downloads, cache and metered connections",
+  "@settingsStorageSubtitleDesktop": {
+    "description": "Desktop, where there is no mobile data, only connections the system marks as metered."
+  },
+  "settingsLanguageTitle": "Language",
+  "settingsLanguageSubtitle": "Choose the app language",
+  "settingsAppearanceTitle": "Appearance",
+  "settingsAppearanceSubtitle": "App icon and in-app branding",
+  "settingsDiagnosticsTitle": "Diagnostics & support",
+  "settingsDiagnosticsSubtitle": "Report a bug, copy diagnostics",
+  "settingsAboutTitle": "About",
+  "settingsAboutSubtitle": "Version, help, and project links",
+  "settingsSupportTitle": "Support Linthra",
+  "settingsSupportSubtitle": "Help keep Linthra free and open source",
+  "settingsSupportCardBody": "Help keep Linthra free and open source. Support is always optional.",
+  "languageSystemDefault": "System default",
+  "@languageSystemDefault": {
+    "description": "Language option that follows the device language."
+  },
+  "languageSystemDefaultDescription": "Uses your device language when Linthra has it, English otherwise.",
+  "languageTranslationNote": "Translations are still in progress. Anything not translated yet is shown in English."
 }

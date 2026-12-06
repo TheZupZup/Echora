@@ -11,6 +11,7 @@ codebase tour.
 | [Codebase tour](codebase-tour.md) | Where things live and how they connect |
 | [Architecture](architecture.md) | The layers and the rules between them |
 | [Contributing by language](language-areas.md) | Where Rust, Kotlin, C++ and Python each have a job |
+| [Translations](localization.md) | How interface strings are translated and how to add a language |
 | [Contributor roadmap](contributor-roadmap.md) | Where help is useful right now |
 | [Maintainer map](maintainer-map.md) | The maintainer's own map of the project |
 

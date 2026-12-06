@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/models/app_language.dart';
 import '../core/models/desktop_density.dart';
 import '../core/models/theme_mode_preference.dart';
 import '../core/platform/host_platform.dart';
 import '../data/repositories/app_icon_variant_store_provider.dart';
+import '../data/repositories/app_language_store_provider.dart';
 import '../data/repositories/audio_output_device_service_provider.dart';
 import '../data/repositories/audio_quality_probe_provider.dart';
 import '../data/repositories/audiobookshelf_session_store_provider.dart';
@@ -47,6 +49,7 @@ import '../data/repositories/theme_mode_store_provider.dart';
 import '../features/appearance/desktop_density_controller.dart';
 import '../features/appearance/theme_mode_controller.dart';
 import '../features/downloads/download_providers.dart';
+import '../features/language/app_language_controller.dart';
 import '../features/library/local_root_availability_controller.dart';
 import '../features/library/playback_candidates_provider.dart';
 import '../features/player/cast/cast_providers.dart';
@@ -63,6 +66,7 @@ import '../features/settings/jellyfin/jellyfin_availability_controller.dart';
 List<Override> productionApplicationOverrides({
   required ThemeModePreference storedThemeMode,
   DesktopDensity storedDesktopDensity = DesktopDensity.fallback,
+  AppLanguage storedAppLanguage = AppLanguage.fallback,
   HostPlatform? host,
 }) {
   final HostPlatform resolvedHost = host ?? HostPlatform.current;
@@ -135,6 +139,8 @@ List<Override> productionApplicationOverrides({
     sharedPreferencesAppIconVariantStoreOverride,
     sharedPreferencesThemeModeStoreOverride,
     initialThemeModeProvider.overrideWithValue(storedThemeMode),
+    sharedPreferencesAppLanguageStoreOverride,
+    initialAppLanguageProvider.overrideWithValue(storedAppLanguage),
     sharedPreferencesDesktopDensityStoreOverride,
     initialDesktopDensityProvider.overrideWithValue(storedDesktopDensity),
     platformLauncherIconServiceOverride,

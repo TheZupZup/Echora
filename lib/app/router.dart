@@ -6,6 +6,7 @@ import '../features/appearance/appearance_settings_screen.dart';
 import '../features/audiobooks/audiobooks_screen.dart';
 import '../features/downloads/downloads_screen.dart';
 import '../features/favorites/favorites_screen.dart';
+import '../features/language/language_settings_screen.dart';
 import '../features/library/album_detail_screen.dart';
 import '../features/library/artist_detail_screen.dart';
 import '../features/library/folders_screen.dart';
@@ -187,6 +188,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                         path: 'storage',
                         builder: (context, state) =>
                             const DownloadsStorageScreen(),
+                      ),
+                      GoRoute(
+                        path: 'language',
+                        builder: (context, state) =>
+                            const LanguageSettingsScreen(),
                       ),
                       GoRoute(
                         path: 'appearance',
