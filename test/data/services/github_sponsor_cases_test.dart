@@ -54,15 +54,15 @@ void main() {
 
     Future<Object?> poll(int status, String body) async {
       Object? result;
-      final FakeAsync fa = FakeAsync();
       final List<Duration> at = <Duration>[];
-      fa.run((FakeAsync async) {
+      fakeAsync((async) {
         final HttpGitHubSponsorClient c = HttpGitHubSponsorClient(
             httpClient: MockClient((_) async {
               at.add(async.elapsed);
-              if (at.length == 1)
+              if (at.length == 1) {
                 return http.Response.bytes(utf8.encode(body), status,
                     headers: _json);
+              }
               return http.Response('{"access_token":"T2"}', 200);
             }),
             config: config);
