@@ -15,6 +15,236 @@ class AppLocalizationsFr extends AppLocalizations {
   String get navigationFolders => 'Dossiers';
 
   @override
+  String get downloadsDownloadAll => 'Tout télécharger';
+
+  @override
+  String get downloadsStatusQueued => 'En attente';
+
+  @override
+  String get downloadsStatusFailed => 'Échec du téléchargement';
+
+  @override
+  String get downloadsUnpin => 'Désépingler';
+
+  @override
+  String get downloadsKeepOffline => 'Garder hors ligne';
+
+  @override
+  String get downloadsDownload => 'Télécharger';
+
+  @override
+  String downloadsStarted(String label) {
+    return 'Téléchargement de « $label ».';
+  }
+
+  @override
+  String get downloadsView => 'Voir';
+
+  @override
+  String get downloadsStop => 'Arrêter';
+
+  @override
+  String get downloadsLoading => 'Chargement des téléchargements';
+
+  @override
+  String get downloadsLoadFailed => 'Impossible de charger les téléchargements';
+
+  @override
+  String get downloadsLoadFailedHint =>
+      'Un problème est survenu à la lecture de vos téléchargements. Réessayez plus tard.';
+
+  @override
+  String get downloadsNone => 'Rien de téléchargé';
+
+  @override
+  String get downloadsNoneHint =>
+      'Les téléchargements que vous lancez apparaîtront ici.';
+
+  @override
+  String get downloadsInProgress => 'En cours';
+
+  @override
+  String get downloadsDownloaded => 'Téléchargés';
+
+  @override
+  String get downloadsRetry => 'Réessayer le téléchargement';
+
+  @override
+  String get downloadsCancel => 'Annuler le téléchargement';
+
+  @override
+  String get downloadsRemove => 'Supprimer le téléchargement';
+
+  @override
+  String get downloadsWifiOnly =>
+      'Les téléchargements sont limités au Wi-Fi. Activez « Autoriser les données mobiles » dans les Réglages pour télécharger en données mobiles.';
+
+  @override
+  String get downloadsOfflineQueued =>
+      'Vous êtes hors ligne. Ce téléchargement démarrera automatiquement au retour de la connexion.';
+
+  @override
+  String downloadsOfflineQueuedMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vous êtes hors ligne. Ils démarreront automatiquement au retour de la connexion.',
+      one:
+          'Vous êtes hors ligne. Il démarrera automatiquement au retour de la connexion.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get downloadsCacheFull =>
+      'Pas assez d’espace de cache. Libérez de l’espace ou augmentez la limite du cache dans les Réglages, puis réessayez.';
+
+  @override
+  String get downloadsRecordNotSaved =>
+      'Impossible d’enregistrer le téléchargement. L’espace de stockage de votre appareil est peut-être plein. Libérez de l’espace, puis réessayez.';
+
+  @override
+  String get downloadsNothingToDownload => 'Rien à télécharger.';
+
+  @override
+  String downloadsAllAlreadyOffline(String label) {
+    return 'Tous les titres de « $label » sont déjà disponibles hors ligne.';
+  }
+
+  @override
+  String downloadsQueued(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres de « $label » sont en file d’attente.',
+      one: '1 titre de « $label » est en file d’attente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsNotEnoughSpace(String progress, String note) {
+    return '$progress Il n’y a pas assez d’espace de cache pour le reste. Libérez de l’espace ou augmentez la limite du cache dans les Réglages.$note';
+  }
+
+  @override
+  String downloadsStopped(String progress, String note) {
+    return 'Arrêté. $progress$note';
+  }
+
+  @override
+  String downloadsAllAvailable(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Les $count titres de « $label » sont disponibles hors ligne.',
+      one: '« $label » est disponible hors ligne.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsProgressSentence(int done, int total, String label) {
+    return '$done titres sur $total téléchargés depuis « $label ».';
+  }
+
+  @override
+  String downloadsQueuedForLater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $count sont en file d’attente.',
+      one: ' 1 est en file d’attente.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsFailedRetry(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $count ont échoué. Réessayez-les depuis Téléchargements.',
+      one: ' 1 a échoué. Réessayez-le depuis Téléchargements.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $count étaient trop volumineux pour la limite du cache.',
+      one: ' 1 était trop volumineux pour la limite du cache.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsEvicted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          ' $count téléchargements précédents ont été supprimés pour rester sous la limite du cache.',
+      one:
+          ' 1 téléchargement précédent a été supprimé pour rester sous la limite du cache.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get downloadsStartFailed =>
+      'Impossible de démarrer ce téléchargement. Réessayez dans un instant.';
+
+  @override
+  String get downloadsBusy =>
+      'Un autre téléchargement est encore en cours. Attendez qu’il se termine, ou arrêtez-le depuis l’écran Téléchargements.';
+
+  @override
+  String downloadsConfirmOne(String label) {
+    return 'Rendre 1 titre de « $label » disponible hors ligne ?';
+  }
+
+  @override
+  String downloadsConfirmMany(int count, String label) {
+    return 'Rendre les $count titres de « $label » disponibles hors ligne ?';
+  }
+
+  @override
+  String get downloadsConfirmPolicy =>
+      ' Ce qui n’est pas déjà téléchargé est récupéré en Wi-Fi (ou en données mobiles si vous l’avez autorisé) et compte dans votre limite de cache.';
+
+  @override
+  String get downloadsConfirmLarge =>
+      ' Cela fait beaucoup de titres : cela peut prendre du temps et utiliser beaucoup d’espace.';
+
+  @override
+  String downloadsProgressBatch(String label, int done, int total) {
+    return 'Téléchargement de « $label » : $done sur $total';
+  }
+
+  @override
+  String downloadsCacheUsed(String used, String max) {
+    return '$used sur $max de cache utilisés';
+  }
+
+  @override
+  String downloadsLine(int percent, String received, String total) {
+    return 'Téléchargement… $percent %  •  $received sur $total';
+  }
+
+  @override
+  String downloadsLineBytes(String received) {
+    return 'Téléchargement… $received';
+  }
+
+  @override
+  String get downloadsLinePlain => 'Téléchargement…';
+
+  @override
   String get navigationPlaylists => 'Playlists';
 
   @override
@@ -1327,236 +1557,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get queueEmptyMessage =>
       'Choisissez un titre pour lancer une file d’attente.';
-
-  @override
-  String get downloadsDownloadAll => 'Tout télécharger';
-
-  @override
-  String get downloadsStatusQueued => 'En attente';
-
-  @override
-  String get downloadsStatusFailed => 'Échec du téléchargement';
-
-  @override
-  String get downloadsUnpin => 'Désépingler';
-
-  @override
-  String get downloadsKeepOffline => 'Garder hors ligne';
-
-  @override
-  String get downloadsDownload => 'Télécharger';
-
-  @override
-  String downloadsStarted(String label) {
-    return 'Téléchargement de « $label ».';
-  }
-
-  @override
-  String get downloadsView => 'Voir';
-
-  @override
-  String get downloadsStop => 'Arrêter';
-
-  @override
-  String get downloadsLoading => 'Chargement des téléchargements';
-
-  @override
-  String get downloadsLoadFailed => 'Impossible de charger les téléchargements';
-
-  @override
-  String get downloadsLoadFailedHint =>
-      'Un problème est survenu à la lecture de vos téléchargements. Réessayez plus tard.';
-
-  @override
-  String get downloadsNone => 'Rien de téléchargé';
-
-  @override
-  String get downloadsNoneHint =>
-      'Les téléchargements que vous lancez apparaîtront ici.';
-
-  @override
-  String get downloadsInProgress => 'En cours';
-
-  @override
-  String get downloadsDownloaded => 'Téléchargés';
-
-  @override
-  String get downloadsRetry => 'Réessayer le téléchargement';
-
-  @override
-  String get downloadsCancel => 'Annuler le téléchargement';
-
-  @override
-  String get downloadsRemove => 'Supprimer le téléchargement';
-
-  @override
-  String get downloadsWifiOnly =>
-      'Les téléchargements sont limités au Wi-Fi. Activez « Autoriser les données mobiles » dans les Réglages pour télécharger en données mobiles.';
-
-  @override
-  String get downloadsOfflineQueued =>
-      'Vous êtes hors ligne. Ce téléchargement démarrera automatiquement au retour de la connexion.';
-
-  @override
-  String downloadsOfflineQueuedMany(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          'Vous êtes hors ligne. Ils démarreront automatiquement au retour de la connexion.',
-      one:
-          'Vous êtes hors ligne. Il démarrera automatiquement au retour de la connexion.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get downloadsCacheFull =>
-      'Pas assez d’espace de cache. Libérez de l’espace ou augmentez la limite du cache dans les Réglages, puis réessayez.';
-
-  @override
-  String get downloadsRecordNotSaved =>
-      'Impossible d’enregistrer le téléchargement. L’espace de stockage de votre appareil est peut-être plein. Libérez de l’espace, puis réessayez.';
-
-  @override
-  String get downloadsNothingToDownload => 'Rien à télécharger.';
-
-  @override
-  String downloadsAllAlreadyOffline(String label) {
-    return 'Tous les titres de « $label » sont déjà disponibles hors ligne.';
-  }
-
-  @override
-  String downloadsQueued(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count titres de « $label » sont en file d’attente.',
-      one: '1 titre de « $label » est en file d’attente.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String downloadsNotEnoughSpace(String progress, String note) {
-    return '$progress Il n’y a pas assez d’espace de cache pour le reste. Libérez de l’espace ou augmentez la limite du cache dans les Réglages.$note';
-  }
-
-  @override
-  String downloadsStopped(String progress, String note) {
-    return 'Arrêté. $progress$note';
-  }
-
-  @override
-  String downloadsAllAvailable(int count, String label) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Les $count titres de « $label » sont disponibles hors ligne.',
-      one: '« $label » est disponible hors ligne.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String downloadsProgressSentence(int done, int total, String label) {
-    return '$done titres sur $total téléchargés depuis « $label ».';
-  }
-
-  @override
-  String downloadsQueuedForLater(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: ' $count sont en file d’attente.',
-      one: ' 1 est en file d’attente.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String downloadsFailedRetry(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: ' $count ont échoué. Réessayez-les depuis Téléchargements.',
-      one: ' 1 a échoué. Réessayez-le depuis Téléchargements.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String downloadsTooLarge(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: ' $count étaient trop volumineux pour la limite du cache.',
-      one: ' 1 était trop volumineux pour la limite du cache.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String downloadsEvicted(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other:
-          ' $count téléchargements précédents ont été supprimés pour rester sous la limite du cache.',
-      one:
-          ' 1 téléchargement précédent a été supprimé pour rester sous la limite du cache.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get downloadsStartFailed =>
-      'Impossible de démarrer ce téléchargement. Réessayez dans un instant.';
-
-  @override
-  String get downloadsBusy =>
-      'Un autre téléchargement est encore en cours. Attendez qu’il se termine, ou arrêtez-le depuis l’écran Téléchargements.';
-
-  @override
-  String downloadsConfirmOne(String label) {
-    return 'Rendre 1 titre de « $label » disponible hors ligne ?';
-  }
-
-  @override
-  String downloadsConfirmMany(int count, String label) {
-    return 'Rendre les $count titres de « $label » disponibles hors ligne ?';
-  }
-
-  @override
-  String get downloadsConfirmPolicy =>
-      ' Ce qui n’est pas déjà téléchargé est récupéré en Wi-Fi (ou en données mobiles si vous l’avez autorisé) et compte dans votre limite de cache.';
-
-  @override
-  String get downloadsConfirmLarge =>
-      ' Cela fait beaucoup de titres : cela peut prendre du temps et utiliser beaucoup d’espace.';
-
-  @override
-  String downloadsProgressBatch(String label, int done, int total) {
-    return 'Téléchargement de « $label » : $done sur $total';
-  }
-
-  @override
-  String downloadsCacheUsed(String used, String max) {
-    return '$used sur $max de cache utilisés';
-  }
-
-  @override
-  String downloadsLine(int percent, String received, String total) {
-    return 'Téléchargement… $percent %  •  $received sur $total';
-  }
-
-  @override
-  String downloadsLineBytes(String received) {
-    return 'Téléchargement… $received';
-  }
-
-  @override
-  String get downloadsLinePlain => 'Téléchargement…';
 
   @override
   String unsavedPlaylistSongs(String playlist) {

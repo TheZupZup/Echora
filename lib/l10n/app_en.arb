@@ -2,6 +2,214 @@
   "@@locale": "en",
   "navigationLibrary": "Library",
   "navigationFolders": "Folders",
+  "downloadsDownloadAll": "Download all",
+  "downloadsStatusQueued": "Queued",
+  "downloadsStatusFailed": "Download failed",
+  "downloadsUnpin": "Unpin",
+  "downloadsKeepOffline": "Keep offline",
+  "downloadsDownload": "Download",
+  "downloadsStarted": "Downloading “{label}”.",
+  "@downloadsStarted": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsView": "View",
+  "downloadsStop": "Stop",
+  "downloadsLoading": "Loading downloads",
+  "downloadsLoadFailed": "Couldn't load downloads",
+  "downloadsLoadFailedHint": "Something went wrong reading your downloads. Try again later.",
+  "downloadsNone": "Nothing downloaded",
+  "downloadsNoneHint": "Downloads you start will appear here.",
+  "downloadsInProgress": "In progress",
+  "downloadsDownloaded": "Downloaded",
+  "downloadsRetry": "Retry download",
+  "downloadsCancel": "Cancel download",
+  "downloadsRemove": "Remove download",
+  "downloadsWifiOnly": "Downloads are limited to Wi-Fi. Turn on \"Allow mobile data\" in Settings to download over mobile data.",
+  "downloadsOfflineQueued": "You're offline. This download will start automatically when you're back online.",
+  "downloadsOfflineQueuedMany": "{count, plural, =1{You're offline. It will start automatically when you're back online.} other{You're offline. They will start automatically when you're back online.}}",
+  "@downloadsOfflineQueuedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsCacheFull": "Not enough cache space. Free up space or raise the cache limit in Settings, then try again.",
+  "downloadsRecordNotSaved": "Couldn't save the download. Your device may be out of storage space. Free up some space, then try again.",
+  "downloadsNothingToDownload": "Nothing to download.",
+  "downloadsAllAlreadyOffline": "Every song in “{label}” is already available offline.",
+  "@downloadsAllAlreadyOffline": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsQueued": "{count, plural, =1{1 song from “{label}” is queued.} other{{count} songs from “{label}” are queued.}}",
+  "@downloadsQueued": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsNotEnoughSpace": "{progress} There is not enough cache space for the rest. Free up space or raise the cache limit in Settings.{note}",
+  "@downloadsNotEnoughSpace": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsStopped": "Stopped. {progress}{note}",
+  "@downloadsStopped": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsAllAvailable": "{count, plural, =1{“{label}” is available offline.} other{All {count} songs from “{label}” are available offline.}}",
+  "@downloadsAllAvailable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsProgressSentence": "Downloaded {done} of {total} songs from “{label}”.",
+  "@downloadsProgressSentence": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsQueuedForLater": "{count, plural, =1{ 1 is queued for later.} other{ {count} are queued for later.}}",
+  "@downloadsQueuedForLater": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsFailedRetry": "{count, plural, =1{ 1 failed. Retry it from Downloads.} other{ {count} failed. Retry them from Downloads.}}",
+  "@downloadsFailedRetry": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsTooLarge": "{count, plural, =1{ 1 was too large for the cache limit.} other{ {count} were too large for the cache limit.}}",
+  "@downloadsTooLarge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsEvicted": "{count, plural, =1{ 1 earlier download was removed to stay under the cache limit.} other{ {count} earlier downloads were removed to stay under the cache limit.}}",
+  "@downloadsEvicted": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsStartFailed": "Couldn't start that download. Try again in a moment.",
+  "downloadsBusy": "Another download is still running. Wait for it to finish, or stop it on the Downloads screen.",
+  "downloadsConfirmOne": "Make 1 song from “{label}” available offline?",
+  "@downloadsConfirmOne": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsConfirmMany": "Make all {count} songs from “{label}” available offline?",
+  "@downloadsConfirmMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsConfirmPolicy": " Anything not already downloaded is fetched over Wi-Fi (or mobile data if you have allowed it) and counts towards your cache limit.",
+  "downloadsConfirmLarge": " That is a lot of songs, so it may take a while and use a lot of storage.",
+  "downloadsProgressBatch": "Downloading “{label}”: {done} of {total}",
+  "@downloadsProgressBatch": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadsCacheUsed": "{used} of {max} cache used",
+  "@downloadsCacheUsed": {
+    "placeholders": {
+      "used": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsLine": "Downloading… {percent}%  •  {received} of {total}",
+  "@downloadsLine": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "received": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsLineBytes": "Downloading… {received}",
+  "@downloadsLineBytes": {
+    "placeholders": {
+      "received": {
+        "type": "String"
+      }
+    }
+  },
+  "downloadsLinePlain": "Downloading…",
   "navigationPlaylists": "Playlists",
   "navigationDownloads": "Downloads",
   "navigationSettings": "Settings",
@@ -775,214 +983,6 @@
   "queueRemove": "Remove from queue",
   "queueEmptyUpNext": "Nothing up next. Use “Play next” or “Add to queue” from any song.",
   "queueEmptyMessage": "Pick a track to start a queue.",
-  "downloadsDownloadAll": "Download all",
-  "downloadsStatusQueued": "Queued",
-  "downloadsStatusFailed": "Download failed",
-  "downloadsUnpin": "Unpin",
-  "downloadsKeepOffline": "Keep offline",
-  "downloadsDownload": "Download",
-  "downloadsStarted": "Downloading “{label}”.",
-  "@downloadsStarted": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsView": "View",
-  "downloadsStop": "Stop",
-  "downloadsLoading": "Loading downloads",
-  "downloadsLoadFailed": "Couldn't load downloads",
-  "downloadsLoadFailedHint": "Something went wrong reading your downloads. Try again later.",
-  "downloadsNone": "Nothing downloaded",
-  "downloadsNoneHint": "Downloads you start will appear here.",
-  "downloadsInProgress": "In progress",
-  "downloadsDownloaded": "Downloaded",
-  "downloadsRetry": "Retry download",
-  "downloadsCancel": "Cancel download",
-  "downloadsRemove": "Remove download",
-  "downloadsWifiOnly": "Downloads are limited to Wi-Fi. Turn on \"Allow mobile data\" in Settings to download over mobile data.",
-  "downloadsOfflineQueued": "You're offline. This download will start automatically when you're back online.",
-  "downloadsOfflineQueuedMany": "{count, plural, =1{You're offline. It will start automatically when you're back online.} other{You're offline. They will start automatically when you're back online.}}",
-  "@downloadsOfflineQueuedMany": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "downloadsCacheFull": "Not enough cache space. Free up space or raise the cache limit in Settings, then try again.",
-  "downloadsRecordNotSaved": "Couldn't save the download. Your device may be out of storage space. Free up some space, then try again.",
-  "downloadsNothingToDownload": "Nothing to download.",
-  "downloadsAllAlreadyOffline": "Every song in “{label}” is already available offline.",
-  "@downloadsAllAlreadyOffline": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsQueued": "{count, plural, =1{1 song from “{label}” is queued.} other{{count} songs from “{label}” are queued.}}",
-  "@downloadsQueued": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsNotEnoughSpace": "{progress} There is not enough cache space for the rest. Free up space or raise the cache limit in Settings.{note}",
-  "@downloadsNotEnoughSpace": {
-    "placeholders": {
-      "progress": {
-        "type": "String"
-      },
-      "note": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsStopped": "Stopped. {progress}{note}",
-  "@downloadsStopped": {
-    "placeholders": {
-      "progress": {
-        "type": "String"
-      },
-      "note": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsAllAvailable": "{count, plural, =1{“{label}” is available offline.} other{All {count} songs from “{label}” are available offline.}}",
-  "@downloadsAllAvailable": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsProgressSentence": "Downloaded {done} of {total} songs from “{label}”.",
-  "@downloadsProgressSentence": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsQueuedForLater": "{count, plural, =1{ 1 is queued for later.} other{ {count} are queued for later.}}",
-  "@downloadsQueuedForLater": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "downloadsFailedRetry": "{count, plural, =1{ 1 failed. Retry it from Downloads.} other{ {count} failed. Retry them from Downloads.}}",
-  "@downloadsFailedRetry": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "downloadsTooLarge": "{count, plural, =1{ 1 was too large for the cache limit.} other{ {count} were too large for the cache limit.}}",
-  "@downloadsTooLarge": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "downloadsEvicted": "{count, plural, =1{ 1 earlier download was removed to stay under the cache limit.} other{ {count} earlier downloads were removed to stay under the cache limit.}}",
-  "@downloadsEvicted": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "downloadsStartFailed": "Couldn't start that download. Try again in a moment.",
-  "downloadsBusy": "Another download is still running. Wait for it to finish, or stop it on the Downloads screen.",
-  "downloadsConfirmOne": "Make 1 song from “{label}” available offline?",
-  "@downloadsConfirmOne": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsConfirmMany": "Make all {count} songs from “{label}” available offline?",
-  "@downloadsConfirmMany": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "label": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsConfirmPolicy": " Anything not already downloaded is fetched over Wi-Fi (or mobile data if you have allowed it) and counts towards your cache limit.",
-  "downloadsConfirmLarge": " That is a lot of songs, so it may take a while and use a lot of storage.",
-  "downloadsProgressBatch": "Downloading “{label}”: {done} of {total}",
-  "@downloadsProgressBatch": {
-    "placeholders": {
-      "label": {
-        "type": "String"
-      },
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "downloadsCacheUsed": "{used} of {max} cache used",
-  "@downloadsCacheUsed": {
-    "placeholders": {
-      "used": {
-        "type": "String"
-      },
-      "max": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsLine": "Downloading… {percent}%  •  {received} of {total}",
-  "@downloadsLine": {
-    "placeholders": {
-      "percent": {
-        "type": "int"
-      },
-      "received": {
-        "type": "String"
-      },
-      "total": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsLineBytes": "Downloading… {received}",
-  "@downloadsLineBytes": {
-    "placeholders": {
-      "received": {
-        "type": "String"
-      }
-    }
-  },
-  "downloadsLinePlain": "Downloading…",
   "unsavedPlaylistSongs": "Couldn't save the songs for “{playlist}”. Check that your device has free storage, then try again.",
   "@unsavedPlaylistSongs": {
     "placeholders": {
@@ -1039,7 +1039,6 @@
       }
     }
   },
-  "commonRetry": "Retry",
   "failureTryAnotherSource": "Try another source",
   "failureSkip": "Skip",
   "failureTryingAgain": "Trying again…",
