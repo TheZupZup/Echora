@@ -1,12 +1,14 @@
 //! The local scan, for Dart: `NativeAudioFileScanner`
-//! (lib/core/sources/local/native_audio_file_scanner.dart) and
+//! (lib/core/sources/local/native_audio_file_scanner.dart),
 //! `NativeLocalFileStatReader` (lib/core/sources/local/native_file_reads.dart)
+//! and `LocalMusicSource` (lib/core/sources/local/local_music_source.dart)
 //! call these.
 
 use std::sync::Arc;
 use std::time::Duration;
 
 use crate::scan::files::{self, SystemFiles};
+use crate::scan::listing;
 use crate::scan::walk::{walk, Fault, SystemLister, WalkFailure};
 
 /// What walking a folder found, or why it couldn't.
@@ -104,9 +106,56 @@ pub async fn is_file_gone(path: String, root: String, stall_limit_ms: u32) -> bo
     files::is_gone(Arc::new(SystemFiles), &path, &root, limit)
 }
 
-/// The bytes of the file at `path`, or `None` when it can't be read in full
-/// within `stall_limit_ms`.
-pub async fn read_file(path: String, stall_limit_ms: u32) -> Option<Vec<u8>> {
+/// One track a CUE sheet cuts from a listed audio file.
+pub struct SheetCut {
+    /// The audio file, as an index into the audio paths given.
+    pub audio: u32,
+    /// The sheet, as an index into the sheet paths given.
+    pub sheet: u32,
+    /// The key the catalog may already hold the track under
+    /// (`CueTrackUri.forTrack` of the audio path as listed).
+    pub uri: String,
+    pub number: i64,
+    /// The sheet's FILE, joined to its folder and normalized.
+    pub file: String,
+    pub start_ms: i64,
+    pub end_ms: Option<i64>,
+    pub title: Option<String>,
+    pub performer: Option<String>,
+    pub album: Option<String>,
+    pub album_performer: Option<String>,
+}
+
+/// Reads each of `sheets` (waiting at most `stall_limit_ms` for each) and
+/// gives the tracks they cut from `audio`, for `LocalMusicSource._scanFiles`
+/// (see `scan::listing::cuts`). A sheet that can't be read cuts nothing, and
+/// so does every sheet if the rule panics: the audio then stays listed on
+/// its own, never dropped.
+pub async fn cut_by_sheets(
+    audio: Vec<String>,
+    sheets: Vec<String>,
+    stall_limit_ms: u32,
+) -> Vec<SheetCut> {
     let limit = Duration::from_millis(stall_limit_ms as u64);
-    files::read(Arc::new(SystemFiles), &path, limit)
+    let audio: Vec<&str> = audio.iter().map(String::as_str).collect();
+    let sheets: Vec<&str> = sheets.iter().map(String::as_str).collect();
+    crate::ffi::fail_safe(
+        || listing::read_and_cut(Arc::new(SystemFiles), &audio, &sheets, limit),
+        Vec::new,
+    )
+    .into_iter()
+    .map(|cut| SheetCut {
+        audio: cut.audio as u32,
+        sheet: cut.sheet as u32,
+        uri: cut.uri,
+        number: cut.track.track.number,
+        file: cut.track.track.file,
+        start_ms: cut.track.track.start_ms,
+        end_ms: cut.track.end_ms,
+        title: cut.track.track.title,
+        performer: cut.track.track.performer,
+        album: cut.track.track.album,
+        album_performer: cut.track.track.album_performer,
+    })
+    .collect()
 }

@@ -668,6 +668,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<SessionTrackData> dco_decode_list_session_track_data(dynamic raw);
 
   @protected
+  List<SheetCut> dco_decode_list_sheet_cut(dynamic raw);
+
+  @protected
   List<SubsonicAlbum> dco_decode_list_subsonic_album(dynamic raw);
 
   @protected
@@ -1006,6 +1009,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SessionTrackData dco_decode_session_track_data(dynamic raw);
+
+  @protected
+  SheetCut dco_decode_sheet_cut(dynamic raw);
 
   @protected
   SubsonicAlbum dco_decode_subsonic_album(dynamic raw);
@@ -1709,6 +1715,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<SheetCut> sse_decode_list_sheet_cut(SseDeserializer deserializer);
+
+  @protected
   List<SubsonicAlbum> sse_decode_list_subsonic_album(
       SseDeserializer deserializer);
 
@@ -2092,6 +2101,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SessionTrackData sse_decode_session_track_data(SseDeserializer deserializer);
+
+  @protected
+  SheetCut sse_decode_sheet_cut(SseDeserializer deserializer);
 
   @protected
   SubsonicAlbum sse_decode_subsonic_album(SseDeserializer deserializer);
@@ -2836,6 +2848,9 @@ abstract class LinthraBridgeApiImplPlatform
       List<SessionTrackData> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_sheet_cut(List<SheetCut> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_subsonic_album(
       List<SubsonicAlbum> self, SseSerializer serializer);
 
@@ -3238,6 +3253,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_session_track_data(
       SessionTrackData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sheet_cut(SheetCut self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_album(SubsonicAlbum self, SseSerializer serializer);

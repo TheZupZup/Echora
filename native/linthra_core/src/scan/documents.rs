@@ -49,21 +49,22 @@ pub enum Entry {
 }
 
 /// `AudioFileTypes.isSupported`: whether the last part of `path` has one of
-/// [AUDIO_EXTENSIONS], in any case. A name that starts with its only dot
-/// (`.mp3`) has no extension.
+/// [AUDIO_EXTENSIONS], in any case.
 pub fn is_supported(path: &str) -> bool {
-    let Some(file) = path.split('/').rev().find(|part| !part.is_empty()) else {
-        return false;
-    };
+    extension(path).is_some_and(|ext| AUDIO_EXTENSIONS.contains(&dart_lower(ext).as_str()))
+}
+
+/// `p.extension` on POSIX, without its dot: what follows the last dot of the
+/// last part of `path`. A name that starts with its only dot (`.mp3`) has
+/// none, and neither does `..`.
+pub fn extension(path: &str) -> Option<&str> {
+    let file = path.split('/').rev().find(|part| !part.is_empty())?;
     if file == ".." {
-        return false;
+        return None;
     }
     match file.rfind('.') {
-        Some(dot) if dot > 0 => {
-            let ext = dart_lower(&file[dot + 1..]);
-            AUDIO_EXTENSIONS.contains(&ext.as_str())
-        }
-        _ => false,
+        Some(dot) if dot > 0 => Some(&file[dot + 1..]),
+        _ => None,
     }
 }
 

@@ -1248,3 +1248,16 @@ external bool linthraSha256Hex(
   int length,
   Pointer<Uint8> out,
 );
+
+/// What `linthra_scan_kind` answers for a listed file.
+abstract final class LinthraScanKind {
+  static const int other = 0;
+  static const int audio = 1;
+  static const int sheet = 2;
+}
+
+@Native<Uint8 Function(Pointer<Uint8>, Size)>(
+  symbol: 'linthra_scan_kind',
+  isLeaf: true,
+)
+external int linthraScanKind(Pointer<Uint8> path, int length);

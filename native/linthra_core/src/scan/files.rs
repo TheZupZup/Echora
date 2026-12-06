@@ -1,7 +1,8 @@
 //! What a scan reads about each file the walk listed: its stamp (size and
 //! mtime), whether a file it could not read is really gone, and the bytes of
-//! a CUE sheet, for `NativeLocalFileStatReader` and `readScanFile`
-//! (lib/core/sources/local/native_file_reads.dart).
+//! a CUE sheet, for `NativeLocalFileStatReader`
+//! (lib/core/sources/local/native_file_reads.dart) and the CUE cuts
+//! ([crate::scan::listing]).
 //!
 //! A stamp decides whether a file needs parsing again; one that can't be
 //! read is no stamp, and the file is parsed. A file the walk listed and then
@@ -199,7 +200,8 @@ fn stamp_of(meta: io::Result<Meta>) -> Option<Stamp> {
 }
 
 /// The bytes of the file at `path`, or `None` when it can't be read in full
-/// within `stall_limit`, as the CUE read in `_scanFiles` gives up on a sheet.
+/// within `stall_limit`, as the scan gives up on a CUE sheet
+/// ([crate::scan::listing::read_and_cut]).
 pub fn read(files: Arc<dyn Files>, path: &str, stall_limit: Duration) -> Option<Vec<u8>> {
     let path = path.to_owned();
     bounded(stall_limit, move || files.read(&path))?.ok()

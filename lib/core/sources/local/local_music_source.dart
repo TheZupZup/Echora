@@ -1,12 +1,13 @@
 import 'dart:async';
 
-import 'package:path/path.dart' as p;
-
 import '../../catalog/library_grouping.dart';
 import '../../models/album.dart';
 import '../../models/artist.dart';
 import '../../models/local_file_stamp.dart';
 import '../../models/track.dart';
+import '../../native/api/scan.dart' as rust;
+import '../../native/linthra_bridge.dart';
+import '../../native/linthra_core_ffi.dart';
 import '../../native/native_document_plan.dart';
 import '../../native/native_scan_plan.dart';
 import '../../services/local_playable_uri_resolver.dart';
@@ -15,7 +16,6 @@ import 'android_media_library.dart';
 import 'audio_file_scanner.dart';
 import 'audio_file_types.dart';
 import 'cue_sheet.dart';
-import 'cue_track_uri.dart';
 import 'directory_readability.dart';
 import 'folder_location.dart';
 import 'local_file_stat.dart';
@@ -24,7 +24,6 @@ import 'local_root_fault.dart';
 import 'local_scan_report.dart';
 import 'local_track_mapper.dart';
 import 'native_audio_file_scanner.dart';
-import 'native_file_reads.dart';
 import 'saf_document_lister.dart';
 
 /// The tracks a local scan discovered, paired with a secret-free
@@ -323,10 +322,11 @@ class LocalMusicSource implements MusicSource {
   /// produce the same object with more work; and reusing it is what keeps a
   /// rescan from touching rows that did not change.
   ///
-  /// The decisions, reuse or read and then which row a read file gets, are
-  /// the Rust core's (native/linthra_core/src/scan/incremental.rs, through
-  /// [NativeScanPlan]); this sequences the walk, the stamps and the reads
-  /// around them, through the injected seams.
+  /// The rules are the Rust core's: which listed files are audio or CUE
+  /// sheets, and which tracks those sheets cut (src/scan/listing.rs); reuse
+  /// or read, and then which row a read file gets (src/scan/incremental.rs,
+  /// through [NativeScanPlan]). This sequences the walk, the stamps and the
+  /// tag reads around them, through the injected seams.
   Future<LocalScan> _scanFiles(
     String folder, {
     required bool isContentUri,
@@ -341,76 +341,49 @@ class LocalMusicSource implements MusicSource {
     final List<Track> tracks = <Track>[];
     final Map<String, LocalFileStamp> stamps = <String, LocalFileStamp>{};
     final Set<String> vanished = <String>{};
-    final Map<String, List<({String cuePath, CueSheetTrack track})>>
-        cueTracksByAudio =
-        <String, List<({String cuePath, CueSheetTrack track})>>{};
-    final Map<String, LocalFileStamp?> cueSheetStamps =
-        <String, LocalFileStamp?>{};
-    final Set<String> audioPaths = <String>{
-      for (final String path in files)
-        if (AudioFileTypes.isSupported(path)) p.normalize(path),
-    };
-    final List<String> cuePaths = <String>[
-      for (final String path in files)
-        if (p.extension(path).toLowerCase() == '.cue') path,
-    ];
-    final Map<String, LocalFileStamp?> stampedAhead = await _stampAhead(
-      <String>[
-        ...cuePaths,
-        for (final String path in files)
-          if (AudioFileTypes.isSupported(path)) path,
-      ],
-    );
+    final List<String> audio = <String>[];
+    final List<String> cuePaths = <String>[];
+    for (final String path in files) {
+      switch (AudioFileTypes.kindOf(path)) {
+        case LinthraScanKind.audio:
+          audio.add(path);
+        case LinthraScanKind.sheet:
+          cuePaths.add(path);
+      }
+    }
+    final Map<String, LocalFileStamp?> stampedAhead =
+        await _stampAhead(<String>[...cuePaths, ...audio]);
     Future<LocalFileStamp?> stampOf(String path) async =>
         stampedAhead.containsKey(path)
             ? stampedAhead[path]
             : _statReader.stamp(path);
-    for (final String cuePath in cuePaths) {
-      try {
-        cueSheetStamps[cuePath] = await stampOf(cuePath);
-        // An unreadable or stale cue sheet must not make its audio file
-        // disappear from the library.
-        final List<int>? bytes = await readScanFile(cuePath, _stallLimit);
-        if (bytes == null) continue;
-        final String contents = CueSheet.decode(bytes);
-        for (final CueSheetTrack cueTrack
-            in CueSheet.parse(cuePath, contents)) {
-          final String audioPath = p.normalize(cueTrack.audioPath);
-          if (!audioPaths.contains(audioPath)) continue;
-          cueTracksByAudio
-              .putIfAbsent(
-            audioPath,
-            () => <({String cuePath, CueSheetTrack track})>[],
-          )
-              .add((cuePath: cuePath, track: cueTrack));
-        }
-      } on FormatException {
-        continue;
-      }
+    // Every sheet is stamped before any is read, so a sheet that changes in
+    // between is read again by the next scan.
+    final Map<String, LocalFileStamp?> cueSheetStamps =
+        <String, LocalFileStamp?>{
+      for (final String cuePath in cuePaths) cuePath: await stampOf(cuePath),
+    };
+    final Map<int, List<rust.SheetCut>> cutsByAudio =
+        <int, List<rust.SheetCut>>{};
+    for (final rust.SheetCut cut in await _cutBySheets(audio, cuePaths)) {
+      cutsByAudio.putIfAbsent(cut.audio, () => <rust.SheetCut>[]).add(cut);
     }
     int reused = 0;
-    for (final String path in files) {
-      if (!AudioFileTypes.isSupported(path)) continue;
+    for (int a = 0; a < audio.length; a++) {
+      final String path = audio[a];
       final LocalFileStamp? stamp = await stampOf(path);
       if (stamp != null) stamps[path] = stamp;
 
-      final List<({String cuePath, CueSheetTrack track})> cueEntries =
-          cueTracksByAudio[p.normalize(path)] ??
-              const <({String cuePath, CueSheetTrack track})>[];
-      if (cueEntries.isNotEmpty) {
+      final List<rust.SheetCut>? cuts = cutsByAudio[a];
+      if (cuts != null) {
         stamps.remove(path);
         final List<({String cuePath, CueSheetTrack track, String uri})>
             identified = <({String cuePath, CueSheetTrack track, String uri})>[
-          for (final ({String cuePath, CueSheetTrack track}) entry
-              in cueEntries)
+          for (final rust.SheetCut cut in cuts)
             (
-              cuePath: entry.cuePath,
-              track: entry.track,
-              uri: CueTrackUri.forTrack(
-                audioPath: path,
-                cuePath: entry.cuePath,
-                trackNumber: entry.track.number,
-              ),
+              cuePath: cuePaths[cut.sheet],
+              track: _cueTrack(cut),
+              uri: cut.uri,
             ),
         ];
         final List<NativeScanCueEntry> cue = <NativeScanCueEntry>[
@@ -561,6 +534,37 @@ class LocalMusicSource implements MusicSource {
         readFailures: unreadable.length,
         unopenableNames: unopenable,
       ),
+    );
+  }
+
+  /// The tracks the sheets at [cuePaths] cut from [audio], read and cut in
+  /// the Rust core (native/linthra_core/src/scan/listing.rs). A sheet that
+  /// can't be read within [_stallLimit] cuts nothing, so its audio stays in
+  /// the library on its own.
+  Future<List<rust.SheetCut>> _cutBySheets(
+    List<String> audio,
+    List<String> cuePaths,
+  ) async {
+    if (audio.isEmpty || cuePaths.isEmpty) return const <rust.SheetCut>[];
+    await LinthraBridgeLoader.ensureReady();
+    return rust.cutBySheets(
+      audio: audio,
+      sheets: cuePaths,
+      stallLimitMs: _stallLimit.inMilliseconds,
+    );
+  }
+
+  static CueSheetTrack _cueTrack(rust.SheetCut cut) {
+    final int? endMs = cut.endMs;
+    return CueSheetTrack(
+      number: cut.number,
+      audioPath: cut.file,
+      start: Duration(milliseconds: cut.startMs),
+      end: endMs == null ? null : Duration(milliseconds: endMs),
+      title: cut.title,
+      performer: cut.performer,
+      album: cut.album,
+      albumPerformer: cut.albumPerformer,
     );
   }
 

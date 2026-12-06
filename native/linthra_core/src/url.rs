@@ -1,6 +1,7 @@
 //! Writing URLs as Dart's `Uri` wrote them, for the server clients: a query
 //! as `Uri.replace(queryParameters:)` encodes one, a path segment as
-//! `Uri.parse` normalizes one.
+//! `Uri.parse` normalizes one, a component as `Uri.encodeComponent` writes
+//! one.
 
 const HEX: &[u8; 16] = b"0123456789ABCDEF";
 
@@ -48,6 +49,23 @@ pub fn query_component(out: &mut String, text: &str) {
             _ if is_unreserved(b) => out.push(char::from(b)),
             b' ' => out.push('+'),
             _ => push_escaped(out, b),
+        }
+    }
+}
+
+/// Appends `text` as `Uri.encodeComponent` writes it: ASCII letters, digits
+/// and `-_.!~*'()` as they are, every other UTF-8 byte as `%XX`.
+pub fn component(out: &mut String, text: &str) {
+    for b in text.bytes() {
+        if b.is_ascii_alphanumeric()
+            || matches!(
+                b,
+                b'-' | b'_' | b'.' | b'!' | b'~' | b'*' | b'\'' | b'(' | b')'
+            )
+        {
+            out.push(char::from(b));
+        } else {
+            push_escaped(out, b);
         }
     }
 }
