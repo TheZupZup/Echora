@@ -42,7 +42,7 @@ void main() {
       id: 'p',
       name: 'Road',
       source: PlaylistSource.local,
-      trackIds: const <String>[],
+      trackIds: <String>[],
     );
     final PlaylistAddPlan plan = PlaylistAddPlan.of(
       playlist: playlist,
