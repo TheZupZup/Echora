@@ -1259,1062 +1259,6 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get playerClose;
 
-  /// No description provided for @playerNothingPlayingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing playing'**
-  String get playerNothingPlayingTitle;
-
-  /// No description provided for @playerNothingPlayingMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a track to start listening.'**
-  String get playerNothingPlayingMessage;
-
-  /// No description provided for @playerPlay.
-  ///
-  /// In en, this message translates to:
-  /// **'Play'**
-  String get playerPlay;
-
-  /// No description provided for @playerPause.
-  ///
-  /// In en, this message translates to:
-  /// **'Pause'**
-  String get playerPause;
-
-  /// No description provided for @playerPrevious.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous'**
-  String get playerPrevious;
-
-  /// No description provided for @playerNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next'**
-  String get playerNext;
-
-  /// Screen reader label for the spinner that replaces play/pause.
-  ///
-  /// In en, this message translates to:
-  /// **'Buffering'**
-  String get playerBuffering;
-
-  /// Small status line on the full player during a re-buffer.
-  ///
-  /// In en, this message translates to:
-  /// **'Buffering…'**
-  String get playerBufferingHint;
-
-  /// No description provided for @playerReconnecting.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconnecting…'**
-  String get playerReconnecting;
-
-  /// No description provided for @playerShuffle.
-  ///
-  /// In en, this message translates to:
-  /// **'Shuffle'**
-  String get playerShuffle;
-
-  /// No description provided for @playerShuffleOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Shuffle on'**
-  String get playerShuffleOn;
-
-  /// Repeat button when repeat is off.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeat'**
-  String get playerRepeatOff;
-
-  /// No description provided for @playerRepeatAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeat all'**
-  String get playerRepeatAll;
-
-  /// No description provided for @playerRepeatOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Repeat one'**
-  String get playerRepeatOne;
-
-  /// No description provided for @playerFavorite.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorite'**
-  String get playerFavorite;
-
-  /// No description provided for @playerRemoveFavorite.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from favorites'**
-  String get playerRemoveFavorite;
-
-  /// No description provided for @playerAddToPlaylist.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to playlist'**
-  String get playerAddToPlaylist;
-
-  /// No description provided for @playerQueue.
-  ///
-  /// In en, this message translates to:
-  /// **'Queue'**
-  String get playerQueue;
-
-  /// No description provided for @playerShowQueue.
-  ///
-  /// In en, this message translates to:
-  /// **'Show queue'**
-  String get playerShowQueue;
-
-  /// No description provided for @playerHideQueue.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide queue'**
-  String get playerHideQueue;
-
-  /// No description provided for @playerLyrics.
-  ///
-  /// In en, this message translates to:
-  /// **'Lyrics'**
-  String get playerLyrics;
-
-  /// No description provided for @playerHideLyrics.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide lyrics'**
-  String get playerHideLyrics;
-
-  /// No description provided for @playerSleepTimer.
-  ///
-  /// In en, this message translates to:
-  /// **'Sleep timer'**
-  String get playerSleepTimer;
-
-  /// No description provided for @playerSleepTimerOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Sleep timer (on)'**
-  String get playerSleepTimerOn;
-
-  /// No description provided for @playerMute.
-  ///
-  /// In en, this message translates to:
-  /// **'Mute'**
-  String get playerMute;
-
-  /// No description provided for @playerUnmute.
-  ///
-  /// In en, this message translates to:
-  /// **'Unmute'**
-  String get playerUnmute;
-
-  /// No description provided for @playerVolume.
-  ///
-  /// In en, this message translates to:
-  /// **'Volume'**
-  String get playerVolume;
-
-  /// Volume level read by screen readers.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent}%'**
-  String playerVolumePercent(int percent);
-
-  /// No description provided for @playerCasting.
-  ///
-  /// In en, this message translates to:
-  /// **'Casting'**
-  String get playerCasting;
-
-  /// {device} is the name the cast device reports.
-  ///
-  /// In en, this message translates to:
-  /// **'Casting to {device}'**
-  String playerCastingTo(String device);
-
-  /// No description provided for @playerPosition.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback position'**
-  String get playerPosition;
-
-  /// Screen reader value of the seek bar, e.g. 1:05 of 3:40.
-  ///
-  /// In en, this message translates to:
-  /// **'{position} of {duration}'**
-  String playerPositionOf(String position, String duration);
-
-  /// Seek bar value when the track length isn't known yet.
-  ///
-  /// In en, this message translates to:
-  /// **'Unknown'**
-  String get playerPositionUnknown;
-
-  /// No description provided for @castTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Cast'**
-  String get castTitle;
-
-  /// No description provided for @castTemporarilyUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Casting is temporarily unavailable'**
-  String get castTemporarilyUnavailable;
-
-  /// No description provided for @castNotAvailableHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Casting isn\'t available here'**
-  String get castNotAvailableHere;
-
-  /// No description provided for @castNeedsMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Streaming to Chromecast needs Android or iOS. The control is here; pick a device on a supported platform to cast.'**
-  String get castNeedsMobile;
-
-  /// No description provided for @castNoDevices.
-  ///
-  /// In en, this message translates to:
-  /// **'No cast devices'**
-  String get castNoDevices;
-
-  /// No description provided for @castSameWifi.
-  ///
-  /// In en, this message translates to:
-  /// **'Make sure a cast device is on the same Wi-Fi network.'**
-  String get castSameWifi;
-
-  /// No description provided for @castSearchAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Search again'**
-  String get castSearchAgain;
-
-  /// No description provided for @castConnectingTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Connecting to {device}…'**
-  String castConnectingTo(String device);
-
-  /// No description provided for @castSearching.
-  ///
-  /// In en, this message translates to:
-  /// **'Searching for devices…'**
-  String get castSearching;
-
-  /// No description provided for @castNoDevicesFound.
-  ///
-  /// In en, this message translates to:
-  /// **'No devices found'**
-  String get castNoDevicesFound;
-
-  /// No description provided for @castForgetDeviceQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Forget this device?'**
-  String get castForgetDeviceQuestion;
-
-  /// No description provided for @castForgetDeviceBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra will stop checking that {device} is the same device it cast to before, and will trust whichever device answers to that name next time. Do this if you replaced it.'**
-  String castForgetDeviceBody(String device);
-
-  /// No description provided for @commonCancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get commonCancel;
-
-  /// No description provided for @playlistNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Playlist not found'**
-  String get playlistNotFound;
-
-  /// No description provided for @playlistMaybeDeleted.
-  ///
-  /// In en, this message translates to:
-  /// **'It may have been deleted.'**
-  String get playlistMaybeDeleted;
-
-  /// No description provided for @playlistActions.
-  ///
-  /// In en, this message translates to:
-  /// **'Playlist actions'**
-  String get playlistActions;
-
-  /// No description provided for @playlistRename.
-  ///
-  /// In en, this message translates to:
-  /// **'Rename'**
-  String get playlistRename;
-
-  /// No description provided for @playlistDownloadAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Download all'**
-  String get playlistDownloadAll;
-
-  /// No description provided for @playlistDelete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete playlist'**
-  String get playlistDelete;
-
-  /// No description provided for @playlistLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading playlist'**
-  String get playlistLoading;
-
-  /// No description provided for @playlistLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t load this playlist'**
-  String get playlistLoadFailed;
-
-  /// No description provided for @commonTryAgainInAMoment.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again in a moment.'**
-  String get commonTryAgainInAMoment;
-
-  /// No description provided for @playlistNoSongs.
-  ///
-  /// In en, this message translates to:
-  /// **'No songs yet'**
-  String get playlistNoSongs;
-
-  /// No description provided for @playlistMissingSongs.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 song is no longer in your library.} other{{count} songs are no longer in your library.}}'**
-  String playlistMissingSongs(int count);
-
-  /// No description provided for @playlistAddSongsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Add songs from your library or the Now Playing screen.'**
-  String get playlistAddSongsHint;
-
-  /// No description provided for @playlistTrackActions.
-  ///
-  /// In en, this message translates to:
-  /// **'Track actions'**
-  String get playlistTrackActions;
-
-  /// No description provided for @playlistAddToFavorites.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to favorites'**
-  String get playlistAddToFavorites;
-
-  /// No description provided for @playlistPlayNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Play next'**
-  String get playlistPlayNext;
-
-  /// No description provided for @playlistAddToQueue.
-  ///
-  /// In en, this message translates to:
-  /// **'Add to queue'**
-  String get playlistAddToQueue;
-
-  /// No description provided for @playlistRemoveFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from playlist'**
-  String get playlistRemoveFrom;
-
-  /// No description provided for @playlistCancelSelection.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel selection'**
-  String get playlistCancelSelection;
-
-  /// No description provided for @playlistRemoveOfflineCopies.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove offline copies'**
-  String get playlistRemoveOfflineCopies;
-
-  /// No description provided for @playlistRemoveFromLinthra.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from Linthra'**
-  String get playlistRemoveFromLinthra;
-
-  /// No description provided for @playlistDeleteQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete playlist “{name}”? This removes the playlist from Linthra. Synced playlists may also be removed from the server if sync is enabled.'**
-  String playlistDeleteQuestion(String name);
-
-  /// No description provided for @playlistDeleteConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get playlistDeleteConfirm;
-
-  /// No description provided for @playlistRemovedOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Removed “{title}” from playlist.'**
-  String playlistRemovedOne(String title);
-
-  /// No description provided for @playlistUndo.
-  ///
-  /// In en, this message translates to:
-  /// **'Undo'**
-  String get playlistUndo;
-
-  /// No description provided for @playlistRemoveOneQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove “{title}” from this playlist?'**
-  String playlistRemoveOneQuestion(String title);
-
-  /// No description provided for @playlistRemoveManyQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove {count} songs from this playlist?'**
-  String playlistRemoveManyQuestion(int count);
-
-  /// No description provided for @playlistRemoveConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove'**
-  String get playlistRemoveConfirm;
-
-  /// No description provided for @playlistRemovedSingle.
-  ///
-  /// In en, this message translates to:
-  /// **'Removed 1 song from playlist.'**
-  String get playlistRemovedSingle;
-
-  /// No description provided for @playlistRemovedMany.
-  ///
-  /// In en, this message translates to:
-  /// **'Removed {count} songs from playlist.'**
-  String playlistRemovedMany(int count);
-
-  /// No description provided for @playlistNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New playlist'**
-  String get playlistNew;
-
-  /// No description provided for @favoritesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites'**
-  String get favoritesTitle;
-
-  /// No description provided for @mixFavoritesDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Tracks you’ve liked'**
-  String get mixFavoritesDescription;
-
-  /// No description provided for @mixesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Smart mixes'**
-  String get mixesTitle;
-
-  /// No description provided for @mixesMadeByLinthra.
-  ///
-  /// In en, this message translates to:
-  /// **'Made by Linthra'**
-  String get mixesMadeByLinthra;
-
-  /// No description provided for @playlistsLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading playlists'**
-  String get playlistsLoading;
-
-  /// No description provided for @playlistsNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No playlists yet'**
-  String get playlistsNone;
-
-  /// No description provided for @playlistsNoneSynced.
-  ///
-  /// In en, this message translates to:
-  /// **'Create one with “New playlist”. Your server playlists appear here after you sync your library.'**
-  String get playlistsNoneSynced;
-
-  /// No description provided for @playlistsNoneLocal.
-  ///
-  /// In en, this message translates to:
-  /// **'Create one with “New playlist”, or sign in to Jellyfin or Navidrome in Settings to import your server playlists.'**
-  String get playlistsNoneLocal;
-
-  /// No description provided for @playlistsLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t load your playlists'**
-  String get playlistsLoadFailed;
-
-  /// No description provided for @playlistAddManyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Add {count} songs to playlist'**
-  String playlistAddManyTitle(int count);
-
-  /// No description provided for @playlistsCreateToAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Create one to start adding songs.'**
-  String get playlistsCreateToAdd;
-
-  /// No description provided for @playlistCreate.
-  ///
-  /// In en, this message translates to:
-  /// **'Create'**
-  String get playlistCreate;
-
-  /// No description provided for @playlistRenameTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Rename playlist'**
-  String get playlistRenameTitle;
-
-  /// No description provided for @playlistSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get playlistSave;
-
-  /// No description provided for @playlistName.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get playlistName;
-
-  /// No description provided for @playlistNameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'My playlist'**
-  String get playlistNameHint;
-
-  /// No description provided for @playlistDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Description (optional)'**
-  String get playlistDescription;
-
-  /// No description provided for @playlistSyncWith.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync with {server}'**
-  String playlistSyncWith(String server);
-
-  /// No description provided for @playlistSyncWithHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Create this playlist on your server too.'**
-  String get playlistSyncWithHint;
-
-  /// No description provided for @playlistSyncTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync to'**
-  String get playlistSyncTo;
-
-  /// No description provided for @playlistDeviceOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'On this device only'**
-  String get playlistDeviceOnly;
-
-  /// No description provided for @favoritesLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading favorites'**
-  String get favoritesLoading;
-
-  /// No description provided for @favoritesNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No favorites yet'**
-  String get favoritesNone;
-
-  /// No description provided for @favoritesNoneHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the heart on a track to add it here.'**
-  String get favoritesNoneHint;
-
-  /// No description provided for @favoritesLoadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t load your favorites'**
-  String get favoritesLoadFailed;
-
-  /// No description provided for @mixNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'Mix not found'**
-  String get mixNotFound;
-
-  /// No description provided for @mixNoLongerAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'This smart mix is no longer available.'**
-  String get mixNoLongerAvailable;
-
-  /// No description provided for @mixLoadingTracks.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading tracks'**
-  String get mixLoadingTracks;
-
-  /// No description provided for @mixBuildFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t build this mix'**
-  String get mixBuildFailed;
-
-  /// No description provided for @mixEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing here yet'**
-  String get mixEmpty;
-
-  /// No description provided for @mixesLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading smart mixes'**
-  String get mixesLoading;
-
-  /// No description provided for @mixesBuildFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t build your mixes'**
-  String get mixesBuildFailed;
-
-  /// No description provided for @playlistOnlyServerTracks.
-  ///
-  /// In en, this message translates to:
-  /// **'Only {server} tracks can be added to {name}.'**
-  String playlistOnlyServerTracks(String server, String name);
-
-  /// No description provided for @playlistAlreadyHasOne.
-  ///
-  /// In en, this message translates to:
-  /// **'That song\'s already in {name}.'**
-  String playlistAlreadyHasOne(String name);
-
-  /// No description provided for @playlistAlreadyHasMany.
-  ///
-  /// In en, this message translates to:
-  /// **'Those songs are already in {name}.'**
-  String playlistAlreadyHasMany(String name);
-
-  /// No description provided for @playlistAddedOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Added to {name}.'**
-  String playlistAddedOne(String name);
-
-  /// No description provided for @playlistAddedMany.
-  ///
-  /// In en, this message translates to:
-  /// **'Added {count} songs to {name}.'**
-  String playlistAddedMany(int count, String name);
-
-  /// No description provided for @playlistAddedWithSkipped.
-  ///
-  /// In en, this message translates to:
-  /// **'{base} {count} skipped (already added or not supported).'**
-  String playlistAddedWithSkipped(String base, int count);
-
-  /// No description provided for @playlistSongCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 song} other{{count} songs}}'**
-  String playlistSongCount(int count);
-
-  /// No description provided for @playlistSyncFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Sync failed'**
-  String get playlistSyncFailed;
-
-  /// No description provided for @mixRecentlyAddedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Recently added'**
-  String get mixRecentlyAddedTitle;
-
-  /// No description provided for @mixRecentlyAddedDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'New in your library'**
-  String get mixRecentlyAddedDescription;
-
-  /// No description provided for @mixRecentlyAddedEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a music folder or sync a server to fill your library.'**
-  String get mixRecentlyAddedEmptyHint;
-
-  /// No description provided for @mixRecentlyPlayedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Recently played'**
-  String get mixRecentlyPlayedTitle;
-
-  /// No description provided for @mixRecentlyPlayedDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Jump back in'**
-  String get mixRecentlyPlayedDescription;
-
-  /// No description provided for @mixRecentlyPlayedEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Play some music and it’ll show up here.'**
-  String get mixRecentlyPlayedEmptyHint;
-
-  /// No description provided for @mixMostPlayedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Most played'**
-  String get mixMostPlayedTitle;
-
-  /// No description provided for @mixMostPlayedDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'The songs you reach for'**
-  String get mixMostPlayedDescription;
-
-  /// No description provided for @mixMostPlayedEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your most-played tracks appear here as you listen.'**
-  String get mixMostPlayedEmptyHint;
-
-  /// No description provided for @mixFavoritesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Favorites'**
-  String get mixFavoritesTitle;
-
-  /// No description provided for @mixFavoritesEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the heart on a track to add it here.'**
-  String get mixFavoritesEmptyHint;
-
-  /// No description provided for @mixDownloadedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloaded'**
-  String get mixDownloadedTitle;
-
-  /// No description provided for @mixDownloadedDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Available offline'**
-  String get mixDownloadedDescription;
-
-  /// No description provided for @mixDownloadedEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Download tracks for offline and they’ll appear here.'**
-  String get mixDownloadedEmptyHint;
-
-  /// No description provided for @mixRandomTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Random mix'**
-  String get mixRandomTitle;
-
-  /// No description provided for @mixRandomDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A fresh shuffle every time'**
-  String get mixRandomDescription;
-
-  /// No description provided for @mixRandomEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Add some music and Linthra will shuffle up a mix.'**
-  String get mixRandomEmptyHint;
-
-  /// No description provided for @mixNeverPlayedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Never played'**
-  String get mixNeverPlayedTitle;
-
-  /// No description provided for @mixNeverPlayedDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Hidden gems you haven’t heard yet'**
-  String get mixNeverPlayedDescription;
-
-  /// No description provided for @mixNeverPlayedEmptyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Once you’ve heard everything, this mix will be empty.'**
-  String get mixNeverPlayedEmptyHint;
-
-  /// No description provided for @castForget.
-  ///
-  /// In en, this message translates to:
-  /// **'Forget'**
-  String get castForget;
-
-  /// No description provided for @castForgetFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra couldn\'t forget {device}.'**
-  String castForgetFailed(String device);
-
-  /// No description provided for @castForgotten.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra will check {device} again when it connects.'**
-  String castForgotten(String device);
-
-  /// No description provided for @castConnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected'**
-  String get castConnected;
-
-  /// No description provided for @castDisconnect.
-  ///
-  /// In en, this message translates to:
-  /// **'Disconnect'**
-  String get castDisconnect;
-
-  /// No description provided for @castMoreOptions.
-  ///
-  /// In en, this message translates to:
-  /// **'More options for {device}'**
-  String castMoreOptions(String device);
-
-  /// No description provided for @castForgetDevice.
-  ///
-  /// In en, this message translates to:
-  /// **'Forget this device'**
-  String get castForgetDevice;
-
-  /// No description provided for @castVolume.
-  ///
-  /// In en, this message translates to:
-  /// **'Cast volume'**
-  String get castVolume;
-
-  /// No description provided for @castNoVolumeControl.
-  ///
-  /// In en, this message translates to:
-  /// **'This device doesn\'t support volume control from Linthra.'**
-  String get castNoVolumeControl;
-
-  /// No description provided for @castTooltipUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Cast (temporarily unavailable)'**
-  String get castTooltipUnavailable;
-
-  /// No description provided for @castTooltipComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Cast (coming soon)'**
-  String get castTooltipComingSoon;
-
-  /// No description provided for @playerFailureSkipping.
-  ///
-  /// In en, this message translates to:
-  /// **'{reason}, skipping to the next song'**
-  String playerFailureSkipping(String reason);
-
-  /// No description provided for @failureKindPlaybackProblem.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback problem'**
-  String get failureKindPlaybackProblem;
-
-  /// No description provided for @failureKindFileUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'File unavailable'**
-  String get failureKindFileUnavailable;
-
-  /// No description provided for @failureKindSignInNeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign-in needed'**
-  String get failureKindSignInNeeded;
-
-  /// No description provided for @failureKindCantPlay.
-  ///
-  /// In en, this message translates to:
-  /// **'Can\'t play this track'**
-  String get failureKindCantPlay;
-
-  /// No description provided for @failureKindEngineUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio engine unavailable'**
-  String get failureKindEngineUnavailable;
-
-  /// No description provided for @autoSkipIntroTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sorry, Linthra couldn\'t play this song'**
-  String get autoSkipIntroTitle;
-
-  /// No description provided for @autoSkipIntroBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra can automatically move to the next song when a track can\'t be played after its recovery attempts, so your music doesn\'t stop.'**
-  String get autoSkipIntroBody;
-
-  /// No description provided for @autoSkipWhatHappened.
-  ///
-  /// In en, this message translates to:
-  /// **'What happened: {reason}.'**
-  String autoSkipWhatHappened(String reason);
-
-  /// No description provided for @autoSkipIntroDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.'**
-  String get autoSkipIntroDetails;
-
-  /// No description provided for @autoSkipAllow.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow automatic skip'**
-  String get autoSkipAllow;
-
-  /// No description provided for @commonNotNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Not now'**
-  String get commonNotNow;
-
-  /// No description provided for @commonHideDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide details'**
-  String get commonHideDetails;
-
-  /// No description provided for @commonDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Details'**
-  String get commonDetails;
-
-  /// No description provided for @lyricsPlayFromLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Play from this line'**
-  String get lyricsPlayFromLine;
-
-  /// No description provided for @queueSaveAsPlaylist.
-  ///
-  /// In en, this message translates to:
-  /// **'Save queue as playlist'**
-  String get queueSaveAsPlaylist;
-
-  /// No description provided for @queueClear.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear'**
-  String get queueClear;
-
-  /// No description provided for @queueClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close queue'**
-  String get queueClose;
-
-  /// No description provided for @queuePreviouslyPlayed.
-  ///
-  /// In en, this message translates to:
-  /// **'Previously played'**
-  String get queuePreviouslyPlayed;
-
-  /// No description provided for @queueNowPlaying.
-  ///
-  /// In en, this message translates to:
-  /// **'Now playing'**
-  String get queueNowPlaying;
-
-  /// No description provided for @queueUpNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Up next'**
-  String get queueUpNext;
-
-  /// No description provided for @queueRecentlyPlayed.
-  ///
-  /// In en, this message translates to:
-  /// **'Recently played'**
-  String get queueRecentlyPlayed;
-
-  /// No description provided for @playlistSavedSongs.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Saved 1 song to “{playlist}”.} other{Saved {count} songs to “{playlist}”.}}'**
-  String playlistSavedSongs(int count, String playlist);
-
-  /// No description provided for @queuePlayedToEnd.
-  ///
-  /// In en, this message translates to:
-  /// **'Played to the end'**
-  String get queuePlayedToEnd;
-
-  /// No description provided for @queueSkipped.
-  ///
-  /// In en, this message translates to:
-  /// **'Skipped'**
-  String get queueSkipped;
-
-  /// No description provided for @queueHistoryNote.
-  ///
-  /// In en, this message translates to:
-  /// **'The last {count} tracks of this session. Nothing is saved to disk.'**
-  String queueHistoryNote(int count);
-
-  /// No description provided for @queueRemove.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove from queue'**
-  String get queueRemove;
-
-  /// No description provided for @queueEmptyUpNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing up next. Use “Play next” or “Add to queue” from any song.'**
-  String get queueEmptyUpNext;
-
-  /// No description provided for @queueEmptyMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a track to start a queue.'**
-  String get queueEmptyMessage;
-
   /// No description provided for @shortcutPlayPause.
   ///
   /// In en, this message translates to:
@@ -3658,6 +2602,1062 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No active monthly GitHub sponsorship was found for this account.'**
   String get supportDialogNoSponsorship;
+
+  /// No description provided for @playerNothingPlayingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing playing'**
+  String get playerNothingPlayingTitle;
+
+  /// No description provided for @playerNothingPlayingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a track to start listening.'**
+  String get playerNothingPlayingMessage;
+
+  /// No description provided for @playerPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get playerPlay;
+
+  /// No description provided for @playerPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get playerPause;
+
+  /// No description provided for @playerPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get playerPrevious;
+
+  /// No description provided for @playerNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get playerNext;
+
+  /// Screen reader label for the spinner that replaces play/pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffering'**
+  String get playerBuffering;
+
+  /// Small status line on the full player during a re-buffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffering…'**
+  String get playerBufferingHint;
+
+  /// No description provided for @playerReconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting…'**
+  String get playerReconnecting;
+
+  /// No description provided for @playerShuffle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle'**
+  String get playerShuffle;
+
+  /// No description provided for @playerShuffleOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle on'**
+  String get playerShuffleOn;
+
+  /// Repeat button when repeat is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get playerRepeatOff;
+
+  /// No description provided for @playerRepeatAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat all'**
+  String get playerRepeatAll;
+
+  /// No description provided for @playerRepeatOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat one'**
+  String get playerRepeatOne;
+
+  /// No description provided for @playerFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite'**
+  String get playerFavorite;
+
+  /// No description provided for @playerRemoveFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get playerRemoveFavorite;
+
+  /// No description provided for @playerAddToPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to playlist'**
+  String get playerAddToPlaylist;
+
+  /// No description provided for @playerQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get playerQueue;
+
+  /// No description provided for @playerShowQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Show queue'**
+  String get playerShowQueue;
+
+  /// No description provided for @playerHideQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide queue'**
+  String get playerHideQueue;
+
+  /// No description provided for @playerLyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics'**
+  String get playerLyrics;
+
+  /// No description provided for @playerHideLyrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide lyrics'**
+  String get playerHideLyrics;
+
+  /// No description provided for @playerSleepTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer'**
+  String get playerSleepTimer;
+
+  /// No description provided for @playerSleepTimerOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep timer (on)'**
+  String get playerSleepTimerOn;
+
+  /// No description provided for @playerMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get playerMute;
+
+  /// No description provided for @playerUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get playerUnmute;
+
+  /// No description provided for @playerVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume'**
+  String get playerVolume;
+
+  /// Volume level read by screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String playerVolumePercent(int percent);
+
+  /// No description provided for @playerCasting.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting'**
+  String get playerCasting;
+
+  /// {device} is the name the cast device reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting to {device}'**
+  String playerCastingTo(String device);
+
+  /// No description provided for @playerPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback position'**
+  String get playerPosition;
+
+  /// Screen reader value of the seek bar, e.g. 1:05 of 3:40.
+  ///
+  /// In en, this message translates to:
+  /// **'{position} of {duration}'**
+  String playerPositionOf(String position, String duration);
+
+  /// Seek bar value when the track length isn't known yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get playerPositionUnknown;
+
+  /// No description provided for @castTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast'**
+  String get castTitle;
+
+  /// No description provided for @castTemporarilyUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting is temporarily unavailable'**
+  String get castTemporarilyUnavailable;
+
+  /// No description provided for @castNotAvailableHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Casting isn\'t available here'**
+  String get castNotAvailableHere;
+
+  /// No description provided for @castNeedsMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming to Chromecast needs Android or iOS. The control is here; pick a device on a supported platform to cast.'**
+  String get castNeedsMobile;
+
+  /// No description provided for @castNoDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'No cast devices'**
+  String get castNoDevices;
+
+  /// No description provided for @castSameWifi.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure a cast device is on the same Wi-Fi network.'**
+  String get castSameWifi;
+
+  /// No description provided for @castSearchAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Search again'**
+  String get castSearchAgain;
+
+  /// No description provided for @castConnectingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to {device}…'**
+  String castConnectingTo(String device);
+
+  /// No description provided for @castSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching for devices…'**
+  String get castSearching;
+
+  /// No description provided for @castNoDevicesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No devices found'**
+  String get castNoDevicesFound;
+
+  /// No description provided for @castForgetDeviceQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this device?'**
+  String get castForgetDeviceQuestion;
+
+  /// No description provided for @castForgetDeviceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra will stop checking that {device} is the same device it cast to before, and will trust whichever device answers to that name next time. Do this if you replaced it.'**
+  String castForgetDeviceBody(String device);
+
+  /// No description provided for @commonCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// No description provided for @playlistNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlist not found'**
+  String get playlistNotFound;
+
+  /// No description provided for @playlistMaybeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted.'**
+  String get playlistMaybeDeleted;
+
+  /// No description provided for @playlistActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlist actions'**
+  String get playlistActions;
+
+  /// No description provided for @playlistRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get playlistRename;
+
+  /// No description provided for @playlistDownloadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all'**
+  String get playlistDownloadAll;
+
+  /// No description provided for @playlistDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete playlist'**
+  String get playlistDelete;
+
+  /// No description provided for @playlistLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading playlist'**
+  String get playlistLoading;
+
+  /// No description provided for @playlistLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this playlist'**
+  String get playlistLoadFailed;
+
+  /// No description provided for @commonTryAgainInAMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get commonTryAgainInAMoment;
+
+  /// No description provided for @playlistNoSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'No songs yet'**
+  String get playlistNoSongs;
+
+  /// No description provided for @playlistMissingSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 song is no longer in your library.} other{{count} songs are no longer in your library.}}'**
+  String playlistMissingSongs(int count);
+
+  /// No description provided for @playlistAddSongsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add songs from your library or the Now Playing screen.'**
+  String get playlistAddSongsHint;
+
+  /// No description provided for @playlistTrackActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Track actions'**
+  String get playlistTrackActions;
+
+  /// No description provided for @playlistAddToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get playlistAddToFavorites;
+
+  /// No description provided for @playlistPlayNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Play next'**
+  String get playlistPlayNext;
+
+  /// No description provided for @playlistAddToQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to queue'**
+  String get playlistAddToQueue;
+
+  /// No description provided for @playlistRemoveFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from playlist'**
+  String get playlistRemoveFrom;
+
+  /// No description provided for @playlistCancelSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel selection'**
+  String get playlistCancelSelection;
+
+  /// No description provided for @playlistRemoveOfflineCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove offline copies'**
+  String get playlistRemoveOfflineCopies;
+
+  /// No description provided for @playlistRemoveFromLinthra.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Linthra'**
+  String get playlistRemoveFromLinthra;
+
+  /// No description provided for @playlistDeleteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete playlist “{name}”? This removes the playlist from Linthra. Synced playlists may also be removed from the server if sync is enabled.'**
+  String playlistDeleteQuestion(String name);
+
+  /// No description provided for @playlistDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get playlistDeleteConfirm;
+
+  /// No description provided for @playlistRemovedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed “{title}” from playlist.'**
+  String playlistRemovedOne(String title);
+
+  /// No description provided for @playlistUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get playlistUndo;
+
+  /// No description provided for @playlistRemoveOneQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{title}” from this playlist?'**
+  String playlistRemoveOneQuestion(String title);
+
+  /// No description provided for @playlistRemoveManyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {count} songs from this playlist?'**
+  String playlistRemoveManyQuestion(int count);
+
+  /// No description provided for @playlistRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get playlistRemoveConfirm;
+
+  /// No description provided for @playlistRemovedSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed 1 song from playlist.'**
+  String get playlistRemovedSingle;
+
+  /// No description provided for @playlistRemovedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {count} songs from playlist.'**
+  String playlistRemovedMany(int count);
+
+  /// No description provided for @playlistNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New playlist'**
+  String get playlistNew;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favoritesTitle;
+
+  /// No description provided for @mixFavoritesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracks you’ve liked'**
+  String get mixFavoritesDescription;
+
+  /// No description provided for @mixesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart mixes'**
+  String get mixesTitle;
+
+  /// No description provided for @mixesMadeByLinthra.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by Linthra'**
+  String get mixesMadeByLinthra;
+
+  /// No description provided for @playlistsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading playlists'**
+  String get playlistsLoading;
+
+  /// No description provided for @playlistsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No playlists yet'**
+  String get playlistsNone;
+
+  /// No description provided for @playlistsNoneSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one with “New playlist”. Your server playlists appear here after you sync your library.'**
+  String get playlistsNoneSynced;
+
+  /// No description provided for @playlistsNoneLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one with “New playlist”, or sign in to Jellyfin or Navidrome in Settings to import your server playlists.'**
+  String get playlistsNoneLocal;
+
+  /// No description provided for @playlistsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your playlists'**
+  String get playlistsLoadFailed;
+
+  /// No description provided for @playlistAddManyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} songs to playlist'**
+  String playlistAddManyTitle(int count);
+
+  /// No description provided for @playlistsCreateToAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one to start adding songs.'**
+  String get playlistsCreateToAdd;
+
+  /// No description provided for @playlistCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get playlistCreate;
+
+  /// No description provided for @playlistRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename playlist'**
+  String get playlistRenameTitle;
+
+  /// No description provided for @playlistSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get playlistSave;
+
+  /// No description provided for @playlistName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get playlistName;
+
+  /// No description provided for @playlistNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'My playlist'**
+  String get playlistNameHint;
+
+  /// No description provided for @playlistDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get playlistDescription;
+
+  /// No description provided for @playlistSyncWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync with {server}'**
+  String playlistSyncWith(String server);
+
+  /// No description provided for @playlistSyncWithHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create this playlist on your server too.'**
+  String get playlistSyncWithHint;
+
+  /// No description provided for @playlistSyncTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync to'**
+  String get playlistSyncTo;
+
+  /// No description provided for @playlistDeviceOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device only'**
+  String get playlistDeviceOnly;
+
+  /// No description provided for @favoritesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading favorites'**
+  String get favoritesLoading;
+
+  /// No description provided for @favoritesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get favoritesNone;
+
+  /// No description provided for @favoritesNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the heart on a track to add it here.'**
+  String get favoritesNoneHint;
+
+  /// No description provided for @favoritesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your favorites'**
+  String get favoritesLoadFailed;
+
+  /// No description provided for @mixNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix not found'**
+  String get mixNotFound;
+
+  /// No description provided for @mixNoLongerAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This smart mix is no longer available.'**
+  String get mixNoLongerAvailable;
+
+  /// No description provided for @mixLoadingTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading tracks'**
+  String get mixLoadingTracks;
+
+  /// No description provided for @mixBuildFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t build this mix'**
+  String get mixBuildFailed;
+
+  /// No description provided for @mixEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get mixEmpty;
+
+  /// No description provided for @mixesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading smart mixes'**
+  String get mixesLoading;
+
+  /// No description provided for @mixesBuildFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t build your mixes'**
+  String get mixesBuildFailed;
+
+  /// No description provided for @playlistOnlyServerTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {server} tracks can be added to {name}.'**
+  String playlistOnlyServerTracks(String server, String name);
+
+  /// No description provided for @playlistAlreadyHasOne.
+  ///
+  /// In en, this message translates to:
+  /// **'That song\'s already in {name}.'**
+  String playlistAlreadyHasOne(String name);
+
+  /// No description provided for @playlistAlreadyHasMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Those songs are already in {name}.'**
+  String playlistAlreadyHasMany(String name);
+
+  /// No description provided for @playlistAddedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {name}.'**
+  String playlistAddedOne(String name);
+
+  /// No description provided for @playlistAddedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} songs to {name}.'**
+  String playlistAddedMany(int count, String name);
+
+  /// No description provided for @playlistAddedWithSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} {count} skipped (already added or not supported).'**
+  String playlistAddedWithSkipped(String base, int count);
+
+  /// No description provided for @playlistSongCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 song} other{{count} songs}}'**
+  String playlistSongCount(int count);
+
+  /// No description provided for @playlistSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get playlistSyncFailed;
+
+  /// No description provided for @mixRecentlyAddedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently added'**
+  String get mixRecentlyAddedTitle;
+
+  /// No description provided for @mixRecentlyAddedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'New in your library'**
+  String get mixRecentlyAddedDescription;
+
+  /// No description provided for @mixRecentlyAddedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a music folder or sync a server to fill your library.'**
+  String get mixRecentlyAddedEmptyHint;
+
+  /// No description provided for @mixRecentlyPlayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently played'**
+  String get mixRecentlyPlayedTitle;
+
+  /// No description provided for @mixRecentlyPlayedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump back in'**
+  String get mixRecentlyPlayedDescription;
+
+  /// No description provided for @mixRecentlyPlayedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Play some music and it’ll show up here.'**
+  String get mixRecentlyPlayedEmptyHint;
+
+  /// No description provided for @mixMostPlayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Most played'**
+  String get mixMostPlayedTitle;
+
+  /// No description provided for @mixMostPlayedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The songs you reach for'**
+  String get mixMostPlayedDescription;
+
+  /// No description provided for @mixMostPlayedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your most-played tracks appear here as you listen.'**
+  String get mixMostPlayedEmptyHint;
+
+  /// No description provided for @mixFavoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get mixFavoritesTitle;
+
+  /// No description provided for @mixFavoritesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the heart on a track to add it here.'**
+  String get mixFavoritesEmptyHint;
+
+  /// No description provided for @mixDownloadedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get mixDownloadedTitle;
+
+  /// No description provided for @mixDownloadedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Available offline'**
+  String get mixDownloadedDescription;
+
+  /// No description provided for @mixDownloadedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download tracks for offline and they’ll appear here.'**
+  String get mixDownloadedEmptyHint;
+
+  /// No description provided for @mixRandomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Random mix'**
+  String get mixRandomTitle;
+
+  /// No description provided for @mixRandomDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh shuffle every time'**
+  String get mixRandomDescription;
+
+  /// No description provided for @mixRandomEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add some music and Linthra will shuffle up a mix.'**
+  String get mixRandomEmptyHint;
+
+  /// No description provided for @mixNeverPlayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Never played'**
+  String get mixNeverPlayedTitle;
+
+  /// No description provided for @mixNeverPlayedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden gems you haven’t heard yet'**
+  String get mixNeverPlayedDescription;
+
+  /// No description provided for @mixNeverPlayedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you’ve heard everything, this mix will be empty.'**
+  String get mixNeverPlayedEmptyHint;
+
+  /// No description provided for @castForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget'**
+  String get castForget;
+
+  /// No description provided for @castForgetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra couldn\'t forget {device}.'**
+  String castForgetFailed(String device);
+
+  /// No description provided for @castForgotten.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra will check {device} again when it connects.'**
+  String castForgotten(String device);
+
+  /// No description provided for @castConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get castConnected;
+
+  /// No description provided for @castDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get castDisconnect;
+
+  /// No description provided for @castMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options for {device}'**
+  String castMoreOptions(String device);
+
+  /// No description provided for @castForgetDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget this device'**
+  String get castForgetDevice;
+
+  /// No description provided for @castVolume.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast volume'**
+  String get castVolume;
+
+  /// No description provided for @castNoVolumeControl.
+  ///
+  /// In en, this message translates to:
+  /// **'This device doesn\'t support volume control from Linthra.'**
+  String get castNoVolumeControl;
+
+  /// No description provided for @castTooltipUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast (temporarily unavailable)'**
+  String get castTooltipUnavailable;
+
+  /// No description provided for @castTooltipComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Cast (coming soon)'**
+  String get castTooltipComingSoon;
+
+  /// No description provided for @playerFailureSkipping.
+  ///
+  /// In en, this message translates to:
+  /// **'{reason}, skipping to the next song'**
+  String playerFailureSkipping(String reason);
+
+  /// No description provided for @failureKindPlaybackProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback problem'**
+  String get failureKindPlaybackProblem;
+
+  /// No description provided for @failureKindFileUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'File unavailable'**
+  String get failureKindFileUnavailable;
+
+  /// No description provided for @failureKindSignInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in needed'**
+  String get failureKindSignInNeeded;
+
+  /// No description provided for @failureKindCantPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t play this track'**
+  String get failureKindCantPlay;
+
+  /// No description provided for @failureKindEngineUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio engine unavailable'**
+  String get failureKindEngineUnavailable;
+
+  /// No description provided for @autoSkipIntroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, Linthra couldn\'t play this song'**
+  String get autoSkipIntroTitle;
+
+  /// No description provided for @autoSkipIntroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra can automatically move to the next song when a track can\'t be played after its recovery attempts, so your music doesn\'t stop.'**
+  String get autoSkipIntroBody;
+
+  /// No description provided for @autoSkipWhatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened: {reason}.'**
+  String autoSkipWhatHappened(String reason);
+
+  /// No description provided for @autoSkipIntroDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.'**
+  String get autoSkipIntroDetails;
+
+  /// No description provided for @autoSkipAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow automatic skip'**
+  String get autoSkipAllow;
+
+  /// No description provided for @commonNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get commonNotNow;
+
+  /// No description provided for @commonHideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide details'**
+  String get commonHideDetails;
+
+  /// No description provided for @commonDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get commonDetails;
+
+  /// No description provided for @lyricsPlayFromLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Play from this line'**
+  String get lyricsPlayFromLine;
+
+  /// No description provided for @queueSaveAsPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Save queue as playlist'**
+  String get queueSaveAsPlaylist;
+
+  /// No description provided for @queueClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get queueClear;
+
+  /// No description provided for @queueClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close queue'**
+  String get queueClose;
+
+  /// No description provided for @queuePreviouslyPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Previously played'**
+  String get queuePreviouslyPlayed;
+
+  /// No description provided for @queueNowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
+  String get queueNowPlaying;
+
+  /// No description provided for @queueUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get queueUpNext;
+
+  /// No description provided for @queueRecentlyPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently played'**
+  String get queueRecentlyPlayed;
+
+  /// No description provided for @playlistSavedSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Saved 1 song to “{playlist}”.} other{Saved {count} songs to “{playlist}”.}}'**
+  String playlistSavedSongs(int count, String playlist);
+
+  /// No description provided for @queuePlayedToEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Played to the end'**
+  String get queuePlayedToEnd;
+
+  /// No description provided for @queueSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get queueSkipped;
+
+  /// No description provided for @queueHistoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The last {count} tracks of this session. Nothing is saved to disk.'**
+  String queueHistoryNote(int count);
+
+  /// No description provided for @queueRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from queue'**
+  String get queueRemove;
+
+  /// No description provided for @queueEmptyUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing up next. Use “Play next” or “Add to queue” from any song.'**
+  String get queueEmptyUpNext;
+
+  /// No description provided for @queueEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a track to start a queue.'**
+  String get queueEmptyMessage;
 
   /// No description provided for @unsavedPlaylistSongs.
   ///
