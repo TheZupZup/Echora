@@ -1293,6 +1293,90 @@ class AppLocalizationsFr extends AppLocalizations {
   String get queueUpNext => 'À suivre';
 
   @override
+  String get mediaSongs => 'Titres';
+
+  @override
+  String get mediaAlbums => 'Albums';
+
+  @override
+  String get mediaArtists => 'Artistes';
+
+  @override
+  String get mediaPlaylists => 'Playlists';
+
+  @override
+  String get mediaFavorites => 'Favoris';
+
+  @override
+  String get mediaOffline => 'Hors ligne';
+
+  @override
+  String get mediaQueue => 'File d’attente';
+
+  @override
+  String get mediaSyncFirst => 'Synchronisez d’abord votre bibliothèque';
+
+  @override
+  String get mediaNoAlbums => 'Aucun album pour l’instant';
+
+  @override
+  String get mediaNoArtists => 'Aucun artiste pour l’instant';
+
+  @override
+  String get mediaNoPlaylists => 'Aucune playlist pour l’instant';
+
+  @override
+  String get mediaNoFavorites => 'Aucun favori pour l’instant';
+
+  @override
+  String get mediaNoOffline => 'Aucun titre hors ligne pour l’instant';
+
+  @override
+  String mediaTrackCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres',
+      one: '1 titre',
+      zero: '0 titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSongCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres',
+      one: '1 titre',
+      zero: '0 titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaAlbumCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count albums',
+      one: '1 album',
+      zero: '0 album',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mediaShuffleAction => 'Aléatoire';
+
+  @override
+  String get mediaFavoriteAction => 'Favori';
+
+  @override
+  String get mediaPlaybackChannel => 'Lecture Linthra';
+
+  @override
   String get queueRecentlyPlayed => 'Écoutés récemment';
 
   @override

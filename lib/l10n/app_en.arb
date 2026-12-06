@@ -750,6 +750,46 @@
   "queuePreviouslyPlayed": "Previously played",
   "queueNowPlaying": "Now playing",
   "queueUpNext": "Up next",
+  "mediaSongs": "Songs",
+  "mediaAlbums": "Albums",
+  "mediaArtists": "Artists",
+  "mediaPlaylists": "Playlists",
+  "mediaFavorites": "Favorites",
+  "mediaOffline": "Offline",
+  "mediaQueue": "Queue",
+  "mediaSyncFirst": "Sync your library first",
+  "mediaNoAlbums": "No albums yet",
+  "mediaNoArtists": "No artists yet",
+  "mediaNoPlaylists": "No playlists yet",
+  "mediaNoFavorites": "No favorites yet",
+  "mediaNoOffline": "No offline tracks yet",
+  "mediaTrackCount": "{count, plural, =1{1 track} other{{count} tracks}}",
+  "@mediaTrackCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaSongCount": "{count, plural, =1{1 song} other{{count} songs}}",
+  "@mediaSongCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaAlbumCount": "{count, plural, =1{1 album} other{{count} albums}}",
+  "@mediaAlbumCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaShuffleAction": "Shuffle",
+  "mediaFavoriteAction": "Favorite",
+  "mediaPlaybackChannel": "Linthra playback",
   "queueRecentlyPlayed": "Recently played",
   "playlistSavedSongs": "{count, plural, =1{Saved 1 song to “{playlist}”.} other{Saved {count} songs to “{playlist}”.}}",
   "@playlistSavedSongs": {
@@ -831,7 +871,6 @@
       }
     }
   },
-  "commonRetry": "Retry",
   "failureTryAnotherSource": "Try another source",
   "failureSkip": "Skip",
   "failureTryingAgain": "Trying again…",

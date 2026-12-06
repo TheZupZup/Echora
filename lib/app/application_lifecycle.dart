@@ -25,6 +25,7 @@ import '../data/repositories/playback_session_store_provider.dart';
 import '../data/repositories/playlist_repository_provider.dart';
 import '../data/repositories/remote_cache_index_provider.dart';
 import '../data/repositories/song_origins_provider.dart';
+import '../features/language/app_language_controller.dart';
 import '../features/library/local_library_watch_service.dart';
 import '../features/library/local_root_availability_controller.dart';
 import '../features/player/media_artwork_providers.dart';
@@ -43,6 +44,7 @@ import '../features/settings/plex/plex_settings_controller.dart';
 import '../features/settings/subsonic/subsonic_settings_controller.dart';
 import '../features/settings/subsonic/subsonic_sync_controller.dart';
 import '../shared/widgets/artwork_image.dart';
+import 'media_labels_for.dart';
 
 export 'application_container.dart' show productionApplicationOverrides;
 
@@ -237,7 +239,7 @@ Future<ApplicationHandle> bootstrapApplication(
   ProviderContainer container, {
   bool installPersistentArtworkCache = true,
   Directory? artworkCacheDirectory,
-  MediaSessionBinding mediaSessionBinding = const PlatformMediaSessionBinding(),
+  MediaSessionBinding? mediaSessionBinding,
   Duration closingReportDeadline =
       ApplicationHandle.defaultClosingReportDeadline,
 }) async {
@@ -286,7 +288,14 @@ Future<ApplicationHandle> bootstrapApplication(
     // suite's business, and it is not deterministic either — how long the
     // connection attempt takes decides how far bootstrap has got by the time
     // the test looks, which is what made the failure-cleanup test flaky.
-    final MediaSession? session = await mediaSessionBinding.attach(
+    //
+    // The default is built here, not in the signature, so Android Auto and the
+    // notification are labelled in the session language.
+    final MediaSessionBinding binding = mediaSessionBinding ??
+        PlatformMediaSessionBinding(
+          labels: mediaLabelsFor(container.read(appStringsProvider)),
+        );
+    final MediaSession? session = await binding.attach(
       container.read(playbackControllerProvider),
       container.read(musicLibraryRepositoryProvider),
       playlists: container.read(playlistRepositoryProvider),

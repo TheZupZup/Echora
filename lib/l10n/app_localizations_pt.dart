@@ -1271,6 +1271,87 @@ class AppLocalizationsPt extends AppLocalizations {
   String get queueUpNext => 'Up next';
 
   @override
+  String get mediaSongs => 'Songs';
+
+  @override
+  String get mediaAlbums => 'Albums';
+
+  @override
+  String get mediaArtists => 'Artists';
+
+  @override
+  String get mediaPlaylists => 'Playlists';
+
+  @override
+  String get mediaFavorites => 'Favorites';
+
+  @override
+  String get mediaOffline => 'Offline';
+
+  @override
+  String get mediaQueue => 'Queue';
+
+  @override
+  String get mediaSyncFirst => 'Sync your library first';
+
+  @override
+  String get mediaNoAlbums => 'No albums yet';
+
+  @override
+  String get mediaNoArtists => 'No artists yet';
+
+  @override
+  String get mediaNoPlaylists => 'No playlists yet';
+
+  @override
+  String get mediaNoFavorites => 'No favorites yet';
+
+  @override
+  String get mediaNoOffline => 'No offline tracks yet';
+
+  @override
+  String mediaTrackCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks',
+      one: '1 track',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaSongCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count songs',
+      one: '1 song',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mediaAlbumCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count albums',
+      one: '1 album',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mediaShuffleAction => 'Shuffle';
+
+  @override
+  String get mediaFavoriteAction => 'Favorite';
+
+  @override
+  String get mediaPlaybackChannel => 'Linthra playback';
+
+  @override
   String get queueRecentlyPlayed => 'Recently played';
 
   @override

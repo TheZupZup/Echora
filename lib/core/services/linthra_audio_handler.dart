@@ -13,6 +13,7 @@ import '../repositories/music_library_repository.dart';
 import '../repositories/playlist_repository.dart';
 import 'media_artwork_source.dart';
 import 'media_browser_tree.dart';
+import 'media_labels.dart';
 import 'playback_controller.dart';
 import 'stability_diagnostics.dart';
 
@@ -74,8 +75,10 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     this._tree, {
     FavoritesRepository? favorites,
     MediaArtworkSource? artwork,
+    MediaLabels labels = MediaLabels.english,
   })  : _favorites = favorites,
-        _artwork = artwork {
+        _artwork = artwork,
+        _labels = labels {
     _subscription = _controller.stateStream.listen(_broadcast);
     // Refresh the now-playing item the instant the current track's cover finishes
     // warming, so a card published without art picks it up at once instead of
@@ -90,6 +93,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   final PlaybackController _controller;
   final MediaBrowserTree _tree;
   final FavoritesRepository? _favorites;
+  final MediaLabels _labels;
   late final StreamSubscription<PlaybackState> _subscription;
   StreamSubscription<Uri>? _coverReadySub;
 
@@ -915,12 +919,12 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
       if (state.hasNext) audio.MediaControl.skipToNext,
       audio.MediaControl.custom(
         androidIcon: 'drawable/ic_shuffle',
-        label: 'Shuffle',
+        label: _labels.shuffleAction,
         name: 'shuffle',
       ),
       audio.MediaControl.custom(
         androidIcon: 'drawable/ic_favorite',
-        label: 'Favorite',
+        label: _labels.favoriteAction,
         name: 'favorite',
       )
     ];
@@ -1044,6 +1048,7 @@ Future<LinthraAudioHandler?> connectMediaSession(
   FavoritesRepository? favorites,
   DownloadRepository? downloads,
   MediaArtworkSource? artwork,
+  MediaLabels labels = MediaLabels.english,
 }) {
   final LinthraAudioHandler? attached = _attachedHandler;
   if (attached != null && !attached.isDetached) {
@@ -1068,6 +1073,7 @@ Future<LinthraAudioHandler?> connectMediaSession(
     favorites: favorites,
     downloads: downloads,
     artwork: artwork,
+    labels: labels,
   );
   _attaching = attaching;
   // Release the slot once this attach settles, so a failed one can be retried.
@@ -1086,6 +1092,7 @@ Future<LinthraAudioHandler?> _attachMediaSession(
   FavoritesRepository? favorites,
   DownloadRepository? downloads,
   MediaArtworkSource? artwork,
+  required MediaLabels labels,
 }) async {
   // The generation this attach belongs to. A reset moves it on, so an attach
   // that was already in flight can tell it has been superseded and publish
@@ -1104,13 +1111,15 @@ Future<LinthraAudioHandler?> _attachMediaSession(
           playlists: playlists,
           favorites: favorites,
           downloads: downloads,
+          labels: labels,
         ),
         favorites: favorites,
         artwork: artwork,
+        labels: labels,
       ),
-      config: const audio.AudioServiceConfig(
+      config: audio.AudioServiceConfig(
         androidNotificationChannelId: 'com.linthra.audio',
-        androidNotificationChannelName: 'Linthra playback',
+        androidNotificationChannelName: labels.playbackChannel,
         // Demote the foreground media service on a pause — but only on a pause
         // that is really the user's.
         //
