@@ -6,6 +6,7 @@ import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.provider.MediaStore
@@ -13,6 +14,9 @@ import android.provider.Settings
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Android's device-wide local-music integration.
@@ -113,9 +117,14 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
             return
         }
 
+        // A new scan supersedes the one still running: it stops at its next
+        // file instead of extracting covers for a result nobody will read.
+        val cancelled = AtomicBoolean(false)
+        currentScan.getAndSet(cancelled)?.set(true)
+
         Thread({
             try {
-                val documents = queryDeviceAudio()
+                val documents = queryDeviceAudio(cancelled)
                 activity.runOnUiThread {
                     result.success(
                         mapOf(
@@ -124,6 +133,16 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
                             "foldersVisited" to 0,
                             "readFailures" to 0,
                         ),
+                    )
+                }
+            } catch (e: ScanSuperseded) {
+                // The Dart side drops a superseded result on every path
+                // (LibraryController's generation guard).
+                activity.runOnUiThread {
+                    result.error(
+                        "media_store_superseded",
+                        "A newer scan replaced this one.",
+                        null,
                     )
                 }
             } catch (e: SecurityException) {
@@ -142,11 +161,13 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
                         null,
                     )
                 }
+            } finally {
+                currentScan.compareAndSet(cancelled, null)
             }
         }, "linthra-media-store-scan").start()
     }
 
-    private fun queryDeviceAudio(): List<Map<String, Any?>> {
+    private fun queryDeviceAudio(cancelled: AtomicBoolean): List<Map<String, Any?>> {
         val projection = ArrayList(
             listOf(
                 MediaStore.Audio.Media._ID,
@@ -158,6 +179,10 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
                 MediaStore.Audio.Media.ALBUM_ID,
                 MediaStore.Audio.Media.TRACK,
                 MediaStore.Audio.Media.DURATION,
+                // What tells a rewritten file from the one whose cover is
+                // cached, as in the folder scan (#742).
+                MediaStore.Audio.Media.SIZE,
+                MediaStore.Audio.Media.DATE_MODIFIED,
             ),
         )
         // Android 10 is where EXTERNAL_CONTENT_URI became an aggregate over
@@ -168,7 +193,7 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             projection.add(MediaStore.Audio.Media.VOLUME_NAME)
         }
-        val documents = ArrayList<Map<String, Any?>>()
+        val rows = ArrayList<DeviceAudioRow>()
         val cursor = context.contentResolver.query(
             MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
             projection.toTypedArray(),
@@ -186,6 +211,8 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
             val albumIdIndex = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.ALBUM_ID)
             val trackIndex = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.TRACK)
             val durationIndex = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DURATION)
+            val sizeIndex = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.SIZE)
+            val modifiedIndex = cursor.getColumnIndexOrThrow(MediaStore.Audio.Media.DATE_MODIFIED)
             val volumeIndex = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 cursor.getColumnIndex(MediaStore.Audio.Media.VOLUME_NAME)
             } else {
@@ -193,6 +220,7 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
             }
 
             while (cursor.moveToNext()) {
+                if (cancelled.get()) throw ScanSuperseded()
                 val id = cursor.getLong(idIndex)
                 val title = cleanMediaValue(cursor.getString(titleIndex))
                 val name = cleanMediaValue(cursor.getString(nameIndex))
@@ -213,25 +241,72 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
                     MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
                     id,
                 )
-                documents.add(
-                    mapOf(
-                        "uri" to uri.toString(),
-                        "name" to name,
-                        "mime" to cleanMediaValue(cursor.getString(mimeIndex)),
-                        "title" to title,
-                        "artist" to cleanMediaValue(cursor.getString(artistIndex)),
-                        "albumArtist" to null,
-                        "album" to cleanMediaValue(cursor.getString(albumIndex)),
-                        "albumId" to albumId,
-                        "track" to track,
-                        "durationMs" to durationMs,
-                        "artworkUri" to null,
-                    ),
+                val sizeBytes = if (cursor.isNull(sizeIndex)) null else cursor.getLong(sizeIndex)
+                // MediaStore keeps seconds; the cache key only needs it to move
+                // when the file does.
+                val modifiedMs = if (cursor.isNull(modifiedIndex)) {
+                    null
+                } else {
+                    cursor.getLong(modifiedIndex) * 1000L
+                }
+                val fields = mapOf(
+                    "uri" to uri.toString(),
+                    "name" to name,
+                    "mime" to cleanMediaValue(cursor.getString(mimeIndex)),
+                    "title" to title,
+                    "artist" to cleanMediaValue(cursor.getString(artistIndex)),
+                    "albumArtist" to null,
+                    "album" to cleanMediaValue(cursor.getString(albumIndex)),
+                    "albumId" to albumId,
+                    "track" to track,
+                    "durationMs" to durationMs,
                 )
+                rows.add(DeviceAudioRow(uri, sizeBytes, modifiedMs, fields))
             }
         }
-        return documents
+        // Covers are read after the cursor is closed rather than holding it
+        // open across a retriever per file.
+        val artwork = SafArtworkCache(File(context.cacheDir, SafArtworkCache.DIR_NAME))
+        return rows.map { row ->
+            if (cancelled.get()) throw ScanSuperseded()
+            row.fields + ("artworkUri" to embeddedArtwork(row, artwork))
+        }
     }
+
+    /**
+     * The file:// URI of [row]'s embedded cover, cached like the folder scan's
+     * (#902: the device-wide library used to send none, so every track showed
+     * the placeholder). MediaStore's own album art is not used: it is a
+     * deprecated path on Android 10+, and covers are per file, not per album.
+     */
+    private fun embeddedArtwork(row: DeviceAudioRow, artwork: SafArtworkCache): String? =
+        artwork.resolve(row.uri.toString(), row.sizeBytes, row.modifiedMs) {
+            readEmbeddedPicture(row.uri)
+        }?.let { Uri.fromFile(it).toString() }
+
+    private fun readEmbeddedPicture(uri: Uri): ByteArray? {
+        val retriever = MediaMetadataRetriever()
+        return try {
+            retriever.setDataSource(context, uri)
+            retriever.embeddedPicture
+        } finally {
+            try {
+                retriever.release()
+            } catch (e: Exception) {
+                // Releasing a retriever that never opened can throw; ignore.
+            }
+        }
+    }
+
+    private class DeviceAudioRow(
+        val uri: Uri,
+        val sizeBytes: Long?,
+        val modifiedMs: Long?,
+        val fields: Map<String, Any?>,
+    )
+
+    /** Raised inside [queryDeviceAudio] when a newer scan superseded this one. */
+    private class ScanSuperseded : Exception()
 
     /**
      * A stable, source-namespaced album key.
@@ -275,5 +350,10 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
         // Process-scoped for the same reason as MainActivity's SAF picker reply:
         // a permission dialog may recreate the activity before the callback.
         private var pendingPermissionResult: MethodChannel.Result? = null
+
+        // The cancellation flag of the device-library scan running now, if any.
+        // Process-scoped like SafDocumentScanner's, so a scan started by a
+        // recreated activity still supersedes the old one.
+        private val currentScan = AtomicReference<AtomicBoolean?>(null)
     }
 }
