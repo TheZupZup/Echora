@@ -8131,6 +8131,7 @@ impl SseDecode for crate::api::catalog::CatalogNewRow {
         let mut var_fileSizeBytes = <Option<i64>>::sse_decode(deserializer);
         let mut var_fileModifiedAtMs = <Option<i64>>::sse_decode(deserializer);
         let mut var_serverAddedAtMs = <Option<i64>>::sse_decode(deserializer);
+        let mut var_discNumber = <Option<i64>>::sse_decode(deserializer);
         return crate::api::catalog::CatalogNewRow {
             id: var_id,
             title: var_title,
@@ -8149,6 +8150,7 @@ impl SseDecode for crate::api::catalog::CatalogNewRow {
             file_size_bytes: var_fileSizeBytes,
             file_modified_at_ms: var_fileModifiedAtMs,
             server_added_at_ms: var_serverAddedAtMs,
+            disc_number: var_discNumber,
         };
     }
 }
@@ -8173,6 +8175,7 @@ impl SseDecode for crate::api::catalog::CatalogRow {
         let mut var_fileSizeBytes = <Option<i64>>::sse_decode(deserializer);
         let mut var_fileModifiedAtMs = <Option<i64>>::sse_decode(deserializer);
         let mut var_serverAddedAtMs = <Option<i64>>::sse_decode(deserializer);
+        let mut var_discNumber = <Option<i64>>::sse_decode(deserializer);
         return crate::api::catalog::CatalogRow {
             id: var_id,
             title: var_title,
@@ -8191,6 +8194,7 @@ impl SseDecode for crate::api::catalog::CatalogRow {
             file_size_bytes: var_fileSizeBytes,
             file_modified_at_ms: var_fileModifiedAtMs,
             server_added_at_ms: var_serverAddedAtMs,
+            disc_number: var_discNumber,
         };
     }
 }
@@ -12753,6 +12757,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::catalog::CatalogNewRow {
             self.file_size_bytes.into_into_dart().into_dart(),
             self.file_modified_at_ms.into_into_dart().into_dart(),
             self.server_added_at_ms.into_into_dart().into_dart(),
+            self.disc_number.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -12789,6 +12794,7 @@ impl flutter_rust_bridge::IntoDart for crate::api::catalog::CatalogRow {
             self.file_size_bytes.into_into_dart().into_dart(),
             self.file_modified_at_ms.into_into_dart().into_dart(),
             self.server_added_at_ms.into_into_dart().into_dart(),
+            self.disc_number.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -16182,6 +16188,7 @@ impl SseEncode for crate::api::catalog::CatalogNewRow {
         <Option<i64>>::sse_encode(self.file_size_bytes, serializer);
         <Option<i64>>::sse_encode(self.file_modified_at_ms, serializer);
         <Option<i64>>::sse_encode(self.server_added_at_ms, serializer);
+        <Option<i64>>::sse_encode(self.disc_number, serializer);
     }
 }
 
@@ -16205,6 +16212,7 @@ impl SseEncode for crate::api::catalog::CatalogRow {
         <Option<i64>>::sse_encode(self.file_size_bytes, serializer);
         <Option<i64>>::sse_encode(self.file_modified_at_ms, serializer);
         <Option<i64>>::sse_encode(self.server_added_at_ms, serializer);
+        <Option<i64>>::sse_encode(self.disc_number, serializer);
     }
 }
 

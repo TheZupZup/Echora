@@ -6754,8 +6754,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   CatalogNewRow dco_decode_catalog_new_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 17)
-      throw Exception('unexpected arr length: expect 17 but see ${arr.length}');
+    if (arr.length != 18)
+      throw Exception('unexpected arr length: expect 18 but see ${arr.length}');
     return CatalogNewRow(
       id: dco_decode_list_prim_u_16_strict(arr[0]),
       title: dco_decode_list_prim_u_16_strict(arr[1]),
@@ -6774,6 +6774,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       fileSizeBytes: dco_decode_opt_box_autoadd_i_64(arr[14]),
       fileModifiedAtMs: dco_decode_opt_box_autoadd_i_64(arr[15]),
       serverAddedAtMs: dco_decode_opt_box_autoadd_i_64(arr[16]),
+      discNumber: dco_decode_opt_box_autoadd_i_64(arr[17]),
     );
   }
 
@@ -6781,8 +6782,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   CatalogRow dco_decode_catalog_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 17)
-      throw Exception('unexpected arr length: expect 17 but see ${arr.length}');
+    if (arr.length != 18)
+      throw Exception('unexpected arr length: expect 18 but see ${arr.length}');
     return CatalogRow(
       id: dco_decode_list_prim_u_16_strict(arr[0]),
       title: dco_decode_list_prim_u_16_strict(arr[1]),
@@ -6801,6 +6802,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       fileSizeBytes: dco_decode_opt_box_autoadd_i_64(arr[14]),
       fileModifiedAtMs: dco_decode_opt_box_autoadd_i_64(arr[15]),
       serverAddedAtMs: dco_decode_opt_box_autoadd_i_64(arr[16]),
+      discNumber: dco_decode_opt_box_autoadd_i_64(arr[17]),
     );
   }
 
@@ -9905,6 +9907,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     final var_fileSizeBytes = sse_decode_opt_box_autoadd_i_64(deserializer);
     final var_fileModifiedAtMs = sse_decode_opt_box_autoadd_i_64(deserializer);
     final var_serverAddedAtMs = sse_decode_opt_box_autoadd_i_64(deserializer);
+    final var_discNumber = sse_decode_opt_box_autoadd_i_64(deserializer);
     return CatalogNewRow(
         id: var_id,
         title: var_title,
@@ -9922,7 +9925,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         artworkUri: var_artworkUri,
         fileSizeBytes: var_fileSizeBytes,
         fileModifiedAtMs: var_fileModifiedAtMs,
-        serverAddedAtMs: var_serverAddedAtMs);
+        serverAddedAtMs: var_serverAddedAtMs,
+        discNumber: var_discNumber);
   }
 
   @protected
@@ -9947,6 +9951,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     final var_fileSizeBytes = sse_decode_opt_box_autoadd_i_64(deserializer);
     final var_fileModifiedAtMs = sse_decode_opt_box_autoadd_i_64(deserializer);
     final var_serverAddedAtMs = sse_decode_opt_box_autoadd_i_64(deserializer);
+    final var_discNumber = sse_decode_opt_box_autoadd_i_64(deserializer);
     return CatalogRow(
         id: var_id,
         title: var_title,
@@ -9964,7 +9969,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         artworkUri: var_artworkUri,
         fileSizeBytes: var_fileSizeBytes,
         fileModifiedAtMs: var_fileModifiedAtMs,
-        serverAddedAtMs: var_serverAddedAtMs);
+        serverAddedAtMs: var_serverAddedAtMs,
+        discNumber: var_discNumber);
   }
 
   @protected
@@ -13746,6 +13752,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_opt_box_autoadd_i_64(self.fileSizeBytes, serializer);
     sse_encode_opt_box_autoadd_i_64(self.fileModifiedAtMs, serializer);
     sse_encode_opt_box_autoadd_i_64(self.serverAddedAtMs, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.discNumber, serializer);
   }
 
   @protected
@@ -13768,6 +13775,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_opt_box_autoadd_i_64(self.fileSizeBytes, serializer);
     sse_encode_opt_box_autoadd_i_64(self.fileModifiedAtMs, serializer);
     sse_encode_opt_box_autoadd_i_64(self.serverAddedAtMs, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.discNumber, serializer);
   }
 
   @protected

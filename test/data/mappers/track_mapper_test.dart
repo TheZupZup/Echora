@@ -14,6 +14,7 @@ CatalogRow _stored(CatalogNewRow row) => CatalogRow(
       albumArtistName: row.albumArtistName,
       durationMs: row.durationMs,
       trackNumber: row.trackNumber,
+      discNumber: row.discNumber,
       cueStartMs: row.cueStartMs,
       cueEndMs: row.cueEndMs,
       cueSheetSizeBytes: row.cueSheetSizeBytes,
@@ -145,5 +146,14 @@ void main() {
     final DateTime restored = trackFromRow(_stored(row)).serverAddedAt!;
     expect(restored.isAtSameMomentAs(addedAt), isTrue);
     expect(restored.isUtc, isFalse);
+  });
+
+  test('the disc number survives the mapper round-trip (#85)', () {
+    const Track onDiscTwo =
+        Track(id: 'a', title: 'A', uri: 'content://a', discNumber: 2);
+    expect(trackToRow(onDiscTwo).discNumber, 2);
+    expect(trackFromRow(_stored(trackToRow(onDiscTwo))).discNumber, 2);
+    const Track noDisc = Track(id: 'b', title: 'B', uri: 'content://b');
+    expect(trackFromRow(_stored(trackToRow(noDisc))).discNumber, isNull);
   });
 }

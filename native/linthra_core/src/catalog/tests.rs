@@ -1,7 +1,7 @@
 //! Replays test/fixtures/catalog_migration_cases.txt, recorded from drift:
 //! each case stages a catalog file of some earlier shape and version, opens
 //! it, and compares the whole file afterwards (version, schema entries and
-//! every row, raw) with what drift left.
+//! every row, raw) with what drift left, plus the columns added since.
 
 use std::collections::HashSet;
 
@@ -79,6 +79,72 @@ fn staged(setup: &Json) -> Connection {
     conn
 }
 
+/// What drift's dump of a case becomes with the columns added since its last
+/// schema: the table as SQLite rewrites it for the same `ADD COLUMN`, every
+/// row with the new column empty, and this version.
+fn with_columns_since_drift(drift: &Json) -> Json {
+    let Json::Object(entries) = drift else {
+        panic!("dump is an object")
+    };
+    let rewrite = |sql: &str| -> String {
+        let scratch = Connection::open_in_memory().unwrap();
+        scratch.execute_batch(sql).unwrap();
+        scratch
+            .execute_batch("ALTER TABLE \"tracks\" ADD COLUMN \"disc_number\" INTEGER NULL;")
+            .unwrap();
+        scratch
+            .query_row(
+                "SELECT sql FROM sqlite_master WHERE name = 'tracks'",
+                [],
+                |r| r.get(0),
+            )
+            .unwrap()
+    };
+    let entries = entries
+        .iter()
+        .map(|(key, value)| {
+            let value = match (key.as_str(), value) {
+                ("version", _) => Json::Int(SCHEMA_VERSION),
+                ("master", Json::Array(master)) => Json::Array(
+                    master
+                        .iter()
+                        .map(|entry| match entry {
+                            Json::Array(parts) if parts[1].as_str() == Some("tracks") => {
+                                let sql = parts[2].as_str().unwrap();
+                                Json::Array(vec![
+                                    parts[0].clone(),
+                                    parts[1].clone(),
+                                    Json::String(rewrite(sql)),
+                                ])
+                            }
+                            other => other.clone(),
+                        })
+                        .collect(),
+                ),
+                ("rows", Json::Array(rows)) => Json::Array(
+                    rows.iter()
+                        .map(|row| {
+                            let Json::Array(cells) = row else {
+                                panic!("row")
+                            };
+                            let mut cells = cells.clone();
+                            cells.push(Json::Array(vec![
+                                Json::String("disc_number".into()),
+                                Json::Null,
+                            ]));
+                            Json::Array(cells)
+                        })
+                        .collect(),
+                ),
+                _ => value.clone(),
+            };
+            (key.clone(), value)
+        })
+        .collect();
+    Json::Object(entries)
+}
+
+/// drift's migrations, each followed by the steps since its last schema.
 #[test]
 fn migrations_match_drift() {
     let mut cases = 0;
@@ -89,15 +155,12 @@ fn migrations_match_drift() {
             Some(&Json::Null),
             "drift opened every case"
         );
+        let want = with_columns_since_drift(case.get("dump").unwrap());
         let catalog = Catalog::migrated(staged(case.get("setup").unwrap())).unwrap();
-        assert_eq!(
-            &dump(catalog.connection()),
-            case.get("dump").unwrap(),
-            "case {cases}: {line}"
-        );
+        assert_eq!(dump(catalog.connection()), want, "case {cases}: {line}");
         // Opening it again changes nothing.
         let again = Catalog::migrated(catalog.conn).unwrap();
-        assert_eq!(&dump(again.connection()), case.get("dump").unwrap());
+        assert_eq!(dump(again.connection()), want);
         cases += 1;
     }
     assert_eq!(cases, 330);

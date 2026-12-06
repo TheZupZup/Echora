@@ -14,13 +14,16 @@ use rusqlite::{params_from_iter, Connection, OptionalExtension};
 pub use read::Row;
 
 /// The `PRAGMA user_version` this schema is. drift's `schemaVersion`.
-pub const SCHEMA_VERSION: i64 = 7;
+pub const SCHEMA_VERSION: i64 = 8;
 
 /// Keeps each `DELETE ... WHERE uri IN (...)` well under SQLite's
 /// bound-parameter limit.
 const DELETE_CHUNK: usize = 500;
 
-/// The table as drift creates it. SQLite drops the `IF NOT EXISTS` when it
+/// The table as drift created it, at version 7. Every file then gets the
+/// columns added since by [Catalog::add_column], a new one included, so a
+/// file's schema is drift's plus the same `ADD COLUMN`s whatever version it
+/// started from. SQLite drops the `IF NOT EXISTS` when it
 /// stores the statement, so the schema reads back exactly as drift left it.
 const CREATE_TABLE: &str = "CREATE TABLE IF NOT EXISTS \"tracks\" (\"id\" TEXT NOT NULL, \
 \"source_id\" TEXT NOT NULL, \"title\" TEXT NOT NULL, \"uri\" TEXT NOT NULL, \
@@ -35,7 +38,7 @@ const INDEX_NAME: &str = "tracks_source_id";
 const CREATE_INDEX: &str = "CREATE INDEX tracks_source_id ON tracks (source_id)";
 
 /// The columns every insert writes, in drift's order.
-const COLUMNS: [&str; 18] = [
+const COLUMNS: [&str; 19] = [
     "id",
     "source_id",
     "title",
@@ -54,6 +57,7 @@ const COLUMNS: [&str; 18] = [
     "file_size_bytes",
     "file_modified_at_ms",
     "server_added_at",
+    "disc_number",
 ];
 
 /// One track to store, as the repository hands it over.
@@ -78,10 +82,12 @@ pub struct NewRow {
     /// Milliseconds since the epoch; stored as whole seconds, truncated
     /// toward zero, as drift stored a `DateTime`.
     pub server_added_at_ms: Option<i64>,
+    /// The 1-based disc of a multi-disc release; none when unknown.
+    pub disc_number: Option<i64>,
 }
 
 impl NewRow {
-    fn values(&self, source_id: &str) -> [Value; 18] {
+    fn values(&self, source_id: &str) -> [Value; 19] {
         fn text(v: &Option<String>) -> Value {
             v.clone().map_or(Value::Null, Value::Text)
         }
@@ -107,6 +113,7 @@ impl NewRow {
             int(self.file_size_bytes),
             int(self.file_modified_at_ms),
             int(self.server_added_at_ms.map(|ms| ms / 1000)),
+            int(self.disc_number),
         ]
     }
 }
@@ -158,7 +165,11 @@ impl Catalog {
         let from: i64 = self
             .conn
             .query_row("PRAGMA user_version", [], |row| row.get(0))?;
-        if from == SCHEMA_VERSION {
+        // A file already at this version still gets a column it lacks: a
+        // file can claim a version without the shape (the version was
+        // written by a release that never added it), and every insert
+        // names the column.
+        if from == SCHEMA_VERSION && self.has_column("disc_number")? {
             return Ok(());
         }
         let tx = self.conn.unchecked_transaction()?;
@@ -172,6 +183,7 @@ impl Catalog {
         } else {
             self.upgrade(from)?;
         }
+        self.add_since_drift()?;
         self.conn
             .execute_batch(&format!("PRAGMA user_version = {SCHEMA_VERSION}"))?;
         tx.commit()
@@ -215,6 +227,13 @@ impl Catalog {
         Ok(())
     }
 
+    /// The columns added since drift's last schema (version 7). Existing
+    /// rows read them as none: a disc until its source is read again, which
+    /// an Android folder's documents are on every scan.
+    fn add_since_drift(&self) -> Result<()> {
+        self.add_column("disc_number", "INTEGER")
+    }
+
     /// Whether the file already has a table, index or other schema entry
     /// called `name`.
     fn schema_has(&self, name: &str) -> Result<bool> {
@@ -244,18 +263,26 @@ impl Catalog {
     /// recorded its own version on the way in, or an upgrade stopped before
     /// the version was written), and a second `ADD COLUMN` is an error.
     fn add_column(&self, name: &str, kind: &str) -> Result<()> {
-        let mut info = self.conn.prepare("PRAGMA table_info(tracks);")?;
-        let present = info
-            .query_map([], |row| row.get::<_, String>("name"))?
-            .collect::<Result<Vec<String>>>()?
-            .iter()
-            .any(|column| column == name);
-        if !present {
+        if !self.has_column(name)? {
             self.conn.execute_batch(&format!(
                 "ALTER TABLE \"tracks\" ADD COLUMN \"{name}\" {kind} NULL;"
             ))?;
         }
         Ok(())
+    }
+
+    /// Whether `tracks` has a column called `name`. Names are compared as
+    /// bytes: a damaged schema can name another column in bytes that aren't
+    /// UTF-8, and that must not stop the file from opening.
+    fn has_column(&self, name: &str) -> Result<bool> {
+        let mut info = self.conn.prepare("PRAGMA table_info(tracks);")?;
+        let mut rows = info.query([])?;
+        while let Some(row) = rows.next()? {
+            if row.get_ref("name")?.as_bytes().ok() == Some(name.as_bytes()) {
+                return Ok(true);
+            }
+        }
+        Ok(false)
     }
 
     /// Every row, in the table's own order.

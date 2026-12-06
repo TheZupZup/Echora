@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/core/catalog/library_grouping.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/core/models/track.dart';
@@ -87,6 +88,52 @@ void main() {
       expect(track.artistName, 'Artist a');
       expect(track.albumName, 'Album a');
       expect(track.trackNumber, 1);
+    });
+
+    test('a multi-disc album keeps its discs through the catalog (#85)',
+        () async {
+      Track song(String uri, int disc, int number) => Track(
+            id: uri,
+            title: 'Disc $disc, track $number',
+            uri: uri,
+            albumName: 'Double',
+            albumId: 'local:album:double',
+            trackNumber: number,
+            discNumber: disc,
+          );
+      await repository.upsertCatalog(
+        sourceId: 'local',
+        tracks: <Track>[
+          song('content://d/2-1', 2, 1),
+          song('content://d/1-2', 1, 2),
+          song('content://d/2-2', 2, 2),
+          song('content://d/1-1', 1, 1),
+          const Track(id: 'single', title: 'No disc', uri: 'content://d/s'),
+        ],
+        albums: const <Album>[],
+        artists: const <Artist>[],
+      );
+
+      final List<Track> all = await repository.getAllTracks();
+      expect(
+        (await repository.getTrackByUri('content://d/2-1'))!.discNumber,
+        2,
+      );
+      expect((await repository.getTrackByUri('content://d/s'))!.discNumber,
+          isNull);
+      // Album order reads the disc first, so the discs no longer interleave.
+      expect(
+        tracksForAlbum(all,
+                albumIdForTrack(all.firstWhere((Track t) => t.albumId != null)))
+            .map((Track t) => t.title)
+            .toList(),
+        <String>[
+          'Disc 1, track 1',
+          'Disc 1, track 2',
+          'Disc 2, track 1',
+          'Disc 2, track 2',
+        ],
+      );
     });
 
     test('getTrackByUri returns null when absent', () async {

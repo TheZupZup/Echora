@@ -218,9 +218,9 @@ Artist? artistById(List<Track> tracks, String artistId) {
 /// album queue actions enqueue it, so what a listener sees is what they get.
 /// Disc comes before track because track numbers restart on every disc: sorted
 /// by number alone, a two-disc album interleaves (d1t1, d2t1, d1t2, …) instead
-/// of playing disc 1 end to end and then disc 2. [Track.discNumber] is null for
-/// every source today, which makes the disc tier a no-op and leaves the
-/// order for single-disc albums exactly as it was.
+/// of playing disc 1 end to end and then disc 2. [Track.discNumber] is null
+/// for a single-disc album and for every source that doesn't report one
+/// (only Android folders do so far), which leaves their order as it was.
 List<Track> tracksForAlbum(List<Track> tracks, String albumId) {
   final List<Track> result = <Track>[
     for (final Track t in tracks)
