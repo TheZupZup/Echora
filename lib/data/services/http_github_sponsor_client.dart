@@ -8,8 +8,6 @@ import '../../core/models/github_sponsor_verification.dart';
 import '../../core/native/api/sponsor.dart' as rust;
 import '../../core/native/linthra_bridge.dart';
 import '../../core/services/github_sponsor_client.dart';
-import '../../core/native/api/sponsor.dart' as rust;
-import '../../core/native/linthra_bridge.dart';
 import '../../features/support/github_sponsor_config.dart';
 
 /// GitHub OAuth device-flow and GraphQL client used by the builds that carry
