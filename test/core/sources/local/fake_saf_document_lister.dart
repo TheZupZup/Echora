@@ -22,7 +22,7 @@ class FakeSafDocumentLister implements SafDocumentLister {
   }) : _filesVisited = filesVisited;
 
   List<SafAudioDocument> documents;
-  final List<SafCueSheet> cueSheets;
+  List<SafCueSheet> cueSheets;
   final int? _filesVisited;
   final int foldersVisited;
   int readFailures;

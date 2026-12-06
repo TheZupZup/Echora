@@ -1,7 +1,6 @@
 //! CUE sheets: the rules of `CueSheet.decode` and `CueSheet.parse`
-//! (lib/core/sources/local/cue_sheet.dart), up to the point where a track's
-//! FILE name is joined to the sheet's folder. That join, and the end of each
-//! track, stay in Dart, which owns the path rules.
+//! (lib/core/sources/local/cue_sheet.dart), down to joining each FILE to the
+//! sheet's folder and ending each track where the next one starts ([tracks]).
 //!
 //! The Dart parser is a handful of regular expressions, and this module has
 //! to match them exactly, down to their corners: `\s` is JavaScript's set
@@ -13,6 +12,7 @@
 //! `cue_sheet_cases_test.dart` replays it.
 
 use crate::dart_str;
+use crate::scan::files::normalize;
 
 /// One audio track the sheet describes, before its FILE is joined to the
 /// sheet's folder.
@@ -26,6 +26,85 @@ pub struct CueTrack {
     pub performer: Option<String>,
     pub album: Option<String>,
     pub album_performer: Option<String>,
+}
+
+/// One track as `CueSheet.parse` gives it: its FILE joined to the sheet's
+/// folder and normalized (in `track.file`), and where it ends when the next
+/// track cuts the same file later on.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SheetTrack {
+    pub track: CueTrack,
+    pub end_ms: Option<i64>,
+}
+
+/// `CueSheet.parse`: the audio tracks of the sheet at `cue_path` (a file
+/// path, or a path below an Android tree), whose text is `contents`.
+pub fn tracks(cue_path: &str, contents: &str) -> Vec<SheetTrack> {
+    let folder = dirname(cue_path);
+    let mut joined: Vec<CueTrack> = parse(contents)
+        .into_iter()
+        .map(|mut track| {
+            track.file = if track.file.starts_with('/') {
+                normalize(&track.file)
+            } else {
+                normalize(&format!("{folder}/{}", track.file))
+            };
+            track
+        })
+        .collect();
+    let ends: Vec<Option<i64>> = (0..joined.len())
+        .map(|i| {
+            // Only the very next track can end this one: a different FILE
+            // starts a new timeline, and one that starts earlier isn't a cut.
+            let next = joined.get(i + 1)?;
+            let current = &joined[i];
+            (next.file == current.file && next.start_ms > current.start_ms).then_some(next.start_ms)
+        })
+        .collect();
+    joined
+        .drain(..)
+        .zip(ends)
+        .map(|(track, end_ms)| SheetTrack { track, end_ms })
+        .collect()
+}
+
+/// `p.dirname` on POSIX, which works on the path as written: `A/..` is in
+/// `A`, and empty parts between separators survive (`A//B/c` is in `A//B`).
+pub fn dirname(path: &str) -> String {
+    let (root, rest) = match path.strip_prefix('/') {
+        Some(rest) => ("/", rest),
+        None => ("", path),
+    };
+    let (lead, body) = match rest.strip_prefix('/') {
+        Some(body) => ("/", body),
+        None => ("", rest),
+    };
+    let mut parts: Vec<&str> = if body.is_empty() {
+        Vec::new()
+    } else {
+        body.split('/').collect()
+    };
+    trim_empty(&mut parts);
+    if parts.len() <= 1 {
+        return if root.is_empty() {
+            ".".to_owned()
+        } else {
+            root.to_owned()
+        };
+    }
+    parts.pop();
+    trim_empty(&mut parts);
+    if parts.is_empty() {
+        root.to_owned()
+    } else {
+        format!("{root}{lead}{}", parts.join("/"))
+    }
+}
+
+fn trim_empty(parts: &mut Vec<&str>) {
+    while parts.last() == Some(&"") {
+        parts.pop();
+    }
 }
 
 /// `CueSheet.decode`: strict UTF-8, or Windows-1251, which older Cyrillic
