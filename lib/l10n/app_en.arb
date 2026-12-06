@@ -52,6 +52,34 @@
   "settingsDiagnosticsTitle": "Diagnostics & support",
   "settingsDiagnosticsSubtitle": "Report a bug, copy diagnostics",
   "settingsAboutTitle": "About",
+  "onboardingWelcomeBack": "Welcome back to Linthra",
+  "onboardingWelcome": "Welcome to Linthra",
+  "onboardingTagline": "Your music. Your servers. Your choice.",
+  "onboardingIntro": "Linthra brings local music, Jellyfin, Navidrome / Subsonic and Plex into one private, open-source library.",
+  "onboardingExploreSources": "Explore music sources",
+  "onboardingGetStarted": "Get started",
+  "onboardingDone": "Done",
+  "onboardingSkip": "Skip for now",
+  "onboardingLocalTitle": "Local music",
+  "onboardingLocalSubtitle": "A folder on this phone or an SD card",
+  "onboardingJellyfinSubtitle": "Stream your personal Jellyfin music library",
+  "onboardingSubsonicSubtitle": "Connect to a Subsonic-compatible server",
+  "onboardingPlexSubtitle": "Use music from your Plex server",
+  "onboardingBack": "Back",
+  "onboardingWhere": "Where is your music?",
+  "onboardingPickSource": "Pick one source to start. You can add the others later from Settings → Connections.",
+  "onboardingBackToLinthra": "Back to Linthra",
+  "onboardingCardSettingUp": "{title}. {subtitle}. Setting up",
+  "@onboardingCardSettingUp": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "subtitle": {
+        "type": "String"
+      }
+    }
+  },
   "settingsAboutSubtitle": "Version, help, and project links",
   "settingsSupportTitle": "Support Linthra",
   "settingsSupportSubtitle": "Help keep Linthra free and open source",
@@ -775,34 +803,6 @@
   "queueRemove": "Remove from queue",
   "queueEmptyUpNext": "Nothing up next. Use “Play next” or “Add to queue” from any song.",
   "queueEmptyMessage": "Pick a track to start a queue.",
-  "onboardingWelcomeBack": "Welcome back to Linthra",
-  "onboardingWelcome": "Welcome to Linthra",
-  "onboardingTagline": "Your music. Your servers. Your choice.",
-  "onboardingIntro": "Linthra brings local music, Jellyfin, Navidrome / Subsonic and Plex into one private, open-source library.",
-  "onboardingExploreSources": "Explore music sources",
-  "onboardingGetStarted": "Get started",
-  "onboardingDone": "Done",
-  "onboardingSkip": "Skip for now",
-  "onboardingLocalTitle": "Local music",
-  "onboardingLocalSubtitle": "A folder on this phone or an SD card",
-  "onboardingJellyfinSubtitle": "Stream your personal Jellyfin music library",
-  "onboardingSubsonicSubtitle": "Connect to a Subsonic-compatible server",
-  "onboardingPlexSubtitle": "Use music from your Plex server",
-  "onboardingBack": "Back",
-  "onboardingWhere": "Where is your music?",
-  "onboardingPickSource": "Pick one source to start. You can add the others later from Settings → Connections.",
-  "onboardingBackToLinthra": "Back to Linthra",
-  "onboardingCardSettingUp": "{title}. {subtitle}. Setting up",
-  "@onboardingCardSettingUp": {
-    "placeholders": {
-      "title": {
-        "type": "String"
-      },
-      "subtitle": {
-        "type": "String"
-      }
-    }
-  },
   "unsavedPlaylistSongs": "Couldn't save the songs for “{playlist}”. Check that your device has free storage, then try again.",
   "@unsavedPlaylistSongs": {
     "placeholders": {
@@ -859,7 +859,6 @@
       }
     }
   },
-  "commonRetry": "Retry",
   "failureTryAnotherSource": "Try another source",
   "failureSkip": "Skip",
   "failureTryingAgain": "Trying again…",
