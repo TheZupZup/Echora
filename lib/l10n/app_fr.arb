@@ -31,5 +31,6 @@
   "settingsSupportCardBody": "Aidez Linthra à rester libre et open source. Le soutien reste toujours facultatif.",
   "languageSystemDefault": "Langue du système",
   "languageSystemDefaultDescription": "Utilise la langue de votre appareil si Linthra la propose, sinon l’anglais.",
-  "languageTranslationNote": "La traduction est encore en cours. Ce qui n’est pas encore traduit s’affiche en anglais."
+  "languageTranslationNote": "La traduction est encore en cours. Ce qui n’est pas encore traduit s’affiche en anglais.",
+  "languageRestartNotice": "Fermez complètement Linthra puis rouvrez-le pour appliquer la nouvelle langue."
 }

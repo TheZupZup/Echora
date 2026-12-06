@@ -201,9 +201,10 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
     final customTheme = ref.watch(customThemeControllerProvider);
     final supporterEntitlement = ref.watch(supporterEntitlementProvider);
     final onboardingBootstrap = ref.watch(onboardingBootstrapProvider);
+    // Fixed for the session: a new language choice applies at the next launch.
     // `null` follows the device; the resolution callback below keeps an
     // unsupported device language on English instead of failing the lookup.
-    final Locale? locale = ref.watch(appLanguageControllerProvider).locale;
+    final Locale? locale = ref.watch(appliedAppLanguageProvider).locale;
 
     BrandPalette paletteFor(Brightness brightness) {
       final bool mayApplyCustomPalette =

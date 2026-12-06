@@ -8,9 +8,11 @@ import '../../l10n/l10n_context.dart';
 import '../settings/hub/settings_detail_scaffold.dart';
 import 'app_language_controller.dart';
 
-/// Settings → Language: System default or one of the maintained translations.
+/// Settings → Language: English, the maintained translations, or the device
+/// language.
 ///
-/// The change applies on tap, with no restart.
+/// A new choice is saved right away and applies at the next launch; until
+/// then the page says a restart is needed.
 class LanguageSettingsScreen extends ConsumerWidget {
   const LanguageSettingsScreen({super.key});
 
@@ -19,9 +21,14 @@ class LanguageSettingsScreen extends ConsumerWidget {
     final AppLocalizations l10n = context.l10n;
     final ThemeData theme = Theme.of(context);
     final AppLanguage selected = ref.watch(appLanguageControllerProvider);
+    final bool restartPending = ref.watch(appLanguageRestartPendingProvider);
     return SettingsDetailScaffold(
       title: l10n.settingsLanguageTitle,
       children: <Widget>[
+        if (restartPending) ...<Widget>[
+          const _RestartNotice(),
+          const SizedBox(height: AppSpacing.md),
+        ],
         Card(
           margin: EdgeInsets.zero,
           clipBehavior: Clip.antiAlias,
@@ -84,6 +91,38 @@ class _LanguageTile extends StatelessWidget {
         selected: selected,
         trailing: selected ? const Icon(Icons.check) : null,
         onTap: onTap,
+      ),
+    );
+  }
+}
+
+class _RestartNotice extends StatelessWidget {
+  const _RestartNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    final ColorScheme colors = Theme.of(context).colorScheme;
+    return Card(
+      key: const Key('language_restart_notice'),
+      margin: EdgeInsets.zero,
+      color: colors.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Row(
+          children: <Widget>[
+            Icon(Icons.restart_alt, color: colors.onSecondaryContainer),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  context.l10n.languageRestartNotice,
+                  style: TextStyle(color: colors.onSecondaryContainer),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

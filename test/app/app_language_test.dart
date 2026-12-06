@@ -12,7 +12,7 @@ import '../features/player/fake_playback_controller.dart';
 import '../support/onboarding_test_overrides.dart';
 
 /// The language choice driven through the real [LinthraApp], so the wiring
-/// from the controller to `MaterialApp.locale` is what's under test.
+/// from the stored value to `MaterialApp.locale` is what's under test.
 void main() {
   void setDeviceLocales(WidgetTester tester, List<Locale> locales) {
     tester.platformDispatcher.localesTestValue = locales;
@@ -22,17 +22,18 @@ void main() {
   Locale renderedLocale(WidgetTester tester) =>
       Localizations.localeOf(tester.element(find.byType(Navigator).first));
 
-  Future<ProviderContainer> pumpApp(
-    WidgetTester tester, {
-    AppLanguage? seed,
-    InMemoryAppLanguageStore? store,
-  }) async {
+  /// Starts the app the way `main` does: the stored value seeds the session.
+  Future<ProviderContainer> launch(
+    WidgetTester tester,
+    InMemoryAppLanguageStore store,
+  ) async {
+    final AppLanguage stored = await readStoredAppLanguage(store);
     final ProviderContainer container = ProviderContainer(
       overrides: <Override>[
         ...completedOnboardingOverrides(),
         playbackControllerProvider.overrideWithValue(FakePlaybackController()),
-        if (store != null) appLanguageStoreProvider.overrideWithValue(store),
-        if (seed != null) initialAppLanguageProvider.overrideWithValue(seed),
+        appLanguageStoreProvider.overrideWithValue(store),
+        initialAppLanguageProvider.overrideWithValue(stored),
       ],
     );
     addTearDown(container.dispose);
@@ -46,55 +47,64 @@ void main() {
     return container;
   }
 
-  testWidgets('system default follows a supported device language',
+  testWidgets('a fresh install starts in English on a French device',
       (tester) async {
     setDeviceLocales(tester, const <Locale>[Locale('fr', 'FR')]);
-    await pumpApp(tester);
-
-    expect(renderedLocale(tester), const Locale('fr'));
-    expect(find.text('Paramètres'), findsWidgets);
-  });
-
-  testWidgets('an unsupported device language falls back to English',
-      (tester) async {
-    setDeviceLocales(tester, const <Locale>[Locale('de', 'DE')]);
-    await pumpApp(tester);
-
-    expect(renderedLocale(tester), const Locale('en'));
-    expect(find.text('Settings'), findsWidgets);
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('a picked language wins over the device', (tester) async {
-    setDeviceLocales(tester, const <Locale>[Locale('fr', 'FR')]);
-    await pumpApp(tester, seed: AppLanguage.english);
+    await launch(tester, InMemoryAppLanguageStore());
 
     expect(renderedLocale(tester), const Locale('en'));
     expect(find.text('Settings'), findsWidgets);
     expect(find.text('Paramètres'), findsNothing);
   });
 
-  testWidgets('switching language re-renders without a restart',
+  testWidgets('a picked language wins over the device', (tester) async {
+    setDeviceLocales(tester, const <Locale>[Locale('en', 'US')]);
+    await launch(tester, InMemoryAppLanguageStore(AppLanguage.french));
+
+    expect(renderedLocale(tester), const Locale('fr'));
+    expect(find.text('Paramètres'), findsWidgets);
+  });
+
+  testWidgets('system default follows a supported device language',
+      (tester) async {
+    setDeviceLocales(tester, const <Locale>[Locale('fr', 'CA')]);
+    await launch(tester, InMemoryAppLanguageStore(AppLanguage.system));
+
+    expect(renderedLocale(tester), const Locale('fr'));
+  });
+
+  testWidgets('system default on an unsupported device language is English',
+      (tester) async {
+    setDeviceLocales(tester, const <Locale>[Locale('de', 'DE')]);
+    await launch(tester, InMemoryAppLanguageStore(AppLanguage.system));
+
+    expect(renderedLocale(tester), const Locale('en'));
+    expect(find.text('Settings'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a new choice applies on the next launch, not mid-session',
       (tester) async {
     setDeviceLocales(tester, const <Locale>[Locale('en', 'US')]);
     final InMemoryAppLanguageStore store = InMemoryAppLanguageStore();
-    final ProviderContainer container = await pumpApp(tester, store: store);
-    expect(find.text('Settings'), findsWidgets);
+    final ProviderContainer first = await launch(tester, store);
 
-    await container
+    await first
         .read(appLanguageControllerProvider.notifier)
         .select(AppLanguage.french);
     await tester.pumpAndSettle();
 
-    expect(renderedLocale(tester), const Locale('fr'));
-    expect(find.text('Paramètres'), findsWidgets);
+    // Nothing on screen switches: no half-translated session.
+    expect(renderedLocale(tester), const Locale('en'));
+    expect(find.text('Settings'), findsWidgets);
+    expect(find.text('Paramètres'), findsNothing);
     expect(store.language, AppLanguage.french);
 
-    // Back to the device language.
-    await container
-        .read(appLanguageControllerProvider.notifier)
-        .select(AppLanguage.system);
-    await tester.pumpAndSettle();
-    expect(renderedLocale(tester), const Locale('en'));
+    // Restart: a new session reads the saved choice once.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await launch(tester, store);
+
+    expect(renderedLocale(tester), const Locale('fr'));
+    expect(find.text('Paramètres'), findsWidgets);
   });
 }

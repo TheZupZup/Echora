@@ -8,14 +8,14 @@ import 'package:linthra/features/language/app_language_controller.dart';
 import 'package:linthra/features/language/language_settings_screen.dart';
 import 'package:linthra/l10n/app_localizations.dart';
 
-/// A small app that applies the language choice like `LinthraApp` does.
+/// A small app that applies the session language like `LinthraApp` does.
 class _Host extends ConsumerWidget {
   const _Host();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return MaterialApp(
-      locale: ref.watch(appLanguageControllerProvider).locale,
+      locale: ref.watch(appliedAppLanguageProvider).locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: resolveAppLocale,
@@ -25,14 +25,19 @@ class _Host extends ConsumerWidget {
 }
 
 void main() {
-  Future<InMemoryAppLanguageStore> pump(WidgetTester tester) async {
-    tester.platformDispatcher.localesTestValue = const <Locale>[Locale('en')];
-    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    final InMemoryAppLanguageStore store = InMemoryAppLanguageStore();
+  const Key notice = Key('language_restart_notice');
+
+  Future<InMemoryAppLanguageStore> pump(
+    WidgetTester tester, {
+    AppLanguage? stored,
+  }) async {
+    final InMemoryAppLanguageStore store = InMemoryAppLanguageStore(stored);
     await tester.pumpWidget(
       ProviderScope(
         overrides: <Override>[
           appLanguageStoreProvider.overrideWithValue(store),
+          initialAppLanguageProvider
+              .overrideWithValue(await readStoredAppLanguage(store)),
         ],
         child: const _Host(),
       ),
@@ -47,34 +52,67 @@ void main() {
       )))
       .selected;
 
-  testWidgets('lists system default and each language by its own name',
-      (tester) async {
+  testWidgets('English is selected on a fresh install', (tester) async {
     await pump(tester);
 
     expect(find.text('Language'), findsOneWidget);
-    expect(find.text('System default'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
     expect(find.text('Français'), findsOneWidget);
-    expect(isSelected(tester, AppLanguage.system), isTrue);
+    expect(find.text('System default'), findsOneWidget);
+    expect(isSelected(tester, AppLanguage.english), isTrue);
+    expect(find.byKey(notice), findsNothing);
   });
 
-  testWidgets('tapping a language applies it right away and saves it',
+  testWidgets('picking a language saves it and asks for a restart',
       (tester) async {
     final InMemoryAppLanguageStore store = await pump(tester);
 
     await tester.tap(find.text('Français'));
     await tester.pumpAndSettle();
 
+    expect(store.language, AppLanguage.french);
+    expect(isSelected(tester, AppLanguage.french), isTrue);
+    expect(find.byKey(notice), findsOneWidget);
+    expect(
+      find.text(
+        'Close Linthra completely and open it again to apply the new '
+        'language.',
+      ),
+      findsOneWidget,
+    );
+    // The page itself stays in the running language until the restart.
+    expect(find.text('Language'), findsOneWidget);
+    expect(find.text('Langue'), findsNothing);
+  });
+
+  testWidgets('picking the running language again clears the notice',
+      (tester) async {
+    final InMemoryAppLanguageStore store = await pump(tester);
+
+    await tester.tap(find.text('Français'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+
+    expect(store.language, AppLanguage.english);
+    expect(find.byKey(notice), findsNothing);
+  });
+
+  testWidgets('a French session shows the page and notice in French',
+      (tester) async {
+    await pump(tester, stored: AppLanguage.french);
+
     expect(find.text('Langue'), findsOneWidget);
     expect(find.text('Langue du système'), findsOneWidget);
-    // Language names don't change with the interface language.
-    expect(find.text('English'), findsOneWidget);
     expect(isSelected(tester, AppLanguage.french), isTrue);
-    expect(store.language, AppLanguage.french);
 
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
-    expect(find.text('Language'), findsOneWidget);
-    expect(store.language, AppLanguage.english);
+
+    expect(
+      find.text('Fermez complètement Linthra puis rouvrez-le pour appliquer '
+          'la nouvelle langue.'),
+      findsOneWidget,
+    );
   });
 }
