@@ -265,6 +265,205 @@
   "sortNewest": "Date added (newest first)",
   "sortOldest": "Date added (oldest first)",
   "sortSongs": "Sort songs",
+  "localScanFailed": "Last scan couldn't finish",
+  "localScanAdded": "{count, plural, =1{Last scan: 1 track added} other{Last scan: {count} tracks added}}",
+  "@localScanAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localScanNoMusic": "Last scan: no music on this device",
+  "localScanNoTracks": "Last scan: no tracks found",
+  "localCountFoldersRead": "{read}/{scanned} folders read",
+  "@localCountFoldersRead": {
+    "placeholders": {
+      "read": {
+        "type": "int"
+      },
+      "scanned": {
+        "type": "int"
+      }
+    }
+  },
+  "localCountFolders": "{count, plural, =1{1 folder} other{{count} folders}}",
+  "@localCountFolders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localCountFiles": "{count, plural, =1{1 file} other{{count} files}}",
+  "@localCountFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localCountAudio": "{count} audio",
+  "@localCountAudio": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localCountSkipped": "{count} skipped",
+  "@localCountSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localCountUnreadable": "{count} unreadable",
+  "@localCountUnreadable": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localCountBadNames": "{count} with unreadable names",
+  "@localCountBadNames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localHintPartial": "{down, plural, =1{1 of {total} folders couldn't be read.} other{{down} of {total} folders couldn't be read.}} Their music stays in your library — reconnect the drive or select the folder again, then rescan.",
+  "@localHintPartial": {
+    "placeholders": {
+      "down": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "localHintBadNames": "{count, plural, =1{1 file or folder has a name that isn't valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can't open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren't valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can't open them. Renaming them makes the music show up.}}",
+  "@localHintBadNames": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localHintPermissionOff": "Device music access is off. Re-enable it in Android settings or select a folder instead.",
+  "localHintMediaStoreFailed": "Linthra couldn't read Android's shared music library. Try scanning this device again. Your indexed music stays as it is.",
+  "localHintMediaStoreEmpty": "Android's music library reported no audio on this device. Music added since the last scan shows up after another scan.",
+  "localHintUnreadable": "Linthra couldn't read this folder{note}. Select it again with {chooser} to restore access.",
+  "@localHintUnreadable": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "chooser": {
+        "type": "String"
+      }
+    }
+  },
+  "localHintSdCards": " — common with SD cards",
+  "localHintNoAudio": "This folder doesn't seem to contain audio Linthra recognizes. Check that it has supported audio files (like MP3, M4A, FLAC, or OGG), or select the folder again with {chooser}.",
+  "@localHintNoAudio": {
+    "placeholders": {
+      "chooser": {
+        "type": "String"
+      }
+    }
+  },
+  "localChooserAndroid": "Android's folder chooser",
+  "localChooserSystem": "the system folder chooser",
+  "providerLocalName": "Local music",
+  "localNoSource": "No local music source selected yet.",
+  "providerLocalAll": "All music on this device",
+  "providerSelectFolder": "Select a folder",
+  "localBlurbAndroid": "Choose all music on this device for device-wide MediaStore access, or select folders for narrower Android folder access. Android 13+ uses the Music and audio permission; Android 12 and older use the legacy shared-storage read permission. Linthra never requests All files access.",
+  "localBlurbDesktop": "Play music from folders on this computer or on external drives. Add as many as you like — they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.",
+  "localPrivacy": "Privacy & permissions",
+  "localAccessLine": "Device music access: {status}",
+  "@localAccessLine": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "localAndroidSettings": "Android settings",
+  "localRefreshStatus": "Refresh status",
+  "localPermAllowed": "Allowed",
+  "localPermDenied": "Denied",
+  "localPermNotRequested": "Not requested",
+  "localPermUnavailable": "Unavailable",
+  "localPermChecking": "Checking…",
+  "localAccessMediaStore": "Local library mode: all device music through Android MediaStore. Android 13+ exposes Music and audio; older Android versions use the legacy shared-storage read permission for this device-wide mode. Revoking that access stops this scan.",
+  "localAccessSaf": "Selected folder: targeted Storage Access Framework grant. This folder grant may not appear as a normal Android runtime permission.",
+  "localAccessNote": "Device-wide access is requested only if you choose All music on this device. Folder access stays targeted and separate.",
+  "localRemoveFolder": "Remove this folder",
+  "providerRescan": "Rescan",
+  "localAddFolder": "Add a folder",
+  "localUseFolder": "Use a folder",
+  "settingsChange": "Change",
+  "localChangeFolder": "Change folder",
+  "localForget": "Forget local music",
+  "settingsReportBug": "Report a bug",
+  "bugIntro": "Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device — review it before sharing, then copy it or open a prefilled GitHub issue.",
+  "bugCopiedReview": "Bug report copied. Review it before sharing.",
+  "bugCopiedPaste": "Bug report copied — paste it into an email, chat, or issue.",
+  "bugOpeningIssue": "Opening a prefilled issue — review and submit it yourself.",
+  "bugBrowserFailed": "Couldn't open the browser — issue link copied instead.",
+  "bugSaveDialog": "Save bug report",
+  "diagSavedTo": "Saved to {path}.",
+  "@diagSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "bugSaveFailed": "Couldn't save the report. Try Copy instead.",
+  "bugBuilding": "Building report",
+  "bugGatherFailed": "Couldn't gather diagnostics right now. You can still open an issue from the project README.",
+  "bugSafeReport": "Linthra can generate a safe diagnostic report to help fix bugs.",
+  "bugSummary": "Summary",
+  "bugSummaryHint": "A one-line summary of the problem",
+  "bugWhatHappened": "What happened",
+  "bugWhatHappenedHint": "What did you do, and what went wrong?",
+  "bugSteps": "Steps to reproduce",
+  "bugExpected": "Expected behavior",
+  "bugExpectedHint": "What did you expect to happen?",
+  "bugOpenIssue": "Open GitHub issue",
+  "bugCopy": "Copy bug report",
+  "bugShare": "Share bug report",
+  "bugSaveFile": "Save report file",
+  "bugOnDevice": "The report is generated on your device. Review it before sharing — nothing is sent anywhere automatically.",
+  "bugIncludePlayback": "Include playback state",
+  "bugIncludePlaybackHint": "Output, status, and a hashed track tag.",
+  "bugIncludeCache": "Include cache state",
+  "bugIncludeCacheHint": "How much offline cache is used of the limit.",
+  "bugIncludeEvents": "Include recent app events",
+  "bugIncludeEventsHint": "The last few secret-free app events (lifecycle, playback).",
+  "bugNoEvents": "No recent events recorded yet.",
+  "bugPreview": "Preview",
+  "bugPreviewHint": "This is exactly what will be copied, saved, or prefilled.",
+  "diagCopied": "Diagnostics copied (no passwords, tokens, or URLs).",
+  "diagSaveDialog": "Save diagnostics",
+  "diagSaveFailed": "Couldn't save diagnostics. Try Copy instead.",
+  "diagTitle": "Diagnostics",
+  "diagIntro": "Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs — just versions, connection state, server host, counts, and feature status.",
+  "diagCopy": "Copy diagnostics",
+  "linuxDiagReadFailed": "Couldn't read the playback backend just now.",
+  "linuxDiagCopied": "Playback diagnostics copied (no URLs, tokens or device names).",
+  "linuxDiagTitle": "Linux playback",
+  "linuxDiagIntro": "What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names — only the audio subsystem and the kind of output.",
+  "linuxDiagCopy": "Copy playback report",
+  "linuxDiagShow": "Show report",
+  "providerRefresh": "Refresh",
   "sortAlbums": "Sort albums",
   "searchKindArtist": "Artist",
   "searchKindAlbum": "Album",
@@ -775,205 +974,6 @@
   "queueRemove": "Remove from queue",
   "queueEmptyUpNext": "Nothing up next. Use “Play next” or “Add to queue” from any song.",
   "queueEmptyMessage": "Pick a track to start a queue.",
-  "localScanFailed": "Last scan couldn't finish",
-  "localScanAdded": "{count, plural, =1{Last scan: 1 track added} other{Last scan: {count} tracks added}}",
-  "@localScanAdded": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "localScanNoMusic": "Last scan: no music on this device",
-  "localScanNoTracks": "Last scan: no tracks found",
-  "localCountFoldersRead": "{read}/{scanned} folders read",
-  "@localCountFoldersRead": {
-    "placeholders": {
-      "read": {
-        "type": "int"
-      },
-      "scanned": {
-        "type": "int"
-      }
-    }
-  },
-  "localCountFolders": "{count, plural, =1{1 folder} other{{count} folders}}",
-  "@localCountFolders": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "localCountFiles": "{count, plural, =1{1 file} other{{count} files}}",
-  "@localCountFiles": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "localCountAudio": "{count} audio",
-  "@localCountAudio": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "localCountSkipped": "{count} skipped",
-  "@localCountSkipped": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "localCountUnreadable": "{count} unreadable",
-  "@localCountUnreadable": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "localCountBadNames": "{count} with unreadable names",
-  "@localCountBadNames": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "localHintPartial": "{down, plural, =1{1 of {total} folders couldn't be read.} other{{down} of {total} folders couldn't be read.}} Their music stays in your library — reconnect the drive or select the folder again, then rescan.",
-  "@localHintPartial": {
-    "placeholders": {
-      "down": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "localHintBadNames": "{count, plural, =1{1 file or folder has a name that isn't valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can't open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren't valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can't open them. Renaming them makes the music show up.}}",
-  "@localHintBadNames": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "localHintPermissionOff": "Device music access is off. Re-enable it in Android settings or select a folder instead.",
-  "localHintMediaStoreFailed": "Linthra couldn't read Android's shared music library. Try scanning this device again. Your indexed music stays as it is.",
-  "localHintMediaStoreEmpty": "Android's music library reported no audio on this device. Music added since the last scan shows up after another scan.",
-  "localHintUnreadable": "Linthra couldn't read this folder{note}. Select it again with {chooser} to restore access.",
-  "@localHintUnreadable": {
-    "placeholders": {
-      "note": {
-        "type": "String"
-      },
-      "chooser": {
-        "type": "String"
-      }
-    }
-  },
-  "localHintSdCards": " — common with SD cards",
-  "localHintNoAudio": "This folder doesn't seem to contain audio Linthra recognizes. Check that it has supported audio files (like MP3, M4A, FLAC, or OGG), or select the folder again with {chooser}.",
-  "@localHintNoAudio": {
-    "placeholders": {
-      "chooser": {
-        "type": "String"
-      }
-    }
-  },
-  "localChooserAndroid": "Android's folder chooser",
-  "localChooserSystem": "the system folder chooser",
-  "providerLocalName": "Local music",
-  "localNoSource": "No local music source selected yet.",
-  "providerLocalAll": "All music on this device",
-  "providerSelectFolder": "Select a folder",
-  "localBlurbAndroid": "Choose all music on this device for device-wide MediaStore access, or select folders for narrower Android folder access. Android 13+ uses the Music and audio permission; Android 12 and older use the legacy shared-storage read permission. Linthra never requests All files access.",
-  "localBlurbDesktop": "Play music from folders on this computer or on external drives. Add as many as you like — they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.",
-  "localPrivacy": "Privacy & permissions",
-  "localAccessLine": "Device music access: {status}",
-  "@localAccessLine": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
-  "localAndroidSettings": "Android settings",
-  "localRefreshStatus": "Refresh status",
-  "localPermAllowed": "Allowed",
-  "localPermDenied": "Denied",
-  "localPermNotRequested": "Not requested",
-  "localPermUnavailable": "Unavailable",
-  "localPermChecking": "Checking…",
-  "localAccessMediaStore": "Local library mode: all device music through Android MediaStore. Android 13+ exposes Music and audio; older Android versions use the legacy shared-storage read permission for this device-wide mode. Revoking that access stops this scan.",
-  "localAccessSaf": "Selected folder: targeted Storage Access Framework grant. This folder grant may not appear as a normal Android runtime permission.",
-  "localAccessNote": "Device-wide access is requested only if you choose All music on this device. Folder access stays targeted and separate.",
-  "localRemoveFolder": "Remove this folder",
-  "providerRescan": "Rescan",
-  "localAddFolder": "Add a folder",
-  "localUseFolder": "Use a folder",
-  "settingsChange": "Change",
-  "localChangeFolder": "Change folder",
-  "localForget": "Forget local music",
-  "settingsReportBug": "Report a bug",
-  "bugIntro": "Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device — review it before sharing, then copy it or open a prefilled GitHub issue.",
-  "bugCopiedReview": "Bug report copied. Review it before sharing.",
-  "bugCopiedPaste": "Bug report copied — paste it into an email, chat, or issue.",
-  "bugOpeningIssue": "Opening a prefilled issue — review and submit it yourself.",
-  "bugBrowserFailed": "Couldn't open the browser — issue link copied instead.",
-  "bugSaveDialog": "Save bug report",
-  "diagSavedTo": "Saved to {path}.",
-  "@diagSavedTo": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "bugSaveFailed": "Couldn't save the report. Try Copy instead.",
-  "bugBuilding": "Building report",
-  "bugGatherFailed": "Couldn't gather diagnostics right now. You can still open an issue from the project README.",
-  "bugSafeReport": "Linthra can generate a safe diagnostic report to help fix bugs.",
-  "bugSummary": "Summary",
-  "bugSummaryHint": "A one-line summary of the problem",
-  "bugWhatHappened": "What happened",
-  "bugWhatHappenedHint": "What did you do, and what went wrong?",
-  "bugSteps": "Steps to reproduce",
-  "bugExpected": "Expected behavior",
-  "bugExpectedHint": "What did you expect to happen?",
-  "bugOpenIssue": "Open GitHub issue",
-  "bugCopy": "Copy bug report",
-  "bugShare": "Share bug report",
-  "bugSaveFile": "Save report file",
-  "bugOnDevice": "The report is generated on your device. Review it before sharing — nothing is sent anywhere automatically.",
-  "bugIncludePlayback": "Include playback state",
-  "bugIncludePlaybackHint": "Output, status, and a hashed track tag.",
-  "bugIncludeCache": "Include cache state",
-  "bugIncludeCacheHint": "How much offline cache is used of the limit.",
-  "bugIncludeEvents": "Include recent app events",
-  "bugIncludeEventsHint": "The last few secret-free app events (lifecycle, playback).",
-  "bugNoEvents": "No recent events recorded yet.",
-  "bugPreview": "Preview",
-  "bugPreviewHint": "This is exactly what will be copied, saved, or prefilled.",
-  "diagCopied": "Diagnostics copied (no passwords, tokens, or URLs).",
-  "diagSaveDialog": "Save diagnostics",
-  "diagSaveFailed": "Couldn't save diagnostics. Try Copy instead.",
-  "diagTitle": "Diagnostics",
-  "diagIntro": "Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs — just versions, connection state, server host, counts, and feature status.",
-  "diagCopy": "Copy diagnostics",
-  "linuxDiagReadFailed": "Couldn't read the playback backend just now.",
-  "linuxDiagCopied": "Playback diagnostics copied (no URLs, tokens or device names).",
-  "linuxDiagTitle": "Linux playback",
-  "linuxDiagIntro": "What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names — only the audio subsystem and the kind of output.",
-  "linuxDiagCopy": "Copy playback report",
-  "linuxDiagShow": "Show report",
-  "providerRefresh": "Refresh",
   "unsavedPlaylistSongs": "Couldn't save the songs for “{playlist}”. Check that your device has free storage, then try again.",
   "@unsavedPlaylistSongs": {
     "placeholders": {
@@ -1030,7 +1030,6 @@
       }
     }
   },
-  "commonRetry": "Retry",
   "failureTryAnotherSource": "Try another source",
   "failureSkip": "Skip",
   "failureTryingAgain": "Trying again…",

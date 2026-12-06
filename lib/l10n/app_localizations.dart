@@ -899,6 +899,558 @@ abstract class AppLocalizations {
   /// **'Sort songs'**
   String get sortSongs;
 
+  /// No description provided for @localScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last scan couldn\'t finish'**
+  String get localScanFailed;
+
+  /// No description provided for @localScanAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Last scan: 1 track added} other{Last scan: {count} tracks added}}'**
+  String localScanAdded(int count);
+
+  /// No description provided for @localScanNoMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Last scan: no music on this device'**
+  String get localScanNoMusic;
+
+  /// No description provided for @localScanNoTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Last scan: no tracks found'**
+  String get localScanNoTracks;
+
+  /// No description provided for @localCountFoldersRead.
+  ///
+  /// In en, this message translates to:
+  /// **'{read}/{scanned} folders read'**
+  String localCountFoldersRead(int read, int scanned);
+
+  /// No description provided for @localCountFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 folder} other{{count} folders}}'**
+  String localCountFolders(int count);
+
+  /// No description provided for @localCountFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file} other{{count} files}}'**
+  String localCountFiles(int count);
+
+  /// No description provided for @localCountAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} audio'**
+  String localCountAudio(int count);
+
+  /// No description provided for @localCountSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped'**
+  String localCountSkipped(int count);
+
+  /// No description provided for @localCountUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unreadable'**
+  String localCountUnreadable(int count);
+
+  /// No description provided for @localCountBadNames.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} with unreadable names'**
+  String localCountBadNames(int count);
+
+  /// No description provided for @localHintPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'{down, plural, =1{1 of {total} folders couldn\'t be read.} other{{down} of {total} folders couldn\'t be read.}} Their music stays in your library — reconnect the drive or select the folder again, then rescan.'**
+  String localHintPartial(int down, int total);
+
+  /// No description provided for @localHintBadNames.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file or folder has a name that isn\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open them. Renaming them makes the music show up.}}'**
+  String localHintBadNames(int count);
+
+  /// No description provided for @localHintPermissionOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Device music access is off. Re-enable it in Android settings or select a folder instead.'**
+  String get localHintPermissionOff;
+
+  /// No description provided for @localHintMediaStoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra couldn\'t read Android\'s shared music library. Try scanning this device again. Your indexed music stays as it is.'**
+  String get localHintMediaStoreFailed;
+
+  /// No description provided for @localHintMediaStoreEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s music library reported no audio on this device. Music added since the last scan shows up after another scan.'**
+  String get localHintMediaStoreEmpty;
+
+  /// No description provided for @localHintUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra couldn\'t read this folder{note}. Select it again with {chooser} to restore access.'**
+  String localHintUnreadable(String note, String chooser);
+
+  /// No description provided for @localHintSdCards.
+  ///
+  /// In en, this message translates to:
+  /// **' — common with SD cards'**
+  String get localHintSdCards;
+
+  /// No description provided for @localHintNoAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder doesn\'t seem to contain audio Linthra recognizes. Check that it has supported audio files (like MP3, M4A, FLAC, or OGG), or select the folder again with {chooser}.'**
+  String localHintNoAudio(String chooser);
+
+  /// No description provided for @localChooserAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s folder chooser'**
+  String get localChooserAndroid;
+
+  /// No description provided for @localChooserSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'the system folder chooser'**
+  String get localChooserSystem;
+
+  /// No description provided for @providerLocalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Local music'**
+  String get providerLocalName;
+
+  /// No description provided for @localNoSource.
+  ///
+  /// In en, this message translates to:
+  /// **'No local music source selected yet.'**
+  String get localNoSource;
+
+  /// No description provided for @providerLocalAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All music on this device'**
+  String get providerLocalAll;
+
+  /// No description provided for @providerSelectFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a folder'**
+  String get providerSelectFolder;
+
+  /// No description provided for @localBlurbAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose all music on this device for device-wide MediaStore access, or select folders for narrower Android folder access. Android 13+ uses the Music and audio permission; Android 12 and older use the legacy shared-storage read permission. Linthra never requests All files access.'**
+  String get localBlurbAndroid;
+
+  /// No description provided for @localBlurbDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Play music from folders on this computer or on external drives. Add as many as you like — they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.'**
+  String get localBlurbDesktop;
+
+  /// No description provided for @localPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & permissions'**
+  String get localPrivacy;
+
+  /// No description provided for @localAccessLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Device music access: {status}'**
+  String localAccessLine(String status);
+
+  /// No description provided for @localAndroidSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Android settings'**
+  String get localAndroidSettings;
+
+  /// No description provided for @localRefreshStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh status'**
+  String get localRefreshStatus;
+
+  /// No description provided for @localPermAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get localPermAllowed;
+
+  /// No description provided for @localPermDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied'**
+  String get localPermDenied;
+
+  /// No description provided for @localPermNotRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not requested'**
+  String get localPermNotRequested;
+
+  /// No description provided for @localPermUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get localPermUnavailable;
+
+  /// No description provided for @localPermChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get localPermChecking;
+
+  /// No description provided for @localAccessMediaStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Local library mode: all device music through Android MediaStore. Android 13+ exposes Music and audio; older Android versions use the legacy shared-storage read permission for this device-wide mode. Revoking that access stops this scan.'**
+  String get localAccessMediaStore;
+
+  /// No description provided for @localAccessSaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected folder: targeted Storage Access Framework grant. This folder grant may not appear as a normal Android runtime permission.'**
+  String get localAccessSaf;
+
+  /// No description provided for @localAccessNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Device-wide access is requested only if you choose All music on this device. Folder access stays targeted and separate.'**
+  String get localAccessNote;
+
+  /// No description provided for @localRemoveFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this folder'**
+  String get localRemoveFolder;
+
+  /// No description provided for @providerRescan.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan'**
+  String get providerRescan;
+
+  /// No description provided for @localAddFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a folder'**
+  String get localAddFolder;
+
+  /// No description provided for @localUseFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a folder'**
+  String get localUseFolder;
+
+  /// No description provided for @settingsChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get settingsChange;
+
+  /// No description provided for @localChangeFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Change folder'**
+  String get localChangeFolder;
+
+  /// No description provided for @localForget.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget local music'**
+  String get localForget;
+
+  /// No description provided for @settingsReportBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a bug'**
+  String get settingsReportBug;
+
+  /// No description provided for @bugIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device — review it before sharing, then copy it or open a prefilled GitHub issue.'**
+  String get bugIntro;
+
+  /// No description provided for @bugCopiedReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug report copied. Review it before sharing.'**
+  String get bugCopiedReview;
+
+  /// No description provided for @bugCopiedPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug report copied — paste it into an email, chat, or issue.'**
+  String get bugCopiedPaste;
+
+  /// No description provided for @bugOpeningIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening a prefilled issue — review and submit it yourself.'**
+  String get bugOpeningIssue;
+
+  /// No description provided for @bugBrowserFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the browser — issue link copied instead.'**
+  String get bugBrowserFailed;
+
+  /// No description provided for @bugSaveDialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Save bug report'**
+  String get bugSaveDialog;
+
+  /// No description provided for @diagSavedTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to {path}.'**
+  String diagSavedTo(String path);
+
+  /// No description provided for @bugSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the report. Try Copy instead.'**
+  String get bugSaveFailed;
+
+  /// No description provided for @bugBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Building report'**
+  String get bugBuilding;
+
+  /// No description provided for @bugGatherFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t gather diagnostics right now. You can still open an issue from the project README.'**
+  String get bugGatherFailed;
+
+  /// No description provided for @bugSafeReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra can generate a safe diagnostic report to help fix bugs.'**
+  String get bugSafeReport;
+
+  /// No description provided for @bugSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get bugSummary;
+
+  /// No description provided for @bugSummaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-line summary of the problem'**
+  String get bugSummaryHint;
+
+  /// No description provided for @bugWhatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened'**
+  String get bugWhatHappened;
+
+  /// No description provided for @bugWhatHappenedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you do, and what went wrong?'**
+  String get bugWhatHappenedHint;
+
+  /// No description provided for @bugSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps to reproduce'**
+  String get bugSteps;
+
+  /// No description provided for @bugExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected behavior'**
+  String get bugExpected;
+
+  /// No description provided for @bugExpectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What did you expect to happen?'**
+  String get bugExpectedHint;
+
+  /// No description provided for @bugOpenIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Open GitHub issue'**
+  String get bugOpenIssue;
+
+  /// No description provided for @bugCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy bug report'**
+  String get bugCopy;
+
+  /// No description provided for @bugShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share bug report'**
+  String get bugShare;
+
+  /// No description provided for @bugSaveFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Save report file'**
+  String get bugSaveFile;
+
+  /// No description provided for @bugOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'The report is generated on your device. Review it before sharing — nothing is sent anywhere automatically.'**
+  String get bugOnDevice;
+
+  /// No description provided for @bugIncludePlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Include playback state'**
+  String get bugIncludePlayback;
+
+  /// No description provided for @bugIncludePlaybackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Output, status, and a hashed track tag.'**
+  String get bugIncludePlaybackHint;
+
+  /// No description provided for @bugIncludeCache.
+  ///
+  /// In en, this message translates to:
+  /// **'Include cache state'**
+  String get bugIncludeCache;
+
+  /// No description provided for @bugIncludeCacheHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How much offline cache is used of the limit.'**
+  String get bugIncludeCacheHint;
+
+  /// No description provided for @bugIncludeEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Include recent app events'**
+  String get bugIncludeEvents;
+
+  /// No description provided for @bugIncludeEventsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The last few secret-free app events (lifecycle, playback).'**
+  String get bugIncludeEventsHint;
+
+  /// No description provided for @bugNoEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent events recorded yet.'**
+  String get bugNoEvents;
+
+  /// No description provided for @bugPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get bugPreview;
+
+  /// No description provided for @bugPreviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is exactly what will be copied, saved, or prefilled.'**
+  String get bugPreviewHint;
+
+  /// No description provided for @diagCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics copied (no passwords, tokens, or URLs).'**
+  String get diagCopied;
+
+  /// No description provided for @diagSaveDialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Save diagnostics'**
+  String get diagSaveDialog;
+
+  /// No description provided for @diagSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save diagnostics. Try Copy instead.'**
+  String get diagSaveFailed;
+
+  /// No description provided for @diagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get diagTitle;
+
+  /// No description provided for @diagIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs — just versions, connection state, server host, counts, and feature status.'**
+  String get diagIntro;
+
+  /// No description provided for @diagCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy diagnostics'**
+  String get diagCopy;
+
+  /// No description provided for @linuxDiagReadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the playback backend just now.'**
+  String get linuxDiagReadFailed;
+
+  /// No description provided for @linuxDiagCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback diagnostics copied (no URLs, tokens or device names).'**
+  String get linuxDiagCopied;
+
+  /// No description provided for @linuxDiagTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Linux playback'**
+  String get linuxDiagTitle;
+
+  /// No description provided for @linuxDiagIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names — only the audio subsystem and the kind of output.'**
+  String get linuxDiagIntro;
+
+  /// No description provided for @linuxDiagCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy playback report'**
+  String get linuxDiagCopy;
+
+  /// No description provided for @linuxDiagShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show report'**
+  String get linuxDiagShow;
+
+  /// No description provided for @providerRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get providerRefresh;
+
   /// No description provided for @sortAlbums.
   ///
   /// In en, this message translates to:
@@ -2314,558 +2866,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a track to start a queue.'**
   String get queueEmptyMessage;
-
-  /// No description provided for @localScanFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Last scan couldn\'t finish'**
-  String get localScanFailed;
-
-  /// No description provided for @localScanAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Last scan: 1 track added} other{Last scan: {count} tracks added}}'**
-  String localScanAdded(int count);
-
-  /// No description provided for @localScanNoMusic.
-  ///
-  /// In en, this message translates to:
-  /// **'Last scan: no music on this device'**
-  String get localScanNoMusic;
-
-  /// No description provided for @localScanNoTracks.
-  ///
-  /// In en, this message translates to:
-  /// **'Last scan: no tracks found'**
-  String get localScanNoTracks;
-
-  /// No description provided for @localCountFoldersRead.
-  ///
-  /// In en, this message translates to:
-  /// **'{read}/{scanned} folders read'**
-  String localCountFoldersRead(int read, int scanned);
-
-  /// No description provided for @localCountFolders.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 folder} other{{count} folders}}'**
-  String localCountFolders(int count);
-
-  /// No description provided for @localCountFiles.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 file} other{{count} files}}'**
-  String localCountFiles(int count);
-
-  /// No description provided for @localCountAudio.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} audio'**
-  String localCountAudio(int count);
-
-  /// No description provided for @localCountSkipped.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} skipped'**
-  String localCountSkipped(int count);
-
-  /// No description provided for @localCountUnreadable.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} unreadable'**
-  String localCountUnreadable(int count);
-
-  /// No description provided for @localCountBadNames.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} with unreadable names'**
-  String localCountBadNames(int count);
-
-  /// No description provided for @localHintPartial.
-  ///
-  /// In en, this message translates to:
-  /// **'{down, plural, =1{1 of {total} folders couldn\'t be read.} other{{down} of {total} folders couldn\'t be read.}} Their music stays in your library — reconnect the drive or select the folder again, then rescan.'**
-  String localHintPartial(int down, int total);
-
-  /// No description provided for @localHintBadNames.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 file or folder has a name that isn\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open it. Renaming it makes the music show up.} other{{count} files or folders have names that aren\'t valid UTF-8, often from an old Windows copy or a share mounted without UTF-8, so Linthra can\'t open them. Renaming them makes the music show up.}}'**
-  String localHintBadNames(int count);
-
-  /// No description provided for @localHintPermissionOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Device music access is off. Re-enable it in Android settings or select a folder instead.'**
-  String get localHintPermissionOff;
-
-  /// No description provided for @localHintMediaStoreFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra couldn\'t read Android\'s shared music library. Try scanning this device again. Your indexed music stays as it is.'**
-  String get localHintMediaStoreFailed;
-
-  /// No description provided for @localHintMediaStoreEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Android\'s music library reported no audio on this device. Music added since the last scan shows up after another scan.'**
-  String get localHintMediaStoreEmpty;
-
-  /// No description provided for @localHintUnreadable.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra couldn\'t read this folder{note}. Select it again with {chooser} to restore access.'**
-  String localHintUnreadable(String note, String chooser);
-
-  /// No description provided for @localHintSdCards.
-  ///
-  /// In en, this message translates to:
-  /// **' — common with SD cards'**
-  String get localHintSdCards;
-
-  /// No description provided for @localHintNoAudio.
-  ///
-  /// In en, this message translates to:
-  /// **'This folder doesn\'t seem to contain audio Linthra recognizes. Check that it has supported audio files (like MP3, M4A, FLAC, or OGG), or select the folder again with {chooser}.'**
-  String localHintNoAudio(String chooser);
-
-  /// No description provided for @localChooserAndroid.
-  ///
-  /// In en, this message translates to:
-  /// **'Android\'s folder chooser'**
-  String get localChooserAndroid;
-
-  /// No description provided for @localChooserSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'the system folder chooser'**
-  String get localChooserSystem;
-
-  /// No description provided for @providerLocalName.
-  ///
-  /// In en, this message translates to:
-  /// **'Local music'**
-  String get providerLocalName;
-
-  /// No description provided for @localNoSource.
-  ///
-  /// In en, this message translates to:
-  /// **'No local music source selected yet.'**
-  String get localNoSource;
-
-  /// No description provided for @providerLocalAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All music on this device'**
-  String get providerLocalAll;
-
-  /// No description provided for @providerSelectFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a folder'**
-  String get providerSelectFolder;
-
-  /// No description provided for @localBlurbAndroid.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose all music on this device for device-wide MediaStore access, or select folders for narrower Android folder access. Android 13+ uses the Music and audio permission; Android 12 and older use the legacy shared-storage read permission. Linthra never requests All files access.'**
-  String get localBlurbAndroid;
-
-  /// No description provided for @localBlurbDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Play music from folders on this computer or on external drives. Add as many as you like — they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.'**
-  String get localBlurbDesktop;
-
-  /// No description provided for @localPrivacy.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy & permissions'**
-  String get localPrivacy;
-
-  /// No description provided for @localAccessLine.
-  ///
-  /// In en, this message translates to:
-  /// **'Device music access: {status}'**
-  String localAccessLine(String status);
-
-  /// No description provided for @localAndroidSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Android settings'**
-  String get localAndroidSettings;
-
-  /// No description provided for @localRefreshStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh status'**
-  String get localRefreshStatus;
-
-  /// No description provided for @localPermAllowed.
-  ///
-  /// In en, this message translates to:
-  /// **'Allowed'**
-  String get localPermAllowed;
-
-  /// No description provided for @localPermDenied.
-  ///
-  /// In en, this message translates to:
-  /// **'Denied'**
-  String get localPermDenied;
-
-  /// No description provided for @localPermNotRequested.
-  ///
-  /// In en, this message translates to:
-  /// **'Not requested'**
-  String get localPermNotRequested;
-
-  /// No description provided for @localPermUnavailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Unavailable'**
-  String get localPermUnavailable;
-
-  /// No description provided for @localPermChecking.
-  ///
-  /// In en, this message translates to:
-  /// **'Checking…'**
-  String get localPermChecking;
-
-  /// No description provided for @localAccessMediaStore.
-  ///
-  /// In en, this message translates to:
-  /// **'Local library mode: all device music through Android MediaStore. Android 13+ exposes Music and audio; older Android versions use the legacy shared-storage read permission for this device-wide mode. Revoking that access stops this scan.'**
-  String get localAccessMediaStore;
-
-  /// No description provided for @localAccessSaf.
-  ///
-  /// In en, this message translates to:
-  /// **'Selected folder: targeted Storage Access Framework grant. This folder grant may not appear as a normal Android runtime permission.'**
-  String get localAccessSaf;
-
-  /// No description provided for @localAccessNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Device-wide access is requested only if you choose All music on this device. Folder access stays targeted and separate.'**
-  String get localAccessNote;
-
-  /// No description provided for @localRemoveFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove this folder'**
-  String get localRemoveFolder;
-
-  /// No description provided for @providerRescan.
-  ///
-  /// In en, this message translates to:
-  /// **'Rescan'**
-  String get providerRescan;
-
-  /// No description provided for @localAddFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a folder'**
-  String get localAddFolder;
-
-  /// No description provided for @localUseFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Use a folder'**
-  String get localUseFolder;
-
-  /// No description provided for @settingsChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get settingsChange;
-
-  /// No description provided for @localChangeFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Change folder'**
-  String get localChangeFolder;
-
-  /// No description provided for @localForget.
-  ///
-  /// In en, this message translates to:
-  /// **'Forget local music'**
-  String get localForget;
-
-  /// No description provided for @settingsReportBug.
-  ///
-  /// In en, this message translates to:
-  /// **'Report a bug'**
-  String get settingsReportBug;
-
-  /// No description provided for @bugIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device — review it before sharing, then copy it or open a prefilled GitHub issue.'**
-  String get bugIntro;
-
-  /// No description provided for @bugCopiedReview.
-  ///
-  /// In en, this message translates to:
-  /// **'Bug report copied. Review it before sharing.'**
-  String get bugCopiedReview;
-
-  /// No description provided for @bugCopiedPaste.
-  ///
-  /// In en, this message translates to:
-  /// **'Bug report copied — paste it into an email, chat, or issue.'**
-  String get bugCopiedPaste;
-
-  /// No description provided for @bugOpeningIssue.
-  ///
-  /// In en, this message translates to:
-  /// **'Opening a prefilled issue — review and submit it yourself.'**
-  String get bugOpeningIssue;
-
-  /// No description provided for @bugBrowserFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t open the browser — issue link copied instead.'**
-  String get bugBrowserFailed;
-
-  /// No description provided for @bugSaveDialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Save bug report'**
-  String get bugSaveDialog;
-
-  /// No description provided for @diagSavedTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Saved to {path}.'**
-  String diagSavedTo(String path);
-
-  /// No description provided for @bugSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t save the report. Try Copy instead.'**
-  String get bugSaveFailed;
-
-  /// No description provided for @bugBuilding.
-  ///
-  /// In en, this message translates to:
-  /// **'Building report'**
-  String get bugBuilding;
-
-  /// No description provided for @bugGatherFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t gather diagnostics right now. You can still open an issue from the project README.'**
-  String get bugGatherFailed;
-
-  /// No description provided for @bugSafeReport.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra can generate a safe diagnostic report to help fix bugs.'**
-  String get bugSafeReport;
-
-  /// No description provided for @bugSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'Summary'**
-  String get bugSummary;
-
-  /// No description provided for @bugSummaryHint.
-  ///
-  /// In en, this message translates to:
-  /// **'A one-line summary of the problem'**
-  String get bugSummaryHint;
-
-  /// No description provided for @bugWhatHappened.
-  ///
-  /// In en, this message translates to:
-  /// **'What happened'**
-  String get bugWhatHappened;
-
-  /// No description provided for @bugWhatHappenedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What did you do, and what went wrong?'**
-  String get bugWhatHappenedHint;
-
-  /// No description provided for @bugSteps.
-  ///
-  /// In en, this message translates to:
-  /// **'Steps to reproduce'**
-  String get bugSteps;
-
-  /// No description provided for @bugExpected.
-  ///
-  /// In en, this message translates to:
-  /// **'Expected behavior'**
-  String get bugExpected;
-
-  /// No description provided for @bugExpectedHint.
-  ///
-  /// In en, this message translates to:
-  /// **'What did you expect to happen?'**
-  String get bugExpectedHint;
-
-  /// No description provided for @bugOpenIssue.
-  ///
-  /// In en, this message translates to:
-  /// **'Open GitHub issue'**
-  String get bugOpenIssue;
-
-  /// No description provided for @bugCopy.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy bug report'**
-  String get bugCopy;
-
-  /// No description provided for @bugShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Share bug report'**
-  String get bugShare;
-
-  /// No description provided for @bugSaveFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Save report file'**
-  String get bugSaveFile;
-
-  /// No description provided for @bugOnDevice.
-  ///
-  /// In en, this message translates to:
-  /// **'The report is generated on your device. Review it before sharing — nothing is sent anywhere automatically.'**
-  String get bugOnDevice;
-
-  /// No description provided for @bugIncludePlayback.
-  ///
-  /// In en, this message translates to:
-  /// **'Include playback state'**
-  String get bugIncludePlayback;
-
-  /// No description provided for @bugIncludePlaybackHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Output, status, and a hashed track tag.'**
-  String get bugIncludePlaybackHint;
-
-  /// No description provided for @bugIncludeCache.
-  ///
-  /// In en, this message translates to:
-  /// **'Include cache state'**
-  String get bugIncludeCache;
-
-  /// No description provided for @bugIncludeCacheHint.
-  ///
-  /// In en, this message translates to:
-  /// **'How much offline cache is used of the limit.'**
-  String get bugIncludeCacheHint;
-
-  /// No description provided for @bugIncludeEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'Include recent app events'**
-  String get bugIncludeEvents;
-
-  /// No description provided for @bugIncludeEventsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'The last few secret-free app events (lifecycle, playback).'**
-  String get bugIncludeEventsHint;
-
-  /// No description provided for @bugNoEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'No recent events recorded yet.'**
-  String get bugNoEvents;
-
-  /// No description provided for @bugPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'Preview'**
-  String get bugPreview;
-
-  /// No description provided for @bugPreviewHint.
-  ///
-  /// In en, this message translates to:
-  /// **'This is exactly what will be copied, saved, or prefilled.'**
-  String get bugPreviewHint;
-
-  /// No description provided for @diagCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Diagnostics copied (no passwords, tokens, or URLs).'**
-  String get diagCopied;
-
-  /// No description provided for @diagSaveDialog.
-  ///
-  /// In en, this message translates to:
-  /// **'Save diagnostics'**
-  String get diagSaveDialog;
-
-  /// No description provided for @diagSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t save diagnostics. Try Copy instead.'**
-  String get diagSaveFailed;
-
-  /// No description provided for @diagTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Diagnostics'**
-  String get diagTitle;
-
-  /// No description provided for @diagIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs — just versions, connection state, server host, counts, and feature status.'**
-  String get diagIntro;
-
-  /// No description provided for @diagCopy.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy diagnostics'**
-  String get diagCopy;
-
-  /// No description provided for @linuxDiagReadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t read the playback backend just now.'**
-  String get linuxDiagReadFailed;
-
-  /// No description provided for @linuxDiagCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback diagnostics copied (no URLs, tokens or device names).'**
-  String get linuxDiagCopied;
-
-  /// No description provided for @linuxDiagTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Linux playback'**
-  String get linuxDiagTitle;
-
-  /// No description provided for @linuxDiagIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names — only the audio subsystem and the kind of output.'**
-  String get linuxDiagIntro;
-
-  /// No description provided for @linuxDiagCopy.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy playback report'**
-  String get linuxDiagCopy;
-
-  /// No description provided for @linuxDiagShow.
-  ///
-  /// In en, this message translates to:
-  /// **'Show report'**
-  String get linuxDiagShow;
-
-  /// No description provided for @providerRefresh.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh'**
-  String get providerRefresh;
 
   /// No description provided for @unsavedPlaylistSongs.
   ///
