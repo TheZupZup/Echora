@@ -19,8 +19,8 @@ class _ThrowingAppLanguageStore implements AppLanguageStore {
 
 void main() {
   group('AppLanguage', () {
-    test('follows the device by default', () {
-      expect(AppLanguage.fallback, AppLanguage.system);
+    test('English is the default', () {
+      expect(AppLanguage.fallback, AppLanguage.english);
     });
 
     test('round-trips every value through its storage id', () {
@@ -29,11 +29,11 @@ void main() {
       }
     });
 
-    test('an unknown or missing stored value falls back to system', () {
-      expect(AppLanguage.fromStorageId(null), AppLanguage.system);
-      expect(AppLanguage.fromStorageId(''), AppLanguage.system);
+    test('an unknown or missing stored value falls back to English', () {
+      expect(AppLanguage.fromStorageId(null), AppLanguage.english);
+      expect(AppLanguage.fromStorageId(''), AppLanguage.english);
       // A language a newer build offered, read by an older one.
-      expect(AppLanguage.fromStorageId('de'), AppLanguage.system);
+      expect(AppLanguage.fromStorageId('de'), AppLanguage.english);
     });
 
     test('every offered language has a translation', () {
@@ -59,17 +59,17 @@ void main() {
       );
     });
 
-    test('nothing stored means system', () async {
+    test('nothing stored means English', () async {
       expect(
         await readStoredAppLanguage(InMemoryAppLanguageStore()),
-        AppLanguage.system,
+        AppLanguage.english,
       );
     });
 
     test('a failing store never blocks startup', () async {
       expect(
         await readStoredAppLanguage(_ThrowingAppLanguageStore()),
-        AppLanguage.system,
+        AppLanguage.english,
       );
     });
   });
@@ -97,15 +97,34 @@ void main() {
       expect(container.read(appLanguageControllerProvider), AppLanguage.french);
     });
 
-    test('applies and persists a new choice', () async {
+    test('persists a new choice for the next launch only', () async {
       final InMemoryAppLanguageStore store = InMemoryAppLanguageStore();
       final ProviderContainer container = containerWith(store);
+      expect(container.read(appLanguageRestartPendingProvider), isFalse);
 
       await container
           .read(appLanguageControllerProvider.notifier)
           .select(AppLanguage.french);
 
       expect(container.read(appLanguageControllerProvider), AppLanguage.french);
+      expect(store.language, AppLanguage.french);
+      // The session keeps the language it started with.
+      expect(container.read(appliedAppLanguageProvider), AppLanguage.english);
+      expect(container.read(appLanguageRestartPendingProvider), isTrue);
+    });
+
+    test('going back to the running language clears the restart', () async {
+      final InMemoryAppLanguageStore store = InMemoryAppLanguageStore();
+      final ProviderContainer container =
+          containerWith(store, seed: AppLanguage.french);
+      final AppLanguageController controller =
+          container.read(appLanguageControllerProvider.notifier);
+
+      await controller.select(AppLanguage.english);
+      expect(container.read(appLanguageRestartPendingProvider), isTrue);
+
+      await controller.select(AppLanguage.french);
+      expect(container.read(appLanguageRestartPendingProvider), isFalse);
       expect(store.language, AppLanguage.french);
     });
 

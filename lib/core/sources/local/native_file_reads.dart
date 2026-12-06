@@ -57,11 +57,3 @@ class NativeLocalFileStatReader
     );
   }
 }
-
-/// The bytes of the file at [path], or null when it can't be read in full
-/// within [stallLimit]: a file the scan reads whole, a CUE sheet. Read in the
-/// Rust core.
-Future<List<int>?> readScanFile(String path, Duration stallLimit) async {
-  await LinthraBridgeLoader.ensureReady();
-  return rust.readFile(path: path, stallLimitMs: stallLimit.inMilliseconds);
-}

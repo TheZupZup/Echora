@@ -113,6 +113,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Translations are still in progress. Anything not translated yet is shown in English.';
 
   @override
+  String get languageRestartNotice =>
+      'Close Linthra completely and open it again to apply the new language.';
+
+  @override
   String get sourceStatusConnected => 'Connected';
 
   @override

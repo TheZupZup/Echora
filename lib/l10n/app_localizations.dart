@@ -293,6 +293,12 @@ abstract class AppLocalizations {
   /// **'Translations are still in progress. Anything not translated yet is shown in English.'**
   String get languageTranslationNote;
 
+  /// Shown on the Language page after picking a language other than the one on screen. The choice applies at the next launch.
+  ///
+  /// In en, this message translates to:
+  /// **'Close Linthra completely and open it again to apply the new language.'**
+  String get languageRestartNotice;
+
   /// No description provided for @sourceStatusConnected.
   ///
   /// In en, this message translates to:

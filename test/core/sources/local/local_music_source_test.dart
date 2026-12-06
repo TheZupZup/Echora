@@ -72,6 +72,27 @@ class _FakeStatReader implements LocalFileStatReader {
   Future<LocalFileStamp?> stamp(String path) async => _byPath[path];
 }
 
+/// Stamps every sheet at 1 ms and then, once, edits [path] right after its
+/// stamp was taken, as a tagger saving while the scan runs would.
+class _EditingStatReader implements LocalFileStatReader {
+  _EditingStatReader(this.path, this.edit);
+
+  final String path;
+  final void Function() edit;
+  bool _edited = false;
+
+  @override
+  Future<LocalFileStamp?> stamp(String p) async {
+    if (p != path) return null;
+    const LocalFileStamp stamp = LocalFileStamp(sizeBytes: 1, modifiedAtMs: 1);
+    if (!_edited) {
+      _edited = true;
+      edit();
+    }
+    return stamp;
+  }
+}
+
 void main() {
   group('LocalMusicSource', () {
     test('identifies itself as the local source', () {
@@ -249,6 +270,90 @@ FILE "album.flac" WAVE
       );
 
       expect((await source.fetchTracks()).single.title, 'Updated');
+    });
+
+    test(
+        'a sheet is stamped before it is read, so an edit in between is '
+        'never stored under the newer stamp', () async {
+      final Directory folder =
+          await Directory.systemTemp.createTemp('linthra-cue-race-');
+      addTearDown(() => folder.delete(recursive: true));
+      final String cuePath = '${folder.path}/album.cue';
+      final String audioPath = '${folder.path}/album.flac';
+      String sheet(String title) => 'FILE "album.flac" WAVE\n'
+          'TRACK 01 AUDIO\nTITLE "$title"\nINDEX 01 00:00:00\n';
+      File(cuePath).writeAsStringSync(sheet('Before'));
+      final _EditingStatReader statReader = _EditingStatReader(
+        cuePath,
+        () => File(cuePath).writeAsStringSync(sheet('After')),
+      );
+
+      final Track track = (await LocalMusicSource(
+        folderPath: folder.path,
+        scanner: _FakeScanner(<String>[audioPath, cuePath]),
+        statReader: statReader,
+      ).fetchTracks())
+          .single;
+
+      // The edit landed after the stamp, and the read saw it: the stamp is
+      // the older one, so the next scan sees the sheet changed and reads it
+      // again rather than keeping a row it can't trust.
+      expect(track.title, 'After');
+      expect(track.cueSheetModifiedAtMs, 1);
+    });
+
+    test(
+        'a sheet that is gone, a folder, or garbage cuts nothing, and its '
+        'audio stays listed on its own', () async {
+      final Directory folder =
+          await Directory.systemTemp.createTemp('linthra-cue-broken-');
+      addTearDown(() => folder.delete(recursive: true));
+      final String audioPath = '${folder.path}/album.flac';
+      final String gone = '${folder.path}/gone.cue';
+      final String dir = '${folder.path}/folder.cue';
+      final String garbage = '${folder.path}/garbage.cue';
+      Directory(dir).createSync();
+      File(garbage).writeAsBytesSync(<int>[0xFF, 0xFE, 0, 0x46, 0, 0x49, 0]);
+
+      final List<Track> tracks = await LocalMusicSource(
+        folderPath: folder.path,
+        scanner: _FakeScanner(<String>[gone, dir, audioPath, garbage]),
+      ).fetchTracks();
+
+      expect(tracks.map((Track t) => t.uri), <String>[audioPath]);
+    });
+
+    test(
+        'a sheet on storage that stops answering cuts nothing, and the scan '
+        'still finishes', () async {
+      final Directory folder =
+          await Directory.systemTemp.createTemp('linthra-cue-stall-');
+      addTearDown(() => folder.delete(recursive: true));
+      final String audioPath = '${folder.path}/album.flac';
+      final String stuck = '${folder.path}/stuck.cue';
+      // A FIFO opens and reads like a file and never answers: the read
+      // stays blocked just as one on a share that went quiet does.
+      final ProcessResult made = Process.runSync('mkfifo', <String>[stuck]);
+      if (made.exitCode != 0) {
+        markTestSkipped('mkfifo is not available here');
+        return;
+      }
+      addTearDown(
+        () => Process.run(
+          'timeout',
+          <String>['2', 'sh', '-c', 'echo > "$stuck"'],
+        ),
+      );
+
+      final Stopwatch watch = Stopwatch()..start();
+      final List<Track> tracks = await LocalMusicSource(
+        folderPath: folder.path,
+        scanner: _FakeScanner(<String>[stuck, audioPath]),
+        stallLimit: const Duration(milliseconds: 300),
+      ).fetchTracks();
+
+      expect(tracks.map((Track t) => t.uri), <String>[audioPath]);
+      expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
     });
 
     test('maps each kept file to a track uri', () async {

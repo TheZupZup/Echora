@@ -5,18 +5,20 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
+import 'package:linthra/core/native/api/scan.dart' as rust;
+import 'package:linthra/core/native/linthra_bridge.dart';
 import 'package:linthra/core/sources/local/directory_readability.dart';
 import 'package:linthra/core/sources/local/native_file_reads.dart';
 
 /// What the scan reads about the files it listed, on real folders: each
-/// one's stamp, the bytes of each CUE sheet, and whether a file it could not
+/// one's stamp, the tracks its CUE sheets cut, and whether a file it could not
 /// read is gone. A stamp that drifts re-reads a whole library, or never
 /// re-reads a changed file; a wrong "gone" drops a song that is only out of
 /// reach.
 ///
 /// Through the real Rust library hook/build.dart builds for the test host.
 /// Storage that stops answering can't be staged here, so the Rust tests
-/// (native/linthra_core/src/scan/files.rs) cover it with a fake filesystem.
+/// (native/linthra_core/src/scan/files.rs and listing.rs) cover it with a fake filesystem.
 void main() {
   const NativeLocalFileStatReader reader = NativeLocalFileStatReader();
 
@@ -80,19 +82,35 @@ void main() {
     expect(await reader.stampAll(const <String>[]), isEmpty);
   });
 
-  test('reads a CUE sheet whole, or not at all', () async {
-    _file('$root/a.cue', 'FILE "a.flac" WAVE', 1);
+  test('cuts by a CUE sheet read whole, and by none it cannot read', () async {
+    const String sheet = 'FILE "a.flac" WAVE\nTRACK 01 AUDIO\n'
+        'INDEX 01 00:00:00\n';
+    _file('$root/a.cue', sheet, 1);
     _file('$root/empty.cue', '', 1);
     Link('$root/link.cue').createSync('$root/a.cue');
     Directory('$root/folder.cue').createSync();
 
-    Future<List<int>?> read(String path) =>
-        readScanFile(path, storageStallLimit);
-    expect(await read('$root/a.cue'), utf8.encode('FILE "a.flac" WAVE'));
-    expect(await read('$root/link.cue'), utf8.encode('FILE "a.flac" WAVE'));
-    expect(await read('$root/empty.cue'), isEmpty);
-    expect(await read('$root/folder.cue'), isNull);
-    expect(await read('$root/missing.cue'), isNull);
+    Future<List<int>> sheetsCutting(List<String> sheets) async {
+      await LinthraBridgeLoader.ensureReady();
+      final List<rust.SheetCut> cuts = await rust.cutBySheets(
+        audio: <String>['$root/a.flac'],
+        sheets: sheets,
+        stallLimitMs: storageStallLimit.inMilliseconds,
+      );
+      return <int>[for (final rust.SheetCut cut in cuts) cut.sheet];
+    }
+
+    expect(await sheetsCutting(<String>['$root/a.cue']), <int>[0]);
+    expect(await sheetsCutting(<String>['$root/link.cue']), <int>[0]);
+    expect(
+      await sheetsCutting(<String>[
+        '$root/empty.cue',
+        '$root/folder.cue',
+        '$root/missing.cue',
+        '$root/a.cue',
+      ]),
+      <int>[3],
+    );
   });
 
   group('a file the scan could not read', () {

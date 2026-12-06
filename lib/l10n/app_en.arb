@@ -62,6 +62,10 @@
   },
   "languageSystemDefaultDescription": "Uses your device language when Linthra has it, English otherwise.",
   "languageTranslationNote": "Translations are still in progress. Anything not translated yet is shown in English.",
+  "languageRestartNotice": "Close Linthra completely and open it again to apply the new language.",
+  "@languageRestartNotice": {
+    "description": "Shown on the Language page after picking a language other than the one on screen. The choice applies at the next launch."
+  },
   "sourceStatusConnected": "Connected",
   "sourceStatusChecking": "Checking",
   "sourceStatusUnreachable": "Unreachable",
