@@ -28,8 +28,12 @@ import 'package:linthra/data/repositories/in_memory_download_preferences.dart';
 import 'package:linthra/data/repositories/in_memory_download_store.dart';
 import 'package:linthra/data/repositories/in_memory_offline_file_store.dart';
 import 'package:linthra/data/repositories/store_cached_track_locator.dart';
+import 'package:linthra/features/downloads/download_messages.dart';
+import 'package:linthra/l10n/app_localizations_en.dart';
 
 import '../../support/offline_file_writes.dart';
+
+final AppLocalizationsEn _l10n = AppLocalizationsEn();
 
 /// A connectivity stand-in whose reported status the test can flip at will.
 class _FakeConnectivity implements ConnectivityService {
@@ -794,12 +798,17 @@ void main() {
         const String offline =
             "You're offline. This download will start automatically when "
             "you're back online.";
-        expect(DownloadRequestOutcome.waitingForWifi.blockedMessage, wifi);
         expect(
-          DownloadRequestOutcome.waitingForConnection.blockedMessage,
+            downloadBlockedMessage(
+                _l10n, DownloadRequestOutcome.waitingForWifi),
+            wifi);
+        expect(
+          downloadBlockedMessage(
+              _l10n, DownloadRequestOutcome.waitingForConnection),
           offline,
         );
-        expect(DownloadRequestOutcome.started.blockedMessage, isNull);
+        expect(downloadBlockedMessage(_l10n, DownloadRequestOutcome.started),
+            isNull);
         for (final String message in <String>[wifi, offline]) {
           expect(message, isNot(contains('jellyfin:')));
           expect(message, isNot(contains('http')));

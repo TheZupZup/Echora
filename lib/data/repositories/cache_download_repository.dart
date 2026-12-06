@@ -693,7 +693,10 @@ class CacheDownloadRepository
         // wouldn't know it was kept: it isn't now either, and the request
         // says why, as a download's does (#786).
         if (identical(_downloads[key], kept)) _downloads.remove(key);
-        throw const CacheStorageException(_recordNotSavedMessage);
+        throw const CacheStorageException(
+          _recordNotSavedMessage,
+          CacheStorageFault.recordNotSaved,
+        );
       }
       // A Clear all (or a removal) that landed while the record was being
       // saved took it back out: there is nothing to call kept.
@@ -755,7 +758,10 @@ class CacheDownloadRepository
           // while it was being saved), and the request says why.
           if (_downloads.containsKey(key)) _downloads[key] = current;
           _set(key, DownloadStatus.notDownloaded);
-          throw const CacheStorageException(_recordNotSavedMessage);
+          throw const CacheStorageException(
+            _recordNotSavedMessage,
+            CacheStorageFault.recordNotSaved,
+          );
         }
         // A Clear all deleting this copy's file (or a removal) dropped the
         // record while it was being saved, so there is nothing left to call
@@ -1148,7 +1154,10 @@ class CacheDownloadRepository
       if (identical(_inFlight[key], operation)) {
         _set(key, DownloadStatus.notDownloaded);
       }
-      throw const CacheStorageException(_recordNotSavedMessage);
+      throw const CacheStorageException(
+        _recordNotSavedMessage,
+        CacheStorageFault.recordNotSaved,
+      );
     }
     // A removal or a Clear all that landed while the record was being saved
     // took the copy, file and all, back out: there is nothing to call

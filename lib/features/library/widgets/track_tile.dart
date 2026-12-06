@@ -14,10 +14,13 @@ import '../../../core/repositories/download_repository.dart';
 import '../../../core/repositories/download_store.dart';
 import '../../../data/repositories/download_repository_provider.dart';
 import '../../../data/repositories/favorites_repository_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/focus/focus_ring.dart';
 import '../../../shared/layout/desktop_presentation.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../../../shared/widgets/unsaved_change_notice.dart';
+import '../../downloads/download_messages.dart';
 import '../../downloads/download_providers.dart';
 import '../../player/favorites_providers.dart';
 import '../../player/now_playing.dart';
@@ -563,15 +566,18 @@ Future<void> _download(
   WidgetRef ref,
   Track track,
 ) async {
+  final AppLocalizations l10n = context.l10n;
   final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
   try {
     final DownloadRequestOutcome outcome =
         await ref.read(downloadRepositoryProvider).requestDownload(track);
-    final String? message = outcome.blockedMessage;
+    final String? message = downloadBlockedMessage(l10n, outcome);
     if (message != null) {
       messenger.showSnackBar(SnackBar(content: Text(message)));
     }
   } on CacheStorageException catch (error) {
-    messenger.showSnackBar(SnackBar(content: Text(error.message)));
+    messenger.showSnackBar(
+      SnackBar(content: Text(cacheStorageMessage(l10n, error))),
+    );
   }
 }

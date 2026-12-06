@@ -21,22 +21,13 @@ enum DownloadRequestOutcome {
   waitingForConnection,
 }
 
-/// A friendly, secret-free line for an outcome that didn't start, or `null` when
-/// the download started (so callers stay quiet on success). Never carries a URL,
-/// token, or path, so the UI can show it verbatim.
-extension DownloadRequestOutcomeMessage on DownloadRequestOutcome {
-  String? get blockedMessage {
-    switch (this) {
-      case DownloadRequestOutcome.started:
-        return null;
-      case DownloadRequestOutcome.waitingForWifi:
-        return 'Downloads are limited to Wi-Fi. Turn on "Allow mobile data" in '
-            'Settings to download over mobile data.';
-      case DownloadRequestOutcome.waitingForConnection:
-        return "You're offline. This download will start automatically when "
-            "you're back online.";
-    }
-  }
+/// The reasons a download is refused with a [CacheStorageException].
+enum CacheStorageFault {
+  /// The cache is at its limit with nothing safe left to evict.
+  cacheFull,
+
+  /// The file was fetched but its record could not be saved (disk full).
+  recordNotSaved,
 }
 
 /// Thrown by [DownloadRepository.requestDownload] when a download can't be
@@ -51,9 +42,15 @@ class CacheStorageException implements Exception {
     this.message =
         'Not enough cache space. Free up space or raise the cache limit '
             'in Settings, then try again.',
+    this.fault = CacheStorageFault.cacheFull,
   ]);
 
+  /// English text for logs and diagnostics. The screens show their own wording
+  /// for [fault], in the app's language.
   final String message;
+
+  /// Why the download was refused, so the UI can say it in the right language.
+  final CacheStorageFault fault;
 
   @override
   String toString() => message;
