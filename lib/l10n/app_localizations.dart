@@ -113,6 +113,282 @@ abstract class AppLocalizations {
   /// **'Folders'**
   String get navigationFolders;
 
+  /// No description provided for @downloadsDownloadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all'**
+  String get downloadsDownloadAll;
+
+  /// No description provided for @downloadsStatusQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued'**
+  String get downloadsStatusQueued;
+
+  /// No description provided for @downloadsStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get downloadsStatusFailed;
+
+  /// No description provided for @downloadsUnpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpin'**
+  String get downloadsUnpin;
+
+  /// No description provided for @downloadsKeepOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep offline'**
+  String get downloadsKeepOffline;
+
+  /// No description provided for @downloadsDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get downloadsDownload;
+
+  /// No description provided for @downloadsStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading “{label}”.'**
+  String downloadsStarted(String label);
+
+  /// No description provided for @downloadsView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get downloadsView;
+
+  /// No description provided for @downloadsStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get downloadsStop;
+
+  /// No description provided for @downloadsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading downloads'**
+  String get downloadsLoading;
+
+  /// No description provided for @downloadsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load downloads'**
+  String get downloadsLoadFailed;
+
+  /// No description provided for @downloadsLoadFailedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong reading your downloads. Try again later.'**
+  String get downloadsLoadFailedHint;
+
+  /// No description provided for @downloadsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing downloaded'**
+  String get downloadsNone;
+
+  /// No description provided for @downloadsNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads you start will appear here.'**
+  String get downloadsNoneHint;
+
+  /// No description provided for @downloadsInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get downloadsInProgress;
+
+  /// No description provided for @downloadsDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get downloadsDownloaded;
+
+  /// No description provided for @downloadsRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry download'**
+  String get downloadsRetry;
+
+  /// No description provided for @downloadsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get downloadsCancel;
+
+  /// No description provided for @downloadsRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove download'**
+  String get downloadsRemove;
+
+  /// No description provided for @downloadsWifiOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads are limited to Wi-Fi. Turn on \"Allow mobile data\" in Settings to download over mobile data.'**
+  String get downloadsWifiOnly;
+
+  /// No description provided for @downloadsOfflineQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. This download will start automatically when you\'re back online.'**
+  String get downloadsOfflineQueued;
+
+  /// No description provided for @downloadsOfflineQueuedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You\'re offline. It will start automatically when you\'re back online.} other{You\'re offline. They will start automatically when you\'re back online.}}'**
+  String downloadsOfflineQueuedMany(int count);
+
+  /// No description provided for @downloadsCacheFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough cache space. Free up space or raise the cache limit in Settings, then try again.'**
+  String get downloadsCacheFull;
+
+  /// No description provided for @downloadsRecordNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the download. Your device may be out of storage space. Free up some space, then try again.'**
+  String get downloadsRecordNotSaved;
+
+  /// No description provided for @downloadsNothingToDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to download.'**
+  String get downloadsNothingToDownload;
+
+  /// No description provided for @downloadsAllAlreadyOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Every song in “{label}” is already available offline.'**
+  String downloadsAllAlreadyOffline(String label);
+
+  /// No description provided for @downloadsQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 song from “{label}” is queued.} other{{count} songs from “{label}” are queued.}}'**
+  String downloadsQueued(int count, String label);
+
+  /// No description provided for @downloadsNotEnoughSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'{progress} There is not enough cache space for the rest. Free up space or raise the cache limit in Settings.{note}'**
+  String downloadsNotEnoughSpace(String progress, String note);
+
+  /// No description provided for @downloadsStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped. {progress}{note}'**
+  String downloadsStopped(String progress, String note);
+
+  /// No description provided for @downloadsAllAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{“{label}” is available offline.} other{All {count} songs from “{label}” are available offline.}}'**
+  String downloadsAllAvailable(int count, String label);
+
+  /// No description provided for @downloadsProgressSentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded {done} of {total} songs from “{label}”.'**
+  String downloadsProgressSentence(int done, int total, String label);
+
+  /// No description provided for @downloadsQueuedForLater.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ 1 is queued for later.} other{ {count} are queued for later.}}'**
+  String downloadsQueuedForLater(int count);
+
+  /// No description provided for @downloadsFailedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ 1 failed. Retry it from Downloads.} other{ {count} failed. Retry them from Downloads.}}'**
+  String downloadsFailedRetry(int count);
+
+  /// No description provided for @downloadsTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ 1 was too large for the cache limit.} other{ {count} were too large for the cache limit.}}'**
+  String downloadsTooLarge(int count);
+
+  /// No description provided for @downloadsEvicted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{ 1 earlier download was removed to stay under the cache limit.} other{ {count} earlier downloads were removed to stay under the cache limit.}}'**
+  String downloadsEvicted(int count);
+
+  /// No description provided for @downloadsStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t start that download. Try again in a moment.'**
+  String get downloadsStartFailed;
+
+  /// No description provided for @downloadsBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Another download is still running. Wait for it to finish, or stop it on the Downloads screen.'**
+  String get downloadsBusy;
+
+  /// No description provided for @downloadsConfirmOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Make 1 song from “{label}” available offline?'**
+  String downloadsConfirmOne(String label);
+
+  /// No description provided for @downloadsConfirmMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Make all {count} songs from “{label}” available offline?'**
+  String downloadsConfirmMany(int count, String label);
+
+  /// No description provided for @downloadsConfirmPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **' Anything not already downloaded is fetched over Wi-Fi (or mobile data if you have allowed it) and counts towards your cache limit.'**
+  String get downloadsConfirmPolicy;
+
+  /// No description provided for @downloadsConfirmLarge.
+  ///
+  /// In en, this message translates to:
+  /// **' That is a lot of songs, so it may take a while and use a lot of storage.'**
+  String get downloadsConfirmLarge;
+
+  /// No description provided for @downloadsProgressBatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading “{label}”: {done} of {total}'**
+  String downloadsProgressBatch(String label, int done, int total);
+
+  /// No description provided for @downloadsCacheUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {max} cache used'**
+  String downloadsCacheUsed(String used, String max);
+
+  /// No description provided for @downloadsLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {percent}%  •  {received} of {total}'**
+  String downloadsLine(int percent, String received, String total);
+
+  /// No description provided for @downloadsLineBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading… {received}'**
+  String downloadsLineBytes(String received);
+
+  /// No description provided for @downloadsLinePlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get downloadsLinePlain;
+
   /// No description provided for @navigationPlaylists.
   ///
   /// In en, this message translates to:

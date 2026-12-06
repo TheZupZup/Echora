@@ -22,7 +22,11 @@ import 'package:linthra/core/services/remote_track_downloader.dart';
 import 'package:linthra/data/repositories/download_repository_provider.dart';
 import 'package:linthra/data/repositories/in_memory_download_preferences.dart';
 import 'package:linthra/features/downloads/bulk_download_controller.dart';
+import 'package:linthra/features/downloads/download_messages.dart';
 import 'package:linthra/features/settings/cache/cache_settings_section.dart';
+import 'package:linthra/l10n/app_localizations_en.dart';
+
+final AppLocalizationsEn _l10n = AppLocalizationsEn();
 
 class _OnWifi implements ConnectivityService {
   @override
@@ -169,8 +173,10 @@ void main() {
         canceled: true,
       ));
       await tester.pumpAndSettle();
-      expect(summary?.evictedExisting, 0,
-          reason: 'summary: ${summary?.completionMessage}');
+      final BulkDownloadSummary? ended = summary;
+      expect(ended?.evictedExisting, 0,
+          reason: 'summary: '
+              '${ended == null ? null : bulkDownloadMessage(_l10n, ended)}');
     });
   }
 

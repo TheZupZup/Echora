@@ -15,6 +15,234 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navigationFolders => 'Pastas';
 
   @override
+  String get downloadsDownloadAll => 'Download all';
+
+  @override
+  String get downloadsStatusQueued => 'Queued';
+
+  @override
+  String get downloadsStatusFailed => 'Download failed';
+
+  @override
+  String get downloadsUnpin => 'Unpin';
+
+  @override
+  String get downloadsKeepOffline => 'Keep offline';
+
+  @override
+  String get downloadsDownload => 'Download';
+
+  @override
+  String downloadsStarted(String label) {
+    return 'Downloading “$label”.';
+  }
+
+  @override
+  String get downloadsView => 'View';
+
+  @override
+  String get downloadsStop => 'Stop';
+
+  @override
+  String get downloadsLoading => 'Loading downloads';
+
+  @override
+  String get downloadsLoadFailed => 'Couldn\'t load downloads';
+
+  @override
+  String get downloadsLoadFailedHint =>
+      'Something went wrong reading your downloads. Try again later.';
+
+  @override
+  String get downloadsNone => 'Nothing downloaded';
+
+  @override
+  String get downloadsNoneHint => 'Downloads you start will appear here.';
+
+  @override
+  String get downloadsInProgress => 'In progress';
+
+  @override
+  String get downloadsDownloaded => 'Downloaded';
+
+  @override
+  String get downloadsRetry => 'Retry download';
+
+  @override
+  String get downloadsCancel => 'Cancel download';
+
+  @override
+  String get downloadsRemove => 'Remove download';
+
+  @override
+  String get downloadsWifiOnly =>
+      'Downloads are limited to Wi-Fi. Turn on \"Allow mobile data\" in Settings to download over mobile data.';
+
+  @override
+  String get downloadsOfflineQueued =>
+      'You\'re offline. This download will start automatically when you\'re back online.';
+
+  @override
+  String downloadsOfflineQueuedMany(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'You\'re offline. They will start automatically when you\'re back online.',
+      one:
+          'You\'re offline. It will start automatically when you\'re back online.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get downloadsCacheFull =>
+      'Not enough cache space. Free up space or raise the cache limit in Settings, then try again.';
+
+  @override
+  String get downloadsRecordNotSaved =>
+      'Couldn\'t save the download. Your device may be out of storage space. Free up some space, then try again.';
+
+  @override
+  String get downloadsNothingToDownload => 'Nothing to download.';
+
+  @override
+  String downloadsAllAlreadyOffline(String label) {
+    return 'Every song in “$label” is already available offline.';
+  }
+
+  @override
+  String downloadsQueued(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count songs from “$label” are queued.',
+      one: '1 song from “$label” is queued.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsNotEnoughSpace(String progress, String note) {
+    return '$progress There is not enough cache space for the rest. Free up space or raise the cache limit in Settings.$note';
+  }
+
+  @override
+  String downloadsStopped(String progress, String note) {
+    return 'Stopped. $progress$note';
+  }
+
+  @override
+  String downloadsAllAvailable(int count, String label) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'All $count songs from “$label” are available offline.',
+      one: '“$label” is available offline.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsProgressSentence(int done, int total, String label) {
+    return 'Downloaded $done of $total songs from “$label”.';
+  }
+
+  @override
+  String downloadsQueuedForLater(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $count are queued for later.',
+      one: ' 1 is queued for later.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsFailedRetry(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $count failed. Retry them from Downloads.',
+      one: ' 1 failed. Retry it from Downloads.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsTooLarge(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: ' $count were too large for the cache limit.',
+      one: ' 1 was too large for the cache limit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String downloadsEvicted(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          ' $count earlier downloads were removed to stay under the cache limit.',
+      one: ' 1 earlier download was removed to stay under the cache limit.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get downloadsStartFailed =>
+      'Couldn\'t start that download. Try again in a moment.';
+
+  @override
+  String get downloadsBusy =>
+      'Another download is still running. Wait for it to finish, or stop it on the Downloads screen.';
+
+  @override
+  String downloadsConfirmOne(String label) {
+    return 'Make 1 song from “$label” available offline?';
+  }
+
+  @override
+  String downloadsConfirmMany(int count, String label) {
+    return 'Make all $count songs from “$label” available offline?';
+  }
+
+  @override
+  String get downloadsConfirmPolicy =>
+      ' Anything not already downloaded is fetched over Wi-Fi (or mobile data if you have allowed it) and counts towards your cache limit.';
+
+  @override
+  String get downloadsConfirmLarge =>
+      ' That is a lot of songs, so it may take a while and use a lot of storage.';
+
+  @override
+  String downloadsProgressBatch(String label, int done, int total) {
+    return 'Downloading “$label”: $done of $total';
+  }
+
+  @override
+  String downloadsCacheUsed(String used, String max) {
+    return '$used of $max cache used';
+  }
+
+  @override
+  String downloadsLine(int percent, String received, String total) {
+    return 'Downloading… $percent%  •  $received of $total';
+  }
+
+  @override
+  String downloadsLineBytes(String received) {
+    return 'Downloading… $received';
+  }
+
+  @override
+  String get downloadsLinePlain => 'Downloading…';
+
+  @override
   String get navigationPlaylists => 'Playlists';
 
   @override
