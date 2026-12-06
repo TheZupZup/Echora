@@ -1880,16 +1880,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localChooserSystem => 'the system folder chooser';
 
   @override
-  String get providerLocalName => 'Local music';
-
-  @override
   String get localNoSource => 'No local music source selected yet.';
-
-  @override
-  String get providerLocalAll => 'All music on this device';
-
-  @override
-  String get providerSelectFolder => 'Select a folder';
 
   @override
   String get localBlurbAndroid =>
@@ -1944,25 +1935,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get localRemoveFolder => 'Remove this folder';
 
   @override
-  String get providerRescan => 'Rescan';
-
-  @override
   String get localAddFolder => 'Add a folder';
 
   @override
   String get localUseFolder => 'Use a folder';
 
   @override
-  String get settingsChange => 'Change';
-
-  @override
   String get localChangeFolder => 'Change folder';
 
   @override
   String get localForget => 'Forget local music';
-
-  @override
-  String get settingsReportBug => 'Report a bug';
 
   @override
   String get bugIntro =>
@@ -2113,9 +2095,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linuxDiagShow => 'Show report';
-
-  @override
-  String get providerRefresh => 'Refresh';
 
   @override
   String get sortAlbums => 'Sort albums';

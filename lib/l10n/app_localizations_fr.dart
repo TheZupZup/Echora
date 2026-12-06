@@ -1903,17 +1903,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get localChooserSystem => 'le sélecteur de dossiers du système';
 
   @override
-  String get providerLocalName => 'Musique locale';
-
-  @override
   String get localNoSource =>
       'Aucune source de musique locale sélectionnée pour l’instant.';
-
-  @override
-  String get providerLocalAll => 'Toute la musique de cet appareil';
-
-  @override
-  String get providerSelectFolder => 'Choisir un dossier';
 
   @override
   String get localBlurbAndroid =>
@@ -1968,25 +1959,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get localRemoveFolder => 'Retirer ce dossier';
 
   @override
-  String get providerRescan => 'Réanalyser';
-
-  @override
   String get localAddFolder => 'Ajouter un dossier';
 
   @override
   String get localUseFolder => 'Utiliser un dossier';
 
   @override
-  String get settingsChange => 'Modifier';
-
-  @override
   String get localChangeFolder => 'Changer de dossier';
 
   @override
   String get localForget => 'Oublier la musique locale';
-
-  @override
-  String get settingsReportBug => 'Signaler un bug';
 
   @override
   String get bugIntro =>
@@ -2141,9 +2123,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get linuxDiagShow => 'Afficher le rapport';
-
-  @override
-  String get providerRefresh => 'Actualiser';
 
   @override
   String get sortAlbums => 'Trier les albums';

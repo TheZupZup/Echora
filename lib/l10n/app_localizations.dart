@@ -3083,29 +3083,11 @@ abstract class AppLocalizations {
   /// **'the system folder chooser'**
   String get localChooserSystem;
 
-  /// No description provided for @providerLocalName.
-  ///
-  /// In en, this message translates to:
-  /// **'Local music'**
-  String get providerLocalName;
-
   /// No description provided for @localNoSource.
   ///
   /// In en, this message translates to:
   /// **'No local music source selected yet.'**
   String get localNoSource;
-
-  /// No description provided for @providerLocalAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All music on this device'**
-  String get providerLocalAll;
-
-  /// No description provided for @providerSelectFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'Select a folder'**
-  String get providerSelectFolder;
 
   /// No description provided for @localBlurbAndroid.
   ///
@@ -3197,12 +3179,6 @@ abstract class AppLocalizations {
   /// **'Remove this folder'**
   String get localRemoveFolder;
 
-  /// No description provided for @providerRescan.
-  ///
-  /// In en, this message translates to:
-  /// **'Rescan'**
-  String get providerRescan;
-
   /// No description provided for @localAddFolder.
   ///
   /// In en, this message translates to:
@@ -3215,12 +3191,6 @@ abstract class AppLocalizations {
   /// **'Use a folder'**
   String get localUseFolder;
 
-  /// No description provided for @settingsChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get settingsChange;
-
   /// No description provided for @localChangeFolder.
   ///
   /// In en, this message translates to:
@@ -3232,12 +3202,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forget local music'**
   String get localForget;
-
-  /// No description provided for @settingsReportBug.
-  ///
-  /// In en, this message translates to:
-  /// **'Report a bug'**
-  String get settingsReportBug;
 
   /// No description provided for @bugIntro.
   ///
@@ -3502,12 +3466,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show report'**
   String get linuxDiagShow;
-
-  /// No description provided for @providerRefresh.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh'**
-  String get providerRefresh;
 
   /// No description provided for @sortAlbums.
   ///
