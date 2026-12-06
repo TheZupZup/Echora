@@ -118,4 +118,152 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get languageRestartNotice =>
       'Fermez complètement Linthra puis rouvrez-le pour appliquer la nouvelle langue.';
+
+  @override
+  String get sourceStatusConnected => 'Connecté';
+
+  @override
+  String get sourceStatusChecking => 'Vérification';
+
+  @override
+  String get sourceStatusUnreachable => 'Injoignable';
+
+  @override
+  String get sourceStatusSignInNeeded => 'Connexion requise';
+
+  @override
+  String sourceStatusConnectedDescription(String source) {
+    return '$source connecté';
+  }
+
+  @override
+  String sourceStatusCheckingDescription(String source) {
+    return 'Vérification de $source';
+  }
+
+  @override
+  String sourceStatusUnreachableDescription(String source) {
+    return '$source indisponible';
+  }
+
+  @override
+  String sourceStatusSignInNeededDescription(String source) {
+    return '$source : connexion requise';
+  }
+
+  @override
+  String get sourceStatusOpenConnectionsHint =>
+      'Ouvre les paramètres de connexion';
+
+  @override
+  String get playerNowPlaying => 'Lecture en cours';
+
+  @override
+  String get playerClose => 'Fermer';
+
+  @override
+  String get playerNothingPlayingTitle => 'Aucune lecture';
+
+  @override
+  String get playerNothingPlayingMessage =>
+      'Choisissez un titre pour lancer l’écoute.';
+
+  @override
+  String get playerPlay => 'Lecture';
+
+  @override
+  String get playerPause => 'Pause';
+
+  @override
+  String get playerPrevious => 'Précédent';
+
+  @override
+  String get playerNext => 'Suivant';
+
+  @override
+  String get playerBuffering => 'Chargement';
+
+  @override
+  String get playerBufferingHint => 'Chargement…';
+
+  @override
+  String get playerReconnecting => 'Reconnexion…';
+
+  @override
+  String get playerShuffle => 'Lecture aléatoire';
+
+  @override
+  String get playerShuffleOn => 'Lecture aléatoire activée';
+
+  @override
+  String get playerRepeatOff => 'Répéter';
+
+  @override
+  String get playerRepeatAll => 'Tout répéter';
+
+  @override
+  String get playerRepeatOne => 'Répéter le titre';
+
+  @override
+  String get playerFavorite => 'Ajouter aux favoris';
+
+  @override
+  String get playerRemoveFavorite => 'Retirer des favoris';
+
+  @override
+  String get playerAddToPlaylist => 'Ajouter à une playlist';
+
+  @override
+  String get playerQueue => 'File d’attente';
+
+  @override
+  String get playerShowQueue => 'Afficher la file d’attente';
+
+  @override
+  String get playerHideQueue => 'Masquer la file d’attente';
+
+  @override
+  String get playerLyrics => 'Paroles';
+
+  @override
+  String get playerHideLyrics => 'Masquer les paroles';
+
+  @override
+  String get playerSleepTimer => 'Minuteur de mise en veille';
+
+  @override
+  String get playerSleepTimerOn => 'Minuteur de mise en veille (actif)';
+
+  @override
+  String get playerMute => 'Couper le son';
+
+  @override
+  String get playerUnmute => 'Réactiver le son';
+
+  @override
+  String get playerVolume => 'Volume';
+
+  @override
+  String playerVolumePercent(int percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get playerCasting => 'Diffusion en cours';
+
+  @override
+  String playerCastingTo(String device) {
+    return 'Diffusion sur $device';
+  }
+
+  @override
+  String get playerPosition => 'Position de lecture';
+
+  @override
+  String playerPositionOf(String position, String duration) {
+    return '$position sur $duration';
+  }
+
+  @override
+  String get playerPositionUnknown => 'Inconnue';
 }

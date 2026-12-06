@@ -65,5 +65,123 @@
   "languageRestartNotice": "Close Linthra completely and open it again to apply the new language.",
   "@languageRestartNotice": {
     "description": "Shown on the Language page after picking a language other than the one on screen. The choice applies at the next launch."
+  },
+  "sourceStatusConnected": "Connected",
+  "sourceStatusChecking": "Checking",
+  "sourceStatusUnreachable": "Unreachable",
+  "sourceStatusSignInNeeded": "Sign-in needed",
+  "sourceStatusConnectedDescription": "{source} connected",
+  "@sourceStatusConnectedDescription": {
+    "description": "Sidebar tooltip and screen reader label. {source} is a server type like Jellyfin or Plex.",
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceStatusCheckingDescription": "Checking {source}",
+  "@sourceStatusCheckingDescription": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceStatusUnreachableDescription": "{source} unavailable",
+  "@sourceStatusUnreachableDescription": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceStatusSignInNeededDescription": "{source} sign-in needed",
+  "@sourceStatusSignInNeededDescription": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceStatusOpenConnectionsHint": "Opens connection settings",
+  "@sourceStatusOpenConnectionsHint": {
+    "description": "Screen reader hint on a sidebar server row."
+  },
+  "playerNowPlaying": "Now Playing",
+  "@playerNowPlaying": {
+    "description": "Title above the artwork on the full player."
+  },
+  "playerClose": "Close",
+  "playerNothingPlayingTitle": "Nothing playing",
+  "playerNothingPlayingMessage": "Pick a track to start listening.",
+  "playerPlay": "Play",
+  "playerPause": "Pause",
+  "playerPrevious": "Previous",
+  "playerNext": "Next",
+  "playerBuffering": "Buffering",
+  "@playerBuffering": {
+    "description": "Screen reader label for the spinner that replaces play/pause."
+  },
+  "playerBufferingHint": "Buffering…",
+  "@playerBufferingHint": {
+    "description": "Small status line on the full player during a re-buffer."
+  },
+  "playerReconnecting": "Reconnecting…",
+  "playerShuffle": "Shuffle",
+  "playerShuffleOn": "Shuffle on",
+  "playerRepeatOff": "Repeat",
+  "@playerRepeatOff": {
+    "description": "Repeat button when repeat is off."
+  },
+  "playerRepeatAll": "Repeat all",
+  "playerRepeatOne": "Repeat one",
+  "playerFavorite": "Favorite",
+  "playerRemoveFavorite": "Remove from favorites",
+  "playerAddToPlaylist": "Add to playlist",
+  "playerQueue": "Queue",
+  "playerShowQueue": "Show queue",
+  "playerHideQueue": "Hide queue",
+  "playerLyrics": "Lyrics",
+  "playerHideLyrics": "Hide lyrics",
+  "playerSleepTimer": "Sleep timer",
+  "playerSleepTimerOn": "Sleep timer (on)",
+  "playerMute": "Mute",
+  "playerUnmute": "Unmute",
+  "playerVolume": "Volume",
+  "playerVolumePercent": "{percent}%",
+  "@playerVolumePercent": {
+    "description": "Volume level read by screen readers.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "playerCasting": "Casting",
+  "playerCastingTo": "Casting to {device}",
+  "@playerCastingTo": {
+    "description": "{device} is the name the cast device reports.",
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "playerPosition": "Playback position",
+  "playerPositionOf": "{position} of {duration}",
+  "@playerPositionOf": {
+    "description": "Screen reader value of the seek bar, e.g. 1:05 of 3:40.",
+    "placeholders": {
+      "position": {
+        "type": "String"
+      },
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "playerPositionUnknown": "Unknown",
+  "@playerPositionUnknown": {
+    "description": "Seek bar value when the track length isn't known yet."
   }
 }

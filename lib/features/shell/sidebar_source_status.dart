@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../l10n/l10n_context.dart';
 import 'source_status.dart';
 import 'source_status_providers.dart';
 
@@ -82,6 +83,7 @@ class SidebarSourceStatusTile extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final SourceStatusPresentation presentation = source.presentation;
     final Color color = _toneColor(theme, presentation.tone);
+    final String description = presentation.description(context.l10n);
 
     return Semantics(
       container: true,
@@ -90,15 +92,15 @@ class SidebarSourceStatusTile extends StatelessWidget {
       // subtree stops the visible name and the tooltip from saying it twice
       // more.
       excludeSemantics: true,
-      label: presentation.description,
-      hint: 'Opens connection settings',
+      label: description,
+      hint: context.l10n.sourceStatusOpenConnectionsHint,
       // Excluding the subtree also drops the InkWell's tap *action*, which
       // would leave a screen reader announcing a button it cannot press. The
       // action is re-declared here so the one semantics node carries both the
       // name and the thing it does.
       onTap: onOpenConnections,
       child: Tooltip(
-        message: presentation.description,
+        message: description,
         child: InkWell(
           onTap: onOpenConnections,
           borderRadius: BorderRadius.circular(8),

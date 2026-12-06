@@ -12,6 +12,10 @@ import 'package:linthra/features/settings/subsonic/subsonic_settings_controller.
 import 'package:linthra/features/settings/subsonic/subsonic_settings_state.dart';
 import 'package:linthra/features/shell/source_status.dart';
 import 'package:linthra/features/shell/source_status_providers.dart';
+import 'package:linthra/l10n/app_localizations_en.dart';
+import 'package:linthra/l10n/app_localizations_fr.dart';
+
+final AppLocalizationsEn _en = AppLocalizationsEn();
 
 /// The sidebar's source status, below the widget that draws it (#425).
 ///
@@ -125,8 +129,8 @@ void main() {
         SourceAvailability.available,
         sourceName: 'Jellyfin',
       )!;
-      expect(presentation.label, 'Connected');
-      expect(presentation.description, 'Jellyfin connected');
+      expect(presentation.label(_en), 'Connected');
+      expect(presentation.description(_en), 'Jellyfin connected');
       expect(presentation.tone, SourceStatusTone.healthy);
       expect(presentation.needsAttention, isFalse);
     });
@@ -136,8 +140,8 @@ void main() {
         SourceAvailability.checking,
         sourceName: 'Jellyfin',
       )!;
-      expect(presentation.label, 'Checking');
-      expect(presentation.description, 'Checking Jellyfin');
+      expect(presentation.label(_en), 'Checking');
+      expect(presentation.description(_en), 'Checking Jellyfin');
       expect(presentation.tone, SourceStatusTone.neutral);
       expect(presentation.needsAttention, isFalse);
     });
@@ -147,8 +151,8 @@ void main() {
         SourceAvailability.unreachable,
         sourceName: 'Navidrome',
       )!;
-      expect(presentation.label, 'Unreachable');
-      expect(presentation.description, 'Navidrome unavailable');
+      expect(presentation.label(_en), 'Unreachable');
+      expect(presentation.description(_en), 'Navidrome unavailable');
       expect(presentation.tone, SourceStatusTone.attention);
       expect(presentation.needsAttention, isTrue);
     });
@@ -164,10 +168,20 @@ void main() {
       )!;
       // Same tone — both need the user — but never the same words or glyph:
       // the fix for one is signing in, for the other it is the network.
-      expect(rejected.label, 'Sign-in needed');
-      expect(rejected.description, 'Jellyfin sign-in needed');
+      expect(rejected.label(_en), 'Sign-in needed');
+      expect(rejected.description(_en), 'Jellyfin sign-in needed');
       expect(rejected.icon, isNot(unreachable.icon));
-      expect(rejected.description, isNot(unreachable.description));
+      expect(rejected.description(_en), isNot(unreachable.description(_en)));
+    });
+
+    test('the words follow the interface language', () {
+      final SourceStatusPresentation presentation = sourceStatusPresentation(
+        SourceAvailability.unreachable,
+        sourceName: 'Jellyfin',
+      )!;
+      final AppLocalizationsFr fr = AppLocalizationsFr();
+      expect(presentation.label(fr), 'Injoignable');
+      expect(presentation.description(fr), 'Jellyfin indisponible');
     });
 
     test('every state resolves, so the switch cannot rot', () {
@@ -191,8 +205,8 @@ void main() {
             sourceStatusPresentation(availability, sourceName: 'Jellyfin');
         if (presentation == null) continue;
         for (final String text in <String>[
-          presentation.label,
-          presentation.description,
+          presentation.label(_en),
+          presentation.description(_en),
         ]) {
           expect(text, isNot(contains('http')));
           expect(text, isNot(contains('@')));
@@ -241,7 +255,7 @@ void main() {
       expect(
         _statusFor(container, MusicProviders.jellyfin.sourceId)!
             .presentation
-            .label,
+            .label(_en),
         'Unreachable',
       );
     });
@@ -252,7 +266,7 @@ void main() {
       final ProviderContainer container = _container(subsonicConfigured: true);
       final ConfiguredSourceStatus status =
           _statusFor(container, MusicProviders.subsonic.sourceId)!;
-      expect(status.presentation.label, 'Connected');
+      expect(status.presentation.label(_en), 'Connected');
       expect(status.name, 'Navidrome');
     });
 
@@ -291,7 +305,7 @@ void main() {
       expect(
         _statusFor(container, MusicProviders.jellyfin.sourceId)!
             .presentation
-            .label,
+            .label(_en),
         'Unreachable',
       );
       expect(_statusFor(container, MusicProviders.plex.sourceId), plexBefore);
@@ -321,7 +335,7 @@ void main() {
 
       final ConfiguredSourceStatus recovered =
           _statusFor(container, MusicProviders.jellyfin.sourceId)!;
-      expect(recovered.presentation.label, 'Connected');
+      expect(recovered.presentation.label(_en), 'Connected');
       expect(recovered.presentation.needsAttention, isFalse);
     });
 

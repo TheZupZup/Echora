@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/playback_state.dart';
 import '../../../core/services/playback_controller.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/scroll/pointer_scroll_adjust.dart';
 import '../player_providers.dart';
 
@@ -107,7 +108,9 @@ class _VolumeControlsState extends ConsumerState<VolumeControls> {
             isSelected: level.muted,
             iconSize: 22,
             color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-            tooltip: level.muted ? 'Unmute' : 'Mute',
+            tooltip: level.muted
+                ? context.l10n.playerUnmute
+                : context.l10n.playerMute,
           ),
           SizedBox(
             // Wide enough to aim at a level, narrow enough to share a row with
@@ -122,13 +125,13 @@ class _VolumeControlsState extends ConsumerState<VolumeControls> {
             // the visual value indicator, and only for discrete sliders.)
             child: MergeSemantics(
               child: Semantics(
-                label: 'Volume',
+                label: context.l10n.playerVolume,
                 child: Slider(
                   value: sliderValue,
                   onChanged: _onChanged,
                   onChangeEnd: _onChangeEnd,
                   semanticFormatterCallback: (double value) =>
-                      '${(value * 100).round()}%',
+                      context.l10n.playerVolumePercent((value * 100).round()),
                 ),
               ),
             ),
