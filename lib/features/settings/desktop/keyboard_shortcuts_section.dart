@@ -8,6 +8,9 @@ import '../../../app/dimens.dart';
 import '../../../app/shortcuts/keyboard_shortcuts_controller.dart';
 import '../../../app/shortcuts/shortcut_action.dart';
 import '../../../app/shortcuts/shortcut_binding.dart';
+import '../../../app/shortcuts/shortcut_labels.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../help/keyboard_shortcuts_help.dart';
 
 /// The "Keyboard shortcuts" card on the Music & playback settings page.
@@ -35,6 +38,7 @@ class KeyboardShortcutsSettingsSection extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final AppLocalizations l10n = context.l10n;
     final ThemeData theme = Theme.of(context);
     final Color muted = theme.colorScheme.onSurface.withValues(alpha: 0.6);
     final AsyncValue<Map<ShortcutAction, ShortcutBinding>> bindings =
@@ -55,12 +59,7 @@ class KeyboardShortcutsSettingsSection extends ConsumerWidget {
         // them, so without this the only clue would be the overrides coming
         // back on the next launch.
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Reset for now, but it could not be written. Your old shortcuts '
-              'will come back when you restart.',
-            ),
-          ),
+          SnackBar(content: Text(l10n.shortcutResetNotSavedAll)),
         );
       }
     }
@@ -77,8 +76,8 @@ class KeyboardShortcutsSettingsSection extends ConsumerWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Reset ${definition.label} for now, but it could not be '
-              'written. Your old shortcut will come back when you restart.',
+              l10n.shortcutResetNotSaved(
+                  shortcutLabel(l10n, definition.action)),
             ),
           ),
         );
@@ -91,7 +90,10 @@ class KeyboardShortcutsSettingsSection extends ConsumerWidget {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Could not reset ${definition.label}. ${result.message}',
+            l10n.shortcutResetFailed(
+              shortcutLabel(l10n, definition.action),
+              shortcutUpdateMessage(l10n, result) ?? '',
+            ),
           ),
         ),
       );
@@ -118,11 +120,11 @@ class KeyboardShortcutsSettingsSection extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Text('Keyboard shortcuts', style: theme.textTheme.titleMedium),
+            Text(context.l10n.shortcutsTitle,
+                style: theme.textTheme.titleMedium),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Media keys are handled by your desktop, so they are not listed '
-              'here.',
+              context.l10n.shortcutsMediaKeys,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -149,7 +151,7 @@ class KeyboardShortcutsSettingsSection extends ConsumerWidget {
                   TextButton.icon(
                     onPressed: anyOverridden ? resetEverything : null,
                     icon: const Icon(Icons.settings_backup_restore, size: 18),
-                    label: const Text('Reset all to defaults'),
+                    label: Text(context.l10n.shortcutsResetAll),
                   ),
                 ],
               ),
@@ -192,7 +194,7 @@ class _ShowAllShortcutsButtonState extends State<_ShowAllShortcutsButton> {
         showKeyboardShortcutsHelp(context, returnFocusTo: _node),
       ),
       icon: const Icon(Icons.keyboard_outlined, size: 18),
-      label: const Text('Show all shortcuts'),
+      label: Text(context.l10n.shortcutsShowAll),
     );
   }
 }
@@ -227,7 +229,9 @@ class _ShortcutRow extends StatelessWidget {
           // accept, and at 420 px a fixed-width chord pushed the two controls
           // clean off the window — including the reset that would have undone
           // it.
-          Expanded(flex: 3, child: Text(definition.label)),
+          Expanded(
+              flex: 3,
+              child: Text(shortcutLabel(context.l10n, definition.action))),
           const SizedBox(width: AppSpacing.xs),
           // The combination reads as one thing, not as the row's label plus a
           // string of key names, so a screen reader says "Library, Ctrl + L,
@@ -246,14 +250,18 @@ class _ShortcutRow extends StatelessWidget {
           IconButton(
             onPressed: onChange,
             icon: const Icon(Icons.edit_outlined, size: 18),
-            tooltip: 'Change the ${definition.label} shortcut',
+            tooltip: context.l10n.shortcutChange(
+              shortcutLabel(context.l10n, definition.action),
+            ),
           ),
           IconButton(
             // Nothing to undo when it is already the default, and a live
             // button that did nothing would be worse than a quiet one.
             onPressed: isOverridden ? onReset : null,
             icon: const Icon(Icons.undo, size: 18),
-            tooltip: 'Reset ${definition.label} to its default',
+            tooltip: context.l10n.shortcutResetOne(
+              shortcutLabel(context.l10n, definition.action),
+            ),
           ),
         ],
       ),
@@ -344,7 +352,7 @@ class _RecordShortcutDialogState extends ConsumerState<_RecordShortcutDialog> {
       }
       _recorded = candidate;
       if (problem != null) {
-        _message = describeShortcutProblem(problem);
+        _message = shortcutProblemMessage(context.l10n, problem);
         return;
       }
       final ShortcutAction? clash = ref
@@ -352,7 +360,9 @@ class _RecordShortcutDialogState extends ConsumerState<_RecordShortcutDialog> {
           .conflictFor(widget.definition.action, candidate);
       _message = clash == null
           ? null
-          : 'Already used by ${ShortcutActions.definitionFor(clash).label}.';
+          : context.l10n.shortcutAlreadyUsed(
+              shortcutLabel(context.l10n, clash),
+            );
     });
     return KeyEventResult.handled;
   }
@@ -381,7 +391,7 @@ class _RecordShortcutDialogState extends ConsumerState<_RecordShortcutDialog> {
       if (!mounted) return;
       setState(() {
         _saving = false;
-        _message = 'Could not save this. It will work until you restart.';
+        _message = context.l10n.shortcutSaveFailed;
       });
       return;
     }
@@ -394,7 +404,7 @@ class _RecordShortcutDialogState extends ConsumerState<_RecordShortcutDialog> {
     // authority and its wording is the one to show.
     setState(() {
       _saving = false;
-      _message = result.message;
+      _message = shortcutUpdateMessage(context.l10n, result);
     });
   }
 
@@ -417,7 +427,7 @@ class _RecordShortcutDialogState extends ConsumerState<_RecordShortcutDialog> {
     final bool canApply = recorded != null && _message == null && !_saving;
 
     return AlertDialog(
-      title: Text(widget.definition.label),
+      title: Text(shortcutLabel(context.l10n, widget.definition.action)),
       content: Focus(
         focusNode: _node,
         onKeyEvent: _record,
@@ -426,7 +436,7 @@ class _RecordShortcutDialogState extends ConsumerState<_RecordShortcutDialog> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              widget.definition.description,
+              shortcutDescription(context.l10n, widget.definition.action),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -437,11 +447,11 @@ class _RecordShortcutDialogState extends ConsumerState<_RecordShortcutDialog> {
               // chord rather than as a label and a mystery string.
               liveRegion: true,
               label: recorded == null
-                  ? 'Press the keys you want to use'
-                  : 'Recorded ${recorded.label}',
+                  ? context.l10n.shortcutPressKeys
+                  : context.l10n.shortcutRecorded(recorded.label),
               excludeSemantics: true,
               child: Text(
-                recorded?.label ?? 'Press the keys you want to use',
+                recorded?.label ?? context.l10n.shortcutPressKeys,
                 style: theme.textTheme.titleMedium,
               ),
             ),
@@ -460,11 +470,11 @@ class _RecordShortcutDialogState extends ConsumerState<_RecordShortcutDialog> {
       actions: <Widget>[
         TextButton(
           onPressed: _saving ? null : () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
         FilledButton(
           onPressed: canApply ? _apply : null,
-          child: const Text('Save'),
+          child: Text(context.l10n.settingsSave),
         ),
       ],
     );

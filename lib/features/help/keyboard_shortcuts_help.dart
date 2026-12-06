@@ -7,6 +7,7 @@ import '../../app/dimens.dart';
 import '../../app/shortcuts/keyboard_shortcuts_controller.dart';
 import '../../app/shortcuts/shortcut_action.dart';
 import '../../app/shortcuts/shortcut_binding.dart';
+import '../../app/shortcuts/shortcut_labels.dart';
 import '../../data/repositories/host_platform_provider.dart';
 import '../../l10n/l10n_context.dart';
 import '../../shared/widgets/settings_section_header.dart';
@@ -148,7 +149,9 @@ class _KeyboardShortcutsHelpListState
             children: <Widget>[
               for (final ShortcutGroupListing listing
                   in ShortcutActions.grouped) ...<Widget>[
-                SettingsSectionHeader(listing.group.label),
+                SettingsSectionHeader(
+                  shortcutGroupLabel(context.l10n, listing.group),
+                ),
                 for (final ShortcutActionDefinition definition
                     in listing.actions)
                   _ShortcutHelpRow(
@@ -209,9 +212,12 @@ class _ShortcutHelpRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: <Widget>[
-                  Text(definition.label, style: theme.textTheme.bodyMedium),
                   Text(
-                    definition.description,
+                    shortcutLabel(context.l10n, definition.action),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  Text(
+                    shortcutDescription(context.l10n, definition.action),
                     style: theme.textTheme.bodySmall?.copyWith(color: muted),
                   ),
                 ],

@@ -1306,6 +1306,203 @@ class AppLocalizationsPt extends AppLocalizations {
   String get queueEmptyMessage => 'Pick a track to start a queue.';
 
   @override
+  String get shortcutPlayPause => 'Play / pause';
+
+  @override
+  String get shortcutPlayPauseHint => 'Start or pause whatever is loaded.';
+
+  @override
+  String get shortcutNext => 'Next track';
+
+  @override
+  String get shortcutNextHint => 'Skip to the next track in the queue.';
+
+  @override
+  String get shortcutPrevious => 'Previous track';
+
+  @override
+  String get shortcutPreviousHint => 'Go back to the previous track.';
+
+  @override
+  String get shortcutSearch => 'Search';
+
+  @override
+  String get shortcutSearchHint => 'Open quick search.';
+
+  @override
+  String get shortcutLibrary => 'Library';
+
+  @override
+  String get shortcutLibraryHint => 'Go to the Library tab.';
+
+  @override
+  String get shortcutQueue => 'Queue';
+
+  @override
+  String get shortcutQueueHint => 'Show or hide what is up next.';
+
+  @override
+  String get shortcutNowPlaying => 'Now Playing';
+
+  @override
+  String get shortcutNowPlayingHint => 'Open the full-screen player.';
+
+  @override
+  String get shortcutHelp => 'Shortcut help';
+
+  @override
+  String get shortcutHelpHint => 'Show every shortcut and what it is bound to.';
+
+  @override
+  String get shortcutGroupPlayback => 'Playback';
+
+  @override
+  String get shortcutGroupNavigation => 'Navigation';
+
+  @override
+  String get shortcutGroupLibrary => 'Library';
+
+  @override
+  String get shortcutGroupHelp => 'Help';
+
+  @override
+  String get shortcutProblemModifierOnly =>
+      'Add a key to the modifier, such as Ctrl and K.';
+
+  @override
+  String get shortcutProblemNeedsModifier =>
+      'Add Ctrl, Alt or Super, so the key still works when you type.';
+
+  @override
+  String get shortcutProblemReserved =>
+      'Linthra uses this key to move around and close things.';
+
+  @override
+  String get shortcutProblemMedia =>
+      'Media keys already reach Linthra through your desktop.';
+
+  @override
+  String get shortcutProblemControl =>
+      'A focused row already uses this to reorder or to open its menu.';
+
+  @override
+  String get shortcutProblemDesktop =>
+      'Your desktop uses this to close the window.';
+
+  @override
+  String shortcutAlreadyUsed(String other) {
+    return 'Already used by $other.';
+  }
+
+  @override
+  String get shortcutResetNotSavedAll =>
+      'Reset for now, but it could not be written. Your old shortcuts will come back when you restart.';
+
+  @override
+  String shortcutResetNotSaved(String name) {
+    return 'Reset $name for now, but it could not be written. Your old shortcut will come back when you restart.';
+  }
+
+  @override
+  String shortcutResetFailed(String name, String reason) {
+    return 'Could not reset $name. $reason';
+  }
+
+  @override
+  String get shortcutsTitle => 'Keyboard shortcuts';
+
+  @override
+  String get shortcutsMediaKeys =>
+      'Media keys are handled by your desktop, so they are not listed here.';
+
+  @override
+  String get shortcutsResetAll => 'Reset all to defaults';
+
+  @override
+  String get shortcutsShowAll => 'Show all shortcuts';
+
+  @override
+  String shortcutChange(String name) {
+    return 'Change the $name shortcut';
+  }
+
+  @override
+  String shortcutResetOne(String name) {
+    return 'Reset $name to its default';
+  }
+
+  @override
+  String get shortcutSaveFailed =>
+      'Could not save this. It will work until you restart.';
+
+  @override
+  String get shortcutPressKeys => 'Press the keys you want to use';
+
+  @override
+  String shortcutRecorded(String keys) {
+    return 'Recorded $keys';
+  }
+
+  @override
+  String get meteredTitleDesktop => 'Metered connections';
+
+  @override
+  String get meteredTitleMobile => 'Wi-Fi & mobile data';
+
+  @override
+  String get meteredIntroDesktop =>
+      'Choose how Linthra uses connections your system marks as metered, such as a phone hotspot. Offline and unknown connections remain protected.';
+
+  @override
+  String get meteredIntroMobile =>
+      'Choose how Linthra uses metered networks such as LTE, 5G, or a metered Wi-Fi hotspot. Offline and unknown connections remain protected.';
+
+  @override
+  String get meteredSettingDesktop => 'Downloads on metered connections';
+
+  @override
+  String get meteredSettingMobile => 'Mobile data usage';
+
+  @override
+  String get meteredWifiOnlyDesktop => 'Unmetered only';
+
+  @override
+  String get meteredWifiOnlyMobile => 'Wi-Fi only';
+
+  @override
+  String get meteredSaveData => 'Save data';
+
+  @override
+  String get meteredUnlimitedDesktop => 'Unlimited';
+
+  @override
+  String get meteredUnlimitedMobile => 'Unlimited plan';
+
+  @override
+  String get meteredWifiOnlyHintDesktop =>
+      'Downloads and smart pre-cache wait for an unmetered connection.';
+
+  @override
+  String get meteredWifiOnlyHintMobile =>
+      'Downloads and smart pre-cache wait for an unmetered network.';
+
+  @override
+  String get meteredSaveDataHintDesktop =>
+      'Manual downloads may use a metered connection. Smart pre-cache is paused.';
+
+  @override
+  String get meteredSaveDataHintMobile =>
+      'Manual downloads may use mobile data. Smart pre-cache is paused.';
+
+  @override
+  String get meteredUnlimitedHintDesktop =>
+      'Downloads and smart pre-cache may use a metered connection.';
+
+  @override
+  String get meteredUnlimitedHintMobile =>
+      'Downloads and smart pre-cache may use mobile data.';
+
+  @override
   String get colorViolet => 'Violet';
 
   @override

@@ -775,6 +775,107 @@
   "queueRemove": "Remove from queue",
   "queueEmptyUpNext": "Nothing up next. Use “Play next” or “Add to queue” from any song.",
   "queueEmptyMessage": "Pick a track to start a queue.",
+  "shortcutPlayPause": "Play / pause",
+  "shortcutPlayPauseHint": "Start or pause whatever is loaded.",
+  "shortcutNext": "Next track",
+  "shortcutNextHint": "Skip to the next track in the queue.",
+  "shortcutPrevious": "Previous track",
+  "shortcutPreviousHint": "Go back to the previous track.",
+  "shortcutSearch": "Search",
+  "shortcutSearchHint": "Open quick search.",
+  "shortcutLibrary": "Library",
+  "shortcutLibraryHint": "Go to the Library tab.",
+  "shortcutQueue": "Queue",
+  "shortcutQueueHint": "Show or hide what is up next.",
+  "shortcutNowPlaying": "Now Playing",
+  "shortcutNowPlayingHint": "Open the full-screen player.",
+  "shortcutHelp": "Shortcut help",
+  "shortcutHelpHint": "Show every shortcut and what it is bound to.",
+  "shortcutGroupPlayback": "Playback",
+  "shortcutGroupNavigation": "Navigation",
+  "shortcutGroupLibrary": "Library",
+  "shortcutGroupHelp": "Help",
+  "shortcutProblemModifierOnly": "Add a key to the modifier, such as Ctrl and K.",
+  "shortcutProblemNeedsModifier": "Add Ctrl, Alt or Super, so the key still works when you type.",
+  "shortcutProblemReserved": "Linthra uses this key to move around and close things.",
+  "shortcutProblemMedia": "Media keys already reach Linthra through your desktop.",
+  "shortcutProblemControl": "A focused row already uses this to reorder or to open its menu.",
+  "shortcutProblemDesktop": "Your desktop uses this to close the window.",
+  "shortcutAlreadyUsed": "Already used by {other}.",
+  "@shortcutAlreadyUsed": {
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutResetNotSavedAll": "Reset for now, but it could not be written. Your old shortcuts will come back when you restart.",
+  "shortcutResetNotSaved": "Reset {name} for now, but it could not be written. Your old shortcut will come back when you restart.",
+  "@shortcutResetNotSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutResetFailed": "Could not reset {name}. {reason}",
+  "@shortcutResetFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutsTitle": "Keyboard shortcuts",
+  "shortcutsMediaKeys": "Media keys are handled by your desktop, so they are not listed here.",
+  "shortcutsResetAll": "Reset all to defaults",
+  "shortcutsShowAll": "Show all shortcuts",
+  "shortcutChange": "Change the {name} shortcut",
+  "@shortcutChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutResetOne": "Reset {name} to its default",
+  "@shortcutResetOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutSaveFailed": "Could not save this. It will work until you restart.",
+  "shortcutPressKeys": "Press the keys you want to use",
+  "shortcutRecorded": "Recorded {keys}",
+  "@shortcutRecorded": {
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "meteredTitleDesktop": "Metered connections",
+  "meteredTitleMobile": "Wi-Fi & mobile data",
+  "meteredIntroDesktop": "Choose how Linthra uses connections your system marks as metered, such as a phone hotspot. Offline and unknown connections remain protected.",
+  "meteredIntroMobile": "Choose how Linthra uses metered networks such as LTE, 5G, or a metered Wi-Fi hotspot. Offline and unknown connections remain protected.",
+  "meteredSettingDesktop": "Downloads on metered connections",
+  "meteredSettingMobile": "Mobile data usage",
+  "meteredWifiOnlyDesktop": "Unmetered only",
+  "meteredWifiOnlyMobile": "Wi-Fi only",
+  "meteredSaveData": "Save data",
+  "meteredUnlimitedDesktop": "Unlimited",
+  "meteredUnlimitedMobile": "Unlimited plan",
+  "meteredWifiOnlyHintDesktop": "Downloads and smart pre-cache wait for an unmetered connection.",
+  "meteredWifiOnlyHintMobile": "Downloads and smart pre-cache wait for an unmetered network.",
+  "meteredSaveDataHintDesktop": "Manual downloads may use a metered connection. Smart pre-cache is paused.",
+  "meteredSaveDataHintMobile": "Manual downloads may use mobile data. Smart pre-cache is paused.",
+  "meteredUnlimitedHintDesktop": "Downloads and smart pre-cache may use a metered connection.",
+  "meteredUnlimitedHintMobile": "Downloads and smart pre-cache may use mobile data.",
   "colorViolet": "Violet",
   "colorOrange": "Orange",
   "colorCyan": "Cyan",

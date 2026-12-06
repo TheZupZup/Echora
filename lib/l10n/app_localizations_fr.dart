@@ -1329,6 +1329,204 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez un titre pour lancer une file d’attente.';
 
   @override
+  String get shortcutPlayPause => 'Lecture / pause';
+
+  @override
+  String get shortcutPlayPauseHint =>
+      'Lance ou met en pause ce qui est chargé.';
+
+  @override
+  String get shortcutNext => 'Titre suivant';
+
+  @override
+  String get shortcutNextHint => 'Passe au titre suivant de la file.';
+
+  @override
+  String get shortcutPrevious => 'Titre précédent';
+
+  @override
+  String get shortcutPreviousHint => 'Revient au titre précédent.';
+
+  @override
+  String get shortcutSearch => 'Rechercher';
+
+  @override
+  String get shortcutSearchHint => 'Ouvre la recherche rapide.';
+
+  @override
+  String get shortcutLibrary => 'Bibliothèque';
+
+  @override
+  String get shortcutLibraryHint => 'Va à l’onglet Bibliothèque.';
+
+  @override
+  String get shortcutQueue => 'File d’attente';
+
+  @override
+  String get shortcutQueueHint => 'Affiche ou masque la suite.';
+
+  @override
+  String get shortcutNowPlaying => 'Lecture en cours';
+
+  @override
+  String get shortcutNowPlayingHint => 'Ouvre le lecteur plein écran.';
+
+  @override
+  String get shortcutHelp => 'Aide des raccourcis';
+
+  @override
+  String get shortcutHelpHint => 'Affiche chaque raccourci et sa touche.';
+
+  @override
+  String get shortcutGroupPlayback => 'Lecture';
+
+  @override
+  String get shortcutGroupNavigation => 'Navigation';
+
+  @override
+  String get shortcutGroupLibrary => 'Bibliothèque';
+
+  @override
+  String get shortcutGroupHelp => 'Aide';
+
+  @override
+  String get shortcutProblemModifierOnly =>
+      'Ajoutez une touche au modificateur, par exemple Ctrl et K.';
+
+  @override
+  String get shortcutProblemNeedsModifier =>
+      'Ajoutez Ctrl, Alt ou Super, pour que la touche fonctionne encore quand vous écrivez.';
+
+  @override
+  String get shortcutProblemReserved =>
+      'Linthra utilise cette touche pour naviguer et fermer des éléments.';
+
+  @override
+  String get shortcutProblemMedia =>
+      'Les touches multimédias parviennent déjà à Linthra via votre bureau.';
+
+  @override
+  String get shortcutProblemControl =>
+      'Une ligne ayant le focus l’utilise déjà pour se réordonner ou ouvrir son menu.';
+
+  @override
+  String get shortcutProblemDesktop =>
+      'Votre bureau l’utilise pour fermer la fenêtre.';
+
+  @override
+  String shortcutAlreadyUsed(String other) {
+    return 'Déjà utilisé par $other.';
+  }
+
+  @override
+  String get shortcutResetNotSavedAll =>
+      'Réinitialisés pour l’instant, mais l’écriture a échoué. Vos anciens raccourcis reviendront au redémarrage.';
+
+  @override
+  String shortcutResetNotSaved(String name) {
+    return '$name réinitialisé pour l’instant, mais l’écriture a échoué. Votre ancien raccourci reviendra au redémarrage.';
+  }
+
+  @override
+  String shortcutResetFailed(String name, String reason) {
+    return 'Impossible de réinitialiser $name. $reason';
+  }
+
+  @override
+  String get shortcutsTitle => 'Raccourcis clavier';
+
+  @override
+  String get shortcutsMediaKeys =>
+      'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
+
+  @override
+  String get shortcutsResetAll => 'Tout remettre par défaut';
+
+  @override
+  String get shortcutsShowAll => 'Afficher tous les raccourcis';
+
+  @override
+  String shortcutChange(String name) {
+    return 'Changer le raccourci $name';
+  }
+
+  @override
+  String shortcutResetOne(String name) {
+    return 'Remettre $name par défaut';
+  }
+
+  @override
+  String get shortcutSaveFailed =>
+      'Impossible d’enregistrer. Il fonctionnera jusqu’au redémarrage.';
+
+  @override
+  String get shortcutPressKeys => 'Appuyez sur les touches à utiliser';
+
+  @override
+  String shortcutRecorded(String keys) {
+    return '$keys enregistré';
+  }
+
+  @override
+  String get meteredTitleDesktop => 'Connexions limitées';
+
+  @override
+  String get meteredTitleMobile => 'Wi-Fi et données mobiles';
+
+  @override
+  String get meteredIntroDesktop =>
+      'Choisissez comment Linthra utilise les connexions que votre système marque comme limitées, comme le partage de connexion d’un téléphone. Les connexions hors ligne et inconnues restent protégées.';
+
+  @override
+  String get meteredIntroMobile =>
+      'Choisissez comment Linthra utilise les réseaux limités comme la 4G, la 5G ou un point d’accès Wi-Fi limité. Les connexions hors ligne et inconnues restent protégées.';
+
+  @override
+  String get meteredSettingDesktop => 'Téléchargements sur connexions limitées';
+
+  @override
+  String get meteredSettingMobile => 'Utilisation des données mobiles';
+
+  @override
+  String get meteredWifiOnlyDesktop => 'Connexions illimitées seulement';
+
+  @override
+  String get meteredWifiOnlyMobile => 'Wi-Fi uniquement';
+
+  @override
+  String get meteredSaveData => 'Économiser les données';
+
+  @override
+  String get meteredUnlimitedDesktop => 'Illimité';
+
+  @override
+  String get meteredUnlimitedMobile => 'Forfait illimité';
+
+  @override
+  String get meteredWifiOnlyHintDesktop =>
+      'Les téléchargements et le pré-cache intelligent attendent une connexion illimitée.';
+
+  @override
+  String get meteredWifiOnlyHintMobile =>
+      'Les téléchargements et le pré-cache intelligent attendent un réseau illimité.';
+
+  @override
+  String get meteredSaveDataHintDesktop =>
+      'Les téléchargements manuels peuvent utiliser une connexion limitée. Le pré-cache intelligent est en pause.';
+
+  @override
+  String get meteredSaveDataHintMobile =>
+      'Les téléchargements manuels peuvent utiliser les données mobiles. Le pré-cache intelligent est en pause.';
+
+  @override
+  String get meteredUnlimitedHintDesktop =>
+      'Les téléchargements et le pré-cache intelligent peuvent utiliser une connexion limitée.';
+
+  @override
+  String get meteredUnlimitedHintMobile =>
+      'Les téléchargements et le pré-cache intelligent peuvent utiliser les données mobiles.';
+
+  @override
   String get colorViolet => 'Violet';
 
   @override

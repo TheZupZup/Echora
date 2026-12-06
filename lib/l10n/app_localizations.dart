@@ -2315,6 +2315,342 @@ abstract class AppLocalizations {
   /// **'Pick a track to start a queue.'**
   String get queueEmptyMessage;
 
+  /// No description provided for @shortcutPlayPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Play / pause'**
+  String get shortcutPlayPause;
+
+  /// No description provided for @shortcutPlayPauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start or pause whatever is loaded.'**
+  String get shortcutPlayPauseHint;
+
+  /// No description provided for @shortcutNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next track'**
+  String get shortcutNext;
+
+  /// No description provided for @shortcutNextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to the next track in the queue.'**
+  String get shortcutNextHint;
+
+  /// No description provided for @shortcutPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous track'**
+  String get shortcutPrevious;
+
+  /// No description provided for @shortcutPreviousHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to the previous track.'**
+  String get shortcutPreviousHint;
+
+  /// No description provided for @shortcutSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get shortcutSearch;
+
+  /// No description provided for @shortcutSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open quick search.'**
+  String get shortcutSearchHint;
+
+  /// No description provided for @shortcutLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get shortcutLibrary;
+
+  /// No description provided for @shortcutLibraryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the Library tab.'**
+  String get shortcutLibraryHint;
+
+  /// No description provided for @shortcutQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get shortcutQueue;
+
+  /// No description provided for @shortcutQueueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide what is up next.'**
+  String get shortcutQueueHint;
+
+  /// No description provided for @shortcutNowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Now Playing'**
+  String get shortcutNowPlaying;
+
+  /// No description provided for @shortcutNowPlayingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the full-screen player.'**
+  String get shortcutNowPlayingHint;
+
+  /// No description provided for @shortcutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut help'**
+  String get shortcutHelp;
+
+  /// No description provided for @shortcutHelpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show every shortcut and what it is bound to.'**
+  String get shortcutHelpHint;
+
+  /// No description provided for @shortcutGroupPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback'**
+  String get shortcutGroupPlayback;
+
+  /// No description provided for @shortcutGroupNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get shortcutGroupNavigation;
+
+  /// No description provided for @shortcutGroupLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get shortcutGroupLibrary;
+
+  /// No description provided for @shortcutGroupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get shortcutGroupHelp;
+
+  /// No description provided for @shortcutProblemModifierOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a key to the modifier, such as Ctrl and K.'**
+  String get shortcutProblemModifierOnly;
+
+  /// No description provided for @shortcutProblemNeedsModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Ctrl, Alt or Super, so the key still works when you type.'**
+  String get shortcutProblemNeedsModifier;
+
+  /// No description provided for @shortcutProblemReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra uses this key to move around and close things.'**
+  String get shortcutProblemReserved;
+
+  /// No description provided for @shortcutProblemMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Media keys already reach Linthra through your desktop.'**
+  String get shortcutProblemMedia;
+
+  /// No description provided for @shortcutProblemControl.
+  ///
+  /// In en, this message translates to:
+  /// **'A focused row already uses this to reorder or to open its menu.'**
+  String get shortcutProblemControl;
+
+  /// No description provided for @shortcutProblemDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Your desktop uses this to close the window.'**
+  String get shortcutProblemDesktop;
+
+  /// No description provided for @shortcutAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used by {other}.'**
+  String shortcutAlreadyUsed(String other);
+
+  /// No description provided for @shortcutResetNotSavedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset for now, but it could not be written. Your old shortcuts will come back when you restart.'**
+  String get shortcutResetNotSavedAll;
+
+  /// No description provided for @shortcutResetNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset {name} for now, but it could not be written. Your old shortcut will come back when you restart.'**
+  String shortcutResetNotSaved(String name);
+
+  /// No description provided for @shortcutResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reset {name}. {reason}'**
+  String shortcutResetFailed(String name, String reason);
+
+  /// No description provided for @shortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get shortcutsTitle;
+
+  /// No description provided for @shortcutsMediaKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Media keys are handled by your desktop, so they are not listed here.'**
+  String get shortcutsMediaKeys;
+
+  /// No description provided for @shortcutsResetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all to defaults'**
+  String get shortcutsResetAll;
+
+  /// No description provided for @shortcutsShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all shortcuts'**
+  String get shortcutsShowAll;
+
+  /// No description provided for @shortcutChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the {name} shortcut'**
+  String shortcutChange(String name);
+
+  /// No description provided for @shortcutResetOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset {name} to its default'**
+  String shortcutResetOne(String name);
+
+  /// No description provided for @shortcutSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save this. It will work until you restart.'**
+  String get shortcutSaveFailed;
+
+  /// No description provided for @shortcutPressKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the keys you want to use'**
+  String get shortcutPressKeys;
+
+  /// No description provided for @shortcutRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded {keys}'**
+  String shortcutRecorded(String keys);
+
+  /// No description provided for @meteredTitleDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Metered connections'**
+  String get meteredTitleDesktop;
+
+  /// No description provided for @meteredTitleMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi & mobile data'**
+  String get meteredTitleMobile;
+
+  /// No description provided for @meteredIntroDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Linthra uses connections your system marks as metered, such as a phone hotspot. Offline and unknown connections remain protected.'**
+  String get meteredIntroDesktop;
+
+  /// No description provided for @meteredIntroMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Linthra uses metered networks such as LTE, 5G, or a metered Wi-Fi hotspot. Offline and unknown connections remain protected.'**
+  String get meteredIntroMobile;
+
+  /// No description provided for @meteredSettingDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads on metered connections'**
+  String get meteredSettingDesktop;
+
+  /// No description provided for @meteredSettingMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data usage'**
+  String get meteredSettingMobile;
+
+  /// No description provided for @meteredWifiOnlyDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmetered only'**
+  String get meteredWifiOnlyDesktop;
+
+  /// No description provided for @meteredWifiOnlyMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi only'**
+  String get meteredWifiOnlyMobile;
+
+  /// No description provided for @meteredSaveData.
+  ///
+  /// In en, this message translates to:
+  /// **'Save data'**
+  String get meteredSaveData;
+
+  /// No description provided for @meteredUnlimitedDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get meteredUnlimitedDesktop;
+
+  /// No description provided for @meteredUnlimitedMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited plan'**
+  String get meteredUnlimitedMobile;
+
+  /// No description provided for @meteredWifiOnlyHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and smart pre-cache wait for an unmetered connection.'**
+  String get meteredWifiOnlyHintDesktop;
+
+  /// No description provided for @meteredWifiOnlyHintMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and smart pre-cache wait for an unmetered network.'**
+  String get meteredWifiOnlyHintMobile;
+
+  /// No description provided for @meteredSaveDataHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual downloads may use a metered connection. Smart pre-cache is paused.'**
+  String get meteredSaveDataHintDesktop;
+
+  /// No description provided for @meteredSaveDataHintMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual downloads may use mobile data. Smart pre-cache is paused.'**
+  String get meteredSaveDataHintMobile;
+
+  /// No description provided for @meteredUnlimitedHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and smart pre-cache may use a metered connection.'**
+  String get meteredUnlimitedHintDesktop;
+
+  /// No description provided for @meteredUnlimitedHintMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and smart pre-cache may use mobile data.'**
+  String get meteredUnlimitedHintMobile;
+
   /// No description provided for @colorViolet.
   ///
   /// In en, this message translates to:
