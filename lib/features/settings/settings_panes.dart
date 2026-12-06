@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/dimens.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/focus/focus_handoff.dart';
 import '../../shared/focus/focus_ring.dart';
 import '../../shared/layout/adaptive_layout.dart';
@@ -288,7 +289,7 @@ class _SettingsSidebarState extends State<SettingsSidebar> {
                 AppSpacing.xs,
               ),
               child: Text(
-                section.title.toUpperCase(),
+                section.title(context.l10n).toUpperCase(),
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: primary,
                       fontWeight: FontWeight.w600,
