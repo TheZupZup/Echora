@@ -64,9 +64,6 @@ class RemoteCacheRecord {
   /// by — derived from the (already credential-free) [key].
   String get fileSafeName => key.fileSafeName;
 
-  /// Whether the record is still within its retention window at [now].
-  bool isFresh(DateTime now) => now.isBefore(expiresAt);
-
   /// The credential-free serialized form. Carries the opaque key and the two
   /// timestamps only — never a URL or a token (there is no such field to emit).
   Map<String, dynamic> toJson() => <String, dynamic>{
