@@ -323,6 +323,756 @@ abstract class AppLocalizations {
   /// **'Play all'**
   String get libraryPlayAll;
 
+  /// No description provided for @settingsSectionMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get settingsSectionMusic;
+
+  /// No description provided for @settingsSectionAudiobooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Audiobooks'**
+  String get settingsSectionAudiobooks;
+
+  /// No description provided for @settingsDiagnosticsSupportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics & support'**
+  String get settingsDiagnosticsSupportTitle;
+
+  /// No description provided for @settingsMusicPlaybackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Music & playback'**
+  String get settingsMusicPlaybackTitle;
+
+  /// No description provided for @settingsDownloadsStorageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads & storage'**
+  String get settingsDownloadsStorageTitle;
+
+  /// No description provided for @settingsManageDownloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage downloads'**
+  String get settingsManageDownloads;
+
+  /// No description provided for @settingsManageDownloadsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See and remove the tracks you kept for offline play.'**
+  String get settingsManageDownloadsHint;
+
+  /// No description provided for @settingsWelcomeTour.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome tour'**
+  String get settingsWelcomeTour;
+
+  /// No description provided for @settingsWelcomeTourHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay the Linthra introduction'**
+  String get settingsWelcomeTourHint;
+
+  /// No description provided for @settingsShareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the share sheet.'**
+  String get settingsShareFailed;
+
+  /// No description provided for @settingsLinkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link.'**
+  String get settingsLinkFailed;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsVersion;
+
+  /// No description provided for @settingsReleaseChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Release channel'**
+  String get settingsReleaseChannel;
+
+  /// No description provided for @settingsJoinCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the community'**
+  String get settingsJoinCommunity;
+
+  /// No description provided for @settingsShareLinthra.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Linthra'**
+  String get settingsShareLinthra;
+
+  /// No description provided for @settingsGitHub.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub'**
+  String get settingsGitHub;
+
+  /// No description provided for @settingsLatestRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest release'**
+  String get settingsLatestRelease;
+
+  /// No description provided for @settingsSourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get settingsSourceCode;
+
+  /// No description provided for @settingsReleases.
+  ///
+  /// In en, this message translates to:
+  /// **'Releases'**
+  String get settingsReleases;
+
+  /// No description provided for @settingsLicense.
+  ///
+  /// In en, this message translates to:
+  /// **'License (AGPL-3.0-or-later)'**
+  String get settingsLicense;
+
+  /// No description provided for @settingsSupportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source music player for local and self-hosted libraries.'**
+  String get settingsSupportDescription;
+
+  /// No description provided for @settingsSupportSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get settingsSupportSectionTitle;
+
+  /// No description provided for @settingsReportBug.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a bug'**
+  String get settingsReportBug;
+
+  /// No description provided for @settingsReportBugHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Email us a prefilled report'**
+  String get settingsReportBugHint;
+
+  /// No description provided for @settingsCopyAppInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy app info'**
+  String get settingsCopyAppInfo;
+
+  /// No description provided for @settingsCopyAppInfoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Version & device details for a bug report'**
+  String get settingsCopyAppInfoHint;
+
+  /// No description provided for @settingsEmailSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Email support'**
+  String get settingsEmailSupport;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsAppInfoCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'App info copied to the clipboard.'**
+  String get settingsAppInfoCopied;
+
+  /// No description provided for @settingsWhatsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get settingsWhatsNew;
+
+  /// No description provided for @settingsVersionNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersionNumber(String version);
+
+  /// No description provided for @settingsAudioOutput.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio output'**
+  String get settingsAudioOutput;
+
+  /// No description provided for @settingsAudioRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh outputs'**
+  String get settingsAudioRefresh;
+
+  /// No description provided for @settingsAudioIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which speakers, headset or DAC Linthra plays through. \"System default\" follows whatever your desktop is using.'**
+  String get settingsAudioIntro;
+
+  /// No description provided for @settingsAudioGone.
+  ///
+  /// In en, this message translates to:
+  /// **'The audio output went away and Linthra could not fall back to the system default, so playback may be silent. Try again once your device is back.'**
+  String get settingsAudioGone;
+
+  /// No description provided for @settingsTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get settingsTryAgain;
+
+  /// No description provided for @settingsAudioSavedMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your saved output is not available right now, so playback is using the system default. It will be used again as soon as it is back.'**
+  String get settingsAudioSavedMissing;
+
+  /// No description provided for @settingsAudioFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'That output could not be used, so playback stayed on {name}. Refresh the list and try again.'**
+  String settingsAudioFailed(String name);
+
+  /// No description provided for @settingsAudioHandle.
+  ///
+  /// In en, this message translates to:
+  /// **'This output is named by a handle that can change when you plug something in, so it is used for this session only.'**
+  String get settingsAudioHandle;
+
+  /// No description provided for @settingsAudioNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No outputs were reported by the audio backend. Playback uses the system default.'**
+  String get settingsAudioNone;
+
+  /// No description provided for @settingsAudioLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for audio outputs…'**
+  String get settingsAudioLooking;
+
+  /// No description provided for @settingsAudioDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Output device'**
+  String get settingsAudioDevice;
+
+  /// No description provided for @settingsPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback'**
+  String get settingsPlayback;
+
+  /// No description provided for @settingsNormalizeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Normalize volume evens out loudness between tracks using ReplayGain tags when a track has them. It only turns loud tracks down (never up) and never changes the files themselves.'**
+  String get settingsNormalizeIntro;
+
+  /// No description provided for @settingsNormalize.
+  ///
+  /// In en, this message translates to:
+  /// **'Normalize volume'**
+  String get settingsNormalize;
+
+  /// No description provided for @settingsNormalizeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Play tracks at a more even loudness using their ReplayGain tags. Off by default.'**
+  String get settingsNormalizeHint;
+
+  /// No description provided for @settingsAutoSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically skip tracks that can\'t play'**
+  String get settingsAutoSkip;
+
+  /// No description provided for @settingsAutoSkipHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After Linthra finishes its recovery attempts, continue with the next playable track instead of stopping. It shows why and counts down first, so you can stay on the track.'**
+  String get settingsAutoSkipHint;
+
+  /// No description provided for @settingsShowQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'Show audio quality'**
+  String get settingsShowQuality;
+
+  /// No description provided for @settingsShowQualityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the format, sample rate and bitrate of what is playing on Now Playing, as the audio engine reports them. Anything it does not report stays hidden.'**
+  String get settingsShowQualityHint;
+
+  /// No description provided for @settingsPrecache.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart pre-cache'**
+  String get settingsPrecache;
+
+  /// No description provided for @settingsPrecacheIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.'**
+  String get settingsPrecacheIntro;
+
+  /// No description provided for @settingsPrecacheOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.'**
+  String get settingsPrecacheOff;
+
+  /// No description provided for @settingsPrecacheKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.'**
+  String get settingsPrecacheKeep;
+
+  /// No description provided for @settingsPrecacheToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-cache upcoming tracks'**
+  String get settingsPrecacheToggle;
+
+  /// No description provided for @settingsPrecacheToggleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follows your mobile-data setting and cache limit'**
+  String get settingsPrecacheToggleHint;
+
+  /// No description provided for @settingsPrecacheCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs to pre-cache'**
+  String get settingsPrecacheCount;
+
+  /// No description provided for @settingsPrecacheUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 upcoming track} other{{count} upcoming tracks}}'**
+  String settingsPrecacheUpcoming(int count);
+
+  /// No description provided for @settingsChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get settingsChange;
+
+  /// No description provided for @settingsCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get settingsCustom;
+
+  /// No description provided for @settingsSongsField.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs'**
+  String get settingsSongsField;
+
+  /// No description provided for @settingsPrecacheRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Between {min} and {max}'**
+  String settingsPrecacheRange(int min, int max);
+
+  /// No description provided for @settingsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get settingsSave;
+
+  /// No description provided for @settingsCacheTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline downloads & cache'**
+  String get settingsCacheTitle;
+
+  /// No description provided for @settingsCacheIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)'**
+  String get settingsCacheIntro;
+
+  /// No description provided for @settingsCacheChangeLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change limit'**
+  String get settingsCacheChangeLimit;
+
+  /// No description provided for @settingsCacheFreeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Free up storage'**
+  String get settingsCacheFreeUp;
+
+  /// No description provided for @settingsCacheMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum cache size'**
+  String get settingsCacheMax;
+
+  /// No description provided for @settingsCacheSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get settingsCacheSize;
+
+  /// No description provided for @settingsCacheClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get settingsCacheClear;
+
+  /// No description provided for @settingsCacheClearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Free cached tracks and downloads, except songs set to \"Keep offline\".'**
+  String get settingsCacheClearHint;
+
+  /// No description provided for @settingsCacheClearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear offline downloads'**
+  String get settingsCacheClearAll;
+
+  /// No description provided for @settingsCacheClearAllHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every downloaded and cached track.'**
+  String get settingsCacheClearAllHint;
+
+  /// No description provided for @settingsDesktopWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop window'**
+  String get settingsDesktopWindow;
+
+  /// No description provided for @settingsDesktopWindowIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what closing the window does. Keeping playback running hides the window and leaves your desktop media controls working, but only while something is playing: with nothing to play, closing the window still quits.'**
+  String get settingsDesktopWindowIntro;
+
+  /// No description provided for @settingsDesktopWindowBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your desktop isn\'t letting Linthra run with its window closed, so closing the window quits instead. Allow Linthra to run in the background in your system settings, then check again.'**
+  String get settingsDesktopWindowBlocked;
+
+  /// No description provided for @settingsCheckAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get settingsCheckAgain;
+
+  /// No description provided for @settingsQuitNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit Linthra now'**
+  String get settingsQuitNow;
+
+  /// No description provided for @settingsQuitNowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stops playback and closes the app, background playback included.'**
+  String get settingsQuitNowHint;
+
+  /// No description provided for @settingsDesktopNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Desktop notifications'**
+  String get settingsDesktopNotifications;
+
+  /// No description provided for @settingsDesktopNotificationsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.'**
+  String get settingsDesktopNotificationsIntro;
+
+  /// No description provided for @settingsNotifyOnChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me when the track changes'**
+  String get settingsNotifyOnChange;
+
+  /// No description provided for @settingsNotifyOnChangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default. Your desktop already shows what is playing through Linthra’s media controls.'**
+  String get settingsNotifyOnChangeHint;
+
+  /// No description provided for @settingsDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Density'**
+  String get settingsDensity;
+
+  /// No description provided for @settingsLocalNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Local network access'**
+  String get settingsLocalNetwork;
+
+  /// No description provided for @settingsLocalNetworkOff.
+  ///
+  /// In en, this message translates to:
+  /// **'One of your servers is on your local network, and Android has local network access turned off for Linthra. Turn it on under Permissions > Nearby devices to reach that server again. Music on this device keeps playing either way.'**
+  String get settingsLocalNetworkOff;
+
+  /// No description provided for @settingsLocalNetworkAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'One of your servers is on your local network. Android needs your OK before Linthra can reach it. Linthra only uses this to talk to the servers you set up. Music on this device keeps playing either way.'**
+  String get settingsLocalNetworkAsk;
+
+  /// No description provided for @settingsOpenAndroidSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Android settings'**
+  String get settingsOpenAndroidSettings;
+
+  /// No description provided for @settingsAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get settingsAllow;
+
+  /// No description provided for @settingsKeyboardShortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get settingsKeyboardShortcuts;
+
+  /// No description provided for @settingsClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get settingsClose;
+
+  /// No description provided for @settingsMediaKeysNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Media keys are handled by your desktop, so they are not listed here.'**
+  String get settingsMediaKeysNote;
+
+  /// No description provided for @settingsShortcutsChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts can be changed in Settings → Music & playback.'**
+  String get settingsShortcutsChangeNote;
+
+  /// No description provided for @appearanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App icon & branding'**
+  String get appearanceTitle;
+
+  /// No description provided for @appearanceIconUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.'**
+  String get appearanceIconUpdated;
+
+  /// No description provided for @appearanceIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Have an idea for another color theme? I\'m open to suggestions.'**
+  String get appearanceIdea;
+
+  /// No description provided for @appearanceMakeYours.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Linthra yours'**
+  String get appearanceMakeYours;
+
+  /// No description provided for @appearanceIntroCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only — never how Linthra plays, syncs, or stores your music.'**
+  String get appearanceIntroCustom;
+
+  /// No description provided for @appearanceIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone.'**
+  String get appearanceIntro;
+
+  /// No description provided for @appearanceCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearanceCardTitle;
+
+  /// No description provided for @appearanceFollowsSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra follows your device’s light/dark setting.'**
+  String get appearanceFollowsSystem;
+
+  /// No description provided for @appearanceAlwaysTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra always uses the {mode} theme, whatever your device is set to.'**
+  String appearanceAlwaysTheme(String mode);
+
+  /// No description provided for @supportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Linthra'**
+  String get supportTitle;
+
+  /// No description provided for @supportFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra is free and open source'**
+  String get supportFree;
+
+  /// No description provided for @supportOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking — support simply helps the project keep going.'**
+  String get supportOptional;
+
+  /// No description provided for @supportNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'No ads. No tracking. No locked core features.'**
+  String get supportNoAds;
+
+  /// No description provided for @supportSponsorUnlocks.
+  ///
+  /// In en, this message translates to:
+  /// **'An active monthly GitHub sponsorship unlocks the custom color palette. Classic, Neon, Gold, and Black & White icon themes stay free, alongside playback, offline listening, server connections, and Android Auto. Every music feature works without a GitHub account.'**
+  String get supportSponsorUnlocks;
+
+  /// No description provided for @supportWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your support goes'**
+  String get supportWhere;
+
+  /// No description provided for @supportWhereDev.
+  ///
+  /// In en, this message translates to:
+  /// **'Development and new features'**
+  String get supportWhereDev;
+
+  /// No description provided for @supportWhereDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing devices'**
+  String get supportWhereDevices;
+
+  /// No description provided for @supportWhereStores.
+  ///
+  /// In en, this message translates to:
+  /// **'App store and distribution costs'**
+  String get supportWhereStores;
+
+  /// No description provided for @supportWhereMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-term maintenance'**
+  String get supportWhereMaintenance;
+
+  /// No description provided for @supportComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get supportComingSoon;
+
+  /// No description provided for @supportAllFree.
+  ///
+  /// In en, this message translates to:
+  /// **'All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette — never change how the app plays, syncs, caches, or connects to your music.'**
+  String get supportAllFree;
+
+  /// No description provided for @supportSponsorAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Sponsor account'**
+  String get supportSponsorAccount;
+
+  /// No description provided for @supportSponsorConnectHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Already a GitHub Sponsor? Connect your account to verify your sponsorship.'**
+  String get supportSponsorConnectHint;
+
+  /// No description provided for @supportSponsorVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly sponsorship verified.'**
+  String get supportSponsorVerified;
+
+  /// No description provided for @supportConnectGitHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect GitHub'**
+  String get supportConnectGitHub;
+
+  /// No description provided for @supportDisconnectGitHub.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect GitHub'**
+  String get supportDisconnectGitHub;
+
+  /// No description provided for @supportAuthStartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start GitHub authorization.'**
+  String get supportAuthStartFailed;
+
+  /// No description provided for @supportDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open GitHub, enter this code, and approve Linthra. The app will then verify your active monthly sponsorship.'**
+  String get supportDialogBody;
+
+  /// No description provided for @supportDialogWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for GitHub authorization…'**
+  String get supportDialogWaiting;
+
+  /// No description provided for @supportDialogOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open GitHub and verify'**
+  String get supportDialogOpen;
+
+  /// No description provided for @supportDialogOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open GitHub. Open github.com/login/device manually.'**
+  String get supportDialogOpenFailed;
+
+  /// No description provided for @supportDialogNoSponsorship.
+  ///
+  /// In en, this message translates to:
+  /// **'No active monthly GitHub sponsorship was found for this account.'**
+  String get supportDialogNoSponsorship;
+
   /// No description provided for @libraryShuffleAll.
   ///
   /// In en, this message translates to:
@@ -1258,6 +2008,600 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get playerClose;
+
+  /// No description provided for @shortcutPlayPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Play / pause'**
+  String get shortcutPlayPause;
+
+  /// No description provided for @shortcutPlayPauseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start or pause whatever is loaded.'**
+  String get shortcutPlayPauseHint;
+
+  /// No description provided for @shortcutNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next track'**
+  String get shortcutNext;
+
+  /// No description provided for @shortcutNextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip to the next track in the queue.'**
+  String get shortcutNextHint;
+
+  /// No description provided for @shortcutPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous track'**
+  String get shortcutPrevious;
+
+  /// No description provided for @shortcutPreviousHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Go back to the previous track.'**
+  String get shortcutPreviousHint;
+
+  /// No description provided for @shortcutSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get shortcutSearch;
+
+  /// No description provided for @shortcutSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open quick search.'**
+  String get shortcutSearchHint;
+
+  /// No description provided for @shortcutLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get shortcutLibrary;
+
+  /// No description provided for @shortcutLibraryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the Library tab.'**
+  String get shortcutLibraryHint;
+
+  /// No description provided for @shortcutQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get shortcutQueue;
+
+  /// No description provided for @shortcutQueueHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide what is up next.'**
+  String get shortcutQueueHint;
+
+  /// No description provided for @shortcutNowPlaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Now Playing'**
+  String get shortcutNowPlaying;
+
+  /// No description provided for @shortcutNowPlayingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the full-screen player.'**
+  String get shortcutNowPlayingHint;
+
+  /// No description provided for @shortcutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcut help'**
+  String get shortcutHelp;
+
+  /// No description provided for @shortcutHelpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show every shortcut and what it is bound to.'**
+  String get shortcutHelpHint;
+
+  /// No description provided for @shortcutGroupPlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback'**
+  String get shortcutGroupPlayback;
+
+  /// No description provided for @shortcutGroupNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get shortcutGroupNavigation;
+
+  /// No description provided for @shortcutGroupLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get shortcutGroupLibrary;
+
+  /// No description provided for @shortcutGroupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get shortcutGroupHelp;
+
+  /// No description provided for @shortcutProblemModifierOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a key to the modifier, such as Ctrl and K.'**
+  String get shortcutProblemModifierOnly;
+
+  /// No description provided for @shortcutProblemNeedsModifier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Ctrl, Alt or Super, so the key still works when you type.'**
+  String get shortcutProblemNeedsModifier;
+
+  /// No description provided for @shortcutProblemReserved.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra uses this key to move around and close things.'**
+  String get shortcutProblemReserved;
+
+  /// No description provided for @shortcutProblemMedia.
+  ///
+  /// In en, this message translates to:
+  /// **'Media keys already reach Linthra through your desktop.'**
+  String get shortcutProblemMedia;
+
+  /// No description provided for @shortcutProblemControl.
+  ///
+  /// In en, this message translates to:
+  /// **'A focused row already uses this to reorder or to open its menu.'**
+  String get shortcutProblemControl;
+
+  /// No description provided for @shortcutProblemDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Your desktop uses this to close the window.'**
+  String get shortcutProblemDesktop;
+
+  /// No description provided for @shortcutAlreadyUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Already used by {other}.'**
+  String shortcutAlreadyUsed(String other);
+
+  /// No description provided for @shortcutResetNotSavedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset for now, but it could not be written. Your old shortcuts will come back when you restart.'**
+  String get shortcutResetNotSavedAll;
+
+  /// No description provided for @shortcutResetNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset {name} for now, but it could not be written. Your old shortcut will come back when you restart.'**
+  String shortcutResetNotSaved(String name);
+
+  /// No description provided for @shortcutResetFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reset {name}. {reason}'**
+  String shortcutResetFailed(String name, String reason);
+
+  /// No description provided for @shortcutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get shortcutsTitle;
+
+  /// No description provided for @shortcutsMediaKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Media keys are handled by your desktop, so they are not listed here.'**
+  String get shortcutsMediaKeys;
+
+  /// No description provided for @shortcutsResetAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset all to defaults'**
+  String get shortcutsResetAll;
+
+  /// No description provided for @shortcutsShowAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all shortcuts'**
+  String get shortcutsShowAll;
+
+  /// No description provided for @shortcutChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the {name} shortcut'**
+  String shortcutChange(String name);
+
+  /// No description provided for @shortcutResetOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset {name} to its default'**
+  String shortcutResetOne(String name);
+
+  /// No description provided for @shortcutSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save this. It will work until you restart.'**
+  String get shortcutSaveFailed;
+
+  /// No description provided for @shortcutPressKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the keys you want to use'**
+  String get shortcutPressKeys;
+
+  /// No description provided for @shortcutRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded {keys}'**
+  String shortcutRecorded(String keys);
+
+  /// No description provided for @meteredTitleDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Metered connections'**
+  String get meteredTitleDesktop;
+
+  /// No description provided for @meteredTitleMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi & mobile data'**
+  String get meteredTitleMobile;
+
+  /// No description provided for @meteredIntroDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Linthra uses connections your system marks as metered, such as a phone hotspot. Offline and unknown connections remain protected.'**
+  String get meteredIntroDesktop;
+
+  /// No description provided for @meteredIntroMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how Linthra uses metered networks such as LTE, 5G, or a metered Wi-Fi hotspot. Offline and unknown connections remain protected.'**
+  String get meteredIntroMobile;
+
+  /// No description provided for @meteredSettingDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads on metered connections'**
+  String get meteredSettingDesktop;
+
+  /// No description provided for @meteredSettingMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data usage'**
+  String get meteredSettingMobile;
+
+  /// No description provided for @meteredWifiOnlyDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmetered only'**
+  String get meteredWifiOnlyDesktop;
+
+  /// No description provided for @meteredWifiOnlyMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi only'**
+  String get meteredWifiOnlyMobile;
+
+  /// No description provided for @meteredSaveData.
+  ///
+  /// In en, this message translates to:
+  /// **'Save data'**
+  String get meteredSaveData;
+
+  /// No description provided for @meteredUnlimitedDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited'**
+  String get meteredUnlimitedDesktop;
+
+  /// No description provided for @meteredUnlimitedMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited plan'**
+  String get meteredUnlimitedMobile;
+
+  /// No description provided for @meteredWifiOnlyHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and smart pre-cache wait for an unmetered connection.'**
+  String get meteredWifiOnlyHintDesktop;
+
+  /// No description provided for @meteredWifiOnlyHintMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and smart pre-cache wait for an unmetered network.'**
+  String get meteredWifiOnlyHintMobile;
+
+  /// No description provided for @meteredSaveDataHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual downloads may use a metered connection. Smart pre-cache is paused.'**
+  String get meteredSaveDataHintDesktop;
+
+  /// No description provided for @meteredSaveDataHintMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual downloads may use mobile data. Smart pre-cache is paused.'**
+  String get meteredSaveDataHintMobile;
+
+  /// No description provided for @meteredUnlimitedHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and smart pre-cache may use a metered connection.'**
+  String get meteredUnlimitedHintDesktop;
+
+  /// No description provided for @meteredUnlimitedHintMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads and smart pre-cache may use mobile data.'**
+  String get meteredUnlimitedHintMobile;
+
+  /// No description provided for @colorViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get colorViolet;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get colorOrange;
+
+  /// No description provided for @colorCyan.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyan'**
+  String get colorCyan;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// No description provided for @colorTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get colorTeal;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
+  /// No description provided for @colorGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get colorGold;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get colorPink;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colorRed;
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get colorWhite;
+
+  /// No description provided for @themeModeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeModeSystem;
+
+  /// No description provided for @themeModeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeModeLight;
+
+  /// No description provided for @themeModeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeModeDark;
+
+  /// No description provided for @densityCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get densityCompact;
+
+  /// No description provided for @densityComfortable.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get densityComfortable;
+
+  /// No description provided for @densityCompactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tighter rows and grids, so more of your library fits on screen.'**
+  String get densityCompactHint;
+
+  /// No description provided for @densityComfortableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Roomier rows and grids, easier to read and to aim at.'**
+  String get densityComfortableHint;
+
+  /// No description provided for @iconClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get iconClassic;
+
+  /// No description provided for @iconClassicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra\'s signature violet-to-orange equalizer.'**
+  String get iconClassicHint;
+
+  /// No description provided for @iconNeon.
+  ///
+  /// In en, this message translates to:
+  /// **'Neon'**
+  String get iconNeon;
+
+  /// No description provided for @iconNeonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'High-energy violet into electric cyan.'**
+  String get iconNeonHint;
+
+  /// No description provided for @iconGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get iconGold;
+
+  /// No description provided for @iconGoldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A black-and-gold treatment of the mark.'**
+  String get iconGoldHint;
+
+  /// No description provided for @iconBlackWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Black & White'**
+  String get iconBlackWhite;
+
+  /// No description provided for @iconBlackWhiteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Strictly black and white — pure, high-contrast, minimal.'**
+  String get iconBlackWhiteHint;
+
+  /// No description provided for @customThemeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose separate colors for Linthra’s identity and playback accent. This changes appearance only — never music features.'**
+  String get customThemeIntro;
+
+  /// No description provided for @customThemeUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use custom palette'**
+  String get customThemeUse;
+
+  /// No description provided for @customThemeUseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Override the colors selected by the app icon theme.'**
+  String get customThemeUseHint;
+
+  /// No description provided for @customThemeIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity color'**
+  String get customThemeIdentity;
+
+  /// No description provided for @customThemeAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback accent'**
+  String get customThemeAccent;
+
+  /// No description provided for @customThemeReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset colors'**
+  String get customThemeReset;
+
+  /// No description provided for @customThemeBadgeIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get customThemeBadgeIncluded;
+
+  /// No description provided for @customThemeBadgeSponsor.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Sponsor'**
+  String get customThemeBadgeSponsor;
+
+  /// No description provided for @customThemeBadgeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly sponsor'**
+  String get customThemeBadgeMonthly;
+
+  /// No description provided for @customThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom color palette'**
+  String get customThemeTitle;
+
+  /// No description provided for @customThemeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom colors unlock for active monthly GitHub Sponsors. Every built-in icon theme and every core music feature remain free.'**
+  String get customThemeLocked;
+
+  /// No description provided for @customThemeSponsor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsor monthly on GitHub'**
+  String get customThemeSponsor;
+
+  /// No description provided for @customThemeChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking GitHub…'**
+  String get customThemeChecking;
+
+  /// No description provided for @customThemeUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Sponsor verified. Custom colors unlocked.'**
+  String get customThemeUnlocked;
+
+  /// No description provided for @customThemeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Sponsor verified'**
+  String get customThemeVerified;
+
+  /// No description provided for @customThemeActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly sponsorship is active.'**
+  String get customThemeActive;
+
+  /// No description provided for @customThemeConnectedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected as @{login}.'**
+  String customThemeConnectedAs(String login);
+
+  /// No description provided for @customThemeDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get customThemeDisconnect;
 
   /// No description provided for @playerNothingPlayingTitle.
   ///
@@ -2314,1350 +3658,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a track to start a queue.'**
   String get queueEmptyMessage;
-
-  /// No description provided for @shortcutPlayPause.
-  ///
-  /// In en, this message translates to:
-  /// **'Play / pause'**
-  String get shortcutPlayPause;
-
-  /// No description provided for @shortcutPlayPauseHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Start or pause whatever is loaded.'**
-  String get shortcutPlayPauseHint;
-
-  /// No description provided for @shortcutNext.
-  ///
-  /// In en, this message translates to:
-  /// **'Next track'**
-  String get shortcutNext;
-
-  /// No description provided for @shortcutNextHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip to the next track in the queue.'**
-  String get shortcutNextHint;
-
-  /// No description provided for @shortcutPrevious.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous track'**
-  String get shortcutPrevious;
-
-  /// No description provided for @shortcutPreviousHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Go back to the previous track.'**
-  String get shortcutPreviousHint;
-
-  /// No description provided for @shortcutSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get shortcutSearch;
-
-  /// No description provided for @shortcutSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Open quick search.'**
-  String get shortcutSearchHint;
-
-  /// No description provided for @shortcutLibrary.
-  ///
-  /// In en, this message translates to:
-  /// **'Library'**
-  String get shortcutLibrary;
-
-  /// No description provided for @shortcutLibraryHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Go to the Library tab.'**
-  String get shortcutLibraryHint;
-
-  /// No description provided for @shortcutQueue.
-  ///
-  /// In en, this message translates to:
-  /// **'Queue'**
-  String get shortcutQueue;
-
-  /// No description provided for @shortcutQueueHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Show or hide what is up next.'**
-  String get shortcutQueueHint;
-
-  /// No description provided for @shortcutNowPlaying.
-  ///
-  /// In en, this message translates to:
-  /// **'Now Playing'**
-  String get shortcutNowPlaying;
-
-  /// No description provided for @shortcutNowPlayingHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the full-screen player.'**
-  String get shortcutNowPlayingHint;
-
-  /// No description provided for @shortcutHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Shortcut help'**
-  String get shortcutHelp;
-
-  /// No description provided for @shortcutHelpHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Show every shortcut and what it is bound to.'**
-  String get shortcutHelpHint;
-
-  /// No description provided for @shortcutGroupPlayback.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback'**
-  String get shortcutGroupPlayback;
-
-  /// No description provided for @shortcutGroupNavigation.
-  ///
-  /// In en, this message translates to:
-  /// **'Navigation'**
-  String get shortcutGroupNavigation;
-
-  /// No description provided for @shortcutGroupLibrary.
-  ///
-  /// In en, this message translates to:
-  /// **'Library'**
-  String get shortcutGroupLibrary;
-
-  /// No description provided for @shortcutGroupHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Help'**
-  String get shortcutGroupHelp;
-
-  /// No description provided for @shortcutProblemModifierOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a key to the modifier, such as Ctrl and K.'**
-  String get shortcutProblemModifierOnly;
-
-  /// No description provided for @shortcutProblemNeedsModifier.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Ctrl, Alt or Super, so the key still works when you type.'**
-  String get shortcutProblemNeedsModifier;
-
-  /// No description provided for @shortcutProblemReserved.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra uses this key to move around and close things.'**
-  String get shortcutProblemReserved;
-
-  /// No description provided for @shortcutProblemMedia.
-  ///
-  /// In en, this message translates to:
-  /// **'Media keys already reach Linthra through your desktop.'**
-  String get shortcutProblemMedia;
-
-  /// No description provided for @shortcutProblemControl.
-  ///
-  /// In en, this message translates to:
-  /// **'A focused row already uses this to reorder or to open its menu.'**
-  String get shortcutProblemControl;
-
-  /// No description provided for @shortcutProblemDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Your desktop uses this to close the window.'**
-  String get shortcutProblemDesktop;
-
-  /// No description provided for @shortcutAlreadyUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Already used by {other}.'**
-  String shortcutAlreadyUsed(String other);
-
-  /// No description provided for @shortcutResetNotSavedAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset for now, but it could not be written. Your old shortcuts will come back when you restart.'**
-  String get shortcutResetNotSavedAll;
-
-  /// No description provided for @shortcutResetNotSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset {name} for now, but it could not be written. Your old shortcut will come back when you restart.'**
-  String shortcutResetNotSaved(String name);
-
-  /// No description provided for @shortcutResetFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not reset {name}. {reason}'**
-  String shortcutResetFailed(String name, String reason);
-
-  /// No description provided for @shortcutsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Keyboard shortcuts'**
-  String get shortcutsTitle;
-
-  /// No description provided for @shortcutsMediaKeys.
-  ///
-  /// In en, this message translates to:
-  /// **'Media keys are handled by your desktop, so they are not listed here.'**
-  String get shortcutsMediaKeys;
-
-  /// No description provided for @shortcutsResetAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset all to defaults'**
-  String get shortcutsResetAll;
-
-  /// No description provided for @shortcutsShowAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Show all shortcuts'**
-  String get shortcutsShowAll;
-
-  /// No description provided for @shortcutChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Change the {name} shortcut'**
-  String shortcutChange(String name);
-
-  /// No description provided for @shortcutResetOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset {name} to its default'**
-  String shortcutResetOne(String name);
-
-  /// No description provided for @shortcutSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save this. It will work until you restart.'**
-  String get shortcutSaveFailed;
-
-  /// No description provided for @shortcutPressKeys.
-  ///
-  /// In en, this message translates to:
-  /// **'Press the keys you want to use'**
-  String get shortcutPressKeys;
-
-  /// No description provided for @shortcutRecorded.
-  ///
-  /// In en, this message translates to:
-  /// **'Recorded {keys}'**
-  String shortcutRecorded(String keys);
-
-  /// No description provided for @meteredTitleDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Metered connections'**
-  String get meteredTitleDesktop;
-
-  /// No description provided for @meteredTitleMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Wi-Fi & mobile data'**
-  String get meteredTitleMobile;
-
-  /// No description provided for @meteredIntroDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how Linthra uses connections your system marks as metered, such as a phone hotspot. Offline and unknown connections remain protected.'**
-  String get meteredIntroDesktop;
-
-  /// No description provided for @meteredIntroMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how Linthra uses metered networks such as LTE, 5G, or a metered Wi-Fi hotspot. Offline and unknown connections remain protected.'**
-  String get meteredIntroMobile;
-
-  /// No description provided for @meteredSettingDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloads on metered connections'**
-  String get meteredSettingDesktop;
-
-  /// No description provided for @meteredSettingMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Mobile data usage'**
-  String get meteredSettingMobile;
-
-  /// No description provided for @meteredWifiOnlyDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Unmetered only'**
-  String get meteredWifiOnlyDesktop;
-
-  /// No description provided for @meteredWifiOnlyMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Wi-Fi only'**
-  String get meteredWifiOnlyMobile;
-
-  /// No description provided for @meteredSaveData.
-  ///
-  /// In en, this message translates to:
-  /// **'Save data'**
-  String get meteredSaveData;
-
-  /// No description provided for @meteredUnlimitedDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited'**
-  String get meteredUnlimitedDesktop;
-
-  /// No description provided for @meteredUnlimitedMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited plan'**
-  String get meteredUnlimitedMobile;
-
-  /// No description provided for @meteredWifiOnlyHintDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloads and smart pre-cache wait for an unmetered connection.'**
-  String get meteredWifiOnlyHintDesktop;
-
-  /// No description provided for @meteredWifiOnlyHintMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloads and smart pre-cache wait for an unmetered network.'**
-  String get meteredWifiOnlyHintMobile;
-
-  /// No description provided for @meteredSaveDataHintDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual downloads may use a metered connection. Smart pre-cache is paused.'**
-  String get meteredSaveDataHintDesktop;
-
-  /// No description provided for @meteredSaveDataHintMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual downloads may use mobile data. Smart pre-cache is paused.'**
-  String get meteredSaveDataHintMobile;
-
-  /// No description provided for @meteredUnlimitedHintDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloads and smart pre-cache may use a metered connection.'**
-  String get meteredUnlimitedHintDesktop;
-
-  /// No description provided for @meteredUnlimitedHintMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloads and smart pre-cache may use mobile data.'**
-  String get meteredUnlimitedHintMobile;
-
-  /// No description provided for @colorViolet.
-  ///
-  /// In en, this message translates to:
-  /// **'Violet'**
-  String get colorViolet;
-
-  /// No description provided for @colorOrange.
-  ///
-  /// In en, this message translates to:
-  /// **'Orange'**
-  String get colorOrange;
-
-  /// No description provided for @colorCyan.
-  ///
-  /// In en, this message translates to:
-  /// **'Cyan'**
-  String get colorCyan;
-
-  /// No description provided for @colorBlue.
-  ///
-  /// In en, this message translates to:
-  /// **'Blue'**
-  String get colorBlue;
-
-  /// No description provided for @colorTeal.
-  ///
-  /// In en, this message translates to:
-  /// **'Teal'**
-  String get colorTeal;
-
-  /// No description provided for @colorGreen.
-  ///
-  /// In en, this message translates to:
-  /// **'Green'**
-  String get colorGreen;
-
-  /// No description provided for @colorGold.
-  ///
-  /// In en, this message translates to:
-  /// **'Gold'**
-  String get colorGold;
-
-  /// No description provided for @colorPink.
-  ///
-  /// In en, this message translates to:
-  /// **'Pink'**
-  String get colorPink;
-
-  /// No description provided for @colorRed.
-  ///
-  /// In en, this message translates to:
-  /// **'Red'**
-  String get colorRed;
-
-  /// No description provided for @colorWhite.
-  ///
-  /// In en, this message translates to:
-  /// **'White'**
-  String get colorWhite;
-
-  /// No description provided for @themeModeSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get themeModeSystem;
-
-  /// No description provided for @themeModeLight.
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get themeModeLight;
-
-  /// No description provided for @themeModeDark.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get themeModeDark;
-
-  /// No description provided for @densityCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Compact'**
-  String get densityCompact;
-
-  /// No description provided for @densityComfortable.
-  ///
-  /// In en, this message translates to:
-  /// **'Comfortable'**
-  String get densityComfortable;
-
-  /// No description provided for @densityCompactHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tighter rows and grids, so more of your library fits on screen.'**
-  String get densityCompactHint;
-
-  /// No description provided for @densityComfortableHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Roomier rows and grids, easier to read and to aim at.'**
-  String get densityComfortableHint;
-
-  /// No description provided for @iconClassic.
-  ///
-  /// In en, this message translates to:
-  /// **'Classic'**
-  String get iconClassic;
-
-  /// No description provided for @iconClassicHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra\'s signature violet-to-orange equalizer.'**
-  String get iconClassicHint;
-
-  /// No description provided for @iconNeon.
-  ///
-  /// In en, this message translates to:
-  /// **'Neon'**
-  String get iconNeon;
-
-  /// No description provided for @iconNeonHint.
-  ///
-  /// In en, this message translates to:
-  /// **'High-energy violet into electric cyan.'**
-  String get iconNeonHint;
-
-  /// No description provided for @iconGold.
-  ///
-  /// In en, this message translates to:
-  /// **'Gold'**
-  String get iconGold;
-
-  /// No description provided for @iconGoldHint.
-  ///
-  /// In en, this message translates to:
-  /// **'A black-and-gold treatment of the mark.'**
-  String get iconGoldHint;
-
-  /// No description provided for @iconBlackWhite.
-  ///
-  /// In en, this message translates to:
-  /// **'Black & White'**
-  String get iconBlackWhite;
-
-  /// No description provided for @iconBlackWhiteHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Strictly black and white — pure, high-contrast, minimal.'**
-  String get iconBlackWhiteHint;
-
-  /// No description provided for @customThemeIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose separate colors for Linthra’s identity and playback accent. This changes appearance only — never music features.'**
-  String get customThemeIntro;
-
-  /// No description provided for @customThemeUse.
-  ///
-  /// In en, this message translates to:
-  /// **'Use custom palette'**
-  String get customThemeUse;
-
-  /// No description provided for @customThemeUseHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Override the colors selected by the app icon theme.'**
-  String get customThemeUseHint;
-
-  /// No description provided for @customThemeIdentity.
-  ///
-  /// In en, this message translates to:
-  /// **'Identity color'**
-  String get customThemeIdentity;
-
-  /// No description provided for @customThemeAccent.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback accent'**
-  String get customThemeAccent;
-
-  /// No description provided for @customThemeReset.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset colors'**
-  String get customThemeReset;
-
-  /// No description provided for @customThemeBadgeIncluded.
-  ///
-  /// In en, this message translates to:
-  /// **'Included'**
-  String get customThemeBadgeIncluded;
-
-  /// No description provided for @customThemeBadgeSponsor.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub Sponsor'**
-  String get customThemeBadgeSponsor;
-
-  /// No description provided for @customThemeBadgeMonthly.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly sponsor'**
-  String get customThemeBadgeMonthly;
-
-  /// No description provided for @customThemeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom color palette'**
-  String get customThemeTitle;
-
-  /// No description provided for @customThemeLocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom colors unlock for active monthly GitHub Sponsors. Every built-in icon theme and every core music feature remain free.'**
-  String get customThemeLocked;
-
-  /// No description provided for @customThemeSponsor.
-  ///
-  /// In en, this message translates to:
-  /// **'Sponsor monthly on GitHub'**
-  String get customThemeSponsor;
-
-  /// No description provided for @customThemeChecking.
-  ///
-  /// In en, this message translates to:
-  /// **'Checking GitHub…'**
-  String get customThemeChecking;
-
-  /// No description provided for @customThemeUnlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub Sponsor verified. Custom colors unlocked.'**
-  String get customThemeUnlocked;
-
-  /// No description provided for @customThemeVerified.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub Sponsor verified'**
-  String get customThemeVerified;
-
-  /// No description provided for @customThemeActive.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly sponsorship is active.'**
-  String get customThemeActive;
-
-  /// No description provided for @customThemeConnectedAs.
-  ///
-  /// In en, this message translates to:
-  /// **'Connected as @{login}.'**
-  String customThemeConnectedAs(String login);
-
-  /// No description provided for @customThemeDisconnect.
-  ///
-  /// In en, this message translates to:
-  /// **'Disconnect'**
-  String get customThemeDisconnect;
-
-  /// No description provided for @settingsSectionMusic.
-  ///
-  /// In en, this message translates to:
-  /// **'Music'**
-  String get settingsSectionMusic;
-
-  /// No description provided for @settingsSectionAudiobooks.
-  ///
-  /// In en, this message translates to:
-  /// **'Audiobooks'**
-  String get settingsSectionAudiobooks;
-
-  /// No description provided for @settingsDiagnosticsSupportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Diagnostics & support'**
-  String get settingsDiagnosticsSupportTitle;
-
-  /// No description provided for @settingsMusicPlaybackTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Music & playback'**
-  String get settingsMusicPlaybackTitle;
-
-  /// No description provided for @settingsDownloadsStorageTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Downloads & storage'**
-  String get settingsDownloadsStorageTitle;
-
-  /// No description provided for @settingsManageDownloads.
-  ///
-  /// In en, this message translates to:
-  /// **'Manage downloads'**
-  String get settingsManageDownloads;
-
-  /// No description provided for @settingsManageDownloadsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'See and remove the tracks you kept for offline play.'**
-  String get settingsManageDownloadsHint;
-
-  /// No description provided for @settingsWelcomeTour.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome tour'**
-  String get settingsWelcomeTour;
-
-  /// No description provided for @settingsWelcomeTourHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Replay the Linthra introduction'**
-  String get settingsWelcomeTourHint;
-
-  /// No description provided for @settingsShareFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t open the share sheet.'**
-  String get settingsShareFailed;
-
-  /// No description provided for @settingsLinkFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn\'t open the link.'**
-  String get settingsLinkFailed;
-
-  /// No description provided for @settingsVersion.
-  ///
-  /// In en, this message translates to:
-  /// **'Version'**
-  String get settingsVersion;
-
-  /// No description provided for @settingsReleaseChannel.
-  ///
-  /// In en, this message translates to:
-  /// **'Release channel'**
-  String get settingsReleaseChannel;
-
-  /// No description provided for @settingsJoinCommunity.
-  ///
-  /// In en, this message translates to:
-  /// **'Join the community'**
-  String get settingsJoinCommunity;
-
-  /// No description provided for @settingsShareLinthra.
-  ///
-  /// In en, this message translates to:
-  /// **'Share Linthra'**
-  String get settingsShareLinthra;
-
-  /// No description provided for @settingsGitHub.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub'**
-  String get settingsGitHub;
-
-  /// No description provided for @settingsLatestRelease.
-  ///
-  /// In en, this message translates to:
-  /// **'Latest release'**
-  String get settingsLatestRelease;
-
-  /// No description provided for @settingsSourceCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Source code'**
-  String get settingsSourceCode;
-
-  /// No description provided for @settingsReleases.
-  ///
-  /// In en, this message translates to:
-  /// **'Releases'**
-  String get settingsReleases;
-
-  /// No description provided for @settingsLicense.
-  ///
-  /// In en, this message translates to:
-  /// **'License (AGPL-3.0-or-later)'**
-  String get settingsLicense;
-
-  /// No description provided for @settingsSupportDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Open-source music player for local and self-hosted libraries.'**
-  String get settingsSupportDescription;
-
-  /// No description provided for @settingsSupportSectionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Support'**
-  String get settingsSupportSectionTitle;
-
-  /// No description provided for @settingsReportBug.
-  ///
-  /// In en, this message translates to:
-  /// **'Report a bug'**
-  String get settingsReportBug;
-
-  /// No description provided for @settingsReportBugHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Email us a prefilled report'**
-  String get settingsReportBugHint;
-
-  /// No description provided for @settingsCopyAppInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy app info'**
-  String get settingsCopyAppInfo;
-
-  /// No description provided for @settingsCopyAppInfoHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Version & device details for a bug report'**
-  String get settingsCopyAppInfoHint;
-
-  /// No description provided for @settingsEmailSupport.
-  ///
-  /// In en, this message translates to:
-  /// **'Email support'**
-  String get settingsEmailSupport;
-
-  /// No description provided for @settingsPrivacyPolicy.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy policy'**
-  String get settingsPrivacyPolicy;
-
-  /// No description provided for @settingsAppInfoCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'App info copied to the clipboard.'**
-  String get settingsAppInfoCopied;
-
-  /// No description provided for @settingsWhatsNew.
-  ///
-  /// In en, this message translates to:
-  /// **'What\'s new'**
-  String get settingsWhatsNew;
-
-  /// No description provided for @settingsVersionNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Version {version}'**
-  String settingsVersionNumber(String version);
-
-  /// No description provided for @settingsAudioOutput.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio output'**
-  String get settingsAudioOutput;
-
-  /// No description provided for @settingsAudioRefresh.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh outputs'**
-  String get settingsAudioRefresh;
-
-  /// No description provided for @settingsAudioIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose which speakers, headset or DAC Linthra plays through. \"System default\" follows whatever your desktop is using.'**
-  String get settingsAudioIntro;
-
-  /// No description provided for @settingsAudioGone.
-  ///
-  /// In en, this message translates to:
-  /// **'The audio output went away and Linthra could not fall back to the system default, so playback may be silent. Try again once your device is back.'**
-  String get settingsAudioGone;
-
-  /// No description provided for @settingsTryAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get settingsTryAgain;
-
-  /// No description provided for @settingsAudioSavedMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'Your saved output is not available right now, so playback is using the system default. It will be used again as soon as it is back.'**
-  String get settingsAudioSavedMissing;
-
-  /// No description provided for @settingsAudioFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'That output could not be used, so playback stayed on {name}. Refresh the list and try again.'**
-  String settingsAudioFailed(String name);
-
-  /// No description provided for @settingsAudioHandle.
-  ///
-  /// In en, this message translates to:
-  /// **'This output is named by a handle that can change when you plug something in, so it is used for this session only.'**
-  String get settingsAudioHandle;
-
-  /// No description provided for @settingsAudioNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No outputs were reported by the audio backend. Playback uses the system default.'**
-  String get settingsAudioNone;
-
-  /// No description provided for @settingsAudioLooking.
-  ///
-  /// In en, this message translates to:
-  /// **'Looking for audio outputs…'**
-  String get settingsAudioLooking;
-
-  /// No description provided for @settingsAudioDevice.
-  ///
-  /// In en, this message translates to:
-  /// **'Output device'**
-  String get settingsAudioDevice;
-
-  /// No description provided for @settingsPlayback.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback'**
-  String get settingsPlayback;
-
-  /// No description provided for @settingsNormalizeIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Normalize volume evens out loudness between tracks using ReplayGain tags when a track has them. It only turns loud tracks down (never up) and never changes the files themselves.'**
-  String get settingsNormalizeIntro;
-
-  /// No description provided for @settingsNormalize.
-  ///
-  /// In en, this message translates to:
-  /// **'Normalize volume'**
-  String get settingsNormalize;
-
-  /// No description provided for @settingsNormalizeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Play tracks at a more even loudness using their ReplayGain tags. Off by default.'**
-  String get settingsNormalizeHint;
-
-  /// No description provided for @settingsAutoSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Automatically skip tracks that can\'t play'**
-  String get settingsAutoSkip;
-
-  /// No description provided for @settingsAutoSkipHint.
-  ///
-  /// In en, this message translates to:
-  /// **'After Linthra finishes its recovery attempts, continue with the next playable track instead of stopping. It shows why and counts down first, so you can stay on the track.'**
-  String get settingsAutoSkipHint;
-
-  /// No description provided for @settingsShowQuality.
-  ///
-  /// In en, this message translates to:
-  /// **'Show audio quality'**
-  String get settingsShowQuality;
-
-  /// No description provided for @settingsShowQualityHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Show the format, sample rate and bitrate of what is playing on Now Playing, as the audio engine reports them. Anything it does not report stays hidden.'**
-  String get settingsShowQualityHint;
-
-  /// No description provided for @settingsPrecache.
-  ///
-  /// In en, this message translates to:
-  /// **'Smart pre-cache'**
-  String get settingsPrecache;
-
-  /// No description provided for @settingsPrecacheIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.'**
-  String get settingsPrecacheIntro;
-
-  /// No description provided for @settingsPrecacheOff.
-  ///
-  /// In en, this message translates to:
-  /// **'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.'**
-  String get settingsPrecacheOff;
-
-  /// No description provided for @settingsPrecacheKeep.
-  ///
-  /// In en, this message translates to:
-  /// **'To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.'**
-  String get settingsPrecacheKeep;
-
-  /// No description provided for @settingsPrecacheToggle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pre-cache upcoming tracks'**
-  String get settingsPrecacheToggle;
-
-  /// No description provided for @settingsPrecacheToggleHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Follows your mobile-data setting and cache limit'**
-  String get settingsPrecacheToggleHint;
-
-  /// No description provided for @settingsPrecacheCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Songs to pre-cache'**
-  String get settingsPrecacheCount;
-
-  /// No description provided for @settingsPrecacheUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 upcoming track} other{{count} upcoming tracks}}'**
-  String settingsPrecacheUpcoming(int count);
-
-  /// No description provided for @settingsChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get settingsChange;
-
-  /// No description provided for @settingsCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom'**
-  String get settingsCustom;
-
-  /// No description provided for @settingsSongsField.
-  ///
-  /// In en, this message translates to:
-  /// **'Songs'**
-  String get settingsSongsField;
-
-  /// No description provided for @settingsPrecacheRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Between {min} and {max}'**
-  String settingsPrecacheRange(int min, int max);
-
-  /// No description provided for @settingsSave.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get settingsSave;
-
-  /// No description provided for @settingsCacheTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline downloads & cache'**
-  String get settingsCacheTitle;
-
-  /// No description provided for @settingsCacheIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)'**
-  String get settingsCacheIntro;
-
-  /// No description provided for @settingsCacheChangeLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'Change limit'**
-  String get settingsCacheChangeLimit;
-
-  /// No description provided for @settingsCacheFreeUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Free up storage'**
-  String get settingsCacheFreeUp;
-
-  /// No description provided for @settingsCacheMax.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum cache size'**
-  String get settingsCacheMax;
-
-  /// No description provided for @settingsCacheSize.
-  ///
-  /// In en, this message translates to:
-  /// **'Size'**
-  String get settingsCacheSize;
-
-  /// No description provided for @settingsCacheClear.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear cache'**
-  String get settingsCacheClear;
-
-  /// No description provided for @settingsCacheClearHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Free cached tracks and downloads, except songs set to \"Keep offline\".'**
-  String get settingsCacheClearHint;
-
-  /// No description provided for @settingsCacheClearAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear offline downloads'**
-  String get settingsCacheClearAll;
-
-  /// No description provided for @settingsCacheClearAllHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove every downloaded and cached track.'**
-  String get settingsCacheClearAllHint;
-
-  /// No description provided for @settingsDesktopWindow.
-  ///
-  /// In en, this message translates to:
-  /// **'Desktop window'**
-  String get settingsDesktopWindow;
-
-  /// No description provided for @settingsDesktopWindowIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose what closing the window does. Keeping playback running hides the window and leaves your desktop media controls working, but only while something is playing: with nothing to play, closing the window still quits.'**
-  String get settingsDesktopWindowIntro;
-
-  /// No description provided for @settingsDesktopWindowBlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Your desktop isn\'t letting Linthra run with its window closed, so closing the window quits instead. Allow Linthra to run in the background in your system settings, then check again.'**
-  String get settingsDesktopWindowBlocked;
-
-  /// No description provided for @settingsCheckAgain.
-  ///
-  /// In en, this message translates to:
-  /// **'Check again'**
-  String get settingsCheckAgain;
-
-  /// No description provided for @settingsQuitNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Quit Linthra now'**
-  String get settingsQuitNow;
-
-  /// No description provided for @settingsQuitNowHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Stops playback and closes the app, background playback included.'**
-  String get settingsQuitNowHint;
-
-  /// No description provided for @settingsDesktopNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Desktop notifications'**
-  String get settingsDesktopNotifications;
-
-  /// No description provided for @settingsDesktopNotificationsIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.'**
-  String get settingsDesktopNotificationsIntro;
-
-  /// No description provided for @settingsNotifyOnChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Notify me when the track changes'**
-  String get settingsNotifyOnChange;
-
-  /// No description provided for @settingsNotifyOnChangeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Off by default. Your desktop already shows what is playing through Linthra’s media controls.'**
-  String get settingsNotifyOnChangeHint;
-
-  /// No description provided for @settingsDensity.
-  ///
-  /// In en, this message translates to:
-  /// **'Density'**
-  String get settingsDensity;
-
-  /// No description provided for @settingsLocalNetwork.
-  ///
-  /// In en, this message translates to:
-  /// **'Local network access'**
-  String get settingsLocalNetwork;
-
-  /// No description provided for @settingsLocalNetworkOff.
-  ///
-  /// In en, this message translates to:
-  /// **'One of your servers is on your local network, and Android has local network access turned off for Linthra. Turn it on under Permissions > Nearby devices to reach that server again. Music on this device keeps playing either way.'**
-  String get settingsLocalNetworkOff;
-
-  /// No description provided for @settingsLocalNetworkAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'One of your servers is on your local network. Android needs your OK before Linthra can reach it. Linthra only uses this to talk to the servers you set up. Music on this device keeps playing either way.'**
-  String get settingsLocalNetworkAsk;
-
-  /// No description provided for @settingsOpenAndroidSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Android settings'**
-  String get settingsOpenAndroidSettings;
-
-  /// No description provided for @settingsAllow.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow'**
-  String get settingsAllow;
-
-  /// No description provided for @settingsKeyboardShortcuts.
-  ///
-  /// In en, this message translates to:
-  /// **'Keyboard shortcuts'**
-  String get settingsKeyboardShortcuts;
-
-  /// No description provided for @settingsClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close'**
-  String get settingsClose;
-
-  /// No description provided for @settingsMediaKeysNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Media keys are handled by your desktop, so they are not listed here.'**
-  String get settingsMediaKeysNote;
-
-  /// No description provided for @settingsShortcutsChangeNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Shortcuts can be changed in Settings → Music & playback.'**
-  String get settingsShortcutsChangeNote;
-
-  /// No description provided for @appearanceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'App icon & branding'**
-  String get appearanceTitle;
-
-  /// No description provided for @appearanceIconUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.'**
-  String get appearanceIconUpdated;
-
-  /// No description provided for @appearanceIdea.
-  ///
-  /// In en, this message translates to:
-  /// **'Have an idea for another color theme? I\'m open to suggestions.'**
-  String get appearanceIdea;
-
-  /// No description provided for @appearanceMakeYours.
-  ///
-  /// In en, this message translates to:
-  /// **'Make Linthra yours'**
-  String get appearanceMakeYours;
-
-  /// No description provided for @appearanceIntroCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only — never how Linthra plays, syncs, or stores your music.'**
-  String get appearanceIntroCustom;
-
-  /// No description provided for @appearanceIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone.'**
-  String get appearanceIntro;
-
-  /// No description provided for @appearanceCardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance'**
-  String get appearanceCardTitle;
-
-  /// No description provided for @appearanceFollowsSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra follows your device’s light/dark setting.'**
-  String get appearanceFollowsSystem;
-
-  /// No description provided for @appearanceAlwaysTheme.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra always uses the {mode} theme, whatever your device is set to.'**
-  String appearanceAlwaysTheme(String mode);
-
-  /// No description provided for @supportTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Support Linthra'**
-  String get supportTitle;
-
-  /// No description provided for @supportFree.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra is free and open source'**
-  String get supportFree;
-
-  /// No description provided for @supportOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking — support simply helps the project keep going.'**
-  String get supportOptional;
-
-  /// No description provided for @supportNoAds.
-  ///
-  /// In en, this message translates to:
-  /// **'No ads. No tracking. No locked core features.'**
-  String get supportNoAds;
-
-  /// No description provided for @supportSponsorUnlocks.
-  ///
-  /// In en, this message translates to:
-  /// **'An active monthly GitHub sponsorship unlocks the custom color palette. Classic, Neon, Gold, and Black & White icon themes stay free, alongside playback, offline listening, server connections, and Android Auto. Every music feature works without a GitHub account.'**
-  String get supportSponsorUnlocks;
-
-  /// No description provided for @supportWhere.
-  ///
-  /// In en, this message translates to:
-  /// **'Where your support goes'**
-  String get supportWhere;
-
-  /// No description provided for @supportWhereDev.
-  ///
-  /// In en, this message translates to:
-  /// **'Development and new features'**
-  String get supportWhereDev;
-
-  /// No description provided for @supportWhereDevices.
-  ///
-  /// In en, this message translates to:
-  /// **'Testing devices'**
-  String get supportWhereDevices;
-
-  /// No description provided for @supportWhereStores.
-  ///
-  /// In en, this message translates to:
-  /// **'App store and distribution costs'**
-  String get supportWhereStores;
-
-  /// No description provided for @supportWhereMaintenance.
-  ///
-  /// In en, this message translates to:
-  /// **'Long-term maintenance'**
-  String get supportWhereMaintenance;
-
-  /// No description provided for @supportComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get supportComingSoon;
-
-  /// No description provided for @supportAllFree.
-  ///
-  /// In en, this message translates to:
-  /// **'All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette — never change how the app plays, syncs, caches, or connects to your music.'**
-  String get supportAllFree;
-
-  /// No description provided for @supportSponsorAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub Sponsor account'**
-  String get supportSponsorAccount;
-
-  /// No description provided for @supportSponsorConnectHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Already a GitHub Sponsor? Connect your account to verify your sponsorship.'**
-  String get supportSponsorConnectHint;
-
-  /// No description provided for @supportSponsorVerified.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly sponsorship verified.'**
-  String get supportSponsorVerified;
-
-  /// No description provided for @supportConnectGitHub.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect GitHub'**
-  String get supportConnectGitHub;
-
-  /// No description provided for @supportDisconnectGitHub.
-  ///
-  /// In en, this message translates to:
-  /// **'Disconnect GitHub'**
-  String get supportDisconnectGitHub;
-
-  /// No description provided for @supportAuthStartFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not start GitHub authorization.'**
-  String get supportAuthStartFailed;
-
-  /// No description provided for @supportDialogBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Open GitHub, enter this code, and approve Linthra. The app will then verify your active monthly sponsorship.'**
-  String get supportDialogBody;
-
-  /// No description provided for @supportDialogWaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for GitHub authorization…'**
-  String get supportDialogWaiting;
-
-  /// No description provided for @supportDialogOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Open GitHub and verify'**
-  String get supportDialogOpen;
-
-  /// No description provided for @supportDialogOpenFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not open GitHub. Open github.com/login/device manually.'**
-  String get supportDialogOpenFailed;
-
-  /// No description provided for @supportDialogNoSponsorship.
-  ///
-  /// In en, this message translates to:
-  /// **'No active monthly GitHub sponsorship was found for this account.'**
-  String get supportDialogNoSponsorship;
 
   /// No description provided for @unsavedPlaylistSongs.
   ///
