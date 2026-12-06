@@ -380,320 +380,6 @@
     "description": "Title above the artwork on the full player."
   },
   "playerClose": "Close",
-  "shortcutPlayPause": "Play / pause",
-  "shortcutPlayPauseHint": "Start or pause whatever is loaded.",
-  "shortcutNext": "Next track",
-  "shortcutNextHint": "Skip to the next track in the queue.",
-  "shortcutPrevious": "Previous track",
-  "shortcutPreviousHint": "Go back to the previous track.",
-  "shortcutSearch": "Search",
-  "shortcutSearchHint": "Open quick search.",
-  "shortcutLibrary": "Library",
-  "shortcutLibraryHint": "Go to the Library tab.",
-  "shortcutQueue": "Queue",
-  "shortcutQueueHint": "Show or hide what is up next.",
-  "shortcutNowPlaying": "Now Playing",
-  "shortcutNowPlayingHint": "Open the full-screen player.",
-  "shortcutHelp": "Shortcut help",
-  "shortcutHelpHint": "Show every shortcut and what it is bound to.",
-  "shortcutGroupPlayback": "Playback",
-  "shortcutGroupNavigation": "Navigation",
-  "shortcutGroupLibrary": "Library",
-  "shortcutGroupHelp": "Help",
-  "shortcutProblemModifierOnly": "Add a key to the modifier, such as Ctrl and K.",
-  "shortcutProblemNeedsModifier": "Add Ctrl, Alt or Super, so the key still works when you type.",
-  "shortcutProblemReserved": "Linthra uses this key to move around and close things.",
-  "shortcutProblemMedia": "Media keys already reach Linthra through your desktop.",
-  "shortcutProblemControl": "A focused row already uses this to reorder or to open its menu.",
-  "shortcutProblemDesktop": "Your desktop uses this to close the window.",
-  "shortcutAlreadyUsed": "Already used by {other}.",
-  "@shortcutAlreadyUsed": {
-    "placeholders": {
-      "other": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutResetNotSavedAll": "Reset for now, but it could not be written. Your old shortcuts will come back when you restart.",
-  "shortcutResetNotSaved": "Reset {name} for now, but it could not be written. Your old shortcut will come back when you restart.",
-  "@shortcutResetNotSaved": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutResetFailed": "Could not reset {name}. {reason}",
-  "@shortcutResetFailed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutsTitle": "Keyboard shortcuts",
-  "shortcutsMediaKeys": "Media keys are handled by your desktop, so they are not listed here.",
-  "shortcutsResetAll": "Reset all to defaults",
-  "shortcutsShowAll": "Show all shortcuts",
-  "shortcutChange": "Change the {name} shortcut",
-  "@shortcutChange": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutResetOne": "Reset {name} to its default",
-  "@shortcutResetOne": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutSaveFailed": "Could not save this. It will work until you restart.",
-  "shortcutPressKeys": "Press the keys you want to use",
-  "shortcutRecorded": "Recorded {keys}",
-  "@shortcutRecorded": {
-    "placeholders": {
-      "keys": {
-        "type": "String"
-      }
-    }
-  },
-  "meteredTitleDesktop": "Metered connections",
-  "meteredTitleMobile": "Wi-Fi & mobile data",
-  "meteredIntroDesktop": "Choose how Linthra uses connections your system marks as metered, such as a phone hotspot. Offline and unknown connections remain protected.",
-  "meteredIntroMobile": "Choose how Linthra uses metered networks such as LTE, 5G, or a metered Wi-Fi hotspot. Offline and unknown connections remain protected.",
-  "meteredSettingDesktop": "Downloads on metered connections",
-  "meteredSettingMobile": "Mobile data usage",
-  "meteredWifiOnlyDesktop": "Unmetered only",
-  "meteredWifiOnlyMobile": "Wi-Fi only",
-  "meteredSaveData": "Save data",
-  "meteredUnlimitedDesktop": "Unlimited",
-  "meteredUnlimitedMobile": "Unlimited plan",
-  "meteredWifiOnlyHintDesktop": "Downloads and smart pre-cache wait for an unmetered connection.",
-  "meteredWifiOnlyHintMobile": "Downloads and smart pre-cache wait for an unmetered network.",
-  "meteredSaveDataHintDesktop": "Manual downloads may use a metered connection. Smart pre-cache is paused.",
-  "meteredSaveDataHintMobile": "Manual downloads may use mobile data. Smart pre-cache is paused.",
-  "meteredUnlimitedHintDesktop": "Downloads and smart pre-cache may use a metered connection.",
-  "meteredUnlimitedHintMobile": "Downloads and smart pre-cache may use mobile data.",
-  "colorViolet": "Violet",
-  "colorOrange": "Orange",
-  "colorCyan": "Cyan",
-  "colorBlue": "Blue",
-  "colorTeal": "Teal",
-  "colorGreen": "Green",
-  "colorGold": "Gold",
-  "colorPink": "Pink",
-  "colorRed": "Red",
-  "colorWhite": "White",
-  "themeModeSystem": "System",
-  "themeModeLight": "Light",
-  "themeModeDark": "Dark",
-  "densityCompact": "Compact",
-  "densityComfortable": "Comfortable",
-  "densityCompactHint": "Tighter rows and grids, so more of your library fits on screen.",
-  "densityComfortableHint": "Roomier rows and grids, easier to read and to aim at.",
-  "iconClassic": "Classic",
-  "iconClassicHint": "Linthra's signature violet-to-orange equalizer.",
-  "iconNeon": "Neon",
-  "iconNeonHint": "High-energy violet into electric cyan.",
-  "iconGold": "Gold",
-  "iconGoldHint": "A black-and-gold treatment of the mark.",
-  "iconBlackWhite": "Black & White",
-  "iconBlackWhiteHint": "Strictly black and white — pure, high-contrast, minimal.",
-  "customThemeIntro": "Choose separate colors for Linthra’s identity and playback accent. This changes appearance only — never music features.",
-  "customThemeUse": "Use custom palette",
-  "customThemeUseHint": "Override the colors selected by the app icon theme.",
-  "customThemeIdentity": "Identity color",
-  "customThemeAccent": "Playback accent",
-  "customThemeReset": "Reset colors",
-  "customThemeBadgeIncluded": "Included",
-  "customThemeBadgeSponsor": "GitHub Sponsor",
-  "customThemeBadgeMonthly": "Monthly sponsor",
-  "customThemeTitle": "Custom color palette",
-  "customThemeLocked": "Custom colors unlock for active monthly GitHub Sponsors. Every built-in icon theme and every core music feature remain free.",
-  "customThemeSponsor": "Sponsor monthly on GitHub",
-  "customThemeChecking": "Checking GitHub…",
-  "customThemeUnlocked": "GitHub Sponsor verified. Custom colors unlocked.",
-  "customThemeVerified": "GitHub Sponsor verified",
-  "customThemeActive": "Monthly sponsorship is active.",
-  "customThemeConnectedAs": "Connected as @{login}.",
-  "@customThemeConnectedAs": {
-    "placeholders": {
-      "login": {
-        "type": "String"
-      }
-    }
-  },
-  "customThemeDisconnect": "Disconnect",
-  "settingsSectionMusic": "Music",
-  "settingsSectionAudiobooks": "Audiobooks",
-  "settingsDiagnosticsSupportTitle": "Diagnostics & support",
-  "settingsMusicPlaybackTitle": "Music & playback",
-  "settingsDownloadsStorageTitle": "Downloads & storage",
-  "settingsManageDownloads": "Manage downloads",
-  "settingsManageDownloadsHint": "See and remove the tracks you kept for offline play.",
-  "settingsWelcomeTour": "Welcome tour",
-  "settingsWelcomeTourHint": "Replay the Linthra introduction",
-  "settingsShareFailed": "Couldn't open the share sheet.",
-  "settingsLinkFailed": "Couldn't open the link.",
-  "settingsVersion": "Version",
-  "settingsReleaseChannel": "Release channel",
-  "settingsJoinCommunity": "Join the community",
-  "settingsShareLinthra": "Share Linthra",
-  "settingsGitHub": "GitHub",
-  "settingsLatestRelease": "Latest release",
-  "settingsSourceCode": "Source code",
-  "settingsReleases": "Releases",
-  "settingsLicense": "License (AGPL-3.0-or-later)",
-  "settingsSupportDescription": "Open-source music player for local and self-hosted libraries.",
-  "settingsSupportSectionTitle": "Support",
-  "settingsReportBug": "Report a bug",
-  "settingsReportBugHint": "Email us a prefilled report",
-  "settingsCopyAppInfo": "Copy app info",
-  "settingsCopyAppInfoHint": "Version & device details for a bug report",
-  "settingsEmailSupport": "Email support",
-  "settingsPrivacyPolicy": "Privacy policy",
-  "settingsAppInfoCopied": "App info copied to the clipboard.",
-  "settingsWhatsNew": "What's new",
-  "settingsVersionNumber": "Version {version}",
-  "@settingsVersionNumber": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsAudioOutput": "Audio output",
-  "settingsAudioRefresh": "Refresh outputs",
-  "settingsAudioIntro": "Choose which speakers, headset or DAC Linthra plays through. \"System default\" follows whatever your desktop is using.",
-  "settingsAudioGone": "The audio output went away and Linthra could not fall back to the system default, so playback may be silent. Try again once your device is back.",
-  "settingsTryAgain": "Try again",
-  "settingsAudioSavedMissing": "Your saved output is not available right now, so playback is using the system default. It will be used again as soon as it is back.",
-  "settingsAudioFailed": "That output could not be used, so playback stayed on {name}. Refresh the list and try again.",
-  "@settingsAudioFailed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsAudioHandle": "This output is named by a handle that can change when you plug something in, so it is used for this session only.",
-  "settingsAudioNone": "No outputs were reported by the audio backend. Playback uses the system default.",
-  "settingsAudioLooking": "Looking for audio outputs…",
-  "settingsAudioDevice": "Output device",
-  "settingsPlayback": "Playback",
-  "settingsNormalizeIntro": "Normalize volume evens out loudness between tracks using ReplayGain tags when a track has them. It only turns loud tracks down (never up) and never changes the files themselves.",
-  "settingsNormalize": "Normalize volume",
-  "settingsNormalizeHint": "Play tracks at a more even loudness using their ReplayGain tags. Off by default.",
-  "settingsAutoSkip": "Automatically skip tracks that can't play",
-  "settingsAutoSkipHint": "After Linthra finishes its recovery attempts, continue with the next playable track instead of stopping. It shows why and counts down first, so you can stay on the track.",
-  "settingsShowQuality": "Show audio quality",
-  "settingsShowQualityHint": "Show the format, sample rate and bitrate of what is playing on Now Playing, as the audio engine reports them. Anything it does not report stays hidden.",
-  "settingsPrecache": "Smart pre-cache",
-  "settingsPrecacheIntro": "Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.",
-  "settingsPrecacheOff": "This is Linthra's automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.",
-  "settingsPrecacheKeep": "To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.",
-  "settingsPrecacheToggle": "Pre-cache upcoming tracks",
-  "settingsPrecacheToggleHint": "Follows your mobile-data setting and cache limit",
-  "settingsPrecacheCount": "Songs to pre-cache",
-  "settingsPrecacheUpcoming": "{count, plural, =1{1 upcoming track} other{{count} upcoming tracks}}",
-  "@settingsPrecacheUpcoming": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "settingsChange": "Change",
-  "settingsCustom": "Custom",
-  "settingsSongsField": "Songs",
-  "settingsPrecacheRange": "Between {min} and {max}",
-  "@settingsPrecacheRange": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
-  "settingsSave": "Save",
-  "settingsCacheTitle": "Offline downloads & cache",
-  "settingsCacheIntro": "Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)",
-  "settingsCacheChangeLimit": "Change limit",
-  "settingsCacheFreeUp": "Free up storage",
-  "settingsCacheMax": "Maximum cache size",
-  "settingsCacheSize": "Size",
-  "settingsCacheClear": "Clear cache",
-  "settingsCacheClearHint": "Free cached tracks and downloads, except songs set to \"Keep offline\".",
-  "settingsCacheClearAll": "Clear offline downloads",
-  "settingsCacheClearAllHint": "Remove every downloaded and cached track.",
-  "settingsDesktopWindow": "Desktop window",
-  "settingsDesktopWindowIntro": "Choose what closing the window does. Keeping playback running hides the window and leaves your desktop media controls working, but only while something is playing: with nothing to play, closing the window still quits.",
-  "settingsDesktopWindowBlocked": "Your desktop isn't letting Linthra run with its window closed, so closing the window quits instead. Allow Linthra to run in the background in your system settings, then check again.",
-  "settingsCheckAgain": "Check again",
-  "settingsQuitNow": "Quit Linthra now",
-  "settingsQuitNowHint": "Stops playback and closes the app, background playback included.",
-  "settingsDesktopNotifications": "Desktop notifications",
-  "settingsDesktopNotificationsIntro": "Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.",
-  "settingsNotifyOnChange": "Notify me when the track changes",
-  "settingsNotifyOnChangeHint": "Off by default. Your desktop already shows what is playing through Linthra’s media controls.",
-  "settingsDensity": "Density",
-  "settingsLocalNetwork": "Local network access",
-  "settingsLocalNetworkOff": "One of your servers is on your local network, and Android has local network access turned off for Linthra. Turn it on under Permissions > Nearby devices to reach that server again. Music on this device keeps playing either way.",
-  "settingsLocalNetworkAsk": "One of your servers is on your local network. Android needs your OK before Linthra can reach it. Linthra only uses this to talk to the servers you set up. Music on this device keeps playing either way.",
-  "settingsOpenAndroidSettings": "Open Android settings",
-  "settingsAllow": "Allow",
-  "settingsKeyboardShortcuts": "Keyboard shortcuts",
-  "settingsClose": "Close",
-  "settingsMediaKeysNote": "Media keys are handled by your desktop, so they are not listed here.",
-  "settingsShortcutsChangeNote": "Shortcuts can be changed in Settings → Music & playback.",
-  "appearanceTitle": "App icon & branding",
-  "appearanceIconUpdated": "Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.",
-  "appearanceIdea": "Have an idea for another color theme? I'm open to suggestions.",
-  "appearanceMakeYours": "Make Linthra yours",
-  "appearanceIntroCustom": "Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only — never how Linthra plays, syncs, or stores your music.",
-  "appearanceIntro": "Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone.",
-  "appearanceCardTitle": "Appearance",
-  "appearanceFollowsSystem": "Linthra follows your device’s light/dark setting.",
-  "appearanceAlwaysTheme": "Linthra always uses the {mode} theme, whatever your device is set to.",
-  "@appearanceAlwaysTheme": {
-    "placeholders": {
-      "mode": {
-        "type": "String"
-      }
-    }
-  },
-  "supportTitle": "Support Linthra",
-  "supportFree": "Linthra is free and open source",
-  "supportOptional": "Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking — support simply helps the project keep going.",
-  "supportNoAds": "No ads. No tracking. No locked core features.",
-  "supportSponsorUnlocks": "An active monthly GitHub sponsorship unlocks the custom color palette. Classic, Neon, Gold, and Black & White icon themes stay free, alongside playback, offline listening, server connections, and Android Auto. Every music feature works without a GitHub account.",
-  "supportWhere": "Where your support goes",
-  "supportWhereDev": "Development and new features",
-  "supportWhereDevices": "Testing devices",
-  "supportWhereStores": "App store and distribution costs",
-  "supportWhereMaintenance": "Long-term maintenance",
-  "supportComingSoon": "Coming soon",
-  "supportAllFree": "All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette — never change how the app plays, syncs, caches, or connects to your music.",
-  "supportSponsorAccount": "GitHub Sponsor account",
-  "supportSponsorConnectHint": "Already a GitHub Sponsor? Connect your account to verify your sponsorship.",
-  "supportSponsorVerified": "Monthly sponsorship verified.",
-  "supportConnectGitHub": "Connect GitHub",
-  "supportDisconnectGitHub": "Disconnect GitHub",
-  "supportAuthStartFailed": "Could not start GitHub authorization.",
-  "supportDialogBody": "Open GitHub, enter this code, and approve Linthra. The app will then verify your active monthly sponsorship.",
-  "supportDialogWaiting": "Waiting for GitHub authorization…",
-  "supportDialogOpen": "Open GitHub and verify",
-  "supportDialogOpenFailed": "Could not open GitHub. Open github.com/login/device manually.",
-  "supportDialogNoSponsorship": "No active monthly GitHub sponsorship was found for this account.",
   "playerNothingPlayingTitle": "Nothing playing",
   "playerNothingPlayingMessage": "Pick a track to start listening.",
   "playerPlay": "Play",
@@ -1089,6 +775,320 @@
   "queueRemove": "Remove from queue",
   "queueEmptyUpNext": "Nothing up next. Use “Play next” or “Add to queue” from any song.",
   "queueEmptyMessage": "Pick a track to start a queue.",
+  "shortcutPlayPause": "Play / pause",
+  "shortcutPlayPauseHint": "Start or pause whatever is loaded.",
+  "shortcutNext": "Next track",
+  "shortcutNextHint": "Skip to the next track in the queue.",
+  "shortcutPrevious": "Previous track",
+  "shortcutPreviousHint": "Go back to the previous track.",
+  "shortcutSearch": "Search",
+  "shortcutSearchHint": "Open quick search.",
+  "shortcutLibrary": "Library",
+  "shortcutLibraryHint": "Go to the Library tab.",
+  "shortcutQueue": "Queue",
+  "shortcutQueueHint": "Show or hide what is up next.",
+  "shortcutNowPlaying": "Now Playing",
+  "shortcutNowPlayingHint": "Open the full-screen player.",
+  "shortcutHelp": "Shortcut help",
+  "shortcutHelpHint": "Show every shortcut and what it is bound to.",
+  "shortcutGroupPlayback": "Playback",
+  "shortcutGroupNavigation": "Navigation",
+  "shortcutGroupLibrary": "Library",
+  "shortcutGroupHelp": "Help",
+  "shortcutProblemModifierOnly": "Add a key to the modifier, such as Ctrl and K.",
+  "shortcutProblemNeedsModifier": "Add Ctrl, Alt or Super, so the key still works when you type.",
+  "shortcutProblemReserved": "Linthra uses this key to move around and close things.",
+  "shortcutProblemMedia": "Media keys already reach Linthra through your desktop.",
+  "shortcutProblemControl": "A focused row already uses this to reorder or to open its menu.",
+  "shortcutProblemDesktop": "Your desktop uses this to close the window.",
+  "shortcutAlreadyUsed": "Already used by {other}.",
+  "@shortcutAlreadyUsed": {
+    "placeholders": {
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutResetNotSavedAll": "Reset for now, but it could not be written. Your old shortcuts will come back when you restart.",
+  "shortcutResetNotSaved": "Reset {name} for now, but it could not be written. Your old shortcut will come back when you restart.",
+  "@shortcutResetNotSaved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutResetFailed": "Could not reset {name}. {reason}",
+  "@shortcutResetFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutsTitle": "Keyboard shortcuts",
+  "shortcutsMediaKeys": "Media keys are handled by your desktop, so they are not listed here.",
+  "shortcutsResetAll": "Reset all to defaults",
+  "shortcutsShowAll": "Show all shortcuts",
+  "shortcutChange": "Change the {name} shortcut",
+  "@shortcutChange": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutResetOne": "Reset {name} to its default",
+  "@shortcutResetOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shortcutSaveFailed": "Could not save this. It will work until you restart.",
+  "shortcutPressKeys": "Press the keys you want to use",
+  "shortcutRecorded": "Recorded {keys}",
+  "@shortcutRecorded": {
+    "placeholders": {
+      "keys": {
+        "type": "String"
+      }
+    }
+  },
+  "meteredTitleDesktop": "Metered connections",
+  "meteredTitleMobile": "Wi-Fi & mobile data",
+  "meteredIntroDesktop": "Choose how Linthra uses connections your system marks as metered, such as a phone hotspot. Offline and unknown connections remain protected.",
+  "meteredIntroMobile": "Choose how Linthra uses metered networks such as LTE, 5G, or a metered Wi-Fi hotspot. Offline and unknown connections remain protected.",
+  "meteredSettingDesktop": "Downloads on metered connections",
+  "meteredSettingMobile": "Mobile data usage",
+  "meteredWifiOnlyDesktop": "Unmetered only",
+  "meteredWifiOnlyMobile": "Wi-Fi only",
+  "meteredSaveData": "Save data",
+  "meteredUnlimitedDesktop": "Unlimited",
+  "meteredUnlimitedMobile": "Unlimited plan",
+  "meteredWifiOnlyHintDesktop": "Downloads and smart pre-cache wait for an unmetered connection.",
+  "meteredWifiOnlyHintMobile": "Downloads and smart pre-cache wait for an unmetered network.",
+  "meteredSaveDataHintDesktop": "Manual downloads may use a metered connection. Smart pre-cache is paused.",
+  "meteredSaveDataHintMobile": "Manual downloads may use mobile data. Smart pre-cache is paused.",
+  "meteredUnlimitedHintDesktop": "Downloads and smart pre-cache may use a metered connection.",
+  "meteredUnlimitedHintMobile": "Downloads and smart pre-cache may use mobile data.",
+  "colorViolet": "Violet",
+  "colorOrange": "Orange",
+  "colorCyan": "Cyan",
+  "colorBlue": "Blue",
+  "colorTeal": "Teal",
+  "colorGreen": "Green",
+  "colorGold": "Gold",
+  "colorPink": "Pink",
+  "colorRed": "Red",
+  "colorWhite": "White",
+  "themeModeSystem": "System",
+  "themeModeLight": "Light",
+  "themeModeDark": "Dark",
+  "densityCompact": "Compact",
+  "densityComfortable": "Comfortable",
+  "densityCompactHint": "Tighter rows and grids, so more of your library fits on screen.",
+  "densityComfortableHint": "Roomier rows and grids, easier to read and to aim at.",
+  "iconClassic": "Classic",
+  "iconClassicHint": "Linthra's signature violet-to-orange equalizer.",
+  "iconNeon": "Neon",
+  "iconNeonHint": "High-energy violet into electric cyan.",
+  "iconGold": "Gold",
+  "iconGoldHint": "A black-and-gold treatment of the mark.",
+  "iconBlackWhite": "Black & White",
+  "iconBlackWhiteHint": "Strictly black and white — pure, high-contrast, minimal.",
+  "customThemeIntro": "Choose separate colors for Linthra’s identity and playback accent. This changes appearance only — never music features.",
+  "customThemeUse": "Use custom palette",
+  "customThemeUseHint": "Override the colors selected by the app icon theme.",
+  "customThemeIdentity": "Identity color",
+  "customThemeAccent": "Playback accent",
+  "customThemeReset": "Reset colors",
+  "customThemeBadgeIncluded": "Included",
+  "customThemeBadgeSponsor": "GitHub Sponsor",
+  "customThemeBadgeMonthly": "Monthly sponsor",
+  "customThemeTitle": "Custom color palette",
+  "customThemeLocked": "Custom colors unlock for active monthly GitHub Sponsors. Every built-in icon theme and every core music feature remain free.",
+  "customThemeSponsor": "Sponsor monthly on GitHub",
+  "customThemeChecking": "Checking GitHub…",
+  "customThemeUnlocked": "GitHub Sponsor verified. Custom colors unlocked.",
+  "customThemeVerified": "GitHub Sponsor verified",
+  "customThemeActive": "Monthly sponsorship is active.",
+  "customThemeConnectedAs": "Connected as @{login}.",
+  "@customThemeConnectedAs": {
+    "placeholders": {
+      "login": {
+        "type": "String"
+      }
+    }
+  },
+  "customThemeDisconnect": "Disconnect",
+  "settingsSectionMusic": "Music",
+  "settingsSectionAudiobooks": "Audiobooks",
+  "settingsDiagnosticsSupportTitle": "Diagnostics & support",
+  "settingsMusicPlaybackTitle": "Music & playback",
+  "settingsDownloadsStorageTitle": "Downloads & storage",
+  "settingsManageDownloads": "Manage downloads",
+  "settingsManageDownloadsHint": "See and remove the tracks you kept for offline play.",
+  "settingsWelcomeTour": "Welcome tour",
+  "settingsWelcomeTourHint": "Replay the Linthra introduction",
+  "settingsShareFailed": "Couldn't open the share sheet.",
+  "settingsLinkFailed": "Couldn't open the link.",
+  "settingsVersion": "Version",
+  "settingsReleaseChannel": "Release channel",
+  "settingsJoinCommunity": "Join the community",
+  "settingsShareLinthra": "Share Linthra",
+  "settingsGitHub": "GitHub",
+  "settingsLatestRelease": "Latest release",
+  "settingsSourceCode": "Source code",
+  "settingsReleases": "Releases",
+  "settingsLicense": "License (AGPL-3.0-or-later)",
+  "settingsSupportDescription": "Open-source music player for local and self-hosted libraries.",
+  "settingsSupportSectionTitle": "Support",
+  "settingsReportBug": "Report a bug",
+  "settingsReportBugHint": "Email us a prefilled report",
+  "settingsCopyAppInfo": "Copy app info",
+  "settingsCopyAppInfoHint": "Version & device details for a bug report",
+  "settingsEmailSupport": "Email support",
+  "settingsPrivacyPolicy": "Privacy policy",
+  "settingsAppInfoCopied": "App info copied to the clipboard.",
+  "settingsWhatsNew": "What's new",
+  "settingsVersionNumber": "Version {version}",
+  "@settingsVersionNumber": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAudioOutput": "Audio output",
+  "settingsAudioRefresh": "Refresh outputs",
+  "settingsAudioIntro": "Choose which speakers, headset or DAC Linthra plays through. \"System default\" follows whatever your desktop is using.",
+  "settingsAudioGone": "The audio output went away and Linthra could not fall back to the system default, so playback may be silent. Try again once your device is back.",
+  "settingsTryAgain": "Try again",
+  "settingsAudioSavedMissing": "Your saved output is not available right now, so playback is using the system default. It will be used again as soon as it is back.",
+  "settingsAudioFailed": "That output could not be used, so playback stayed on {name}. Refresh the list and try again.",
+  "@settingsAudioFailed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAudioHandle": "This output is named by a handle that can change when you plug something in, so it is used for this session only.",
+  "settingsAudioNone": "No outputs were reported by the audio backend. Playback uses the system default.",
+  "settingsAudioLooking": "Looking for audio outputs…",
+  "settingsAudioDevice": "Output device",
+  "settingsPlayback": "Playback",
+  "settingsNormalizeIntro": "Normalize volume evens out loudness between tracks using ReplayGain tags when a track has them. It only turns loud tracks down (never up) and never changes the files themselves.",
+  "settingsNormalize": "Normalize volume",
+  "settingsNormalizeHint": "Play tracks at a more even loudness using their ReplayGain tags. Off by default.",
+  "settingsAutoSkip": "Automatically skip tracks that can't play",
+  "settingsAutoSkipHint": "After Linthra finishes its recovery attempts, continue with the next playable track instead of stopping. It shows why and counts down first, so you can stay on the track.",
+  "settingsShowQuality": "Show audio quality",
+  "settingsShowQualityHint": "Show the format, sample rate and bitrate of what is playing on Now Playing, as the audio engine reports them. Anything it does not report stays hidden.",
+  "settingsPrecache": "Smart pre-cache",
+  "settingsPrecacheIntro": "Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.",
+  "settingsPrecacheOff": "This is Linthra's automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.",
+  "settingsPrecacheKeep": "To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.",
+  "settingsPrecacheToggle": "Pre-cache upcoming tracks",
+  "settingsPrecacheToggleHint": "Follows your mobile-data setting and cache limit",
+  "settingsPrecacheCount": "Songs to pre-cache",
+  "settingsPrecacheUpcoming": "{count, plural, =1{1 upcoming track} other{{count} upcoming tracks}}",
+  "@settingsPrecacheUpcoming": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsChange": "Change",
+  "settingsCustom": "Custom",
+  "settingsSongsField": "Songs",
+  "settingsPrecacheRange": "Between {min} and {max}",
+  "@settingsPrecacheRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSave": "Save",
+  "settingsCacheTitle": "Offline downloads & cache",
+  "settingsCacheIntro": "Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)",
+  "settingsCacheChangeLimit": "Change limit",
+  "settingsCacheFreeUp": "Free up storage",
+  "settingsCacheMax": "Maximum cache size",
+  "settingsCacheSize": "Size",
+  "settingsCacheClear": "Clear cache",
+  "settingsCacheClearHint": "Free cached tracks and downloads, except songs set to \"Keep offline\".",
+  "settingsCacheClearAll": "Clear offline downloads",
+  "settingsCacheClearAllHint": "Remove every downloaded and cached track.",
+  "settingsDesktopWindow": "Desktop window",
+  "settingsDesktopWindowIntro": "Choose what closing the window does. Keeping playback running hides the window and leaves your desktop media controls working, but only while something is playing: with nothing to play, closing the window still quits.",
+  "settingsDesktopWindowBlocked": "Your desktop isn't letting Linthra run with its window closed, so closing the window quits instead. Allow Linthra to run in the background in your system settings, then check again.",
+  "settingsCheckAgain": "Check again",
+  "settingsQuitNow": "Quit Linthra now",
+  "settingsQuitNowHint": "Stops playback and closes the app, background playback included.",
+  "settingsDesktopNotifications": "Desktop notifications",
+  "settingsDesktopNotificationsIntro": "Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.",
+  "settingsNotifyOnChange": "Notify me when the track changes",
+  "settingsNotifyOnChangeHint": "Off by default. Your desktop already shows what is playing through Linthra’s media controls.",
+  "settingsDensity": "Density",
+  "settingsLocalNetwork": "Local network access",
+  "settingsLocalNetworkOff": "One of your servers is on your local network, and Android has local network access turned off for Linthra. Turn it on under Permissions > Nearby devices to reach that server again. Music on this device keeps playing either way.",
+  "settingsLocalNetworkAsk": "One of your servers is on your local network. Android needs your OK before Linthra can reach it. Linthra only uses this to talk to the servers you set up. Music on this device keeps playing either way.",
+  "settingsOpenAndroidSettings": "Open Android settings",
+  "settingsAllow": "Allow",
+  "settingsKeyboardShortcuts": "Keyboard shortcuts",
+  "settingsClose": "Close",
+  "settingsMediaKeysNote": "Media keys are handled by your desktop, so they are not listed here.",
+  "settingsShortcutsChangeNote": "Shortcuts can be changed in Settings → Music & playback.",
+  "appearanceTitle": "App icon & branding",
+  "appearanceIconUpdated": "Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.",
+  "appearanceIdea": "Have an idea for another color theme? I'm open to suggestions.",
+  "appearanceMakeYours": "Make Linthra yours",
+  "appearanceIntroCustom": "Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only — never how Linthra plays, syncs, or stores your music.",
+  "appearanceIntro": "Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone.",
+  "appearanceCardTitle": "Appearance",
+  "appearanceFollowsSystem": "Linthra follows your device’s light/dark setting.",
+  "appearanceAlwaysTheme": "Linthra always uses the {mode} theme, whatever your device is set to.",
+  "@appearanceAlwaysTheme": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "supportTitle": "Support Linthra",
+  "supportFree": "Linthra is free and open source",
+  "supportOptional": "Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking — support simply helps the project keep going.",
+  "supportNoAds": "No ads. No tracking. No locked core features.",
+  "supportSponsorUnlocks": "An active monthly GitHub sponsorship unlocks the custom color palette. Classic, Neon, Gold, and Black & White icon themes stay free, alongside playback, offline listening, server connections, and Android Auto. Every music feature works without a GitHub account.",
+  "supportWhere": "Where your support goes",
+  "supportWhereDev": "Development and new features",
+  "supportWhereDevices": "Testing devices",
+  "supportWhereStores": "App store and distribution costs",
+  "supportWhereMaintenance": "Long-term maintenance",
+  "supportComingSoon": "Coming soon",
+  "supportAllFree": "All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette — never change how the app plays, syncs, caches, or connects to your music.",
+  "supportSponsorAccount": "GitHub Sponsor account",
+  "supportSponsorConnectHint": "Already a GitHub Sponsor? Connect your account to verify your sponsorship.",
+  "supportSponsorVerified": "Monthly sponsorship verified.",
+  "supportConnectGitHub": "Connect GitHub",
+  "supportDisconnectGitHub": "Disconnect GitHub",
+  "supportAuthStartFailed": "Could not start GitHub authorization.",
+  "supportDialogBody": "Open GitHub, enter this code, and approve Linthra. The app will then verify your active monthly sponsorship.",
+  "supportDialogWaiting": "Waiting for GitHub authorization…",
+  "supportDialogOpen": "Open GitHub and verify",
+  "supportDialogOpenFailed": "Could not open GitHub. Open github.com/login/device manually.",
+  "supportDialogNoSponsorship": "No active monthly GitHub sponsorship was found for this account.",
   "unsavedPlaylistSongs": "Couldn't save the songs for “{playlist}”. Check that your device has free storage, then try again.",
   "@unsavedPlaylistSongs": {
     "placeholders": {
