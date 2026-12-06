@@ -2489,6 +2489,246 @@ abstract class AppLocalizations {
   /// **'Your Jellyfin server reported an error. Try again in a moment.'**
   String get ctrlJellyfinSyncRetry;
 
+  /// No description provided for @ctrlSubsonicRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore your saved Navidrome/Subsonic sign-in from this device. {remedy}'**
+  String ctrlSubsonicRestoreFailed(String remedy);
+
+  /// No description provided for @ctrlSubsonicSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your Navidrome/Subsonic sign-in on this device. {remedy}'**
+  String ctrlSubsonicSaveFailed(String remedy);
+
+  /// No description provided for @ctrlSubsonicRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove your Navidrome/Subsonic sign-in from this device. {remedy}'**
+  String ctrlSubsonicRemoveFailed(String remedy);
+
+  /// No description provided for @ctrlSubsonicTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {product}.'**
+  String ctrlSubsonicTested(String product);
+
+  /// No description provided for @ctrlSubsonicTestedVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {product} {version}.'**
+  String ctrlSubsonicTestedVersion(String product, String version);
+
+  /// No description provided for @ctrlSubsonicSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. Your Subsonic settings were cleared.'**
+  String get ctrlSubsonicSignedOut;
+
+  /// No description provided for @ctrlSubsonicSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {who}.'**
+  String ctrlSubsonicSignedIn(String who);
+
+  /// No description provided for @ctrlSubsonicSignedInOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {who} on {server}.'**
+  String ctrlSubsonicSignedInOn(String who, String server);
+
+  /// No description provided for @ctrlSubsonicNotReachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the server. Check the address and that you\'re online. If your server is behind a reverse proxy or Cloudflare, make sure it is running.'**
+  String get ctrlSubsonicNotReachable;
+
+  /// No description provided for @ctrlSubsonicCleartext.
+  ///
+  /// In en, this message translates to:
+  /// **'The insecure http:// connection to your server was blocked. Use an https:// address, or allow cleartext (http) access for a server on your local network.'**
+  String get ctrlSubsonicCleartext;
+
+  /// No description provided for @ctrlSubsonicLegacyHttps.
+  ///
+  /// In en, this message translates to:
+  /// **'Legacy sign-in sends your password with every request, so it only works with an https:// address.'**
+  String get ctrlSubsonicLegacyHttps;
+
+  /// No description provided for @ctrlSubsonicRedirect.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server redirected the request. With legacy sign-in, Linthra only sends your password to the exact address you entered, so sign in with the address your server redirects to.'**
+  String get ctrlSubsonicRedirect;
+
+  /// No description provided for @ctrlSubsonicInsecure.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t verify your server\'s security certificate. If it uses a self-signed certificate, put it behind a reverse proxy with a trusted certificate, or use http:// on a trusted local network.'**
+  String get ctrlSubsonicInsecure;
+
+  /// No description provided for @ctrlSubsonicUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your username or password was not accepted by the server.'**
+  String get ctrlSubsonicUnauthorized;
+
+  /// No description provided for @ctrlSubsonicUsernameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your username.'**
+  String get ctrlSubsonicUsernameMissing;
+
+  /// No description provided for @ctrlSubsonicPasswordMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get ctrlSubsonicPasswordMissing;
+
+  /// No description provided for @ctrlSubsonicNotSubsonic.
+  ///
+  /// In en, this message translates to:
+  /// **'That address responded, but it doesn\'t look like a Subsonic-compatible server (such as Navidrome). Double-check the URL — point it at the server root, not a sub-page.'**
+  String get ctrlSubsonicNotSubsonic;
+
+  /// No description provided for @ctrlSubsonicServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your music server reported an error. Try again in a moment.'**
+  String get ctrlSubsonicServerError;
+
+  /// No description provided for @ctrlSubsonicServerErrorStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your music server reported an error (HTTP {status}). Try again in a moment.'**
+  String ctrlSubsonicServerErrorStatus(int status);
+
+  /// No description provided for @ctrlSubsonicStreamUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This track isn\'t available from your server right now. It may have been moved or removed.'**
+  String get ctrlSubsonicStreamUnavailable;
+
+  /// No description provided for @ctrlSubsonicUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your music server returned a response Linthra could not use. It may be running an unsupported version.'**
+  String get ctrlSubsonicUnsupported;
+
+  /// No description provided for @ctrlSubsonicUnsupportedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your music server returned a response Linthra could not use (HTTP {status}). It may be running an unsupported version.'**
+  String ctrlSubsonicUnsupportedStatus(int status);
+
+  /// No description provided for @ctrlSubsonicPlaylistTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'This playlist has too many songs to send to your server in one request: the server, or a proxy in front of it, turned it down as too large (HTTP 413). Raise the proxy\'s request size limit.'**
+  String get ctrlSubsonicPlaylistTooLarge;
+
+  /// No description provided for @ctrlSubsonicPlaylistTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'This playlist has too many songs to send to your server in one request: the server, or a proxy in front of it, turned it down as too long (HTTP {status}). Raise the proxy\'s URL length limit, or use a server version that supports OpenSubsonic form posts.'**
+  String ctrlSubsonicPlaylistTooLong(int status);
+
+  /// No description provided for @ctrlSubsonicSyncConnectFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to your Subsonic/Navidrome server in Settings before syncing.'**
+  String get ctrlSubsonicSyncConnectFirst;
+
+  /// No description provided for @ctrlSubsonicSyncSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong saving your library. Please try again.'**
+  String get ctrlSubsonicSyncSaveFailed;
+
+  /// No description provided for @ctrlSubsonicSavedKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{message} {saved, plural, =1{1 track was} other{{saved} tracks were}} saved.'**
+  String ctrlSubsonicSavedKept(String message, int saved);
+
+  /// No description provided for @ctrlSubsonicSavedRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'{message} {saved, plural, =1{1 track was} other{{saved} tracks were}} saved; Linthra will try again when you come back to the app.'**
+  String ctrlSubsonicSavedRetry(String message, int saved);
+
+  /// No description provided for @ctrlSubsonicSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing your library…'**
+  String get ctrlSubsonicSyncing;
+
+  /// No description provided for @ctrlSubsonicSyncEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your library looks empty — nothing to sync yet.'**
+  String get ctrlSubsonicSyncEmpty;
+
+  /// No description provided for @ctrlSubsonicSyncedLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced your library.'**
+  String get ctrlSubsonicSyncedLibrary;
+
+  /// No description provided for @ctrlSubsonicSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {parts}.'**
+  String ctrlSubsonicSynced(String parts);
+
+  /// No description provided for @ctrlSubsonicUnreadAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 album couldn\'t be read, so nothing was removed this time. Sync again to retry it.} other{{count} albums couldn\'t be read, so nothing was removed this time. Sync again to retry them.}}'**
+  String ctrlSubsonicUnreadAlbums(int count);
+
+  /// No description provided for @ctrlSubsonicIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra couldn\'t confirm it read your whole library, so nothing was removed this time.'**
+  String get ctrlSubsonicIncomplete;
+
+  /// No description provided for @ctrlSubsonicSomeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Some items could not be synced ({failures}).'**
+  String ctrlSubsonicSomeFailed(String failures);
+
+  /// No description provided for @ctrlSubsonicPlaylistsPart.
+  ///
+  /// In en, this message translates to:
+  /// **'playlists could not be loaded'**
+  String get ctrlSubsonicPlaylistsPart;
+
+  /// No description provided for @ctrlSubsonicFavoritesPart.
+  ///
+  /// In en, this message translates to:
+  /// **'favorites could not be synced'**
+  String get ctrlSubsonicFavoritesPart;
+
+  /// No description provided for @ctrlSubsonicSyncUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your music server. Check your connection and that the server is online.'**
+  String get ctrlSubsonicSyncUnreachable;
+
+  /// No description provided for @ctrlSubsonicSyncRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session was rejected. Sign out and sign in again to refresh it.'**
+  String get ctrlSubsonicSyncRejected;
+
+  /// No description provided for @ctrlSubsonicSyncNotSubsonic.
+  ///
+  /// In en, this message translates to:
+  /// **'That server didn\'t respond like Subsonic. Double-check the server address in Settings.'**
+  String get ctrlSubsonicSyncNotSubsonic;
+
   /// No description provided for @autoSkipIntroDetails.
   ///
   /// In en, this message translates to:

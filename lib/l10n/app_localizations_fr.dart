@@ -1489,6 +1489,198 @@ class AppLocalizationsFr extends AppLocalizations {
       'Votre serveur Jellyfin a signalé une erreur. Réessayez dans un instant.';
 
   @override
+  String ctrlSubsonicRestoreFailed(String remedy) {
+    return 'Impossible de restaurer votre connexion Navidrome/Subsonic enregistrée depuis cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlSubsonicSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre connexion Navidrome/Subsonic sur cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlSubsonicRemoveFailed(String remedy) {
+    return 'Impossible de supprimer votre connexion Navidrome/Subsonic de cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlSubsonicTested(String product) {
+    return 'Connecté à $product.';
+  }
+
+  @override
+  String ctrlSubsonicTestedVersion(String product, String version) {
+    return 'Connecté à $product $version.';
+  }
+
+  @override
+  String get ctrlSubsonicSignedOut =>
+      'Déconnecté. Vos réglages Subsonic ont été effacés.';
+
+  @override
+  String ctrlSubsonicSignedIn(String who) {
+    return 'Connecté en tant que $who.';
+  }
+
+  @override
+  String ctrlSubsonicSignedInOn(String who, String server) {
+    return 'Connecté en tant que $who sur $server.';
+  }
+
+  @override
+  String get ctrlSubsonicNotReachable =>
+      'Impossible de joindre le serveur. Vérifiez l’adresse et que vous êtes en ligne. Si votre serveur est derrière un proxy inverse ou Cloudflare, vérifiez qu’il fonctionne.';
+
+  @override
+  String get ctrlSubsonicCleartext =>
+      'La connexion http:// non sécurisée vers votre serveur a été bloquée. Utilisez une adresse https://, ou autorisez l’accès en clair (http) pour un serveur de votre réseau local.';
+
+  @override
+  String get ctrlSubsonicLegacyHttps =>
+      'La connexion héritée envoie votre mot de passe à chaque requête : elle ne fonctionne donc qu’avec une adresse https://.';
+
+  @override
+  String get ctrlSubsonicRedirect =>
+      'Votre serveur a redirigé la requête. Avec la connexion héritée, Linthra n’envoie votre mot de passe qu’à l’adresse exacte que vous avez saisie : connectez-vous avec l’adresse vers laquelle votre serveur redirige.';
+
+  @override
+  String get ctrlSubsonicInsecure =>
+      'Impossible de vérifier le certificat de sécurité de votre serveur. S’il utilise un certificat auto-signé, placez-le derrière un proxy inverse avec un certificat de confiance, ou utilisez http:// sur un réseau local de confiance.';
+
+  @override
+  String get ctrlSubsonicUnauthorized =>
+      'Le serveur n’a pas accepté votre nom d’utilisateur ou votre mot de passe.';
+
+  @override
+  String get ctrlSubsonicUsernameMissing =>
+      'Saisissez votre nom d’utilisateur.';
+
+  @override
+  String get ctrlSubsonicPasswordMissing => 'Saisissez votre mot de passe.';
+
+  @override
+  String get ctrlSubsonicNotSubsonic =>
+      'Cette adresse a répondu, mais ce n’est pas un serveur compatible Subsonic (comme Navidrome). Vérifiez l’URL : elle doit pointer vers la racine du serveur, pas vers une sous-page.';
+
+  @override
+  String get ctrlSubsonicServerError =>
+      'Votre serveur de musique a signalé une erreur. Réessayez dans un instant.';
+
+  @override
+  String ctrlSubsonicServerErrorStatus(int status) {
+    return 'Votre serveur de musique a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlSubsonicStreamUnavailable =>
+      'Ce titre n’est pas disponible sur votre serveur pour le moment. Il a peut-être été déplacé ou supprimé.';
+
+  @override
+  String get ctrlSubsonicUnsupported =>
+      'Votre serveur de musique a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
+  String ctrlSubsonicUnsupportedStatus(int status) {
+    return 'Votre serveur de musique a renvoyé une réponse que Linthra ne peut pas utiliser (HTTP $status). Il utilise peut-être une version non prise en charge.';
+  }
+
+  @override
+  String get ctrlSubsonicPlaylistTooLarge =>
+      'Cette playlist contient trop de titres pour être envoyée à votre serveur en une seule requête : le serveur, ou un proxy placé devant, l’a refusée comme trop volumineuse (HTTP 413). Augmentez la limite de taille des requêtes du proxy.';
+
+  @override
+  String ctrlSubsonicPlaylistTooLong(int status) {
+    return 'Cette playlist contient trop de titres pour être envoyée à votre serveur en une seule requête : le serveur, ou un proxy placé devant, l’a refusée comme trop longue (HTTP $status). Augmentez la limite de longueur d’URL du proxy, ou utilisez une version du serveur qui prend en charge les envois de formulaires OpenSubsonic.';
+  }
+
+  @override
+  String get ctrlSubsonicSyncConnectFirst =>
+      'Connectez-vous à votre serveur Subsonic/Navidrome dans les Paramètres avant de synchroniser.';
+
+  @override
+  String get ctrlSubsonicSyncSaveFailed =>
+      'Un problème est survenu lors de l’enregistrement de votre bibliothèque. Réessayez.';
+
+  @override
+  String ctrlSubsonicSavedKept(String message, int saved) {
+    String _temp0 = intl.Intl.pluralLogic(
+      saved,
+      locale: localeName,
+      other: '$saved titres ont été enregistrés',
+      one: '1 titre a été enregistré',
+    );
+    return '$message $_temp0.';
+  }
+
+  @override
+  String ctrlSubsonicSavedRetry(String message, int saved) {
+    String _temp0 = intl.Intl.pluralLogic(
+      saved,
+      locale: localeName,
+      other: '$saved titres ont été enregistrés',
+      one: '1 titre a été enregistré',
+    );
+    return '$message $_temp0 ; Linthra réessaiera à votre retour dans l’app.';
+  }
+
+  @override
+  String get ctrlSubsonicSyncing => 'Synchronisation de votre bibliothèque…';
+
+  @override
+  String get ctrlSubsonicSyncEmpty =>
+      'Votre bibliothèque semble vide. Rien à synchroniser pour l’instant.';
+
+  @override
+  String get ctrlSubsonicSyncedLibrary => 'Bibliothèque synchronisée.';
+
+  @override
+  String ctrlSubsonicSynced(String parts) {
+    return 'Synchronisé : $parts.';
+  }
+
+  @override
+  String ctrlSubsonicUnreadAlbums(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count albums n’ont pas pu être lus, donc rien n’a été supprimé cette fois. Synchronisez à nouveau pour les réessayer.',
+      one:
+          '1 album n’a pas pu être lu, donc rien n’a été supprimé cette fois. Synchronisez à nouveau pour le réessayer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get ctrlSubsonicIncomplete =>
+      'Linthra n’a pas pu confirmer qu’elle avait lu toute votre bibliothèque, donc rien n’a été supprimé cette fois.';
+
+  @override
+  String ctrlSubsonicSomeFailed(String failures) {
+    return 'Certains éléments n’ont pas pu être synchronisés ($failures).';
+  }
+
+  @override
+  String get ctrlSubsonicPlaylistsPart =>
+      'les playlists n’ont pas pu être chargées';
+
+  @override
+  String get ctrlSubsonicFavoritesPart =>
+      'les favoris n’ont pas pu être synchronisés';
+
+  @override
+  String get ctrlSubsonicSyncUnreachable =>
+      'Impossible de joindre votre serveur de musique. Vérifiez votre connexion et que le serveur est en ligne.';
+
+  @override
+  String get ctrlSubsonicSyncRejected =>
+      'Votre session a été refusée. Déconnectez-vous puis reconnectez-vous pour la renouveler.';
+
+  @override
+  String get ctrlSubsonicSyncNotSubsonic =>
+      'Ce serveur n’a pas répondu comme Subsonic. Vérifiez l’adresse du serveur dans les Paramètres.';
+
+  @override
   String get autoSkipIntroDetails =>
       'Avant de passer au suivant, Linthra affiche la raison et fait un décompte de quelques secondes, pour que vous puissiez rester sur le titre. Réessayer, une autre source et Passer restent disponibles quand la lecture s’arrête. Vous pouvez changer ce réglage à tout moment dans Paramètres, section Lecture.';
 

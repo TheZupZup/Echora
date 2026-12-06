@@ -3,6 +3,7 @@ import '../../../core/services/local_network/local_network_access.dart';
 import '../../../core/services/local_network/local_network_permission.dart';
 import '../../../core/sources/jellyfin/jellyfin_exception.dart';
 import '../../../core/sources/server_url_normalizer.dart';
+import '../../../core/sources/subsonic/subsonic_exception.dart';
 import '../../../l10n/app_localizations.dart';
 
 /// The words the connection controllers show for failures that the core layer
@@ -112,5 +113,62 @@ String jellyfinErrorMessage(AppLocalizations l10n, JellyfinException error) {
       return status == null
           ? error.message
           : l10n.ctrlJellyfinUnexpected(status);
+  }
+}
+
+/// A Navidrome / Subsonic failure in the app language. Anything the core layer
+/// didn't classify keeps its own message.
+String subsonicErrorMessage(AppLocalizations l10n, SubsonicException error) {
+  final int? status = error.statusCode;
+  switch (error.fault) {
+    case SubsonicFault.legacyNeedsHttps:
+      return l10n.ctrlSubsonicLegacyHttps;
+    case SubsonicFault.passwordRedirectRefused:
+      return l10n.ctrlSubsonicRedirect;
+    case SubsonicFault.playlistTooLong:
+      if (status == null) return error.message;
+      return status == 413
+          ? l10n.ctrlSubsonicPlaylistTooLarge
+          : l10n.ctrlSubsonicPlaylistTooLong(status);
+    case SubsonicFault.usernameMissing:
+      return l10n.ctrlSubsonicUsernameMissing;
+    case SubsonicFault.passwordMissing:
+      return l10n.ctrlSubsonicPasswordMissing;
+    case null:
+      break;
+  }
+  switch (error.kind) {
+    case SubsonicErrorKind.invalidUrl:
+      final ServerUrlErrorKind? problem = error.urlProblem;
+      if (problem == null) return error.message;
+      return serverUrlProblemMessage(
+        l10n,
+        problem,
+        exampleUrl: 'https://music.example.com',
+        exampleHost: 'music.example.com',
+        examplePort: ':4533',
+      );
+    case SubsonicErrorKind.notReachable:
+      return l10n.ctrlSubsonicNotReachable;
+    case SubsonicErrorKind.cleartextBlocked:
+      return l10n.ctrlSubsonicCleartext;
+    case SubsonicErrorKind.insecureConnection:
+      return l10n.ctrlSubsonicInsecure;
+    case SubsonicErrorKind.unauthorized:
+      return l10n.ctrlSubsonicUnauthorized;
+    case SubsonicErrorKind.notSubsonic:
+      return l10n.ctrlSubsonicNotSubsonic;
+    case SubsonicErrorKind.serverError:
+      return status == null
+          ? l10n.ctrlSubsonicServerError
+          : l10n.ctrlSubsonicServerErrorStatus(status);
+    case SubsonicErrorKind.streamUnavailable:
+      return l10n.ctrlSubsonicStreamUnavailable;
+    case SubsonicErrorKind.unsupportedResponse:
+      return status == null
+          ? l10n.ctrlSubsonicUnsupported
+          : l10n.ctrlSubsonicUnsupportedStatus(status);
+    case SubsonicErrorKind.unexpected:
+      return error.message;
   }
 }

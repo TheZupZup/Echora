@@ -23,8 +23,11 @@ import '../../../data/repositories/playlist_repository_provider.dart';
 import '../../../data/repositories/remote_catalog_owner_store_provider.dart';
 import '../../../data/repositories/subsonic_auto_sync_store_provider.dart';
 import '../../../data/repositories/subsonic_sync_pending_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../language/app_language_controller.dart';
 import '../../library/library_controller.dart';
 import '../../player/queue_account_switch.dart';
+import '../source/connection_messages.dart';
 import 'subsonic_settings_controller.dart';
 import 'subsonic_sync_state.dart';
 
@@ -425,8 +428,8 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
   Future<void> _syncOnce({String? recordFingerprint}) async {
     final SubsonicMusicSource? source = ref.read(subsonicMusicSourceProvider);
     if (source == null) {
-      state = const SubsonicSyncState.error(
-        'Connect to your Subsonic/Navidrome server in Settings before syncing.',
+      state = SubsonicSyncState.error(
+        _l10n.ctrlSubsonicSyncConnectFirst,
       );
       return;
     }
@@ -448,7 +451,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
     bool libraryShown = false;
     int saved() => writer == null ? 0 : seen.length;
 
-    state = const SubsonicSyncState.syncing();
+    state = SubsonicSyncState.syncing(message: _l10n.ctrlSubsonicSyncing);
     try {
       // Normally done at sign-in already. Here too, so another account's
       // tracks are gone before this walk can fail, stop or find nothing.
@@ -475,7 +478,10 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
             seen.add(track.uri);
           }
           if (!_isCurrentAccount(account)) return false;
-          state = SubsonicSyncState.syncing(savedTrackCount: saved());
+          state = SubsonicSyncState.syncing(
+            savedTrackCount: saved(),
+            message: _l10n.ctrlSubsonicSyncing,
+          );
           if (writer != null && !libraryShown) {
             // First batch visible right away, instead of an empty library
             // until the whole walk is done.
@@ -567,7 +573,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
     } catch (_) {
       await _fail(
         account,
-        'Something went wrong saving your library. Please try again.',
+        _l10n.ctrlSubsonicSyncSaveFailed,
         errorKind: SubsonicSyncState.unexpectedErrorKind,
         saved: saved(),
         retry: true,
@@ -591,14 +597,12 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
       return;
     }
     if (!retry) await _clearPending();
-    final String kept = saved == 1 ? '1 track was' : '$saved tracks were';
     state = SubsonicSyncState.error(
       saved == 0
           ? message
           : retry
-              ? '$message $kept saved; Linthra will try again when you come '
-                  'back to the app.'
-              : '$message $kept saved.',
+              ? _l10n.ctrlSubsonicSavedRetry(message, saved)
+              : _l10n.ctrlSubsonicSavedKept(message, saved),
       errorKind: errorKind,
       savedTrackCount: saved,
     );
@@ -708,70 +712,60 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
     bool complete = true,
     int unreadAlbums = 0,
   }) {
+    final AppLocalizations l10n = _l10n;
     final List<String> synced = <String>[];
-    if (trackCount > 0) {
-      synced.add(trackCount == 1 ? '1 track' : '$trackCount tracks');
-    }
+    if (trackCount > 0) synced.add(l10n.ctrlSyncTracks(trackCount));
     if (playlists.didSync && playlists.playlistCount > 0) {
-      final int n = playlists.playlistCount;
-      synced.add(n == 1 ? '1 playlist' : '$n playlists');
+      synced.add(l10n.ctrlSyncPlaylists(playlists.playlistCount));
     }
     if (favorites.didSync && favorites.favoriteCount > 0) {
-      final int n = favorites.favoriteCount;
-      synced.add(n == 1 ? '1 favorite' : '$n favorites');
+      synced.add(l10n.ctrlSyncFavorites(favorites.favoriteCount));
     }
 
     final List<String> failures = <String>[];
-    if (playlists.didFail) failures.add('playlists could not be loaded');
-    if (favorites.didFail) failures.add('favorites could not be synced');
+    if (playlists.didFail) failures.add(l10n.ctrlSubsonicPlaylistsPart);
+    if (favorites.didFail) failures.add(l10n.ctrlSubsonicFavoritesPart);
 
     final StringBuffer message = StringBuffer();
     if (synced.isEmpty) {
-      message.write(empty
-          ? 'Your library looks empty — nothing to sync yet.'
-          : 'Synced your library.');
+      message.write(
+        empty ? l10n.ctrlSubsonicSyncEmpty : l10n.ctrlSubsonicSyncedLibrary,
+      );
     } else {
-      message.write('Synced ${_join(synced)}.');
+      message.write(l10n.ctrlSubsonicSynced(_join(synced)));
     }
     if (unreadAlbums > 0) {
-      message.write(unreadAlbums == 1
-          ? " 1 album couldn't be read, so nothing was removed this time. "
-              'Sync again to retry it.'
-          : " $unreadAlbums albums couldn't be read, so nothing was removed "
-              'this time. Sync again to retry them.');
+      message.write(' ${l10n.ctrlSubsonicUnreadAlbums(unreadAlbums)}');
     } else if (!complete) {
-      message.write(" Linthra couldn't confirm it read your whole library, "
-          'so nothing was removed this time.');
+      message.write(' ${l10n.ctrlSubsonicIncomplete}');
     }
     if (failures.isNotEmpty) {
-      message.write(' Some items could not be synced (${_join(failures)}).');
+      message.write(' ${l10n.ctrlSubsonicSomeFailed(_join(failures))}');
     }
     return message.toString();
   }
 
   /// Joins parts as "a", "a and b", or "a, b and c".
-  static String _join(List<String> parts) {
+  String _join(List<String> parts) {
     if (parts.length == 1) return parts.first;
-    if (parts.length == 2) return '${parts[0]} and ${parts[1]}';
-    return '${parts.sublist(0, parts.length - 1).join(', ')} '
-        'and ${parts.last}';
+    final String head = parts.sublist(0, parts.length - 1).join(', ');
+    return _l10n.ctrlListAnd(head, parts.last);
   }
+
+  AppLocalizations get _l10n => ref.read(appStringsProvider);
 
   /// Turns a typed Subsonic failure into a friendly, actionable line. Branches
   /// on [SubsonicErrorKind] rather than message text.
   String _friendlyMessage(SubsonicException error) {
     switch (error.kind) {
       case SubsonicErrorKind.notReachable:
-        return "Couldn't reach your music server. Check your connection and "
-            'that the server is online.';
+        return _l10n.ctrlSubsonicSyncUnreachable;
       case SubsonicErrorKind.unauthorized:
-        return 'Your session was rejected. Sign out and sign in again to '
-            'refresh it.';
+        return _l10n.ctrlSubsonicSyncRejected;
       case SubsonicErrorKind.notSubsonic:
-        return "That server didn't respond like Subsonic. Double-check the "
-            'server address in Settings.';
+        return _l10n.ctrlSubsonicSyncNotSubsonic;
       case SubsonicErrorKind.serverError:
-        return 'Your music server reported an error. Try again in a moment.';
+        return _l10n.ctrlSubsonicServerError;
       // The factory messages for these already carry specific, actionable
       // wording (which scheme to use, the certificate hint, …), so surface them.
       case SubsonicErrorKind.cleartextBlocked:
@@ -780,7 +774,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
       case SubsonicErrorKind.streamUnavailable:
       case SubsonicErrorKind.unsupportedResponse:
       case SubsonicErrorKind.unexpected:
-        return error.message;
+        return subsonicErrorMessage(_l10n, error);
     }
   }
 }

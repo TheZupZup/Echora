@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/playlist.dart';
 import '../../../core/models/subsonic_session.dart';
-import '../../../core/repositories/secure_storage_exception.dart';
 import '../../../core/services/local_network/local_network_access.dart';
 import '../../../core/services/remote_cache/remote_cache_key.dart';
 import '../../../core/sources/music_provider.dart';
@@ -18,8 +17,11 @@ import '../../../data/repositories/playlist_repository_provider.dart';
 import '../../../data/repositories/remote_cache_index_provider.dart';
 import '../../../data/repositories/subsonic_session_store_provider.dart';
 import '../../../data/repositories/subsonic_sync_pending_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../language/app_language_controller.dart';
 import '../../library/source_preference_controller.dart';
 import '../local_network/local_network_providers.dart';
+import '../source/connection_messages.dart';
 import 'subsonic_settings_providers.dart';
 import 'subsonic_settings_state.dart';
 import 'subsonic_sync_controller.dart';
@@ -81,8 +83,9 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
           state.phase == SubsonicConnectionPhase.disconnected &&
           state.errorMessage == null) {
         state = SubsonicSettingsState(
-          errorMessage: "Couldn't restore your saved Navidrome/Subsonic "
-              'sign-in from this device. ${_storageRemedy(error)}',
+          errorMessage: _l10n.ctrlSubsonicRestoreFailed(
+            storageRemedyMessage(_l10n, error),
+          ),
         );
       }
       return;
@@ -133,13 +136,17 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
         serverType: info.type,
         serverVersion: info.serverVersion,
         apiVersion: info.apiVersion,
-        statusMessage: 'Connected to ${info.displayProduct}'
-            '${info.serverVersion != null ? ' ${info.serverVersion}' : ''}.',
+        statusMessage: info.serverVersion != null
+            ? _l10n.ctrlSubsonicTestedVersion(
+                info.displayProduct,
+                info.serverVersion!,
+              )
+            : _l10n.ctrlSubsonicTested(info.displayProduct),
       );
       return true;
     } catch (error) {
       final SubsonicException failure = _typed(error);
-      _setFailure(failure.message,
+      _setFailure(_failureMessage(error, failure),
           kind: failure.kind, url: url, username: username);
       return false;
     }
@@ -176,8 +183,7 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
         // don't: report it and let the user fix the keyring and retry. The
         // derived salt+token is dropped here rather than kept anywhere else.
         _setFailure(
-          "Couldn't save your Navidrome/Subsonic sign-in on this device. "
-          '${_storageRemedy(error)}',
+          _l10n.ctrlSubsonicSaveFailed(storageRemedyMessage(_l10n, error)),
           url: url,
           username: username,
         );
@@ -216,11 +222,19 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
       return true;
     } catch (error) {
       final SubsonicException failure = _typed(error);
-      _setFailure(failure.message,
+      _setFailure(_failureMessage(error, failure),
           kind: failure.kind, url: url, username: username);
       return false;
     }
   }
+
+  /// The line shown for [error] ([failure] is [_typed] of it), in the app
+  /// language.
+  String _failureMessage(Object error, SubsonicException failure) =>
+      localNetworkBlockedMessageFor(_l10n, error) ??
+      subsonicErrorMessage(_l10n, failure);
+
+  AppLocalizations get _l10n => ref.read(appStringsProvider);
 
   /// [error] as the [SubsonicException] it reports. Anything else (a
   /// response that broke parsing, say) still has to end a test or sign-in,
@@ -252,8 +266,7 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
       // pretending the sign-out happened. Nothing else is torn down, so a
       // retry after unlocking the keyring completes the same sign-out.
       _setFailure(
-        "Couldn't remove your Navidrome/Subsonic sign-in from this device. "
-        '${_storageRemedy(error)}',
+        _l10n.ctrlSubsonicRemoveFailed(storageRemedyMessage(_l10n, error)),
       );
       return;
     }
@@ -286,9 +299,7 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
       // dropped the next time a different account resumes.
     }
     ref.invalidate(subsonicSyncControllerProvider);
-    state = const SubsonicSettingsState(
-      statusMessage: 'Signed out. Your Subsonic settings were cleared.',
-    );
+    state = SubsonicSettingsState(statusMessage: _l10n.ctrlSubsonicSignedOut);
     // Drop this account's prepared-track records from the durable remote cache
     // index so a signed-out library leaves no footprint. Done after the visible
     // state has already returned to the signed-out form so this best-effort,
@@ -297,12 +308,6 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
         .read(remoteCacheIndexProvider)
         .removeSource(RemoteCacheKey.sourceIdSubsonic);
   }
-
-  /// The user-facing tail for a secure-storage failure: what went wrong with
-  /// the keyring and what to do about it. Never carries any part of the value
-  /// that was being read or written (see [SecureStorageException]).
-  String _storageRemedy(Object error) =>
-      error is SecureStorageException ? error.remedy : 'Try again.';
 
   /// Reports an error without dropping an existing connection: a failed test or
   /// re-auth keeps any session that's still valid, it just surfaces the message.
@@ -332,10 +337,12 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
   }
 
   String _connectedMessage(String username, String? serverType) {
-    final String where = (serverType != null && serverType.isNotEmpty)
-        ? ' on ${serverType[0].toUpperCase()}${serverType.substring(1)}'
-        : '';
-    return 'Signed in as $username$where.';
+    return serverType != null && serverType.isNotEmpty
+        ? _l10n.ctrlSubsonicSignedInOn(
+            username,
+            '${serverType[0].toUpperCase()}${serverType.substring(1)}',
+          )
+        : _l10n.ctrlSubsonicSignedIn(username);
   }
 }
 
