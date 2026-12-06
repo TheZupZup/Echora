@@ -1152,5 +1152,21 @@
   "audioQualityLosslessSpoken": "sans perte",
   "audioQualityKilohertzSpoken": "{value} kilohertz",
   "audioQualityBitrateSpoken": "{value} kilobits par seconde",
-  "audioQualitySpoken": "Qualité audio : {parts}"
+  "audioQualitySpoken": "Qualité audio : {parts}",
+  "supportActionSponsorsTitle": "GitHub Sponsors",
+  "supportActionSponsorsHint": "Parrainez Linthra sur GitHub, une fois ou chaque mois.",
+  "supportActionModelTitle": "Financement et modèle de soutien",
+  "supportActionModelHint": "Comment le soutien est utilisé et ce qui est prévu.",
+  "supportActionSourceTitle": "Voir le code source",
+  "supportActionSourceHint": "Linthra est open source : lisez le code, compilez-le et contribuez.",
+  "supportActionPlayTitle": "Devenir supporter",
+  "supportActionPlayHint": "Les achats de soutien ponctuels arrivent dans l’édition Play Store.",
+  "sponsorNotConfigured": "La vérification du parrainage GitHub n’est pas configurée dans cette version.",
+  "sponsorRemoveFailed": "Impossible de retirer l’autorisation GitHub de cet appareil. Réessayez.",
+  "sponsorNoActive": "Ce compte GitHub n’a pas de parrainage mensuel actif.",
+  "sponsorAuthChanged": "L’autorisation GitHub a changé pendant la vérification. Réessayez.",
+  "sponsorVerifyFailed": "La vérification du parrainage GitHub a échoué. Réessayez.",
+  "sponsorSignInCancelled": "La connexion à GitHub a été annulée.",
+  "sponsorAuthorizationCancelled": "L’autorisation GitHub a été annulée.",
+  "sponsorCodeExpired": "Le code de connexion GitHub a expiré. Recommencez."
 }

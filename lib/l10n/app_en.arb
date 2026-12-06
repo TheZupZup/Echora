@@ -2603,5 +2603,21 @@
         "type": "String"
       }
     }
-  }
+  },
+  "supportActionSponsorsTitle": "GitHub Sponsors",
+  "supportActionSponsorsHint": "Sponsor Linthra on GitHub — one-off or monthly.",
+  "supportActionModelTitle": "Funding & supporter model",
+  "supportActionModelHint": "How support is used and what is planned.",
+  "supportActionSourceTitle": "View source code",
+  "supportActionSourceHint": "Linthra is open source — read, build, and contribute.",
+  "supportActionPlayTitle": "Become a supporter",
+  "supportActionPlayHint": "One-time supporter purchases are coming to the Play Store edition.",
+  "sponsorNotConfigured": "GitHub sponsor verification is not configured in this build.",
+  "sponsorRemoveFailed": "Could not remove the GitHub authorization from this device. Try again.",
+  "sponsorNoActive": "This GitHub account does not have an active monthly sponsorship.",
+  "sponsorAuthChanged": "GitHub authorization changed while checking. Try again.",
+  "sponsorVerifyFailed": "GitHub sponsor verification failed. Try again.",
+  "sponsorSignInCancelled": "GitHub sign-in was cancelled.",
+  "sponsorAuthorizationCancelled": "GitHub authorization was cancelled.",
+  "sponsorCodeExpired": "The GitHub sign-in code expired. Start again."
 }

@@ -4378,4 +4378,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String audioQualitySpoken(String parts) {
     return 'Audio quality: $parts';
   }
+
+  @override
+  String get supportActionSponsorsTitle => 'GitHub Sponsors';
+
+  @override
+  String get supportActionSponsorsHint =>
+      'Sponsor Linthra on GitHub — one-off or monthly.';
+
+  @override
+  String get supportActionModelTitle => 'Funding & supporter model';
+
+  @override
+  String get supportActionModelHint =>
+      'How support is used and what is planned.';
+
+  @override
+  String get supportActionSourceTitle => 'View source code';
+
+  @override
+  String get supportActionSourceHint =>
+      'Linthra is open source — read, build, and contribute.';
+
+  @override
+  String get supportActionPlayTitle => 'Become a supporter';
+
+  @override
+  String get supportActionPlayHint =>
+      'One-time supporter purchases are coming to the Play Store edition.';
+
+  @override
+  String get sponsorNotConfigured =>
+      'GitHub sponsor verification is not configured in this build.';
+
+  @override
+  String get sponsorRemoveFailed =>
+      'Could not remove the GitHub authorization from this device. Try again.';
+
+  @override
+  String get sponsorNoActive =>
+      'This GitHub account does not have an active monthly sponsorship.';
+
+  @override
+  String get sponsorAuthChanged =>
+      'GitHub authorization changed while checking. Try again.';
+
+  @override
+  String get sponsorVerifyFailed =>
+      'GitHub sponsor verification failed. Try again.';
+
+  @override
+  String get sponsorSignInCancelled => 'GitHub sign-in was cancelled.';
+
+  @override
+  String get sponsorAuthorizationCancelled =>
+      'GitHub authorization was cancelled.';
+
+  @override
+  String get sponsorCodeExpired =>
+      'The GitHub sign-in code expired. Start again.';
 }

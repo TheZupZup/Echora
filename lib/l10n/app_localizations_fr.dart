@@ -4444,4 +4444,63 @@ class AppLocalizationsFr extends AppLocalizations {
   String audioQualitySpoken(String parts) {
     return 'Qualité audio : $parts';
   }
+
+  @override
+  String get supportActionSponsorsTitle => 'GitHub Sponsors';
+
+  @override
+  String get supportActionSponsorsHint =>
+      'Parrainez Linthra sur GitHub, une fois ou chaque mois.';
+
+  @override
+  String get supportActionModelTitle => 'Financement et modèle de soutien';
+
+  @override
+  String get supportActionModelHint =>
+      'Comment le soutien est utilisé et ce qui est prévu.';
+
+  @override
+  String get supportActionSourceTitle => 'Voir le code source';
+
+  @override
+  String get supportActionSourceHint =>
+      'Linthra est open source : lisez le code, compilez-le et contribuez.';
+
+  @override
+  String get supportActionPlayTitle => 'Devenir supporter';
+
+  @override
+  String get supportActionPlayHint =>
+      'Les achats de soutien ponctuels arrivent dans l’édition Play Store.';
+
+  @override
+  String get sponsorNotConfigured =>
+      'La vérification du parrainage GitHub n’est pas configurée dans cette version.';
+
+  @override
+  String get sponsorRemoveFailed =>
+      'Impossible de retirer l’autorisation GitHub de cet appareil. Réessayez.';
+
+  @override
+  String get sponsorNoActive =>
+      'Ce compte GitHub n’a pas de parrainage mensuel actif.';
+
+  @override
+  String get sponsorAuthChanged =>
+      'L’autorisation GitHub a changé pendant la vérification. Réessayez.';
+
+  @override
+  String get sponsorVerifyFailed =>
+      'La vérification du parrainage GitHub a échoué. Réessayez.';
+
+  @override
+  String get sponsorSignInCancelled => 'La connexion à GitHub a été annulée.';
+
+  @override
+  String get sponsorAuthorizationCancelled =>
+      'L’autorisation GitHub a été annulée.';
+
+  @override
+  String get sponsorCodeExpired =>
+      'Le code de connexion GitHub a expiré. Recommencez.';
 }

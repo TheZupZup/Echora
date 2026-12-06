@@ -7018,6 +7018,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Audio quality: {parts}'**
   String audioQualitySpoken(String parts);
+
+  /// No description provided for @supportActionSponsorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Sponsors'**
+  String get supportActionSponsorsTitle;
+
+  /// No description provided for @supportActionSponsorsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsor Linthra on GitHub — one-off or monthly.'**
+  String get supportActionSponsorsHint;
+
+  /// No description provided for @supportActionModelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding & supporter model'**
+  String get supportActionModelTitle;
+
+  /// No description provided for @supportActionModelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How support is used and what is planned.'**
+  String get supportActionModelHint;
+
+  /// No description provided for @supportActionSourceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'View source code'**
+  String get supportActionSourceTitle;
+
+  /// No description provided for @supportActionSourceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra is open source — read, build, and contribute.'**
+  String get supportActionSourceHint;
+
+  /// No description provided for @supportActionPlayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a supporter'**
+  String get supportActionPlayTitle;
+
+  /// No description provided for @supportActionPlayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time supporter purchases are coming to the Play Store edition.'**
+  String get supportActionPlayHint;
+
+  /// No description provided for @sponsorNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub sponsor verification is not configured in this build.'**
+  String get sponsorNotConfigured;
+
+  /// No description provided for @sponsorRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not remove the GitHub authorization from this device. Try again.'**
+  String get sponsorRemoveFailed;
+
+  /// No description provided for @sponsorNoActive.
+  ///
+  /// In en, this message translates to:
+  /// **'This GitHub account does not have an active monthly sponsorship.'**
+  String get sponsorNoActive;
+
+  /// No description provided for @sponsorAuthChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub authorization changed while checking. Try again.'**
+  String get sponsorAuthChanged;
+
+  /// No description provided for @sponsorVerifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub sponsor verification failed. Try again.'**
+  String get sponsorVerifyFailed;
+
+  /// No description provided for @sponsorSignInCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub sign-in was cancelled.'**
+  String get sponsorSignInCancelled;
+
+  /// No description provided for @sponsorAuthorizationCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub authorization was cancelled.'**
+  String get sponsorAuthorizationCancelled;
+
+  /// No description provided for @sponsorCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The GitHub sign-in code expired. Start again.'**
+  String get sponsorCodeExpired;
 }
 
 class _AppLocalizationsDelegate
