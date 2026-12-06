@@ -1890,6 +1890,76 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ctrlPlexSaving => 'Enregistrement de vos bibliothèques Plex…';
 
   @override
+  String ctrlAbsRestoreFailed(String remedy) {
+    return 'Impossible de restaurer votre connexion Audiobookshelf enregistrée depuis cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlAbsSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre connexion Audiobookshelf sur cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlAbsRenewSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre connexion Audiobookshelf renouvelée sur cet appareil : vous devrez peut-être vous reconnecter après un redémarrage de Linthra. $remedy';
+  }
+
+  @override
+  String ctrlAbsRemoveFailed(String remedy) {
+    return 'Impossible de supprimer votre connexion Audiobookshelf de cet appareil. $remedy';
+  }
+
+  @override
+  String get ctrlAbsSignedOut =>
+      'Déconnecté. Vos réglages Audiobookshelf ont été effacés.';
+
+  @override
+  String get ctrlAbsSignedIn => 'Connecté à Audiobookshelf.';
+
+  @override
+  String ctrlAbsSignedInAs(String who) {
+    return 'Connecté en tant que $who.';
+  }
+
+  @override
+  String get ctrlAbsReached =>
+      'Serveur Audiobookshelf joint. Connectez-vous pour continuer.';
+
+  @override
+  String ctrlAbsReachedVersion(String version) {
+    return 'Audiobookshelf $version joint. Connectez-vous pour continuer.';
+  }
+
+  @override
+  String get ctrlAbsNotReachable =>
+      'Impossible de joindre le serveur. Vérifiez l’adresse et que vous êtes en ligne.';
+
+  @override
+  String get ctrlAbsUnauthorized =>
+      'Le serveur n’a pas accepté votre nom d’utilisateur ou votre mot de passe.';
+
+  @override
+  String get ctrlAbsUsernameMissing =>
+      'Saisissez votre nom d’utilisateur Audiobookshelf.';
+
+  @override
+  String get ctrlAbsSessionExpired =>
+      'Votre connexion Audiobookshelf n’est plus valide. Déconnectez-vous dans les Paramètres, puis reconnectez-vous pour continuer à parcourir.';
+
+  @override
+  String get ctrlAbsNotAbs =>
+      'Cette adresse a répondu, mais ce n’est pas un serveur Audiobookshelf. Vérifiez l’URL.';
+
+  @override
+  String ctrlAbsServerError(int status) {
+    return 'Le serveur Audiobookshelf a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlAbsUnsupported =>
+      'Votre serveur Audiobookshelf a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
   String get autoSkipIntroDetails =>
       'Avant de passer au suivant, Linthra affiche la raison et fait un décompte de quelques secondes, pour que vous puissiez rester sur le titre. Réessayer, une autre source et Passer restent disponibles quand la lecture s’arrête. Vous pouvez changer ce réglage à tout moment dans Paramètres, section Lecture.';
 

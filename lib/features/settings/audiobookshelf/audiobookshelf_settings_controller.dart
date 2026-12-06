@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/models/audiobookshelf_session.dart';
-import '../../../core/repositories/secure_storage_exception.dart';
 import '../../../core/services/local_network/local_network_access.dart';
 import '../../../core/sources/audiobookshelf/audiobookshelf_api.dart';
 import '../../../core/sources/audiobookshelf/audiobookshelf_exception.dart';
 import '../../../data/repositories/audiobookshelf_session_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../language/app_language_controller.dart';
 import '../local_network/local_network_providers.dart';
+import '../source/connection_messages.dart';
 import 'audiobookshelf_settings_providers.dart';
 import 'audiobookshelf_settings_state.dart';
 
@@ -110,8 +112,9 @@ class AudiobookshelfSettingsController
           state.phase == AudiobookshelfConnectionPhase.disconnected &&
           state.errorMessage == null) {
         state = AudiobookshelfSettingsState(
-          errorMessage: "Couldn't restore your saved Audiobookshelf sign-in "
-              'from this device. ${_storageRemedy(error)}',
+          errorMessage: _l10n.ctrlAbsRestoreFailed(
+            storageRemedyMessage(_l10n, error),
+          ),
         );
       }
       return;
@@ -161,7 +164,7 @@ class AudiobookshelfSettingsController
     } catch (error) {
       final AudiobookshelfException failure = _typed(error);
       _forgetTestedStatus();
-      _setFailure(failure.message, kind: failure.kind, url: url);
+      _setFailure(_failureMessage(failure), kind: failure.kind, url: url);
       return false;
     }
   }
@@ -199,8 +202,7 @@ class AudiobookshelfSettingsController
           // gone, so don't: report it and let the user fix the keyring and
           // retry. The tokens are dropped here rather than kept anywhere else.
           _setFailure(
-            "Couldn't save your Audiobookshelf sign-in on this device. "
-            '${_storageRemedy(error)}',
+            _l10n.ctrlAbsSaveFailed(storageRemedyMessage(_l10n, error)),
             url: url,
             username: username,
           );
@@ -229,7 +231,7 @@ class AudiobookshelfSettingsController
       return true;
     } catch (error) {
       final AudiobookshelfException failure = _typed(error);
-      _setFailure(failure.message,
+      _setFailure(_failureMessage(failure),
           kind: failure.kind, url: url, username: username);
       return false;
     }
@@ -242,8 +244,7 @@ class AudiobookshelfSettingsController
       error is AudiobookshelfException
           ? error
           : error is LocalNetworkBlockedException
-              ? AudiobookshelfException(error.message,
-                  kind: AudiobookshelfErrorKind.notReachable)
+              ? AudiobookshelfException.localNetworkBlocked(error.status)
               : AudiobookshelfException.unsupportedResponse();
 
   /// Runs [request] for [session], renewing the tokens once when the server
@@ -377,9 +378,8 @@ class AudiobookshelfSettingsController
         // save is tried again with the next request; until it lands, a
         // restart may need a fresh sign-in, and the card says so.
         _unsaved = renewed;
-        _unsavedWarning = "Couldn't save your renewed Audiobookshelf sign-in "
-            'on this device, so you may have to sign in again after '
-            'restarting Linthra. ${_storageRemedy(error)}';
+        _unsavedWarning =
+            _l10n.ctrlAbsRenewSaveFailed(storageRemedyMessage(_l10n, error));
         state = _connectedState(
           renewed,
           isLoadingLibraries: state.isLoadingLibraries,
@@ -473,7 +473,7 @@ class AudiobookshelfSettingsController
       // went wrong.
       state = _connectedState(
         current,
-        errorMessage: error.message,
+        errorMessage: _failureMessage(error),
         errorKind: error.kind,
       );
     }
@@ -521,8 +521,7 @@ class AudiobookshelfSettingsController
           // pretending the sign-out happened. Nothing else is torn down, so a
           // retry after unlocking the keyring completes the same sign-out.
           _setFailure(
-            "Couldn't remove your Audiobookshelf sign-in from this device. "
-            '${_storageRemedy(error)}',
+            _l10n.ctrlAbsRemoveFailed(storageRemedyMessage(_l10n, error)),
           );
           return;
         }
@@ -532,9 +531,8 @@ class AudiobookshelfSettingsController
         _unsavedWarning = null;
         _refused = null;
         _forgetTestedStatus();
-        state = const AudiobookshelfSettingsState(
-          statusMessage:
-              'Signed out. Your Audiobookshelf settings were cleared.',
+        state = AudiobookshelfSettingsState(
+          statusMessage: _l10n.ctrlAbsSignedOut,
         );
       });
 
@@ -543,11 +541,11 @@ class AudiobookshelfSettingsController
     _testedStatus = null;
   }
 
-  /// The user-facing tail for a secure-storage failure: what went wrong with
-  /// the keyring and what to do about it. Never carries any part of the value
-  /// that was being read or written (see [SecureStorageException]).
-  String _storageRemedy(Object error) =>
-      error is SecureStorageException ? error.remedy : 'Try again.';
+  AppLocalizations get _l10n => ref.read(appStringsProvider);
+
+  /// [error] in the app language.
+  String _failureMessage(AudiobookshelfException error) =>
+      audiobookshelfErrorMessage(_l10n, error);
 
   /// Reports an error without dropping an existing connection: a failed test or
   /// re-auth keeps any session that's still valid, it just surfaces the message.
@@ -573,17 +571,17 @@ class AudiobookshelfSettingsController
 
   String _connectedMessage(String? userName) {
     if (userName == null || userName.isEmpty) {
-      return 'Signed in to Audiobookshelf.';
+      return _l10n.ctrlAbsSignedIn;
     }
-    return 'Signed in as $userName.';
+    return _l10n.ctrlAbsSignedInAs(userName);
   }
 
   String _reachableMessage(AudiobookshelfServerStatus status) {
     final String? version = status.serverVersion;
     if (version == null || version.isEmpty) {
-      return 'Reached an Audiobookshelf server. Sign in to continue.';
+      return _l10n.ctrlAbsReached;
     }
-    return 'Reached Audiobookshelf $version. Sign in to continue.';
+    return _l10n.ctrlAbsReachedVersion(version);
   }
 }
 

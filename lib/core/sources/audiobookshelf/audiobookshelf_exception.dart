@@ -1,3 +1,7 @@
+import '../../services/local_network/local_network_access.dart';
+import '../../services/local_network/local_network_permission.dart';
+import '../server_url_normalizer.dart';
+
 /// The category of an [AudiobookshelfException].
 ///
 /// Lets the UI react to the *kind* of failure (re-prompt for credentials on
@@ -25,6 +29,22 @@ enum AudiobookshelfErrorKind {
   unexpected,
 }
 
+/// A failure that its [AudiobookshelfErrorKind] alone doesn't tell apart from
+/// others of the same kind, so the UI can word it in the app language.
+enum AudiobookshelfFault {
+  /// Sign-in attempted with an empty username.
+  usernameMissing,
+
+  /// The saved sign-in can't be renewed without the password.
+  sessionExpired,
+
+  /// The server answered with something Linthra can't use.
+  unsupportedResponse,
+
+  /// Android's local network permission keeps Linthra off the server.
+  localNetworkBlocked,
+}
+
 /// The single typed error the Audiobookshelf layer throws.
 ///
 /// Mirrors how the Jellyfin/Subsonic/Plex layers each surface one typed
@@ -40,13 +60,36 @@ class AudiobookshelfException implements Exception {
     this.message, {
     this.kind = AudiobookshelfErrorKind.unexpected,
     this.statusCode,
-  });
+    this.fault,
+  })  : urlProblem = null,
+        blocker = null;
 
   /// The typed address-format failure. The caller supplies a specific reason
   /// (what was wrong with the input) since only it knows the context.
-  const AudiobookshelfException.invalidUrl(this.message)
+  const AudiobookshelfException.invalidUrl(this.message, [this.urlProblem])
       : kind = AudiobookshelfErrorKind.invalidUrl,
-        statusCode = null;
+        statusCode = null,
+        fault = null,
+        blocker = null;
+
+  /// Sign-in without a username. Caught before any request is made.
+  const AudiobookshelfException.usernameMissing()
+      : message = 'Enter your Audiobookshelf username.',
+        kind = AudiobookshelfErrorKind.unauthorized,
+        statusCode = null,
+        urlProblem = null,
+        fault = AudiobookshelfFault.usernameMissing,
+        blocker = null;
+
+  /// Android's local network permission keeps Linthra off the server. The
+  /// message is the English sentence for [blocker].
+  AudiobookshelfException.localNetworkBlocked(
+      LocalNetworkPermissionStatus this.blocker)
+      : message = LocalNetworkAccess.messageFor(blocker),
+        kind = AudiobookshelfErrorKind.notReachable,
+        statusCode = null,
+        urlProblem = null,
+        fault = AudiobookshelfFault.localNetworkBlocked;
 
   factory AudiobookshelfException.notReachable() =>
       const AudiobookshelfException(
@@ -76,6 +119,7 @@ class AudiobookshelfException implements Exception {
         'Settings, then sign in again to keep browsing.',
         kind: AudiobookshelfErrorKind.unauthorized,
         statusCode: 401,
+        fault: AudiobookshelfFault.sessionExpired,
       );
 
   factory AudiobookshelfException.notAudiobookshelf() =>
@@ -98,6 +142,7 @@ class AudiobookshelfException implements Exception {
         'Your Audiobookshelf server returned a response Linthra could not '
         'use. It may be running an unsupported version.',
         kind: AudiobookshelfErrorKind.unexpected,
+        fault: AudiobookshelfFault.unsupportedResponse,
       );
 
   /// A user-facing explanation safe to show in the UI.
@@ -108,6 +153,18 @@ class AudiobookshelfException implements Exception {
 
   /// The HTTP status code, when the failure came from a response.
   final int? statusCode;
+
+  /// What was wrong with the typed address, for
+  /// [AudiobookshelfErrorKind.invalidUrl]. The UI words it in the app
+  /// language; [message] stays the English text.
+  final ServerUrlErrorKind? urlProblem;
+
+  /// Which failure this is, when [kind] alone doesn't say.
+  final AudiobookshelfFault? fault;
+
+  /// The permission state behind an [AudiobookshelfFault.localNetworkBlocked]
+  /// failure.
+  final LocalNetworkPermissionStatus? blocker;
 
   @override
   String toString() => message;

@@ -1853,6 +1853,75 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ctrlPlexSaving => 'Saving your Plex libraries…';
 
   @override
+  String ctrlAbsRestoreFailed(String remedy) {
+    return 'Couldn\'t restore your saved Audiobookshelf sign-in from this device. $remedy';
+  }
+
+  @override
+  String ctrlAbsSaveFailed(String remedy) {
+    return 'Couldn\'t save your Audiobookshelf sign-in on this device. $remedy';
+  }
+
+  @override
+  String ctrlAbsRenewSaveFailed(String remedy) {
+    return 'Couldn\'t save your renewed Audiobookshelf sign-in on this device, so you may have to sign in again after restarting Linthra. $remedy';
+  }
+
+  @override
+  String ctrlAbsRemoveFailed(String remedy) {
+    return 'Couldn\'t remove your Audiobookshelf sign-in from this device. $remedy';
+  }
+
+  @override
+  String get ctrlAbsSignedOut =>
+      'Signed out. Your Audiobookshelf settings were cleared.';
+
+  @override
+  String get ctrlAbsSignedIn => 'Signed in to Audiobookshelf.';
+
+  @override
+  String ctrlAbsSignedInAs(String who) {
+    return 'Signed in as $who.';
+  }
+
+  @override
+  String get ctrlAbsReached =>
+      'Reached an Audiobookshelf server. Sign in to continue.';
+
+  @override
+  String ctrlAbsReachedVersion(String version) {
+    return 'Reached Audiobookshelf $version. Sign in to continue.';
+  }
+
+  @override
+  String get ctrlAbsNotReachable =>
+      'Couldn\'t reach the server. Check the address and that you\'re online.';
+
+  @override
+  String get ctrlAbsUnauthorized =>
+      'Your username or password was not accepted by the server.';
+
+  @override
+  String get ctrlAbsUsernameMissing => 'Enter your Audiobookshelf username.';
+
+  @override
+  String get ctrlAbsSessionExpired =>
+      'Your Audiobookshelf sign-in is no longer valid. Sign out in Settings, then sign in again to keep browsing.';
+
+  @override
+  String get ctrlAbsNotAbs =>
+      'That address responded, but it doesn\'t look like an Audiobookshelf server. Double-check the URL.';
+
+  @override
+  String ctrlAbsServerError(int status) {
+    return 'The Audiobookshelf server reported an error (HTTP $status). Try again in a moment.';
+  }
+
+  @override
+  String get ctrlAbsUnsupported =>
+      'Your Audiobookshelf server returned a response Linthra could not use. It may be running an unsupported version.';
+
+  @override
   String get autoSkipIntroDetails =>
       'Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.';
 

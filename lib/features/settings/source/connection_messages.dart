@@ -1,6 +1,7 @@
 import '../../../core/repositories/secure_storage_exception.dart';
 import '../../../core/services/local_network/local_network_access.dart';
 import '../../../core/services/local_network/local_network_permission.dart';
+import '../../../core/sources/audiobookshelf/audiobookshelf_exception.dart';
 import '../../../core/sources/jellyfin/jellyfin_exception.dart';
 import '../../../core/sources/plex/plex_exception.dart';
 import '../../../core/sources/server_url_normalizer.dart';
@@ -233,5 +234,52 @@ String plexErrorMessage(AppLocalizations l10n, PlexException error) {
           : l10n.ctrlPlexUnsupportedStatus(status);
     case PlexErrorKind.unexpected:
       return status == null ? error.message : l10n.ctrlPlexUnexpected(status);
+  }
+}
+
+/// An Audiobookshelf failure in the app language. Anything the core layer
+/// didn't classify keeps its own message.
+String audiobookshelfErrorMessage(
+  AppLocalizations l10n,
+  AudiobookshelfException error,
+) {
+  switch (error.fault) {
+    case AudiobookshelfFault.usernameMissing:
+      return l10n.ctrlAbsUsernameMissing;
+    case AudiobookshelfFault.sessionExpired:
+      return l10n.ctrlAbsSessionExpired;
+    case AudiobookshelfFault.unsupportedResponse:
+      return l10n.ctrlAbsUnsupported;
+    case AudiobookshelfFault.localNetworkBlocked:
+      final LocalNetworkPermissionStatus? blocker = error.blocker;
+      return blocker == null
+          ? error.message
+          : localNetworkBlockedMessage(l10n, blocker);
+    case null:
+      break;
+  }
+  switch (error.kind) {
+    case AudiobookshelfErrorKind.invalidUrl:
+      final ServerUrlErrorKind? problem = error.urlProblem;
+      if (problem == null) return error.message;
+      return serverUrlProblemMessage(
+        l10n,
+        problem,
+        provider: 'Audiobookshelf',
+        exampleUrl: 'https://audiobooks.example.com',
+        exampleHost: 'audiobooks.example.com',
+        examplePort: ':13378',
+      );
+    case AudiobookshelfErrorKind.notReachable:
+      return l10n.ctrlAbsNotReachable;
+    case AudiobookshelfErrorKind.unauthorized:
+      return l10n.ctrlAbsUnauthorized;
+    case AudiobookshelfErrorKind.notAudiobookshelf:
+      return l10n.ctrlAbsNotAbs;
+    case AudiobookshelfErrorKind.serverError:
+      final int? status = error.statusCode;
+      return status == null ? error.message : l10n.ctrlAbsServerError(status);
+    case AudiobookshelfErrorKind.unexpected:
+      return error.message;
   }
 }

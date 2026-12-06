@@ -48,10 +48,7 @@ class AudiobookshelfAuthenticator {
     final String baseUrl = AudiobookshelfServerUrl.normalize(rawUrl);
     final String trimmedUsername = username.trim();
     if (trimmedUsername.isEmpty) {
-      throw const AudiobookshelfException(
-        'Enter your Audiobookshelf username.',
-        kind: AudiobookshelfErrorKind.unauthorized,
-      );
+      throw const AudiobookshelfException.usernameMissing();
     }
 
     // Reuse a status already confirmed for this address, else confirm it

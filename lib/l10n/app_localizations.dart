@@ -3029,6 +3029,102 @@ abstract class AppLocalizations {
   /// **'Saving your Plex libraries…'**
   String get ctrlPlexSaving;
 
+  /// No description provided for @ctrlAbsRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore your saved Audiobookshelf sign-in from this device. {remedy}'**
+  String ctrlAbsRestoreFailed(String remedy);
+
+  /// No description provided for @ctrlAbsSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your Audiobookshelf sign-in on this device. {remedy}'**
+  String ctrlAbsSaveFailed(String remedy);
+
+  /// No description provided for @ctrlAbsRenewSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your renewed Audiobookshelf sign-in on this device, so you may have to sign in again after restarting Linthra. {remedy}'**
+  String ctrlAbsRenewSaveFailed(String remedy);
+
+  /// No description provided for @ctrlAbsRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove your Audiobookshelf sign-in from this device. {remedy}'**
+  String ctrlAbsRemoveFailed(String remedy);
+
+  /// No description provided for @ctrlAbsSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out. Your Audiobookshelf settings were cleared.'**
+  String get ctrlAbsSignedOut;
+
+  /// No description provided for @ctrlAbsSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in to Audiobookshelf.'**
+  String get ctrlAbsSignedIn;
+
+  /// No description provided for @ctrlAbsSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {who}.'**
+  String ctrlAbsSignedInAs(String who);
+
+  /// No description provided for @ctrlAbsReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached an Audiobookshelf server. Sign in to continue.'**
+  String get ctrlAbsReached;
+
+  /// No description provided for @ctrlAbsReachedVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached Audiobookshelf {version}. Sign in to continue.'**
+  String ctrlAbsReachedVersion(String version);
+
+  /// No description provided for @ctrlAbsNotReachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the server. Check the address and that you\'re online.'**
+  String get ctrlAbsNotReachable;
+
+  /// No description provided for @ctrlAbsUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your username or password was not accepted by the server.'**
+  String get ctrlAbsUnauthorized;
+
+  /// No description provided for @ctrlAbsUsernameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Audiobookshelf username.'**
+  String get ctrlAbsUsernameMissing;
+
+  /// No description provided for @ctrlAbsSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Audiobookshelf sign-in is no longer valid. Sign out in Settings, then sign in again to keep browsing.'**
+  String get ctrlAbsSessionExpired;
+
+  /// No description provided for @ctrlAbsNotAbs.
+  ///
+  /// In en, this message translates to:
+  /// **'That address responded, but it doesn\'t look like an Audiobookshelf server. Double-check the URL.'**
+  String get ctrlAbsNotAbs;
+
+  /// No description provided for @ctrlAbsServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'The Audiobookshelf server reported an error (HTTP {status}). Try again in a moment.'**
+  String ctrlAbsServerError(int status);
+
+  /// No description provided for @ctrlAbsUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Audiobookshelf server returned a response Linthra could not use. It may be running an unsupported version.'**
+  String get ctrlAbsUnsupported;
+
   /// No description provided for @autoSkipIntroDetails.
   ///
   /// In en, this message translates to:
