@@ -878,6 +878,7 @@
   "ctrlSignedInYou": "you",
   "ctrlJellyfinNotReachable": "Couldn't reach the server. Check the address and that you're online. If your server is behind Cloudflare, make sure the tunnel is running.",
   "ctrlJellyfinUnauthorized": "Your username or password was not accepted by the server.",
+  "ctrlJellyfinUsernameMissing": "Enter your Jellyfin username.",
   "ctrlJellyfinNotJellyfin": "That address responded, but it doesn't look like a Jellyfin server. Double-check the URL — if you use Cloudflare, confirm the domain points to your Jellyfin instance.",
   "ctrlJellyfinServerError": "The Jellyfin server reported an error (HTTP {status}). Try again in a moment.",
   "@ctrlJellyfinServerError": {

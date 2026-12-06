@@ -56,10 +56,7 @@ class JellyfinAuthenticator {
     final String baseUrl = JellyfinServerUrl.normalize(rawUrl);
     final String trimmedUsername = username.trim();
     if (trimmedUsername.isEmpty) {
-      throw const JellyfinException(
-        'Enter your Jellyfin username.',
-        kind: JellyfinErrorKind.unauthorized,
-      );
+      throw const JellyfinException.usernameMissing();
     }
 
     // Reuse a known server info, else read it now so the session captures the

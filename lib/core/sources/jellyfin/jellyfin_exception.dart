@@ -49,6 +49,13 @@ enum JellyfinErrorKind {
   unexpected,
 }
 
+/// A failure that its [JellyfinErrorKind] alone doesn't tell apart from others
+/// of the same kind.
+enum JellyfinFault {
+  /// Sign-in was attempted with an empty username, before any request.
+  usernameMissing,
+}
+
 /// The single typed error the Jellyfin layer throws.
 ///
 /// Mirrors how local scanning surfaces one [FolderScanException]: callers get a
@@ -64,13 +71,23 @@ class JellyfinException implements Exception {
     this.message, {
     this.kind = JellyfinErrorKind.unexpected,
     this.statusCode,
+    this.fault,
   }) : urlProblem = null;
 
   /// The typed address-format failure. The caller supplies a specific reason
   /// (what was wrong with the input) since only it knows the context.
   const JellyfinException.invalidUrl(this.message, [this.urlProblem])
       : kind = JellyfinErrorKind.invalidUrl,
-        statusCode = null;
+        statusCode = null,
+        fault = null;
+
+  /// Sign-in without a username. Caught before any request is made.
+  const JellyfinException.usernameMissing()
+      : message = 'Enter your Jellyfin username.',
+        kind = JellyfinErrorKind.unauthorized,
+        statusCode = null,
+        urlProblem = null,
+        fault = JellyfinFault.usernameMissing;
 
   factory JellyfinException.notReachable() => const JellyfinException(
         "Couldn't reach the server. Check the address and that you're online. "
@@ -143,6 +160,9 @@ class JellyfinException implements Exception {
   /// What was wrong with the typed address, for [JellyfinErrorKind.invalidUrl].
   /// The UI words it in the app language; [message] stays the English text.
   final ServerUrlErrorKind? urlProblem;
+
+  /// Which failure this is, when [kind] alone doesn't say.
+  final JellyfinFault? fault;
 
   @override
   String toString() => message;

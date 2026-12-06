@@ -1379,6 +1379,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Your username or password was not accepted by the server.';
 
   @override
+  String get ctrlJellyfinUsernameMissing => 'Enter your Jellyfin username.';
+
+  @override
   String get ctrlJellyfinNotJellyfin =>
       'That address responded, but it doesn\'t look like a Jellyfin server. Double-check the URL — if you use Cloudflare, confirm the domain points to your Jellyfin instance.';
 

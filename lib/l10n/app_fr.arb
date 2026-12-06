@@ -379,6 +379,7 @@
   "ctrlSignedInYou": "vous",
   "ctrlJellyfinNotReachable": "Impossible de joindre le serveur. Vérifiez l’adresse et que vous êtes en ligne. Si votre serveur est derrière Cloudflare, vérifiez que le tunnel fonctionne.",
   "ctrlJellyfinUnauthorized": "Le serveur n’a pas accepté votre nom d’utilisateur ou votre mot de passe.",
+  "ctrlJellyfinUsernameMissing": "Saisissez votre nom d’utilisateur Jellyfin.",
   "ctrlJellyfinNotJellyfin": "Cette adresse a répondu, mais ce n’est pas un serveur Jellyfin. Vérifiez l’URL. Si vous utilisez Cloudflare, vérifiez que le domaine pointe vers votre instance Jellyfin.",
   "ctrlJellyfinServerError": "Le serveur Jellyfin a signalé une erreur (HTTP {status}). Réessayez dans un instant.",
   "ctrlJellyfinWebPage": "Votre serveur a renvoyé une page web au lieu de l’audio. Vérifiez votre accès Cloudflare/Jellyfin.",

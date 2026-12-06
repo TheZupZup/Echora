@@ -111,6 +111,7 @@ void main() {
       final List<JellyfinException> failures = <JellyfinException>[
         JellyfinException.notReachable(),
         JellyfinException.unauthorized(),
+        const JellyfinException.usernameMissing(),
         JellyfinException.notJellyfin(),
         JellyfinException.serverError(502),
         JellyfinException.webPage(),

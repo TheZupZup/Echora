@@ -89,7 +89,9 @@ String jellyfinErrorMessage(AppLocalizations l10n, JellyfinException error) {
     case JellyfinErrorKind.notReachable:
       return l10n.ctrlJellyfinNotReachable;
     case JellyfinErrorKind.unauthorized:
-      return l10n.ctrlJellyfinUnauthorized;
+      return error.fault == JellyfinFault.usernameMissing
+          ? l10n.ctrlJellyfinUsernameMissing
+          : l10n.ctrlJellyfinUnauthorized;
     case JellyfinErrorKind.notJellyfin:
       return l10n.ctrlJellyfinNotJellyfin;
     case JellyfinErrorKind.serverError:

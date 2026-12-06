@@ -1409,6 +1409,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le serveur n’a pas accepté votre nom d’utilisateur ou votre mot de passe.';
 
   @override
+  String get ctrlJellyfinUsernameMissing =>
+      'Saisissez votre nom d’utilisateur Jellyfin.';
+
+  @override
   String get ctrlJellyfinNotJellyfin =>
       'Cette adresse a répondu, mais ce n’est pas un serveur Jellyfin. Vérifiez l’URL. Si vous utilisez Cloudflare, vérifiez que le domaine pointe vers votre instance Jellyfin.';
 

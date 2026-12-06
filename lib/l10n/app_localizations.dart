@@ -2375,6 +2375,12 @@ abstract class AppLocalizations {
   /// **'Your username or password was not accepted by the server.'**
   String get ctrlJellyfinUnauthorized;
 
+  /// No description provided for @ctrlJellyfinUsernameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Jellyfin username.'**
+  String get ctrlJellyfinUsernameMissing;
+
   /// No description provided for @ctrlJellyfinNotJellyfin.
   ///
   /// In en, this message translates to:
