@@ -4,8 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/routes.dart';
 import '../../core/models/smart_playlist.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/loading_indicator.dart';
+import 'smart_mix_labels.dart';
 import 'smart_mix_providers.dart';
 
 /// The "Smart mixes" section: automatic, Made-by-Linthra collections built from
@@ -19,16 +21,16 @@ class SmartMixesScreen extends ConsumerWidget {
     final AsyncValue<List<SmartMixSummary>> mixes =
         ref.watch(smartMixesProvider);
     return Scaffold(
-      appBar: AppBar(title: const Text('Smart mixes')),
+      appBar: AppBar(title: Text(context.l10n.mixesTitle)),
       body: mixes.when(
         // Recomputed on every play, heart, download and library change: keep
         // the mixes on screen until the new counts are ready.
         skipLoadingOnReload: true,
-        loading: () => const LoadingIndicator(label: 'Loading smart mixes'),
-        error: (_, __) => const EmptyState(
+        loading: () => LoadingIndicator(label: context.l10n.mixesLoading),
+        error: (_, __) => EmptyState(
           icon: Icons.error_outline,
-          title: "Couldn't build your mixes",
-          message: 'Try again in a moment.',
+          title: context.l10n.mixesBuildFailed,
+          message: context.l10n.commonTryAgainInAMoment,
         ),
         data: (List<SmartMixSummary> items) => ListView.builder(
           padding: const EdgeInsets.only(bottom: 88),
@@ -56,13 +58,13 @@ class _SmartMixTile extends StatelessWidget {
         child: Icon(iconFor(summary.mix.kind), color: accent),
       ),
       title: Text(
-        summary.mix.title,
+        smartMixTitle(context.l10n, summary.mix.kind),
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
       subtitle: Text(
-        '${summary.mix.description} · '
-        '$count ${count == 1 ? 'song' : 'songs'}',
+        '${smartMixDescription(context.l10n, summary.mix.kind)} · '
+        '${context.l10n.playlistSongCount(count)}',
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),

@@ -404,6 +404,7 @@ class _SelectedFolderRow extends StatelessWidget {
           const SizedBox(height: AppSpacing.xs),
           LocalRootProblemPanel(
             presentation: localRootProblemPresentation(
+              context.l10n,
               fault,
               location: location,
             ),

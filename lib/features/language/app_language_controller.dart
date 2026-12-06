@@ -1,3 +1,5 @@
+import 'dart:ui' show PlatformDispatcher;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -19,6 +21,21 @@ final initialAppLanguageProvider = Provider<AppLanguage>((ref) {
 /// notification, Android Auto, tray), so nothing is left half translated.
 final appliedAppLanguageProvider = Provider<AppLanguage>((ref) {
   return ref.watch(initialAppLanguageProvider);
+});
+
+/// The strings for the session language, for code that has no `BuildContext`
+/// (controllers, the media session, the tray). Widgets use `context.l10n`.
+///
+/// Resolved the same way `MaterialApp` resolves its locale, and fixed for the
+/// session like [appliedAppLanguageProvider].
+final appStringsProvider = Provider<AppLocalizations>((ref) {
+  final Locale? forced = ref.watch(appliedAppLanguageProvider).locale;
+  return lookupAppLocalizations(
+    resolveAppLocale(
+      forced == null ? PlatformDispatcher.instance.locales : <Locale>[forced],
+      AppLocalizations.supportedLocales,
+    ),
+  );
 });
 
 /// The language the user picked, which may still be waiting for a restart.
