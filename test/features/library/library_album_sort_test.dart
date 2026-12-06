@@ -24,10 +24,13 @@ import 'package:linthra/features/library/widgets/album_grid_card.dart';
 import 'package:linthra/features/library/widgets/song_sort_button.dart';
 import 'package:linthra/features/library/widgets/track_tile.dart';
 import 'package:linthra/features/player/player_providers.dart';
+import 'package:linthra/l10n/app_localizations_en.dart';
 
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
 import 'fake_remote_track_downloader.dart';
+
+final AppLocalizationsEn _l10n = AppLocalizationsEn();
 
 /// "Ancient" has been on Jellyfin since 2020, but Linthra only synced it
 /// yesterday. "Brand New" went up on Jellyfin this week, one song a day later
@@ -184,7 +187,7 @@ Future<void> _sortAlbumsBy(WidgetTester tester, AlbumSort sort) async {
   await tester.tap(_albumSort);
   await tester.pumpAndSettle();
   // The current order's label is on the button too; the menu is drawn last.
-  await tester.tap(find.text(albumSortLabel(sort)).last);
+  await tester.tap(find.text(albumSortLabel(_l10n, sort)).last);
   await tester.pumpAndSettle();
 }
 
@@ -269,7 +272,7 @@ void main() {
 
       for (final AlbumSort sort in AlbumSort.values) {
         await _sortAlbumsBy(tester, sort);
-        expect(_label(tester, _albumSort), albumSortLabel(sort));
+        expect(_label(tester, _albumSort), albumSortLabel(_l10n, sort));
         expect(_albums(tester), _expected[sort], reason: '$sort');
       }
     });
@@ -338,7 +341,7 @@ void main() {
     );
     expect(
       _label(tester, find.byKey(const Key('library_song_sort'))),
-      songSortLabel(SongSort.newestAdded),
+      songSortLabel(_l10n, SongSort.newestAdded),
     );
   });
 }

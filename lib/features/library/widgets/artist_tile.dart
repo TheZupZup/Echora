@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/catalog/library_grouping.dart';
 import '../../../core/models/artist.dart';
 import '../../../core/models/track.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/focus/focus_ring.dart';
 import '../../../shared/widgets/artwork_image.dart';
 import '../../../shared/widgets/context_menu_region.dart';
@@ -37,7 +38,7 @@ class ArtistTile extends ConsumerWidget {
     // own buttons already do; the long-press stays exactly the
     // add-to-playlist shortcut a phone has always had.
     return ContextMenuRegion<CollectionAction>(
-      itemBuilder: (BuildContext context) => collectionMenuItems(),
+      itemBuilder: (BuildContext context) => collectionMenuItems(context.l10n),
       onSelected: (CollectionAction action) =>
           runCollectionAction(context, ref, action, _tracks(ref)),
       child: FocusRing(
