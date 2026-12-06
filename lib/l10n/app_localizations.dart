@@ -527,6 +527,114 @@ abstract class AppLocalizations {
   /// **'About'**
   String get settingsAboutTitle;
 
+  /// No description provided for @onboardingWelcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back to Linthra'**
+  String get onboardingWelcomeBack;
+
+  /// No description provided for @onboardingWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Linthra'**
+  String get onboardingWelcome;
+
+  /// No description provided for @onboardingTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your music. Your servers. Your choice.'**
+  String get onboardingTagline;
+
+  /// No description provided for @onboardingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra brings local music, Jellyfin, Navidrome / Subsonic and Plex into one private, open-source library.'**
+  String get onboardingIntro;
+
+  /// No description provided for @onboardingExploreSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore music sources'**
+  String get onboardingExploreSources;
+
+  /// No description provided for @onboardingGetStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingGetStarted;
+
+  /// No description provided for @onboardingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get onboardingDone;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip for now'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingLocalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Local music'**
+  String get onboardingLocalTitle;
+
+  /// No description provided for @onboardingLocalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A folder on this phone or an SD card'**
+  String get onboardingLocalSubtitle;
+
+  /// No description provided for @onboardingJellyfinSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stream your personal Jellyfin music library'**
+  String get onboardingJellyfinSubtitle;
+
+  /// No description provided for @onboardingSubsonicSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to a Subsonic-compatible server'**
+  String get onboardingSubsonicSubtitle;
+
+  /// No description provided for @onboardingPlexSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use music from your Plex server'**
+  String get onboardingPlexSubtitle;
+
+  /// No description provided for @onboardingBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get onboardingBack;
+
+  /// No description provided for @onboardingWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is your music?'**
+  String get onboardingWhere;
+
+  /// No description provided for @onboardingPickSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one source to start. You can add the others later from Settings → Connections.'**
+  String get onboardingPickSource;
+
+  /// No description provided for @onboardingBackToLinthra.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Linthra'**
+  String get onboardingBackToLinthra;
+
+  /// No description provided for @onboardingCardSettingUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}. {subtitle}. Setting up'**
+  String onboardingCardSettingUp(String title, String subtitle);
+
   /// No description provided for @settingsAboutSubtitle.
   ///
   /// In en, this message translates to:

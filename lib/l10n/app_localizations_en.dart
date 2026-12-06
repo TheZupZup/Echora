@@ -316,6 +316,66 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAboutTitle => 'About';
 
   @override
+  String get onboardingWelcomeBack => 'Welcome back to Linthra';
+
+  @override
+  String get onboardingWelcome => 'Welcome to Linthra';
+
+  @override
+  String get onboardingTagline => 'Your music. Your servers. Your choice.';
+
+  @override
+  String get onboardingIntro =>
+      'Linthra brings local music, Jellyfin, Navidrome / Subsonic and Plex into one private, open-source library.';
+
+  @override
+  String get onboardingExploreSources => 'Explore music sources';
+
+  @override
+  String get onboardingGetStarted => 'Get started';
+
+  @override
+  String get onboardingDone => 'Done';
+
+  @override
+  String get onboardingSkip => 'Skip for now';
+
+  @override
+  String get onboardingLocalTitle => 'Local music';
+
+  @override
+  String get onboardingLocalSubtitle => 'A folder on this phone or an SD card';
+
+  @override
+  String get onboardingJellyfinSubtitle =>
+      'Stream your personal Jellyfin music library';
+
+  @override
+  String get onboardingSubsonicSubtitle =>
+      'Connect to a Subsonic-compatible server';
+
+  @override
+  String get onboardingPlexSubtitle => 'Use music from your Plex server';
+
+  @override
+  String get onboardingBack => 'Back';
+
+  @override
+  String get onboardingWhere => 'Where is your music?';
+
+  @override
+  String get onboardingPickSource =>
+      'Pick one source to start. You can add the others later from Settings → Connections.';
+
+  @override
+  String get onboardingBackToLinthra => 'Back to Linthra';
+
+  @override
+  String onboardingCardSettingUp(String title, String subtitle) {
+    return '$title. $subtitle. Setting up';
+  }
+
+  @override
   String get settingsAboutSubtitle => 'Version, help, and project links';
 
   @override
