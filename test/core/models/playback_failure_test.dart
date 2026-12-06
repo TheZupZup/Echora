@@ -61,15 +61,6 @@ void main() {
         <PlaybackFailureKind>[PlaybackFailureKind.playbackEngineUnavailable],
       );
     });
-
-    test('every kind has its own short label for the mini-player', () {
-      final Set<String> labels = <String>{
-        for (final PlaybackFailureKind kind in PlaybackFailureKind.values)
-          kind.shortLabel,
-      };
-
-      expect(labels, hasLength(PlaybackFailureKind.values.length));
-    });
   });
 
   group('classifying the failures playback already has', () {

@@ -7,6 +7,8 @@ import '../../../app/dimens.dart';
 import '../../../core/models/cast_state.dart';
 import '../../../core/services/cast/cast_service.dart';
 import '../../../data/repositories/cast_receiver_pin_store_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/widgets/empty_state.dart';
 import 'cast_providers.dart';
 
@@ -75,7 +77,8 @@ class _CastDevicesSheetState extends ConsumerState<CastDevicesSheet> {
                 children: [
                   Icon(Icons.cast, color: theme.colorScheme.primary),
                   const SizedBox(width: AppSpacing.sm),
-                  Text('Cast', style: theme.textTheme.titleMedium),
+                  Text(context.l10n.castTitle,
+                      style: theme.textTheme.titleMedium),
                 ],
               ),
             ),
@@ -112,11 +115,9 @@ class _Body extends ConsumerWidget {
         child: EmptyState(
           icon: Icons.cast,
           title: reason != null
-              ? 'Casting is temporarily unavailable'
-              : 'Casting isn\'t available here',
-          message: reason ??
-              'Streaming to Chromecast needs Android or iOS. The control '
-                  'is here; pick a device on a supported platform to cast.',
+              ? context.l10n.castTemporarilyUnavailable
+              : context.l10n.castNotAvailableHere,
+          message: reason ?? context.l10n.castNeedsMobile,
         ),
       );
     }
@@ -140,15 +141,14 @@ class _Body extends ConsumerWidget {
           children: [
             EmptyState(
               icon: Icons.cast,
-              title: 'No cast devices',
-              message: state.message ??
-                  'Make sure a cast device is on the same Wi-Fi network.',
+              title: context.l10n.castNoDevices,
+              message: state.message ?? context.l10n.castSameWifi,
             ),
             const SizedBox(height: AppSpacing.sm),
             TextButton.icon(
               onPressed: service.startDiscovery,
               icon: const Icon(Icons.refresh),
-              label: const Text('Search again'),
+              label: Text(context.l10n.castSearchAgain),
             ),
           ],
         ),
@@ -166,7 +166,7 @@ class _Body extends ConsumerWidget {
             const CircularProgressIndicator(),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'Connecting to $name…',
+              context.l10n.castConnectingTo(name),
               textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyMedium,
             ),
@@ -178,25 +178,25 @@ class _Body extends ConsumerWidget {
     final devices = state.devices;
     if (devices.isEmpty) {
       if (state.isDiscovering) {
-        return const Padding(
+        return Padding(
           padding: _pad,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(height: AppSpacing.md),
-              CircularProgressIndicator(),
-              SizedBox(height: AppSpacing.md),
-              Text('Searching for devices…', textAlign: TextAlign.center),
+              const SizedBox(height: AppSpacing.md),
+              const CircularProgressIndicator(),
+              const SizedBox(height: AppSpacing.md),
+              Text(context.l10n.castSearching, textAlign: TextAlign.center),
             ],
           ),
         );
       }
-      return const Padding(
+      return Padding(
         padding: _pad,
         child: EmptyState(
           icon: Icons.cast,
-          title: 'No devices found',
-          message: 'Make sure a cast device is on the same Wi-Fi network.',
+          title: context.l10n.castNoDevicesFound,
+          message: context.l10n.castSameWifi,
         ),
       );
     }
@@ -270,17 +270,16 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
   /// the dialog says what it costs. Nothing in the trust path calls this: see
   /// [CastReceiverPinStore.forget] and docs/design/cast-hardened.md.
   Future<void> _forget() async {
+    final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final String name = widget.device.name;
 
     final bool confirmed = await showDialog<bool>(
           context: context,
           builder: (BuildContext context) => AlertDialog(
-            title: const Text('Forget this device?'),
+            title: Text(l10n.castForgetDeviceQuestion),
             content: Text(
-              "Linthra will stop checking that $name is the same device it "
-              'cast to before, and will trust whichever device answers to that '
-              'name next time. Do this if you replaced it.',
+              l10n.castForgetDeviceBody(name),
             ),
             actions: [
               // Cancel takes the keyboard: Enter on a dialog that just opened
@@ -288,11 +287,11 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
               TextButton(
                 autofocus: true,
                 onPressed: () => Navigator.of(context).pop(false),
-                child: const Text('Cancel'),
+                child: Text(l10n.commonCancel),
               ),
               TextButton(
                 onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Forget'),
+                child: Text(l10n.castForget),
               ),
             ],
           ),
@@ -306,7 +305,7 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
       // A store that could not drop the pin has not dropped it, and the user
       // would otherwise reconnect into the same refusal with no idea why.
       messenger.showSnackBar(
-        SnackBar(content: Text("Linthra couldn't forget $name.")),
+        SnackBar(content: Text(l10n.castForgetFailed(name))),
       );
       return;
     }
@@ -314,8 +313,7 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
 
     ref.invalidate(castDeviceIsPinnedProvider(widget.device.id));
     messenger.showSnackBar(
-      SnackBar(
-          content: Text('Linthra will check $name again when it connects.')),
+      SnackBar(content: Text(context.l10n.castForgotten(name))),
     );
   }
 
@@ -337,22 +335,22 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
       selected: widget.isConnected,
       leading: Icon(
         widget.isConnected ? Icons.cast_connected : Icons.cast,
-        semanticLabel: widget.isConnected ? 'Connected' : null,
+        semanticLabel: widget.isConnected ? context.l10n.castConnected : null,
       ),
       title: Text(widget.device.name),
       trailing: widget.isConnected
           ? TextButton(
               onPressed: widget.service.disconnect,
-              child: const Text('Disconnect'),
+              child: Text(context.l10n.castDisconnect),
             )
           : canForget
               ? PopupMenuButton<void>(
                   icon: const Icon(Icons.more_vert),
-                  tooltip: 'More options for ${widget.device.name}',
+                  tooltip: context.l10n.castMoreOptions(widget.device.name),
                   itemBuilder: (BuildContext context) => [
                     PopupMenuItem<void>(
                       onTap: () => unawaited(_forget()),
-                      child: const Text('Forget this device'),
+                      child: Text(context.l10n.castForgetDevice),
                     ),
                   ],
                 )
@@ -425,7 +423,7 @@ class _CastVolumeControlsState extends State<CastVolumeControls> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Cast volume',
+            context.l10n.castVolume,
             style: theme.textTheme.labelLarge?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
             ),
@@ -441,7 +439,8 @@ class _CastVolumeControlsState extends State<CastVolumeControls> {
                 // Selected while muted, so mute reads as the toggle it is
                 // rather than as two buttons that swap places.
                 isSelected: muted,
-                tooltip: muted ? 'Unmute' : 'Mute',
+                tooltip:
+                    muted ? context.l10n.playerUnmute : context.l10n.playerMute,
               ),
               Expanded(
                 child: Slider(
@@ -452,7 +451,7 @@ class _CastVolumeControlsState extends State<CastVolumeControls> {
                   // instead of reading the heading above it first. Semantics
                   // only: the value indicator `label` can also drive is shown
                   // `onlyForDiscrete`, and this slider is continuous.
-                  label: 'Cast volume',
+                  label: context.l10n.castVolume,
                   semanticFormatterCallback: (double value) =>
                       '${(value * 100).round()}%',
                 ),
@@ -463,7 +462,7 @@ class _CastVolumeControlsState extends State<CastVolumeControls> {
             Padding(
               padding: const EdgeInsets.only(left: AppSpacing.sm),
               child: Text(
-                "This device doesn't support volume control from Linthra.",
+                context.l10n.castNoVolumeControl,
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                 ),

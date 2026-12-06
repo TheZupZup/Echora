@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/models/playback_failure.dart';
 import '../../../core/services/playback_controller.dart';
+import '../../../l10n/l10n_context.dart';
 import '../player_providers.dart';
 import 'playback_error_notice.dart';
 
@@ -76,10 +77,8 @@ class _AutoSkipNoticeState extends ConsumerState<AutoSkipNotice> {
     final Color onColor = theme.colorScheme.onSecondaryContainer;
     final PendingAutoSkip autoSkip = widget.autoSkip;
     final int seconds = autoSkip.secondsLeft(_now());
-    final String countdown = seconds > 0
-        ? 'Skipping to the next song in $seconds '
-            '${seconds == 1 ? 'second' : 'seconds'}.'
-        : 'Skipping to the next song…';
+    final String countdown =
+        context.l10n.autoSkipCountdown(seconds > 0 ? seconds : 0);
     final double progress = autoSkip.countdown.inMilliseconds <= 0
         ? 1
         : 1 -
@@ -106,8 +105,7 @@ class _AutoSkipNoticeState extends ConsumerState<AutoSkipNotice> {
           Semantics(
             container: true,
             liveRegion: true,
-            label: "Couldn't play this song. ${autoSkip.failure.message} "
-                'Linthra will skip to the next song shortly.',
+            label: context.l10n.autoSkipAnnouncement(autoSkip.failure.message),
             child: ExcludeSemantics(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -155,7 +153,7 @@ class _AutoSkipNoticeState extends ConsumerState<AutoSkipNotice> {
             key: AutoSkipNotice.stayKey,
             onPressed: _acted ? null : _stay,
             icon: const Icon(Icons.close, size: 18),
-            label: const Text('Stay on this track'),
+            label: Text(context.l10n.autoSkipStay),
             style: TextButton.styleFrom(foregroundColor: onColor),
           ),
         ],

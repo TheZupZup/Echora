@@ -261,4 +261,338 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerPositionUnknown => 'Unknown';
+
+  @override
+  String get castTitle => 'Cast';
+
+  @override
+  String get castTemporarilyUnavailable => 'Casting is temporarily unavailable';
+
+  @override
+  String get castNotAvailableHere => 'Casting isn\'t available here';
+
+  @override
+  String get castNeedsMobile =>
+      'Streaming to Chromecast needs Android or iOS. The control is here; pick a device on a supported platform to cast.';
+
+  @override
+  String get castNoDevices => 'No cast devices';
+
+  @override
+  String get castSameWifi =>
+      'Make sure a cast device is on the same Wi-Fi network.';
+
+  @override
+  String get castSearchAgain => 'Search again';
+
+  @override
+  String castConnectingTo(String device) {
+    return 'Connecting to $device…';
+  }
+
+  @override
+  String get castSearching => 'Searching for devices…';
+
+  @override
+  String get castNoDevicesFound => 'No devices found';
+
+  @override
+  String get castForgetDeviceQuestion => 'Forget this device?';
+
+  @override
+  String castForgetDeviceBody(String device) {
+    return 'Linthra will stop checking that $device is the same device it cast to before, and will trust whichever device answers to that name next time. Do this if you replaced it.';
+  }
+
+  @override
+  String get commonCancel => 'Cancel';
+
+  @override
+  String get castForget => 'Forget';
+
+  @override
+  String castForgetFailed(String device) {
+    return 'Linthra couldn\'t forget $device.';
+  }
+
+  @override
+  String castForgotten(String device) {
+    return 'Linthra will check $device again when it connects.';
+  }
+
+  @override
+  String get castConnected => 'Connected';
+
+  @override
+  String get castDisconnect => 'Disconnect';
+
+  @override
+  String castMoreOptions(String device) {
+    return 'More options for $device';
+  }
+
+  @override
+  String get castForgetDevice => 'Forget this device';
+
+  @override
+  String get castVolume => 'Cast volume';
+
+  @override
+  String get castNoVolumeControl =>
+      'This device doesn\'t support volume control from Linthra.';
+
+  @override
+  String get castTooltipUnavailable => 'Cast (temporarily unavailable)';
+
+  @override
+  String get castTooltipComingSoon => 'Cast (coming soon)';
+
+  @override
+  String playerFailureSkipping(String reason) {
+    return '$reason, skipping to the next song';
+  }
+
+  @override
+  String get failureKindPlaybackProblem => 'Playback problem';
+
+  @override
+  String get failureKindFileUnavailable => 'File unavailable';
+
+  @override
+  String get failureKindSignInNeeded => 'Sign-in needed';
+
+  @override
+  String get failureKindCantPlay => 'Can\'t play this track';
+
+  @override
+  String get failureKindEngineUnavailable => 'Audio engine unavailable';
+
+  @override
+  String get autoSkipIntroTitle => 'Sorry, Linthra couldn\'t play this song';
+
+  @override
+  String get autoSkipIntroBody =>
+      'Linthra can automatically move to the next song when a track can\'t be played after its recovery attempts, so your music doesn\'t stop.';
+
+  @override
+  String autoSkipWhatHappened(String reason) {
+    return 'What happened: $reason.';
+  }
+
+  @override
+  String get autoSkipIntroDetails =>
+      'Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.';
+
+  @override
+  String get autoSkipAllow => 'Allow automatic skip';
+
+  @override
+  String get commonNotNow => 'Not now';
+
+  @override
+  String get commonHideDetails => 'Hide details';
+
+  @override
+  String get commonDetails => 'Details';
+
+  @override
+  String get lyricsPlayFromLine => 'Play from this line';
+
+  @override
+  String get queueSaveAsPlaylist => 'Save queue as playlist';
+
+  @override
+  String get queueClear => 'Clear';
+
+  @override
+  String get queueClose => 'Close queue';
+
+  @override
+  String get queuePreviouslyPlayed => 'Previously played';
+
+  @override
+  String get queueNowPlaying => 'Now playing';
+
+  @override
+  String get queueUpNext => 'Up next';
+
+  @override
+  String get queueRecentlyPlayed => 'Recently played';
+
+  @override
+  String playlistSavedSongs(int count, String playlist) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Saved $count songs to “$playlist”.',
+      one: 'Saved 1 song to “$playlist”.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get queuePlayedToEnd => 'Played to the end';
+
+  @override
+  String get queueSkipped => 'Skipped';
+
+  @override
+  String queueHistoryNote(int count) {
+    return 'The last $count tracks of this session. Nothing is saved to disk.';
+  }
+
+  @override
+  String get queueRemove => 'Remove from queue';
+
+  @override
+  String get queueEmptyUpNext =>
+      'Nothing up next. Use “Play next” or “Add to queue” from any song.';
+
+  @override
+  String get queueEmptyMessage => 'Pick a track to start a queue.';
+
+  @override
+  String unsavedPlaylistSongs(String playlist) {
+    return 'Couldn\'t save the songs for “$playlist”. Check that your device has free storage, then try again.';
+  }
+
+  @override
+  String get unsavedFavorite =>
+      'Couldn\'t save that favorite. Check that your device has free storage, then try again.';
+
+  @override
+  String get unsavedPlaylistChange =>
+      'Couldn\'t save that playlist change. Check that your device has free storage, then try again.';
+
+  @override
+  String get unsavedPlayHistory =>
+      'Couldn\'t save your listening history. Check that your device has free storage, then try again.';
+
+  @override
+  String get unsavedLibraryAdded =>
+      'Couldn\'t save when your songs were added. Check that your device has free storage, then try again.';
+
+  @override
+  String get unsavedTrackMoves =>
+      'Couldn\'t save where your moved songs went. Check that your device has free storage, then try again.';
+
+  @override
+  String unsavedOtherRemovals(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Couldn\'t save the other $count removals. Check that your device has free storage, then try again.',
+      one:
+          'Couldn\'t save the other removal. Check that your device has free storage, then try again.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lyricsLoading => 'Loading lyrics';
+
+  @override
+  String get lyricsLoadFailed => 'Couldn\'t load lyrics';
+
+  @override
+  String get commonCheckConnection => 'Check your connection and try again.';
+
+  @override
+  String get lyricsNone => 'No lyrics available yet.';
+
+  @override
+  String get lyricsNoneHint =>
+      'They\'ll appear here when your server has them.';
+
+  @override
+  String failureSource(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get failureWhatYouCanDo => 'What you can do';
+
+  @override
+  String get commonCopyDiagnostics => 'Copy diagnostics';
+
+  @override
+  String get failureDiagnosticsCopied => 'Copied. Paste it into a bug report.';
+
+  @override
+  String get failureDiagnosticsCopyFailed => 'Couldn\'t copy the diagnostics.';
+
+  @override
+  String get failureDiagnosticsHint =>
+      'For a bug report: versions, what failed and the source\'s state. Never passwords, tokens, server addresses or file paths.';
+
+  @override
+  String get sleepTimerPauseAfter => 'Pause playback after';
+
+  @override
+  String get sleepTimerCustom => 'Custom';
+
+  @override
+  String get sleepTimerPausingIn => 'Pausing playback in';
+
+  @override
+  String get sleepTimerCancel => 'Cancel timer';
+
+  @override
+  String get sleepTimerInvalidMinutes => 'Enter a whole number of minutes.';
+
+  @override
+  String get sleepTimerCustomTitle => 'Custom sleep timer';
+
+  @override
+  String get sleepTimerMinutes => 'Minutes';
+
+  @override
+  String get sleepTimerStart => 'Start';
+
+  @override
+  String get failureDetailsSemantics => 'Details about this problem';
+
+  @override
+  String failurePlayingFrom(String source) {
+    return 'Playing from $source.';
+  }
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get failureTryAnotherSource => 'Try another source';
+
+  @override
+  String get failureSkip => 'Skip';
+
+  @override
+  String get failureTryingAgain => 'Trying again…';
+
+  @override
+  String get failureTryingAnotherSource => 'Trying another source…';
+
+  @override
+  String get failureSkipping => 'Skipping…';
+
+  @override
+  String autoSkipCountdown(int seconds) {
+    String _temp0 = intl.Intl.pluralLogic(
+      seconds,
+      locale: localeName,
+      other: 'Skipping to the next song in $seconds seconds.',
+      one: 'Skipping to the next song in 1 second.',
+      zero: 'Skipping to the next song…',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String autoSkipAnnouncement(String reason) {
+    return 'Couldn\'t play this song. $reason Linthra will skip to the next song shortly.';
+  }
+
+  @override
+  String get autoSkipStay => 'Stay on this track';
 }

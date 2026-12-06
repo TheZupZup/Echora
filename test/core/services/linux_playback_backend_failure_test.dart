@@ -202,7 +202,6 @@ void main() {
       expect(parts.controller.state.status, PlaybackStatus.error);
       expect(failure?.kind, PlaybackFailureKind.playbackEngineUnavailable);
       expect(failure?.message, contains('libmpv'));
-      expect(failure?.shortLabel, 'Audio engine unavailable');
     });
 
     test('offers Retry and nothing else', () async {

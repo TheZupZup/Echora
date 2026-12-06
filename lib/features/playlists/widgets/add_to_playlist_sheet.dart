@@ -5,6 +5,8 @@ import '../../../app/dimens.dart';
 import '../../../core/models/playlist.dart';
 import '../../../core/models/track.dart';
 import '../../../data/repositories/playlist_repository_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/unsaved_change_notice.dart';
 import '../playlist_add.dart';
@@ -146,6 +148,7 @@ class _AddToPlaylistSheet extends ConsumerWidget {
   }
 
   Future<void> _createAndAdd(BuildContext context, WidgetRef ref) async {
+    final AppLocalizations l10n = context.l10n;
     final List<PlaylistSyncTarget> targets =
         ref.read(playlistSyncTargetsProvider);
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
@@ -175,7 +178,7 @@ class _AddToPlaylistSheet extends ConsumerWidget {
         tracks: tracks,
       ),
       // The playlist itself was saved, and is in the list empty.
-      what: 'the songs for “${created.name}”',
+      failureMessage: l10n.unsavedPlaylistSongs(created.name),
     );
     if (plan == null) return;
     messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage)));
