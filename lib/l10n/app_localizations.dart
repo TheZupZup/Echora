@@ -275,6 +275,900 @@ abstract class AppLocalizations {
   /// **'Help keep Linthra free and open source. Support is always optional.'**
   String get settingsSupportCardBody;
 
+  /// No description provided for @libraryLoadingArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading artist'**
+  String get libraryLoadingArtist;
+
+  /// No description provided for @libraryArtistNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist not found'**
+  String get libraryArtistNotFound;
+
+  /// No description provided for @libraryArtistRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'They may have been removed from your library.'**
+  String get libraryArtistRemoved;
+
+  /// No description provided for @libraryAddAllToPlaylist.
+  ///
+  /// In en, this message translates to:
+  /// **'Add all songs to playlist'**
+  String get libraryAddAllToPlaylist;
+
+  /// No description provided for @libraryAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'Albums'**
+  String get libraryAlbums;
+
+  /// No description provided for @librarySongs.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs'**
+  String get librarySongs;
+
+  /// No description provided for @libraryCancelSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel selection'**
+  String get libraryCancelSelection;
+
+  /// No description provided for @libraryPlayAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Play all'**
+  String get libraryPlayAll;
+
+  /// No description provided for @libraryShuffleAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Shuffle all'**
+  String get libraryShuffleAll;
+
+  /// No description provided for @libraryArtists.
+  ///
+  /// In en, this message translates to:
+  /// **'Artists'**
+  String get libraryArtists;
+
+  /// No description provided for @libraryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get libraryAll;
+
+  /// No description provided for @libraryNoSyncedSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'No songs in the synced catalog'**
+  String get libraryNoSyncedSongs;
+
+  /// No description provided for @libraryBrowseFromFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still browse the connected server from Folders.'**
+  String get libraryBrowseFromFolders;
+
+  /// No description provided for @libraryNoSyncedAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'No albums in the synced catalog'**
+  String get libraryNoSyncedAlbums;
+
+  /// No description provided for @librarySortingAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorting your albums'**
+  String get librarySortingAlbums;
+
+  /// No description provided for @libraryPickAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an album to see its songs here.'**
+  String get libraryPickAlbum;
+
+  /// No description provided for @libraryNoSyncedArtists.
+  ///
+  /// In en, this message translates to:
+  /// **'No artists in the synced catalog'**
+  String get libraryNoSyncedArtists;
+
+  /// No description provided for @libraryPickArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an artist to see their albums here.'**
+  String get libraryPickArtist;
+
+  /// No description provided for @librarySortingSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorting your songs'**
+  String get librarySortingSongs;
+
+  /// No description provided for @libraryRemoveOfflineCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove offline copies'**
+  String get libraryRemoveOfflineCopies;
+
+  /// No description provided for @libraryRemoveFromLinthra.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Linthra'**
+  String get libraryRemoveFromLinthra;
+
+  /// No description provided for @librarySyncingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your songs will appear here as soon as they’re in. You can browse the connected server from Folders meanwhile.'**
+  String get librarySyncingMessage;
+
+  /// No description provided for @libraryNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found.'**
+  String get libraryNoResults;
+
+  /// No description provided for @libraryTryDifferentSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search.'**
+  String get libraryTryDifferentSearch;
+
+  /// No description provided for @libraryScanningMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This may take a moment. Your songs will appear here as soon as they\'re in.'**
+  String get libraryScanningMessage;
+
+  /// No description provided for @libraryFoldersUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Your music folder isn\'t available} other{{count} of your music folders aren\'t available}}'**
+  String libraryFoldersUnavailable(int count);
+
+  /// No description provided for @libraryNoMusicFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No music found'**
+  String get libraryNoMusicFound;
+
+  /// No description provided for @libraryNoFolderSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'No music folder selected'**
+  String get libraryNoFolderSelected;
+
+  /// No description provided for @libraryDeviceNoAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Android\'s music library reported no audio on this device.'**
+  String get libraryDeviceNoAudio;
+
+  /// No description provided for @libraryNothingInFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing playable turned up in your {count} music folders.'**
+  String libraryNothingInFolders(int count);
+
+  /// No description provided for @libraryNothingInFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing playable turned up in:\n{folder}'**
+  String libraryNothingInFolder(String folder);
+
+  /// No description provided for @libraryChooseFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a folder on your device to scan for music.'**
+  String get libraryChooseFolderHint;
+
+  /// No description provided for @libraryChooseFolderAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the folder again so Linthra can read it.'**
+  String get libraryChooseFolderAgain;
+
+  /// No description provided for @libraryRescanDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan this device'**
+  String get libraryRescanDevice;
+
+  /// No description provided for @libraryRescanFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan folders'**
+  String get libraryRescanFolders;
+
+  /// No description provided for @libraryRescanFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan folder'**
+  String get libraryRescanFolder;
+
+  /// No description provided for @libraryUseFolderInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a folder instead'**
+  String get libraryUseFolderInstead;
+
+  /// No description provided for @libraryAddAFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a folder'**
+  String get libraryAddAFolder;
+
+  /// No description provided for @libraryChangeFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Change folder'**
+  String get libraryChangeFolder;
+
+  /// No description provided for @librarySelectFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a folder'**
+  String get librarySelectFolder;
+
+  /// No description provided for @libraryLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your library'**
+  String get libraryLoadFailed;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get commonRetry;
+
+  /// No description provided for @libraryLoadingAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading album'**
+  String get libraryLoadingAlbum;
+
+  /// No description provided for @libraryAlbumNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Album not found'**
+  String get libraryAlbumNotFound;
+
+  /// No description provided for @libraryAlbumRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been removed from your library.'**
+  String get libraryAlbumRemoved;
+
+  /// No description provided for @libraryDownloadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all songs'**
+  String get libraryDownloadAll;
+
+  /// No description provided for @libraryMoreAlbumActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More album actions'**
+  String get libraryMoreAlbumActions;
+
+  /// No description provided for @foldersAddMusicFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add music folder'**
+  String get foldersAddMusicFolder;
+
+  /// No description provided for @foldersLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading folders'**
+  String get foldersLoading;
+
+  /// No description provided for @foldersNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No music folders yet'**
+  String get foldersNone;
+
+  /// No description provided for @foldersNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a folder from this device, or connect Jellyfin or Navidrome / Subsonic to browse its folder hierarchy.'**
+  String get foldersNoneHint;
+
+  /// No description provided for @foldersAddFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Add folder'**
+  String get foldersAddFolder;
+
+  /// No description provided for @foldersOnThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device'**
+  String get foldersOnThisDevice;
+
+  /// No description provided for @foldersManageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan, remove or forget these in Settings ▸ Connections ▸ Local music.'**
+  String get foldersManageHint;
+
+  /// No description provided for @foldersLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load folders from {source}.'**
+  String foldersLoadFailed(String source);
+
+  /// No description provided for @foldersNoneReported.
+  ///
+  /// In en, this message translates to:
+  /// **'No music folders reported'**
+  String get foldersNoneReported;
+
+  /// No description provided for @foldersBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to previous folder'**
+  String get foldersBack;
+
+  /// No description provided for @foldersOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this folder.'**
+  String get foldersOpenFailed;
+
+  /// No description provided for @foldersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder is empty'**
+  String get foldersEmpty;
+
+  /// No description provided for @foldersEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No child folders or playable songs were found.'**
+  String get foldersEmptyHint;
+
+  /// No description provided for @commonTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonTryAgain;
+
+  /// No description provided for @libraryRemoveOneQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{title}” from Linthra? This will not delete the original file or server item.'**
+  String libraryRemoveOneQuestion(String title);
+
+  /// No description provided for @libraryRemoveManyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {count} songs from Linthra? This will not delete the original files or server items.'**
+  String libraryRemoveManyQuestion(int count);
+
+  /// No description provided for @commonRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get commonRemove;
+
+  /// No description provided for @libraryRemovedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed “{title}” from Linthra.'**
+  String libraryRemovedOne(String title);
+
+  /// No description provided for @libraryRemovedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {count} songs from Linthra.'**
+  String libraryRemovedMany(int count);
+
+  /// No description provided for @libraryRemoveOfflineCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove offline copy'**
+  String get libraryRemoveOfflineCopy;
+
+  /// No description provided for @libraryRemoveOfflineOneQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove offline copy of “{title}”? You can still stream it if your server is available.'**
+  String libraryRemoveOfflineOneQuestion(String title);
+
+  /// No description provided for @libraryRemoveOfflineManyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove offline copies for {count} songs?'**
+  String libraryRemoveOfflineManyQuestion(int count);
+
+  /// No description provided for @libraryRemovedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Removed offline copy for 1 song.} other{Removed offline copies for {count} songs.}}'**
+  String libraryRemovedOffline(int count);
+
+  /// No description provided for @libraryRemovedOfflineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **' {count} failed.'**
+  String libraryRemovedOfflineFailed(int count);
+
+  /// No description provided for @libraryRemovedOfflineSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **' {count} skipped (currently playing).'**
+  String libraryRemovedOfflineSkipped(int count);
+
+  /// No description provided for @alphabetJumpSymbol.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind, select, artists{Jump to artists starting with a number or symbol} albums{Jump to albums starting with a number or symbol} other{Jump to songs starting with a number or symbol}}'**
+  String alphabetJumpSymbol(String kind);
+
+  /// No description provided for @alphabetJumpNoAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to songs with no album'**
+  String get alphabetJumpNoAlbum;
+
+  /// No description provided for @alphabetJumpNoArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to songs with no artist'**
+  String get alphabetJumpNoArtist;
+
+  /// No description provided for @alphabetJumpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump to {letter}'**
+  String alphabetJumpTo(String letter);
+
+  /// No description provided for @libraryPlayNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Play next'**
+  String get libraryPlayNext;
+
+  /// No description provided for @libraryAddToQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to queue'**
+  String get libraryAddToQueue;
+
+  /// No description provided for @libraryMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get libraryMoreActions;
+
+  /// No description provided for @libraryAddToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get libraryAddToFavorites;
+
+  /// No description provided for @libraryDownloadOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Download for offline'**
+  String get libraryDownloadOffline;
+
+  /// No description provided for @libraryCancelDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get libraryCancelDownload;
+
+  /// No description provided for @libraryRetryDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry download'**
+  String get libraryRetryDownload;
+
+  /// No description provided for @libraryShowAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Show album'**
+  String get libraryShowAlbum;
+
+  /// No description provided for @libraryShowArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Show artist'**
+  String get libraryShowArtist;
+
+  /// No description provided for @localRootSelectAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Select folder again'**
+  String get localRootSelectAgain;
+
+  /// No description provided for @localRootEmptyOnPurpose.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s empty on purpose'**
+  String get localRootEmptyOnPurpose;
+
+  /// No description provided for @localRootRemoveFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove folder'**
+  String get localRootRemoveFolder;
+
+  /// No description provided for @localRootRemoveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Removing a folder only takes it out of Linthra. Your files are never deleted.'**
+  String get localRootRemoveHint;
+
+  /// No description provided for @trackStatusQueued.
+  ///
+  /// In en, this message translates to:
+  /// **'Queued'**
+  String get trackStatusQueued;
+
+  /// No description provided for @trackStatusDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading'**
+  String get trackStatusDownloading;
+
+  /// No description provided for @trackStatusDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get trackStatusDownloadFailed;
+
+  /// No description provided for @trackStatusDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get trackStatusDownloaded;
+
+  /// No description provided for @trackStatusCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Cached for offline play'**
+  String get trackStatusCached;
+
+  /// No description provided for @trackStatusOfflineCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing from offline copy'**
+  String get trackStatusOfflineCopy;
+
+  /// No description provided for @sortTitleAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (A to Z)'**
+  String get sortTitleAsc;
+
+  /// No description provided for @sortTitleDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Title (Z to A)'**
+  String get sortTitleDesc;
+
+  /// No description provided for @sortArtistAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist (A to Z)'**
+  String get sortArtistAsc;
+
+  /// No description provided for @sortArtistDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist (Z to A)'**
+  String get sortArtistDesc;
+
+  /// No description provided for @sortAlbumAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Album (A to Z)'**
+  String get sortAlbumAsc;
+
+  /// No description provided for @sortAlbumDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Album (Z to A)'**
+  String get sortAlbumDesc;
+
+  /// No description provided for @sortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Date added (newest first)'**
+  String get sortNewest;
+
+  /// No description provided for @sortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Date added (oldest first)'**
+  String get sortOldest;
+
+  /// No description provided for @sortSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort songs'**
+  String get sortSongs;
+
+  /// No description provided for @sortAlbums.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort albums'**
+  String get sortAlbums;
+
+  /// No description provided for @searchKindArtist.
+  ///
+  /// In en, this message translates to:
+  /// **'Artist'**
+  String get searchKindArtist;
+
+  /// No description provided for @searchKindAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Album'**
+  String get searchKindAlbum;
+
+  /// No description provided for @searchQuick.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick search'**
+  String get searchQuick;
+
+  /// No description provided for @searchHintAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Search songs, albums, artists, playlists'**
+  String get searchHintAll;
+
+  /// No description provided for @searchClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get searchClear;
+
+  /// No description provided for @searchLoadingLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your library…'**
+  String get searchLoadingLibrary;
+
+  /// No description provided for @searchReadySoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Search will be ready in a moment.'**
+  String get searchReadySoon;
+
+  /// No description provided for @searchYourLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your library'**
+  String get searchYourLibrary;
+
+  /// No description provided for @searchScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Songs, albums, artists and playlists.'**
+  String get searchScope;
+
+  /// No description provided for @searchSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Searching…'**
+  String get searchSearching;
+
+  /// No description provided for @searchPartialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some of your library could not be loaded'**
+  String get searchPartialTitle;
+
+  /// No description provided for @searchPartialMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Search results are incomplete until it loads again.'**
+  String get searchPartialMessage;
+
+  /// No description provided for @searchNoResultsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'No results for “{query}”'**
+  String searchNoResultsFor(String query);
+
+  /// No description provided for @searchTryFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Try fewer words, or part of a name.'**
+  String get searchTryFewer;
+
+  /// No description provided for @searchKeyboardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'↑ ↓ to move · Enter to open · Esc to close'**
+  String get searchKeyboardHint;
+
+  /// No description provided for @searchHintLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Search songs, albums, artists'**
+  String get searchHintLibrary;
+
+  /// No description provided for @librarySyncingOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {source} library is syncing'**
+  String librarySyncingOne(String source);
+
+  /// No description provided for @librarySyncingMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Your libraries are syncing'**
+  String get librarySyncingMany;
+
+  /// No description provided for @localRootMediaOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Device music access is off'**
+  String get localRootMediaOffTitle;
+
+  /// No description provided for @localRootMediaOffExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra can no longer read this device\'s music library. The music it already indexed stays in your library.'**
+  String get localRootMediaOffExplanation;
+
+  /// No description provided for @localRootMediaOffGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enable music access in Android settings, then retry. You can use a folder instead at any time.'**
+  String get localRootMediaOffGuidance;
+
+  /// No description provided for @localRootMediaErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Device music can\'t be read'**
+  String get localRootMediaErrorTitle;
+
+  /// No description provided for @localRootMediaErrorExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra couldn\'t read this device\'s music library, and Android didn\'t say why. The music it already indexed stays in your library.'**
+  String get localRootMediaErrorExplanation;
+
+  /// No description provided for @localRootMediaErrorGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry. You can select a folder instead at any time.'**
+  String get localRootMediaErrorGuidance;
+
+  /// No description provided for @localRootRevokedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder access was revoked'**
+  String get localRootRevokedTitle;
+
+  /// No description provided for @localRootRevokedExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra no longer has permission to read this folder. Its music stays in your library.'**
+  String get localRootRevokedExplanation;
+
+  /// No description provided for @localRootRevokedGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the folder again with the system folder chooser to restore access.'**
+  String get localRootRevokedGuidance;
+
+  /// No description provided for @localRootMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder not found'**
+  String get localRootMissingTitle;
+
+  /// No description provided for @localRootMissingExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra can\'t find this folder any more. The drive may be disconnected, or the folder may have been moved, renamed or deleted. Its music stays in your library either way.'**
+  String get localRootMissingExplanation;
+
+  /// No description provided for @localRootMissingGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect the drive and retry, or select the folder again if the music moved.'**
+  String get localRootMissingGuidance;
+
+  /// No description provided for @localRootDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission denied'**
+  String get localRootDeniedTitle;
+
+  /// No description provided for @localRootDeniedExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder is still there, but Linthra isn\'t allowed to read it. Its permissions may have changed, or the access Linthra was given was withdrawn. Its music stays in your library.'**
+  String get localRootDeniedExplanation;
+
+  /// No description provided for @localRootDeniedGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the folder\'s permissions and retry, or select the folder again to grant access.'**
+  String get localRootDeniedGuidance;
+
+  /// No description provided for @localRootUnavailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage isn\'t responding'**
+  String get localRootUnavailableTitle;
+
+  /// No description provided for @localRootUnavailableExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'The drive or network share this folder lives on isn\'t responding right now. Nothing about your setup changed, and its music stays in your library.'**
+  String get localRootUnavailableExplanation;
+
+  /// No description provided for @localRootUnavailableGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect it, or wait for it to come back: Linthra retries on its own and picks the folder up as soon as it answers.'**
+  String get localRootUnavailableGuidance;
+
+  /// No description provided for @localRootUnknownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder can\'t be read'**
+  String get localRootUnknownTitle;
+
+  /// No description provided for @localRootUnknownExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra couldn\'t read this folder, and the system didn\'t say why. Its music stays in your library.'**
+  String get localRootUnknownExplanation;
+
+  /// No description provided for @localRootUnknownGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry, or select the folder again to restore access.'**
+  String get localRootUnknownGuidance;
+
+  /// No description provided for @localRootEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder is empty'**
+  String get localRootEmptyTitle;
+
+  /// No description provided for @localRootEmptyExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder is there but empty, though your library has music from it. If it\'s a drive or network share, it may not be mounted. Its music stays in your library.'**
+  String get localRootEmptyExplanation;
+
+  /// No description provided for @localRootEmptyGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Mount the drive or share and Linthra picks the folder up on its own. If you emptied it on purpose, say so to take its music out of your library.'**
+  String get localRootEmptyGuidance;
+
+  /// No description provided for @libraryScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t scan that folder. Try selecting it again, or pick a different folder.'**
+  String get libraryScanFailed;
+
+  /// No description provided for @libraryOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open your music library. Try again, or rescan your music folder.'**
+  String get libraryOpenFailed;
+
   /// Language option that follows the device language.
   ///
   /// In en, this message translates to:
@@ -640,6 +1534,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get commonCancel;
+
+  /// No description provided for @playlistNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlist not found'**
+  String get playlistNotFound;
+
+  /// No description provided for @playlistMaybeDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'It may have been deleted.'**
+  String get playlistMaybeDeleted;
+
+  /// No description provided for @playlistActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlist actions'**
+  String get playlistActions;
+
+  /// No description provided for @playlistRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get playlistRename;
+
+  /// No description provided for @playlistDownloadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all'**
+  String get playlistDownloadAll;
+
+  /// No description provided for @playlistDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete playlist'**
+  String get playlistDelete;
+
+  /// No description provided for @playlistLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading playlist'**
+  String get playlistLoading;
+
+  /// No description provided for @playlistLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load this playlist'**
+  String get playlistLoadFailed;
+
+  /// No description provided for @commonTryAgainInAMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again in a moment.'**
+  String get commonTryAgainInAMoment;
+
+  /// No description provided for @playlistNoSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'No songs yet'**
+  String get playlistNoSongs;
+
+  /// No description provided for @playlistMissingSongs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 song is no longer in your library.} other{{count} songs are no longer in your library.}}'**
+  String playlistMissingSongs(int count);
+
+  /// No description provided for @playlistAddSongsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add songs from your library or the Now Playing screen.'**
+  String get playlistAddSongsHint;
+
+  /// No description provided for @playlistTrackActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Track actions'**
+  String get playlistTrackActions;
+
+  /// No description provided for @playlistAddToFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get playlistAddToFavorites;
+
+  /// No description provided for @playlistPlayNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Play next'**
+  String get playlistPlayNext;
+
+  /// No description provided for @playlistAddToQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to queue'**
+  String get playlistAddToQueue;
+
+  /// No description provided for @playlistRemoveFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from playlist'**
+  String get playlistRemoveFrom;
+
+  /// No description provided for @playlistCancelSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel selection'**
+  String get playlistCancelSelection;
+
+  /// No description provided for @playlistRemoveOfflineCopies.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove offline copies'**
+  String get playlistRemoveOfflineCopies;
+
+  /// No description provided for @playlistRemoveFromLinthra.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from Linthra'**
+  String get playlistRemoveFromLinthra;
+
+  /// No description provided for @playlistDeleteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete playlist “{name}”? This removes the playlist from Linthra. Synced playlists may also be removed from the server if sync is enabled.'**
+  String playlistDeleteQuestion(String name);
+
+  /// No description provided for @playlistDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get playlistDeleteConfirm;
+
+  /// No description provided for @playlistRemovedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed “{title}” from playlist.'**
+  String playlistRemovedOne(String title);
+
+  /// No description provided for @playlistUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get playlistUndo;
+
+  /// No description provided for @playlistRemoveOneQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove “{title}” from this playlist?'**
+  String playlistRemoveOneQuestion(String title);
+
+  /// No description provided for @playlistRemoveManyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {count} songs from this playlist?'**
+  String playlistRemoveManyQuestion(int count);
+
+  /// No description provided for @playlistRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get playlistRemoveConfirm;
+
+  /// No description provided for @playlistRemovedSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed 1 song from playlist.'**
+  String get playlistRemovedSingle;
+
+  /// No description provided for @playlistRemovedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {count} songs from playlist.'**
+  String playlistRemovedMany(int count);
+
+  /// No description provided for @playlistNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New playlist'**
+  String get playlistNew;
+
+  /// No description provided for @favoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favoritesTitle;
+
+  /// No description provided for @mixFavoritesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracks you’ve liked'**
+  String get mixFavoritesDescription;
+
+  /// No description provided for @mixesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart mixes'**
+  String get mixesTitle;
+
+  /// No description provided for @mixesMadeByLinthra.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by Linthra'**
+  String get mixesMadeByLinthra;
+
+  /// No description provided for @playlistsLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading playlists'**
+  String get playlistsLoading;
+
+  /// No description provided for @playlistsNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No playlists yet'**
+  String get playlistsNone;
+
+  /// No description provided for @playlistsNoneSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one with “New playlist”. Your server playlists appear here after you sync your library.'**
+  String get playlistsNoneSynced;
+
+  /// No description provided for @playlistsNoneLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one with “New playlist”, or sign in to Jellyfin or Navidrome in Settings to import your server playlists.'**
+  String get playlistsNoneLocal;
+
+  /// No description provided for @playlistsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your playlists'**
+  String get playlistsLoadFailed;
+
+  /// No description provided for @playlistAddManyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {count} songs to playlist'**
+  String playlistAddManyTitle(int count);
+
+  /// No description provided for @playlistsCreateToAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Create one to start adding songs.'**
+  String get playlistsCreateToAdd;
+
+  /// No description provided for @playlistCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get playlistCreate;
+
+  /// No description provided for @playlistRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename playlist'**
+  String get playlistRenameTitle;
+
+  /// No description provided for @playlistSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get playlistSave;
+
+  /// No description provided for @playlistName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get playlistName;
+
+  /// No description provided for @playlistNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'My playlist'**
+  String get playlistNameHint;
+
+  /// No description provided for @playlistDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get playlistDescription;
+
+  /// No description provided for @playlistSyncWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync with {server}'**
+  String playlistSyncWith(String server);
+
+  /// No description provided for @playlistSyncWithHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create this playlist on your server too.'**
+  String get playlistSyncWithHint;
+
+  /// No description provided for @playlistSyncTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync to'**
+  String get playlistSyncTo;
+
+  /// No description provided for @playlistDeviceOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device only'**
+  String get playlistDeviceOnly;
+
+  /// No description provided for @favoritesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading favorites'**
+  String get favoritesLoading;
+
+  /// No description provided for @favoritesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites yet'**
+  String get favoritesNone;
+
+  /// No description provided for @favoritesNoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the heart on a track to add it here.'**
+  String get favoritesNoneHint;
+
+  /// No description provided for @favoritesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your favorites'**
+  String get favoritesLoadFailed;
+
+  /// No description provided for @mixNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix not found'**
+  String get mixNotFound;
+
+  /// No description provided for @mixNoLongerAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This smart mix is no longer available.'**
+  String get mixNoLongerAvailable;
+
+  /// No description provided for @mixLoadingTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading tracks'**
+  String get mixLoadingTracks;
+
+  /// No description provided for @mixBuildFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t build this mix'**
+  String get mixBuildFailed;
+
+  /// No description provided for @mixEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get mixEmpty;
+
+  /// No description provided for @mixesLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading smart mixes'**
+  String get mixesLoading;
+
+  /// No description provided for @mixesBuildFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t build your mixes'**
+  String get mixesBuildFailed;
+
+  /// No description provided for @playlistOnlyServerTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {server} tracks can be added to {name}.'**
+  String playlistOnlyServerTracks(String server, String name);
+
+  /// No description provided for @playlistAlreadyHasOne.
+  ///
+  /// In en, this message translates to:
+  /// **'That song\'s already in {name}.'**
+  String playlistAlreadyHasOne(String name);
+
+  /// No description provided for @playlistAlreadyHasMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Those songs are already in {name}.'**
+  String playlistAlreadyHasMany(String name);
+
+  /// No description provided for @playlistAddedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to {name}.'**
+  String playlistAddedOne(String name);
+
+  /// No description provided for @playlistAddedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} songs to {name}.'**
+  String playlistAddedMany(int count, String name);
+
+  /// No description provided for @playlistAddedWithSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{base} {count} skipped (already added or not supported).'**
+  String playlistAddedWithSkipped(String base, int count);
+
+  /// No description provided for @playlistSongCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 song} other{{count} songs}}'**
+  String playlistSongCount(int count);
+
+  /// No description provided for @playlistSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed'**
+  String get playlistSyncFailed;
+
+  /// No description provided for @mixRecentlyAddedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently added'**
+  String get mixRecentlyAddedTitle;
+
+  /// No description provided for @mixRecentlyAddedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'New in your library'**
+  String get mixRecentlyAddedDescription;
+
+  /// No description provided for @mixRecentlyAddedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a music folder or sync a server to fill your library.'**
+  String get mixRecentlyAddedEmptyHint;
+
+  /// No description provided for @mixRecentlyPlayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently played'**
+  String get mixRecentlyPlayedTitle;
+
+  /// No description provided for @mixRecentlyPlayedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump back in'**
+  String get mixRecentlyPlayedDescription;
+
+  /// No description provided for @mixRecentlyPlayedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Play some music and it’ll show up here.'**
+  String get mixRecentlyPlayedEmptyHint;
+
+  /// No description provided for @mixMostPlayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Most played'**
+  String get mixMostPlayedTitle;
+
+  /// No description provided for @mixMostPlayedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The songs you reach for'**
+  String get mixMostPlayedDescription;
+
+  /// No description provided for @mixMostPlayedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your most-played tracks appear here as you listen.'**
+  String get mixMostPlayedEmptyHint;
+
+  /// No description provided for @mixFavoritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get mixFavoritesTitle;
+
+  /// No description provided for @mixFavoritesEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the heart on a track to add it here.'**
+  String get mixFavoritesEmptyHint;
+
+  /// No description provided for @mixDownloadedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get mixDownloadedTitle;
+
+  /// No description provided for @mixDownloadedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Available offline'**
+  String get mixDownloadedDescription;
+
+  /// No description provided for @mixDownloadedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download tracks for offline and they’ll appear here.'**
+  String get mixDownloadedEmptyHint;
+
+  /// No description provided for @mixRandomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Random mix'**
+  String get mixRandomTitle;
+
+  /// No description provided for @mixRandomDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh shuffle every time'**
+  String get mixRandomDescription;
+
+  /// No description provided for @mixRandomEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add some music and Linthra will shuffle up a mix.'**
+  String get mixRandomEmptyHint;
+
+  /// No description provided for @mixNeverPlayedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Never played'**
+  String get mixNeverPlayedTitle;
+
+  /// No description provided for @mixNeverPlayedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden gems you haven’t heard yet'**
+  String get mixNeverPlayedDescription;
+
+  /// No description provided for @mixNeverPlayedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you’ve heard everything, this mix will be empty.'**
+  String get mixNeverPlayedEmptyHint;
 
   /// No description provided for @castForget.
   ///
@@ -1798,12 +3232,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playing from {source}.'**
   String failurePlayingFrom(String source);
-
-  /// No description provided for @commonRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get commonRetry;
 
   /// No description provided for @failureTryAnotherSource.
   ///

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/dimens.dart';
+import '../../../l10n/l10n_context.dart';
 import '../local_root_problem.dart';
 
 /// The recoverable state one unreadable local folder is shown in, wherever it
@@ -107,33 +108,32 @@ class LocalRootProblemPanel extends StatelessWidget {
                 FilledButton.tonalIcon(
                   onPressed: onRetry,
                   icon: const Icon(Icons.refresh, size: 18),
-                  label: const Text('Retry'),
+                  label: Text(context.l10n.commonRetry),
                 ),
               if (showReselect)
                 OutlinedButton.icon(
                   onPressed: onReselect,
                   icon: const Icon(Icons.folder_open_outlined, size: 18),
-                  label: const Text('Select folder again'),
+                  label: Text(context.l10n.localRootSelectAgain),
                 ),
               if (showConfirmEmpty)
                 OutlinedButton.icon(
                   onPressed: onConfirmEmpty,
                   icon: const Icon(Icons.done, size: 18),
-                  label: const Text("It's empty on purpose"),
+                  label: Text(context.l10n.localRootEmptyOnPurpose),
                 ),
               if (onRemove != null)
                 TextButton.icon(
                   onPressed: onRemove,
                   icon: const Icon(Icons.remove_circle_outline, size: 18),
-                  label: const Text('Remove folder'),
+                  label: Text(context.l10n.localRootRemoveFolder),
                 ),
             ],
           ),
           if (onRemove != null) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
-              'Removing a folder only takes it out of Linthra. Your files are '
-              'never deleted.',
+              context.l10n.localRootRemoveHint,
               style: theme.textTheme.bodySmall?.copyWith(color: muted),
             ),
           ],

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/sources/music_provider.dart';
+import '../../l10n/app_localizations.dart';
 import '../settings/jellyfin/jellyfin_sync_controller.dart';
 import '../settings/plex/plex_sync_controller.dart';
 import '../settings/subsonic/subsonic_sync_controller.dart';
@@ -51,10 +52,10 @@ final syncingSourceNamesProvider = Provider<List<String>>((ref) {
 ///
 /// Returns null when nothing is syncing, so callers can fall through to their
 /// normal empty state.
-String? syncingHeadline(List<String> sourceNames) {
+String? syncingHeadline(AppLocalizations l10n, List<String> sourceNames) {
   if (sourceNames.isEmpty) return null;
   if (sourceNames.length == 1) {
-    return 'Your ${sourceNames.single} library is syncing';
+    return l10n.librarySyncingOne(sourceNames.single);
   }
-  return 'Your libraries are syncing';
+  return l10n.librarySyncingMany;
 }

@@ -6,23 +6,22 @@ import 'package:http/http.dart' as http;
 import '../../core/models/github_device_authorization.dart';
 import '../../core/models/github_sponsor_verification.dart';
 import '../../core/services/github_sponsor_client.dart';
+import '../../core/native/api/sponsor.dart' as rust;
+import '../../core/native/linthra_bridge.dart';
 import '../../features/support/github_sponsor_config.dart';
 
-/// GitHub OAuth device-flow and GraphQL client used by the builds that carry the GitHub OAuth client id.
+/// GitHub OAuth device-flow and GraphQL client used by the builds that carry
+/// the GitHub OAuth client id.
+///
+/// What is asked and what each answer means is written in the Rust core
+/// (native/linthra_core/src/sponsor.rs); this class sends the requests and
+/// keeps the sign-in's clock: the waits between polls and the cancel check.
 class HttpGitHubSponsorClient implements GitHubSponsorClient {
   HttpGitHubSponsorClient({
     required http.Client httpClient,
     required GitHubSponsorConfig config,
   })  : _httpClient = httpClient,
         _config = config;
-
-  static final Uri _deviceCodeUri =
-      Uri.parse('https://github.com/login/device/code');
-  static final Uri _accessTokenUri =
-      Uri.parse('https://github.com/login/oauth/access_token');
-  static final Uri _graphQlUri = Uri.parse('https://api.github.com/graphql');
-
-  static const int _minimumMonthlyPriceInCents = 300;
 
   final http.Client _httpClient;
   final GitHubSponsorConfig _config;
@@ -32,32 +31,29 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
 
   @override
   Future<GitHubDeviceAuthorization> requestDeviceAuthorization() async {
-    _requireConfiguration();
+    final rust.SponsorRequests requests = await _requests();
     final http.Response response = await _httpClient.post(
-      _deviceCodeUri,
+      Uri.parse(requests.deviceCodeUrl),
       headers: const <String, String>{
         'Accept': 'application/json',
       },
       body: <String, String>{
         'client_id': _config.oauthClientId,
-        'scope': 'read:user',
+        'scope': requests.scope,
       },
     );
-    final Map<String, dynamic> payload = _decodeObject(response);
-    _throwForOAuthError(payload);
-
-    final String deviceCode = _requiredString(payload, 'device_code');
-    final String userCode = _requiredString(payload, 'user_code');
-    final String verificationUri = _requiredString(payload, 'verification_uri');
-    final int expiresIn = _requiredInt(payload, 'expires_in');
-    final int interval = _requiredInt(payload, 'interval');
+    final rust.SponsorDeviceReply reply = rust.readSponsorDeviceCode(
+      status: response.statusCode,
+      body: response.bodyBytes,
+    );
+    _throwIfFailed(reply.error);
 
     return GitHubDeviceAuthorization(
-      deviceCode: deviceCode,
-      userCode: userCode,
-      verificationUri: Uri.parse(verificationUri),
-      expiresAt: DateTime.now().add(Duration(seconds: expiresIn)),
-      pollInterval: Duration(seconds: interval),
+      deviceCode: reply.deviceCode,
+      userCode: reply.userCode,
+      verificationUri: Uri.parse(reply.verificationUri),
+      expiresAt: DateTime.now().add(Duration(seconds: reply.expiresIn.toInt())),
+      pollInterval: Duration(seconds: reply.interval.toInt()),
     );
   }
 
@@ -66,7 +62,7 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
     GitHubDeviceAuthorization authorization, {
     bool Function()? isCancelled,
   }) async {
-    _requireConfiguration();
+    final rust.SponsorRequests requests = await _requests();
     Duration interval = authorization.pollInterval;
 
     while (!authorization.isExpired) {
@@ -79,41 +75,30 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
         );
       }
       final http.Response response = await _httpClient.post(
-        _accessTokenUri,
+        Uri.parse(requests.accessTokenUrl),
         headers: const <String, String>{
           'Accept': 'application/json',
         },
         body: <String, String>{
           'client_id': _config.oauthClientId,
           'device_code': authorization.deviceCode,
-          'grant_type': 'urn:ietf:params:oauth:grant-type:device_code',
+          'grant_type': requests.deviceGrant,
         },
       );
-      final Map<String, dynamic> payload = _decodeObject(response);
-      final String? accessToken = payload['access_token'] as String?;
-      if (accessToken != null && accessToken.isNotEmpty) {
-        return accessToken;
-      }
-
-      switch (payload['error']) {
-        case 'authorization_pending':
+      final rust.SponsorPollReply reply = rust.readSponsorPoll(
+        status: response.statusCode,
+        body: response.bodyBytes,
+      );
+      switch (reply.kind) {
+        case rust.SponsorPollKind.token:
+          return reply.text;
+        case rust.SponsorPollKind.pending:
           continue;
-        case 'slow_down':
+        case rust.SponsorPollKind.slowDown:
           interval += const Duration(seconds: 5);
           continue;
-        case 'expired_token':
-          throw const GitHubSponsorAuthenticationException(
-            'The GitHub sign-in code expired. Start again.',
-          );
-        case 'access_denied':
-          throw const GitHubSponsorAuthenticationException(
-            'GitHub sign-in was cancelled.',
-          );
-        default:
-          _throwForOAuthError(payload);
-          throw const GitHubSponsorAuthenticationException(
-            'GitHub did not return an access token.',
-          );
+        case rust.SponsorPollKind.failed:
+          throw GitHubSponsorAuthenticationException(reply.text);
       }
     }
 
@@ -126,9 +111,9 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
   Future<GitHubSponsorVerification> verifySponsorship(
     String accessToken,
   ) async {
-    _requireConfiguration();
+    final rust.SponsorRequests requests = await _requests();
     final http.Response response = await _httpClient.post(
-      _graphQlUri,
+      Uri.parse(requests.graphqlUrl),
       headers: <String, String>{
         'Accept': 'application/vnd.github+json',
         'Authorization': 'Bearer $accessToken',
@@ -136,138 +121,36 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
         'Content-Type': 'application/json',
       },
       body: jsonEncode(<String, Object>{
-        'query': r'''
-          query VerifyLinthraSponsor($login: String!) {
-            viewer {
-              login
-            }
-            user(login: $login) {
-              sponsorshipForViewerAsSponsor(activeOnly: true) {
-                isOneTimePayment
-                tier {
-                  monthlyPriceInCents
-                }
-              }
-            }
-          }
-        ''',
+        'query': requests.verifyQuery,
         'variables': <String, String>{
           'login': _config.sponsorableLogin,
         },
       }),
     );
-
-    if (response.statusCode == 401) {
-      throw const GitHubSponsorAuthenticationException(
-        'The saved GitHub authorization is no longer valid.',
-      );
-    }
-    final Map<String, dynamic> payload = _decodeObject(response);
-    final Object? errors = payload['errors'];
-    if (errors is List && errors.isNotEmpty) {
-      throw const GitHubSponsorAuthenticationException(
-        'GitHub could not verify the sponsorship.',
-      );
-    }
-
-    final Map<String, dynamic> data = _requiredMap(payload, 'data');
-    final Map<String, dynamic> viewer = _requiredMap(data, 'viewer');
-    final String login = _requiredString(viewer, 'login');
-    final Object? sponsorableValue = data['user'];
-    if (sponsorableValue is! Map<String, dynamic>) {
-      throw GitHubSponsorAuthenticationException(
-        'The GitHub sponsor account ${_config.sponsorableLogin} was not found.',
-      );
-    }
-
-    final Object? sponsorship =
-        sponsorableValue['sponsorshipForViewerAsSponsor'];
-    final Object? tier =
-        sponsorship is Map<String, dynamic> ? sponsorship['tier'] : null;
-    final Object? monthlyPriceInCents =
-        tier is Map<String, dynamic> ? tier['monthlyPriceInCents'] : null;
-    final bool hasActiveMonthlySponsorship =
-        sponsorship is Map<String, dynamic> &&
-            sponsorship['isOneTimePayment'] == false &&
-            monthlyPriceInCents is int &&
-            monthlyPriceInCents >= _minimumMonthlyPriceInCents;
-
+    final rust.SponsorVerifyReply reply = rust.readSponsorVerification(
+      status: response.statusCode,
+      body: response.bodyBytes,
+      sponsorableLogin: _config.sponsorableLogin,
+    );
+    _throwIfFailed(reply.error);
     return GitHubSponsorVerification(
-      login: login,
-      hasActiveMonthlySponsorship: hasActiveMonthlySponsorship,
+      login: reply.login,
+      hasActiveMonthlySponsorship: reply.hasActiveMonthlySponsorship,
     );
   }
 
-  void _requireConfiguration() {
+  /// The request texts of the Rust core, once the build is known to carry a
+  /// sponsor client id: the sign-in refuses to start without one.
+  Future<rust.SponsorRequests> _requests() async {
+    await LinthraBridgeLoader.ensureReady();
+    final rust.SponsorRequests requests = rust.sponsorRequests();
     if (!isConfigured) {
-      throw const GitHubSponsorAuthenticationException(
-        'GitHub sponsor verification is not configured in this build.',
-      );
+      throw GitHubSponsorAuthenticationException(requests.notConfigured);
     }
+    return requests;
   }
 
-  Map<String, dynamic> _decodeObject(http.Response response) {
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw GitHubSponsorAuthenticationException(
-        'GitHub returned HTTP ${response.statusCode}.',
-      );
-    }
-    try {
-      final Object? decoded = jsonDecode(response.body);
-      if (decoded is Map<String, dynamic>) {
-        return decoded;
-      }
-    } on FormatException {
-      // Fall through to the consistent error below.
-    }
-    throw const GitHubSponsorAuthenticationException(
-      'GitHub returned an invalid response.',
-    );
-  }
-
-  void _throwForOAuthError(Map<String, dynamic> payload) {
-    final String? error = payload['error'] as String?;
-    if (error == null || error.isEmpty) {
-      return;
-    }
-    final String? description = payload['error_description'] as String?;
-    throw GitHubSponsorAuthenticationException(
-      description?.trim().isNotEmpty == true
-          ? description!
-          : 'GitHub authorization failed: $error.',
-    );
-  }
-
-  String _requiredString(Map<String, dynamic> payload, String key) {
-    final Object? value = payload[key];
-    if (value is String && value.isNotEmpty) {
-      return value;
-    }
-    throw GitHubSponsorAuthenticationException(
-      'GitHub response is missing $key.',
-    );
-  }
-
-  int _requiredInt(Map<String, dynamic> payload, String key) {
-    final Object? value = payload[key];
-    if (value is int) {
-      return value;
-    }
-    throw GitHubSponsorAuthenticationException(
-      'GitHub response is missing $key.',
-    );
-  }
-
-  Map<String, dynamic> _requiredMap(
-    Map<String, dynamic> payload,
-    String key,
-  ) {
-    final Object? value = payload[key];
-    if (value is Map<String, dynamic>) {
-      return value;
-    }
-    throw GitHubSponsorAuthenticationException(
-      'GitHub response is missing $key.',
-    );
+  void _throwIfFailed(String? message) {
+    if (message != null) throw GitHubSponsorAuthenticationException(message);
   }
 }
