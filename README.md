@@ -84,6 +84,16 @@ an alternative; its builds and updates may arrive later.
 > may use different signing keys. Switching sources can require a reinstall;
 > stick with one source for updates.
 
+### Official channels only
+
+Linthra is only distributed through F-Droid, GitHub Releases, and Google Play
+once it is live. Any other site, app-preview service, or third-party host
+running or listing Linthra is not sanctioned and not controlled by this
+project: its behavior, tracking, or hosting infrastructure is outside
+Linthra's privacy guarantees. If you spot one, please
+[open an issue](https://github.com/TheZupZup/Linthra/issues) or contact me
+before trusting it with a real server connection.
+
 To install the GitHub APK and get updates outside Google Play, use
 [Obtainium](https://github.com/ImranR98/Obtainium):
 
