@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/models/playlist.dart';
+import '../../core/native/api/store_documents.dart';
+import '../../core/native/linthra_bridge.dart';
 import '../../core/repositories/local_store_write_exception.dart';
 import '../../core/repositories/playlist_store.dart';
 
@@ -26,20 +28,32 @@ class SharedPreferencesPlaylistStore implements PlaylistStore {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? raw = prefs.getString(_key);
     if (raw == null || raw.isEmpty) return const <Playlist>[];
-    Object? decoded;
-    try {
-      decoded = jsonDecode(raw);
-    } on FormatException {
-      return const <Playlist>[];
-    }
-    if (decoded is! List) return const <Playlist>[];
-    final List<Playlist> playlists = <Playlist>[];
-    for (final Object? entry in decoded) {
-      if (entry is Map<String, dynamic>) {
-        final Playlist? playlist = _fromJson(entry);
-        if (playlist != null) playlists.add(playlist);
-      }
-    }
+    await LinthraBridgeLoader.ensureReady();
+    // What the document holds is read in the Rust core
+    // (native/linthra_core/src/store_documents.rs): an entry needs an id and
+    // a name, and an optional field of another type reads as absent (thrown,
+    // it took every playlist with it). The source and sync state are mapped
+    // and the dates parsed here.
+    final List<Playlist> playlists = <Playlist>[
+      for (final StoredPlaylist p in readPlaylistsDocument(text: raw))
+        Playlist(
+          id: p.id,
+          name: p.name,
+          description: p.description,
+          source: PlaylistSource.fromProviderId(p.source),
+          remoteId: p.remoteId,
+          trackIds: p.trackIds,
+          createdAt: _date(p.createdAt),
+          updatedAt: _date(p.updatedAt),
+          syncState: PlaylistSyncState.fromName(p.syncState),
+          lastSyncError: p.lastSyncError,
+          owner: p.owner,
+          entryOrigins: <String, String>{
+            for (int i = 0; i < p.originKeys.length; i++)
+              p.originKeys[i]: p.originValues[i],
+          },
+        ),
+    ];
     return playlists;
   }
 
@@ -82,49 +96,6 @@ class SharedPreferencesPlaylistStore implements PlaylistStore {
     };
   }
 
-  static Playlist? _fromJson(Map<String, dynamic> json) {
-    final Object? id = json['id'];
-    final Object? name = json['name'];
-    if (id is! String || id.isEmpty || name is! String) return null;
-    // An optional field of another type reads as absent: thrown, it took
-    // every playlist with it.
-    return Playlist(
-      id: id,
-      name: name,
-      description: _string(json['description']),
-      source: PlaylistSource.fromProviderId(_string(json['source'])),
-      remoteId: _string(json['remoteId']),
-      trackIds: _ids(json['trackIds']),
-      createdAt: _date(json['createdAt']),
-      updatedAt: _date(json['updatedAt']),
-      syncState: PlaylistSyncState.fromName(_string(json['syncState'])),
-      lastSyncError: _string(json['lastSyncError']),
-      owner: _string(json['owner']),
-      entryOrigins: _origins(json['origins']),
-    );
-  }
-
-  static String? _string(Object? value) => value is String ? value : null;
-
-  static Map<String, String> _origins(Object? value) {
-    if (value is! Map) return const <String, String>{};
-    return <String, String>{
-      for (final MapEntry<Object?, Object?> entry in value.entries)
-        if (entry.key is String && entry.value is String)
-          entry.key as String: entry.value as String,
-    };
-  }
-
-  static List<String> _ids(Object? value) {
-    if (value is! List) return const <String>[];
-    return <String>[
-      for (final Object? id in value)
-        if (id is String && id.isNotEmpty) id,
-    ];
-  }
-
-  static DateTime? _date(Object? value) {
-    if (value is! String || value.isEmpty) return null;
-    return DateTime.tryParse(value);
-  }
+  static DateTime? _date(String? value) =>
+      value == null ? null : DateTime.tryParse(value);
 }

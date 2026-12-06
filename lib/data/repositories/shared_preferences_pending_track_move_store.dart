@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/native/api/store_documents.dart';
+import '../../core/native/linthra_bridge.dart';
 import '../../core/repositories/local_store_write_exception.dart';
 import '../../core/repositories/pending_track_move_store.dart';
 import 'shared_preferences_write.dart';
@@ -35,6 +37,7 @@ class SharedPreferencesPendingTrackMoveStore implements PendingTrackMoveStore {
       );
     }
     if (raw == null) return const <PendingTrackMove>[];
+    await LinthraBridgeLoader.ensureReady();
     final List<PendingTrackMove>? moves = raw is String ? _decode(raw) : null;
     if (moves == null) {
       throw const PendingTrackMoveJournalUnreadable(
@@ -85,6 +88,7 @@ class SharedPreferencesPendingTrackMoveStore implements PendingTrackMoveStore {
       return false;
     }
     if (raw == null) return true;
+    await LinthraBridgeLoader.ensureReady();
     final Object value = raw;
     if (value is String && _decode(value) != null) return false;
     final Object? earlier = prefs.get(_setAsideKey);
@@ -107,36 +111,19 @@ class SharedPreferencesPendingTrackMoveStore implements PendingTrackMoveStore {
 
   /// Every entry of [raw], or null when any part of it can't be read. An
   /// empty string is never written, so one is a write cut short.
+  /// The journal in [raw], read in the Rust core
+  /// (native/linthra_core/src/store_documents.rs), or null when any of it is
+  /// unreadable.
   static List<PendingTrackMove>? _decode(String raw) {
-    final Object? decoded;
-    try {
-      decoded = jsonDecode(raw);
-    } on FormatException {
-      return null;
-    }
-    if (decoded is! List) return null;
-    final List<PendingTrackMove> moves = <PendingTrackMove>[];
-    for (final Object? entry in decoded) {
-      final PendingTrackMove? move = _fromJson(entry);
-      if (move == null) return null;
-      moves.add(move);
-    }
-    return moves;
-  }
-
-  static PendingTrackMove? _fromJson(Object? entry) {
-    if (entry is! Map) return null;
-    final Object? from = entry['f'];
-    final Object? to = entry['t'];
-    final Object? targets = entry['s'];
-    if (from is! String || from.isEmpty) return null;
-    if (to is! String || to.isEmpty || to == from) return null;
-    if (targets is! List || targets.isEmpty) return null;
-    final Set<String> names = <String>{};
-    for (final Object? name in targets) {
-      if (name is! String || name.isEmpty) return null;
-      names.add(name);
-    }
-    return PendingTrackMove(from: from, to: to, targets: names);
+    final List<StoredTrackMove>? moves = readPendingMovesDocument(text: raw);
+    if (moves == null) return null;
+    return <PendingTrackMove>[
+      for (final StoredTrackMove move in moves)
+        PendingTrackMove(
+          from: move.from,
+          to: move.to,
+          targets: move.targets.toSet(),
+        ),
+    ];
   }
 }
