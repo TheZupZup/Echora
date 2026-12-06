@@ -303,6 +303,573 @@ class AppLocalizationsFr extends AppLocalizations {
   String get foldersNoneReported => 'Aucun dossier de musique signalé';
 
   @override
+  String get audiobooksTitle => 'Livres audio';
+
+  @override
+  String get audiobooksLoading => 'Chargement des livres audio';
+
+  @override
+  String get audiobooksNoLibraries => 'Aucune bibliothèque de livres audio';
+
+  @override
+  String get audiobooksNoLibrariesHint =>
+      'Ce compte ne voit encore aucune bibliothèque de livres sur votre serveur Audiobookshelf. Ajoutez-en une là-bas, puis actualisez.';
+
+  @override
+  String get audiobooksNoServer => 'Aucun serveur Audiobookshelf';
+
+  @override
+  String get audiobooksNoServerHint =>
+      'Connectez votre serveur Audiobookshelf auto-hébergé pour parcourir vos livres audio ici.';
+
+  @override
+  String get audiobooksSetUp => 'Configurer la connexion';
+
+  @override
+  String get audiobooksNone => 'Aucun livre audio pour l’instant';
+
+  @override
+  String get audiobooksNoneHint =>
+      'Cette bibliothèque est vide. Ajoutez des livres sur votre serveur Audiobookshelf et lancez une analyse, puis actualisez.';
+
+  @override
+  String audiobooksReadBy(String name) {
+    return 'Lu par $name';
+  }
+
+  @override
+  String get audiobooksPageUnreadable =>
+      'Rien sur cette page n’a pu être lu. Il y a pourtant d’autres livres dans cette bibliothèque.';
+
+  @override
+  String get audiobooksLoadNext => 'Charger la page suivante';
+
+  @override
+  String audiobooksLoadMore(int loaded, int total) {
+    return 'Charger plus ($loaded sur $total)';
+  }
+
+  @override
+  String get syncAgoNow => 'à l’instant';
+
+  @override
+  String syncAgoMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count minutes',
+      one: 'il y a 1 minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncAgoHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count heures',
+      one: 'il y a 1 heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncAgoYesterday => 'hier';
+
+  @override
+  String syncAgoDays(int count) {
+    return 'il y a $count jours';
+  }
+
+  @override
+  String syncAgoWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count semaines',
+      one: 'il y a 1 semaine',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncAgoMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count mois',
+      one: 'il y a 1 mois',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String syncAgoYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'il y a $count ans',
+      one: 'il y a 1 an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncStatusSynced => 'Synchronisé';
+
+  @override
+  String syncStatusSyncedAgo(String when) {
+    return 'Synchronisé $when';
+  }
+
+  @override
+  String get syncStatusFailed => 'Dernière synchro échouée';
+
+  @override
+  String get syncStatusNever => 'Jamais synchronisé';
+
+  @override
+  String get syncStatusOffline => 'Hors ligne';
+
+  @override
+  String syncStatusLastSynced(String when) {
+    return 'Dernière synchro $when';
+  }
+
+  @override
+  String get syncStatusSyncNow => 'Synchroniser maintenant';
+
+  @override
+  String get providerPlexPinProtected => 'Protégé par PIN';
+
+  @override
+  String get providerJellyfinDiagCopied =>
+      'Diagnostic Jellyfin copié (sans mot de passe ni jeton).';
+
+  @override
+  String get providerJellyfinUnreachable =>
+      'Votre serveur Jellyfin est injoignable pour le moment, ses titres sont donc masqués dans votre bibliothèque. Rien n’a été supprimé : ils reviennent automatiquement quand le serveur est de nouveau joignable. Les titres téléchargés restent lisibles.';
+
+  @override
+  String get providerJellyfinRejected =>
+      'Votre serveur Jellyfin a refusé cette connexion, ses titres sont donc masqués dans votre bibliothèque. Rien n’a été supprimé : reconnectez-vous pour les restaurer. Les titres téléchargés restent lisibles.';
+
+  @override
+  String get providerJellyfinName => 'Jellyfin';
+
+  @override
+  String get providerJellyfinIntro =>
+      'Écoutez votre propre serveur de musique Jellyfin en streaming, y compris derrière un domaine Cloudflare en HTTPS.';
+
+  @override
+  String get providerJellyfinCopyDiag => 'Copier le diagnostic Jellyfin';
+
+  @override
+  String get providerServerUrl => 'Adresse du serveur';
+
+  @override
+  String get providerServerUrlHint => 'https://music.example.com';
+
+  @override
+  String get providerUsername => 'Nom d’utilisateur';
+
+  @override
+  String get providerPassword => 'Mot de passe';
+
+  @override
+  String get providerShowPassword => 'Afficher le mot de passe';
+
+  @override
+  String get providerHidePassword => 'Masquer le mot de passe';
+
+  @override
+  String get providerTestConnection => 'Tester la connexion';
+
+  @override
+  String get providerSignIn => 'Se connecter';
+
+  @override
+  String get providerConnected => 'Connecté';
+
+  @override
+  String providerSignedInAs(String name) {
+    return 'Connecté en tant que $name';
+  }
+
+  @override
+  String get providerJellyfinOld =>
+      'Cette version de Jellyfin est plus ancienne que celles avec lesquelles Linthra est testé. Le streaming devrait fonctionner, mais n’est pas testé.';
+
+  @override
+  String get providerJellyfinNew =>
+      'Cette version majeure de Jellyfin est plus récente que celles avec lesquelles Linthra est testé. Le streaming devrait fonctionner : signalez tout problème.';
+
+  @override
+  String get providerSyncing => 'Synchronisation…';
+
+  @override
+  String get providerSyncLibrary => 'Synchroniser la bibliothèque';
+
+  @override
+  String get providerJellyfinRefresh =>
+      'Vous êtes toujours connecté, mais votre session Jellyfin doit être renouvelée.';
+
+  @override
+  String get providerSyncUnfinishedKept =>
+      'Connecté : la synchronisation de la bibliothèque ne s’est pas terminée, mais votre musique existante reste disponible.';
+
+  @override
+  String get providerSyncUnfinished =>
+      'Connecté, mais la synchronisation de la bibliothèque ne s’est pas terminée.';
+
+  @override
+  String get providerRetrySync => 'Réessayer la synchronisation';
+
+  @override
+  String get providerSignOutClear => 'Se déconnecter et effacer';
+
+  @override
+  String providerJellyfinVersion(String version) {
+    return 'Jellyfin $version';
+  }
+
+  @override
+  String get providerSubsonicLegacyNote =>
+      'Avec la connexion héritée, votre mot de passe est conservé chiffré sur cet appareil et envoyé avec chaque requête.';
+
+  @override
+  String get providerSubsonicTokenNote =>
+      'Votre mot de passe n’est jamais stocké : seul un jeton dérivé est conservé.';
+
+  @override
+  String get providerSubsonicName => 'Navidrome / Subsonic';
+
+  @override
+  String providerSubsonicIntro(String note) {
+    return 'Écoutez votre propre serveur Navidrome ou autre serveur compatible Subsonic en streaming, y compris derrière un reverse proxy HTTPS. $note';
+  }
+
+  @override
+  String get providerSubsonicLegacy => 'Connexion héritée (https uniquement)';
+
+  @override
+  String get providerSubsonicLegacyHint =>
+      'Pour les serveurs qui refusent la connexion par jeton, comme Nextcloud Music. Envoie votre mot de passe avec chaque requête : utilisez un mot de passe d’application ou une clé d’API si votre serveur en propose.';
+
+  @override
+  String get providerCapStreaming => 'Streaming';
+
+  @override
+  String get providerCapOffline => 'Hors ligne';
+
+  @override
+  String get providerCapCast => 'Cast';
+
+  @override
+  String get providerCapFavorites => 'Favoris';
+
+  @override
+  String get providerCapPlaylists => 'Playlists';
+
+  @override
+  String get providerCapLyrics => 'Paroles';
+
+  @override
+  String get providerSignedInLegacy => 'Connecté avec la connexion héritée';
+
+  @override
+  String get providerSyncNavidrome => 'Synchroniser la bibliothèque Navidrome';
+
+  @override
+  String get providerPlexName => 'Plex';
+
+  @override
+  String get providerPlexIntro =>
+      'Écoutez votre propre Plex Media Server en streaming. Connectez-vous avec votre compte Plex, choisissez votre serveur et les bibliothèques musicales à lire.';
+
+  @override
+  String get providerPlexReconnect => 'Se reconnecter avec Plex';
+
+  @override
+  String get providerPlexFindingUsers => 'Recherche de vos utilisateurs Plex…';
+
+  @override
+  String get providerPlexFindingServers =>
+      'Recherche de vos Plex Media Servers…';
+
+  @override
+  String get providerPlexConnecting => 'Connexion à votre serveur Plex…';
+
+  @override
+  String get providerPlexConnect => 'Se connecter avec Plex';
+
+  @override
+  String get providerPlexBrowserHint =>
+      'Connectez-vous avec votre compte Plex dans le navigateur, sans jeton à saisir. Linthra ne voit jamais votre mot de passe et ne conserve que le jeton d’accès accordé par Plex, chiffré sur cet appareil.';
+
+  @override
+  String get providerPlexManual => 'Configuration manuelle (avancé)';
+
+  @override
+  String get providerPlexManualHint =>
+      'Vous avez déjà un X-Plex-Token ? Collez l’adresse du serveur et le jeton : il est stocké chiffré sur cet appareil et plus jamais affiché.';
+
+  @override
+  String get providerPlexToken => 'Jeton Plex';
+
+  @override
+  String get providerShowToken => 'Afficher le jeton';
+
+  @override
+  String get providerHideToken => 'Masquer le jeton';
+
+  @override
+  String get providerConnect => 'Connecter';
+
+  @override
+  String get providerPlexWaiting => 'En attente de votre connexion Plex…';
+
+  @override
+  String get providerPlexApprove =>
+      'Approuvez Linthra sur la page de connexion Plex dans votre navigateur, puis revenez ici.';
+
+  @override
+  String get providerPlexOpenAgain => 'Rouvrir la page de connexion';
+
+  @override
+  String get providerPlexUser => 'Utilisateur Plex';
+
+  @override
+  String get providerPlexChooseUser => 'Choisissez votre utilisateur Plex';
+
+  @override
+  String get providerPlexChooseUserHint =>
+      'Choisissez le profil à utiliser sur cet appareil : seule sa bibliothèque est synchronisée, pour que la prise en main reste rapide.';
+
+  @override
+  String get providerPlexOwner => 'Propriétaire du compte';
+
+  @override
+  String get providerPlexManaged => 'Profil géré';
+
+  @override
+  String providerPlexPinTitle(String title) {
+    return 'Saisissez le code PIN de $title';
+  }
+
+  @override
+  String get providerPlexPinHint =>
+      'Ce profil Plex est protégé : saisissez son code PIN pour y accéder.';
+
+  @override
+  String get providerPlexPin => 'Code PIN du profil';
+
+  @override
+  String get providerBack => 'Retour';
+
+  @override
+  String get providerContinue => 'Continuer';
+
+  @override
+  String get providerPlexNoServer => 'Aucun Plex Media Server trouvé';
+
+  @override
+  String get providerPlexNoServerHint =>
+      'Vous êtes connecté, mais aucun Plex Media Server n’est encore lié à ce compte Plex. Configurez votre serveur (ou demandez à son propriétaire de le partager avec vous), puis reconnectez-vous.';
+
+  @override
+  String get providerPlexChooseServer => 'Choisissez votre serveur Plex';
+
+  @override
+  String get providerPlexChooseServerHint =>
+      'Votre compte peut accéder à plusieurs serveurs : choisissez celui qui contient votre musique.';
+
+  @override
+  String providerPlexServerVersion(String version) {
+    return 'Plex Media Server $version';
+  }
+
+  @override
+  String get providerPlexServerName => 'Plex Media Server';
+
+  @override
+  String get providerPlexShared => 'Partagé avec vous';
+
+  @override
+  String get providerPlexLibraries => 'Bibliothèques musicales';
+
+  @override
+  String get providerRefreshLibraries => 'Actualiser les bibliothèques';
+
+  @override
+  String get providerPlexLibrariesHint =>
+      'Choisissez les bibliothèques musicales Plex que Linthra lit.';
+
+  @override
+  String get providerPlexLoadingLibraries =>
+      'Chargement des bibliothèques musicales…';
+
+  @override
+  String get providerPlexLibrariesNotLoaded =>
+      'Vos bibliothèques musicales ne sont pas encore chargées.';
+
+  @override
+  String get providerTryAgain => 'Réessayer';
+
+  @override
+  String get providerPlexNoLibraries =>
+      'Aucune bibliothèque musicale trouvée sur ce serveur. Créez une bibliothèque musicale dans Plex, puis actualisez.';
+
+  @override
+  String get providerRefresh => 'Actualiser';
+
+  @override
+  String get providerPlexNoneSelected =>
+      'Aucune bibliothèque sélectionnée : choisissez-en au moins une pour lire sa musique.';
+
+  @override
+  String get providerScanning => 'Analyse…';
+
+  @override
+  String get providerSaving => 'Enregistrement…';
+
+  @override
+  String get providerSyncPlex => 'Synchroniser la bibliothèque Plex';
+
+  @override
+  String get providerPlexDisconnect => 'Déconnecter Plex';
+
+  @override
+  String get providerAbsName => 'Audiobookshelf';
+
+  @override
+  String get providerAbsIntro =>
+      'Connectez votre serveur Audiobookshelf auto-hébergé pour parcourir vos livres audio. Votre mot de passe n’est jamais stocké : seul le jeton de connexion renvoyé par le serveur est conservé, dans un stockage chiffré. Cette connexion est distincte de vos sources de musique.';
+
+  @override
+  String get providerAbsUrlHint => 'https://audiobooks.example.com';
+
+  @override
+  String providerAbsServerVersion(String version) {
+    return 'Serveur $version';
+  }
+
+  @override
+  String get providerLoadingLibraries => 'Chargement des bibliothèques…';
+
+  @override
+  String get providerLoadingYourLibraries => 'Chargement de vos bibliothèques…';
+
+  @override
+  String get providerAbsNoLibraries =>
+      'Aucune bibliothèque pour l’instant. Ajoutez-en une sur votre serveur Audiobookshelf, puis actualisez.';
+
+  @override
+  String get providerAbsSignInHint =>
+      'Connectez-vous pour parcourir vos livres audio auto-hébergés.';
+
+  @override
+  String get providerNotConnected => 'Non connecté';
+
+  @override
+  String get providerBrowse => 'Parcourir';
+
+  @override
+  String get providerManage => 'Gérer';
+
+  @override
+  String get providerJellyfinSignInHint =>
+      'Connectez-vous pour écouter votre bibliothèque Jellyfin en streaming.';
+
+  @override
+  String get providerSyncingYourLibrary =>
+      'Synchronisation de votre bibliothèque…';
+
+  @override
+  String get providerSyncNow => 'Synchroniser maintenant';
+
+  @override
+  String get providerSubsonicSignInHint =>
+      'Connectez-vous pour écouter votre bibliothèque Navidrome / Subsonic en streaming.';
+
+  @override
+  String get providerPlexSignInHint =>
+      'Connectez votre compte Plex pour écouter votre musique en streaming.';
+
+  @override
+  String get providerScanningLibraries => 'Analyse de vos bibliothèques…';
+
+  @override
+  String get providerSavingLibraries => 'Enregistrement de vos bibliothèques…';
+
+  @override
+  String get providerLocalAll => 'Toute la musique de cet appareil';
+
+  @override
+  String get providerLocalNoFolder => 'Aucun dossier sélectionné';
+
+  @override
+  String get providerLocalPick =>
+      'Choisissez un dossier de cet appareil pour écouter votre propre musique.';
+
+  @override
+  String get providerLocalAccessOff =>
+      'Accès à la musique de l’appareil désactivé';
+
+  @override
+  String get providerLocalFolderOffline => 'Un dossier est hors ligne';
+
+  @override
+  String get providerLocalAccessLost => 'Accès au dossier perdu';
+
+  @override
+  String get providerLocalSelected => 'Musique de l’appareil sélectionnée';
+
+  @override
+  String get providerLocalFoldersSelected => 'Dossiers sélectionnés';
+
+  @override
+  String get providerLocalFolderSelected => 'Dossier sélectionné';
+
+  @override
+  String get providerLocalName => 'Musique locale';
+
+  @override
+  String get providerRescan => 'Réanalyser';
+
+  @override
+  String get providerRescanning => 'Réanalyse…';
+
+  @override
+  String get providerSelectFolder => 'Choisir un dossier';
+
+  @override
+  String get providerAutomatic => 'Automatique';
+
+  @override
+  String get providerAutomaticHint =>
+      'Utilise le serveur auquel vous vous êtes connecté le plus récemment.';
+
+  @override
+  String get providerPreferLocal =>
+      'Préfère une copie sur cet appareil quand elle existe.';
+
+  @override
+  String get providerDefaultSource => 'Source par défaut';
+
+  @override
+  String get providerDefaultSourceHint =>
+      'Quand le même titre est disponible à plusieurs endroits, il est lu depuis cette source. Si elle n’a pas le titre, Linthra utilise une autre copie disponible.';
+
+  @override
+  String get providerStrategy => 'Stratégie de source de lecture';
+
+  @override
+  String get providerStrategyHint =>
+      'Quand le même titre est disponible à plusieurs endroits, choisissez quelle copie Linthra lit en premier. Si cette copie échoue, Linthra se rabat tout de même sur une autre.';
+
+  @override
   String get foldersBack => 'Retour au dossier précédent';
 
   @override
@@ -1327,573 +1894,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get queueEmptyMessage =>
       'Choisissez un titre pour lancer une file d’attente.';
-
-  @override
-  String get audiobooksTitle => 'Livres audio';
-
-  @override
-  String get audiobooksLoading => 'Chargement des livres audio';
-
-  @override
-  String get audiobooksNoLibraries => 'Aucune bibliothèque de livres audio';
-
-  @override
-  String get audiobooksNoLibrariesHint =>
-      'Ce compte ne voit encore aucune bibliothèque de livres sur votre serveur Audiobookshelf. Ajoutez-en une là-bas, puis actualisez.';
-
-  @override
-  String get audiobooksNoServer => 'Aucun serveur Audiobookshelf';
-
-  @override
-  String get audiobooksNoServerHint =>
-      'Connectez votre serveur Audiobookshelf auto-hébergé pour parcourir vos livres audio ici.';
-
-  @override
-  String get audiobooksSetUp => 'Configurer la connexion';
-
-  @override
-  String get audiobooksNone => 'Aucun livre audio pour l’instant';
-
-  @override
-  String get audiobooksNoneHint =>
-      'Cette bibliothèque est vide. Ajoutez des livres sur votre serveur Audiobookshelf et lancez une analyse, puis actualisez.';
-
-  @override
-  String audiobooksReadBy(String name) {
-    return 'Lu par $name';
-  }
-
-  @override
-  String get audiobooksPageUnreadable =>
-      'Rien sur cette page n’a pu être lu. Il y a pourtant d’autres livres dans cette bibliothèque.';
-
-  @override
-  String get audiobooksLoadNext => 'Charger la page suivante';
-
-  @override
-  String audiobooksLoadMore(int loaded, int total) {
-    return 'Charger plus ($loaded sur $total)';
-  }
-
-  @override
-  String get syncAgoNow => 'à l’instant';
-
-  @override
-  String syncAgoMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'il y a $count minutes',
-      one: 'il y a 1 minute',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String syncAgoHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'il y a $count heures',
-      one: 'il y a 1 heure',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get syncAgoYesterday => 'hier';
-
-  @override
-  String syncAgoDays(int count) {
-    return 'il y a $count jours';
-  }
-
-  @override
-  String syncAgoWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'il y a $count semaines',
-      one: 'il y a 1 semaine',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String syncAgoMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'il y a $count mois',
-      one: 'il y a 1 mois',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String syncAgoYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'il y a $count ans',
-      one: 'il y a 1 an',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get syncStatusSynced => 'Synchronisé';
-
-  @override
-  String syncStatusSyncedAgo(String when) {
-    return 'Synchronisé $when';
-  }
-
-  @override
-  String get syncStatusFailed => 'Dernière synchro échouée';
-
-  @override
-  String get syncStatusNever => 'Jamais synchronisé';
-
-  @override
-  String get syncStatusOffline => 'Hors ligne';
-
-  @override
-  String syncStatusLastSynced(String when) {
-    return 'Dernière synchro $when';
-  }
-
-  @override
-  String get syncStatusSyncNow => 'Synchroniser maintenant';
-
-  @override
-  String get providerPlexPinProtected => 'Protégé par PIN';
-
-  @override
-  String get providerJellyfinDiagCopied =>
-      'Diagnostic Jellyfin copié (sans mot de passe ni jeton).';
-
-  @override
-  String get providerJellyfinUnreachable =>
-      'Votre serveur Jellyfin est injoignable pour le moment, ses titres sont donc masqués dans votre bibliothèque. Rien n’a été supprimé : ils reviennent automatiquement quand le serveur est de nouveau joignable. Les titres téléchargés restent lisibles.';
-
-  @override
-  String get providerJellyfinRejected =>
-      'Votre serveur Jellyfin a refusé cette connexion, ses titres sont donc masqués dans votre bibliothèque. Rien n’a été supprimé : reconnectez-vous pour les restaurer. Les titres téléchargés restent lisibles.';
-
-  @override
-  String get providerJellyfinName => 'Jellyfin';
-
-  @override
-  String get providerJellyfinIntro =>
-      'Écoutez votre propre serveur de musique Jellyfin en streaming, y compris derrière un domaine Cloudflare en HTTPS.';
-
-  @override
-  String get providerJellyfinCopyDiag => 'Copier le diagnostic Jellyfin';
-
-  @override
-  String get providerServerUrl => 'Adresse du serveur';
-
-  @override
-  String get providerServerUrlHint => 'https://music.example.com';
-
-  @override
-  String get providerUsername => 'Nom d’utilisateur';
-
-  @override
-  String get providerPassword => 'Mot de passe';
-
-  @override
-  String get providerShowPassword => 'Afficher le mot de passe';
-
-  @override
-  String get providerHidePassword => 'Masquer le mot de passe';
-
-  @override
-  String get providerTestConnection => 'Tester la connexion';
-
-  @override
-  String get providerSignIn => 'Se connecter';
-
-  @override
-  String get providerConnected => 'Connecté';
-
-  @override
-  String providerSignedInAs(String name) {
-    return 'Connecté en tant que $name';
-  }
-
-  @override
-  String get providerJellyfinOld =>
-      'Cette version de Jellyfin est plus ancienne que celles avec lesquelles Linthra est testé. Le streaming devrait fonctionner, mais n’est pas testé.';
-
-  @override
-  String get providerJellyfinNew =>
-      'Cette version majeure de Jellyfin est plus récente que celles avec lesquelles Linthra est testé. Le streaming devrait fonctionner : signalez tout problème.';
-
-  @override
-  String get providerSyncing => 'Synchronisation…';
-
-  @override
-  String get providerSyncLibrary => 'Synchroniser la bibliothèque';
-
-  @override
-  String get providerJellyfinRefresh =>
-      'Vous êtes toujours connecté, mais votre session Jellyfin doit être renouvelée.';
-
-  @override
-  String get providerSyncUnfinishedKept =>
-      'Connecté : la synchronisation de la bibliothèque ne s’est pas terminée, mais votre musique existante reste disponible.';
-
-  @override
-  String get providerSyncUnfinished =>
-      'Connecté, mais la synchronisation de la bibliothèque ne s’est pas terminée.';
-
-  @override
-  String get providerRetrySync => 'Réessayer la synchronisation';
-
-  @override
-  String get providerSignOutClear => 'Se déconnecter et effacer';
-
-  @override
-  String providerJellyfinVersion(String version) {
-    return 'Jellyfin $version';
-  }
-
-  @override
-  String get providerSubsonicLegacyNote =>
-      'Avec la connexion héritée, votre mot de passe est conservé chiffré sur cet appareil et envoyé avec chaque requête.';
-
-  @override
-  String get providerSubsonicTokenNote =>
-      'Votre mot de passe n’est jamais stocké : seul un jeton dérivé est conservé.';
-
-  @override
-  String get providerSubsonicName => 'Navidrome / Subsonic';
-
-  @override
-  String providerSubsonicIntro(String note) {
-    return 'Écoutez votre propre serveur Navidrome ou autre serveur compatible Subsonic en streaming, y compris derrière un reverse proxy HTTPS. $note';
-  }
-
-  @override
-  String get providerSubsonicLegacy => 'Connexion héritée (https uniquement)';
-
-  @override
-  String get providerSubsonicLegacyHint =>
-      'Pour les serveurs qui refusent la connexion par jeton, comme Nextcloud Music. Envoie votre mot de passe avec chaque requête : utilisez un mot de passe d’application ou une clé d’API si votre serveur en propose.';
-
-  @override
-  String get providerCapStreaming => 'Streaming';
-
-  @override
-  String get providerCapOffline => 'Hors ligne';
-
-  @override
-  String get providerCapCast => 'Cast';
-
-  @override
-  String get providerCapFavorites => 'Favoris';
-
-  @override
-  String get providerCapPlaylists => 'Playlists';
-
-  @override
-  String get providerCapLyrics => 'Paroles';
-
-  @override
-  String get providerSignedInLegacy => 'Connecté avec la connexion héritée';
-
-  @override
-  String get providerSyncNavidrome => 'Synchroniser la bibliothèque Navidrome';
-
-  @override
-  String get providerPlexName => 'Plex';
-
-  @override
-  String get providerPlexIntro =>
-      'Écoutez votre propre Plex Media Server en streaming. Connectez-vous avec votre compte Plex, choisissez votre serveur et les bibliothèques musicales à lire.';
-
-  @override
-  String get providerPlexReconnect => 'Se reconnecter avec Plex';
-
-  @override
-  String get providerPlexFindingUsers => 'Recherche de vos utilisateurs Plex…';
-
-  @override
-  String get providerPlexFindingServers =>
-      'Recherche de vos Plex Media Servers…';
-
-  @override
-  String get providerPlexConnecting => 'Connexion à votre serveur Plex…';
-
-  @override
-  String get providerPlexConnect => 'Se connecter avec Plex';
-
-  @override
-  String get providerPlexBrowserHint =>
-      'Connectez-vous avec votre compte Plex dans le navigateur, sans jeton à saisir. Linthra ne voit jamais votre mot de passe et ne conserve que le jeton d’accès accordé par Plex, chiffré sur cet appareil.';
-
-  @override
-  String get providerPlexManual => 'Configuration manuelle (avancé)';
-
-  @override
-  String get providerPlexManualHint =>
-      'Vous avez déjà un X-Plex-Token ? Collez l’adresse du serveur et le jeton : il est stocké chiffré sur cet appareil et plus jamais affiché.';
-
-  @override
-  String get providerPlexToken => 'Jeton Plex';
-
-  @override
-  String get providerShowToken => 'Afficher le jeton';
-
-  @override
-  String get providerHideToken => 'Masquer le jeton';
-
-  @override
-  String get providerConnect => 'Connecter';
-
-  @override
-  String get providerPlexWaiting => 'En attente de votre connexion Plex…';
-
-  @override
-  String get providerPlexApprove =>
-      'Approuvez Linthra sur la page de connexion Plex dans votre navigateur, puis revenez ici.';
-
-  @override
-  String get providerPlexOpenAgain => 'Rouvrir la page de connexion';
-
-  @override
-  String get providerPlexUser => 'Utilisateur Plex';
-
-  @override
-  String get providerPlexChooseUser => 'Choisissez votre utilisateur Plex';
-
-  @override
-  String get providerPlexChooseUserHint =>
-      'Choisissez le profil à utiliser sur cet appareil : seule sa bibliothèque est synchronisée, pour que la prise en main reste rapide.';
-
-  @override
-  String get providerPlexOwner => 'Propriétaire du compte';
-
-  @override
-  String get providerPlexManaged => 'Profil géré';
-
-  @override
-  String providerPlexPinTitle(String title) {
-    return 'Saisissez le code PIN de $title';
-  }
-
-  @override
-  String get providerPlexPinHint =>
-      'Ce profil Plex est protégé : saisissez son code PIN pour y accéder.';
-
-  @override
-  String get providerPlexPin => 'Code PIN du profil';
-
-  @override
-  String get providerBack => 'Retour';
-
-  @override
-  String get providerContinue => 'Continuer';
-
-  @override
-  String get providerPlexNoServer => 'Aucun Plex Media Server trouvé';
-
-  @override
-  String get providerPlexNoServerHint =>
-      'Vous êtes connecté, mais aucun Plex Media Server n’est encore lié à ce compte Plex. Configurez votre serveur (ou demandez à son propriétaire de le partager avec vous), puis reconnectez-vous.';
-
-  @override
-  String get providerPlexChooseServer => 'Choisissez votre serveur Plex';
-
-  @override
-  String get providerPlexChooseServerHint =>
-      'Votre compte peut accéder à plusieurs serveurs : choisissez celui qui contient votre musique.';
-
-  @override
-  String providerPlexServerVersion(String version) {
-    return 'Plex Media Server $version';
-  }
-
-  @override
-  String get providerPlexServerName => 'Plex Media Server';
-
-  @override
-  String get providerPlexShared => 'Partagé avec vous';
-
-  @override
-  String get providerPlexLibraries => 'Bibliothèques musicales';
-
-  @override
-  String get providerRefreshLibraries => 'Actualiser les bibliothèques';
-
-  @override
-  String get providerPlexLibrariesHint =>
-      'Choisissez les bibliothèques musicales Plex que Linthra lit.';
-
-  @override
-  String get providerPlexLoadingLibraries =>
-      'Chargement des bibliothèques musicales…';
-
-  @override
-  String get providerPlexLibrariesNotLoaded =>
-      'Vos bibliothèques musicales ne sont pas encore chargées.';
-
-  @override
-  String get providerTryAgain => 'Réessayer';
-
-  @override
-  String get providerPlexNoLibraries =>
-      'Aucune bibliothèque musicale trouvée sur ce serveur. Créez une bibliothèque musicale dans Plex, puis actualisez.';
-
-  @override
-  String get providerRefresh => 'Actualiser';
-
-  @override
-  String get providerPlexNoneSelected =>
-      'Aucune bibliothèque sélectionnée : choisissez-en au moins une pour lire sa musique.';
-
-  @override
-  String get providerScanning => 'Analyse…';
-
-  @override
-  String get providerSaving => 'Enregistrement…';
-
-  @override
-  String get providerSyncPlex => 'Synchroniser la bibliothèque Plex';
-
-  @override
-  String get providerPlexDisconnect => 'Déconnecter Plex';
-
-  @override
-  String get providerAbsName => 'Audiobookshelf';
-
-  @override
-  String get providerAbsIntro =>
-      'Connectez votre serveur Audiobookshelf auto-hébergé pour parcourir vos livres audio. Votre mot de passe n’est jamais stocké : seul le jeton de connexion renvoyé par le serveur est conservé, dans un stockage chiffré. Cette connexion est distincte de vos sources de musique.';
-
-  @override
-  String get providerAbsUrlHint => 'https://audiobooks.example.com';
-
-  @override
-  String providerAbsServerVersion(String version) {
-    return 'Serveur $version';
-  }
-
-  @override
-  String get providerLoadingLibraries => 'Chargement des bibliothèques…';
-
-  @override
-  String get providerLoadingYourLibraries => 'Chargement de vos bibliothèques…';
-
-  @override
-  String get providerAbsNoLibraries =>
-      'Aucune bibliothèque pour l’instant. Ajoutez-en une sur votre serveur Audiobookshelf, puis actualisez.';
-
-  @override
-  String get providerAbsSignInHint =>
-      'Connectez-vous pour parcourir vos livres audio auto-hébergés.';
-
-  @override
-  String get providerNotConnected => 'Non connecté';
-
-  @override
-  String get providerBrowse => 'Parcourir';
-
-  @override
-  String get providerManage => 'Gérer';
-
-  @override
-  String get providerJellyfinSignInHint =>
-      'Connectez-vous pour écouter votre bibliothèque Jellyfin en streaming.';
-
-  @override
-  String get providerSyncingYourLibrary =>
-      'Synchronisation de votre bibliothèque…';
-
-  @override
-  String get providerSyncNow => 'Synchroniser maintenant';
-
-  @override
-  String get providerSubsonicSignInHint =>
-      'Connectez-vous pour écouter votre bibliothèque Navidrome / Subsonic en streaming.';
-
-  @override
-  String get providerPlexSignInHint =>
-      'Connectez votre compte Plex pour écouter votre musique en streaming.';
-
-  @override
-  String get providerScanningLibraries => 'Analyse de vos bibliothèques…';
-
-  @override
-  String get providerSavingLibraries => 'Enregistrement de vos bibliothèques…';
-
-  @override
-  String get providerLocalAll => 'Toute la musique de cet appareil';
-
-  @override
-  String get providerLocalNoFolder => 'Aucun dossier sélectionné';
-
-  @override
-  String get providerLocalPick =>
-      'Choisissez un dossier de cet appareil pour écouter votre propre musique.';
-
-  @override
-  String get providerLocalAccessOff =>
-      'Accès à la musique de l’appareil désactivé';
-
-  @override
-  String get providerLocalFolderOffline => 'Un dossier est hors ligne';
-
-  @override
-  String get providerLocalAccessLost => 'Accès au dossier perdu';
-
-  @override
-  String get providerLocalSelected => 'Musique de l’appareil sélectionnée';
-
-  @override
-  String get providerLocalFoldersSelected => 'Dossiers sélectionnés';
-
-  @override
-  String get providerLocalFolderSelected => 'Dossier sélectionné';
-
-  @override
-  String get providerLocalName => 'Musique locale';
-
-  @override
-  String get providerRescan => 'Réanalyser';
-
-  @override
-  String get providerRescanning => 'Réanalyse…';
-
-  @override
-  String get providerSelectFolder => 'Choisir un dossier';
-
-  @override
-  String get providerAutomatic => 'Automatique';
-
-  @override
-  String get providerAutomaticHint =>
-      'Utilise le serveur auquel vous vous êtes connecté le plus récemment.';
-
-  @override
-  String get providerPreferLocal =>
-      'Préfère une copie sur cet appareil quand elle existe.';
-
-  @override
-  String get providerDefaultSource => 'Source par défaut';
-
-  @override
-  String get providerDefaultSourceHint =>
-      'Quand le même titre est disponible à plusieurs endroits, il est lu depuis cette source. Si elle n’a pas le titre, Linthra utilise une autre copie disponible.';
-
-  @override
-  String get providerStrategy => 'Stratégie de source de lecture';
-
-  @override
-  String get providerStrategyHint =>
-      'Quand le même titre est disponible à plusieurs endroits, choisissez quelle copie Linthra lit en premier. Si cette copie échoue, Linthra se rabat tout de même sur une autre.';
 
   @override
   String unsavedPlaylistSongs(String playlist) {
