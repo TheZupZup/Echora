@@ -2,6 +2,7 @@ import '../../../core/repositories/secure_storage_exception.dart';
 import '../../../core/services/local_network/local_network_access.dart';
 import '../../../core/services/local_network/local_network_permission.dart';
 import '../../../core/sources/jellyfin/jellyfin_exception.dart';
+import '../../../core/sources/plex/plex_exception.dart';
 import '../../../core/sources/server_url_normalizer.dart';
 import '../../../core/sources/subsonic/subsonic_exception.dart';
 import '../../../l10n/app_localizations.dart';
@@ -170,5 +171,67 @@ String subsonicErrorMessage(AppLocalizations l10n, SubsonicException error) {
           : l10n.ctrlSubsonicUnsupportedStatus(status);
     case SubsonicErrorKind.unexpected:
       return error.message;
+  }
+}
+
+/// A Plex failure in the app language. Anything the core layer didn't classify
+/// keeps its own message.
+String plexErrorMessage(AppLocalizations l10n, PlexException error) {
+  final int? status = error.statusCode;
+  switch (error.fault) {
+    case PlexFault.plexTvUnreachable:
+      return l10n.ctrlPlexTvUnreachable;
+    case PlexFault.plexTvError:
+      return status == null ? error.message : l10n.ctrlPlexTvError(status);
+    case PlexFault.plexTvUnexpected:
+      return status == null
+          ? l10n.ctrlPlexTvUnexpected
+          : l10n.ctrlPlexTvUnexpectedStatus(status);
+    case PlexFault.signInExpired:
+      return l10n.ctrlPlexSignInExpired;
+    case PlexFault.signInRejected:
+      return l10n.ctrlPlexSignInRejected;
+    case PlexFault.serverUnreachable:
+      return l10n.ctrlPlexServerUnreachable;
+    case PlexFault.browserUnavailable:
+      return l10n.ctrlPlexBrowserUnavailable;
+    case PlexFault.tokenMissing:
+      return l10n.ctrlPlexTokenMissing;
+    case PlexFault.localNetworkBlocked:
+      final LocalNetworkPermissionStatus? blocker = error.blocker;
+      return blocker == null
+          ? error.message
+          : localNetworkBlockedMessage(l10n, blocker);
+    case null:
+      break;
+  }
+  switch (error.kind) {
+    case PlexErrorKind.invalidUrl:
+      final ServerUrlErrorKind? problem = error.urlProblem;
+      if (problem == null) return error.message;
+      return serverUrlProblemMessage(
+        l10n,
+        problem,
+        provider: 'Plex',
+        exampleUrl: 'http://192.168.1.10:32400',
+        exampleHost: '192.168.1.10:32400',
+        examplePort: ':32400',
+      );
+    case PlexErrorKind.notReachable:
+      return l10n.ctrlPlexNotReachable;
+    case PlexErrorKind.unauthorized:
+      return l10n.ctrlPlexUnauthorized;
+    case PlexErrorKind.notPlex:
+      return l10n.ctrlPlexNotPlex;
+    case PlexErrorKind.serverError:
+      return status == null ? error.message : l10n.ctrlPlexServerError(status);
+    case PlexErrorKind.notFound:
+      return l10n.ctrlPlexNotFound;
+    case PlexErrorKind.unsupportedResponse:
+      return status == null
+          ? l10n.ctrlPlexUnsupported
+          : l10n.ctrlPlexUnsupportedStatus(status);
+    case PlexErrorKind.unexpected:
+      return status == null ? error.message : l10n.ctrlPlexUnexpected(status);
   }
 }

@@ -1082,6 +1082,171 @@
   "ctrlSubsonicSyncUnreachable": "Couldn't reach your music server. Check your connection and that the server is online.",
   "ctrlSubsonicSyncRejected": "Your session was rejected. Sign out and sign in again to refresh it.",
   "ctrlSubsonicSyncNotSubsonic": "That server didn't respond like Subsonic. Double-check the server address in Settings.",
+  "ctrlPlexRestoreFailed": "Couldn't restore your saved Plex connection from this device. {remedy} If you use Plex, connect again below.",
+  "@ctrlPlexRestoreFailed": {
+    "placeholders": {
+      "remedy": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexTested": "Found your Plex Media Server and it accepted the token.",
+  "ctrlPlexTestedVersion": "Found your Plex Media Server ({version}) and it accepted the token.",
+  "@ctrlPlexTestedVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexContacting": "Contacting plex.tv…",
+  "ctrlPlexApprove": "Approve Linthra on the Plex sign-in page that just opened, then come back here.",
+  "ctrlPlexFindingUsers": "Signed in. Finding your Plex users…",
+  "ctrlPlexFindingServers": "Finding your Plex Media Servers…",
+  "ctrlPlexSwitching": "Switching to {who}…",
+  "@ctrlPlexSwitching": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexYourUser": "your Plex user",
+  "ctrlPlexUserFallback": "Plex user",
+  "ctrlPlexPinRejected": "That PIN wasn't accepted. Check it and try again.",
+  "ctrlPlexConnectingTo": "Connecting to {server}…",
+  "@ctrlPlexConnectingTo": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexYourServer": "your Plex server",
+  "ctrlPlexSessionSaveFailed": "Couldn't save your Plex session on this device. {remedy}",
+  "@ctrlPlexSessionSaveFailed": {
+    "placeholders": {
+      "remedy": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexSelectionSaveFailed": "Couldn't save your library selection. {remedy}",
+  "@ctrlPlexSelectionSaveFailed": {
+    "placeholders": {
+      "remedy": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexRemoveFailed": "Couldn't remove your Plex session from this device. {remedy}",
+  "@ctrlPlexRemoveFailed": {
+    "placeholders": {
+      "remedy": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexDisconnectedAll": "Disconnected. Your Plex session and synced Plex tracks were removed from this device.",
+  "ctrlPlexDisconnected": "Disconnected. Your Plex session was removed from this device.",
+  "ctrlPlexConnected": "Connected to {where}.",
+  "@ctrlPlexConnected": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexConnectedVersion": "Connected to {where} (Plex Media Server {version}).",
+  "@ctrlPlexConnectedVersion": {
+    "placeholders": {
+      "where": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexNotReachable": "Couldn't reach your Plex server. Check the address and that you're online. If your server is behind a reverse proxy or tunnel, make sure it is running.",
+  "ctrlPlexUnauthorized": "Your Plex token was not accepted by the server. Check that the token is correct and still valid.",
+  "ctrlPlexNotPlex": "That address responded, but it doesn't look like a Plex Media Server. Double-check the URL — point it at the server root (Plex normally listens on port 32400).",
+  "ctrlPlexServerError": "Your Plex server reported an error (HTTP {status}). Try again in a moment.",
+  "@ctrlPlexServerError": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlPlexNotFound": "This item isn't available from your Plex server right now. It may have been moved or removed.",
+  "ctrlPlexUnsupported": "Your Plex server returned a response Linthra could not use. It may be running an unsupported version.",
+  "ctrlPlexUnsupportedStatus": "Your Plex server returned a response Linthra could not use (HTTP {status}). It may be running an unsupported version.",
+  "@ctrlPlexUnsupportedStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlPlexUnexpected": "Unexpected response from your Plex server (HTTP {status}).",
+  "@ctrlPlexUnexpected": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlPlexTvUnreachable": "Couldn't reach plex.tv to sign you in. Check that you're online, then try again.",
+  "ctrlPlexTvError": "plex.tv reported an error (HTTP {status}). Try again in a moment.",
+  "@ctrlPlexTvError": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlPlexTvUnexpected": "plex.tv returned a response Linthra could not use. Try again in a moment.",
+  "ctrlPlexTvUnexpectedStatus": "plex.tv returned a response Linthra could not use (HTTP {status}). Try again in a moment.",
+  "@ctrlPlexTvUnexpectedStatus": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      }
+    }
+  },
+  "ctrlPlexSignInExpired": "Your Plex sign-in expired before it finished. Choose \"Connect with Plex\" to try again.",
+  "ctrlPlexSignInRejected": "plex.tv didn't accept the sign-in request. Try connecting again.",
+  "ctrlPlexServerUnreachable": "Couldn't reach your Plex server at any of its addresses. Make sure it's online and reachable from this device, then try again.",
+  "ctrlPlexBrowserUnavailable": "Couldn't open the Plex sign-in page in a browser on this device. Try again, or use manual setup below.",
+  "ctrlPlexTokenMissing": "Enter your Plex token.",
+  "ctrlPlexSyncConnectFirst": "Connect to your Plex server in Settings before syncing.",
+  "ctrlPlexSyncSaveFailed": "Something went wrong saving your Plex library. Please try again.",
+  "ctrlPlexSyncNoLibraries": "No music libraries are selected — choose at least one above to sync its music.",
+  "ctrlPlexSyncNoTracks": "Your selected libraries have no tracks yet — nothing to sync.",
+  "ctrlPlexSyncUpToDate": "Your Plex library is already up to date ({tracks}).",
+  "@ctrlPlexSyncUpToDate": {
+    "placeholders": {
+      "tracks": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexSynced": "Synced {tracks} from your Plex libraries.",
+  "@ctrlPlexSynced": {
+    "placeholders": {
+      "tracks": {
+        "type": "String"
+      }
+    }
+  },
+  "ctrlPlexSyncUnreachable": "Couldn't reach your Plex server. Check your connection and that the server is online.",
+  "ctrlPlexSyncRejected": "Your Plex session was rejected by the server. Disconnect and connect again with a new token.",
+  "ctrlPlexSyncNotPlex": "That server didn't respond like a Plex Media Server. Double-check the server address in Settings.",
+  "ctrlPlexSyncServerError": "Your Plex server reported an error. Try again in a moment.",
+  "ctrlPlexSyncSectionMissing": "A selected library wasn't found on your Plex server. Refresh your music libraries in Settings, then sync again.",
+  "ctrlPlexScanning": "Scanning your Plex libraries…",
+  "ctrlPlexSaving": "Saving your Plex libraries…",
   "autoSkipIntroDetails": "Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.",
   "autoSkipAllow": "Allow automatic skip",
   "commonNotNow": "Not now",

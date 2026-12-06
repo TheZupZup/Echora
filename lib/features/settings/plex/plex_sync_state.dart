@@ -24,19 +24,22 @@ class PlexSyncState {
   });
 
   /// Reading the library from the server (and decoding it off the UI isolate).
-  const PlexSyncState.scanning()
-      : this(
+  const PlexSyncState.scanning({
+    String message = 'Scanning your Plex libraries…',
+  }) : this(
           status: PlexSyncStatus.scanning,
-          message: 'Scanning your Plex libraries…',
+          message: message,
         );
 
   /// Writing the scanned tracks into the local database. [trackCount] is the
   /// total being written, so the UI can show progress if it wants to.
-  const PlexSyncState.syncing({int trackCount = 0})
-      : this(
+  const PlexSyncState.syncing({
+    int trackCount = 0,
+    String message = 'Saving your Plex libraries…',
+  }) : this(
           status: PlexSyncStatus.syncing,
           trackCount: trackCount,
-          message: 'Saving your Plex libraries…',
+          message: message,
         );
 
   /// Finished successfully — a completed sync or an up-to-date no-op.

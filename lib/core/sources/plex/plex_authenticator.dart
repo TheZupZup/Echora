@@ -78,10 +78,7 @@ class PlexAuthenticator {
   String _requireToken(String token) {
     final String trimmed = token.trim();
     if (trimmed.isEmpty) {
-      throw const PlexException(
-        'Enter your Plex token.',
-        kind: PlexErrorKind.unauthorized,
-      );
+      throw const PlexException.tokenMissing();
     }
     return trimmed;
   }

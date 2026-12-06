@@ -1681,6 +1681,215 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce serveur n’a pas répondu comme Subsonic. Vérifiez l’adresse du serveur dans les Paramètres.';
 
   @override
+  String ctrlPlexRestoreFailed(String remedy) {
+    return 'Impossible de restaurer votre connexion Plex enregistrée depuis cet appareil. $remedy Si vous utilisez Plex, reconnectez-vous ci-dessous.';
+  }
+
+  @override
+  String get ctrlPlexTested =>
+      'Votre serveur Plex Media Server a été trouvé et il a accepté le jeton.';
+
+  @override
+  String ctrlPlexTestedVersion(String version) {
+    return 'Votre serveur Plex Media Server ($version) a été trouvé et il a accepté le jeton.';
+  }
+
+  @override
+  String get ctrlPlexContacting => 'Connexion à plex.tv…';
+
+  @override
+  String get ctrlPlexApprove =>
+      'Autorisez Linthra sur la page de connexion Plex qui vient de s’ouvrir, puis revenez ici.';
+
+  @override
+  String get ctrlPlexFindingUsers =>
+      'Connecté. Recherche de vos utilisateurs Plex…';
+
+  @override
+  String get ctrlPlexFindingServers =>
+      'Recherche de vos serveurs Plex Media Server…';
+
+  @override
+  String ctrlPlexSwitching(String who) {
+    return 'Passage à $who…';
+  }
+
+  @override
+  String get ctrlPlexYourUser => 'votre utilisateur Plex';
+
+  @override
+  String get ctrlPlexUserFallback => 'Utilisateur Plex';
+
+  @override
+  String get ctrlPlexPinRejected =>
+      'Ce code PIN n’a pas été accepté. Vérifiez-le et réessayez.';
+
+  @override
+  String ctrlPlexConnectingTo(String server) {
+    return 'Connexion à $server…';
+  }
+
+  @override
+  String get ctrlPlexYourServer => 'votre serveur Plex';
+
+  @override
+  String ctrlPlexSessionSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre session Plex sur cet appareil. $remedy';
+  }
+
+  @override
+  String ctrlPlexSelectionSaveFailed(String remedy) {
+    return 'Impossible d’enregistrer votre sélection de bibliothèques. $remedy';
+  }
+
+  @override
+  String ctrlPlexRemoveFailed(String remedy) {
+    return 'Impossible de supprimer votre session Plex de cet appareil. $remedy';
+  }
+
+  @override
+  String get ctrlPlexDisconnectedAll =>
+      'Déconnecté. Votre session Plex et les titres Plex synchronisés ont été supprimés de cet appareil.';
+
+  @override
+  String get ctrlPlexDisconnected =>
+      'Déconnecté. Votre session Plex a été supprimée de cet appareil.';
+
+  @override
+  String ctrlPlexConnected(String where) {
+    return 'Connecté à $where.';
+  }
+
+  @override
+  String ctrlPlexConnectedVersion(String where, String version) {
+    return 'Connecté à $where (Plex Media Server $version).';
+  }
+
+  @override
+  String get ctrlPlexNotReachable =>
+      'Impossible de joindre votre serveur Plex. Vérifiez l’adresse et que vous êtes en ligne. Si votre serveur est derrière un proxy inverse ou un tunnel, vérifiez qu’il fonctionne.';
+
+  @override
+  String get ctrlPlexUnauthorized =>
+      'Le serveur n’a pas accepté votre jeton Plex. Vérifiez que le jeton est correct et toujours valide.';
+
+  @override
+  String get ctrlPlexNotPlex =>
+      'Cette adresse a répondu, mais ce n’est pas un Plex Media Server. Vérifiez l’URL : elle doit pointer vers la racine du serveur (Plex écoute normalement sur le port 32400).';
+
+  @override
+  String ctrlPlexServerError(int status) {
+    return 'Votre serveur Plex a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlPlexNotFound =>
+      'Cet élément n’est pas disponible sur votre serveur Plex pour le moment. Il a peut-être été déplacé ou supprimé.';
+
+  @override
+  String get ctrlPlexUnsupported =>
+      'Votre serveur Plex a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
+  String ctrlPlexUnsupportedStatus(int status) {
+    return 'Votre serveur Plex a renvoyé une réponse que Linthra ne peut pas utiliser (HTTP $status). Il utilise peut-être une version non prise en charge.';
+  }
+
+  @override
+  String ctrlPlexUnexpected(int status) {
+    return 'Réponse inattendue de votre serveur Plex (HTTP $status).';
+  }
+
+  @override
+  String get ctrlPlexTvUnreachable =>
+      'Impossible de joindre plex.tv pour vous connecter. Vérifiez que vous êtes en ligne, puis réessayez.';
+
+  @override
+  String ctrlPlexTvError(int status) {
+    return 'plex.tv a signalé une erreur (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlPlexTvUnexpected =>
+      'plex.tv a renvoyé une réponse que Linthra ne peut pas utiliser. Réessayez dans un instant.';
+
+  @override
+  String ctrlPlexTvUnexpectedStatus(int status) {
+    return 'plex.tv a renvoyé une réponse que Linthra ne peut pas utiliser (HTTP $status). Réessayez dans un instant.';
+  }
+
+  @override
+  String get ctrlPlexSignInExpired =>
+      'Votre connexion Plex a expiré avant d’aboutir. Choisissez « Se connecter avec Plex » pour réessayer.';
+
+  @override
+  String get ctrlPlexSignInRejected =>
+      'plex.tv n’a pas accepté la demande de connexion. Essayez de vous reconnecter.';
+
+  @override
+  String get ctrlPlexServerUnreachable =>
+      'Impossible de joindre votre serveur Plex à aucune de ses adresses. Vérifiez qu’il est en ligne et joignable depuis cet appareil, puis réessayez.';
+
+  @override
+  String get ctrlPlexBrowserUnavailable =>
+      'Impossible d’ouvrir la page de connexion Plex dans un navigateur sur cet appareil. Réessayez, ou utilisez la configuration manuelle ci-dessous.';
+
+  @override
+  String get ctrlPlexTokenMissing => 'Saisissez votre jeton Plex.';
+
+  @override
+  String get ctrlPlexSyncConnectFirst =>
+      'Connectez-vous à votre serveur Plex dans les Paramètres avant de synchroniser.';
+
+  @override
+  String get ctrlPlexSyncSaveFailed =>
+      'Un problème est survenu lors de l’enregistrement de votre bibliothèque Plex. Réessayez.';
+
+  @override
+  String get ctrlPlexSyncNoLibraries =>
+      'Aucune bibliothèque musicale n’est sélectionnée. Choisissez-en au moins une ci-dessus pour synchroniser sa musique.';
+
+  @override
+  String get ctrlPlexSyncNoTracks =>
+      'Vos bibliothèques sélectionnées ne contiennent encore aucun titre. Rien à synchroniser.';
+
+  @override
+  String ctrlPlexSyncUpToDate(String tracks) {
+    return 'Votre bibliothèque Plex est déjà à jour ($tracks).';
+  }
+
+  @override
+  String ctrlPlexSynced(String tracks) {
+    return 'Synchronisé depuis vos bibliothèques Plex : $tracks.';
+  }
+
+  @override
+  String get ctrlPlexSyncUnreachable =>
+      'Impossible de joindre votre serveur Plex. Vérifiez votre connexion et que le serveur est en ligne.';
+
+  @override
+  String get ctrlPlexSyncRejected =>
+      'Votre session Plex a été refusée par le serveur. Déconnectez-vous puis reconnectez-vous avec un nouveau jeton.';
+
+  @override
+  String get ctrlPlexSyncNotPlex =>
+      'Ce serveur n’a pas répondu comme un Plex Media Server. Vérifiez l’adresse du serveur dans les Paramètres.';
+
+  @override
+  String get ctrlPlexSyncServerError =>
+      'Votre serveur Plex a signalé une erreur. Réessayez dans un instant.';
+
+  @override
+  String get ctrlPlexSyncSectionMissing =>
+      'Une bibliothèque sélectionnée est introuvable sur votre serveur Plex. Actualisez vos bibliothèques musicales dans les Paramètres, puis synchronisez à nouveau.';
+
+  @override
+  String get ctrlPlexScanning => 'Analyse de vos bibliothèques Plex…';
+
+  @override
+  String get ctrlPlexSaving => 'Enregistrement de vos bibliothèques Plex…';
+
+  @override
   String get autoSkipIntroDetails =>
       'Avant de passer au suivant, Linthra affiche la raison et fait un décompte de quelques secondes, pour que vous puissiez rester sur le titre. Réessayer, une autre source et Passer restent disponibles quand la lecture s’arrête. Vous pouvez changer ce réglage à tout moment dans Paramètres, section Lecture.';
 

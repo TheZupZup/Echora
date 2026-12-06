@@ -1646,6 +1646,213 @@ class AppLocalizationsEn extends AppLocalizations {
       'That server didn\'t respond like Subsonic. Double-check the server address in Settings.';
 
   @override
+  String ctrlPlexRestoreFailed(String remedy) {
+    return 'Couldn\'t restore your saved Plex connection from this device. $remedy If you use Plex, connect again below.';
+  }
+
+  @override
+  String get ctrlPlexTested =>
+      'Found your Plex Media Server and it accepted the token.';
+
+  @override
+  String ctrlPlexTestedVersion(String version) {
+    return 'Found your Plex Media Server ($version) and it accepted the token.';
+  }
+
+  @override
+  String get ctrlPlexContacting => 'Contacting plex.tv…';
+
+  @override
+  String get ctrlPlexApprove =>
+      'Approve Linthra on the Plex sign-in page that just opened, then come back here.';
+
+  @override
+  String get ctrlPlexFindingUsers => 'Signed in. Finding your Plex users…';
+
+  @override
+  String get ctrlPlexFindingServers => 'Finding your Plex Media Servers…';
+
+  @override
+  String ctrlPlexSwitching(String who) {
+    return 'Switching to $who…';
+  }
+
+  @override
+  String get ctrlPlexYourUser => 'your Plex user';
+
+  @override
+  String get ctrlPlexUserFallback => 'Plex user';
+
+  @override
+  String get ctrlPlexPinRejected =>
+      'That PIN wasn\'t accepted. Check it and try again.';
+
+  @override
+  String ctrlPlexConnectingTo(String server) {
+    return 'Connecting to $server…';
+  }
+
+  @override
+  String get ctrlPlexYourServer => 'your Plex server';
+
+  @override
+  String ctrlPlexSessionSaveFailed(String remedy) {
+    return 'Couldn\'t save your Plex session on this device. $remedy';
+  }
+
+  @override
+  String ctrlPlexSelectionSaveFailed(String remedy) {
+    return 'Couldn\'t save your library selection. $remedy';
+  }
+
+  @override
+  String ctrlPlexRemoveFailed(String remedy) {
+    return 'Couldn\'t remove your Plex session from this device. $remedy';
+  }
+
+  @override
+  String get ctrlPlexDisconnectedAll =>
+      'Disconnected. Your Plex session and synced Plex tracks were removed from this device.';
+
+  @override
+  String get ctrlPlexDisconnected =>
+      'Disconnected. Your Plex session was removed from this device.';
+
+  @override
+  String ctrlPlexConnected(String where) {
+    return 'Connected to $where.';
+  }
+
+  @override
+  String ctrlPlexConnectedVersion(String where, String version) {
+    return 'Connected to $where (Plex Media Server $version).';
+  }
+
+  @override
+  String get ctrlPlexNotReachable =>
+      'Couldn\'t reach your Plex server. Check the address and that you\'re online. If your server is behind a reverse proxy or tunnel, make sure it is running.';
+
+  @override
+  String get ctrlPlexUnauthorized =>
+      'Your Plex token was not accepted by the server. Check that the token is correct and still valid.';
+
+  @override
+  String get ctrlPlexNotPlex =>
+      'That address responded, but it doesn\'t look like a Plex Media Server. Double-check the URL — point it at the server root (Plex normally listens on port 32400).';
+
+  @override
+  String ctrlPlexServerError(int status) {
+    return 'Your Plex server reported an error (HTTP $status). Try again in a moment.';
+  }
+
+  @override
+  String get ctrlPlexNotFound =>
+      'This item isn\'t available from your Plex server right now. It may have been moved or removed.';
+
+  @override
+  String get ctrlPlexUnsupported =>
+      'Your Plex server returned a response Linthra could not use. It may be running an unsupported version.';
+
+  @override
+  String ctrlPlexUnsupportedStatus(int status) {
+    return 'Your Plex server returned a response Linthra could not use (HTTP $status). It may be running an unsupported version.';
+  }
+
+  @override
+  String ctrlPlexUnexpected(int status) {
+    return 'Unexpected response from your Plex server (HTTP $status).';
+  }
+
+  @override
+  String get ctrlPlexTvUnreachable =>
+      'Couldn\'t reach plex.tv to sign you in. Check that you\'re online, then try again.';
+
+  @override
+  String ctrlPlexTvError(int status) {
+    return 'plex.tv reported an error (HTTP $status). Try again in a moment.';
+  }
+
+  @override
+  String get ctrlPlexTvUnexpected =>
+      'plex.tv returned a response Linthra could not use. Try again in a moment.';
+
+  @override
+  String ctrlPlexTvUnexpectedStatus(int status) {
+    return 'plex.tv returned a response Linthra could not use (HTTP $status). Try again in a moment.';
+  }
+
+  @override
+  String get ctrlPlexSignInExpired =>
+      'Your Plex sign-in expired before it finished. Choose \"Connect with Plex\" to try again.';
+
+  @override
+  String get ctrlPlexSignInRejected =>
+      'plex.tv didn\'t accept the sign-in request. Try connecting again.';
+
+  @override
+  String get ctrlPlexServerUnreachable =>
+      'Couldn\'t reach your Plex server at any of its addresses. Make sure it\'s online and reachable from this device, then try again.';
+
+  @override
+  String get ctrlPlexBrowserUnavailable =>
+      'Couldn\'t open the Plex sign-in page in a browser on this device. Try again, or use manual setup below.';
+
+  @override
+  String get ctrlPlexTokenMissing => 'Enter your Plex token.';
+
+  @override
+  String get ctrlPlexSyncConnectFirst =>
+      'Connect to your Plex server in Settings before syncing.';
+
+  @override
+  String get ctrlPlexSyncSaveFailed =>
+      'Something went wrong saving your Plex library. Please try again.';
+
+  @override
+  String get ctrlPlexSyncNoLibraries =>
+      'No music libraries are selected — choose at least one above to sync its music.';
+
+  @override
+  String get ctrlPlexSyncNoTracks =>
+      'Your selected libraries have no tracks yet — nothing to sync.';
+
+  @override
+  String ctrlPlexSyncUpToDate(String tracks) {
+    return 'Your Plex library is already up to date ($tracks).';
+  }
+
+  @override
+  String ctrlPlexSynced(String tracks) {
+    return 'Synced $tracks from your Plex libraries.';
+  }
+
+  @override
+  String get ctrlPlexSyncUnreachable =>
+      'Couldn\'t reach your Plex server. Check your connection and that the server is online.';
+
+  @override
+  String get ctrlPlexSyncRejected =>
+      'Your Plex session was rejected by the server. Disconnect and connect again with a new token.';
+
+  @override
+  String get ctrlPlexSyncNotPlex =>
+      'That server didn\'t respond like a Plex Media Server. Double-check the server address in Settings.';
+
+  @override
+  String get ctrlPlexSyncServerError =>
+      'Your Plex server reported an error. Try again in a moment.';
+
+  @override
+  String get ctrlPlexSyncSectionMissing =>
+      'A selected library wasn\'t found on your Plex server. Refresh your music libraries in Settings, then sync again.';
+
+  @override
+  String get ctrlPlexScanning => 'Scanning your Plex libraries…';
+
+  @override
+  String get ctrlPlexSaving => 'Saving your Plex libraries…';
+
+  @override
   String get autoSkipIntroDetails =>
       'Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.';
 

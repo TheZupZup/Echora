@@ -2729,6 +2729,306 @@ abstract class AppLocalizations {
   /// **'That server didn\'t respond like Subsonic. Double-check the server address in Settings.'**
   String get ctrlSubsonicSyncNotSubsonic;
 
+  /// No description provided for @ctrlPlexRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t restore your saved Plex connection from this device. {remedy} If you use Plex, connect again below.'**
+  String ctrlPlexRestoreFailed(String remedy);
+
+  /// No description provided for @ctrlPlexTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Found your Plex Media Server and it accepted the token.'**
+  String get ctrlPlexTested;
+
+  /// No description provided for @ctrlPlexTestedVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Found your Plex Media Server ({version}) and it accepted the token.'**
+  String ctrlPlexTestedVersion(String version);
+
+  /// No description provided for @ctrlPlexContacting.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacting plex.tv…'**
+  String get ctrlPlexContacting;
+
+  /// No description provided for @ctrlPlexApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve Linthra on the Plex sign-in page that just opened, then come back here.'**
+  String get ctrlPlexApprove;
+
+  /// No description provided for @ctrlPlexFindingUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in. Finding your Plex users…'**
+  String get ctrlPlexFindingUsers;
+
+  /// No description provided for @ctrlPlexFindingServers.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your Plex Media Servers…'**
+  String get ctrlPlexFindingServers;
+
+  /// No description provided for @ctrlPlexSwitching.
+  ///
+  /// In en, this message translates to:
+  /// **'Switching to {who}…'**
+  String ctrlPlexSwitching(String who);
+
+  /// No description provided for @ctrlPlexYourUser.
+  ///
+  /// In en, this message translates to:
+  /// **'your Plex user'**
+  String get ctrlPlexYourUser;
+
+  /// No description provided for @ctrlPlexUserFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Plex user'**
+  String get ctrlPlexUserFallback;
+
+  /// No description provided for @ctrlPlexPinRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'That PIN wasn\'t accepted. Check it and try again.'**
+  String get ctrlPlexPinRejected;
+
+  /// No description provided for @ctrlPlexConnectingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to {server}…'**
+  String ctrlPlexConnectingTo(String server);
+
+  /// No description provided for @ctrlPlexYourServer.
+  ///
+  /// In en, this message translates to:
+  /// **'your Plex server'**
+  String get ctrlPlexYourServer;
+
+  /// No description provided for @ctrlPlexSessionSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your Plex session on this device. {remedy}'**
+  String ctrlPlexSessionSaveFailed(String remedy);
+
+  /// No description provided for @ctrlPlexSelectionSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your library selection. {remedy}'**
+  String ctrlPlexSelectionSaveFailed(String remedy);
+
+  /// No description provided for @ctrlPlexRemoveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t remove your Plex session from this device. {remedy}'**
+  String ctrlPlexRemoveFailed(String remedy);
+
+  /// No description provided for @ctrlPlexDisconnectedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected. Your Plex session and synced Plex tracks were removed from this device.'**
+  String get ctrlPlexDisconnectedAll;
+
+  /// No description provided for @ctrlPlexDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected. Your Plex session was removed from this device.'**
+  String get ctrlPlexDisconnected;
+
+  /// No description provided for @ctrlPlexConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {where}.'**
+  String ctrlPlexConnected(String where);
+
+  /// No description provided for @ctrlPlexConnectedVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {where} (Plex Media Server {version}).'**
+  String ctrlPlexConnectedVersion(String where, String version);
+
+  /// No description provided for @ctrlPlexNotReachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your Plex server. Check the address and that you\'re online. If your server is behind a reverse proxy or tunnel, make sure it is running.'**
+  String get ctrlPlexNotReachable;
+
+  /// No description provided for @ctrlPlexUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex token was not accepted by the server. Check that the token is correct and still valid.'**
+  String get ctrlPlexUnauthorized;
+
+  /// No description provided for @ctrlPlexNotPlex.
+  ///
+  /// In en, this message translates to:
+  /// **'That address responded, but it doesn\'t look like a Plex Media Server. Double-check the URL — point it at the server root (Plex normally listens on port 32400).'**
+  String get ctrlPlexNotPlex;
+
+  /// No description provided for @ctrlPlexServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex server reported an error (HTTP {status}). Try again in a moment.'**
+  String ctrlPlexServerError(int status);
+
+  /// No description provided for @ctrlPlexNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This item isn\'t available from your Plex server right now. It may have been moved or removed.'**
+  String get ctrlPlexNotFound;
+
+  /// No description provided for @ctrlPlexUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex server returned a response Linthra could not use. It may be running an unsupported version.'**
+  String get ctrlPlexUnsupported;
+
+  /// No description provided for @ctrlPlexUnsupportedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex server returned a response Linthra could not use (HTTP {status}). It may be running an unsupported version.'**
+  String ctrlPlexUnsupportedStatus(int status);
+
+  /// No description provided for @ctrlPlexUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected response from your Plex server (HTTP {status}).'**
+  String ctrlPlexUnexpected(int status);
+
+  /// No description provided for @ctrlPlexTvUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach plex.tv to sign you in. Check that you\'re online, then try again.'**
+  String get ctrlPlexTvUnreachable;
+
+  /// No description provided for @ctrlPlexTvError.
+  ///
+  /// In en, this message translates to:
+  /// **'plex.tv reported an error (HTTP {status}). Try again in a moment.'**
+  String ctrlPlexTvError(int status);
+
+  /// No description provided for @ctrlPlexTvUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'plex.tv returned a response Linthra could not use. Try again in a moment.'**
+  String get ctrlPlexTvUnexpected;
+
+  /// No description provided for @ctrlPlexTvUnexpectedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'plex.tv returned a response Linthra could not use (HTTP {status}). Try again in a moment.'**
+  String ctrlPlexTvUnexpectedStatus(int status);
+
+  /// No description provided for @ctrlPlexSignInExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex sign-in expired before it finished. Choose \"Connect with Plex\" to try again.'**
+  String get ctrlPlexSignInExpired;
+
+  /// No description provided for @ctrlPlexSignInRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'plex.tv didn\'t accept the sign-in request. Try connecting again.'**
+  String get ctrlPlexSignInRejected;
+
+  /// No description provided for @ctrlPlexServerUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your Plex server at any of its addresses. Make sure it\'s online and reachable from this device, then try again.'**
+  String get ctrlPlexServerUnreachable;
+
+  /// No description provided for @ctrlPlexBrowserUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the Plex sign-in page in a browser on this device. Try again, or use manual setup below.'**
+  String get ctrlPlexBrowserUnavailable;
+
+  /// No description provided for @ctrlPlexTokenMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Plex token.'**
+  String get ctrlPlexTokenMissing;
+
+  /// No description provided for @ctrlPlexSyncConnectFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to your Plex server in Settings before syncing.'**
+  String get ctrlPlexSyncConnectFirst;
+
+  /// No description provided for @ctrlPlexSyncSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong saving your Plex library. Please try again.'**
+  String get ctrlPlexSyncSaveFailed;
+
+  /// No description provided for @ctrlPlexSyncNoLibraries.
+  ///
+  /// In en, this message translates to:
+  /// **'No music libraries are selected — choose at least one above to sync its music.'**
+  String get ctrlPlexSyncNoLibraries;
+
+  /// No description provided for @ctrlPlexSyncNoTracks.
+  ///
+  /// In en, this message translates to:
+  /// **'Your selected libraries have no tracks yet — nothing to sync.'**
+  String get ctrlPlexSyncNoTracks;
+
+  /// No description provided for @ctrlPlexSyncUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex library is already up to date ({tracks}).'**
+  String ctrlPlexSyncUpToDate(String tracks);
+
+  /// No description provided for @ctrlPlexSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {tracks} from your Plex libraries.'**
+  String ctrlPlexSynced(String tracks);
+
+  /// No description provided for @ctrlPlexSyncUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your Plex server. Check your connection and that the server is online.'**
+  String get ctrlPlexSyncUnreachable;
+
+  /// No description provided for @ctrlPlexSyncRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex session was rejected by the server. Disconnect and connect again with a new token.'**
+  String get ctrlPlexSyncRejected;
+
+  /// No description provided for @ctrlPlexSyncNotPlex.
+  ///
+  /// In en, this message translates to:
+  /// **'That server didn\'t respond like a Plex Media Server. Double-check the server address in Settings.'**
+  String get ctrlPlexSyncNotPlex;
+
+  /// No description provided for @ctrlPlexSyncServerError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex server reported an error. Try again in a moment.'**
+  String get ctrlPlexSyncServerError;
+
+  /// No description provided for @ctrlPlexSyncSectionMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'A selected library wasn\'t found on your Plex server. Refresh your music libraries in Settings, then sync again.'**
+  String get ctrlPlexSyncSectionMissing;
+
+  /// No description provided for @ctrlPlexScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning your Plex libraries…'**
+  String get ctrlPlexScanning;
+
+  /// No description provided for @ctrlPlexSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving your Plex libraries…'**
+  String get ctrlPlexSaving;
+
   /// No description provided for @autoSkipIntroDetails.
   ///
   /// In en, this message translates to:
