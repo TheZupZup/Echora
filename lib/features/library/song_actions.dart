@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/track.dart';
 import '../../data/repositories/download_repository_provider.dart';
 import '../../data/repositories/music_library_repository_provider.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/widgets/confirm_dialog.dart';
 import '../player/player_providers.dart';
 import '../playlists/playlist_providers.dart';
@@ -33,6 +35,7 @@ abstract final class SongActions {
     String? playlistId,
     bool expandLogicalSources = false,
   }) async {
+    final AppLocalizations l10n = context.l10n;
     if (tracks.isEmpty) return false;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     // Everything the removal needs is taken before the dialog, not read
@@ -47,13 +50,11 @@ abstract final class SongActions {
         ProviderScope.containerOf(context, listen: false);
     final bool confirmed = await showConfirmDialog(
       context,
-      title: 'Remove from Linthra',
+      title: l10n.libraryRemoveFromLinthra,
       message: tracks.length == 1
-          ? 'Remove “${tracks.first.title}” from Linthra? This will not delete '
-              'the original file or server item.'
-          : 'Remove ${tracks.length} songs from Linthra? This will not delete '
-              'the original files or server items.',
-      confirmLabel: 'Remove',
+          ? l10n.libraryRemoveOneQuestion(tracks.first.title)
+          : l10n.libraryRemoveManyQuestion(tracks.length),
+      confirmLabel: l10n.commonRemove,
     );
     if (!confirmed) return false;
 
@@ -69,8 +70,8 @@ abstract final class SongActions {
       SnackBar(
         content: Text(
           tracks.length == 1
-              ? 'Removed “${tracks.first.title}” from Linthra.'
-              : 'Removed ${tracks.length} songs from Linthra.',
+              ? l10n.libraryRemovedOne(tracks.first.title)
+              : l10n.libraryRemovedMany(tracks.length),
         ),
       ),
     );
@@ -86,6 +87,7 @@ abstract final class SongActions {
     WidgetRef ref,
     List<Track> tracks,
   ) async {
+    final AppLocalizations l10n = context.l10n;
     if (tracks.isEmpty) return false;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     // Taken before the dialog, for the same reason as in [removeFromLibrary].
@@ -95,12 +97,11 @@ abstract final class SongActions {
     final repository = ref.read(downloadRepositoryProvider);
     final bool confirmed = await showConfirmDialog(
       context,
-      title: 'Remove offline copy',
+      title: context.l10n.libraryRemoveOfflineCopy,
       message: tracks.length == 1
-          ? 'Remove offline copy of “${tracks.first.title}”? You can still '
-              'stream it if your server is available.'
-          : 'Remove offline copies for ${tracks.length} songs?',
-      confirmLabel: 'Remove',
+          ? context.l10n.libraryRemoveOfflineOneQuestion(tracks.first.title)
+          : context.l10n.libraryRemoveOfflineManyQuestion(tracks.length),
+      confirmLabel: context.l10n.commonRemove,
     );
     if (!confirmed) return false;
 
@@ -124,7 +125,7 @@ abstract final class SongActions {
     }
 
     messenger.showSnackBar(
-      SnackBar(content: Text(_offlineSummary(removed, failed, skipped))),
+      SnackBar(content: Text(_offlineSummary(l10n, removed, failed, skipped))),
     );
     return true;
   }
@@ -152,15 +153,18 @@ abstract final class SongActions {
     return uris;
   }
 
-  static String _offlineSummary(int removed, int failed, int skipped) {
+  static String _offlineSummary(
+    AppLocalizations l10n,
+    int removed,
+    int failed,
+    int skipped,
+  ) {
     final StringBuffer buffer = StringBuffer()
       ..write(
-        removed == 1
-            ? 'Removed offline copy for 1 song.'
-            : 'Removed offline copies for $removed songs.',
+        l10n.libraryRemovedOffline(removed),
       );
-    if (failed > 0) buffer.write(' $failed failed.');
-    if (skipped > 0) buffer.write(' $skipped skipped (currently playing).');
+    if (failed > 0) buffer.write(l10n.libraryRemovedOfflineFailed(failed));
+    if (skipped > 0) buffer.write(l10n.libraryRemovedOfflineSkipped(skipped));
     return buffer.toString();
   }
 }

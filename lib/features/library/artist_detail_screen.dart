@@ -8,6 +8,7 @@ import '../../core/catalog/library_grouping.dart';
 import '../../core/models/album.dart';
 import '../../core/models/artist.dart';
 import '../../core/models/track.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/layout/pane_layout.dart';
 import '../../shared/widgets/artwork_image.dart';
@@ -62,7 +63,7 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
     if (state.status == LibraryStatus.loading) {
       return Scaffold(
         appBar: AppBar(),
-        body: const LoadingIndicator(label: 'Loading artist'),
+        body: LoadingIndicator(label: context.l10n.libraryLoadingArtist),
       );
     }
 
@@ -78,10 +79,10 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
     if (artist == null || tracks.isEmpty) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(
+        body: EmptyState(
           icon: Icons.person_outline,
-          title: 'Artist not found',
-          message: 'They may have been removed from your library.',
+          title: context.l10n.libraryArtistNotFound,
+          message: context.l10n.libraryArtistRemoved,
         ),
       );
     }
@@ -102,7 +103,7 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
               actions: <Widget>[
                 IconButton(
                   icon: const Icon(Icons.playlist_add),
-                  tooltip: 'Add all songs to playlist',
+                  tooltip: context.l10n.libraryAddAllToPlaylist,
                   onPressed: () => showAddToPlaylistSheet(context, tracks),
                 ),
               ],
@@ -187,7 +188,8 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
     return <Widget>[
       if (!_selecting) ...<Widget>[
         if (albums.length > 1) ...<Widget>[
-          const SliverToBoxAdapter(child: _SectionHeader(label: 'Albums')),
+          SliverToBoxAdapter(
+              child: _SectionHeader(label: context.l10n.libraryAlbums)),
           SliverList.builder(
             itemCount: albums.length,
             itemBuilder: (BuildContext context, int index) {
@@ -199,7 +201,8 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
             },
           ),
         ],
-        const SliverToBoxAdapter(child: _SectionHeader(label: 'Songs')),
+        SliverToBoxAdapter(
+            child: _SectionHeader(label: context.l10n.librarySongs)),
       ],
       SliverList.builder(
         itemCount: tracks.length,
@@ -225,14 +228,14 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
     return AppBar(
       leading: IconButton(
         icon: const Icon(Icons.close),
-        tooltip: 'Cancel selection',
+        tooltip: context.l10n.libraryCancelSelection,
         onPressed: _exitSelection,
       ),
       title: Text('${selected.length} selected'),
       actions: <Widget>[
         IconButton(
           icon: const Icon(Icons.playlist_add),
-          tooltip: 'Add to playlist',
+          tooltip: context.l10n.playerAddToPlaylist,
           onPressed:
               selected.isEmpty ? null : () => _addSelectedToPlaylist(selected),
         ),
@@ -344,13 +347,13 @@ class _ArtistHeader extends StatelessWidget {
             FilledButton.icon(
               onPressed: onPlay,
               icon: const Icon(Icons.play_arrow),
-              label: const Text('Play all'),
+              label: Text(context.l10n.libraryPlayAll),
             ),
             const SizedBox(height: AppSpacing.sm),
             FilledButton.tonalIcon(
               onPressed: onShuffle,
               icon: const Icon(Icons.shuffle),
-              label: const Text('Shuffle all'),
+              label: Text(context.l10n.libraryShuffleAll),
             ),
           ] else
             Row(
@@ -359,7 +362,7 @@ class _ArtistHeader extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: onPlay,
                     icon: const Icon(Icons.play_arrow),
-                    label: const Text('Play all'),
+                    label: Text(context.l10n.libraryPlayAll),
                   ),
                 ),
                 const SizedBox(width: AppSpacing.sm),
@@ -367,7 +370,7 @@ class _ArtistHeader extends StatelessWidget {
                   child: FilledButton.tonalIcon(
                     onPressed: onShuffle,
                     icon: const Icon(Icons.shuffle),
-                    label: const Text('Shuffle all'),
+                    label: Text(context.l10n.libraryShuffleAll),
                   ),
                 ),
               ],
