@@ -5,6 +5,7 @@ import '../../core/models/album.dart';
 import '../../core/models/artist.dart';
 import '../../core/models/playlist.dart';
 import '../../core/models/track.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Pure, dependency-free ranking for the desktop quick-search overlay.
 ///
@@ -27,15 +28,18 @@ const int kQuickSearchGroupLimit = 5;
 /// The four kinds of thing quick search can find, in the order the overlay
 /// renders their groups.
 enum QuickSearchKind {
-  song('Songs'),
-  album('Albums'),
-  artist('Artists'),
-  playlist('Playlists');
-
-  const QuickSearchKind(this.label);
+  song,
+  album,
+  artist,
+  playlist;
 
   /// The group heading shown above this kind's results.
-  final String label;
+  String label(AppLocalizations l10n) => switch (this) {
+        QuickSearchKind.song => l10n.librarySongs,
+        QuickSearchKind.album => l10n.libraryAlbums,
+        QuickSearchKind.artist => l10n.libraryArtists,
+        QuickSearchKind.playlist => l10n.navigationPlaylists,
+      };
 }
 
 /// One result row. Sealed so every consumer (the overlay's rendering and its

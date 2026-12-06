@@ -5,6 +5,7 @@ import '../../../app/dimens.dart';
 import '../../../core/catalog/library_grouping.dart';
 import '../../../core/models/album.dart';
 import '../../../core/models/track.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/widgets/context_menu_region.dart';
 import '../../player/widgets/album_artwork.dart';
 import '../../playlists/widgets/add_to_playlist_sheet.dart';
@@ -34,7 +35,7 @@ class AlbumTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ThemeData theme = Theme.of(context);
     return ContextMenuRegion<CollectionAction>(
-      itemBuilder: (BuildContext context) => collectionMenuItems(),
+      itemBuilder: (BuildContext context) => collectionMenuItems(context.l10n),
       onSelected: (CollectionAction action) =>
           runCollectionAction(context, ref, action, _tracks(ref)),
       child: ListTile(

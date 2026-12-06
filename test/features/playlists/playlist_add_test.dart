@@ -3,6 +3,9 @@ import 'package:linthra/core/models/playlist.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/repositories/playlist_repository.dart';
 import 'package:linthra/features/playlists/playlist_add.dart';
+import 'package:linthra/l10n/app_localizations_en.dart';
+
+final AppLocalizationsEn _l10n = AppLocalizationsEn();
 
 Track _local(String id) => Track(id: id, title: id, uri: 'file:///$id.mp3');
 
@@ -56,7 +59,7 @@ void main() {
       expect(plan.accepts, isTrue);
       expect(plan.addable, hasLength(3));
       expect(plan.newTracks, hasLength(3));
-      expect(plan.refusalMessage, isNull);
+      expect(plan.refusalMessage(_l10n), isNull);
     });
 
     test('a synced playlist keeps only its own server\'s tracks', () {
@@ -71,7 +74,7 @@ void main() {
       // to them rather than quietly reporting a clean add.
       expect(plan.requested, 3);
       expect(
-        plan.resultMessage,
+        plan.resultMessage(_l10n),
         'Added to My Mix. 2 skipped (already added or not supported).',
       );
     });
@@ -84,10 +87,10 @@ void main() {
 
       expect(plan.accepts, isFalse);
       expect(
-        plan.refusalMessage,
+        plan.refusalMessage(_l10n),
         'Only Navidrome tracks can be added to My Mix.',
       );
-      expect(plan.resultMessage, plan.refusalMessage);
+      expect(plan.resultMessage(_l10n), plan.refusalMessage(_l10n));
     });
 
     test('an empty drop on a local playlist has nothing to refuse', () {
@@ -97,7 +100,7 @@ void main() {
           PlaylistAddPlan.of(playlist: _playlist(), tracks: <Track>[]);
 
       expect(plan.accepts, isFalse);
-      expect(plan.refusalMessage, isNull);
+      expect(plan.refusalMessage(_l10n), isNull);
       expect(plan.changesAnything, isFalse);
     });
 
@@ -114,7 +117,7 @@ void main() {
       expect(plan.addable, hasLength(2));
       expect(plan.newTracks.single.uri, 'file:///b.mp3');
       expect(
-        plan.resultMessage,
+        plan.resultMessage(_l10n),
         'Added to My Mix. 1 skipped (already added or not supported).',
       );
     });
@@ -131,8 +134,8 @@ void main() {
         tracks: <Track>[_local('a'), _local('b')],
       );
 
-      expect(one.resultMessage, "That song's already in My Mix.");
-      expect(many.resultMessage, 'Those songs are already in My Mix.');
+      expect(one.resultMessage(_l10n), "That song's already in My Mix.");
+      expect(many.resultMessage(_l10n), 'Those songs are already in My Mix.');
     });
 
     test('membership is by namespaced uri, not by bare id', () {
@@ -144,7 +147,7 @@ void main() {
       );
 
       expect(plan.newTracks.single.uri, 'subsonic:101');
-      expect(plan.resultMessage, 'Added to My Mix.');
+      expect(plan.resultMessage(_l10n), 'Added to My Mix.');
     });
 
     test('a clean multi-track add claims exactly what it added', () {
@@ -153,7 +156,7 @@ void main() {
         tracks: <Track>[_local('a'), _local('b'), _local('c')],
       );
 
-      expect(plan.resultMessage, 'Added 3 songs to My Mix.');
+      expect(plan.resultMessage(_l10n), 'Added 3 songs to My Mix.');
     });
   });
 
@@ -168,7 +171,7 @@ void main() {
 
       expect(repository.calls.single.$1, 'p1');
       expect(repository.calls.single.$2, <String>['jellyfin:1']);
-      expect(plan.resultMessage, contains('1 skipped'));
+      expect(plan.resultMessage(_l10n), contains('1 skipped'));
     });
 
     test('a refused add never touches the repository', () async {
@@ -195,7 +198,7 @@ void main() {
       );
 
       expect(repository.calls.single.$2, <String>['file:///a.mp3']);
-      expect(plan.resultMessage, "That song's already in My Mix.");
+      expect(plan.resultMessage(_l10n), "That song's already in My Mix.");
     });
   });
 }
