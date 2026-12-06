@@ -258,7 +258,9 @@ class _WelcomePage extends StatelessWidget {
                   begin: .18,
                   end: .7,
                   child: Text(
-                    replay ? context.l10n.onboardingWelcomeBack : context.l10n.onboardingWelcome,
+                    replay
+                        ? context.l10n.onboardingWelcomeBack
+                        : context.l10n.onboardingWelcome,
                     textAlign: TextAlign.center,
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.w800,
@@ -299,8 +301,9 @@ class _WelcomePage extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: onStart,
                     icon: const Icon(Icons.arrow_forward_rounded),
-                    label:
-                        Text(replay ? context.l10n.onboardingExploreSources : context.l10n.onboardingGetStarted),
+                    label: Text(replay
+                        ? context.l10n.onboardingExploreSources
+                        : context.l10n.onboardingGetStarted),
                     style: FilledButton.styleFrom(
                       minimumSize: const Size.fromHeight(54),
                     ),
@@ -313,7 +316,9 @@ class _WelcomePage extends StatelessWidget {
                   end: 1,
                   child: TextButton(
                     onPressed: onSkip,
-                    child: Text(replay ? context.l10n.onboardingDone : context.l10n.onboardingSkip),
+                    child: Text(replay
+                        ? context.l10n.onboardingDone
+                        : context.l10n.onboardingSkip),
                   ),
                 ),
               ],
@@ -454,7 +459,9 @@ class _SourcePage extends StatelessWidget {
             end: 1,
             child: TextButton(
               onPressed: busySource == null ? onSkip : null,
-              child: Text(replay ? context.l10n.onboardingBackToLinthra : context.l10n.onboardingSkip),
+              child: Text(replay
+                  ? context.l10n.onboardingBackToLinthra
+                  : context.l10n.onboardingSkip),
             ),
           ),
         ],
