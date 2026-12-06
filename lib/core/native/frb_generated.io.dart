@@ -27,6 +27,7 @@ import 'api/plex.dart';
 import 'api/scan.dart';
 import 'api/session.dart';
 import 'api/sponsor.dart';
+import 'api/store_documents.dart';
 import 'api/subsonic.dart';
 import 'frb_generated.dart';
 
@@ -672,6 +673,15 @@ abstract class LinthraBridgeApiImplPlatform
   List<SheetCut> dco_decode_list_sheet_cut(dynamic raw);
 
   @protected
+  List<StoredAddedAt> dco_decode_list_stored_added_at(dynamic raw);
+
+  @protected
+  List<StoredPlayStats> dco_decode_list_stored_play_stats(dynamic raw);
+
+  @protected
+  List<StoredTrackMove> dco_decode_list_stored_track_move(dynamic raw);
+
+  @protected
   List<SubsonicAlbum> dco_decode_list_subsonic_album(dynamic raw);
 
   @protected
@@ -892,6 +902,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<SessionTrackData>? dco_decode_opt_list_session_track_data(dynamic raw);
 
   @protected
+  List<StoredTrackMove>? dco_decode_opt_list_stored_track_move(dynamic raw);
+
+  @protected
   List<SubsonicLyricLine>? dco_decode_opt_list_subsonic_lyric_line(dynamic raw);
 
   @protected
@@ -1028,6 +1041,15 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SponsorVerifyReply dco_decode_sponsor_verify_reply(dynamic raw);
+
+  @protected
+  StoredAddedAt dco_decode_stored_added_at(dynamic raw);
+
+  @protected
+  StoredPlayStats dco_decode_stored_play_stats(dynamic raw);
+
+  @protected
+  StoredTrackMove dco_decode_stored_track_move(dynamic raw);
 
   @protected
   SubsonicAlbum dco_decode_subsonic_album(dynamic raw);
@@ -1734,6 +1756,18 @@ abstract class LinthraBridgeApiImplPlatform
   List<SheetCut> sse_decode_list_sheet_cut(SseDeserializer deserializer);
 
   @protected
+  List<StoredAddedAt> sse_decode_list_stored_added_at(
+      SseDeserializer deserializer);
+
+  @protected
+  List<StoredPlayStats> sse_decode_list_stored_play_stats(
+      SseDeserializer deserializer);
+
+  @protected
+  List<StoredTrackMove> sse_decode_list_stored_track_move(
+      SseDeserializer deserializer);
+
+  @protected
   List<SubsonicAlbum> sse_decode_list_subsonic_album(
       SseDeserializer deserializer);
 
@@ -1993,6 +2027,10 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<StoredTrackMove>? sse_decode_opt_list_stored_track_move(
+      SseDeserializer deserializer);
+
+  @protected
   List<SubsonicLyricLine>? sse_decode_opt_list_subsonic_lyric_line(
       SseDeserializer deserializer);
 
@@ -2137,6 +2175,15 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   SponsorVerifyReply sse_decode_sponsor_verify_reply(
       SseDeserializer deserializer);
+
+  @protected
+  StoredAddedAt sse_decode_stored_added_at(SseDeserializer deserializer);
+
+  @protected
+  StoredPlayStats sse_decode_stored_play_stats(SseDeserializer deserializer);
+
+  @protected
+  StoredTrackMove sse_decode_stored_track_move(SseDeserializer deserializer);
 
   @protected
   SubsonicAlbum sse_decode_subsonic_album(SseDeserializer deserializer);
@@ -2884,6 +2931,18 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_list_sheet_cut(List<SheetCut> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_stored_added_at(
+      List<StoredAddedAt> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_stored_play_stats(
+      List<StoredPlayStats> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_stored_track_move(
+      List<StoredTrackMove> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_subsonic_album(
       List<SubsonicAlbum> self, SseSerializer serializer);
 
@@ -3155,6 +3214,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<SessionTrackData>? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_list_stored_track_move(
+      List<StoredTrackMove>? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_list_subsonic_lyric_line(
       List<SubsonicLyricLine>? self, SseSerializer serializer);
 
@@ -3309,6 +3372,17 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_sponsor_verify_reply(
       SponsorVerifyReply self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_stored_added_at(StoredAddedAt self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_stored_play_stats(
+      StoredPlayStats self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_stored_track_move(
+      StoredTrackMove self, SseSerializer serializer);
 
   @protected
   void sse_encode_subsonic_album(SubsonicAlbum self, SseSerializer serializer);

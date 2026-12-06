@@ -75,6 +75,9 @@ mod search_rank_cases_test;
 #[cfg(test)]
 mod shared_cases_test;
 pub mod song_sort;
+pub mod store_documents;
+#[cfg(test)]
+mod store_documents_cases_test;
 pub mod sponsor;
 #[cfg(test)]
 mod sponsor_cases_test;

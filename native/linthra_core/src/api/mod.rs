@@ -20,4 +20,5 @@ pub mod plex;
 pub mod scan;
 pub mod session;
 pub mod sponsor;
+pub mod store_documents;
 pub mod subsonic;

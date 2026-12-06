@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/models/play_history.dart';
+import '../../core/native/api/store_documents.dart';
+import '../../core/native/linthra_bridge.dart';
 import '../../core/repositories/local_store_write_exception.dart';
 import '../../core/repositories/play_history_store.dart';
 
@@ -24,36 +26,23 @@ class SharedPreferencesPlayHistoryStore implements PlayHistoryStore {
 
   static const String _key = 'play_history_v1';
 
-  /// The furthest [DateTime] reaches either side of the epoch.
-  static const int _maxEpochMs = 8640000000000000;
-
   @override
   Future<PlayHistory> load() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final String? raw = prefs.getString(_key);
     if (raw == null || raw.isEmpty) return PlayHistory.empty;
-    Object? decoded;
-    try {
-      decoded = jsonDecode(raw);
-    } on FormatException {
-      // A corrupt record reads as "no history" rather than crashing.
-      return PlayHistory.empty;
-    }
-    if (decoded is! Map<String, dynamic>) return PlayHistory.empty;
-    final Map<String, TrackPlayStats> stats = <String, TrackPlayStats>{};
-    decoded.forEach((String key, Object? value) {
-      if (key.isEmpty || value is! Map<String, dynamic>) return;
-      final Object? count = value['c'];
-      final Object? millis = value['t'];
-      if (count is! int || count <= 0 || millis is! int) return;
-      // A time DateTime can't hold is as malformed as one that isn't a
-      // number. Thrown, it took every other entry with it.
-      if (millis.abs() > _maxEpochMs) return;
-      stats[key] = TrackPlayStats(
-        playCount: count,
-        lastPlayedAt: DateTime.fromMillisecondsSinceEpoch(millis),
-      );
-    });
+    await LinthraBridgeLoader.ensureReady();
+    // What the document holds is read in the Rust core
+    // (native/linthra_core/src/store_documents.rs): a corrupt document reads
+    // as no history, and an entry that doesn't hold together is left out.
+    final Map<String, TrackPlayStats> stats = <String, TrackPlayStats>{
+      for (final StoredPlayStats entry in readPlayHistoryDocument(text: raw))
+        entry.key: TrackPlayStats(
+          playCount: entry.count.toInt(),
+          lastPlayedAt:
+              DateTime.fromMillisecondsSinceEpoch(entry.lastPlayedMs.toInt()),
+        ),
+    };
     return PlayHistory(stats: stats);
   }
 
