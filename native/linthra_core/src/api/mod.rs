@@ -19,4 +19,5 @@ pub mod playlists;
 pub mod plex;
 pub mod scan;
 pub mod session;
+pub mod sponsor;
 pub mod subsonic;
