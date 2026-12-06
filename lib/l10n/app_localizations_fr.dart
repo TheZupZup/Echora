@@ -4503,4 +4503,158 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get sponsorCodeExpired =>
       'Le code de connexion GitHub a expiré. Recommencez.';
+
+  @override
+  String get playbackMsgCantPlay => 'Impossible de lire ce titre.';
+
+  @override
+  String get playbackMsgCantStream => 'Impossible de diffuser ce titre.';
+
+  @override
+  String get playbackMsgCantPlayAnySource =>
+      'Impossible de lire ce titre depuis une source disponible.';
+
+  @override
+  String get playbackMsgNotPlayableNow =>
+      'Ce titre ne peut pas être lu pour le moment.';
+
+  @override
+  String get playbackMsgFormatUnsupported =>
+      'Le format de ce titre n’est pas pris en charge sur cet appareil.';
+
+  @override
+  String get playbackMsgOffline =>
+      'Vous semblez hors ligne. Connectez-vous à un réseau pour diffuser ce titre, ou lisez une copie téléchargée.';
+
+  @override
+  String get playbackMsgServerNotResponding =>
+      'Votre serveur de musique ne répond pas pour le moment.';
+
+  @override
+  String get playbackMsgServerMaybeOffline =>
+      'Impossible de joindre votre serveur de musique. Il est peut-être hors ligne.';
+
+  @override
+  String get playbackMsgCouldntReachServer =>
+      'Impossible de joindre votre serveur de musique.';
+
+  @override
+  String get playbackMsgServerCheckConnection =>
+      'Impossible de joindre votre serveur de musique. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get playbackMsgSecureConnection =>
+      'Impossible d’établir une connexion sécurisée avec votre serveur de musique.';
+
+  @override
+  String get playbackMsgConnectionDropped =>
+      'La connexion a été coupée pendant la diffusion. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get playbackMsgInterrupted =>
+      'La lecture a été interrompue. Nouvelle tentative…';
+
+  @override
+  String get playbackMsgSessionExpired =>
+      'Votre session a expiré. Reconnectez-vous pour continuer la diffusion.';
+
+  @override
+  String get playbackMsgLocalNetworkOff =>
+      'L’accès au réseau local est désactivé pour Linthra, qui ne peut donc pas joindre un serveur de votre réseau. Activez-le dans les réglages d’Android : Applications > Linthra > Autorisations > Appareils à proximité.';
+
+  @override
+  String get playbackMsgLocalNetworkNeeded =>
+      'Linthra a besoin de l’accès au réseau local pour joindre un serveur de votre réseau. Autorisez-le quand Android le demande, ou dans Réglages > Connexions > Accès au réseau local.';
+
+  @override
+  String get playbackMsgFileMissing =>
+      'Ce fichier n’est plus là où Linthra l’a vu pour la dernière fois. Il a peut-être été déplacé ou supprimé, ou le disque sur lequel il se trouve n’est pas connecté. Réanalysez vos dossiers de musique pour mettre la bibliothèque à jour.';
+
+  @override
+  String get playbackMsgFileUnreadable =>
+      'Ce fichier est toujours là, mais Linthra n’a pas pu le lire. Il est peut-être endommagé, ou le disque ou ses autorisations posent problème.';
+
+  @override
+  String get playbackMsgDocumentUnreadable =>
+      'Linthra n’a pas pu lire ce fichier. Il a peut-être été déplacé ou supprimé, le disque sur lequel il se trouve n’est peut-être pas connecté, ou le fichier est endommagé. S’il a été déplacé, réanalysez vos dossiers de musique.';
+
+  @override
+  String get playbackMsgPlatformUnsupported =>
+      'La lecture audio n’est pas encore disponible sur cette plateforme.';
+
+  @override
+  String get playbackMsgSubsonicSignIn =>
+      'Connectez-vous à votre serveur Subsonic/Navidrome avant de diffuser ce titre.';
+
+  @override
+  String get playbackMsgSubsonicSessionRejected =>
+      'Votre session Subsonic a été refusée. Reconnectez-vous.';
+
+  @override
+  String get playbackMsgSubsonicWebPage =>
+      'Votre serveur a renvoyé une page web au lieu de l’audio. Vérifiez votre proxy inverse et l’accès Cloudflare.';
+
+  @override
+  String get playbackMsgSubsonicUnavailable =>
+      'Ce titre n’est pas disponible sur votre serveur pour le moment.';
+
+  @override
+  String get playbackMsgSubsonicUnsupported =>
+      'Votre serveur de musique a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
+  String get playbackMsgJellyfinSignIn =>
+      'Connectez-vous à Jellyfin avant de diffuser ce titre.';
+
+  @override
+  String get playbackMsgJellyfinSessionExpired =>
+      'Votre session Jellyfin a expiré. Reconnectez-vous.';
+
+  @override
+  String get playbackMsgJellyfinWebPage =>
+      'Votre serveur a renvoyé une page web au lieu de l’audio. Vérifiez l’accès Cloudflare/Jellyfin.';
+
+  @override
+  String get playbackMsgJellyfinNoStream =>
+      'Jellyfin n’a pas renvoyé de flux audio.';
+
+  @override
+  String get playbackMsgJellyfinUnsupported =>
+      'Votre serveur Jellyfin a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
+  String get playbackMsgJellyfinUnavailable =>
+      'Ce titre n’est pas disponible en diffusion sur votre serveur pour le moment.';
+
+  @override
+  String get playbackMsgJellyfinUnreachable =>
+      'Impossible de joindre votre serveur Jellyfin.';
+
+  @override
+  String get playbackMsgPlexSignIn =>
+      'Connectez-vous à votre serveur Plex dans les réglages avant de diffuser ce titre.';
+
+  @override
+  String get playbackMsgPlexNoFile =>
+      'Ce titre n’a aucun fichier lisible sur votre serveur Plex.';
+
+  @override
+  String get playbackMsgPlexSessionRejected =>
+      'Votre session Plex a été refusée par le serveur. Reconnectez-vous dans les réglages avec un nouveau jeton.';
+
+  @override
+  String get playbackMsgPlexWebPage =>
+      'Votre serveur a renvoyé une page web au lieu de l’audio. Vérifiez votre proxy inverse et l’adresse du serveur.';
+
+  @override
+  String get playbackMsgPlexUnavailable =>
+      'Ce titre n’est pas disponible sur votre serveur Plex pour le moment.';
+
+  @override
+  String get playbackMsgPlexUnsupported =>
+      'Votre serveur Plex a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
+
+  @override
+  String get playbackMsgPlexUnreachable =>
+      'Impossible de joindre votre serveur Plex.';
 }

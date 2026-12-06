@@ -1,3 +1,4 @@
+import '../models/playback_failure.dart';
 import '../native/native_playback_rules.dart';
 
 /// Why a remote stream stopped mid-playback, classified from the audio engine's
@@ -39,11 +40,15 @@ class StreamInterruption {
     this.kind,
     this.message, {
     required this.retryable,
+    this.reason,
   });
 
   final StreamInterruptionKind kind;
   final String message;
   final bool retryable;
+
+  /// Which fixed sentence [message] is, for the UI to say in the app language.
+  final PlaybackFailureReason? reason;
 }
 
 /// The engine error code for "this source has audio, but no decoder on this
@@ -82,16 +87,19 @@ const Map<StreamInterruptionKind, StreamInterruption> _interruptions =
   StreamInterruptionKind.sessionExpired: StreamInterruption(
     StreamInterruptionKind.sessionExpired,
     'Your session expired. Sign in again to keep streaming.',
+    reason: PlaybackFailureReason.sessionExpired,
     retryable: false,
   ),
   StreamInterruptionKind.formatUnsupported: StreamInterruption(
     StreamInterruptionKind.formatUnsupported,
     "This track's format isn't supported on this device.",
+    reason: PlaybackFailureReason.formatUnsupported,
     retryable: false,
   ),
   StreamInterruptionKind.serverUnreachable: StreamInterruption(
     StreamInterruptionKind.serverUnreachable,
     "Couldn't reach your music server. Check your connection and try again.",
+    reason: PlaybackFailureReason.serverUnreachableCheckConnection,
     retryable: true,
   ),
   // Terminal-safe wording: the Now Playing UI shows "Reconnecting…" while
@@ -100,11 +108,13 @@ const Map<StreamInterruptionKind, StreamInterruption> _interruptions =
   StreamInterruptionKind.networkDropped: StreamInterruption(
     StreamInterruptionKind.networkDropped,
     'The connection dropped while streaming. Check your connection and try again.',
+    reason: PlaybackFailureReason.connectionDropped,
     retryable: true,
   ),
   StreamInterruptionKind.unknown: StreamInterruption(
     StreamInterruptionKind.unknown,
     'Playback was interrupted. Trying again…',
+    reason: PlaybackFailureReason.interrupted,
     retryable: true,
   ),
 };

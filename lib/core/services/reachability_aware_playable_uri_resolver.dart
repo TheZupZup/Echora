@@ -1,3 +1,4 @@
+import '../models/playback_failure.dart';
 import '../models/track.dart';
 import 'connectivity_service.dart';
 import 'local_network/local_network_access.dart';
@@ -185,6 +186,9 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
     if (blocker != null) {
       throw PlaybackResolutionException(
         LocalNetworkAccess.messageFor(blocker),
+        reason: blocker == LocalNetworkPermissionStatus.permanentlyDenied
+            ? PlaybackFailureReason.localNetworkOff
+            : PlaybackFailureReason.localNetworkNeeded,
         kind: PlaybackResolutionErrorKind.serverUnreachable,
       );
     }
@@ -320,11 +324,13 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
         return const PlaybackResolutionException(
           "You appear to be offline. Connect to a network to stream this "
           'track, or play a downloaded copy.',
+          reason: PlaybackFailureReason.offline,
           kind: PlaybackResolutionErrorKind.serverUnreachable,
         );
       case ReachabilityStatus.timeout:
         return const PlaybackResolutionException(
           "Your music server isn't responding right now.",
+          reason: PlaybackFailureReason.serverNotResponding,
           kind: PlaybackResolutionErrorKind.serverUnreachable,
         );
       case ReachabilityStatus.serverUnreachable:
@@ -334,6 +340,7 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
         // switch stays exhaustive; the rest share the generic unreachable line.
         return const PlaybackResolutionException(
           "Couldn't reach your music server. It may be offline.",
+          reason: PlaybackFailureReason.serverMaybeOffline,
           kind: PlaybackResolutionErrorKind.serverUnreachable,
         );
     }

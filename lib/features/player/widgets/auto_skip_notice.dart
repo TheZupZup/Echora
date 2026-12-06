@@ -7,6 +7,7 @@ import '../../../app/dimens.dart';
 import '../../../core/models/playback_failure.dart';
 import '../../../core/services/playback_controller.dart';
 import '../../../l10n/l10n_context.dart';
+import '../playback_failure_message.dart';
 import '../player_providers.dart';
 import 'playback_error_notice.dart';
 
@@ -121,7 +122,10 @@ class _AutoSkipNoticeState extends ConsumerState<AutoSkipNotice> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(
-                          autoSkip.failure.message,
+                          playbackFailureMessage(
+                            context.l10n,
+                            autoSkip.failure,
+                          ),
                           style: theme.textTheme.bodyMedium
                               ?.copyWith(color: onColor),
                         ),
