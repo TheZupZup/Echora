@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/dimens.dart';
 import '../../app/routes.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/layout/adaptive_layout.dart';
 import '../../shared/scroll/horizontal_wheel_scroll.dart';
 import '../../shared/widgets/empty_state.dart';
@@ -53,13 +55,13 @@ class _AudiobooksScreenState extends ConsumerState<AudiobooksScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Audiobooks'),
+        title: Text(context.l10n.audiobooksTitle),
         actions: <Widget>[
           if (state.isConnected)
             IconButton(
               onPressed: state.isLoading ? null : _refresh,
               icon: const Icon(Icons.refresh_outlined),
-              tooltip: 'Refresh',
+              tooltip: context.l10n.providerRefresh,
             ),
         ],
       ),
@@ -79,7 +81,7 @@ class _Body extends ConsumerWidget {
       return const _NotConnectedView();
     }
     if (state.isLoading) {
-      return const LoadingIndicator(label: 'Loading audiobooks');
+      return LoadingIndicator(label: context.l10n.audiobooksLoading);
     }
     // Nothing loaded and something went wrong: the error *is* the screen.
     // A failure with books already on it is reported under the list instead,
@@ -102,11 +104,10 @@ class _Body extends ConsumerWidget {
       );
     }
     if (state.libraries.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.menu_book_outlined,
-        title: 'No audiobook libraries',
-        message: 'This account can\'t see a book library on your '
-            'Audiobookshelf server yet. Add one there, then refresh.',
+        title: context.l10n.audiobooksNoLibraries,
+        message: context.l10n.audiobooksNoLibrariesHint,
       );
     }
 
@@ -164,16 +165,15 @@ class _NotConnectedView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const EmptyState(
+            EmptyState(
               icon: Icons.headphones_outlined,
-              title: 'No Audiobookshelf server',
-              message: 'Connect your self-hosted Audiobookshelf server to '
-                  'browse your audiobooks here.',
+              title: context.l10n.audiobooksNoServer,
+              message: context.l10n.audiobooksNoServerHint,
             ),
             FilledButton.icon(
               onPressed: () => context.go(AppRoutes.settingsConnections),
               icon: const Icon(Icons.link_outlined),
-              label: const Text('Set up the connection'),
+              label: Text(context.l10n.audiobooksSetUp),
             ),
             const SizedBox(height: AppSpacing.xl),
           ],
@@ -211,7 +211,7 @@ class _ErrorView extends StatelessWidget {
             FilledButton.tonalIcon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh_outlined),
-              label: const Text('Try again'),
+              label: Text(context.l10n.providerTryAgain),
             ),
           ],
         ),
@@ -291,11 +291,10 @@ class _BookList extends ConsumerWidget {
     // more to come, and calling that "empty" would strand the rest of the
     // library behind a footer this never drew.
     if (state.books.isEmpty && !hasFooter) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.menu_book_outlined,
-        title: 'No audiobooks yet',
-        message: 'This library is empty. Add books on your Audiobookshelf '
-            'server and scan it, then refresh.',
+        title: context.l10n.audiobooksNone,
+        message: context.l10n.audiobooksNoneHint,
       );
     }
 
@@ -326,7 +325,7 @@ class _BookTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final String? subtitle = _subtitleOf(book);
+    final String? subtitle = _subtitleOf(context.l10n, book);
     final String? length = formatBookDuration(book.duration);
 
     return ListTile(
@@ -347,11 +346,11 @@ class _BookTile extends StatelessWidget {
 
   /// The one supporting line: who wrote it, the series it's part of, and who
   /// reads it, in that order and only when the server reported them.
-  static String? _subtitleOf(AudiobookSummary book) {
+  static String? _subtitleOf(AppLocalizations l10n, AudiobookSummary book) {
     final List<String> parts = <String>[
       if (book.author != null) book.author!,
       if (book.series != null) book.series!,
-      if (book.narrator != null) 'Read by ${book.narrator}',
+      if (book.narrator != null) l10n.audiobooksReadBy(book.narrator!),
     ];
     if (parts.isEmpty) return book.subtitle;
     return parts.join(' • ');
@@ -384,8 +383,7 @@ class _ListFooter extends ConsumerWidget {
             // Every record on this page was unreadable (a half-scanned book,
             // say). Say so plainly and keep the next page reachable.
             Text(
-              "Nothing on this page could be read. There's more in this "
-              'library, though.',
+              context.l10n.audiobooksPageUnreadable,
               textAlign: TextAlign.center,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
@@ -407,9 +405,9 @@ class _ListFooter extends ConsumerWidget {
               ),
               child: Text(
                 state.books.isEmpty
-                    ? 'Load the next page'
-                    : 'Load more (${state.books.length} of '
-                        '${state.totalBooks})',
+                    ? context.l10n.audiobooksLoadNext
+                    : context.l10n.audiobooksLoadMore(
+                        state.books.length, state.totalBooks),
               ),
             ),
         ],
