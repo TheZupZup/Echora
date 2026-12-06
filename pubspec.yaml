@@ -167,6 +167,8 @@ dev_dependencies:
   # a test that builds a name with a different implementation is what keeps
   # the two from agreeing by being the same code.
   crypto: ^3.0.3
+  # Test-only. Runs the sponsor sign-in's polls on a fake clock.
+  fake_async: ^1.3.3
   # Test-only. audio_service's platform seam, already in the graph as one of its
   # own dependencies. The Android media-session boundary test needs it directly
   # to install the *Android* AudioServicePlatform on a Linux test host and to
