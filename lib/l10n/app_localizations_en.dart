@@ -102,6 +102,538 @@ class AppLocalizationsEn extends AppLocalizations {
       'Help keep Linthra free and open source. Support is always optional.';
 
   @override
+  String get libraryLoadingArtist => 'Loading artist';
+
+  @override
+  String get libraryArtistNotFound => 'Artist not found';
+
+  @override
+  String get libraryArtistRemoved =>
+      'They may have been removed from your library.';
+
+  @override
+  String get libraryAddAllToPlaylist => 'Add all songs to playlist';
+
+  @override
+  String get libraryAlbums => 'Albums';
+
+  @override
+  String get librarySongs => 'Songs';
+
+  @override
+  String get libraryCancelSelection => 'Cancel selection';
+
+  @override
+  String get libraryPlayAll => 'Play all';
+
+  @override
+  String get libraryShuffleAll => 'Shuffle all';
+
+  @override
+  String get libraryArtists => 'Artists';
+
+  @override
+  String get libraryAll => 'All';
+
+  @override
+  String get libraryNoSyncedSongs => 'No songs in the synced catalog';
+
+  @override
+  String get libraryBrowseFromFolders =>
+      'You can still browse the connected server from Folders.';
+
+  @override
+  String get libraryNoSyncedAlbums => 'No albums in the synced catalog';
+
+  @override
+  String get librarySortingAlbums => 'Sorting your albums';
+
+  @override
+  String get libraryPickAlbum => 'Pick an album to see its songs here.';
+
+  @override
+  String get libraryNoSyncedArtists => 'No artists in the synced catalog';
+
+  @override
+  String get libraryPickArtist => 'Pick an artist to see their albums here.';
+
+  @override
+  String get librarySortingSongs => 'Sorting your songs';
+
+  @override
+  String get libraryRemoveOfflineCopies => 'Remove offline copies';
+
+  @override
+  String get libraryRemoveFromLinthra => 'Remove from Linthra';
+
+  @override
+  String get librarySyncingMessage =>
+      'Your songs will appear here as soon as they’re in. You can browse the connected server from Folders meanwhile.';
+
+  @override
+  String get libraryNoResults => 'No results found.';
+
+  @override
+  String get libraryTryDifferentSearch => 'Try a different search.';
+
+  @override
+  String get libraryScanningMessage =>
+      'This may take a moment. Your songs will appear here as soon as they\'re in.';
+
+  @override
+  String libraryFoldersUnavailable(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count of your music folders aren\'t available',
+      one: 'Your music folder isn\'t available',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryNoMusicFound => 'No music found';
+
+  @override
+  String get libraryNoFolderSelected => 'No music folder selected';
+
+  @override
+  String get libraryDeviceNoAudio =>
+      'Android\'s music library reported no audio on this device.';
+
+  @override
+  String libraryNothingInFolders(int count) {
+    return 'Nothing playable turned up in your $count music folders.';
+  }
+
+  @override
+  String libraryNothingInFolder(String folder) {
+    return 'Nothing playable turned up in:\n$folder';
+  }
+
+  @override
+  String get libraryChooseFolderHint =>
+      'Choose a folder on your device to scan for music.';
+
+  @override
+  String get libraryChooseFolderAgain =>
+      'Choose the folder again so Linthra can read it.';
+
+  @override
+  String get libraryRescanDevice => 'Rescan this device';
+
+  @override
+  String get libraryRescanFolders => 'Rescan folders';
+
+  @override
+  String get libraryRescanFolder => 'Rescan folder';
+
+  @override
+  String get libraryUseFolderInstead => 'Use a folder instead';
+
+  @override
+  String get libraryAddAFolder => 'Add a folder';
+
+  @override
+  String get libraryChangeFolder => 'Change folder';
+
+  @override
+  String get librarySelectFolder => 'Select a folder';
+
+  @override
+  String get libraryLoadFailed => 'Couldn\'t load your library';
+
+  @override
+  String get commonRetry => 'Retry';
+
+  @override
+  String get libraryLoadingAlbum => 'Loading album';
+
+  @override
+  String get libraryAlbumNotFound => 'Album not found';
+
+  @override
+  String get libraryAlbumRemoved =>
+      'It may have been removed from your library.';
+
+  @override
+  String get libraryDownloadAll => 'Download all songs';
+
+  @override
+  String get libraryMoreAlbumActions => 'More album actions';
+
+  @override
+  String get foldersAddMusicFolder => 'Add music folder';
+
+  @override
+  String get foldersLoading => 'Loading folders';
+
+  @override
+  String get foldersNone => 'No music folders yet';
+
+  @override
+  String get foldersNoneHint =>
+      'Add a folder from this device, or connect Jellyfin or Navidrome / Subsonic to browse its folder hierarchy.';
+
+  @override
+  String get foldersAddFolder => 'Add folder';
+
+  @override
+  String get foldersOnThisDevice => 'On this device';
+
+  @override
+  String get foldersManageHint =>
+      'Rescan, remove or forget these in Settings ▸ Connections ▸ Local music.';
+
+  @override
+  String foldersLoadFailed(String source) {
+    return 'Could not load folders from $source.';
+  }
+
+  @override
+  String get foldersNoneReported => 'No music folders reported';
+
+  @override
+  String get foldersBack => 'Back to previous folder';
+
+  @override
+  String get foldersOpenFailed => 'Could not open this folder.';
+
+  @override
+  String get foldersEmpty => 'This folder is empty';
+
+  @override
+  String get foldersEmptyHint =>
+      'No child folders or playable songs were found.';
+
+  @override
+  String get commonTryAgain => 'Try again';
+
+  @override
+  String libraryRemoveOneQuestion(String title) {
+    return 'Remove “$title” from Linthra? This will not delete the original file or server item.';
+  }
+
+  @override
+  String libraryRemoveManyQuestion(int count) {
+    return 'Remove $count songs from Linthra? This will not delete the original files or server items.';
+  }
+
+  @override
+  String get commonRemove => 'Remove';
+
+  @override
+  String libraryRemovedOne(String title) {
+    return 'Removed “$title” from Linthra.';
+  }
+
+  @override
+  String libraryRemovedMany(int count) {
+    return 'Removed $count songs from Linthra.';
+  }
+
+  @override
+  String get libraryRemoveOfflineCopy => 'Remove offline copy';
+
+  @override
+  String libraryRemoveOfflineOneQuestion(String title) {
+    return 'Remove offline copy of “$title”? You can still stream it if your server is available.';
+  }
+
+  @override
+  String libraryRemoveOfflineManyQuestion(int count) {
+    return 'Remove offline copies for $count songs?';
+  }
+
+  @override
+  String libraryRemovedOffline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Removed offline copies for $count songs.',
+      one: 'Removed offline copy for 1 song.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String libraryRemovedOfflineFailed(int count) {
+    return ' $count failed.';
+  }
+
+  @override
+  String libraryRemovedOfflineSkipped(int count) {
+    return ' $count skipped (currently playing).';
+  }
+
+  @override
+  String alphabetJumpSymbol(String kind) {
+    String _temp0 = intl.Intl.selectLogic(
+      kind,
+      {
+        'artists': 'Jump to artists starting with a number or symbol',
+        'albums': 'Jump to albums starting with a number or symbol',
+        'other': 'Jump to songs starting with a number or symbol',
+      },
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alphabetJumpNoAlbum => 'Jump to songs with no album';
+
+  @override
+  String get alphabetJumpNoArtist => 'Jump to songs with no artist';
+
+  @override
+  String alphabetJumpTo(String letter) {
+    return 'Jump to $letter';
+  }
+
+  @override
+  String get libraryPlayNext => 'Play next';
+
+  @override
+  String get libraryAddToQueue => 'Add to queue';
+
+  @override
+  String get libraryMoreActions => 'More actions';
+
+  @override
+  String get libraryAddToFavorites => 'Add to favorites';
+
+  @override
+  String get libraryDownloadOffline => 'Download for offline';
+
+  @override
+  String get libraryCancelDownload => 'Cancel download';
+
+  @override
+  String get libraryRetryDownload => 'Retry download';
+
+  @override
+  String get libraryShowAlbum => 'Show album';
+
+  @override
+  String get libraryShowArtist => 'Show artist';
+
+  @override
+  String get localRootSelectAgain => 'Select folder again';
+
+  @override
+  String get localRootEmptyOnPurpose => 'It\'s empty on purpose';
+
+  @override
+  String get localRootRemoveFolder => 'Remove folder';
+
+  @override
+  String get localRootRemoveHint =>
+      'Removing a folder only takes it out of Linthra. Your files are never deleted.';
+
+  @override
+  String get trackStatusQueued => 'Queued';
+
+  @override
+  String get trackStatusDownloading => 'Downloading';
+
+  @override
+  String get trackStatusDownloadFailed => 'Download failed';
+
+  @override
+  String get trackStatusDownloaded => 'Downloaded';
+
+  @override
+  String get trackStatusCached => 'Cached for offline play';
+
+  @override
+  String get trackStatusOfflineCopy => 'Playing from offline copy';
+
+  @override
+  String get sortTitleAsc => 'Title (A to Z)';
+
+  @override
+  String get sortTitleDesc => 'Title (Z to A)';
+
+  @override
+  String get sortArtistAsc => 'Artist (A to Z)';
+
+  @override
+  String get sortArtistDesc => 'Artist (Z to A)';
+
+  @override
+  String get sortAlbumAsc => 'Album (A to Z)';
+
+  @override
+  String get sortAlbumDesc => 'Album (Z to A)';
+
+  @override
+  String get sortNewest => 'Date added (newest first)';
+
+  @override
+  String get sortOldest => 'Date added (oldest first)';
+
+  @override
+  String get sortSongs => 'Sort songs';
+
+  @override
+  String get sortAlbums => 'Sort albums';
+
+  @override
+  String get searchKindArtist => 'Artist';
+
+  @override
+  String get searchKindAlbum => 'Album';
+
+  @override
+  String get searchQuick => 'Quick search';
+
+  @override
+  String get searchHintAll => 'Search songs, albums, artists, playlists';
+
+  @override
+  String get searchClear => 'Clear search';
+
+  @override
+  String get searchLoadingLibrary => 'Loading your library…';
+
+  @override
+  String get searchReadySoon => 'Search will be ready in a moment.';
+
+  @override
+  String get searchYourLibrary => 'Search your library';
+
+  @override
+  String get searchScope => 'Songs, albums, artists and playlists.';
+
+  @override
+  String get searchSearching => 'Searching…';
+
+  @override
+  String get searchPartialTitle => 'Some of your library could not be loaded';
+
+  @override
+  String get searchPartialMessage =>
+      'Search results are incomplete until it loads again.';
+
+  @override
+  String searchNoResultsFor(String query) {
+    return 'No results for “$query”';
+  }
+
+  @override
+  String get searchTryFewer => 'Try fewer words, or part of a name.';
+
+  @override
+  String get searchKeyboardHint => '↑ ↓ to move · Enter to open · Esc to close';
+
+  @override
+  String get searchHintLibrary => 'Search songs, albums, artists';
+
+  @override
+  String librarySyncingOne(String source) {
+    return 'Your $source library is syncing';
+  }
+
+  @override
+  String get librarySyncingMany => 'Your libraries are syncing';
+
+  @override
+  String get localRootMediaOffTitle => 'Device music access is off';
+
+  @override
+  String get localRootMediaOffExplanation =>
+      'Linthra can no longer read this device\'s music library. The music it already indexed stays in your library.';
+
+  @override
+  String get localRootMediaOffGuidance =>
+      'Re-enable music access in Android settings, then retry. You can use a folder instead at any time.';
+
+  @override
+  String get localRootMediaErrorTitle => 'Device music can\'t be read';
+
+  @override
+  String get localRootMediaErrorExplanation =>
+      'Linthra couldn\'t read this device\'s music library, and Android didn\'t say why. The music it already indexed stays in your library.';
+
+  @override
+  String get localRootMediaErrorGuidance =>
+      'Retry. You can select a folder instead at any time.';
+
+  @override
+  String get localRootRevokedTitle => 'Folder access was revoked';
+
+  @override
+  String get localRootRevokedExplanation =>
+      'Linthra no longer has permission to read this folder. Its music stays in your library.';
+
+  @override
+  String get localRootRevokedGuidance =>
+      'Select the folder again with the system folder chooser to restore access.';
+
+  @override
+  String get localRootMissingTitle => 'Folder not found';
+
+  @override
+  String get localRootMissingExplanation =>
+      'Linthra can\'t find this folder any more. The drive may be disconnected, or the folder may have been moved, renamed or deleted. Its music stays in your library either way.';
+
+  @override
+  String get localRootMissingGuidance =>
+      'Reconnect the drive and retry, or select the folder again if the music moved.';
+
+  @override
+  String get localRootDeniedTitle => 'Permission denied';
+
+  @override
+  String get localRootDeniedExplanation =>
+      'This folder is still there, but Linthra isn\'t allowed to read it. Its permissions may have changed, or the access Linthra was given was withdrawn. Its music stays in your library.';
+
+  @override
+  String get localRootDeniedGuidance =>
+      'Check the folder\'s permissions and retry, or select the folder again to grant access.';
+
+  @override
+  String get localRootUnavailableTitle => 'Storage isn\'t responding';
+
+  @override
+  String get localRootUnavailableExplanation =>
+      'The drive or network share this folder lives on isn\'t responding right now. Nothing about your setup changed, and its music stays in your library.';
+
+  @override
+  String get localRootUnavailableGuidance =>
+      'Reconnect it, or wait for it to come back: Linthra retries on its own and picks the folder up as soon as it answers.';
+
+  @override
+  String get localRootUnknownTitle => 'Folder can\'t be read';
+
+  @override
+  String get localRootUnknownExplanation =>
+      'Linthra couldn\'t read this folder, and the system didn\'t say why. Its music stays in your library.';
+
+  @override
+  String get localRootUnknownGuidance =>
+      'Retry, or select the folder again to restore access.';
+
+  @override
+  String get localRootEmptyTitle => 'Folder is empty';
+
+  @override
+  String get localRootEmptyExplanation =>
+      'This folder is there but empty, though your library has music from it. If it\'s a drive or network share, it may not be mounted. Its music stays in your library.';
+
+  @override
+  String get localRootEmptyGuidance =>
+      'Mount the drive or share and Linthra picks the folder up on its own. If you emptied it on purpose, say so to take its music out of your library.';
+
+  @override
+  String get libraryScanFailed =>
+      'Couldn\'t scan that folder. Try selecting it again, or pick a different folder.';
+
+  @override
+  String get libraryOpenFailed =>
+      'Couldn\'t open your music library. Try again, or rescan your music folder.';
+
+  @override
   String get languageSystemDefault => 'System default';
 
   @override
@@ -306,6 +838,328 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonCancel => 'Cancel';
+
+  @override
+  String get playlistNotFound => 'Playlist not found';
+
+  @override
+  String get playlistMaybeDeleted => 'It may have been deleted.';
+
+  @override
+  String get playlistActions => 'Playlist actions';
+
+  @override
+  String get playlistRename => 'Rename';
+
+  @override
+  String get playlistDownloadAll => 'Download all';
+
+  @override
+  String get playlistDelete => 'Delete playlist';
+
+  @override
+  String get playlistLoading => 'Loading playlist';
+
+  @override
+  String get playlistLoadFailed => 'Couldn\'t load this playlist';
+
+  @override
+  String get commonTryAgainInAMoment => 'Try again in a moment.';
+
+  @override
+  String get playlistNoSongs => 'No songs yet';
+
+  @override
+  String playlistMissingSongs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count songs are no longer in your library.',
+      one: '1 song is no longer in your library.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playlistAddSongsHint =>
+      'Add songs from your library or the Now Playing screen.';
+
+  @override
+  String get playlistTrackActions => 'Track actions';
+
+  @override
+  String get playlistAddToFavorites => 'Add to favorites';
+
+  @override
+  String get playlistPlayNext => 'Play next';
+
+  @override
+  String get playlistAddToQueue => 'Add to queue';
+
+  @override
+  String get playlistRemoveFrom => 'Remove from playlist';
+
+  @override
+  String get playlistCancelSelection => 'Cancel selection';
+
+  @override
+  String get playlistRemoveOfflineCopies => 'Remove offline copies';
+
+  @override
+  String get playlistRemoveFromLinthra => 'Remove from Linthra';
+
+  @override
+  String playlistDeleteQuestion(String name) {
+    return 'Delete playlist “$name”? This removes the playlist from Linthra. Synced playlists may also be removed from the server if sync is enabled.';
+  }
+
+  @override
+  String get playlistDeleteConfirm => 'Delete';
+
+  @override
+  String playlistRemovedOne(String title) {
+    return 'Removed “$title” from playlist.';
+  }
+
+  @override
+  String get playlistUndo => 'Undo';
+
+  @override
+  String playlistRemoveOneQuestion(String title) {
+    return 'Remove “$title” from this playlist?';
+  }
+
+  @override
+  String playlistRemoveManyQuestion(int count) {
+    return 'Remove $count songs from this playlist?';
+  }
+
+  @override
+  String get playlistRemoveConfirm => 'Remove';
+
+  @override
+  String get playlistRemovedSingle => 'Removed 1 song from playlist.';
+
+  @override
+  String playlistRemovedMany(int count) {
+    return 'Removed $count songs from playlist.';
+  }
+
+  @override
+  String get playlistNew => 'New playlist';
+
+  @override
+  String get favoritesTitle => 'Favorites';
+
+  @override
+  String get mixFavoritesDescription => 'Tracks you’ve liked';
+
+  @override
+  String get mixesTitle => 'Smart mixes';
+
+  @override
+  String get mixesMadeByLinthra => 'Made by Linthra';
+
+  @override
+  String get playlistsLoading => 'Loading playlists';
+
+  @override
+  String get playlistsNone => 'No playlists yet';
+
+  @override
+  String get playlistsNoneSynced =>
+      'Create one with “New playlist”. Your server playlists appear here after you sync your library.';
+
+  @override
+  String get playlistsNoneLocal =>
+      'Create one with “New playlist”, or sign in to Jellyfin or Navidrome in Settings to import your server playlists.';
+
+  @override
+  String get playlistsLoadFailed => 'Couldn\'t load your playlists';
+
+  @override
+  String playlistAddManyTitle(int count) {
+    return 'Add $count songs to playlist';
+  }
+
+  @override
+  String get playlistsCreateToAdd => 'Create one to start adding songs.';
+
+  @override
+  String get playlistCreate => 'Create';
+
+  @override
+  String get playlistRenameTitle => 'Rename playlist';
+
+  @override
+  String get playlistSave => 'Save';
+
+  @override
+  String get playlistName => 'Name';
+
+  @override
+  String get playlistNameHint => 'My playlist';
+
+  @override
+  String get playlistDescription => 'Description (optional)';
+
+  @override
+  String playlistSyncWith(String server) {
+    return 'Sync with $server';
+  }
+
+  @override
+  String get playlistSyncWithHint => 'Create this playlist on your server too.';
+
+  @override
+  String get playlistSyncTo => 'Sync to';
+
+  @override
+  String get playlistDeviceOnly => 'On this device only';
+
+  @override
+  String get favoritesLoading => 'Loading favorites';
+
+  @override
+  String get favoritesNone => 'No favorites yet';
+
+  @override
+  String get favoritesNoneHint => 'Use the heart on a track to add it here.';
+
+  @override
+  String get favoritesLoadFailed => 'Couldn\'t load your favorites';
+
+  @override
+  String get mixNotFound => 'Mix not found';
+
+  @override
+  String get mixNoLongerAvailable => 'This smart mix is no longer available.';
+
+  @override
+  String get mixLoadingTracks => 'Loading tracks';
+
+  @override
+  String get mixBuildFailed => 'Couldn\'t build this mix';
+
+  @override
+  String get mixEmpty => 'Nothing here yet';
+
+  @override
+  String get mixesLoading => 'Loading smart mixes';
+
+  @override
+  String get mixesBuildFailed => 'Couldn\'t build your mixes';
+
+  @override
+  String playlistOnlyServerTracks(String server, String name) {
+    return 'Only $server tracks can be added to $name.';
+  }
+
+  @override
+  String playlistAlreadyHasOne(String name) {
+    return 'That song\'s already in $name.';
+  }
+
+  @override
+  String playlistAlreadyHasMany(String name) {
+    return 'Those songs are already in $name.';
+  }
+
+  @override
+  String playlistAddedOne(String name) {
+    return 'Added to $name.';
+  }
+
+  @override
+  String playlistAddedMany(int count, String name) {
+    return 'Added $count songs to $name.';
+  }
+
+  @override
+  String playlistAddedWithSkipped(String base, int count) {
+    return '$base $count skipped (already added or not supported).';
+  }
+
+  @override
+  String playlistSongCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count songs',
+      one: '1 song',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playlistSyncFailed => 'Sync failed';
+
+  @override
+  String get mixRecentlyAddedTitle => 'Recently added';
+
+  @override
+  String get mixRecentlyAddedDescription => 'New in your library';
+
+  @override
+  String get mixRecentlyAddedEmptyHint =>
+      'Add a music folder or sync a server to fill your library.';
+
+  @override
+  String get mixRecentlyPlayedTitle => 'Recently played';
+
+  @override
+  String get mixRecentlyPlayedDescription => 'Jump back in';
+
+  @override
+  String get mixRecentlyPlayedEmptyHint =>
+      'Play some music and it’ll show up here.';
+
+  @override
+  String get mixMostPlayedTitle => 'Most played';
+
+  @override
+  String get mixMostPlayedDescription => 'The songs you reach for';
+
+  @override
+  String get mixMostPlayedEmptyHint =>
+      'Your most-played tracks appear here as you listen.';
+
+  @override
+  String get mixFavoritesTitle => 'Favorites';
+
+  @override
+  String get mixFavoritesEmptyHint =>
+      'Use the heart on a track to add it here.';
+
+  @override
+  String get mixDownloadedTitle => 'Downloaded';
+
+  @override
+  String get mixDownloadedDescription => 'Available offline';
+
+  @override
+  String get mixDownloadedEmptyHint =>
+      'Download tracks for offline and they’ll appear here.';
+
+  @override
+  String get mixRandomTitle => 'Random mix';
+
+  @override
+  String get mixRandomDescription => 'A fresh shuffle every time';
+
+  @override
+  String get mixRandomEmptyHint =>
+      'Add some music and Linthra will shuffle up a mix.';
+
+  @override
+  String get mixNeverPlayedTitle => 'Never played';
+
+  @override
+  String get mixNeverPlayedDescription => 'Hidden gems you haven’t heard yet';
+
+  @override
+  String get mixNeverPlayedEmptyHint =>
+      'Once you’ve heard everything, this mix will be empty.';
 
   @override
   String get castForget => 'Forget';
@@ -1120,9 +1974,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String failurePlayingFrom(String source) {
     return 'Playing from $source.';
   }
-
-  @override
-  String get commonRetry => 'Retry';
 
   @override
   String get failureTryAnotherSource => 'Try another source';

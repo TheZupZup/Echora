@@ -67,10 +67,10 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     if (playlist == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(
+        body: EmptyState(
           icon: Icons.queue_music_outlined,
-          title: 'Playlist not found',
-          message: 'It may have been deleted.',
+          title: context.l10n.playlistNotFound,
+          message: context.l10n.playlistMaybeDeleted,
         ),
       );
     }
@@ -103,38 +103,38 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
                 ),
                 actions: <Widget>[
                   PopupMenuButton<_DetailMenuAction>(
-                    tooltip: 'Playlist actions',
+                    tooltip: context.l10n.playlistActions,
                     onSelected: (a) => _runMenu(playlist, a),
                     itemBuilder: (context) =>
                         <PopupMenuEntry<_DetailMenuAction>>[
-                      const PopupMenuItem<_DetailMenuAction>(
+                      PopupMenuItem<_DetailMenuAction>(
                         value: _DetailMenuAction.rename,
                         child: ListTile(
                           contentPadding: EdgeInsets.zero,
-                          leading: Icon(Icons.edit_outlined),
-                          title: Text('Rename'),
+                          leading: const Icon(Icons.edit_outlined),
+                          title: Text(context.l10n.playlistRename),
                         ),
                       ),
                       if (canDownloadAll) ...<PopupMenuEntry<
                           _DetailMenuAction>>[
-                        const PopupMenuItem<_DetailMenuAction>(
+                        PopupMenuItem<_DetailMenuAction>(
                           value: _DetailMenuAction.downloadAll,
                           child: ListTile(
                             contentPadding: EdgeInsets.zero,
-                            leading: Icon(Icons.download_outlined),
-                            title: Text('Download all'),
+                            leading: const Icon(Icons.download_outlined),
+                            title: Text(context.l10n.playlistDownloadAll),
                           ),
                         ),
                         // Keeps the destructive entry a deliberate reach away
                         // from the new one directly above it.
                         const PopupMenuDivider(),
                       ],
-                      const PopupMenuItem<_DetailMenuAction>(
+                      PopupMenuItem<_DetailMenuAction>(
                         value: _DetailMenuAction.delete,
                         child: ListTile(
                           contentPadding: EdgeInsets.zero,
-                          leading: Icon(Icons.delete_outline),
-                          title: Text('Delete playlist'),
+                          leading: const Icon(Icons.delete_outline),
+                          title: Text(context.l10n.playlistDelete),
                         ),
                       ),
                     ],
@@ -160,11 +160,11 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
                 // spinner.
                 skipLoadingOnReload: true,
                 loading: () =>
-                    const LoadingIndicator(label: 'Loading playlist'),
-                error: (_, __) => const EmptyState(
+                    LoadingIndicator(label: context.l10n.playlistLoading),
+                error: (_, __) => EmptyState(
                   icon: Icons.error_outline,
-                  title: "Couldn't load this playlist",
-                  message: 'Try again in a moment.',
+                  title: context.l10n.playlistLoadFailed,
+                  message: context.l10n.commonTryAgainInAMoment,
                 ),
                 data: (PlaylistTracks data) => _content(playlist, data),
               ),
@@ -178,6 +178,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
   /// Adds dropped tracks to the open playlist, through the same plan the
   /// "Add to playlist" sheet and the Playlists tab both use.
   Future<void> _addDropped(Playlist playlist, List<Track> tracks) async {
+    final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final PlaylistAddPlan? plan = await saveOrReport(
       messenger,
@@ -188,7 +189,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
       ),
     );
     if (plan == null || !mounted) return;
-    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage)));
+    messenger.showSnackBar(SnackBar(content: Text(plan.resultMessage(l10n))));
   }
 
   void _say(String message) {
@@ -201,12 +202,10 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     if (data.tracks.isEmpty) {
       return EmptyState(
         icon: Icons.queue_music_outlined,
-        title: 'No songs yet',
+        title: context.l10n.playlistNoSongs,
         message: data.missingCount > 0
-            ? '${data.missingCount} '
-                '${data.missingCount == 1 ? 'song is' : 'songs are'} '
-                'no longer in your library.'
-            : 'Add songs from your library or the Now Playing screen.',
+            ? context.l10n.playlistMissingSongs(data.missingCount)
+            : context.l10n.playlistAddSongsHint,
       );
     }
 
@@ -226,9 +225,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
               AppSpacing.sm,
             ),
             child: Text(
-              '${data.missingCount} '
-              '${data.missingCount == 1 ? 'song is' : 'songs are'} '
-              'no longer in your library.',
+              context.l10n.playlistMissingSongs(data.missingCount),
               style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context)
                         .colorScheme
@@ -358,7 +355,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
           TrackDurationLabel(duration: track.duration),
           PopupMenuButton<_RowAction>(
             icon: const Icon(Icons.more_vert),
-            tooltip: 'Track actions',
+            tooltip: context.l10n.playlistTrackActions,
             onSelected: (a) => _runRow(playlist, track, a),
             itemBuilder: (context) => <PopupMenuEntry<_RowAction>>[
               PopupMenuItem<_RowAction>(
@@ -369,40 +366,42 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
                     isFavorite ? Icons.favorite : Icons.favorite_border,
                   ),
                   title: Text(
-                    isFavorite ? 'Remove from favorites' : 'Add to favorites',
+                    isFavorite
+                        ? context.l10n.playerRemoveFavorite
+                        : context.l10n.playlistAddToFavorites,
                   ),
                 ),
               ),
-              const PopupMenuItem<_RowAction>(
+              PopupMenuItem<_RowAction>(
                 value: _RowAction.playNext,
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.queue_music),
-                  title: Text('Play next'),
+                  leading: const Icon(Icons.queue_music),
+                  title: Text(context.l10n.playlistPlayNext),
                 ),
               ),
-              const PopupMenuItem<_RowAction>(
+              PopupMenuItem<_RowAction>(
                 value: _RowAction.addToQueue,
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.add_to_queue),
-                  title: Text('Add to queue'),
+                  leading: const Icon(Icons.add_to_queue),
+                  title: Text(context.l10n.playlistAddToQueue),
                 ),
               ),
-              const PopupMenuItem<_RowAction>(
+              PopupMenuItem<_RowAction>(
                 value: _RowAction.addToPlaylist,
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.playlist_add),
-                  title: Text('Add to playlist'),
+                  leading: const Icon(Icons.playlist_add),
+                  title: Text(context.l10n.playerAddToPlaylist),
                 ),
               ),
-              const PopupMenuItem<_RowAction>(
+              PopupMenuItem<_RowAction>(
                 value: _RowAction.removeFromPlaylist,
                 child: ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.playlist_remove),
-                  title: Text('Remove from playlist'),
+                  leading: const Icon(Icons.playlist_remove),
+                  title: Text(context.l10n.playlistRemoveFrom),
                 ),
               ),
             ],
@@ -421,7 +420,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     return AppBar(
       leading: IconButton(
         icon: const Icon(Icons.close),
-        tooltip: 'Cancel selection',
+        tooltip: context.l10n.playlistCancelSelection,
         onPressed: _exitSelection,
       ),
       title: Text('${selected.length} selected'),
@@ -429,26 +428,26 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
         if (actions.canAddToPlaylist)
           IconButton(
             icon: const Icon(Icons.playlist_add),
-            tooltip: 'Add to playlist',
+            tooltip: context.l10n.playerAddToPlaylist,
             onPressed: selected.isEmpty ? null : () => _addToPlaylist(selected),
           ),
         if (actions.canRemoveFromPlaylist)
           IconButton(
             icon: const Icon(Icons.playlist_remove),
-            tooltip: 'Remove from playlist',
+            tooltip: context.l10n.playlistRemoveFrom,
             onPressed:
                 selected.isEmpty ? null : () => _removeFromPlaylist(selected),
           ),
         if (actions.canRemoveOfflineCopy)
           IconButton(
             icon: const Icon(Icons.delete_outline),
-            tooltip: 'Remove offline copies',
+            tooltip: context.l10n.playlistRemoveOfflineCopies,
             onPressed: selected.isEmpty ? null : () => _removeOffline(selected),
           ),
         if (actions.canRemoveFromLibrary)
           IconButton(
             icon: const Icon(Icons.remove_circle_outline),
-            tooltip: 'Remove from Linthra',
+            tooltip: context.l10n.playlistRemoveFromLinthra,
             onPressed:
                 selected.isEmpty ? null : () => _removeFromLibrary(selected),
           ),
@@ -591,11 +590,9 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     final repository = ref.read(playlistRepositoryProvider);
     final bool confirmed = await showConfirmDialog(
       context,
-      title: 'Delete playlist',
-      message: 'Delete playlist “${playlist.name}”? This removes the playlist '
-          'from Linthra. Synced playlists may also be removed from the server '
-          'if sync is enabled.',
-      confirmLabel: 'Delete',
+      title: context.l10n.playlistDelete,
+      message: context.l10n.playlistDeleteQuestion(playlist.name),
+      confirmLabel: context.l10n.playlistDeleteConfirm,
     );
     if (!confirmed || !mounted) return;
     if (!await _deletedHere(playlist.id, repository, messenger)) return;
@@ -639,6 +636,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
   }
 
   Future<void> _removeOneFromPlaylist(Playlist playlist, Track track) async {
+    final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final repository = ref.read(playlistRepositoryProvider);
     final _RemovalTrail removals = _removals..note(playlist.trackIds);
@@ -649,9 +647,9 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     if (positions == null) return;
     messenger.showSnackBar(
       SnackBar(
-        content: Text('Removed “${track.title}” from playlist.'),
+        content: Text(l10n.playlistRemovedOne(track.title)),
         action: SnackBarAction(
-          label: 'Undo',
+          label: l10n.playlistUndo,
           // Back where it was, not at the end.
           onPressed: () async {
             final Playlist? now = await repository.getPlaylistById(playlist.id);
@@ -678,11 +676,11 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
     final repository = ref.read(playlistRepositoryProvider);
     final bool confirmed = await showConfirmDialog(
       context,
-      title: 'Remove from playlist',
+      title: l10n.playlistRemoveFrom,
       message: selected.length == 1
-          ? 'Remove “${selected.first.title}” from this playlist?'
-          : 'Remove ${selected.length} songs from this playlist?',
-      confirmLabel: 'Remove',
+          ? l10n.playlistRemoveOneQuestion(selected.first.title)
+          : l10n.playlistRemoveManyQuestion(selected.length),
+      confirmLabel: l10n.playlistRemoveConfirm,
       destructive: false,
     );
     if (!confirmed) return;
@@ -701,8 +699,8 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
       SnackBar(
         content: Text(
           selected.length == 1
-              ? 'Removed 1 song from playlist.'
-              : 'Removed ${selected.length} songs from playlist.',
+              ? l10n.playlistRemovedSingle
+              : l10n.playlistRemovedMany(selected.length),
         ),
       ),
     );
@@ -969,7 +967,7 @@ class _Header extends StatelessWidget {
             child: FilledButton.icon(
               onPressed: onPlay,
               icon: const Icon(Icons.play_arrow),
-              label: const Text('Play'),
+              label: Text(context.l10n.playerPlay),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
@@ -977,7 +975,7 @@ class _Header extends StatelessWidget {
             child: FilledButton.tonalIcon(
               onPressed: onShuffle,
               icon: const Icon(Icons.shuffle),
-              label: const Text('Shuffle'),
+              label: Text(context.l10n.playerShuffle),
             ),
           ),
         ],

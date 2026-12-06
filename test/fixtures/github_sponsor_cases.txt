@@ -1,0 +1,693 @@
+{"call":"device","status":200,"body":"","result":{"error":"GitHub returned an invalid response."}}
+{"call":"device","status":200,"body":"nope","result":{"error":"GitHub returned an invalid response."}}
+{"call":"device","status":200,"body":"[]","result":{"error":"GitHub returned an invalid response."}}
+{"call":"device","status":201,"body":"{}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":401,"body":"null","result":{"error":"GitHub returned HTTP 401."}}
+{"call":"device","status":403,"body":"\"s\"","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"device","status":404,"body":"5","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"device","status":500,"body":"{\"a\":","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"device","status":302,"body":"{\"a\":1,}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"expires_in\":900,\"interval\":\"x\"}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":null,\"user_code\":1.5,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":[],\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":{},\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":null,\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":true,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":9223372036854775807}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"x\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","x","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":3.0,\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":5,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":5,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",5,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":-3,\"error\":{}}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"error_description\":-3}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":5,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"A﻿\",\"expires_in\":900}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":1.5,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":false,\"error_description\":\" \"}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"user_code\":\"UC\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"expires_in\":900,\"interval\":5,\"error\":\"x\"}","result":{"error":"GitHub authorization failed: x."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":true}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"https://github.com/login/device\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":\" \",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":[]}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"expires_in\":9223372036854775807,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":\"\"}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":false}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":\"A﻿\",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":\"A﻿\",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5,\"expires_in\":900}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":true}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":null,\"interval\":900}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":1e+300,\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":{},\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":900}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":0,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":[]}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":0,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":{},\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":3.0}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5,\"error\":0}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":9223372036854775807}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"user_code\":{},\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"https://github.com/login/device\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":null}","result":["ok","https://github.com/login/device","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"https://github.com/login/device\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":\"  pad  \"}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":5,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",5,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"A﻿\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":\"A﻿\"}","result":["ok","A﻿","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":5,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":true,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":-3,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":false,\"interval\":5,\"error_description\":\"  pad  \"}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5,\"error_description\":900}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":[],\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":9223372036854775807,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":null,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":null,\"expires_in\":900,\"interval\":5,\"error_description\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":\"  pad  \"}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":1e+300,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":\"\"}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":\"\"}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":-3,\"error_description\":true}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":true,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":1e+300,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":5,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":0,\"error_description\":-3}","result":["ok","dc","UC","https://github.com/login/device",900,0]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":3.0,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":[]}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":1e+300}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":null,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":{},\"error\":\" \"}","result":{"error":"GitHub authorization failed:  ."}}
+{"call":"device","status":200,"body":"{\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":900}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":false,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":1e+300,\"interval\":false}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":3.0,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":9223372036854775807}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":false}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5,\"expires_in\":1e+300}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"https://github.com/login/device\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":\"x\"}","result":["ok","https://github.com/login/device","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":null,\"expires_in\":900,\"interval\":1e+300}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":\"A﻿\"}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":9223372036854775807,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"\",\"expires_in\":900,\"interval\":5,\"error\":\"  pad  \"}","result":{"error":"GitHub authorization failed:   pad  ."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":1.5}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"  pad  \",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","  pad  ","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":3.0,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":null}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":3.0}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"expires_in\":900,\"interval\":5,\"error_description\":\"  pad  \"}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":-3}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":0,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":[],\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":3.0}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":\"https://github.com/login/device\"}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":0,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":null}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":9223372036854775807,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":\" \"}","result":{"error":"GitHub authorization failed:  ."}}
+{"call":"device","status":200,"body":"{\"device_code\":\" \",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":\"\"}","result":["ok"," ","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":false}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":0,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":{},\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":{}}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":900,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":false}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":[],\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":true}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"x\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":true}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":0,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":false,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":\"A﻿\",\"error\":{}}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":{}}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":true}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":5,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"expires_in\":900,\"interval\":5,\"error\":\"\"}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":5,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\" \",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc"," ","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":[],\"expires_in\":900}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":900,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":\"\",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":3.0,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":null}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":true,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"  pad  \",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","%20%20pad%20%20",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":0,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":9223372036854775807,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5}","result":{"error":"GitHub response is missing user_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"interval\":5}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":null}","result":{"error":"GitHub response is missing interval."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":0}","result":["ok","dc","UC","https://github.com/login/device",900,0]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":5,\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":100000000000000000000.0,\"user_code\":\"UC\",\"verification_uri\":[],\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":-3,\"interval\":5}","result":["ok","dc","UC","https://github.com/login/device",-3,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":1.5,\"expires_in\":900,\"interval\":5,\"error_description\":\"  pad  \"}","result":{"error":"GitHub response is missing verification_uri."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error_description\":true}","result":["ok","dc","UC","https://github.com/login/device",900,5]}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":100000000000000000000.0}","result":{"error":"GitHub response is missing expires_in."}}
+{"call":"device","status":200,"body":"{\"device_code\":\"dc\",\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":0}","result":["ok","dc","UC","https://github.com/login/device",900,0]}
+{"call":"device","status":200,"body":"{\"device_code\":\"\",\"user_code\":false,\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"device","status":200,"body":"{\"device_code\":9223372036854775807,\"user_code\":\"UC\",\"verification_uri\":\"https://github.com/login/device\",\"expires_in\":900,\"interval\":5,\"error\":[]}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"error\":\"bad\",\"error_description\":\"Nope\"}","result":{"error":"Nope"}}
+{"call":"device","status":200,"body":"{\"error\":\"bad\"}","result":{"error":"GitHub authorization failed: bad."}}
+{"call":"device","status":200,"body":"{\"error\":\"bad\",\"error_description\":\"  \"}","result":{"error":"GitHub authorization failed: bad."}}
+{"call":"device","status":200,"body":"{\"error\":\"bad\",\"error_description\":7}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"error\":7}","result":{"threw":"_TypeError"}}
+{"call":"device","status":200,"body":"{\"error\":\"\"}","result":{"error":"GitHub response is missing device_code."}}
+{"call":"poll","status":200,"body":"","result":{"error":"GitHub returned an invalid response."}}
+{"call":"poll","status":200,"body":"nope","result":{"error":"GitHub returned an invalid response."}}
+{"call":"poll","status":200,"body":"[]","result":{"error":"GitHub returned an invalid response."}}
+{"call":"poll","status":201,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":401,"body":"null","result":{"error":"GitHub returned HTTP 401."}}
+{"call":"poll","status":403,"body":"\"s\"","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"poll","status":404,"body":"5","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"poll","status":500,"body":"{\"a\":","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"poll","status":302,"body":"{\"a\":1,}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":3.0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":[]}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":-3,\"error\":0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"A﻿\",\"error\":900}","result":"token:A﻿"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"  pad  \"}","result":"token:  pad  "}
+{"call":"poll","status":200,"body":"{\"access_token\":9223372036854775807,\"error\":\"x\"}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":9223372036854775807}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"\",\"error_description\":1e+300}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":100000000000000000000.0,\"error_description\":\"https://github.com/login/device\"}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"A﻿\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":9223372036854775807,\"error\":false}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":9223372036854775807,\"error\":true}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":1.5}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":5}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":1e+300,\"error\":\"  pad  \"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":true}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\" \"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":{}}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"x\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"\",\"error\":900}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":5}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":3.0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":900}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"A﻿\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"A﻿\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":3.0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":[]}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":5}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":3.0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":1e+300}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":9223372036854775807}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":5}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":true,\"error\":1e+300}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"error_description\":\"x\"}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":true}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":false}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":1.5}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":9223372036854775807}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":false}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"A﻿\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":1.5,\"error\":0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":9223372036854775807}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":900}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"A﻿\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":1.5,\"error_description\":3.0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"x\",\"error_description\":900}","result":"token:x"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"  pad  \"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":3.0,\"error_description\":9223372036854775807}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":0,\"error\":100000000000000000000.0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\" \"}","result":"token: "}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\" \"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":true}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":9223372036854775807}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":3.0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"https://github.com/login/device\",\"error\":\"x\"}","result":"token:https://github.com/login/device"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"https://github.com/login/device\",\"error\":\"  pad  \"}","result":"token:https://github.com/login/device"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"x\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":{},\"error_description\":[]}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"https://github.com/login/device\"}","result":"token:https://github.com/login/device"}
+{"call":"poll","status":200,"body":"{\"access_token\":-3,\"error\":\"  pad  \"}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"error_description\":\"x\"}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":900}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":100000000000000000000.0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"x\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":1.5,\"error_description\":\"A﻿\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":-3}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":1e+300}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":100000000000000000000.0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":3.0,\"error\":false}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":1e+300,\"error\":0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":-3,\"error\":0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":100000000000000000000.0,\"error\":0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":false}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":9223372036854775807}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":{}}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"https://github.com/login/device\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":false,\"error\":1e+300}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\" \",\"error\":null}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":1e+300}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":-3}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":1.5}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":null}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"x\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":9223372036854775807}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":null}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":false,\"error\":5}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":1e+300}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"\"}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":{}}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":\"x\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\" \"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":100000000000000000000.0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":-3}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":-3}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":5}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":{}}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"https://github.com/login/device\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"x\"}","result":"token:x"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":null}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":{}}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":1.5,\"error\":0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":-3}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":1.5,\"error\":0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\" \",\"error_description\":true}","result":"token: "}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":900}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":false}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":1.5}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":3.0}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error\":9223372036854775807}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":null,\"error_description\":\" \"}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":-3}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":{},\"error\":9223372036854775807}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":3.0}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"error_description\":{}}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"access_token\":5}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":\"\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":100000000000000000000.0,\"error_description\":[]}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\",\"error_description\":{}}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":5}","result":{"threw":"_TypeError"}}
+{"call":"poll","status":200,"body":"{\"error\":\"authorization_pending\"}","result":"continue"}
+{"call":"poll","status":200,"body":"{\"error\":\"authorization_pending\",\"error_description\":\"Why\"}","result":"continue"}
+{"call":"poll","status":200,"body":"{\"error\":\"authorization_pending\",\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":\"authorization_pending\",\"access_token\":\"\"}","result":"continue"}
+{"call":"poll","status":200,"body":"{\"error\":\"slow_down\"}","result":"slow_down"}
+{"call":"poll","status":200,"body":"{\"error\":\"slow_down\",\"error_description\":\"Why\"}","result":"slow_down"}
+{"call":"poll","status":200,"body":"{\"error\":\"slow_down\",\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":\"slow_down\",\"access_token\":\"\"}","result":"slow_down"}
+{"call":"poll","status":200,"body":"{\"error\":\"expired_token\"}","result":{"error":"The GitHub sign-in code expired. Start again."}}
+{"call":"poll","status":200,"body":"{\"error\":\"expired_token\",\"error_description\":\"Why\"}","result":{"error":"The GitHub sign-in code expired. Start again."}}
+{"call":"poll","status":200,"body":"{\"error\":\"expired_token\",\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":\"expired_token\",\"access_token\":\"\"}","result":{"error":"The GitHub sign-in code expired. Start again."}}
+{"call":"poll","status":200,"body":"{\"error\":\"access_denied\"}","result":{"error":"GitHub sign-in was cancelled."}}
+{"call":"poll","status":200,"body":"{\"error\":\"access_denied\",\"error_description\":\"Why\"}","result":{"error":"GitHub sign-in was cancelled."}}
+{"call":"poll","status":200,"body":"{\"error\":\"access_denied\",\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":\"access_denied\",\"access_token\":\"\"}","result":{"error":"GitHub sign-in was cancelled."}}
+{"call":"poll","status":200,"body":"{\"error\":\"incorrect_client_credentials\"}","result":{"error":"GitHub authorization failed: incorrect_client_credentials."}}
+{"call":"poll","status":200,"body":"{\"error\":\"incorrect_client_credentials\",\"error_description\":\"Why\"}","result":{"error":"Why"}}
+{"call":"poll","status":200,"body":"{\"error\":\"incorrect_client_credentials\",\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":\"incorrect_client_credentials\",\"access_token\":\"\"}","result":{"error":"GitHub authorization failed: incorrect_client_credentials."}}
+{"call":"poll","status":200,"body":"{\"error\":\"x\"}","result":{"error":"GitHub authorization failed: x."}}
+{"call":"poll","status":200,"body":"{\"error\":\"x\",\"error_description\":\"Why\"}","result":{"error":"Why"}}
+{"call":"poll","status":200,"body":"{\"error\":\"x\",\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":\"x\",\"access_token\":\"\"}","result":{"error":"GitHub authorization failed: x."}}
+{"call":"poll","status":200,"body":"{\"error\":\"\"}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"error\":\"\",\"error_description\":\"Why\"}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"error\":\"\",\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":\"\",\"access_token\":\"\"}","result":{"error":"GitHub did not return an access token."}}
+{"call":"poll","status":200,"body":"{\"error\":\" \"}","result":{"error":"GitHub authorization failed:  ."}}
+{"call":"poll","status":200,"body":"{\"error\":\" \",\"error_description\":\"Why\"}","result":{"error":"Why"}}
+{"call":"poll","status":200,"body":"{\"error\":\" \",\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"error\":\" \",\"access_token\":\"\"}","result":{"error":"GitHub authorization failed:  ."}}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":200,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":201,"body":"{\"access_token\":\"tk\"}","result":"token:tk"}
+{"call":"poll","status":401,"body":"{\"access_token\":\"tk\"}","result":{"error":"GitHub returned HTTP 401."}}
+{"call":"poll","status":403,"body":"{\"access_token\":\"tk\"}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"poll","status":404,"body":"{\"access_token\":\"tk\"}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"poll","status":500,"body":"{\"access_token\":\"tk\"}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"poll","status":302,"body":"{\"access_token\":\"tk\"}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":200,"body":"","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":200,"body":"","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":201,"body":"","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":401,"body":"","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"nope","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":200,"body":"nope","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":200,"body":"nope","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":201,"body":"nope","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":401,"body":"nope","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"nope","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"nope","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"nope","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"nope","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"[]","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":200,"body":"[]","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":200,"body":"[]","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":201,"body":"[]","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":401,"body":"[]","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"[]","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"[]","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"[]","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"[]","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":200,"body":"{}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":200,"body":"{}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":201,"body":"{}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":401,"body":"{}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"null","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":200,"body":"null","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":200,"body":"null","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":201,"body":"null","result":{"error":"GitHub returned an invalid response."}}
+{"call":"verify","status":401,"body":"null","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"null","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"null","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"null","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"null","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"errors\":[]}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":200,"body":"{\"errors\":[]}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":200,"body":"{\"errors\":[]}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":201,"body":"{\"errors\":[]}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":401,"body":"{\"errors\":[]}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"errors\":[]}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"errors\":[]}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"errors\":[]}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"errors\":[]}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"errors\":[{\"m\":1}]}","result":{"error":"GitHub could not verify the sponsorship."}}
+{"call":"verify","status":200,"body":"{\"errors\":[{\"m\":1}]}","result":{"error":"GitHub could not verify the sponsorship."}}
+{"call":"verify","status":200,"body":"{\"errors\":[{\"m\":1}]}","result":{"error":"GitHub could not verify the sponsorship."}}
+{"call":"verify","status":201,"body":"{\"errors\":[{\"m\":1}]}","result":{"error":"GitHub could not verify the sponsorship."}}
+{"call":"verify","status":401,"body":"{\"errors\":[{\"m\":1}]}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"errors\":[{\"m\":1}]}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"errors\":[{\"m\":1}]}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"errors\":[{\"m\":1}]}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"errors\":[{\"m\":1}]}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"errors\":\"x\"}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":200,"body":"{\"errors\":\"x\"}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":200,"body":"{\"errors\":\"x\"}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":201,"body":"{\"errors\":\"x\"}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":401,"body":"{\"errors\":\"x\"}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"errors\":\"x\"}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"errors\":\"x\"}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"errors\":\"x\"}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"errors\":\"x\"}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":null}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":200,"body":"{\"data\":null}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":200,"body":"{\"data\":null}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":201,"body":"{\"data\":null}","result":{"error":"GitHub response is missing data."}}
+{"call":"verify","status":401,"body":"{\"data\":null}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":null}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":null}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":null}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":null}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{}}","result":{"error":"GitHub response is missing viewer."}}
+{"call":"verify","status":200,"body":"{\"data\":{}}","result":{"error":"GitHub response is missing viewer."}}
+{"call":"verify","status":200,"body":"{\"data\":{}}","result":{"error":"GitHub response is missing viewer."}}
+{"call":"verify","status":201,"body":"{\"data\":{}}","result":{"error":"GitHub response is missing viewer."}}
+{"call":"verify","status":401,"body":"{\"data\":{}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{}}}","result":{"error":"GitHub response is missing login."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{}}}","result":{"error":"GitHub response is missing login."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{}}}","result":{"error":"GitHub response is missing login."}}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{}}}","result":{"error":"GitHub response is missing login."}}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"}}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"}}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"}}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"}}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":null}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":null}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":null}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":null}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":null}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":null}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":null}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":null}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":null}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":null}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":null}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":null}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":null}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":null}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":null}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":null}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":null}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":null}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{}}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{}}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":[]}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":[]}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":[]}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":[]}}","result":{"error":"The GitHub sponsor account TheZupZup was not found."}}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":[]}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":[]}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":[]}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":[]}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":[]}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":null}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":299}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","me",true]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":301}}}}}","result":["ok","me",true]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":301}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":301}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":301}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":301}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":["ok","me",true]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":["ok","me",true]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":["ok","me",true]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":["ok","me",true]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":500}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":300.5}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":\"300\"}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":\"300\"}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":\"300\"}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":\"300\"}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":\"300\"}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":-1}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":["ok","me",true]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":9223372036854775807}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":100000000000000000000.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":100000000000000000000.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":100000000000000000000.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":100000000000000000000.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":100000000000000000000.0}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":["ok","me",false]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":["ok","me",false]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":true,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":null,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":\"false\",\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":0,\"tier\":{\"monthlyPriceInCents\":true}}}}}","result":["ok","me",false]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub response is missing login."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\" \"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok"," ",true]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"x\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","x",true]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"x\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","x",true]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"x\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","x",true]}
+{"call":"verify","status":201,"body":"{\"data\":{\"viewer\":{\"login\":\"x\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":["ok","x",true]}
+{"call":"verify","status":401,"body":"{\"data\":{\"viewer\":{\"login\":\"x\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"The saved GitHub authorization is no longer valid."}}
+{"call":"verify","status":403,"body":"{\"data\":{\"viewer\":{\"login\":\"x\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub returned HTTP 403."}}
+{"call":"verify","status":404,"body":"{\"data\":{\"viewer\":{\"login\":\"x\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub returned HTTP 404."}}
+{"call":"verify","status":500,"body":"{\"data\":{\"viewer\":{\"login\":\"x\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub returned HTTP 500."}}
+{"call":"verify","status":302,"body":"{\"data\":{\"viewer\":{\"login\":\"x\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub returned HTTP 302."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":5},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub response is missing login."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":null},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub response is missing login."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":[]},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}}}","result":{"error":"GitHub response is missing login."}}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}},\"errors\":[]}","result":["ok","me",true]}
+{"call":"verify","status":200,"body":"{\"data\":{\"viewer\":{\"login\":\"me\"},\"user\":{\"sponsorshipForViewerAsSponsor\":{\"isOneTimePayment\":false,\"tier\":{\"monthlyPriceInCents\":300}}}},\"errors\":[1]}","result":{"error":"GitHub could not verify the sponsorship."}}
