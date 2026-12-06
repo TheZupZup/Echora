@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/models/playlist.dart';
 import '../../core/models/track.dart';
+import '../../l10n/l10n_context.dart';
 import 'playlist_add.dart';
 
 /// The tracks a drag is carrying.
@@ -201,7 +202,7 @@ class PlaylistDropRegion extends StatelessWidget {
         final PlaylistAddPlan plan =
             PlaylistAddPlan.of(playlist: playlist, tracks: dropped);
         if (!plan.accepts) {
-          final String? message = plan.refusalMessage;
+          final String? message = plan.refusalMessage(context.l10n);
           if (message != null) onRefused?.call(message);
           return;
         }

@@ -856,6 +856,334 @@ class AppLocalizationsFr extends AppLocalizations {
   String get commonCancel => 'Annuler';
 
   @override
+  String get playlistNotFound => 'Playlist introuvable';
+
+  @override
+  String get playlistMaybeDeleted => 'Elle a peut-être été supprimée.';
+
+  @override
+  String get playlistActions => 'Actions de la playlist';
+
+  @override
+  String get playlistRename => 'Renommer';
+
+  @override
+  String get playlistDownloadAll => 'Tout télécharger';
+
+  @override
+  String get playlistDelete => 'Supprimer la playlist';
+
+  @override
+  String get playlistLoading => 'Chargement de la playlist';
+
+  @override
+  String get playlistLoadFailed => 'Impossible de charger cette playlist';
+
+  @override
+  String get commonTryAgainInAMoment => 'Réessayez dans un instant.';
+
+  @override
+  String get playlistNoSongs => 'Aucun titre pour l’instant';
+
+  @override
+  String playlistMissingSongs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres ne sont plus dans votre bibliothèque.',
+      one: '1 titre n’est plus dans votre bibliothèque.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playlistAddSongsHint =>
+      'Ajoutez des titres depuis votre bibliothèque ou l’écran En lecture.';
+
+  @override
+  String get playlistTrackActions => 'Actions du titre';
+
+  @override
+  String get playlistAddToFavorites => 'Ajouter aux favoris';
+
+  @override
+  String get playlistPlayNext => 'Lire ensuite';
+
+  @override
+  String get playlistAddToQueue => 'Ajouter à la file d’attente';
+
+  @override
+  String get playlistRemoveFrom => 'Retirer de la playlist';
+
+  @override
+  String get playlistCancelSelection => 'Annuler la sélection';
+
+  @override
+  String get playlistRemoveOfflineCopies => 'Supprimer les copies hors ligne';
+
+  @override
+  String get playlistRemoveFromLinthra => 'Retirer de Linthra';
+
+  @override
+  String playlistDeleteQuestion(String name) {
+    return 'Supprimer la playlist « $name » ? Elle sera retirée de Linthra. Une playlist synchronisée peut aussi être supprimée du serveur si la synchro est activée.';
+  }
+
+  @override
+  String get playlistDeleteConfirm => 'Supprimer';
+
+  @override
+  String playlistRemovedOne(String title) {
+    return '« $title » retiré de la playlist.';
+  }
+
+  @override
+  String get playlistUndo => 'Annuler';
+
+  @override
+  String playlistRemoveOneQuestion(String title) {
+    return 'Retirer « $title » de cette playlist ?';
+  }
+
+  @override
+  String playlistRemoveManyQuestion(int count) {
+    return 'Retirer $count titres de cette playlist ?';
+  }
+
+  @override
+  String get playlistRemoveConfirm => 'Retirer';
+
+  @override
+  String get playlistRemovedSingle => '1 titre retiré de la playlist.';
+
+  @override
+  String playlistRemovedMany(int count) {
+    return '$count titres retirés de la playlist.';
+  }
+
+  @override
+  String get playlistNew => 'Nouvelle playlist';
+
+  @override
+  String get favoritesTitle => 'Favoris';
+
+  @override
+  String get mixFavoritesDescription => 'Les titres que vous avez aimés';
+
+  @override
+  String get mixesTitle => 'Mix intelligents';
+
+  @override
+  String get mixesMadeByLinthra => 'Créés par Linthra';
+
+  @override
+  String get playlistsLoading => 'Chargement des playlists';
+
+  @override
+  String get playlistsNone => 'Aucune playlist pour l’instant';
+
+  @override
+  String get playlistsNoneSynced =>
+      'Créez-en une avec « Nouvelle playlist ». Les playlists de votre serveur apparaissent ici après la synchronisation de votre bibliothèque.';
+
+  @override
+  String get playlistsNoneLocal =>
+      'Créez-en une avec « Nouvelle playlist », ou connectez-vous à Jellyfin ou Navidrome dans les Réglages pour importer les playlists de votre serveur.';
+
+  @override
+  String get playlistsLoadFailed => 'Impossible de charger vos playlists';
+
+  @override
+  String playlistAddManyTitle(int count) {
+    return 'Ajouter $count titres à une playlist';
+  }
+
+  @override
+  String get playlistsCreateToAdd =>
+      'Créez-en une pour commencer à ajouter des titres.';
+
+  @override
+  String get playlistCreate => 'Créer';
+
+  @override
+  String get playlistRenameTitle => 'Renommer la playlist';
+
+  @override
+  String get playlistSave => 'Enregistrer';
+
+  @override
+  String get playlistName => 'Nom';
+
+  @override
+  String get playlistNameHint => 'Ma playlist';
+
+  @override
+  String get playlistDescription => 'Description (facultative)';
+
+  @override
+  String playlistSyncWith(String server) {
+    return 'Synchroniser avec $server';
+  }
+
+  @override
+  String get playlistSyncWithHint =>
+      'Créer aussi cette playlist sur votre serveur.';
+
+  @override
+  String get playlistSyncTo => 'Synchroniser vers';
+
+  @override
+  String get playlistDeviceOnly => 'Sur cet appareil uniquement';
+
+  @override
+  String get favoritesLoading => 'Chargement des favoris';
+
+  @override
+  String get favoritesNone => 'Aucun favori pour l’instant';
+
+  @override
+  String get favoritesNoneHint =>
+      'Touchez le cœur d’un titre pour l’ajouter ici.';
+
+  @override
+  String get favoritesLoadFailed => 'Impossible de charger vos favoris';
+
+  @override
+  String get mixNotFound => 'Mix introuvable';
+
+  @override
+  String get mixNoLongerAvailable =>
+      'Ce mix intelligent n’est plus disponible.';
+
+  @override
+  String get mixLoadingTracks => 'Chargement des titres';
+
+  @override
+  String get mixBuildFailed => 'Impossible de créer ce mix';
+
+  @override
+  String get mixEmpty => 'Rien ici pour l’instant';
+
+  @override
+  String get mixesLoading => 'Chargement des mix intelligents';
+
+  @override
+  String get mixesBuildFailed => 'Impossible de créer vos mix';
+
+  @override
+  String playlistOnlyServerTracks(String server, String name) {
+    return 'Seuls les titres $server peuvent être ajoutés à $name.';
+  }
+
+  @override
+  String playlistAlreadyHasOne(String name) {
+    return 'Ce titre est déjà dans $name.';
+  }
+
+  @override
+  String playlistAlreadyHasMany(String name) {
+    return 'Ces titres sont déjà dans $name.';
+  }
+
+  @override
+  String playlistAddedOne(String name) {
+    return 'Ajouté à $name.';
+  }
+
+  @override
+  String playlistAddedMany(int count, String name) {
+    return '$count titres ajoutés à $name.';
+  }
+
+  @override
+  String playlistAddedWithSkipped(String base, int count) {
+    return '$base $count ignoré(s) (déjà ajouté(s) ou non pris en charge).';
+  }
+
+  @override
+  String playlistSongCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres',
+      one: '1 titre',
+      zero: '0 titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playlistSyncFailed => 'Échec de la synchro';
+
+  @override
+  String get mixRecentlyAddedTitle => 'Ajoutés récemment';
+
+  @override
+  String get mixRecentlyAddedDescription => 'Nouveautés de votre bibliothèque';
+
+  @override
+  String get mixRecentlyAddedEmptyHint =>
+      'Ajoutez un dossier de musique ou synchronisez un serveur pour remplir votre bibliothèque.';
+
+  @override
+  String get mixRecentlyPlayedTitle => 'Écoutés récemment';
+
+  @override
+  String get mixRecentlyPlayedDescription => 'Reprenez où vous en étiez';
+
+  @override
+  String get mixRecentlyPlayedEmptyHint =>
+      'Écoutez de la musique et elle apparaîtra ici.';
+
+  @override
+  String get mixMostPlayedTitle => 'Les plus écoutés';
+
+  @override
+  String get mixMostPlayedDescription => 'Les titres que vous écoutez le plus';
+
+  @override
+  String get mixMostPlayedEmptyHint =>
+      'Vos titres les plus écoutés apparaissent ici au fil de vos écoutes.';
+
+  @override
+  String get mixFavoritesTitle => 'Favoris';
+
+  @override
+  String get mixFavoritesEmptyHint =>
+      'Touchez le cœur d’un titre pour l’ajouter ici.';
+
+  @override
+  String get mixDownloadedTitle => 'Téléchargés';
+
+  @override
+  String get mixDownloadedDescription => 'Disponibles hors ligne';
+
+  @override
+  String get mixDownloadedEmptyHint =>
+      'Téléchargez des titres pour le hors ligne et ils apparaîtront ici.';
+
+  @override
+  String get mixRandomTitle => 'Mix aléatoire';
+
+  @override
+  String get mixRandomDescription => 'Un nouveau mélange à chaque fois';
+
+  @override
+  String get mixRandomEmptyHint =>
+      'Ajoutez de la musique et Linthra vous préparera un mix.';
+
+  @override
+  String get mixNeverPlayedTitle => 'Jamais écoutés';
+
+  @override
+  String get mixNeverPlayedDescription =>
+      'Des pépites que vous n’avez pas encore écoutées';
+
+  @override
+  String get mixNeverPlayedEmptyHint =>
+      'Une fois que vous aurez tout écouté, ce mix sera vide.';
+
+  @override
   String get castForget => 'Oublier';
 
   @override

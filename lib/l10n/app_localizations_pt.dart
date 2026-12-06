@@ -840,6 +840,328 @@ class AppLocalizationsPt extends AppLocalizations {
   String get commonCancel => 'Cancel';
 
   @override
+  String get playlistNotFound => 'Playlist not found';
+
+  @override
+  String get playlistMaybeDeleted => 'It may have been deleted.';
+
+  @override
+  String get playlistActions => 'Playlist actions';
+
+  @override
+  String get playlistRename => 'Rename';
+
+  @override
+  String get playlistDownloadAll => 'Download all';
+
+  @override
+  String get playlistDelete => 'Delete playlist';
+
+  @override
+  String get playlistLoading => 'Loading playlist';
+
+  @override
+  String get playlistLoadFailed => 'Couldn\'t load this playlist';
+
+  @override
+  String get commonTryAgainInAMoment => 'Try again in a moment.';
+
+  @override
+  String get playlistNoSongs => 'No songs yet';
+
+  @override
+  String playlistMissingSongs(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count songs are no longer in your library.',
+      one: '1 song is no longer in your library.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playlistAddSongsHint =>
+      'Add songs from your library or the Now Playing screen.';
+
+  @override
+  String get playlistTrackActions => 'Track actions';
+
+  @override
+  String get playlistAddToFavorites => 'Add to favorites';
+
+  @override
+  String get playlistPlayNext => 'Play next';
+
+  @override
+  String get playlistAddToQueue => 'Add to queue';
+
+  @override
+  String get playlistRemoveFrom => 'Remove from playlist';
+
+  @override
+  String get playlistCancelSelection => 'Cancel selection';
+
+  @override
+  String get playlistRemoveOfflineCopies => 'Remove offline copies';
+
+  @override
+  String get playlistRemoveFromLinthra => 'Remove from Linthra';
+
+  @override
+  String playlistDeleteQuestion(String name) {
+    return 'Delete playlist “$name”? This removes the playlist from Linthra. Synced playlists may also be removed from the server if sync is enabled.';
+  }
+
+  @override
+  String get playlistDeleteConfirm => 'Delete';
+
+  @override
+  String playlistRemovedOne(String title) {
+    return 'Removed “$title” from playlist.';
+  }
+
+  @override
+  String get playlistUndo => 'Undo';
+
+  @override
+  String playlistRemoveOneQuestion(String title) {
+    return 'Remove “$title” from this playlist?';
+  }
+
+  @override
+  String playlistRemoveManyQuestion(int count) {
+    return 'Remove $count songs from this playlist?';
+  }
+
+  @override
+  String get playlistRemoveConfirm => 'Remove';
+
+  @override
+  String get playlistRemovedSingle => 'Removed 1 song from playlist.';
+
+  @override
+  String playlistRemovedMany(int count) {
+    return 'Removed $count songs from playlist.';
+  }
+
+  @override
+  String get playlistNew => 'New playlist';
+
+  @override
+  String get favoritesTitle => 'Favorites';
+
+  @override
+  String get mixFavoritesDescription => 'Tracks you’ve liked';
+
+  @override
+  String get mixesTitle => 'Smart mixes';
+
+  @override
+  String get mixesMadeByLinthra => 'Made by Linthra';
+
+  @override
+  String get playlistsLoading => 'Loading playlists';
+
+  @override
+  String get playlistsNone => 'No playlists yet';
+
+  @override
+  String get playlistsNoneSynced =>
+      'Create one with “New playlist”. Your server playlists appear here after you sync your library.';
+
+  @override
+  String get playlistsNoneLocal =>
+      'Create one with “New playlist”, or sign in to Jellyfin or Navidrome in Settings to import your server playlists.';
+
+  @override
+  String get playlistsLoadFailed => 'Couldn\'t load your playlists';
+
+  @override
+  String playlistAddManyTitle(int count) {
+    return 'Add $count songs to playlist';
+  }
+
+  @override
+  String get playlistsCreateToAdd => 'Create one to start adding songs.';
+
+  @override
+  String get playlistCreate => 'Create';
+
+  @override
+  String get playlistRenameTitle => 'Rename playlist';
+
+  @override
+  String get playlistSave => 'Save';
+
+  @override
+  String get playlistName => 'Name';
+
+  @override
+  String get playlistNameHint => 'My playlist';
+
+  @override
+  String get playlistDescription => 'Description (optional)';
+
+  @override
+  String playlistSyncWith(String server) {
+    return 'Sync with $server';
+  }
+
+  @override
+  String get playlistSyncWithHint => 'Create this playlist on your server too.';
+
+  @override
+  String get playlistSyncTo => 'Sync to';
+
+  @override
+  String get playlistDeviceOnly => 'On this device only';
+
+  @override
+  String get favoritesLoading => 'Loading favorites';
+
+  @override
+  String get favoritesNone => 'No favorites yet';
+
+  @override
+  String get favoritesNoneHint => 'Use the heart on a track to add it here.';
+
+  @override
+  String get favoritesLoadFailed => 'Couldn\'t load your favorites';
+
+  @override
+  String get mixNotFound => 'Mix not found';
+
+  @override
+  String get mixNoLongerAvailable => 'This smart mix is no longer available.';
+
+  @override
+  String get mixLoadingTracks => 'Loading tracks';
+
+  @override
+  String get mixBuildFailed => 'Couldn\'t build this mix';
+
+  @override
+  String get mixEmpty => 'Nothing here yet';
+
+  @override
+  String get mixesLoading => 'Loading smart mixes';
+
+  @override
+  String get mixesBuildFailed => 'Couldn\'t build your mixes';
+
+  @override
+  String playlistOnlyServerTracks(String server, String name) {
+    return 'Only $server tracks can be added to $name.';
+  }
+
+  @override
+  String playlistAlreadyHasOne(String name) {
+    return 'That song\'s already in $name.';
+  }
+
+  @override
+  String playlistAlreadyHasMany(String name) {
+    return 'Those songs are already in $name.';
+  }
+
+  @override
+  String playlistAddedOne(String name) {
+    return 'Added to $name.';
+  }
+
+  @override
+  String playlistAddedMany(int count, String name) {
+    return 'Added $count songs to $name.';
+  }
+
+  @override
+  String playlistAddedWithSkipped(String base, int count) {
+    return '$base $count skipped (already added or not supported).';
+  }
+
+  @override
+  String playlistSongCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count songs',
+      one: '1 song',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get playlistSyncFailed => 'Sync failed';
+
+  @override
+  String get mixRecentlyAddedTitle => 'Recently added';
+
+  @override
+  String get mixRecentlyAddedDescription => 'New in your library';
+
+  @override
+  String get mixRecentlyAddedEmptyHint =>
+      'Add a music folder or sync a server to fill your library.';
+
+  @override
+  String get mixRecentlyPlayedTitle => 'Recently played';
+
+  @override
+  String get mixRecentlyPlayedDescription => 'Jump back in';
+
+  @override
+  String get mixRecentlyPlayedEmptyHint =>
+      'Play some music and it’ll show up here.';
+
+  @override
+  String get mixMostPlayedTitle => 'Most played';
+
+  @override
+  String get mixMostPlayedDescription => 'The songs you reach for';
+
+  @override
+  String get mixMostPlayedEmptyHint =>
+      'Your most-played tracks appear here as you listen.';
+
+  @override
+  String get mixFavoritesTitle => 'Favorites';
+
+  @override
+  String get mixFavoritesEmptyHint =>
+      'Use the heart on a track to add it here.';
+
+  @override
+  String get mixDownloadedTitle => 'Downloaded';
+
+  @override
+  String get mixDownloadedDescription => 'Available offline';
+
+  @override
+  String get mixDownloadedEmptyHint =>
+      'Download tracks for offline and they’ll appear here.';
+
+  @override
+  String get mixRandomTitle => 'Random mix';
+
+  @override
+  String get mixRandomDescription => 'A fresh shuffle every time';
+
+  @override
+  String get mixRandomEmptyHint =>
+      'Add some music and Linthra will shuffle up a mix.';
+
+  @override
+  String get mixNeverPlayedTitle => 'Never played';
+
+  @override
+  String get mixNeverPlayedDescription => 'Hidden gems you haven’t heard yet';
+
+  @override
+  String get mixNeverPlayedEmptyHint =>
+      'Once you’ve heard everything, this mix will be empty.';
+
+  @override
   String get castForget => 'Forget';
 
   @override

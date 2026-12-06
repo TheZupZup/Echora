@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/models/playlist.dart';
+import '../../../l10n/l10n_context.dart';
 
 /// The result of the create/rename playlist dialog.
 typedef PlaylistEdit = ({
@@ -26,8 +27,8 @@ Future<PlaylistEdit?> showCreatePlaylistDialog(
   return showDialog<PlaylistEdit>(
     context: context,
     builder: (BuildContext context) => _PlaylistEditDialog(
-      title: 'New playlist',
-      confirmLabel: 'Create',
+      title: context.l10n.playlistNew,
+      confirmLabel: context.l10n.playlistCreate,
       syncTargets: syncTargets,
     ),
   );
@@ -43,8 +44,8 @@ Future<PlaylistEdit?> showRenamePlaylistDialog(
   return showDialog<PlaylistEdit>(
     context: context,
     builder: (BuildContext context) => _PlaylistEditDialog(
-      title: 'Rename playlist',
-      confirmLabel: 'Save',
+      title: context.l10n.playlistRenameTitle,
+      confirmLabel: context.l10n.playlistSave,
       initialName: initialName,
       initialDescription: initialDescription,
     ),
@@ -129,9 +130,9 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
             controller: _name,
             autofocus: true,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Name',
-              hintText: 'My playlist',
+            decoration: InputDecoration(
+              labelText: context.l10n.playlistName,
+              hintText: context.l10n.playlistNameHint,
             ),
             onSubmitted: (_) => _submit(),
           ),
@@ -139,8 +140,8 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
           TextField(
             controller: _description,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(
-              labelText: 'Description (optional)',
+            decoration: InputDecoration(
+              labelText: context.l10n.playlistDescription,
             ),
           ),
           ..._syncTargetControls(),
@@ -149,7 +150,7 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
         FilledButton(
           onPressed: _canSubmit ? _submit : null,
@@ -176,8 +177,8 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
           onChanged: (bool value) => setState(
             () => _target = value ? target.source : PlaylistSource.local,
           ),
-          title: Text('Sync with ${target.label}'),
-          subtitle: const Text('Create this playlist on your server too.'),
+          title: Text(context.l10n.playlistSyncWith(target.label)),
+          subtitle: Text(context.l10n.playlistSyncWithHint),
         ),
       ];
     }
@@ -187,7 +188,7 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
       Align(
         alignment: Alignment.centerLeft,
         child: Text(
-          'Sync to',
+          context.l10n.playlistSyncTo,
           style: Theme.of(context).textTheme.labelLarge,
         ),
       ),
@@ -199,10 +200,10 @@ class _PlaylistEditDialogState extends State<_PlaylistEditDialog> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
-            const RadioListTile<PlaylistSource>(
+            RadioListTile<PlaylistSource>(
               contentPadding: EdgeInsets.zero,
               value: PlaylistSource.local,
-              title: Text('On this device only'),
+              title: Text(context.l10n.playlistDeviceOnly),
             ),
             for (final PlaylistSyncTarget target in targets)
               RadioListTile<PlaylistSource>(

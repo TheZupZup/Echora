@@ -479,6 +479,210 @@
     }
   },
   "commonCancel": "Cancel",
+  "playlistNotFound": "Playlist not found",
+  "playlistMaybeDeleted": "It may have been deleted.",
+  "playlistActions": "Playlist actions",
+  "playlistRename": "Rename",
+  "playlistDownloadAll": "Download all",
+  "playlistDelete": "Delete playlist",
+  "playlistLoading": "Loading playlist",
+  "playlistLoadFailed": "Couldn't load this playlist",
+  "commonTryAgainInAMoment": "Try again in a moment.",
+  "playlistNoSongs": "No songs yet",
+  "playlistMissingSongs": "{count, plural, =1{1 song is no longer in your library.} other{{count} songs are no longer in your library.}}",
+  "@playlistMissingSongs": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistAddSongsHint": "Add songs from your library or the Now Playing screen.",
+  "playlistTrackActions": "Track actions",
+  "playlistAddToFavorites": "Add to favorites",
+  "playlistPlayNext": "Play next",
+  "playlistAddToQueue": "Add to queue",
+  "playlistRemoveFrom": "Remove from playlist",
+  "playlistCancelSelection": "Cancel selection",
+  "playlistRemoveOfflineCopies": "Remove offline copies",
+  "playlistRemoveFromLinthra": "Remove from Linthra",
+  "playlistDeleteQuestion": "Delete playlist “{name}”? This removes the playlist from Linthra. Synced playlists may also be removed from the server if sync is enabled.",
+  "@playlistDeleteQuestion": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistDeleteConfirm": "Delete",
+  "playlistRemovedOne": "Removed “{title}” from playlist.",
+  "@playlistRemovedOne": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistUndo": "Undo",
+  "playlistRemoveOneQuestion": "Remove “{title}” from this playlist?",
+  "@playlistRemoveOneQuestion": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistRemoveManyQuestion": "Remove {count} songs from this playlist?",
+  "@playlistRemoveManyQuestion": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistRemoveConfirm": "Remove",
+  "playlistRemovedSingle": "Removed 1 song from playlist.",
+  "playlistRemovedMany": "Removed {count} songs from playlist.",
+  "@playlistRemovedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistNew": "New playlist",
+  "favoritesTitle": "Favorites",
+  "mixFavoritesDescription": "Tracks you’ve liked",
+  "mixesTitle": "Smart mixes",
+  "mixesMadeByLinthra": "Made by Linthra",
+  "playlistsLoading": "Loading playlists",
+  "playlistsNone": "No playlists yet",
+  "playlistsNoneSynced": "Create one with “New playlist”. Your server playlists appear here after you sync your library.",
+  "playlistsNoneLocal": "Create one with “New playlist”, or sign in to Jellyfin or Navidrome in Settings to import your server playlists.",
+  "playlistsLoadFailed": "Couldn't load your playlists",
+  "playlistAddManyTitle": "Add {count} songs to playlist",
+  "@playlistAddManyTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistsCreateToAdd": "Create one to start adding songs.",
+  "playlistCreate": "Create",
+  "playlistRenameTitle": "Rename playlist",
+  "playlistSave": "Save",
+  "playlistName": "Name",
+  "playlistNameHint": "My playlist",
+  "playlistDescription": "Description (optional)",
+  "playlistSyncWith": "Sync with {server}",
+  "@playlistSyncWith": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistSyncWithHint": "Create this playlist on your server too.",
+  "playlistSyncTo": "Sync to",
+  "playlistDeviceOnly": "On this device only",
+  "favoritesLoading": "Loading favorites",
+  "favoritesNone": "No favorites yet",
+  "favoritesNoneHint": "Use the heart on a track to add it here.",
+  "favoritesLoadFailed": "Couldn't load your favorites",
+  "mixNotFound": "Mix not found",
+  "mixNoLongerAvailable": "This smart mix is no longer available.",
+  "mixLoadingTracks": "Loading tracks",
+  "mixBuildFailed": "Couldn't build this mix",
+  "mixEmpty": "Nothing here yet",
+  "mixesLoading": "Loading smart mixes",
+  "mixesBuildFailed": "Couldn't build your mixes",
+  "playlistOnlyServerTracks": "Only {server} tracks can be added to {name}.",
+  "@playlistOnlyServerTracks": {
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAlreadyHasOne": "That song's already in {name}.",
+  "@playlistAlreadyHasOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAlreadyHasMany": "Those songs are already in {name}.",
+  "@playlistAlreadyHasMany": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAddedOne": "Added to {name}.",
+  "@playlistAddedOne": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAddedMany": "Added {count} songs to {name}.",
+  "@playlistAddedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "playlistAddedWithSkipped": "{base} {count} skipped (already added or not supported).",
+  "@playlistAddedWithSkipped": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistSongCount": "{count, plural, =1{1 song} other{{count} songs}}",
+  "@playlistSongCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "playlistSyncFailed": "Sync failed",
+  "mixRecentlyAddedTitle": "Recently added",
+  "mixRecentlyAddedDescription": "New in your library",
+  "mixRecentlyAddedEmptyHint": "Add a music folder or sync a server to fill your library.",
+  "mixRecentlyPlayedTitle": "Recently played",
+  "mixRecentlyPlayedDescription": "Jump back in",
+  "mixRecentlyPlayedEmptyHint": "Play some music and it’ll show up here.",
+  "mixMostPlayedTitle": "Most played",
+  "mixMostPlayedDescription": "The songs you reach for",
+  "mixMostPlayedEmptyHint": "Your most-played tracks appear here as you listen.",
+  "mixFavoritesTitle": "Favorites",
+  "mixFavoritesEmptyHint": "Use the heart on a track to add it here.",
+  "mixDownloadedTitle": "Downloaded",
+  "mixDownloadedDescription": "Available offline",
+  "mixDownloadedEmptyHint": "Download tracks for offline and they’ll appear here.",
+  "mixRandomTitle": "Random mix",
+  "mixRandomDescription": "A fresh shuffle every time",
+  "mixRandomEmptyHint": "Add some music and Linthra will shuffle up a mix.",
+  "mixNeverPlayedTitle": "Never played",
+  "mixNeverPlayedDescription": "Hidden gems you haven’t heard yet",
+  "mixNeverPlayedEmptyHint": "Once you’ve heard everything, this mix will be empty.",
   "castForget": "Forget",
   "castForgetFailed": "Linthra couldn't forget {device}.",
   "@castForgetFailed": {
