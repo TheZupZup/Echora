@@ -5,6 +5,8 @@ import '../../app/dimens.dart';
 import '../../app/external_link_launcher_provider.dart';
 import '../../core/models/github_device_authorization.dart';
 import '../../core/models/github_sponsor_status.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/l10n_context.dart';
 import 'github_sponsor_controller.dart';
 import 'github_sponsor_unlock_dialog.dart';
 import 'support_action.dart';
@@ -26,7 +28,7 @@ class SupportScreen extends ConsumerWidget {
         ref.watch(supportDistributionProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Support Linthra')),
+      appBar: AppBar(title: Text(context.l10n.supportTitle)),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.md),
         children: <Widget>[
@@ -55,11 +57,12 @@ class SupportScreen extends ConsumerWidget {
     WidgetRef ref,
     SupportAction action,
   ) async {
+    final AppLocalizations l10n = context.l10n;
     final Uri? url = action.uri;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     if (!isLaunchableHttpUrl(url)) {
       messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't open the link.")),
+        SnackBar(content: Text(l10n.settingsLinkFailed)),
       );
       return;
     }
@@ -68,7 +71,7 @@ class SupportScreen extends ConsumerWidget {
         await ref.read(externalLinkLauncherProvider).open(url!);
     if (!launched) {
       messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't open the link.")),
+        SnackBar(content: Text(l10n.settingsLinkFailed)),
       );
     }
   }
@@ -97,7 +100,7 @@ class _IntroCard extends StatelessWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'Linthra is free and open source',
+                    context.l10n.supportFree,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -107,50 +110,44 @@ class _IntroCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'Supporting Linthra is completely optional and never required. '
-              'Every core music feature is free, with no ads and no tracking — '
-              'support simply helps the project keep going.',
+              context.l10n.supportOptional,
               style: theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'No ads. No tracking. No locked core features.',
+              context.l10n.supportNoAds,
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
-              'An active monthly GitHub sponsorship unlocks the custom color '
-              'palette. Classic, Neon, Gold, and Black & White icon themes stay '
-              'free, alongside playback, offline listening, server connections, '
-              'and Android Auto. Every music feature works without a GitHub '
-              'account.',
+              context.l10n.supportSponsorUnlocks,
               style: theme.textTheme.bodyMedium?.copyWith(color: muted),
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
-              'Where your support goes',
+              context.l10n.supportWhere,
               style: theme.textTheme.titleSmall?.copyWith(
                 fontWeight: FontWeight.w600,
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            const _SupportUse(
+            _SupportUse(
               icon: Icons.build_outlined,
-              text: 'Development and new features',
+              text: context.l10n.supportWhereDev,
             ),
-            const _SupportUse(
+            _SupportUse(
               icon: Icons.phone_android_outlined,
-              text: 'Testing devices',
+              text: context.l10n.supportWhereDevices,
             ),
-            const _SupportUse(
+            _SupportUse(
               icon: Icons.storefront_outlined,
-              text: 'App store and distribution costs',
+              text: context.l10n.supportWhereStores,
             ),
-            const _SupportUse(
+            _SupportUse(
               icon: Icons.update_outlined,
-              text: 'Long-term maintenance',
+              text: context.l10n.supportWhereMaintenance,
             ),
           ],
         ),
@@ -238,7 +235,7 @@ class _SupportActionRow extends StatelessWidget {
           title: Text(action.title),
           subtitle: Text(action.description),
           trailing: Text(
-            'Coming soon',
+            context.l10n.supportComingSoon,
             style: theme.textTheme.labelSmall?.copyWith(color: muted),
           ),
         );
@@ -261,9 +258,7 @@ class _CoreFeaturesNote extends StatelessWidget {
         const SizedBox(width: AppSpacing.sm),
         Expanded(
           child: Text(
-            'All core features and built-in icon themes stay free and unlocked. '
-            'GitHub sponsorship may unlock the custom palette — never change '
-            'how the app plays, syncs, caches, or connects to your music.',
+            context.l10n.supportAllFree,
             style: theme.textTheme.bodySmall?.copyWith(color: muted),
           ),
         ),
@@ -287,16 +282,15 @@ class _PlayGitHubAccountCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              'GitHub Sponsor account',
+              context.l10n.supportSponsorAccount,
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: AppSpacing.sm),
-            const Text(
-              'Already a GitHub Sponsor? Connect your account '
-              'to verify your sponsorship.',
+            Text(
+              context.l10n.supportSponsorConnectHint,
             ),
             if (status?.hasActiveMonthlySponsorship == true)
-              const Text('Monthly sponsorship verified.'),
+              Text(context.l10n.supportSponsorVerified),
             if (status?.message != null) ...<Widget>[
               const SizedBox(height: AppSpacing.sm),
               Text(
@@ -313,7 +307,7 @@ class _PlayGitHubAccountCard extends ConsumerWidget {
                     ? null
                     : () => _connectGitHub(context, ref),
                 icon: const Icon(Icons.login),
-                label: const Text('Connect GitHub'),
+                label: Text(context.l10n.supportConnectGitHub),
               )
             else
               Wrap(
@@ -328,7 +322,7 @@ class _PlayGitHubAccountCard extends ConsumerWidget {
                             .read(githubSponsorControllerProvider.notifier)
                             .refresh(),
                     icon: const Icon(Icons.refresh),
-                    label: const Text('Check again'),
+                    label: Text(context.l10n.settingsCheckAgain),
                   ),
                   TextButton.icon(
                     key: const Key('support-disconnect-github'),
@@ -339,7 +333,7 @@ class _PlayGitHubAccountCard extends ConsumerWidget {
                             .read(githubSponsorControllerProvider.notifier)
                             .disconnect(),
                     icon: const Icon(Icons.logout),
-                    label: const Text('Disconnect GitHub'),
+                    label: Text(context.l10n.supportDisconnectGitHub),
                   ),
                 ],
               ),
@@ -378,7 +372,7 @@ class _PlayGitHubAccountCard extends ConsumerWidget {
 
       final String message =
           ref.read(githubSponsorControllerProvider).valueOrNull?.message ??
-              'Could not start GitHub authorization.';
+              context.l10n.supportAuthStartFailed;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(message)),

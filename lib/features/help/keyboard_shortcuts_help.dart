@@ -8,6 +8,7 @@ import '../../app/shortcuts/keyboard_shortcuts_controller.dart';
 import '../../app/shortcuts/shortcut_action.dart';
 import '../../app/shortcuts/shortcut_binding.dart';
 import '../../data/repositories/host_platform_provider.dart';
+import '../../l10n/l10n_context.dart';
 import '../../shared/widgets/settings_section_header.dart';
 
 /// Shows the keyboard shortcuts help window and returns when it closes.
@@ -78,7 +79,7 @@ class KeyboardShortcutsHelpDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final double available = MediaQuery.sizeOf(context).width - _dialogChrome;
     return AlertDialog(
-      title: const Text('Keyboard shortcuts'),
+      title: Text(context.l10n.settingsKeyboardShortcuts),
       content: SizedBox(
         width: math.max(0, math.min(_preferredWidth, available)),
         child: const KeyboardShortcutsHelpList(),
@@ -86,7 +87,7 @@ class KeyboardShortcutsHelpDialog extends StatelessWidget {
       actions: <Widget>[
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Close'),
+          child: Text(context.l10n.settingsClose),
         ),
       ],
     );
@@ -162,10 +163,8 @@ class _KeyboardShortcutsHelpListState
               const SizedBox(height: AppSpacing.md),
               Text(
                 <String>[
-                  'Media keys are handled by your desktop, so they are not '
-                      'listed here.',
-                  if (canRemap)
-                    'Shortcuts can be changed in Settings → Music & playback.',
+                  context.l10n.settingsMediaKeysNote,
+                  if (canRemap) context.l10n.settingsShortcutsChangeNote,
                 ].join(' '),
                 style: theme.textTheme.bodySmall?.copyWith(color: muted),
               ),

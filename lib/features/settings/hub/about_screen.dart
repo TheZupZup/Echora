@@ -7,6 +7,8 @@ import '../../../app/external_link_launcher_provider.dart';
 import '../../../app/routes.dart';
 import '../../../core/app_info.dart';
 import '../../../data/repositories/share_service_provider.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../appearance/selected_logo_mark.dart';
 import '../about/support_section.dart';
 import '../about/whats_new_section.dart';
@@ -50,7 +52,7 @@ class AboutScreen extends ConsumerWidget {
     // can't run.
     final bool canShare = ref.watch(shareServiceProvider).isSupported;
     return SettingsDetailScaffold(
-      title: 'About',
+      title: context.l10n.settingsAboutTitle,
       children: <Widget>[
         const _BrandPanel(),
         const SizedBox(height: AppSpacing.md),
@@ -61,8 +63,8 @@ class AboutScreen extends ConsumerWidget {
         Card(
           child: ListTile(
             leading: const Icon(Icons.auto_awesome_outlined),
-            title: const Text('Welcome tour'),
-            subtitle: const Text('Replay the Linthra introduction'),
+            title: Text(context.l10n.settingsWelcomeTour),
+            subtitle: Text(context.l10n.settingsWelcomeTourHint),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(AppRoutes.onboardingReplay),
           ),
@@ -91,12 +93,13 @@ class AboutScreen extends ConsumerWidget {
   /// messenger is captured before the await so we don't touch [context] across
   /// an async gap.
   Future<void> _share(BuildContext context, WidgetRef ref) async {
+    final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final bool shared =
         await ref.read(shareServiceProvider).share(_shareMessage);
     if (!shared) {
       messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't open the share sheet.")),
+        SnackBar(content: Text(l10n.settingsShareFailed)),
       );
     }
   }
@@ -105,12 +108,13 @@ class AboutScreen extends ConsumerWidget {
   /// can't (the launcher never throws). The messenger is captured before the
   /// await so we don't touch [context] across an async gap.
   Future<void> _open(BuildContext context, WidgetRef ref, String url) async {
+    final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final bool launched =
         await ref.read(externalLinkLauncherProvider).open(Uri.parse(url));
     if (!launched) {
       messenger.showSnackBar(
-        const SnackBar(content: Text("Couldn't open the link.")),
+        SnackBar(content: Text(l10n.settingsLinkFailed)),
       );
     }
   }
@@ -171,7 +175,7 @@ class _BuildInfoCard extends StatelessWidget {
           // AppInfo.version is a runtime getter, so this row can't be const.
           _InfoRow(
             icon: Icons.info_outline,
-            label: 'Version',
+            label: context.l10n.settingsVersion,
             value: AppInfo.version,
           ),
           const Divider(height: 0),
@@ -180,7 +184,7 @@ class _BuildInfoCard extends StatelessWidget {
           // future pre-release reads its tier — never a stale "Alpha".
           _InfoRow(
             icon: Icons.flag_outlined,
-            label: 'Release channel',
+            label: context.l10n.settingsReleaseChannel,
             value: AppInfo.releaseChannel,
           ),
         ],
@@ -244,14 +248,14 @@ class _CommunityCard extends StatelessWidget {
         children: <Widget>[
           _LinkRow(
             icon: Icons.forum_outlined,
-            label: 'Join the community',
+            label: context.l10n.settingsJoinCommunity,
             onTap: onJoinCommunity,
           ),
           if (onShare != null) ...<Widget>[
             const Divider(height: 0),
             _LinkRow(
               icon: Icons.share_outlined,
-              label: 'Share Linthra',
+              label: context.l10n.settingsShareLinthra,
               trailingIcon: Icons.ios_share,
               onTap: onShare!,
             ),
@@ -259,13 +263,13 @@ class _CommunityCard extends StatelessWidget {
           const Divider(height: 0),
           _LinkRow(
             icon: Icons.code_outlined,
-            label: 'GitHub',
+            label: context.l10n.settingsGitHub,
             onTap: onOpenGitHub,
           ),
           const Divider(height: 0),
           _LinkRow(
             icon: Icons.new_releases_outlined,
-            label: 'Latest release',
+            label: context.l10n.settingsLatestRelease,
             onTap: onOpenLatestRelease,
           ),
         ],
@@ -293,19 +297,19 @@ class _LinksCard extends StatelessWidget {
         children: <Widget>[
           _LinkRow(
             icon: Icons.code_outlined,
-            label: 'Source code',
+            label: context.l10n.settingsSourceCode,
             onTap: onOpenRepo,
           ),
           const Divider(height: 0),
           _LinkRow(
             icon: Icons.new_releases_outlined,
-            label: 'Releases',
+            label: context.l10n.settingsReleases,
             onTap: onOpenReleases,
           ),
           const Divider(height: 0),
           _LinkRow(
             icon: Icons.gavel_outlined,
-            label: 'License (AGPL-3.0-or-later)',
+            label: context.l10n.settingsLicense,
             onTap: onOpenLicense,
           ),
         ],

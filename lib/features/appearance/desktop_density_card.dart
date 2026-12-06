@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/dimens.dart';
 import '../../core/models/desktop_density.dart';
 import '../../data/repositories/host_platform_provider.dart';
+import '../../l10n/l10n_context.dart';
 import 'desktop_density_controller.dart';
 
 /// The Compact / Comfortable picker, shown in Settings → Appearance on desktop.
@@ -37,7 +38,7 @@ class DesktopDensityCard extends ConsumerWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'Density',
+                    context.l10n.settingsDensity,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),

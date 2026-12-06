@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/services/local_network/local_network_access.dart';
 import '../../../core/services/local_network/local_network_permission.dart';
+import '../../../l10n/l10n_context.dart';
 import 'local_network_providers.dart';
 
 /// Offers Android 17's local network access on the Connections screen, but
@@ -85,7 +86,7 @@ class _LocalNetworkAccessCardState extends ConsumerState<LocalNetworkAccessCard>
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(
-                      'Local network access',
+                      context.l10n.settingsLocalNetwork,
                       style: theme.textTheme.titleMedium,
                     ),
                   ),
@@ -94,15 +95,8 @@ class _LocalNetworkAccessCardState extends ConsumerState<LocalNetworkAccessCard>
               const SizedBox(height: AppSpacing.sm),
               Text(
                 settingsOnly
-                    ? 'One of your servers is on your local network, and '
-                        'Android has local network access turned off for '
-                        'Linthra. Turn it on under Permissions > Nearby '
-                        'devices to reach that server again. Music on this '
-                        'device keeps playing either way.'
-                    : 'One of your servers is on your local network. Android '
-                        'needs your OK before Linthra can reach it. Linthra '
-                        'only uses this to talk to the servers you set up. '
-                        'Music on this device keeps playing either way.',
+                    ? context.l10n.settingsLocalNetworkOff
+                    : context.l10n.settingsLocalNetworkAsk,
                 style: theme.textTheme.bodyMedium,
               ),
               const SizedBox(height: AppSpacing.md),
@@ -110,7 +104,9 @@ class _LocalNetworkAccessCardState extends ConsumerState<LocalNetworkAccessCard>
                 alignment: Alignment.centerRight,
                 child: FilledButton(
                   onPressed: _busy ? null : () => _allow(status),
-                  child: Text(settingsOnly ? 'Open Android settings' : 'Allow'),
+                  child: Text(settingsOnly
+                      ? context.l10n.settingsOpenAndroidSettings
+                      : context.l10n.settingsAllow),
                 ),
               ),
             ],

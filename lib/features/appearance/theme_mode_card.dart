@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/dimens.dart';
 import '../../core/models/theme_mode_preference.dart';
+import '../../l10n/l10n_context.dart';
 import 'theme_mode_controller.dart';
 
 /// The System / Light / Dark picker, shown at the top of Settings → Appearance.
@@ -31,7 +32,7 @@ class ThemeModeCard extends ConsumerWidget {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    'Appearance',
+                    context.l10n.appearanceCardTitle,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w600,
                     ),
@@ -42,9 +43,9 @@ class ThemeModeCard extends ConsumerWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               selected == ThemeModePreference.system
-                  ? 'Linthra follows your device’s light/dark setting.'
-                  : 'Linthra always uses the ${selected.label.toLowerCase()} '
-                      'theme, whatever your device is set to.',
+                  ? context.l10n.appearanceFollowsSystem
+                  : context.l10n
+                      .appearanceAlwaysTheme(selected.label.toLowerCase()),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
