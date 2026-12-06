@@ -2315,6 +2315,264 @@ abstract class AppLocalizations {
   /// **'Pick a track to start a queue.'**
   String get queueEmptyMessage;
 
+  /// No description provided for @colorViolet.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get colorViolet;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Orange'**
+  String get colorOrange;
+
+  /// No description provided for @colorCyan.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyan'**
+  String get colorCyan;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get colorBlue;
+
+  /// No description provided for @colorTeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get colorTeal;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get colorGreen;
+
+  /// No description provided for @colorGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get colorGold;
+
+  /// No description provided for @colorPink.
+  ///
+  /// In en, this message translates to:
+  /// **'Pink'**
+  String get colorPink;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get colorRed;
+
+  /// No description provided for @colorWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get colorWhite;
+
+  /// No description provided for @themeModeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeModeSystem;
+
+  /// No description provided for @themeModeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeModeLight;
+
+  /// No description provided for @themeModeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeModeDark;
+
+  /// No description provided for @densityCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get densityCompact;
+
+  /// No description provided for @densityComfortable.
+  ///
+  /// In en, this message translates to:
+  /// **'Comfortable'**
+  String get densityComfortable;
+
+  /// No description provided for @densityCompactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tighter rows and grids, so more of your library fits on screen.'**
+  String get densityCompactHint;
+
+  /// No description provided for @densityComfortableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Roomier rows and grids, easier to read and to aim at.'**
+  String get densityComfortableHint;
+
+  /// No description provided for @iconClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get iconClassic;
+
+  /// No description provided for @iconClassicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra\'s signature violet-to-orange equalizer.'**
+  String get iconClassicHint;
+
+  /// No description provided for @iconNeon.
+  ///
+  /// In en, this message translates to:
+  /// **'Neon'**
+  String get iconNeon;
+
+  /// No description provided for @iconNeonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'High-energy violet into electric cyan.'**
+  String get iconNeonHint;
+
+  /// No description provided for @iconGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold'**
+  String get iconGold;
+
+  /// No description provided for @iconGoldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A black-and-gold treatment of the mark.'**
+  String get iconGoldHint;
+
+  /// No description provided for @iconBlackWhite.
+  ///
+  /// In en, this message translates to:
+  /// **'Black & White'**
+  String get iconBlackWhite;
+
+  /// No description provided for @iconBlackWhiteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Strictly black and white — pure, high-contrast, minimal.'**
+  String get iconBlackWhiteHint;
+
+  /// No description provided for @customThemeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose separate colors for Linthra’s identity and playback accent. This changes appearance only — never music features.'**
+  String get customThemeIntro;
+
+  /// No description provided for @customThemeUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Use custom palette'**
+  String get customThemeUse;
+
+  /// No description provided for @customThemeUseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Override the colors selected by the app icon theme.'**
+  String get customThemeUseHint;
+
+  /// No description provided for @customThemeIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity color'**
+  String get customThemeIdentity;
+
+  /// No description provided for @customThemeAccent.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback accent'**
+  String get customThemeAccent;
+
+  /// No description provided for @customThemeReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset colors'**
+  String get customThemeReset;
+
+  /// No description provided for @customThemeBadgeIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Included'**
+  String get customThemeBadgeIncluded;
+
+  /// No description provided for @customThemeBadgeSponsor.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Sponsor'**
+  String get customThemeBadgeSponsor;
+
+  /// No description provided for @customThemeBadgeMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly sponsor'**
+  String get customThemeBadgeMonthly;
+
+  /// No description provided for @customThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom color palette'**
+  String get customThemeTitle;
+
+  /// No description provided for @customThemeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom colors unlock for active monthly GitHub Sponsors. Every built-in icon theme and every core music feature remain free.'**
+  String get customThemeLocked;
+
+  /// No description provided for @customThemeSponsor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsor monthly on GitHub'**
+  String get customThemeSponsor;
+
+  /// No description provided for @customThemeChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking GitHub…'**
+  String get customThemeChecking;
+
+  /// No description provided for @customThemeUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Sponsor verified. Custom colors unlocked.'**
+  String get customThemeUnlocked;
+
+  /// No description provided for @customThemeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub Sponsor verified'**
+  String get customThemeVerified;
+
+  /// No description provided for @customThemeActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly sponsorship is active.'**
+  String get customThemeActive;
+
+  /// No description provided for @customThemeConnectedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected as @{login}.'**
+  String customThemeConnectedAs(String login);
+
+  /// No description provided for @customThemeDisconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get customThemeDisconnect;
+
   /// No description provided for @settingsSectionMusic.
   ///
   /// In en, this message translates to:

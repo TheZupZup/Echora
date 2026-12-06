@@ -1329,6 +1329,145 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez un titre pour lancer une file d’attente.';
 
   @override
+  String get colorViolet => 'Violet';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorCyan => 'Cyan';
+
+  @override
+  String get colorBlue => 'Bleu';
+
+  @override
+  String get colorTeal => 'Sarcelle';
+
+  @override
+  String get colorGreen => 'Vert';
+
+  @override
+  String get colorGold => 'Or';
+
+  @override
+  String get colorPink => 'Rose';
+
+  @override
+  String get colorRed => 'Rouge';
+
+  @override
+  String get colorWhite => 'Blanc';
+
+  @override
+  String get themeModeSystem => 'Système';
+
+  @override
+  String get themeModeLight => 'Clair';
+
+  @override
+  String get themeModeDark => 'Sombre';
+
+  @override
+  String get densityCompact => 'Compacte';
+
+  @override
+  String get densityComfortable => 'Confortable';
+
+  @override
+  String get densityCompactHint =>
+      'Lignes et grilles plus serrées, pour afficher plus de votre bibliothèque à l’écran.';
+
+  @override
+  String get densityComfortableHint =>
+      'Lignes et grilles plus aérées, plus faciles à lire et à viser.';
+
+  @override
+  String get iconClassic => 'Classique';
+
+  @override
+  String get iconClassicHint =>
+      'L’égaliseur signature de Linthra, du violet à l’orange.';
+
+  @override
+  String get iconNeon => 'Néon';
+
+  @override
+  String get iconNeonHint => 'Du violet plein d’énergie au cyan électrique.';
+
+  @override
+  String get iconGold => 'Or';
+
+  @override
+  String get iconGoldHint => 'Le logo en noir et or.';
+
+  @override
+  String get iconBlackWhite => 'Noir et blanc';
+
+  @override
+  String get iconBlackWhiteHint =>
+      'Strictement noir et blanc : pur, très contrasté, minimal.';
+
+  @override
+  String get customThemeIntro =>
+      'Choisissez des couleurs séparées pour l’identité de Linthra et l’accent de lecture. Cela ne change que l’apparence, jamais les fonctions musicales.';
+
+  @override
+  String get customThemeUse => 'Utiliser la palette personnalisée';
+
+  @override
+  String get customThemeUseHint =>
+      'Remplace les couleurs choisies par le thème d’icône de l’app.';
+
+  @override
+  String get customThemeIdentity => 'Couleur d’identité';
+
+  @override
+  String get customThemeAccent => 'Accent de lecture';
+
+  @override
+  String get customThemeReset => 'Réinitialiser les couleurs';
+
+  @override
+  String get customThemeBadgeIncluded => 'Inclus';
+
+  @override
+  String get customThemeBadgeSponsor => 'GitHub Sponsor';
+
+  @override
+  String get customThemeBadgeMonthly => 'Parrain mensuel';
+
+  @override
+  String get customThemeTitle => 'Palette de couleurs personnalisée';
+
+  @override
+  String get customThemeLocked =>
+      'Les couleurs personnalisées se débloquent pour les parrains GitHub mensuels actifs. Tous les thèmes d’icône intégrés et toutes les fonctions musicales de base restent gratuits.';
+
+  @override
+  String get customThemeSponsor => 'Parrainer chaque mois sur GitHub';
+
+  @override
+  String get customThemeChecking => 'Vérification de GitHub…';
+
+  @override
+  String get customThemeUnlocked =>
+      'Parrainage GitHub vérifié. Couleurs personnalisées débloquées.';
+
+  @override
+  String get customThemeVerified => 'Parrainage GitHub vérifié';
+
+  @override
+  String get customThemeActive => 'Le parrainage mensuel est actif.';
+
+  @override
+  String customThemeConnectedAs(String login) {
+    return 'Connecté en tant que @$login.';
+  }
+
+  @override
+  String get customThemeDisconnect => 'Déconnecter';
+
+  @override
   String get settingsSectionMusic => 'Musique';
 
   @override

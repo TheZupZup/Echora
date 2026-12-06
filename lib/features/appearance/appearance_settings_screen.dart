@@ -10,6 +10,7 @@ import '../settings/settings_panes.dart';
 import '../support/supporter_entitlement.dart';
 import 'app_icon_controller.dart';
 import 'app_icon_variant.dart';
+import 'appearance_labels.dart';
 import 'custom_theme_card.dart';
 import 'desktop_density_card.dart';
 import 'linthra_logo_mark.dart';
@@ -225,7 +226,7 @@ class _VariantTile extends StatelessWidget {
                 clipBehavior: Clip.none,
                 children: <Widget>[
                   Tooltip(
-                    message: variant.description,
+                    message: appIconHint(context.l10n, variant),
                     child: Container(
                       width: _iconBox,
                       height: _iconBox,
@@ -271,7 +272,7 @@ class _VariantTile extends StatelessWidget {
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(
-                variant.label,
+                appIconLabel(context.l10n, variant),
                 textAlign: TextAlign.center,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

@@ -1306,6 +1306,145 @@ class AppLocalizationsPt extends AppLocalizations {
   String get queueEmptyMessage => 'Pick a track to start a queue.';
 
   @override
+  String get colorViolet => 'Violet';
+
+  @override
+  String get colorOrange => 'Orange';
+
+  @override
+  String get colorCyan => 'Cyan';
+
+  @override
+  String get colorBlue => 'Blue';
+
+  @override
+  String get colorTeal => 'Teal';
+
+  @override
+  String get colorGreen => 'Green';
+
+  @override
+  String get colorGold => 'Gold';
+
+  @override
+  String get colorPink => 'Pink';
+
+  @override
+  String get colorRed => 'Red';
+
+  @override
+  String get colorWhite => 'White';
+
+  @override
+  String get themeModeSystem => 'System';
+
+  @override
+  String get themeModeLight => 'Light';
+
+  @override
+  String get themeModeDark => 'Dark';
+
+  @override
+  String get densityCompact => 'Compact';
+
+  @override
+  String get densityComfortable => 'Comfortable';
+
+  @override
+  String get densityCompactHint =>
+      'Tighter rows and grids, so more of your library fits on screen.';
+
+  @override
+  String get densityComfortableHint =>
+      'Roomier rows and grids, easier to read and to aim at.';
+
+  @override
+  String get iconClassic => 'Classic';
+
+  @override
+  String get iconClassicHint =>
+      'Linthra\'s signature violet-to-orange equalizer.';
+
+  @override
+  String get iconNeon => 'Neon';
+
+  @override
+  String get iconNeonHint => 'High-energy violet into electric cyan.';
+
+  @override
+  String get iconGold => 'Gold';
+
+  @override
+  String get iconGoldHint => 'A black-and-gold treatment of the mark.';
+
+  @override
+  String get iconBlackWhite => 'Black & White';
+
+  @override
+  String get iconBlackWhiteHint =>
+      'Strictly black and white — pure, high-contrast, minimal.';
+
+  @override
+  String get customThemeIntro =>
+      'Choose separate colors for Linthra’s identity and playback accent. This changes appearance only — never music features.';
+
+  @override
+  String get customThemeUse => 'Use custom palette';
+
+  @override
+  String get customThemeUseHint =>
+      'Override the colors selected by the app icon theme.';
+
+  @override
+  String get customThemeIdentity => 'Identity color';
+
+  @override
+  String get customThemeAccent => 'Playback accent';
+
+  @override
+  String get customThemeReset => 'Reset colors';
+
+  @override
+  String get customThemeBadgeIncluded => 'Included';
+
+  @override
+  String get customThemeBadgeSponsor => 'GitHub Sponsor';
+
+  @override
+  String get customThemeBadgeMonthly => 'Monthly sponsor';
+
+  @override
+  String get customThemeTitle => 'Custom color palette';
+
+  @override
+  String get customThemeLocked =>
+      'Custom colors unlock for active monthly GitHub Sponsors. Every built-in icon theme and every core music feature remain free.';
+
+  @override
+  String get customThemeSponsor => 'Sponsor monthly on GitHub';
+
+  @override
+  String get customThemeChecking => 'Checking GitHub…';
+
+  @override
+  String get customThemeUnlocked =>
+      'GitHub Sponsor verified. Custom colors unlocked.';
+
+  @override
+  String get customThemeVerified => 'GitHub Sponsor verified';
+
+  @override
+  String get customThemeActive => 'Monthly sponsorship is active.';
+
+  @override
+  String customThemeConnectedAs(String login) {
+    return 'Connected as @$login.';
+  }
+
+  @override
+  String get customThemeDisconnect => 'Disconnect';
+
+  @override
   String get settingsSectionMusic => 'Music';
 
   @override

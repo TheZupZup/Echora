@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/dimens.dart';
 import '../../core/models/theme_mode_preference.dart';
 import '../../l10n/l10n_context.dart';
+import 'appearance_labels.dart';
 import 'theme_mode_controller.dart';
 
 /// The System / Light / Dark picker, shown at the top of Settings → Appearance.
@@ -44,8 +45,8 @@ class ThemeModeCard extends ConsumerWidget {
             Text(
               selected == ThemeModePreference.system
                   ? context.l10n.appearanceFollowsSystem
-                  : context.l10n
-                      .appearanceAlwaysTheme(selected.label.toLowerCase()),
+                  : context.l10n.appearanceAlwaysTheme(
+                      themeModeLabel(context.l10n, selected).toLowerCase()),
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -61,9 +62,9 @@ class ThemeModeCard extends ConsumerWidget {
                       in ThemeModePreference.values)
                     ButtonSegment<ThemeModePreference>(
                       value: preference,
-                      label: Text(preference.label),
+                      label: Text(themeModeLabel(context.l10n, preference)),
                       icon: Icon(preference.icon),
-                      tooltip: preference.label,
+                      tooltip: themeModeLabel(context.l10n, preference),
                     ),
                 ],
                 selected: <ThemeModePreference>{selected},
