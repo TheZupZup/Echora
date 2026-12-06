@@ -1,7 +1,8 @@
 //! The remote stream cache's keys and saved index (`RemoteCacheKey`,
-//! `FileRemoteCacheStore`, lib/): which track uris may key the cache, and
-//! reading the saved index back (test/fixtures/remote_cache_key_cases.txt,
-//! remote_cache_manifest_cases.txt).
+//! `FileRemoteCacheStore`, `RemoteCacheIndex`, lib/): which track uris may
+//! key the cache, reading the saved index back, and which records a trim
+//! drops (test/fixtures/remote_cache_key_cases.txt,
+//! remote_cache_manifest_cases.txt, remote_cache_trim_cases.txt).
 //!
 //! A key is only ever a server's bare track uri: one that carries anything
 //! like a credential (a query, a token, a password, a salt) is refused, so
@@ -101,6 +102,23 @@ pub fn read_index(raw: &str) -> Vec<Record> {
     records
 }
 
+/// The records (`(recorded_ms, expires_ms)`, in index order) a trim drops
+/// at `now_ms`, in ascending order: every one that's expired (fresh only
+/// while `now_ms` is before its expiry), then, while more than `max_entries`
+/// are left, the oldest recorded. Records recorded at the same time go in
+/// index order, so the one recorded first goes first.
+pub fn trim_index(records: &[(i64, i64)], now_ms: i64, max_entries: i64) -> Vec<usize> {
+    let (mut kept, mut dropped): (Vec<usize>, Vec<usize>) =
+        (0..records.len()).partition(|&i| now_ms < records[i].1);
+    let max = usize::try_from(max_entries).unwrap_or(0);
+    if kept.len() > max {
+        kept.sort_by_key(|&i| records[i].0);
+        dropped.extend(kept.drain(..kept.len() - max));
+        dropped.sort_unstable();
+    }
+    dropped
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -138,5 +156,16 @@ mod tests {
                 expires_ms: 0
             }]
         );
+    }
+
+    #[test]
+    fn a_trim_drops_the_expired_then_the_oldest() {
+        let records = [(5, 10), (1, 50), (3, 50), (1, 50), (9, 9)];
+        assert_eq!(trim_index(&records, 9, 10), vec![4]);
+        assert_eq!(trim_index(&records, 10, 10), vec![0, 4]);
+        assert_eq!(trim_index(&records, 10, 2), vec![0, 1, 4]);
+        assert_eq!(trim_index(&records, 10, 1), vec![0, 1, 3, 4]);
+        assert_eq!(trim_index(&records, 10, -1), vec![0, 1, 2, 3, 4]);
+        assert_eq!(trim_index(&[], 10, 0), Vec::<usize>::new());
     }
 }

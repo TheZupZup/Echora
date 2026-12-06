@@ -157,22 +157,8 @@ void main() {
         <String, dynamic>{'key': 'jellyfin:abc'},
       );
       expect(record, isNotNull);
-      // No usable expiry -> epoch -> stale now, so the sweep drops it.
-      expect(record!.isFresh(now), isFalse);
-    });
-  });
-
-  group('RemoteCacheRecord freshness', () {
-    test('is fresh before expiry and stale after', () {
-      final RemoteCacheRecord record = RemoteCacheRecord.fromEntry(
-        _entry('jellyfin:abc', now: now),
-        recordedAt: now,
-        expiresAt: now.add(const Duration(days: 1)),
-      );
-      expect(record.isFresh(now), isTrue);
-      expect(record.isFresh(now.add(const Duration(hours: 23))), isTrue);
-      expect(record.isFresh(now.add(const Duration(days: 1))), isFalse);
-      expect(record.isFresh(now.add(const Duration(days: 2))), isFalse);
+      // No usable expiry -> epoch -> long expired, so the sweep drops it.
+      expect(record!.expiresAt.millisecondsSinceEpoch, 0);
     });
   });
 }

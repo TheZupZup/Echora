@@ -46,6 +46,16 @@ String? remoteCacheKeySource({required List<int> uri}) =>
 List<RemoteCacheIndexRecord> readRemoteCacheIndex({required String raw}) =>
     LinthraBridge.instance.api.crateApiCachesReadRemoteCacheIndex(raw: raw);
 
+/// The records (positions in `records`, ascending) a trim of the index
+/// drops at `now_ms` (see `remote_cache::trim_index`). A panic drops
+/// nothing: the index stays as it was.
+Uint32List trimRemoteCacheIndex(
+        {required List<RemoteCacheStamp> records,
+        required PlatformInt64 nowMs,
+        required PlatformInt64 maxEntries}) =>
+    LinthraBridge.instance.api.crateApiCachesTrimRemoteCacheIndex(
+        records: records, nowMs: nowMs, maxEntries: maxEntries);
+
 /// A cover on disk; `modified_micros` from the epoch.
 class ArtworkCover {
   final String name;
@@ -122,6 +132,29 @@ class RemoteCacheIndexRecord {
           runtimeType == other.runtimeType &&
           key == other.key &&
           source == other.source &&
+          recordedMs == other.recordedMs &&
+          expiresMs == other.expiresMs;
+}
+
+/// When a record of the remote cache's index was recorded and when it
+/// expires, in milliseconds.
+class RemoteCacheStamp {
+  final PlatformInt64 recordedMs;
+  final PlatformInt64 expiresMs;
+
+  const RemoteCacheStamp({
+    required this.recordedMs,
+    required this.expiresMs,
+  });
+
+  @override
+  int get hashCode => recordedMs.hashCode ^ expiresMs.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is RemoteCacheStamp &&
+          runtimeType == other.runtimeType &&
           recordedMs == other.recordedMs &&
           expiresMs == other.expiresMs;
 }

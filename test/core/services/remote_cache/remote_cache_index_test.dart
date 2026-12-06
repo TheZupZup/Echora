@@ -173,6 +173,43 @@ void main() {
       expect(store.saved, isEmpty);
     });
 
+    test('a record expires at its expiry, not a millisecond after', () async {
+      DateTime clock = now;
+      final RemoteCacheIndex index = RemoteCacheIndex(
+        store: FakeRemoteCacheStore(),
+        retention: const Duration(minutes: 2),
+        clock: () => clock,
+      );
+      await index.record(_entry('jellyfin:a', now: clock));
+
+      clock = now.add(const Duration(minutes: 2, milliseconds: -1));
+      await index.sweep();
+      expect(index.length, 1);
+
+      clock = now.add(const Duration(minutes: 2));
+      await index.sweep();
+      expect(index.length, 0);
+    });
+
+    test('recording drops what expired during a long session', () async {
+      DateTime clock = now;
+      final FakeRemoteCacheStore store = FakeRemoteCacheStore();
+      final RemoteCacheIndex index = RemoteCacheIndex(
+        store: store,
+        retention: const Duration(minutes: 2),
+        clock: () => clock,
+      );
+      await index.record(_entry('jellyfin:a', now: clock));
+
+      clock = now.add(const Duration(minutes: 3));
+      await index.record(_entry('plex:b', now: clock));
+
+      expect(index.records.map((RemoteCacheRecord r) => r.value),
+          <String>['plex:b']);
+      expect(store.saved.map((RemoteCacheRecord r) => r.value),
+          <String>['plex:b']);
+    });
+
     test('a sweep with nothing stale writes nothing', () async {
       final FakeRemoteCacheStore store = FakeRemoteCacheStore();
       final RemoteCacheIndex index = RemoteCacheIndex(
@@ -208,6 +245,27 @@ void main() {
           <String>{'jellyfin:b', 'jellyfin:c'});
       expect(store.saved.map((RemoteCacheRecord r) => r.value).toSet(),
           <String>{'jellyfin:b', 'jellyfin:c'});
+    });
+
+    test('of records recorded together, the first recorded goes first',
+        () async {
+      final RemoteCacheIndex index = RemoteCacheIndex(
+        store: FakeRemoteCacheStore(
+          seed: <RemoteCacheRecord>[
+            for (final String uri in <String>['plex:a', 'plex:b', 'plex:c'])
+              _record(uri,
+                  recordedAt: now,
+                  expiresAt: now.add(const Duration(days: 30))),
+          ],
+        ),
+        maxEntries: 2,
+        clock: () => now,
+      );
+
+      await index.load();
+
+      expect(index.records.map((RemoteCacheRecord r) => r.value),
+          <String>['plex:b', 'plex:c']);
     });
 
     test('trims an over-cap manifest on load', () async {

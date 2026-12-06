@@ -44,7 +44,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 492605082;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1644360311;
 
 // Section: executor
 
@@ -7011,6 +7011,43 @@ fn wire__crate__api__subsonic__subsonic_url_impl(
         },
     )
 }
+fn wire__crate__api__caches__trim_remote_cache_index_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "trim_remote_cache_index",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_records =
+                <Vec<crate::api::caches::RemoteCacheStamp>>::sse_decode(&mut deserializer);
+            let api_now_ms = <i64>::sse_decode(&mut deserializer);
+            let api_max_entries = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::caches::trim_remote_cache_index(
+                    api_records,
+                    api_now_ms,
+                    api_max_entries,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__scan__walk_folder_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -8777,6 +8814,20 @@ impl SseDecode for Vec<crate::api::caches::RemoteCacheIndexRecord> {
     }
 }
 
+impl SseDecode for Vec<crate::api::caches::RemoteCacheStamp> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = vec![];
+        for idx_ in 0..len_ {
+            ans_.push(<crate::api::caches::RemoteCacheStamp>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<crate::api::session::SessionOwner> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -10337,6 +10388,18 @@ impl SseDecode for crate::api::caches::RemoteCacheIndexRecord {
     }
 }
 
+impl SseDecode for crate::api::caches::RemoteCacheStamp {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_recordedMs = <i64>::sse_decode(deserializer);
+        let mut var_expiresMs = <i64>::sse_decode(deserializer);
+        return crate::api::caches::RemoteCacheStamp {
+            recorded_ms: var_recordedMs,
+            expires_ms: var_expiresMs,
+        };
+    }
+}
+
 impl SseDecode for crate::api::session::SessionCandidates {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -10909,8 +10972,8 @@ fn pde_ffi_dispatcher_primary_impl(
         ),
         166 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
         167 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
-        170 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
-        171 => {
+        171 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
+        172 => {
             wire__crate__api__caches__write_artwork_cover_impl(port, ptr, rust_vec_len, data_len)
         }
         _ => unreachable!(),
@@ -11211,6 +11274,7 @@ fn pde_ffi_dispatcher_sync_impl(
         165 => wire__crate__api__session__session_uri_is_logical_impl(ptr, rust_vec_len, data_len),
         168 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
         169 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
+        170 => wire__crate__api__caches__trim_remote_cache_index_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -13774,6 +13838,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::caches::RemoteCacheIndexRecor
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::caches::RemoteCacheStamp {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.recorded_ms.into_into_dart().into_dart(),
+            self.expires_ms.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::caches::RemoteCacheStamp
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::caches::RemoteCacheStamp>
+    for crate::api::caches::RemoteCacheStamp
+{
+    fn into_into_dart(self) -> crate::api::caches::RemoteCacheStamp {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::session::SessionCandidates {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -15616,6 +15701,16 @@ impl SseEncode for Vec<crate::api::caches::RemoteCacheIndexRecord> {
     }
 }
 
+impl SseEncode for Vec<crate::api::caches::RemoteCacheStamp> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <crate::api::caches::RemoteCacheStamp>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<crate::api::session::SessionOwner> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -16844,6 +16939,14 @@ impl SseEncode for crate::api::caches::RemoteCacheIndexRecord {
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <Vec<u16>>::sse_encode(self.key, serializer);
         <String>::sse_encode(self.source, serializer);
+        <i64>::sse_encode(self.recorded_ms, serializer);
+        <i64>::sse_encode(self.expires_ms, serializer);
+    }
+}
+
+impl SseEncode for crate::api::caches::RemoteCacheStamp {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i64>::sse_encode(self.recorded_ms, serializer);
         <i64>::sse_encode(self.expires_ms, serializer);
     }
