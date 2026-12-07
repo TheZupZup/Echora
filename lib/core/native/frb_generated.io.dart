@@ -24,6 +24,7 @@ import 'api/media.dart';
 import 'api/media_browser.dart';
 import 'api/mpris.dart';
 import 'api/offline_files.dart';
+import 'api/play_reports.dart';
 import 'api/playback_policy.dart';
 import 'api/playlists.dart';
 import 'api/plex.dart';
@@ -380,6 +381,12 @@ abstract class LinthraBridgeApiImplPlatform
   FileStamp dco_decode_box_autoadd_file_stamp(dynamic raw);
 
   @protected
+  HistoryMemory dco_decode_box_autoadd_history_memory(dynamic raw);
+
+  @protected
+  HistoryOutcome dco_decode_box_autoadd_history_outcome(dynamic raw);
+
+  @protected
   HttpFailure dco_decode_box_autoadd_http_failure(dynamic raw);
 
   @protected
@@ -439,7 +446,13 @@ abstract class LinthraBridgeApiImplPlatform
   ReplayGainValues dco_decode_box_autoadd_replay_gain_values(dynamic raw);
 
   @protected
+  ReportMemory dco_decode_box_autoadd_report_memory(dynamic raw);
+
+  @protected
   ResolutionErrorKind dco_decode_box_autoadd_resolution_error_kind(dynamic raw);
+
+  @protected
+  ScrobblePlay dco_decode_box_autoadd_scrobble_play(dynamic raw);
 
   @protected
   SessionCandidates dco_decode_box_autoadd_session_candidates(dynamic raw);
@@ -461,6 +474,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicWalkSummary dco_decode_box_autoadd_subsonic_walk_summary(dynamic raw);
+
+  @protected
+  TimelinePlay dco_decode_box_autoadd_timeline_play(dynamic raw);
 
   @protected
   int dco_decode_box_autoadd_u_16(dynamic raw);
@@ -524,6 +540,15 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   HistoryKeeps dco_decode_history_keeps(dynamic raw);
+
+  @protected
+  HistoryMemory dco_decode_history_memory(dynamic raw);
+
+  @protected
+  HistoryOutcome dco_decode_history_outcome(dynamic raw);
+
+  @protected
+  HistoryStep dco_decode_history_step(dynamic raw);
 
   @protected
   HostClass dco_decode_host_class(dynamic raw);
@@ -710,6 +735,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<PlRemote> dco_decode_list_pl_remote(dynamic raw);
+
+  @protected
+  List<PlayReport> dco_decode_list_play_report(dynamic raw);
 
   @protected
   List<PlexConnectionRead> dco_decode_list_plex_connection_read(dynamic raw);
@@ -933,6 +961,9 @@ abstract class LinthraBridgeApiImplPlatform
   FileStamp? dco_decode_opt_box_autoadd_file_stamp(dynamic raw);
 
   @protected
+  HistoryOutcome? dco_decode_opt_box_autoadd_history_outcome(dynamic raw);
+
+  @protected
   HttpFailure? dco_decode_opt_box_autoadd_http_failure(dynamic raw);
 
   @protected
@@ -1106,6 +1137,12 @@ abstract class LinthraBridgeApiImplPlatform
   PlSource dco_decode_pl_source(dynamic raw);
 
   @protected
+  PlayReport dco_decode_play_report(dynamic raw);
+
+  @protected
+  PlayStatus dco_decode_play_status(dynamic raw);
+
+  @protected
   PlexAddress dco_decode_plex_address(dynamic raw);
 
   @protected
@@ -1175,10 +1212,28 @@ abstract class LinthraBridgeApiImplPlatform
   ReplayGainValues dco_decode_replay_gain_values(dynamic raw);
 
   @protected
+  ReportKind dco_decode_report_kind(dynamic raw);
+
+  @protected
+  ReportMemory dco_decode_report_memory(dynamic raw);
+
+  @protected
+  ReportPhase dco_decode_report_phase(dynamic raw);
+
+  @protected
+  ReportStep dco_decode_report_step(dynamic raw);
+
+  @protected
   ResolutionErrorKind dco_decode_resolution_error_kind(dynamic raw);
 
   @protected
   ScannedRoot dco_decode_scanned_root(dynamic raw);
+
+  @protected
+  ScrobblePlay dco_decode_scrobble_play(dynamic raw);
+
+  @protected
+  ScrobbleSettle dco_decode_scrobble_settle(dynamic raw);
 
   @protected
   SessionCandidates dco_decode_session_candidates(dynamic raw);
@@ -1215,6 +1270,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SponsorVerifyReply dco_decode_sponsor_verify_reply(dynamic raw);
+
+  @protected
+  StopAt dco_decode_stop_at(dynamic raw);
 
   @protected
   StoredAddedAt dco_decode_stored_added_at(dynamic raw);
@@ -1281,6 +1339,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicWalkSummary dco_decode_subsonic_walk_summary(dynamic raw);
+
+  @protected
+  TimelinePlay dco_decode_timeline_play(dynamic raw);
+
+  @protected
+  TimelineStep dco_decode_timeline_step(dynamic raw);
 
   @protected
   int dco_decode_u_16(dynamic raw);
@@ -1592,6 +1656,14 @@ abstract class LinthraBridgeApiImplPlatform
   FileStamp sse_decode_box_autoadd_file_stamp(SseDeserializer deserializer);
 
   @protected
+  HistoryMemory sse_decode_box_autoadd_history_memory(
+      SseDeserializer deserializer);
+
+  @protected
+  HistoryOutcome sse_decode_box_autoadd_history_outcome(
+      SseDeserializer deserializer);
+
+  @protected
   HttpFailure sse_decode_box_autoadd_http_failure(SseDeserializer deserializer);
 
   @protected
@@ -1661,7 +1733,15 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  ReportMemory sse_decode_box_autoadd_report_memory(
+      SseDeserializer deserializer);
+
+  @protected
   ResolutionErrorKind sse_decode_box_autoadd_resolution_error_kind(
+      SseDeserializer deserializer);
+
+  @protected
+  ScrobblePlay sse_decode_box_autoadd_scrobble_play(
       SseDeserializer deserializer);
 
   @protected
@@ -1689,6 +1769,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SubsonicWalkSummary sse_decode_box_autoadd_subsonic_walk_summary(
+      SseDeserializer deserializer);
+
+  @protected
+  TimelinePlay sse_decode_box_autoadd_timeline_play(
       SseDeserializer deserializer);
 
   @protected
@@ -1753,6 +1837,15 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   HistoryKeeps sse_decode_history_keeps(SseDeserializer deserializer);
+
+  @protected
+  HistoryMemory sse_decode_history_memory(SseDeserializer deserializer);
+
+  @protected
+  HistoryOutcome sse_decode_history_outcome(SseDeserializer deserializer);
+
+  @protected
+  HistoryStep sse_decode_history_step(SseDeserializer deserializer);
 
   @protected
   HostClass sse_decode_host_class(SseDeserializer deserializer);
@@ -1959,6 +2052,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<PlRemote> sse_decode_list_pl_remote(SseDeserializer deserializer);
+
+  @protected
+  List<PlayReport> sse_decode_list_play_report(SseDeserializer deserializer);
 
   @protected
   List<PlexConnectionRead> sse_decode_list_plex_connection_read(
@@ -2217,6 +2313,10 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  HistoryOutcome? sse_decode_opt_box_autoadd_history_outcome(
+      SseDeserializer deserializer);
+
+  @protected
   HttpFailure? sse_decode_opt_box_autoadd_http_failure(
       SseDeserializer deserializer);
 
@@ -2416,6 +2516,12 @@ abstract class LinthraBridgeApiImplPlatform
   PlSource sse_decode_pl_source(SseDeserializer deserializer);
 
   @protected
+  PlayReport sse_decode_play_report(SseDeserializer deserializer);
+
+  @protected
+  PlayStatus sse_decode_play_status(SseDeserializer deserializer);
+
+  @protected
   PlexAddress sse_decode_plex_address(SseDeserializer deserializer);
 
   @protected
@@ -2491,11 +2597,29 @@ abstract class LinthraBridgeApiImplPlatform
   ReplayGainValues sse_decode_replay_gain_values(SseDeserializer deserializer);
 
   @protected
+  ReportKind sse_decode_report_kind(SseDeserializer deserializer);
+
+  @protected
+  ReportMemory sse_decode_report_memory(SseDeserializer deserializer);
+
+  @protected
+  ReportPhase sse_decode_report_phase(SseDeserializer deserializer);
+
+  @protected
+  ReportStep sse_decode_report_step(SseDeserializer deserializer);
+
+  @protected
   ResolutionErrorKind sse_decode_resolution_error_kind(
       SseDeserializer deserializer);
 
   @protected
   ScannedRoot sse_decode_scanned_root(SseDeserializer deserializer);
+
+  @protected
+  ScrobblePlay sse_decode_scrobble_play(SseDeserializer deserializer);
+
+  @protected
+  ScrobbleSettle sse_decode_scrobble_settle(SseDeserializer deserializer);
 
   @protected
   SessionCandidates sse_decode_session_candidates(SseDeserializer deserializer);
@@ -2535,6 +2659,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   SponsorVerifyReply sse_decode_sponsor_verify_reply(
       SseDeserializer deserializer);
+
+  @protected
+  StopAt sse_decode_stop_at(SseDeserializer deserializer);
 
   @protected
   StoredAddedAt sse_decode_stored_added_at(SseDeserializer deserializer);
@@ -2606,6 +2733,12 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   SubsonicWalkSummary sse_decode_subsonic_walk_summary(
       SseDeserializer deserializer);
+
+  @protected
+  TimelinePlay sse_decode_timeline_play(SseDeserializer deserializer);
+
+  @protected
+  TimelineStep sse_decode_timeline_step(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_16(SseDeserializer deserializer);
@@ -2925,6 +3058,14 @@ abstract class LinthraBridgeApiImplPlatform
       FileStamp self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_history_memory(
+      HistoryMemory self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_history_outcome(
+      HistoryOutcome self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_http_failure(
       HttpFailure self, SseSerializer serializer);
 
@@ -3000,8 +3141,16 @@ abstract class LinthraBridgeApiImplPlatform
       ReplayGainValues self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_report_memory(
+      ReportMemory self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_resolution_error_kind(
       ResolutionErrorKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_scrobble_play(
+      ScrobblePlay self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_session_candidates(
@@ -3030,6 +3179,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_subsonic_walk_summary(
       SubsonicWalkSummary self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_timeline_play(
+      TimelinePlay self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_u_16(int self, SseSerializer serializer);
@@ -3098,6 +3251,16 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_history_keeps(HistoryKeeps self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_history_memory(HistoryMemory self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_history_outcome(
+      HistoryOutcome self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_history_step(HistoryStep self, SseSerializer serializer);
 
   @protected
   void sse_encode_host_class(HostClass self, SseSerializer serializer);
@@ -3318,6 +3481,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_list_pl_remote(List<PlRemote> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_play_report(
+      List<PlayReport> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_plex_connection_read(
@@ -3596,6 +3763,10 @@ abstract class LinthraBridgeApiImplPlatform
       FileStamp? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_history_outcome(
+      HistoryOutcome? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_http_failure(
       HttpFailure? self, SseSerializer serializer);
 
@@ -3797,6 +3968,12 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_pl_source(PlSource self, SseSerializer serializer);
 
   @protected
+  void sse_encode_play_report(PlayReport self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_play_status(PlayStatus self, SseSerializer serializer);
+
+  @protected
   void sse_encode_plex_address(PlexAddress self, SseSerializer serializer);
 
   @protected
@@ -3878,11 +4055,30 @@ abstract class LinthraBridgeApiImplPlatform
       ReplayGainValues self, SseSerializer serializer);
 
   @protected
+  void sse_encode_report_kind(ReportKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_report_memory(ReportMemory self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_report_phase(ReportPhase self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_report_step(ReportStep self, SseSerializer serializer);
+
+  @protected
   void sse_encode_resolution_error_kind(
       ResolutionErrorKind self, SseSerializer serializer);
 
   @protected
   void sse_encode_scanned_root(ScannedRoot self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scrobble_play(ScrobblePlay self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scrobble_settle(
+      ScrobbleSettle self, SseSerializer serializer);
 
   @protected
   void sse_encode_session_candidates(
@@ -3928,6 +4124,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_sponsor_verify_reply(
       SponsorVerifyReply self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_stop_at(StopAt self, SseSerializer serializer);
 
   @protected
   void sse_encode_stored_added_at(StoredAddedAt self, SseSerializer serializer);
@@ -4007,6 +4206,12 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_subsonic_walk_summary(
       SubsonicWalkSummary self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_timeline_play(TimelinePlay self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_timeline_step(TimelineStep self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_16(int self, SseSerializer serializer);
