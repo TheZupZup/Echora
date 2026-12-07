@@ -7007,15 +7007,11 @@ fn wire__crate__api__sponsor__read_sponsor_verification_impl(
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_status = <i64>::sse_decode(&mut deserializer);
             let api_body = <Vec<u8>>::sse_decode(&mut deserializer);
-            let api_sponsorable_login = <String>::sse_decode(&mut deserializer);
             deserializer.end();
             transform_result_sse::<_, ()>((move || {
-                let output_ok =
-                    Result::<_, ()>::Ok(crate::api::sponsor::read_sponsor_verification(
-                        api_status,
-                        api_body,
-                        api_sponsorable_login,
-                    ))?;
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::sponsor::read_sponsor_verification(api_status, api_body),
+                )?;
                 Ok(output_ok)
             })())
         },
@@ -10340,6 +10336,19 @@ impl SseDecode for Option<crate::api::session::SessionTrackData> {
     }
 }
 
+impl SseDecode for Option<crate::api::sponsor::SponsorFailure> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::sponsor::SponsorFailure>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::subsonic::SubsonicProblem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -11258,19 +11267,58 @@ impl SseDecode for crate::api::scan::SheetCut {
 impl SseDecode for crate::api::sponsor::SponsorDeviceReply {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_error = <Option<String>>::sse_decode(deserializer);
+        let mut var_failure =
+            <Option<crate::api::sponsor::SponsorFailure>>::sse_decode(deserializer);
         let mut var_deviceCode = <String>::sse_decode(deserializer);
         let mut var_userCode = <String>::sse_decode(deserializer);
         let mut var_verificationUri = <String>::sse_decode(deserializer);
         let mut var_expiresIn = <i64>::sse_decode(deserializer);
         let mut var_interval = <i64>::sse_decode(deserializer);
         return crate::api::sponsor::SponsorDeviceReply {
-            error: var_error,
+            failure: var_failure,
             device_code: var_deviceCode,
             user_code: var_userCode,
             verification_uri: var_verificationUri,
             expires_in: var_expiresIn,
             interval: var_interval,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sponsor::SponsorFailure {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_kind = <crate::api::sponsor::SponsorFailureKind>::sse_decode(deserializer);
+        let mut var_status = <i64>::sse_decode(deserializer);
+        let mut var_field = <String>::sse_decode(deserializer);
+        let mut var_error = <String>::sse_decode(deserializer);
+        let mut var_description = <Option<String>>::sse_decode(deserializer);
+        return crate::api::sponsor::SponsorFailure {
+            kind: var_kind,
+            status: var_status,
+            field: var_field,
+            error: var_error,
+            description: var_description,
+        };
+    }
+}
+
+impl SseDecode for crate::api::sponsor::SponsorFailureKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::sponsor::SponsorFailureKind::HttpStatus,
+            1 => crate::api::sponsor::SponsorFailureKind::InvalidResponse,
+            2 => crate::api::sponsor::SponsorFailureKind::MissingField,
+            3 => crate::api::sponsor::SponsorFailureKind::AuthorizationFailed,
+            4 => crate::api::sponsor::SponsorFailureKind::CodeExpired,
+            5 => crate::api::sponsor::SponsorFailureKind::AccessDenied,
+            6 => crate::api::sponsor::SponsorFailureKind::NoToken,
+            7 => crate::api::sponsor::SponsorFailureKind::TokenRefused,
+            8 => crate::api::sponsor::SponsorFailureKind::NotVerified,
+            9 => crate::api::sponsor::SponsorFailureKind::SponsorAccountNotFound,
+            _ => unreachable!("Invalid variant for SponsorFailureKind: {}", inner),
         };
     }
 }
@@ -11293,10 +11341,13 @@ impl SseDecode for crate::api::sponsor::SponsorPollReply {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_kind = <crate::api::sponsor::SponsorPollKind>::sse_decode(deserializer);
-        let mut var_text = <String>::sse_decode(deserializer);
+        let mut var_token = <String>::sse_decode(deserializer);
+        let mut var_failure =
+            <Option<crate::api::sponsor::SponsorFailure>>::sse_decode(deserializer);
         return crate::api::sponsor::SponsorPollReply {
             kind: var_kind,
-            text: var_text,
+            token: var_token,
+            failure: var_failure,
         };
     }
 }
@@ -11310,7 +11361,6 @@ impl SseDecode for crate::api::sponsor::SponsorRequests {
         let mut var_scope = <String>::sse_decode(deserializer);
         let mut var_deviceGrant = <String>::sse_decode(deserializer);
         let mut var_verifyQuery = <String>::sse_decode(deserializer);
-        let mut var_notConfigured = <String>::sse_decode(deserializer);
         return crate::api::sponsor::SponsorRequests {
             device_code_url: var_deviceCodeUrl,
             access_token_url: var_accessTokenUrl,
@@ -11318,7 +11368,6 @@ impl SseDecode for crate::api::sponsor::SponsorRequests {
             scope: var_scope,
             device_grant: var_deviceGrant,
             verify_query: var_verifyQuery,
-            not_configured: var_notConfigured,
         };
     }
 }
@@ -11326,11 +11375,12 @@ impl SseDecode for crate::api::sponsor::SponsorRequests {
 impl SseDecode for crate::api::sponsor::SponsorVerifyReply {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_error = <Option<String>>::sse_decode(deserializer);
+        let mut var_failure =
+            <Option<crate::api::sponsor::SponsorFailure>>::sse_decode(deserializer);
         let mut var_login = <String>::sse_decode(deserializer);
         let mut var_hasActiveMonthlySponsorship = <bool>::sse_decode(deserializer);
         return crate::api::sponsor::SponsorVerifyReply {
-            error: var_error,
+            failure: var_failure,
             login: var_login,
             has_active_monthly_sponsorship: var_hasActiveMonthlySponsorship,
         };
@@ -15108,7 +15158,7 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::scan::SheetCut> for crate::ap
 impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorDeviceReply {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
-            self.error.into_into_dart().into_dart(),
+            self.failure.into_into_dart().into_dart(),
             self.device_code.into_into_dart().into_dart(),
             self.user_code.into_into_dart().into_dart(),
             self.verification_uri.into_into_dart().into_dart(),
@@ -15126,6 +15176,59 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::sponsor::SponsorDeviceReply>
     for crate::api::sponsor::SponsorDeviceReply
 {
     fn into_into_dart(self) -> crate::api::sponsor::SponsorDeviceReply {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorFailure {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.kind.into_into_dart().into_dart(),
+            self.status.into_into_dart().into_dart(),
+            self.field.into_into_dart().into_dart(),
+            self.error.into_into_dart().into_dart(),
+            self.description.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::sponsor::SponsorFailure
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sponsor::SponsorFailure>
+    for crate::api::sponsor::SponsorFailure
+{
+    fn into_into_dart(self) -> crate::api::sponsor::SponsorFailure {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorFailureKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::HttpStatus => 0.into_dart(),
+            Self::InvalidResponse => 1.into_dart(),
+            Self::MissingField => 2.into_dart(),
+            Self::AuthorizationFailed => 3.into_dart(),
+            Self::CodeExpired => 4.into_dart(),
+            Self::AccessDenied => 5.into_dart(),
+            Self::NoToken => 6.into_dart(),
+            Self::TokenRefused => 7.into_dart(),
+            Self::NotVerified => 8.into_dart(),
+            Self::SponsorAccountNotFound => 9.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::sponsor::SponsorFailureKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::sponsor::SponsorFailureKind>
+    for crate::api::sponsor::SponsorFailureKind
+{
+    fn into_into_dart(self) -> crate::api::sponsor::SponsorFailureKind {
         self
     }
 }
@@ -15157,7 +15260,8 @@ impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorPollReply {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.kind.into_into_dart().into_dart(),
-            self.text.into_into_dart().into_dart(),
+            self.token.into_into_dart().into_dart(),
+            self.failure.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -15183,7 +15287,6 @@ impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorRequests {
             self.scope.into_into_dart().into_dart(),
             self.device_grant.into_into_dart().into_dart(),
             self.verify_query.into_into_dart().into_dart(),
-            self.not_configured.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -15203,7 +15306,7 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::sponsor::SponsorRequests>
 impl flutter_rust_bridge::IntoDart for crate::api::sponsor::SponsorVerifyReply {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
-            self.error.into_into_dart().into_dart(),
+            self.failure.into_into_dart().into_dart(),
             self.login.into_into_dart().into_dart(),
             self.has_active_monthly_sponsorship
                 .into_into_dart()
@@ -17885,6 +17988,16 @@ impl SseEncode for Option<crate::api::session::SessionTrackData> {
     }
 }
 
+impl SseEncode for Option<crate::api::sponsor::SponsorFailure> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::sponsor::SponsorFailure>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::subsonic::SubsonicProblem> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -18570,12 +18683,47 @@ impl SseEncode for crate::api::scan::SheetCut {
 impl SseEncode for crate::api::sponsor::SponsorDeviceReply {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Option<String>>::sse_encode(self.error, serializer);
+        <Option<crate::api::sponsor::SponsorFailure>>::sse_encode(self.failure, serializer);
         <String>::sse_encode(self.device_code, serializer);
         <String>::sse_encode(self.user_code, serializer);
         <String>::sse_encode(self.verification_uri, serializer);
         <i64>::sse_encode(self.expires_in, serializer);
         <i64>::sse_encode(self.interval, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sponsor::SponsorFailure {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <crate::api::sponsor::SponsorFailureKind>::sse_encode(self.kind, serializer);
+        <i64>::sse_encode(self.status, serializer);
+        <String>::sse_encode(self.field, serializer);
+        <String>::sse_encode(self.error, serializer);
+        <Option<String>>::sse_encode(self.description, serializer);
+    }
+}
+
+impl SseEncode for crate::api::sponsor::SponsorFailureKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::sponsor::SponsorFailureKind::HttpStatus => 0,
+                crate::api::sponsor::SponsorFailureKind::InvalidResponse => 1,
+                crate::api::sponsor::SponsorFailureKind::MissingField => 2,
+                crate::api::sponsor::SponsorFailureKind::AuthorizationFailed => 3,
+                crate::api::sponsor::SponsorFailureKind::CodeExpired => 4,
+                crate::api::sponsor::SponsorFailureKind::AccessDenied => 5,
+                crate::api::sponsor::SponsorFailureKind::NoToken => 6,
+                crate::api::sponsor::SponsorFailureKind::TokenRefused => 7,
+                crate::api::sponsor::SponsorFailureKind::NotVerified => 8,
+                crate::api::sponsor::SponsorFailureKind::SponsorAccountNotFound => 9,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 
@@ -18601,7 +18749,8 @@ impl SseEncode for crate::api::sponsor::SponsorPollReply {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <crate::api::sponsor::SponsorPollKind>::sse_encode(self.kind, serializer);
-        <String>::sse_encode(self.text, serializer);
+        <String>::sse_encode(self.token, serializer);
+        <Option<crate::api::sponsor::SponsorFailure>>::sse_encode(self.failure, serializer);
     }
 }
 
@@ -18614,14 +18763,13 @@ impl SseEncode for crate::api::sponsor::SponsorRequests {
         <String>::sse_encode(self.scope, serializer);
         <String>::sse_encode(self.device_grant, serializer);
         <String>::sse_encode(self.verify_query, serializer);
-        <String>::sse_encode(self.not_configured, serializer);
     }
 }
 
 impl SseEncode for crate::api::sponsor::SponsorVerifyReply {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <Option<String>>::sse_encode(self.error, serializer);
+        <Option<crate::api::sponsor::SponsorFailure>>::sse_encode(self.failure, serializer);
         <String>::sse_encode(self.login, serializer);
         <bool>::sse_encode(self.has_active_monthly_sponsorship, serializer);
     }

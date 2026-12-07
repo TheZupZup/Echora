@@ -1,10 +1,13 @@
 //! GitHub sponsor verification for Dart: `HttpGitHubSponsorClient`
 //! (lib/data/services/) sends the requests written here (see
 //! `sponsor`) and hands each answer here to read.
+//!
+//! A failure crosses as a [SponsorFailure]: its kind and facts, never a
+//! sentence. The app words it in the user's language.
 
 use flutter_rust_bridge::frb;
 
-use crate::sponsor;
+use crate::sponsor::{self, Failure};
 
 /// Where the sponsor requests go and what they carry.
 pub struct SponsorRequests {
@@ -14,7 +17,6 @@ pub struct SponsorRequests {
     pub scope: String,
     pub device_grant: String,
     pub verify_query: String,
-    pub not_configured: String,
 }
 
 #[frb(sync)]
@@ -26,13 +28,83 @@ pub fn sponsor_requests() -> SponsorRequests {
         scope: sponsor::SCOPE.to_string(),
         device_grant: sponsor::DEVICE_GRANT.to_string(),
         verify_query: sponsor::VERIFY_QUERY.to_string(),
-        not_configured: sponsor::NOT_CONFIGURED.to_string(),
     }
 }
 
-/// A device-code answer: the grant, or the message to show.
+/// Why a sponsor request came to nothing (`sponsor::Failure`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SponsorFailureKind {
+    /// A status outside 2xx, in [SponsorFailure::status].
+    HttpStatus,
+    InvalidResponse,
+    /// A field absent or of the wrong type, named in [SponsorFailure::field].
+    MissingField,
+    /// GitHub's OAuth `error` in [SponsorFailure::error], its description in
+    /// [SponsorFailure::description] when it gave one that says something.
+    AuthorizationFailed,
+    CodeExpired,
+    /// The user declined on GitHub.
+    AccessDenied,
+    NoToken,
+    /// The stored token was turned down.
+    TokenRefused,
+    NotVerified,
+    SponsorAccountNotFound,
+}
+
+/// A failure's kind and the facts that go with it; a fact that doesn't apply
+/// to the kind is 0 or empty.
+pub struct SponsorFailure {
+    pub kind: SponsorFailureKind,
+    pub status: i64,
+    pub field: String,
+    pub error: String,
+    pub description: Option<String>,
+}
+
+impl SponsorFailure {
+    fn of(kind: SponsorFailureKind) -> Self {
+        SponsorFailure {
+            kind,
+            status: 0,
+            field: String::new(),
+            error: String::new(),
+            description: None,
+        }
+    }
+}
+
+impl From<Failure> for SponsorFailure {
+    fn from(failure: Failure) -> Self {
+        use SponsorFailureKind as K;
+        match failure {
+            Failure::Http(status) => SponsorFailure {
+                status,
+                ..SponsorFailure::of(K::HttpStatus)
+            },
+            Failure::InvalidResponse => SponsorFailure::of(K::InvalidResponse),
+            Failure::MissingField(field) => SponsorFailure {
+                field: field.to_string(),
+                ..SponsorFailure::of(K::MissingField)
+            },
+            Failure::Authorization { error, description } => SponsorFailure {
+                error,
+                description,
+                ..SponsorFailure::of(K::AuthorizationFailed)
+            },
+            Failure::CodeExpired => SponsorFailure::of(K::CodeExpired),
+            Failure::AccessDenied => SponsorFailure::of(K::AccessDenied),
+            Failure::NoToken => SponsorFailure::of(K::NoToken),
+            Failure::TokenRefused => SponsorFailure::of(K::TokenRefused),
+            Failure::NotVerified => SponsorFailure::of(K::NotVerified),
+            Failure::SponsorAccountNotFound => SponsorFailure::of(K::SponsorAccountNotFound),
+        }
+    }
+}
+
+/// A device-code answer: the grant, or why there is none.
 pub struct SponsorDeviceReply {
-    pub error: Option<String>,
+    pub failure: Option<SponsorFailure>,
     pub device_code: String,
     pub user_code: String,
     pub verification_uri: String,
@@ -40,9 +112,9 @@ pub struct SponsorDeviceReply {
     pub interval: i64,
 }
 
-fn device_failure(message: String) -> SponsorDeviceReply {
+fn device_failure(failure: SponsorFailure) -> SponsorDeviceReply {
     SponsorDeviceReply {
-        error: Some(message),
+        failure: Some(failure),
         device_code: String::new(),
         user_code: String::new(),
         verification_uri: String::new(),
@@ -57,16 +129,16 @@ pub fn read_sponsor_device_code(status: i64, body: Vec<u8>) -> SponsorDeviceRepl
     crate::ffi::fail_safe(
         || match sponsor::device_code(status, &body) {
             Ok(c) => SponsorDeviceReply {
-                error: None,
+                failure: None,
                 device_code: c.device_code,
                 user_code: c.user_code,
                 verification_uri: c.verification_uri,
                 expires_in: c.expires_in,
                 interval: c.interval,
             },
-            Err(message) => device_failure(message),
+            Err(failure) => device_failure(failure.into()),
         },
-        || device_failure("GitHub returned an invalid response.".to_string()),
+        || device_failure(SponsorFailure::of(SponsorFailureKind::InvalidResponse)),
     )
 }
 
@@ -77,53 +149,55 @@ pub enum SponsorPollKind {
     Failed,
 }
 
-/// One poll's outcome. `text` is the token for `Token`, the message to show
-/// for `Failed`, empty otherwise.
+/// One poll's outcome: the token for `Token`, the reason for `Failed`.
 pub struct SponsorPollReply {
     pub kind: SponsorPollKind,
-    pub text: String,
+    pub token: String,
+    pub failure: Option<SponsorFailure>,
 }
 
-/// A panic stops the sign-in with a message rather than polling on.
+fn poll_reply(kind: SponsorPollKind) -> SponsorPollReply {
+    SponsorPollReply {
+        kind,
+        token: String::new(),
+        failure: None,
+    }
+}
+
+/// A panic stops the sign-in rather than polling on.
 #[frb(sync)]
 pub fn read_sponsor_poll(status: i64, body: Vec<u8>) -> SponsorPollReply {
     crate::ffi::fail_safe(
         || match sponsor::poll(status, &body) {
-            sponsor::Poll::Token(text) => SponsorPollReply {
-                kind: SponsorPollKind::Token,
-                text,
+            sponsor::Poll::Token(token) => SponsorPollReply {
+                token,
+                ..poll_reply(SponsorPollKind::Token)
             },
-            sponsor::Poll::Pending => SponsorPollReply {
-                kind: SponsorPollKind::Pending,
-                text: String::new(),
-            },
-            sponsor::Poll::SlowDown => SponsorPollReply {
-                kind: SponsorPollKind::SlowDown,
-                text: String::new(),
-            },
-            sponsor::Poll::Failed(text) => SponsorPollReply {
-                kind: SponsorPollKind::Failed,
-                text,
+            sponsor::Poll::Pending => poll_reply(SponsorPollKind::Pending),
+            sponsor::Poll::SlowDown => poll_reply(SponsorPollKind::SlowDown),
+            sponsor::Poll::Failed(failure) => SponsorPollReply {
+                failure: Some(failure.into()),
+                ..poll_reply(SponsorPollKind::Failed)
             },
         },
         || SponsorPollReply {
-            kind: SponsorPollKind::Failed,
-            text: "GitHub returned an invalid response.".to_string(),
+            failure: Some(SponsorFailure::of(SponsorFailureKind::InvalidResponse)),
+            ..poll_reply(SponsorPollKind::Failed)
         },
     )
 }
 
 /// A sponsorship check's answer: who is signed in and whether they sponsor,
-/// or the message to show.
+/// or why that isn't known.
 pub struct SponsorVerifyReply {
-    pub error: Option<String>,
+    pub failure: Option<SponsorFailure>,
     pub login: String,
     pub has_active_monthly_sponsorship: bool,
 }
 
-fn verify_failure(message: String) -> SponsorVerifyReply {
+fn verify_failure(failure: SponsorFailure) -> SponsorVerifyReply {
     SponsorVerifyReply {
-        error: Some(message),
+        failure: Some(failure),
         login: String::new(),
         has_active_monthly_sponsorship: false,
     }
@@ -132,20 +206,63 @@ fn verify_failure(message: String) -> SponsorVerifyReply {
 /// A panic reads as an answer that couldn't be verified, never as a
 /// sponsorship.
 #[frb(sync)]
-pub fn read_sponsor_verification(
-    status: i64,
-    body: Vec<u8>,
-    sponsorable_login: String,
-) -> SponsorVerifyReply {
+pub fn read_sponsor_verification(status: i64, body: Vec<u8>) -> SponsorVerifyReply {
     crate::ffi::fail_safe(
-        || match sponsor::verification(status, &body, &sponsorable_login) {
+        || match sponsor::verification(status, &body) {
             Ok(v) => SponsorVerifyReply {
-                error: None,
+                failure: None,
                 login: v.login,
                 has_active_monthly_sponsorship: v.has_active_monthly_sponsorship,
             },
-            Err(message) => verify_failure(message),
+            Err(failure) => verify_failure(failure.into()),
         },
-        || verify_failure("GitHub could not verify the sponsorship.".to_string()),
+        || verify_failure(SponsorFailure::of(SponsorFailureKind::NotVerified)),
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_failure_crosses_as_its_kind_and_facts() {
+        let reply = read_sponsor_device_code(502, b"{}".to_vec());
+        let failure = reply.failure.unwrap();
+        assert_eq!(failure.kind, SponsorFailureKind::HttpStatus);
+        assert_eq!(failure.status, 502);
+
+        let reply = read_sponsor_device_code(200, br#"{"device_code":"d"}"#.to_vec());
+        let failure = reply.failure.unwrap();
+        assert_eq!(failure.kind, SponsorFailureKind::MissingField);
+        assert_eq!(failure.field, "user_code");
+
+        let reply = read_sponsor_poll(200, br#"{"error":"bad","error_description":"  "}"#.to_vec());
+        let failure = reply.failure.unwrap();
+        assert_eq!(failure.kind, SponsorFailureKind::AuthorizationFailed);
+        assert_eq!(failure.error, "bad");
+        assert_eq!(failure.description, None);
+
+        let reply = read_sponsor_poll(200, br#"{"error":"access_denied"}"#.to_vec());
+        assert_eq!(
+            reply.failure.unwrap().kind,
+            SponsorFailureKind::AccessDenied
+        );
+
+        let reply = read_sponsor_poll(200, br#"{"access_token":"t"}"#.to_vec());
+        assert!(matches!(reply.kind, SponsorPollKind::Token));
+        assert_eq!(reply.token, "t");
+        assert!(reply.failure.is_none());
+
+        let reply = read_sponsor_verification(401, Vec::new());
+        assert_eq!(
+            reply.failure.unwrap().kind,
+            SponsorFailureKind::TokenRefused
+        );
+        let reply =
+            read_sponsor_verification(200, br#"{"data":{"viewer":{"login":"me"}}}"#.to_vec());
+        assert_eq!(
+            reply.failure.unwrap().kind,
+            SponsorFailureKind::SponsorAccountNotFound
+        );
+    }
 }

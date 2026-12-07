@@ -419,11 +419,25 @@ class GitHubSponsorController extends AsyncNotifier<GitHubSponsorStatus> {
     final AppLocalizations l10n = ref.read(appStringsProvider);
     if (error is GitHubSponsorAuthenticationException) {
       return switch (error.fault) {
-        GitHubSponsorFault.signInCancelled => l10n.sponsorSignInCancelled,
+        GitHubSponsorFault.signInCancelled ||
+        GitHubSponsorFault.accessDenied =>
+          l10n.sponsorSignInCancelled,
         GitHubSponsorFault.authorizationCancelled =>
           l10n.sponsorAuthorizationCancelled,
         GitHubSponsorFault.codeExpired => l10n.sponsorCodeExpired,
-        null => error.message,
+        GitHubSponsorFault.notConfigured => l10n.sponsorNotConfigured,
+        // GitHub's own trouble, a stale token or an answer that doesn't hold
+        // together: all a listener can do is try again.
+        GitHubSponsorFault.httpStatus ||
+        GitHubSponsorFault.invalidResponse ||
+        GitHubSponsorFault.missingField ||
+        GitHubSponsorFault.authorizationFailed ||
+        GitHubSponsorFault.noToken ||
+        GitHubSponsorFault.tokenRefused ||
+        GitHubSponsorFault.notVerified ||
+        GitHubSponsorFault.sponsorAccountNotFound ||
+        null =>
+          l10n.sponsorVerifyFailed,
       };
     }
     return l10n.sponsorVerifyFailed;
