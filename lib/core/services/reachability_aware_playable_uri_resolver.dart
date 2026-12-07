@@ -6,6 +6,7 @@ import 'local_network/local_network_permission.dart';
 import 'playable_uri_resolver.dart';
 import 'provider_reachability.dart';
 import 'reachability.dart';
+import 'reachability_rules.dart';
 
 /// A [PlayableUriResolver] decorator that remembers, briefly, when a provider is
 /// unreachable — so a server that's offline doesn't stall every track behind its
@@ -73,7 +74,7 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
   /// A failure that came back faster than this was a connection refused, cut
   /// or reset (a request lost to a brief drop, a Wi-Fi/LTE handover, a server
   /// restarting), not a request that ran into its timeout.
-  static const Duration quickFailure = Duration(seconds: 5);
+  static const Duration quickFailure = reachabilityQuickFailure;
 
   final PlayableUriResolver _inner;
 
@@ -128,17 +129,15 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
 
   final DateTime Function() _now;
 
-  /// Numbers each attempt as it starts.
-  int _attempts = 0;
-
-  /// For each key, the latest-started attempt whose outcome was taken in.
+  /// Numbers each attempt as it starts and keeps, per key, the latest-started
+  /// attempt whose outcome was taken in (in the Rust core).
   ///
   /// Attempts can finish out of order. A request stuck on a network that has
   /// since gone (Wi-Fi left behind for mobile data) times out long after a
   /// newer one reached the server, and its "unreachable" is older news than
   /// that answer. Kept, it would fast-fail every track for the memory's
   /// lifetime and hide the library while the server is answering.
-  final Map<String, int> _newestSettled = <String, int>{};
+  final ReachabilityAttempts _attempts = ReachabilityAttempts();
 
   void _observe(ReachabilityStatus status) {
     final void Function(ReachabilityStatus)? observer = _onReachabilityObserved;
@@ -160,7 +159,7 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
     // No connected session for this provider: let the inner resolver give its
     // own precise answer ("sign in first"); reachability doesn't apply.
     if (key == null) return _inner.resolve(track);
-    final int attempt = ++_attempts;
+    final int attempt = _attempts.start();
 
     // 1. The whole device is offline — no server is reachable, so don't attempt
     //    a connection that can only time out. The offline-first resolver above
@@ -170,9 +169,7 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
     //    returns this is false again, so a reconnect is never blocked by a stale
     //    "offline" the way a cached value would be.
     if (await _isOffline()) {
-      if (_isNewest(key, attempt)) {
-        _observeFor(key, ReachabilityStatus.networkUnavailable);
-      }
+      _settle(key, attempt, ReachabilityOutcome.offline);
       throw _failFast(ReachabilityStatus.networkUnavailable);
     }
 
@@ -199,8 +196,8 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
     //    step 1, which is already judged fresh), so a reconnected device probes
     //    a recovered server straight away.
     final ReachabilityStatus? remembered = _reachability.statusOf(key);
-    if (remembered != null && remembered.isServerOutage) {
-      throw _failFast(remembered);
+    if (reachabilityFailsFast(remembered)) {
+      throw _failFast(remembered!);
     }
 
     // 3. Resolve for real, recording what we learn so the memory stays current.
@@ -227,38 +224,51 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
     final Object? session = _session?.call();
     try {
       final ResolvedPlayable resolved = await _inner.resolve(track);
-      if (_isNewest(key, attempt)) {
-        _reachability.record(key, ReachabilityStatus.reachable);
-        _observeFor(key, ReachabilityStatus.reachable);
-      }
+      _settle(key, attempt, ReachabilityOutcome.resolved);
       return resolved;
     } on PlaybackResolutionException catch (error) {
       final Duration? pause = _quickFailureRetryDelay;
-      if (mayRetry &&
-          pause != null &&
-          error.kind == PlaybackResolutionErrorKind.serverUnreachable &&
-          _now().difference(started) < quickFailure) {
-        await Future<void>.delayed(pause);
+      if (reachabilityRetriesQuickly(
+        error.kind,
+        _now().difference(started),
+        mayRetry: mayRetry,
+        hasPause: pause != null,
+      )) {
+        await Future<void>.delayed(pause!);
         if (_providerKey() == key && identical(_session?.call(), session)) {
-          return _resolveLive(track, key, ++_attempts, mayRetry: false);
+          return _resolveLive(track, key, _attempts.start(), mayRetry: false);
         }
       }
-      final ReachabilityStatus? status =
-          reachabilityFromPlaybackError(error.kind);
-      if (status != null && _isNewest(key, attempt)) {
-        // An outage already remembered keeps the moment it was first seen:
-        // step 2 lets no new attempt through while it is, so this one was
-        // already on its way (a background warm, typically). The player's
-        // automatic retry waits exactly the memory's length from the failure
-        // it saw; pushed further back, the retry would be answered from
-        // memory instead of reaching the server.
-        if (!status.isServerOutage || !_remembersOutage(key)) {
-          _reachability.record(key, status);
-        }
-        _observeFor(key, status);
-      }
+      // An outage already remembered keeps the moment it was first seen:
+      // step 2 lets no new attempt through while it is, so this one was
+      // already on its way (a background warm, typically). The player's
+      // automatic retry waits exactly the memory's length from the failure
+      // it saw; pushed further back, the retry would be answered from memory
+      // instead of reaching the server. The core decides that.
+      _settle(key, attempt, ReachabilityOutcome.failed, error: error.kind);
       rethrow;
     }
+  }
+
+  /// Takes in what [attempt] learned about [key]'s server, if it is news:
+  /// remembers it and tells the observer, as the core decides.
+  void _settle(
+    String key,
+    int attempt,
+    ReachabilityOutcome outcome, {
+    PlaybackResolutionErrorKind? error,
+  }) {
+    final ReachabilityVerdict verdict = _attempts.settle(
+      key,
+      attempt,
+      outcome,
+      error: error,
+      remembersOutage: _remembersOutage(key),
+    );
+    final ReachabilityStatus? record = verdict.record;
+    if (record != null) _reachability.record(key, record);
+    final ReachabilityStatus? observe = verdict.observe;
+    if (observe != null) _observeFor(key, observe);
   }
 
   bool _remembersOutage(String key) =>
@@ -273,16 +283,6 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
   void _observeFor(String key, ReachabilityStatus status) {
     if (_providerKey() != key) return;
     _observe(status);
-  }
-
-  /// Whether what [attempt] learned is news for [key], that is, no attempt
-  /// that started after it has been taken in yet. Marks it as the newest when
-  /// it is.
-  bool _isNewest(String key, int attempt) {
-    final int? newest = _newestSettled[key];
-    if (newest != null && newest > attempt) return false;
-    _newestSettled[key] = attempt;
-    return true;
   }
 
   /// What keeps this provider's server off the local network, if anything.

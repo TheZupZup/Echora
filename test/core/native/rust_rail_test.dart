@@ -74,6 +74,31 @@ void main() {
       expect(rail.switched, isFalse);
     });
 
+    test('runSync switches on a fault and answers that same call', () {
+      final RustRail rail = RustRail('test');
+      int rustCalls = 0;
+      String rustPath() {
+        rustCalls++;
+        throw PanicException('injected');
+      }
+
+      expect(rail.runSync(() => 'rust', () => 'second'), 'rust');
+      for (int i = 0; i < 3; i++) {
+        expect(rail.runSync(rustPath, () => 'second'), 'second');
+      }
+      expect(rustCalls, 1);
+      expect(rail.switched, isTrue);
+    });
+
+    test('runSync rethrows an answer without switching', () {
+      final RustRail rail = RustRail('test');
+      expect(
+        () => rail.runSync<String>(() => throw StateError('no'), () => ''),
+        throwsStateError,
+      );
+      expect(rail.switched, isFalse);
+    });
+
     test('the switch is logged once, without the fault text', () async {
       final RustRail rail = RustRail('test');
       for (int i = 0; i < 3; i++) {

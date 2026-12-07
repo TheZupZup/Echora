@@ -27,6 +27,7 @@ import 'api/offline_files.dart';
 import 'api/playback_policy.dart';
 import 'api/playlists.dart';
 import 'api/plex.dart';
+import 'api/reachability.dart';
 import 'api/scan.dart';
 import 'api/session.dart';
 import 'api/sponsor.dart';
@@ -80,6 +81,14 @@ abstract class LinthraBridgeApiImplPlatform
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPollPtr;
 
   CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_ReachabilityLedgerPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedgerPtr;
+
+  CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_ReachabilityMemoryPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemoryPtr;
+
+  CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_SubsonicWalkPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalkPtr;
 
@@ -129,6 +138,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   PlexPinPoll
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          dynamic raw);
+
+  @protected
+  ReachabilityLedger
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+          dynamic raw);
+
+  @protected
+  ReachabilityMemory
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
           dynamic raw);
 
   @protected
@@ -207,6 +226,16 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
+  ReachabilityLedger
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+          dynamic raw);
+
+  @protected
+  ReachabilityMemory
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+          dynamic raw);
+
+  @protected
   CatalogStore
       dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
           dynamic raw);
@@ -249,6 +278,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   PlexPinPoll
       dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          dynamic raw);
+
+  @protected
+  ReachabilityLedger
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+          dynamic raw);
+
+  @protected
+  ReachabilityMemory
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
           dynamic raw);
 
   @protected
@@ -297,6 +336,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   ArtworkTrim dco_decode_artwork_trim(dynamic raw);
+
+  @protected
+  AttemptOutcome dco_decode_attempt_outcome(dynamic raw);
+
+  @protected
+  AttemptVerdict dco_decode_attempt_verdict(dynamic raw);
 
   @protected
   bool dco_decode_bool(dynamic raw);
@@ -381,7 +426,13 @@ abstract class LinthraBridgeApiImplPlatform
   PlexContainerRead dco_decode_box_autoadd_plex_container_read(dynamic raw);
 
   @protected
+  ReachabilityStatus dco_decode_box_autoadd_reachability_status(dynamic raw);
+
+  @protected
   ReplayGainValues dco_decode_box_autoadd_replay_gain_values(dynamic raw);
+
+  @protected
+  ResolutionErrorKind dco_decode_box_autoadd_resolution_error_kind(dynamic raw);
 
   @protected
   SessionCandidates dco_decode_box_autoadd_session_candidates(dynamic raw);
@@ -907,6 +958,14 @@ abstract class LinthraBridgeApiImplPlatform
       dynamic raw);
 
   @protected
+  ReachabilityStatus? dco_decode_opt_box_autoadd_reachability_status(
+      dynamic raw);
+
+  @protected
+  ResolutionErrorKind? dco_decode_opt_box_autoadd_resolution_error_kind(
+      dynamic raw);
+
+  @protected
   SessionCandidates? dco_decode_opt_box_autoadd_session_candidates(dynamic raw);
 
   @protected
@@ -1076,6 +1135,9 @@ abstract class LinthraBridgeApiImplPlatform
   PortalTakes dco_decode_portal_takes(dynamic raw);
 
   @protected
+  ReachabilityStatus dco_decode_reachability_status(dynamic raw);
+
+  @protected
   RemoteCacheIndexRecord dco_decode_remote_cache_index_record(dynamic raw);
 
   @protected
@@ -1083,6 +1145,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   ReplayGainValues dco_decode_replay_gain_values(dynamic raw);
+
+  @protected
+  ResolutionErrorKind dco_decode_resolution_error_kind(dynamic raw);
 
   @protected
   ScannedRoot dco_decode_scanned_root(dynamic raw);
@@ -1256,6 +1321,16 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  ReachabilityLedger
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+          SseDeserializer deserializer);
+
+  @protected
+  ReachabilityMemory
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+          SseDeserializer deserializer);
+
+  @protected
   SubsonicWalk
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SseDeserializer deserializer);
@@ -1331,6 +1406,16 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  ReachabilityLedger
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+          SseDeserializer deserializer);
+
+  @protected
+  ReachabilityMemory
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+          SseDeserializer deserializer);
+
+  @protected
   CatalogStore
       sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
           SseDeserializer deserializer);
@@ -1373,6 +1458,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   PlexPinPoll
       sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          SseDeserializer deserializer);
+
+  @protected
+  ReachabilityLedger
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+          SseDeserializer deserializer);
+
+  @protected
+  ReachabilityMemory
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
           SseDeserializer deserializer);
 
   @protected
@@ -1423,6 +1518,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   ArtworkTrim sse_decode_artwork_trim(SseDeserializer deserializer);
+
+  @protected
+  AttemptOutcome sse_decode_attempt_outcome(SseDeserializer deserializer);
+
+  @protected
+  AttemptVerdict sse_decode_attempt_verdict(SseDeserializer deserializer);
 
   @protected
   bool sse_decode_bool(SseDeserializer deserializer);
@@ -1516,7 +1617,15 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  ReachabilityStatus sse_decode_box_autoadd_reachability_status(
+      SseDeserializer deserializer);
+
+  @protected
   ReplayGainValues sse_decode_box_autoadd_replay_gain_values(
+      SseDeserializer deserializer);
+
+  @protected
+  ResolutionErrorKind sse_decode_box_autoadd_resolution_error_kind(
       SseDeserializer deserializer);
 
   @protected
@@ -2109,6 +2218,14 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  ReachabilityStatus? sse_decode_opt_box_autoadd_reachability_status(
+      SseDeserializer deserializer);
+
+  @protected
+  ResolutionErrorKind? sse_decode_opt_box_autoadd_resolution_error_kind(
+      SseDeserializer deserializer);
+
+  @protected
   SessionCandidates? sse_decode_opt_box_autoadd_session_candidates(
       SseDeserializer deserializer);
 
@@ -2299,6 +2416,10 @@ abstract class LinthraBridgeApiImplPlatform
   PortalTakes sse_decode_portal_takes(SseDeserializer deserializer);
 
   @protected
+  ReachabilityStatus sse_decode_reachability_status(
+      SseDeserializer deserializer);
+
+  @protected
   RemoteCacheIndexRecord sse_decode_remote_cache_index_record(
       SseDeserializer deserializer);
 
@@ -2307,6 +2428,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   ReplayGainValues sse_decode_replay_gain_values(SseDeserializer deserializer);
+
+  @protected
+  ResolutionErrorKind sse_decode_resolution_error_kind(
+      SseDeserializer deserializer);
 
   @protected
   ScannedRoot sse_decode_scanned_root(SseDeserializer deserializer);
@@ -2490,6 +2615,16 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+          ReachabilityLedger self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+          ReachabilityMemory self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerSubsonicWalk(
           SubsonicWalk self, SseSerializer serializer);
 
@@ -2565,6 +2700,16 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+          ReachabilityLedger self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+          ReachabilityMemory self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerCatalogStore(
           CatalogStore self, SseSerializer serializer);
 
@@ -2607,6 +2752,16 @@ abstract class LinthraBridgeApiImplPlatform
   void
       sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
           PlexPinPoll self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+          ReachabilityLedger self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+          ReachabilityMemory self, SseSerializer serializer);
 
   @protected
   void
@@ -2656,6 +2811,14 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_artwork_trim(ArtworkTrim self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_attempt_outcome(
+      AttemptOutcome self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_attempt_verdict(
+      AttemptVerdict self, SseSerializer serializer);
 
   @protected
   void sse_encode_bool(bool self, SseSerializer serializer);
@@ -2760,8 +2923,16 @@ abstract class LinthraBridgeApiImplPlatform
       PlexContainerRead self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_reachability_status(
+      ReachabilityStatus self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_replay_gain_values(
       ReplayGainValues self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_resolution_error_kind(
+      ResolutionErrorKind self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_session_candidates(
@@ -3395,6 +3566,14 @@ abstract class LinthraBridgeApiImplPlatform
       PlexContainerRead? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_reachability_status(
+      ReachabilityStatus? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_resolution_error_kind(
+      ResolutionErrorKind? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_session_candidates(
       SessionCandidates? self, SseSerializer serializer);
 
@@ -3590,6 +3769,10 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_portal_takes(PortalTakes self, SseSerializer serializer);
 
   @protected
+  void sse_encode_reachability_status(
+      ReachabilityStatus self, SseSerializer serializer);
+
+  @protected
   void sse_encode_remote_cache_index_record(
       RemoteCacheIndexRecord self, SseSerializer serializer);
 
@@ -3600,6 +3783,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_replay_gain_values(
       ReplayGainValues self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_resolution_error_kind(
+      ResolutionErrorKind self, SseSerializer serializer);
 
   @protected
   void sse_encode_scanned_root(ScannedRoot self, SseSerializer serializer);
@@ -4047,6 +4234,70 @@ class LinthraBridgeWire implements BaseWire {
           'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll');
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPollPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedgerPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedgerPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedgerPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedgerPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemoryPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemoryPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemoryPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemoryPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void

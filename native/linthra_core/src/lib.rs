@@ -73,6 +73,7 @@ mod queue_edits_cases_test;
 pub mod queue_moves;
 #[cfg(test)]
 mod queue_moves_cases_test;
+pub mod reachability;
 pub mod recent_history;
 pub mod remote_cache;
 #[cfg(test)]
