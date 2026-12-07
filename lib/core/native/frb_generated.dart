@@ -700,9 +700,7 @@ abstract class LinthraBridgeApi extends BaseApi {
       {required PlatformInt64 status, required List<int> body});
 
   SponsorVerifyReply crateApiSponsorReadSponsorVerification(
-      {required PlatformInt64 status,
-      required List<int> body,
-      required String sponsorableLogin});
+      {required PlatformInt64 status, required List<int> body});
 
   SubsonicReply crateApiSubsonicReadSubsonic(
       {required int status,
@@ -5500,15 +5498,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
 
   @override
   SponsorVerifyReply crateApiSponsorReadSponsorVerification(
-      {required PlatformInt64 status,
-      required List<int> body,
-      required String sponsorableLogin}) {
+      {required PlatformInt64 status, required List<int> body}) {
     return handler.executeSync(SyncTask(
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_i_64(status, serializer);
         sse_encode_list_prim_u_8_loose(body, serializer);
-        sse_encode_String(sponsorableLogin, serializer);
         return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 170)!;
       },
       codec: SseCodec(
@@ -5516,7 +5511,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
         decodeErrorData: null,
       ),
       constMeta: kCrateApiSponsorReadSponsorVerificationConstMeta,
-      argValues: [status, body, sponsorableLogin],
+      argValues: [status, body],
       apiImpl: this,
     ));
   }
@@ -5524,7 +5519,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   TaskConstMeta get kCrateApiSponsorReadSponsorVerificationConstMeta =>
       const TaskConstMeta(
         debugName: "read_sponsor_verification",
-        argNames: ["status", "body", "sponsorableLogin"],
+        argNames: ["status", "body"],
       );
 
   @override
@@ -6685,6 +6680,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   SessionTrackData dco_decode_box_autoadd_session_track_data(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_session_track_data(raw);
+  }
+
+  @protected
+  SponsorFailure dco_decode_box_autoadd_sponsor_failure(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_sponsor_failure(raw);
   }
 
   @protected
@@ -8106,6 +8107,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SponsorFailure? dco_decode_opt_box_autoadd_sponsor_failure(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_sponsor_failure(raw);
+  }
+
+  @protected
   SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_subsonic_problem(raw);
@@ -8764,13 +8771,34 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     if (arr.length != 6)
       throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return SponsorDeviceReply(
-      error: dco_decode_opt_String(arr[0]),
+      failure: dco_decode_opt_box_autoadd_sponsor_failure(arr[0]),
       deviceCode: dco_decode_String(arr[1]),
       userCode: dco_decode_String(arr[2]),
       verificationUri: dco_decode_String(arr[3]),
       expiresIn: dco_decode_i_64(arr[4]),
       interval: dco_decode_i_64(arr[5]),
     );
+  }
+
+  @protected
+  SponsorFailure dco_decode_sponsor_failure(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return SponsorFailure(
+      kind: dco_decode_sponsor_failure_kind(arr[0]),
+      status: dco_decode_i_64(arr[1]),
+      field: dco_decode_String(arr[2]),
+      error: dco_decode_String(arr[3]),
+      description: dco_decode_opt_String(arr[4]),
+    );
+  }
+
+  @protected
+  SponsorFailureKind dco_decode_sponsor_failure_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return SponsorFailureKind.values[raw as int];
   }
 
   @protected
@@ -8783,11 +8811,12 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   SponsorPollReply dco_decode_sponsor_poll_reply(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 2)
-      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return SponsorPollReply(
       kind: dco_decode_sponsor_poll_kind(arr[0]),
-      text: dco_decode_String(arr[1]),
+      token: dco_decode_String(arr[1]),
+      failure: dco_decode_opt_box_autoadd_sponsor_failure(arr[2]),
     );
   }
 
@@ -8795,8 +8824,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   SponsorRequests dco_decode_sponsor_requests(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
     return SponsorRequests(
       deviceCodeUrl: dco_decode_String(arr[0]),
       accessTokenUrl: dco_decode_String(arr[1]),
@@ -8804,7 +8833,6 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       scope: dco_decode_String(arr[3]),
       deviceGrant: dco_decode_String(arr[4]),
       verifyQuery: dco_decode_String(arr[5]),
-      notConfigured: dco_decode_String(arr[6]),
     );
   }
 
@@ -8815,7 +8843,7 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     if (arr.length != 3)
       throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
     return SponsorVerifyReply(
-      error: dco_decode_opt_String(arr[0]),
+      failure: dco_decode_opt_box_autoadd_sponsor_failure(arr[0]),
       login: dco_decode_String(arr[1]),
       hasActiveMonthlySponsorship: dco_decode_bool(arr[2]),
     );
@@ -9821,6 +9849,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_session_track_data(deserializer));
+  }
+
+  @protected
+  SponsorFailure sse_decode_box_autoadd_sponsor_failure(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_sponsor_failure(deserializer));
   }
 
   @protected
@@ -11828,6 +11863,18 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  SponsorFailure? sse_decode_opt_box_autoadd_sponsor_failure(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_sponsor_failure(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   SubsonicProblem? sse_decode_opt_box_autoadd_subsonic_problem(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -12578,19 +12625,44 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   SponsorDeviceReply sse_decode_sponsor_device_reply(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_error = sse_decode_opt_String(deserializer);
+    final var_failure =
+        sse_decode_opt_box_autoadd_sponsor_failure(deserializer);
     final var_deviceCode = sse_decode_String(deserializer);
     final var_userCode = sse_decode_String(deserializer);
     final var_verificationUri = sse_decode_String(deserializer);
     final var_expiresIn = sse_decode_i_64(deserializer);
     final var_interval = sse_decode_i_64(deserializer);
     return SponsorDeviceReply(
-        error: var_error,
+        failure: var_failure,
         deviceCode: var_deviceCode,
         userCode: var_userCode,
         verificationUri: var_verificationUri,
         expiresIn: var_expiresIn,
         interval: var_interval);
+  }
+
+  @protected
+  SponsorFailure sse_decode_sponsor_failure(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final var_kind = sse_decode_sponsor_failure_kind(deserializer);
+    final var_status = sse_decode_i_64(deserializer);
+    final var_field = sse_decode_String(deserializer);
+    final var_error = sse_decode_String(deserializer);
+    final var_description = sse_decode_opt_String(deserializer);
+    return SponsorFailure(
+        kind: var_kind,
+        status: var_status,
+        field: var_field,
+        error: var_error,
+        description: var_description);
+  }
+
+  @protected
+  SponsorFailureKind sse_decode_sponsor_failure_kind(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    final inner = sse_decode_i_32(deserializer);
+    return SponsorFailureKind.values[inner];
   }
 
   @protected
@@ -12604,8 +12676,11 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   SponsorPollReply sse_decode_sponsor_poll_reply(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     final var_kind = sse_decode_sponsor_poll_kind(deserializer);
-    final var_text = sse_decode_String(deserializer);
-    return SponsorPollReply(kind: var_kind, text: var_text);
+    final var_token = sse_decode_String(deserializer);
+    final var_failure =
+        sse_decode_opt_box_autoadd_sponsor_failure(deserializer);
+    return SponsorPollReply(
+        kind: var_kind, token: var_token, failure: var_failure);
   }
 
   @protected
@@ -12617,26 +12692,25 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     final var_scope = sse_decode_String(deserializer);
     final var_deviceGrant = sse_decode_String(deserializer);
     final var_verifyQuery = sse_decode_String(deserializer);
-    final var_notConfigured = sse_decode_String(deserializer);
     return SponsorRequests(
         deviceCodeUrl: var_deviceCodeUrl,
         accessTokenUrl: var_accessTokenUrl,
         graphqlUrl: var_graphqlUrl,
         scope: var_scope,
         deviceGrant: var_deviceGrant,
-        verifyQuery: var_verifyQuery,
-        notConfigured: var_notConfigured);
+        verifyQuery: var_verifyQuery);
   }
 
   @protected
   SponsorVerifyReply sse_decode_sponsor_verify_reply(
       SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    final var_error = sse_decode_opt_String(deserializer);
+    final var_failure =
+        sse_decode_opt_box_autoadd_sponsor_failure(deserializer);
     final var_login = sse_decode_String(deserializer);
     final var_hasActiveMonthlySponsorship = sse_decode_bool(deserializer);
     return SponsorVerifyReply(
-        error: var_error,
+        failure: var_failure,
         login: var_login,
         hasActiveMonthlySponsorship: var_hasActiveMonthlySponsorship);
   }
@@ -13673,6 +13747,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       SessionTrackData self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_session_track_data(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_sponsor_failure(
+      SponsorFailure self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_sponsor_failure(self, serializer);
   }
 
   @protected
@@ -15249,6 +15330,17 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_sponsor_failure(
+      SponsorFailure? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_sponsor_failure(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_subsonic_problem(
       SubsonicProblem? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -15837,12 +15929,30 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
   void sse_encode_sponsor_device_reply(
       SponsorDeviceReply self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_opt_String(self.error, serializer);
+    sse_encode_opt_box_autoadd_sponsor_failure(self.failure, serializer);
     sse_encode_String(self.deviceCode, serializer);
     sse_encode_String(self.userCode, serializer);
     sse_encode_String(self.verificationUri, serializer);
     sse_encode_i_64(self.expiresIn, serializer);
     sse_encode_i_64(self.interval, serializer);
+  }
+
+  @protected
+  void sse_encode_sponsor_failure(
+      SponsorFailure self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_sponsor_failure_kind(self.kind, serializer);
+    sse_encode_i_64(self.status, serializer);
+    sse_encode_String(self.field, serializer);
+    sse_encode_String(self.error, serializer);
+    sse_encode_opt_String(self.description, serializer);
+  }
+
+  @protected
+  void sse_encode_sponsor_failure_kind(
+      SponsorFailureKind self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
   }
 
   @protected
@@ -15857,7 +15967,8 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
       SponsorPollReply self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_sponsor_poll_kind(self.kind, serializer);
-    sse_encode_String(self.text, serializer);
+    sse_encode_String(self.token, serializer);
+    sse_encode_opt_box_autoadd_sponsor_failure(self.failure, serializer);
   }
 
   @protected
@@ -15870,14 +15981,13 @@ class LinthraBridgeApiImpl extends LinthraBridgeApiImplPlatform
     sse_encode_String(self.scope, serializer);
     sse_encode_String(self.deviceGrant, serializer);
     sse_encode_String(self.verifyQuery, serializer);
-    sse_encode_String(self.notConfigured, serializer);
   }
 
   @protected
   void sse_encode_sponsor_verify_reply(
       SponsorVerifyReply self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_opt_String(self.error, serializer);
+    sse_encode_opt_box_autoadd_sponsor_failure(self.failure, serializer);
     sse_encode_String(self.login, serializer);
     sse_encode_bool(self.hasActiveMonthlySponsorship, serializer);
   }

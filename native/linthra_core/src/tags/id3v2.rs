@@ -19,6 +19,7 @@ pub struct Id3v2 {
     pub album_artist: Option<Vec<String>>,
     pub album: Option<Vec<String>>,
     pub track: Option<Vec<String>>,
+    pub disc: Option<Vec<String>>,
     pub length_ms: Option<Vec<String>>,
     pub pictures: Vec<Picture>,
 }
@@ -124,6 +125,14 @@ fn frame_payload(major: u8, tag_flags: u8, format: u8, raw: &[u8]) -> Option<Vec
 }
 
 impl Id3v2 {
+    /// The disc TPOS gives (`1` or `1/2`).
+    pub fn disc_number(&self) -> Option<i64> {
+        self.disc
+            .as_ref()
+            .and_then(|values| values.first())
+            .and_then(|value| super::disc_number(value))
+    }
+
     /// Keeps a frame Linthra uses. The first of each kind wins: a tag holds
     /// one of each, and a second is a tagger's leftover.
     fn take(&mut self, major: u8, id: &[u8], payload: &[u8], with_cover: bool) {
@@ -133,6 +142,7 @@ impl Id3v2 {
             b"TPE2" | b"TP2" => &mut self.album_artist,
             b"TALB" | b"TAL" => &mut self.album,
             b"TRCK" | b"TRK" => &mut self.track,
+            b"TPOS" | b"TPA" => &mut self.disc,
             b"TLEN" | b"TLE" => &mut self.length_ms,
             b"APIC" | b"PIC" => {
                 if with_cover {

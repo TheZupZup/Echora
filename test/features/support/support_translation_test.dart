@@ -105,6 +105,34 @@ void main() {
     });
   });
 
+  test('a failure read by the core is worded by the app, never quoted',
+      () async {
+    final Map<GitHubSponsorFault, String> wording =
+        <GitHubSponsorFault, String>{
+      GitHubSponsorFault.accessDenied: fr.sponsorSignInCancelled,
+      GitHubSponsorFault.notConfigured: fr.sponsorNotConfigured,
+      GitHubSponsorFault.httpStatus: fr.sponsorVerifyFailed,
+      GitHubSponsorFault.authorizationFailed: fr.sponsorVerifyFailed,
+      GitHubSponsorFault.sponsorAccountNotFound: fr.sponsorVerifyFailed,
+    };
+    for (final MapEntry<GitHubSponsorFault, String> entry in wording.entries) {
+      final ProviderContainer container =
+          _french(_Client(cancelWith: entry.key));
+      await container.read(githubSponsorControllerProvider.future);
+
+      await container
+          .read(githubSponsorControllerProvider.notifier)
+          .beginAuthorization()
+          .then<void>((_) {}, onError: (Object _) {});
+
+      expect(
+        container.read(githubSponsorControllerProvider).valueOrNull?.message,
+        entry.value,
+        reason: entry.key.name,
+      );
+    }
+  });
+
   test('support actions are listed in French by their id', () {
     final List<SupportAction> actions =
         supportActionsFor(SupportDistribution.githubRelease);

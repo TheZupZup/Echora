@@ -24,6 +24,7 @@ pub struct ApeTag {
     pub album_artist: Option<Vec<String>>,
     pub album: Option<Vec<String>>,
     pub track: Option<String>,
+    pub disc: Option<String>,
     pub cover: Option<Vec<u8>>,
     /// The tag's first byte, its header's when it has one.
     pub start: u64,
@@ -128,6 +129,12 @@ impl ApeTag {
                         }
                         return;
                     }
+                    "DISC" | "DISCNUMBER" => {
+                        if self.disc.is_none() {
+                            self.disc = values.into_iter().next();
+                        }
+                        return;
+                    }
                     _ => return,
                 };
                 if slot.is_none() {
@@ -166,6 +173,10 @@ impl ApeTag {
 
     pub fn track_number(&self) -> Option<i64> {
         self.track.as_deref().and_then(track_number)
+    }
+
+    pub fn disc_number(&self) -> Option<i64> {
+        self.disc.as_deref().and_then(super::disc_number)
     }
 }
 
@@ -235,6 +246,7 @@ pub fn read_monkeys_audio<R: Read + Seek>(
         album_artist: ape.album_artist(),
         album: ape.album().or(v1.album),
         track_number: ape.track_number().or(v1.track),
+        disc_number: ape.disc_number(),
         duration_micros: duration_micros.filter(|micros| *micros > 0),
         cover: ape.cover,
     }))

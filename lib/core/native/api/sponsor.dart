@@ -7,7 +7,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `device_failure`, `verify_failure`
+// These functions are ignored because they are not marked as `pub`: `device_failure`, `of`, `poll_reply`, `verify_failure`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `eq`, `fmt`, `from`
 
 SponsorRequests sponsorRequests() =>
     LinthraBridge.instance.api.crateApiSponsorSponsorRequests();
@@ -18,7 +19,7 @@ SponsorDeviceReply readSponsorDeviceCode(
     LinthraBridge.instance.api
         .crateApiSponsorReadSponsorDeviceCode(status: status, body: body);
 
-/// A panic stops the sign-in with a message rather than polling on.
+/// A panic stops the sign-in rather than polling on.
 SponsorPollReply readSponsorPoll(
         {required PlatformInt64 status, required List<int> body}) =>
     LinthraBridge.instance.api
@@ -27,15 +28,13 @@ SponsorPollReply readSponsorPoll(
 /// A panic reads as an answer that couldn't be verified, never as a
 /// sponsorship.
 SponsorVerifyReply readSponsorVerification(
-        {required PlatformInt64 status,
-        required List<int> body,
-        required String sponsorableLogin}) =>
-    LinthraBridge.instance.api.crateApiSponsorReadSponsorVerification(
-        status: status, body: body, sponsorableLogin: sponsorableLogin);
+        {required PlatformInt64 status, required List<int> body}) =>
+    LinthraBridge.instance.api
+        .crateApiSponsorReadSponsorVerification(status: status, body: body);
 
-/// A device-code answer: the grant, or the message to show.
+/// A device-code answer: the grant, or why there is none.
 class SponsorDeviceReply {
-  final String? error;
+  final SponsorFailure? failure;
   final String deviceCode;
   final String userCode;
   final String verificationUri;
@@ -43,7 +42,7 @@ class SponsorDeviceReply {
   final PlatformInt64 interval;
 
   const SponsorDeviceReply({
-    this.error,
+    this.failure,
     required this.deviceCode,
     required this.userCode,
     required this.verificationUri,
@@ -53,7 +52,7 @@ class SponsorDeviceReply {
 
   @override
   int get hashCode =>
-      error.hashCode ^
+      failure.hashCode ^
       deviceCode.hashCode ^
       userCode.hashCode ^
       verificationUri.hashCode ^
@@ -65,12 +64,74 @@ class SponsorDeviceReply {
       identical(this, other) ||
       other is SponsorDeviceReply &&
           runtimeType == other.runtimeType &&
-          error == other.error &&
+          failure == other.failure &&
           deviceCode == other.deviceCode &&
           userCode == other.userCode &&
           verificationUri == other.verificationUri &&
           expiresIn == other.expiresIn &&
           interval == other.interval;
+}
+
+/// A failure's kind and the facts that go with it; a fact that doesn't apply
+/// to the kind is 0 or empty.
+class SponsorFailure {
+  final SponsorFailureKind kind;
+  final PlatformInt64 status;
+  final String field;
+  final String error;
+  final String? description;
+
+  const SponsorFailure({
+    required this.kind,
+    required this.status,
+    required this.field,
+    required this.error,
+    this.description,
+  });
+
+  @override
+  int get hashCode =>
+      kind.hashCode ^
+      status.hashCode ^
+      field.hashCode ^
+      error.hashCode ^
+      description.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SponsorFailure &&
+          runtimeType == other.runtimeType &&
+          kind == other.kind &&
+          status == other.status &&
+          field == other.field &&
+          error == other.error &&
+          description == other.description;
+}
+
+/// Why a sponsor request came to nothing (`sponsor::Failure`).
+enum SponsorFailureKind {
+  /// A status outside 2xx, in [SponsorFailure::status].
+  httpStatus,
+  invalidResponse,
+
+  /// A field absent or of the wrong type, named in [SponsorFailure::field].
+  missingField,
+
+  /// GitHub's OAuth `error` in [SponsorFailure::error], its description in
+  /// [SponsorFailure::description] when it gave one that says something.
+  authorizationFailed,
+  codeExpired,
+
+  /// The user declined on GitHub.
+  accessDenied,
+  noToken,
+
+  /// The stored token was turned down.
+  tokenRefused,
+  notVerified,
+  sponsorAccountNotFound,
+  ;
 }
 
 enum SponsorPollKind {
@@ -81,19 +142,20 @@ enum SponsorPollKind {
   ;
 }
 
-/// One poll's outcome. `text` is the token for `Token`, the message to show
-/// for `Failed`, empty otherwise.
+/// One poll's outcome: the token for `Token`, the reason for `Failed`.
 class SponsorPollReply {
   final SponsorPollKind kind;
-  final String text;
+  final String token;
+  final SponsorFailure? failure;
 
   const SponsorPollReply({
     required this.kind,
-    required this.text,
+    required this.token,
+    this.failure,
   });
 
   @override
-  int get hashCode => kind.hashCode ^ text.hashCode;
+  int get hashCode => kind.hashCode ^ token.hashCode ^ failure.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -101,7 +163,8 @@ class SponsorPollReply {
       other is SponsorPollReply &&
           runtimeType == other.runtimeType &&
           kind == other.kind &&
-          text == other.text;
+          token == other.token &&
+          failure == other.failure;
 }
 
 /// Where the sponsor requests go and what they carry.
@@ -112,7 +175,6 @@ class SponsorRequests {
   final String scope;
   final String deviceGrant;
   final String verifyQuery;
-  final String notConfigured;
 
   const SponsorRequests({
     required this.deviceCodeUrl,
@@ -121,7 +183,6 @@ class SponsorRequests {
     required this.scope,
     required this.deviceGrant,
     required this.verifyQuery,
-    required this.notConfigured,
   });
 
   @override
@@ -131,8 +192,7 @@ class SponsorRequests {
       graphqlUrl.hashCode ^
       scope.hashCode ^
       deviceGrant.hashCode ^
-      verifyQuery.hashCode ^
-      notConfigured.hashCode;
+      verifyQuery.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -144,33 +204,32 @@ class SponsorRequests {
           graphqlUrl == other.graphqlUrl &&
           scope == other.scope &&
           deviceGrant == other.deviceGrant &&
-          verifyQuery == other.verifyQuery &&
-          notConfigured == other.notConfigured;
+          verifyQuery == other.verifyQuery;
 }
 
 /// A sponsorship check's answer: who is signed in and whether they sponsor,
-/// or the message to show.
+/// or why that isn't known.
 class SponsorVerifyReply {
-  final String? error;
+  final SponsorFailure? failure;
   final String login;
   final bool hasActiveMonthlySponsorship;
 
   const SponsorVerifyReply({
-    this.error,
+    this.failure,
     required this.login,
     required this.hasActiveMonthlySponsorship,
   });
 
   @override
   int get hashCode =>
-      error.hashCode ^ login.hashCode ^ hasActiveMonthlySponsorship.hashCode;
+      failure.hashCode ^ login.hashCode ^ hasActiveMonthlySponsorship.hashCode;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is SponsorVerifyReply &&
           runtimeType == other.runtimeType &&
-          error == other.error &&
+          failure == other.failure &&
           login == other.login &&
           hasActiveMonthlySponsorship == other.hasActiveMonthlySponsorship;
 }

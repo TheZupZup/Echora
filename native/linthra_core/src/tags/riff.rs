@@ -178,6 +178,7 @@ impl Found {
             album_artist: joined(&id3.album_artist),
             album: first(&id3.album).or(self.album),
             track_number: id3_track.or(self.track),
+            disc_number: id3.disc_number(),
             duration_micros: self.duration_micros.filter(|micros| *micros > 0),
             cover: picture::cover(id3.pictures),
         }

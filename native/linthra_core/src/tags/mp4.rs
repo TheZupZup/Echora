@@ -79,6 +79,7 @@ pub fn read<R: Read + Seek>(source: &mut R, with_cover: bool) -> io::Result<Opti
         album_artist: joined(&items.album_artist),
         album: first(&items.album),
         track_number: track,
+        disc_number: items.disc.filter(|n| *n > 0),
         duration_micros: duration_micros.filter(|micros| *micros > 0),
         cover: items.cover,
     }))
@@ -147,6 +148,7 @@ struct Items {
     album_artist: Option<Vec<String>>,
     album: Option<Vec<String>>,
     track: Option<i64>,
+    disc: Option<i64>,
     cddb_track: Option<String>,
     cover: Option<Vec<u8>>,
 }
@@ -179,6 +181,16 @@ impl Items {
                 if self.track.is_none() {
                     // Two reserved bytes, the track, the total.
                     self.track = values(item)
+                        .next()
+                        .filter(|(_, value)| value.len() >= 4)
+                        .map(|(_, value)| i64::from(u16::from_be_bytes([value[2], value[3]])));
+                }
+                return;
+            }
+            b"disk" => {
+                if self.disc.is_none() {
+                    // As `trkn`: two reserved bytes, the disc, the total.
+                    self.disc = values(item)
                         .next()
                         .filter(|(_, value)| value.len() >= 4)
                         .map(|(_, value)| i64::from(u16::from_be_bytes([value[2], value[3]])));

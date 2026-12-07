@@ -392,6 +392,9 @@ abstract class LinthraBridgeApiImplPlatform
   SessionTrackData dco_decode_box_autoadd_session_track_data(dynamic raw);
 
   @protected
+  SponsorFailure dco_decode_box_autoadd_sponsor_failure(dynamic raw);
+
+  @protected
   SubsonicLogin dco_decode_box_autoadd_subsonic_login(dynamic raw);
 
   @protected
@@ -879,6 +882,9 @@ abstract class LinthraBridgeApiImplPlatform
   SessionTrackData? dco_decode_opt_box_autoadd_session_track_data(dynamic raw);
 
   @protected
+  SponsorFailure? dco_decode_opt_box_autoadd_sponsor_failure(dynamic raw);
+
+  @protected
   SubsonicProblem? dco_decode_opt_box_autoadd_subsonic_problem(dynamic raw);
 
   @protected
@@ -1061,6 +1067,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SponsorDeviceReply dco_decode_sponsor_device_reply(dynamic raw);
+
+  @protected
+  SponsorFailure dco_decode_sponsor_failure(dynamic raw);
+
+  @protected
+  SponsorFailureKind dco_decode_sponsor_failure_kind(dynamic raw);
 
   @protected
   SponsorPollKind dco_decode_sponsor_poll_kind(dynamic raw);
@@ -1479,6 +1491,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SessionTrackData sse_decode_box_autoadd_session_track_data(
+      SseDeserializer deserializer);
+
+  @protected
+  SponsorFailure sse_decode_box_autoadd_sponsor_failure(
       SseDeserializer deserializer);
 
   @protected
@@ -2032,6 +2048,10 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  SponsorFailure? sse_decode_opt_box_autoadd_sponsor_failure(
+      SseDeserializer deserializer);
+
+  @protected
   SubsonicProblem? sse_decode_opt_box_autoadd_subsonic_problem(
       SseDeserializer deserializer);
 
@@ -2232,6 +2252,13 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   SponsorDeviceReply sse_decode_sponsor_device_reply(
+      SseDeserializer deserializer);
+
+  @protected
+  SponsorFailure sse_decode_sponsor_failure(SseDeserializer deserializer);
+
+  @protected
+  SponsorFailureKind sse_decode_sponsor_failure_kind(
       SseDeserializer deserializer);
 
   @protected
@@ -2671,6 +2698,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_session_track_data(
       SessionTrackData self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_sponsor_failure(
+      SponsorFailure self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_subsonic_login(
@@ -3259,6 +3290,10 @@ abstract class LinthraBridgeApiImplPlatform
       SessionTrackData? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_sponsor_failure(
+      SponsorFailure? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_subsonic_problem(
       SubsonicProblem? self, SseSerializer serializer);
 
@@ -3469,6 +3504,14 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_sponsor_device_reply(
       SponsorDeviceReply self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sponsor_failure(
+      SponsorFailure self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_sponsor_failure_kind(
+      SponsorFailureKind self, SseSerializer serializer);
 
   @protected
   void sse_encode_sponsor_poll_kind(

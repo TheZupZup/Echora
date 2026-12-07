@@ -8,12 +8,11 @@ import 'package:flutter/foundation.dart';
 
 import '../../models/local_file_stamp.dart';
 import '../../native/native_tags.dart';
+import '../../native/rust_rail.dart';
 import '../../services/local_artwork_cache.dart';
 import 'local_audio_metadata.dart';
 import 'local_metadata_reader.dart';
 import 'mp4_box_guard.dart';
-import 'vorbis_comment_fields.dart';
-import 'vorbis_tags_in_the_clear.dart';
 
 /// Reads audio tags — and embedded cover art — from a real file on disk: the
 /// desktop/Linux half of [LocalMetadataReader], where Android's SAF walk reads
@@ -24,20 +23,27 @@ import 'vorbis_tags_in_the_clear.dart';
 /// "Album" is not the same as a real title, artist, duration and cover. This is
 /// what makes a local Linux library look like a library.
 ///
-/// It reads through `audio_metadata_reader` (MIT, pure Dart), on an isolate of
-/// its own (see [_parseStoppably]), which opens the
-/// file and parses only the tag structures (headers, frames, comment blocks)
-/// rather than reading a whole 60 MB FLAC into memory to find its title. Cover
-/// art is fetched (`getImage: true`) only on a cache miss — [_artworkCache] is
+/// The Rust core reads the tags ([NativeTags], native/linthra_core/src/tags/):
+/// FLAC, Ogg Vorbis, Opus, MP3, MP4, WAV, AIFF, Monkey's Audio, WavPack and
+/// Matroska/WebM, by their specs, cover and disc number included. A file it
+/// doesn't take keeps its filename-derived metadata; the corpus in
+/// test/fixtures/tags/corpus_cases.txt is what showed the package reader that
+/// used to be tried next added nothing but a few files with a damaged
+/// container header.
+///
+/// `audio_metadata_reader` (MIT, pure Dart) stays as a [RustRail]'s second
+/// track: only if the core itself breaks (its library or its answer gone,
+/// not a file it rejects) does this read through the package instead, for
+/// the rest of the session. Every read runs on an isolate of its own (see
+/// [_parseStoppably]), so a slow drive or a parser loop is stopped rather than
+/// waited on. Cover art is asked for only on a cache miss: [_artworkCache] is
 /// consulted first, so a file whose cover was already extracted on an earlier
-/// scan costs exactly what a tags-only read costs; pulling the embedded
-/// picture back out of a parse nobody needs is exactly the cost that skips.
+/// scan costs exactly what a tags-only read costs.
 ///
 /// Deliberately total, like the SAF reader it mirrors: an unreadable file, an
-/// unsupported container, a truncated tag, a format the package has no parser
-/// for, or an MP4 whose boxes would send the parser into a loop
-/// ([Mp4BoxGuard]) all return `null`, so the track still appears with its
-/// filename-derived metadata instead of vanishing from the library.
+/// unsupported container, a truncated tag or a read stopped at its time limit
+/// all return no tags, so the track still appears with its filename-derived
+/// metadata instead of vanishing from the library.
 class FilesystemLocalMetadataReader
     implements
         LocalMetadataReader,
@@ -51,10 +57,14 @@ class FilesystemLocalMetadataReader
     @visibleForTesting
     bool Function(File file) guard = Mp4BoxGuard.isSafeToParse,
     @visibleForTesting bool useNativeTags = true,
+    @visibleForTesting RustRail? rail,
+    @visibleForTesting NativeTagReader nativeRead = readNativeTags,
   })  : _artworkCache = artworkCache ?? LocalArtworkCache(),
         _parseLimit = parseLimit,
         _guard = guard,
-        _useNativeTags = useNativeTags;
+        _useNativeTags = useNativeTags,
+        _rail = rail ?? RustRail('tags'),
+        _nativeRead = nativeRead;
 
   final LocalArtworkCache _artworkCache;
 
@@ -80,23 +90,35 @@ class FilesystemLocalMetadataReader
   /// loop on, or one with a CDDB track number of `A1`, keeps its tags.
   /// 7: WAV, AIFF and Monkey's Audio too, and APE tags on MP3. A WAV's `id3 `
   /// chunk is read, cover included, and a Monkey's Audio file has a length.
-  static const int revision = 7;
+  /// 8: disc numbers, so multi-disc albums sort by disc (#85); Matroska/WebM
+  /// and WavPack, and a FLAC behind an ID3v2 tag, read in Rust too. A file
+  /// the Rust core doesn't take is no longer handed to the package.
+  static const int revision = 8;
 
   @override
   int get tagRevision => revision;
 
-  /// The check that refuses a file the MP4 parser would loop on, run on the
-  /// parse's isolate right before the parse. [Mp4BoxGuard.isSafeToParse];
-  /// replaceable only so a test can show a loop that gets past it is still
-  /// stopped. Must be a top-level or static function, to cross to the
-  /// isolate.
+  /// The check that refuses a file the package's MP4 parser would loop on,
+  /// run on the parse's isolate right before a parse on the second track.
+  /// [Mp4BoxGuard.isSafeToParse]; replaceable only so a test can show a loop
+  /// that gets past it is still stopped. Must be a top-level or static
+  /// function, to cross to the isolate.
   final bool Function(File file) _guard;
 
-  /// Whether the parser isolate asks the Rust core first ([NativeTags]).
-  /// False only in tests of the package path, such as the ones that fail a
-  /// file's reads through [IOOverrides], which the Rust core's reads don't
-  /// go through.
+  /// Whether reads start on the Rust core. False only in tests of the second
+  /// track, such as the ones that fail a file's reads through [IOOverrides],
+  /// which the Rust core's reads don't go through.
   final bool _useNativeTags;
+
+  /// Switched to the package for the rest of the session by the first read
+  /// the Rust core itself couldn't answer.
+  final RustRail _rail;
+
+  /// [readNativeTags]; replaceable so a test can break the core. Must be a
+  /// top-level or static function, to cross to the isolate.
+  final NativeTagReader _nativeRead;
+
+  bool get _onRust => _useNativeTags && !_rail.switched;
 
   /// The isolate parses run on: started by the first read, kept for the next
   /// one, and replaced only after a parse runs past [_parseLimit] or the
@@ -184,21 +206,12 @@ class FilesystemLocalMetadataReader
 
       final _Parsed? parsed =
           await _parseStoppably(path, getImage: needsArtwork);
-      if (parsed == null) return _failed;
-      if (parsed.rejected) {
-        return await _inTheClear(file, path, stamp, cachedArtwork) ?? _failed;
+      if (parsed?.coreFault ?? false) {
+        _rail.trip(RustCoreUnavailable('the Rust tag reader gave no answer'));
       }
-      final LocalAudioMetadata? parsedTags = parsed.tags;
-      // FLAC's comment block is readable in the clear, and its real
-      // ARTIST/ALBUMARTIST are taken from there (see [VorbisCommentFields]).
-      // Not needed when the Rust core read the file: it read these already.
-      final Map<String, List<String>>? vorbisFields =
-          parsedTags == null || parsed.complete
-              ? null
-              : await VorbisCommentFields.read(file);
-      final LocalAudioMetadata textMetadata = parsedTags == null
-          ? LocalAudioMetadata.empty
-          : _withVorbisArtists(parsedTags, vorbisFields);
+      if (parsed == null || parsed.failed) return _failed;
+      final LocalAudioMetadata textMetadata =
+          parsed.tags ?? LocalAudioMetadata.empty;
 
       Uri? artworkUri =
           cachedArtwork == null ? null : Uri.file(cachedArtwork.path);
@@ -218,6 +231,7 @@ class FilesystemLocalMetadataReader
         album: textMetadata.album,
         albumId: textMetadata.albumId,
         trackNumber: textMetadata.trackNumber,
+        discNumber: textMetadata.discNumber,
         duration: textMetadata.duration,
         artworkUri: artworkUri,
       );
@@ -232,21 +246,20 @@ class FilesystemLocalMetadataReader
     }
   }
 
-  /// The file's tags, and its cover when [getImage] asks for it, parsed on
-  /// the parser isolate; null for a file that is refused or fails to parse,
-  /// and for one whose parse runs past [_parseLimit] (the isolate is killed
-  /// then, and the next file gets a new one), so the track keeps its filename
-  /// and the scan goes on.
+  /// The file's tags, and its cover when [getImage] asks for it, read on the
+  /// parser isolate; null for a file that fails to read, and for one whose
+  /// read runs past [_parseLimit] (the isolate is killed then, and the next
+  /// file gets a new one), so the track keeps its filename and the scan goes
+  /// on.
   ///
-  /// The package's MP4 parser loops forever, synchronously and without
-  /// throwing, on some box layouts an interrupted encode leaves behind (see
-  /// [Mp4BoxGuard]). Nothing on the isolate running it can end that, and any
-  /// file can be one: the parser is picked by content, and a file still being
-  /// written can become such an MP4 at any moment, between any check and the
-  /// parse. So every parse runs where it can be stopped. The guard runs there
-  /// too, right before the parse, so the files that are already broken are
-  /// refused at once rather than waited out, and its walk (a few reads, or
-  /// many for a file of tiny boxes) stays off this isolate as well.
+  /// A read through the Rust core can still hang on a drive or a share that
+  /// stops answering, and on the second track the package's MP4 parser loops
+  /// forever, synchronously and without throwing, on some box layouts an
+  /// interrupted encode leaves behind (see [Mp4BoxGuard]). Nothing on the
+  /// isolate running either can end that, so every read runs where it can be
+  /// stopped. The guard runs there too, right before a package parse, so the
+  /// files that are already broken are refused at once rather than waited
+  /// out.
   Future<_Parsed?> _parseStoppably(String path, {required bool getImage}) {
     final Future<_Parsed?> parsed =
         _lastParse.then((_) => _parseNext(path, getImage));
@@ -258,68 +271,97 @@ class FilesystemLocalMetadataReader
     _ParserIsolate? parser = _parser;
     if (parser == null || !parser.isRunning) {
       parser = _parser =
-          await _ParserIsolate.start(_guard, _useNativeTags, _parseLimit);
+          await _ParserIsolate.start(_guard, _nativeRead, _parseLimit);
       _parsersStarted++;
     }
-    return parser.parse(path, getImage, _parseLimit);
+    // Asked per read: the rail can switch between two reads.
+    return parser.parse(path, getImage, _onRust, _parseLimit);
   }
 
   /// The parser isolate's entry point: hands back the port it listens on,
-  /// then answers each request (a path, and whether to pull out the cover)
-  /// with [_parse].
-  static void _serve((SendPort, bool Function(File), bool) message) {
-    final (SendPort replies, guard, useNativeTags) = message;
+  /// then answers each request (a path, whether to pull out the cover, and
+  /// whether to read on the Rust core) with [_parse].
+  static void _serve(
+    (SendPort, bool Function(File), NativeTagReader) message,
+  ) {
+    final (SendPort replies, guard, nativeRead) = message;
     final RawReceivePort requests = RawReceivePort((Object? request) {
-      final (String path, bool getImage) = request! as (String, bool);
-      replies.send(_parse(path, getImage, guard, useNativeTags));
+      final (String path, bool getImage, bool onRust) =
+          request! as (String, bool, bool);
+      replies.send(_parse(path, getImage, guard, nativeRead, onRust));
     });
     replies.send(requests.sendPort);
   }
 
-  /// One file's parse, on the parser isolate: [guard] first, then the tags,
-  /// mapped here so only the few fields Linthra keeps cross back. Of the
-  /// pictures, only the one picked as the cover crosses, as transferable
-  /// bytes the reader takes over without copying them again. Null for a
-  /// refused or failed file.
-  static _Parsed? _parse(
+  /// A read that came to nothing because the file couldn't be read.
+  static const _Parsed _unreadable =
+      (tags: null, cover: null, failed: true, coreFault: false);
+
+  /// One file's read, on the parser isolate: through the Rust core while
+  /// [onRust], otherwise (or when the core gives no answer at all) through
+  /// the package, behind [guard]. Only the few fields Linthra keeps cross
+  /// back, and of the pictures only the one picked as the cover, as
+  /// transferable bytes the reader takes over without copying them again.
+  static _Parsed _parse(
     String path,
     bool getImage,
     bool Function(File file) guard,
-    bool useNativeTags,
+    NativeTagReader nativeRead,
+    bool onRust,
   ) {
-    // The Rust core reads FLAC, Ogg Vorbis, Opus, MP3, MP4, WAV, AIFF and
-    // Monkey's Audio by their specs, in one pass, and keeps a file whose tags the package would give up on.
-    // It goes first, before the guard: it reads the MP4s the package would
-    // loop on, so an interrupted encode keeps its tags. Anything else it
-    // hands back to the guard and the package below.
-    final NativeTagRead? native =
-        useNativeTags ? NativeTags.read(path, withCover: getImage) : null;
-    switch (native?.outcome) {
-      case NativeTagOutcome.read:
-        final Uint8List? cover = native!.cover;
-        return (
-          tags: native.tags,
-          cover: cover == null
-              ? null
-              : TransferableTypedData.fromList(<TypedData>[cover]),
-          rejected: false,
-          complete: true,
-        );
-      case NativeTagOutcome.ioError:
-        // Nothing is known about the tags.
-        return null;
-      case NativeTagOutcome.notHandled:
-      case null:
-        break;
+    if (onRust) {
+      NativeTagRead? native;
+      try {
+        native = nativeRead(path, getImage);
+      } on Object {
+        // The library or a symbol in it is missing: the core broke, not the
+        // file. The package reads this one, and the rail every later one.
+      }
+      switch (native?.outcome) {
+        case NativeTagOutcome.read:
+          final Uint8List? cover = native!.cover;
+          return (
+            tags: native.tags,
+            cover: cover == null
+                ? null
+                : TransferableTypedData.fromList(<TypedData>[cover]),
+            failed: false,
+            coreFault: false,
+          );
+        case NativeTagOutcome.notHandled:
+          // Not a format the core takes, or one that doesn't hold together:
+          // read, with nothing in it the library can use.
+          return (tags: null, cover: null, failed: false, coreFault: false);
+        case NativeTagOutcome.ioError:
+          // Nothing is known about the tags.
+          return _unreadable;
+        case null:
+          final _Parsed second = _parseWithPackage(path, getImage, guard);
+          return (
+            tags: second.tags,
+            cover: second.cover,
+            failed: second.failed,
+            coreFault: true,
+          );
+      }
     }
+    return _parseWithPackage(path, getImage, guard);
+  }
+
+  /// The second track: `audio_metadata_reader`, behind [guard].
+  static _Parsed _parseWithPackage(
+    String path,
+    bool getImage,
+    bool Function(File file) guard,
+  ) {
     final File file = File(path);
     try {
-      if (!guard(file)) return null;
+      if (!guard(file)) return _unreadable;
     } catch (_) {
       // The guard reads the file first, so this is the file that couldn't be
       // read (a drive or a share answering with an I/O error, a file gone):
       // nothing is known about its tags.
-      return null;
+      return _unreadable;
     }
     try {
       // Format-specific rather than the package's unified `readMetadata`:
@@ -332,14 +374,13 @@ class FilesystemLocalMetadataReader
         cover: cover == null
             ? null
             : TransferableTypedData.fromList(<TypedData>[cover.bytes]),
-        rejected: false,
-        complete: false,
+        failed: false,
+        coreFault: false,
       );
     } catch (_) {
-      // The parser gave up, which one field it can't parse is enough for (see
-      // [_inTheClear]). It wraps an I/O error the same way, so this can be
-      // one too: what is read in the clear after it never reads around one.
-      return (tags: null, cover: null, rejected: true, complete: false);
+      // The parser gave up, or an I/O error it wraps the same way: nothing
+      // read before it is kept.
+      return _unreadable;
     }
   }
 
@@ -367,135 +408,21 @@ class FilesystemLocalMetadataReader
     return pictures.isEmpty ? null : pictures.first;
   }
 
-  /// Replaces the artist fields with the file's real ones when the comment
-  /// block could be read with its field names intact.
-  ///
-  /// [fields] is null for every non-FLAC container (and for an unreadable
-  /// block), in which case [metadata] keeps what the package read. Both
-  /// fields join their values: the spec's way to write a joint
-  /// credit is to repeat the field, and that is as true of an album credited to
-  /// two artists as of a track. Keeping only the first would drop the rest of
-  /// the credit and group the album under an incomplete name.
-  static LocalAudioMetadata _withVorbisArtists(
-    LocalAudioMetadata metadata,
-    Map<String, List<String>>? fields,
-  ) {
-    if (fields == null) return metadata;
-    final List<String> artists = _nonBlank(fields['ARTIST']);
-    final List<String> albumArtists = _albumArtists(fields);
-    return LocalAudioMetadata(
-      title: metadata.title,
-      artist: artists.isEmpty ? null : artists.join(', '),
-      albumArtist: albumArtists.isEmpty ? null : albumArtists.join(', '),
-      album: metadata.album,
-      albumId: metadata.albumId,
-      trackNumber: metadata.trackNumber,
-      duration: metadata.duration,
-      artworkUri: metadata.artworkUri,
-    );
-  }
-
-  /// A Vorbis comment's album artists, under either spelling taggers use:
-  /// ALBUMARTIST, or ALBUM_ARTIST when that one isn't there.
-  static List<String> _albumArtists(Map<String, List<String>> fields) {
-    final List<String> albumArtists = _nonBlank(fields['ALBUMARTIST']);
-    return albumArtists.isNotEmpty
-        ? albumArtists
-        : _nonBlank(fields['ALBUM_ARTIST']);
-  }
-
-  /// What a FLAC, OGG or Opus file the package gave up on still says in the
-  /// clear (see [VorbisTagsInTheClear]): its comments, its length, and its
-  /// cover, looked for only when none is cached already. The package fails
-  /// the whole file over one field it can't parse (a TRACKNUMBER of `A1` on a
-  /// vinyl rip, an empty `TRACKTOTAL=`, a comment with no `=`), which left the
-  /// track named after its file for good. Null when the file isn't one of
-  /// those, or its comments can't be read either.
-  ///
-  /// An I/O error is thrown, not read around: the package can have given up
-  /// on one, and whatever was read before it would be a partial answer the
-  /// scan keeps until the file changes.
-  Future<LocalMetadataRead?> _inTheClear(
-    File file,
-    String path,
-    LocalFileStamp stamp,
-    File? cachedArtwork,
-  ) async {
-    final VorbisTagsInTheClear? found =
-        await VorbisTagsInTheClear.read(file, withCover: cachedArtwork == null);
-    if (found == null) return null;
-    final LocalAudioMetadata tags =
-        vorbisMetadata(found.fields, found.duration);
-
-    Uri? artworkUri =
-        cachedArtwork == null ? null : Uri.file(cachedArtwork.path);
-    final Uint8List? cover = found.cover;
-    if (cover != null) {
-      artworkUri = await _artworkCache.store(path, stamp, cover);
-    }
-
-    final LocalAudioMetadata result = LocalAudioMetadata(
-      title: tags.title,
-      artist: tags.artist,
-      albumArtist: tags.albumArtist,
-      album: tags.album,
-      trackNumber: tags.trackNumber,
-      duration: tags.duration,
-      artworkUri: artworkUri,
-    );
-    return (metadata: result.isEmpty ? null : result, failed: false);
-  }
-
-  /// The tags Vorbis comments [fields] and a stream [duration] give: the
-  /// first non-blank TITLE and ALBUM, every ARTIST and ALBUMARTIST (or
-  /// ALBUM_ARTIST) joined, the number TRACKNUMBER starts with. Blank values
-  /// and a zero track or length count as absent. The Rust core reads the
-  /// same way (native/linthra_core/src/tags/), held to the cases in
-  /// test/fixtures/tags/cases.txt.
-  @visibleForTesting
-  static LocalAudioMetadata vorbisMetadata(
-    Map<String, List<String>> fields,
-    Duration? duration,
-  ) {
-    final List<String> artists = _nonBlank(fields['ARTIST']);
-    final List<String> albumArtists = _albumArtists(fields);
-    return _metadata(
-          title: _nonBlank(fields['TITLE']).firstOrNull,
-          artist: artists.isEmpty ? null : artists.join(', '),
-          albumArtist: albumArtists.isEmpty ? null : albumArtists.join(', '),
-          album: _nonBlank(fields['ALBUM']).firstOrNull,
-          trackNumber: _leadingNumber(fields['TRACKNUMBER']?.firstOrNull),
-          duration: duration,
-        ) ??
-        LocalAudioMetadata.empty;
-  }
-
-  /// The number a track field starts with: `3` from `3` or `3/12`, and none
-  /// from `A1`. A vinyl side's `A1` and `B1` are not both track 1: read that
-  /// way, the album would play its sides interleaved.
-  static int? _leadingNumber(String? value) {
-    final RegExpMatch? match = RegExp(r'^\s*(\d+)').firstMatch(value ?? '');
-    return match == null ? null : int.tryParse(match.group(1)!);
-  }
-
-  static List<String> _nonBlank(List<String>? values) => <String>[
-        for (final String value in values ?? const <String>[])
-          if (value.trim().isNotEmpty) value.trim(),
-      ];
-
   /// Every non-blank value of a repeated field, joined: the spec's way to
   /// write a joint credit is to repeat the field.
   static String? _joined(List<String> values) {
-    final List<String> kept = _nonBlank(values);
+    final List<String> kept = <String>[
+      for (final String value in values)
+        if (value.trim().isNotEmpty) value.trim(),
+    ];
     return kept.isEmpty ? null : kept.join(', ');
   }
 
   /// Maps one parsed container to Linthra's source-agnostic holder.
   ///
   /// Only the fields the catalog can actually store are mapped. The package
-  /// also exposes year and genre, which `Track` has nowhere to put. The disc
-  /// number has a column now, but this path (and the Rust tag reader in front
-  /// of it) doesn't read one yet; only Android folders do.
+  /// also exposes year and genre, which `Track` has nowhere to put, and a
+  /// disc number this second track leaves to the Rust reader.
   ///
   /// Typed as [Object] on purpose: the package's common supertype (`ParserTag`)
   /// lives under `src/` and is not exported, and reaching into another
@@ -522,10 +449,8 @@ class FilesystemLocalMetadataReader
           trackNumber: tag.trackNumber,
           duration: tag.duration,
         ),
-      // Vorbis comments (FLAC, OGG, Opus): ARTIST, and ALBUMARTIST (or
-      // ALBUM_ARTIST) apart from it, each joined when repeated. For FLAC,
-      // readWithOutcome still replaces both with the fields it reads in the
-      // clear (see [_withVorbisArtists]).
+      // Vorbis comments (FLAC, OGG, Opus): ARTIST, and ALBUMARTIST apart
+      // from it, each joined when repeated.
       VorbisMetadata() => _metadata(
           title: tag.title.firstOrNull,
           artist: _joined(tag.artist),
@@ -589,15 +514,22 @@ class FilesystemLocalMetadataReader
   }
 }
 
-/// What a parse sends back: the file's tags, and the picture picked as its
-/// cover when one was asked for and there is one. [rejected] when the parser
-/// gave up on the file's contents, which it read. [complete] when the Rust
-/// core read them, artists included, so nothing needs reading again.
+/// Reads one file's tags through the Rust core: [NativeTags.read].
+typedef NativeTagReader = NativeTagRead? Function(String path, bool withCover);
+
+/// [NativeTags.read], as a [NativeTagReader].
+NativeTagRead? readNativeTags(String path, bool withCover) =>
+    NativeTags.read(path, withCover: withCover);
+
+/// What a read sends back: the file's tags (none when it holds nothing
+/// usable), and the picture picked as its cover when one was asked for and
+/// there is one. [failed] when the file couldn't be read. [coreFault] when
+/// the Rust core gave no answer at all, so the package read it instead.
 typedef _Parsed = ({
   LocalAudioMetadata? tags,
   TransferableTypedData? cover,
-  bool rejected,
-  bool complete,
+  bool failed,
+  bool coreFault,
 });
 
 /// The reply [_ParserIsolate] gets when its isolate is gone. Never a parse's
@@ -632,7 +564,7 @@ final class _ParserIsolate {
 
   static Future<_ParserIsolate> start(
     bool Function(File file) guard,
-    bool useNativeTags,
+    NativeTagReader nativeRead,
     Duration limit,
   ) async {
     final Completer<Object?> hello = Completer<Object?>();
@@ -645,7 +577,7 @@ final class _ParserIsolate {
       // Started paused, so the exit listener is on before it can exit.
       isolate = await Isolate.spawn(
         FilesystemLocalMetadataReader._serve,
-        (inbox.sendPort, guard, useNativeTags),
+        (inbox.sendPort, guard, nativeRead),
         paused: true,
         debugName: 'tag parser',
       );
@@ -666,9 +598,14 @@ final class _ParserIsolate {
 
   /// [path]'s parse, or null: refused or failed, run past [limit] (this
   /// isolate is stopped then), or this isolate died on it.
-  Future<_Parsed?> parse(String path, bool getImage, Duration limit) async {
+  Future<_Parsed?> parse(
+    String path,
+    bool getImage,
+    bool onRust,
+    Duration limit,
+  ) async {
     final Completer<Object?> answer = _answer = Completer<Object?>();
-    _requests.send((path, getImage));
+    _requests.send((path, getImage, onRust));
     final Object? reply = await answer.future.timeout(
       limit,
       onTimeout: () {

@@ -53,8 +53,8 @@ class LocalAudioMetadata {
   /// filename fallback: a disc number is never guessed from a name or folder,
   /// only read from real tags.
   ///
-  /// Reported by the Android SAF walk today; the desktop reader leaves it null
-  /// until it reads the tag too, and nothing groups albums by it yet.
+  /// Reported by the Android SAF walk and by the desktop reader (the Rust tag
+  /// reader, read the same way).
   final int? discNumber;
 
   /// The track's real duration, when the source reported one. Distinct from the

@@ -18,6 +18,8 @@ seed tags_mp4 "$fixtures"/*.m4a "$fixtures"/*.mp4
 seed tags_wav "$fixtures"/*.wav
 seed tags_aiff "$fixtures"/*.aiff "$fixtures"/*.aifc
 seed tags_ape "$fixtures"/*.ape
+seed tags_matroska "$fixtures"/*.mka "$fixtures"/real_webm.opus
+seed tags_wavpack "$fixtures"/*.wv
 seed tags_any "$fixtures"/*
 seed tags_id3v2 seeds/id3v2/*
 seed tags_vorbis_comments seeds/vorbis_comments/*

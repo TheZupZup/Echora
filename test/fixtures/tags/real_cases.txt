@@ -1,0 +1,25 @@
+# What reading each real_* file in this folder gives. The files come from
+# ffmpeg and its encoders (tool/make_real_tag_fixtures.py). Replayed by
+# native/linthra_core/src/tags/shared_cases_test.rs.
+#
+# TAB-separated: file, title, artist, album artist, album, track number,
+# disc number, duration in microseconds, cover as hex. `-` is an absent
+# field; a line of just `file<TAB>NONE` is a file the reader does not handle.
+real_aac.m4a	Real	Ann	Band	Discs	2	2	250000	89504e470d0a1a0a0000000d49484452000000040000000408020000002693092900000009704859730000000100000001004f25c4d60000001049444154789c63f8cbc000470cc47100ab330fd10691957b0000000049454e44ae426082
+real_adts.aac	NONE
+real_adts_id3.aac	Real	Ann	Band	Discs	2	1	-	-
+real_aiff.aiff	Real	Ann	Band	Discs	2	4	250000	-
+real_alac.m4a	Real	Ann	Band	Discs	2	1	250000	-
+real_flac.flac	Real	Ann	Band	Discs	2	2	250000	89504e470d0a1a0a0000000d49484452000000040000000408020000002693092900000009704859730000000100000001004f25c4d60000001049444154789c63f8cbc000470cc47100ab330fd10691957b0000000049454e44ae426082
+real_flac_disc_word.flac	Real	Ann	Band	Discs	2	-	250000	-
+real_flac_disc_zero.flac	Real	Ann	Band	Discs	2	-	250000	-
+real_id3_then_flac.flac	Real	Ann	Band	Discs	2	5	250000	-
+real_mka.mka	Real	Ann	Band	Discs	2	3	250000	89504e470d0a1a0a0000000d49484452000000040000000408020000002693092900000009704859730000000100000001004f25c4d60000001049444154789c63f8cbc000470cc47100ab330fd10691957b0000000049454e44ae426082
+real_mp3_no_tags.mp3	-	-	-	-	-	-	287250	-
+real_mp3_v23.mp3	Real	Ann	Band	Discs	2	3	287346	-
+real_mp3_v24.mp3	Real	Ann	Band	Discs	2	2	287346	89504e470d0a1a0a0000000d49484452000000040000000408020000002693092900000009704859730000000100000001004f25c4d60000001049444154789c63f8cbc000470cc47100ab330fd10691957b0000000049454e44ae426082
+real_opus.opus	Real	Ann	Band	Discs	2	2	250000	-
+real_vorbis.ogg	Real	Ann	Band	Discs	2	1	250000	-
+real_wav.wav	Real	Ann	-	Discs	2	-	250000	-
+real_wavpack.wv	Real	Ann	Band	Discs	2	2	250000	-
+real_webm.opus	Real	Ann	Band	Discs	2	1	258000	-

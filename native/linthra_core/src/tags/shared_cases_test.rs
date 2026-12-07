@@ -10,26 +10,30 @@ fn fixtures() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../test/fixtures/tags")
 }
 
-/// The line cases.txt writes for `file`, from what Rust read.
-fn line(file: &str, tags: Option<AudioTags>) -> String {
+/// The line for `file`, with the disc number after the track number when
+/// `with_disc` (real_cases.txt writes one; the older files predate it).
+fn line_with(file: &str, tags: Option<AudioTags>, with_disc: bool) -> String {
     let Some(tags) = tags else {
         return format!("{file}\tNONE");
     };
     let field = |value: Option<String>| value.unwrap_or_else(|| "-".to_owned());
-    [
+    let mut fields = vec![
         file.to_owned(),
         field(tags.title),
         field(tags.artist),
         field(tags.album_artist),
         field(tags.album),
         field(tags.track_number.map(|n| n.to_string())),
-        field(tags.duration_micros.map(|n| n.to_string())),
-        field(
-            tags.cover
-                .map(|cover| cover.iter().map(|b| format!("{b:02x}")).collect()),
-        ),
-    ]
-    .join("\t")
+    ];
+    if with_disc {
+        fields.push(field(tags.disc_number.map(|n| n.to_string())));
+    }
+    fields.push(field(tags.duration_micros.map(|n| n.to_string())));
+    fields
+        .push(field(tags.cover.map(|cover| {
+            cover.iter().map(|b| format!("{b:02x}")).collect()
+        })));
+    fields.join("\t")
 }
 
 #[test]
@@ -54,8 +58,19 @@ fn wav_aiff_and_ape_tags_match_their_cases() {
     assert_eq!(replay("lossless_cases.txt"), 13);
 }
 
+/// Files from real encoders and muxers (tool/make_real_tag_fixtures.py),
+/// disc numbers included.
+#[test]
+fn real_encoder_files_match_their_cases() {
+    assert_eq!(replay_with("real_cases.txt", true), 18);
+}
+
 /// Checks every line of `cases`, and returns how many there were.
 fn replay(cases: &str) -> usize {
+    replay_with(cases, false)
+}
+
+fn replay_with(cases: &str, with_disc: bool) -> usize {
     let cases = std::fs::read_to_string(fixtures().join(cases)).unwrap();
     let mut seen = 0;
     for expected in cases
@@ -64,7 +79,7 @@ fn replay(cases: &str) -> usize {
     {
         let file = expected.split('\t').next().unwrap();
         let tags = read_file(&fixtures().join(file), true).unwrap();
-        assert_eq!(line(file, tags), expected, "file {file}");
+        assert_eq!(line_with(file, tags, with_disc), expected, "file {file}");
         seen += 1;
     }
     seen

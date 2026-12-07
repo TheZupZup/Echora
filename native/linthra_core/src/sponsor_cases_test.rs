@@ -2,8 +2,32 @@
 //! client made of GitHub's answers (test/data/services/
 //! github_sponsor_cases_test.dart replays the same file through the client).
 
-use crate::sponsor::{self, Poll};
+use crate::sponsor::{self, Failure, Poll};
 use crate::subsonic::json::{self, Value};
+
+/// The sentence the Dart client showed for `failure`, which the fixture
+/// recorded. The app words failures itself now (`GitHubSponsorFault`); this
+/// only proves each recorded answer still comes to the same failure.
+fn recorded_message(failure: &Failure) -> String {
+    match failure {
+        Failure::Http(status) => format!("GitHub returned HTTP {status}."),
+        Failure::InvalidResponse => "GitHub returned an invalid response.".into(),
+        Failure::MissingField(key) => format!("GitHub response is missing {key}."),
+        Failure::Authorization {
+            description: Some(description),
+            ..
+        } => description.clone(),
+        Failure::Authorization { error, .. } => format!("GitHub authorization failed: {error}."),
+        Failure::CodeExpired => "The GitHub sign-in code expired. Start again.".into(),
+        Failure::AccessDenied => "GitHub sign-in was cancelled.".into(),
+        Failure::NoToken => "GitHub did not return an access token.".into(),
+        Failure::TokenRefused => "The saved GitHub authorization is no longer valid.".into(),
+        Failure::NotVerified => "GitHub could not verify the sponsorship.".into(),
+        Failure::SponsorAccountNotFound => {
+            "The GitHub sponsor account TheZupZup was not found.".into()
+        }
+    }
+}
 
 const CASES: &str = include_str!("../../../test/fixtures/github_sponsor_cases.txt");
 
@@ -43,11 +67,11 @@ fn replays_every_recorded_answer() {
                     assert_eq!(w[4], Value::Int(g.expires_in), "{line}");
                     assert_eq!(w[5], Value::Int(g.interval), "{line}");
                 }
-                Err(m) => {
+                Err(f) => {
                     // A crash recorded here is a wrong-typed `error` the
                     // client threw on; reading it as absent is the change.
                     if !threw {
-                        assert_eq!(want_error.as_deref(), Some(m.as_str()), "{line}");
+                        assert_eq!(want_error, Some(recorded_message(&f)), "{line}");
                     }
                 }
             },
@@ -62,13 +86,13 @@ fn replays_every_recorded_answer() {
                     (Poll::Token(t), Value::String(w)) => {
                         assert_eq!(w, &format!("token:{t}"), "{line}")
                     }
-                    (Poll::Failed(m), _) => {
-                        assert_eq!(want_error.as_deref(), Some(m.as_str()), "{line}")
+                    (Poll::Failed(f), _) => {
+                        assert_eq!(want_error, Some(recorded_message(f)), "{line}")
                     }
                     _ => panic!("{line}: {got:?}"),
                 }
             }
-            "verify" => match sponsor::verification(status, body, "TheZupZup") {
+            "verify" => match sponsor::verification(status, body) {
                 Ok(v) => {
                     let Value::Array(w) = want else {
                         panic!("{line}")
@@ -80,7 +104,7 @@ fn replays_every_recorded_answer() {
                         "{line}"
                     );
                 }
-                Err(m) => assert_eq!(want_error.as_deref(), Some(m.as_str()), "{line}"),
+                Err(f) => assert_eq!(want_error, Some(recorded_message(&f)), "{line}"),
             },
             other => panic!("unknown call {other}"),
         }
@@ -95,7 +119,7 @@ fn a_wrong_typed_error_reads_as_absent() {
     assert!(sponsor::device_code(200, body).is_ok());
     assert_eq!(
         sponsor::poll(200, br#"{"error":5}"#),
-        Poll::Failed("GitHub did not return an access token.".to_string())
+        Poll::Failed(Failure::NoToken)
     );
     assert_eq!(
         sponsor::poll(

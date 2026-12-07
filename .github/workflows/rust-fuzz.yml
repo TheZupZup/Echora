@@ -62,12 +62,14 @@ jobs:
           - tags_ape
           - tags_flac
           - tags_id3v2
+          - tags_matroska
           - tags_mp3
           - tags_mp4
           - tags_ogg
           - tags_picture
           - tags_vorbis_comments
           - tags_wav
+          - tags_wavpack
     defaults:
       run:
         working-directory: native/linthra_core/fuzz

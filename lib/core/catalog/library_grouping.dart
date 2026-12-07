@@ -220,7 +220,8 @@ Artist? artistById(List<Track> tracks, String artistId) {
 /// by number alone, a two-disc album interleaves (d1t1, d2t1, d1t2, …) instead
 /// of playing disc 1 end to end and then disc 2. [Track.discNumber] is null
 /// for a single-disc album and for every source that doesn't report one
-/// (only Android folders do so far), which leaves their order as it was.
+/// (local folders on Android and Linux do), which leaves their order as it
+/// was.
 List<Track> tracksForAlbum(List<Track> tracks, String albumId) {
   final List<Track> result = <Track>[
     for (final Track t in tracks)

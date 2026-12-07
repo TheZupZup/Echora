@@ -3,7 +3,9 @@
 //!
 //! A file is read as MP3 when it opens with an ID3v2 tag or with an MPEG
 //! frame. An APE tag before the ID3v1 one fills in what ID3v2 lacks. One whose
-//! ID3v2 tag sits in front of a FLAC or Ogg stream is left to another reader.
+//! ID3v2 tag sits in front of a FLAC or Ogg stream is that stream
+//! ([tag_before_stream]). A tag of a version after 2.4 is skipped by its size
+//! unread, as the spec asks of a version a reader doesn't know.
 
 use std::io::{self, Read, Seek, SeekFrom};
 
@@ -23,31 +25,19 @@ pub fn read<R: Read + Seek>(source: &mut R, with_cover: bool) -> io::Result<Opti
         audio_end = ape.start;
     }
 
-    source.seek(SeekFrom::Start(0))?;
-    let head = read_up_to(source, 10)?;
     let mut tag = None;
     let mut audio_start = 0;
-    if head.starts_with(b"ID3") {
-        if head.len() < 10
-            || !(2..=4).contains(&head[3])
-            || head[6..10].iter().any(|b| b & 0x80 != 0)
-        {
-            return Ok(None);
-        }
-        let size = u64::from(id3v2::synchsafe(&head[6..10]));
-        let footer = if head[3] == 4 && head[5] & 0x10 != 0 {
-            10
-        } else {
-            0
-        };
-        let body = read_up_to(source, size)?;
-        tag = Some(id3v2::parse(head[3], head[5], &body, with_cover));
-        audio_start = skip_appended_tags(source, 10 + size + footer, length)?;
+    if let Some((found, after)) = leading_tag(source, length, with_cover)? {
+        tag = Some(found);
+        audio_start = after;
         source.seek(SeekFrom::Start(audio_start))?;
         let next = read_up_to(source, 4)?;
         if next.starts_with(b"fLaC") || next.starts_with(b"OggS") {
+            // [tag_before_stream]'s, which [super::read] asks first.
             return Ok(None);
         }
+    } else if read_head(source)?.starts_with(b"ID3") {
+        return Ok(None);
     }
 
     let frame = mpeg::first_frame(source, audio_start)?;
@@ -84,9 +74,64 @@ pub fn read<R: Read + Seek>(source: &mut R, with_cover: bool) -> io::Result<Opti
         album_artist: joined(&tag.album_artist).or_else(|| ape.album_artist()),
         album: first(&tag.album).or_else(|| ape.album()).or(v1.album),
         track_number: track,
+        disc_number: tag.disc_number().or_else(|| ape.disc_number()),
         duration_micros: duration_micros.filter(|micros| *micros > 0),
         cover: picture::cover(tag.pictures).or(ape.cover),
     }))
+}
+
+fn read_head<R: Read + Seek>(source: &mut R) -> io::Result<Vec<u8>> {
+    source.seek(SeekFrom::Start(0))?;
+    read_up_to(source, 10)
+}
+
+/// The ID3v2 tag the file opens with, and where what follows it (and any
+/// tags appended to it) starts. `None` when the file doesn't open with one,
+/// or its header doesn't hold together. A version after 2.4 reads as an
+/// empty tag.
+fn leading_tag<R: Read + Seek>(
+    source: &mut R,
+    length: u64,
+    with_cover: bool,
+) -> io::Result<Option<(id3v2::Id3v2, u64)>> {
+    let head = read_head(source)?;
+    if head.len() < 10
+        || !head.starts_with(b"ID3")
+        || head[3] < 2
+        || head[3] == 0xFF
+        || head[6..10].iter().any(|b| b & 0x80 != 0)
+    {
+        return Ok(None);
+    }
+    let size = u64::from(id3v2::synchsafe(&head[6..10]));
+    let footer = if head[3] == 4 && head[5] & 0x10 != 0 {
+        10
+    } else {
+        0
+    };
+    let tag = if head[3] <= 4 {
+        let body = read_up_to(source, size)?;
+        id3v2::parse(head[3], head[5], &body, with_cover)
+    } else {
+        id3v2::Id3v2::default()
+    };
+    let after = skip_appended_tags(source, 10 + size + footer, length)?;
+    Ok(Some((tag, after)))
+}
+
+/// An ID3v2 tag in front of a FLAC or Ogg stream, as some taggers write one:
+/// where the stream starts, and the tag.
+pub fn tag_before_stream<R: Read + Seek>(
+    source: &mut R,
+    with_cover: bool,
+) -> io::Result<Option<(u64, id3v2::Id3v2)>> {
+    let length = source.seek(SeekFrom::End(0))?;
+    let Some((tag, after)) = leading_tag(source, length, with_cover)? else {
+        return Ok(None);
+    };
+    source.seek(SeekFrom::Start(after))?;
+    let next = read_up_to(source, 4)?;
+    Ok((next.starts_with(b"fLaC") || next.starts_with(b"OggS")).then_some((after, tag)))
 }
 
 /// Past any further ID3v2 tags written right after the first one.

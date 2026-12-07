@@ -46,7 +46,7 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
       status: response.statusCode,
       body: response.bodyBytes,
     );
-    _throwIfFailed(reply.error);
+    _throwIfFailed(reply.failure);
 
     return GitHubDeviceAuthorization(
       deviceCode: reply.deviceCode,
@@ -92,14 +92,14 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
       );
       switch (reply.kind) {
         case rust.SponsorPollKind.token:
-          return reply.text;
+          return reply.token;
         case rust.SponsorPollKind.pending:
           continue;
         case rust.SponsorPollKind.slowDown:
           interval += const Duration(seconds: 5);
           continue;
         case rust.SponsorPollKind.failed:
-          throw GitHubSponsorAuthenticationException(reply.text);
+          throw _failure(reply.failure);
       }
     }
 
@@ -132,9 +132,8 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
     final rust.SponsorVerifyReply reply = rust.readSponsorVerification(
       status: response.statusCode,
       body: response.bodyBytes,
-      sponsorableLogin: _config.sponsorableLogin,
     );
-    _throwIfFailed(reply.error);
+    _throwIfFailed(reply.failure);
     return GitHubSponsorVerification(
       login: reply.login,
       hasActiveMonthlySponsorship: reply.hasActiveMonthlySponsorship,
@@ -147,12 +146,74 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
     await LinthraBridgeLoader.ensureReady();
     final rust.SponsorRequests requests = rust.sponsorRequests();
     if (!isConfigured) {
-      throw GitHubSponsorAuthenticationException(requests.notConfigured);
+      throw const GitHubSponsorAuthenticationException(
+        'GitHub sponsor verification is not configured in this build.',
+        fault: GitHubSponsorFault.notConfigured,
+      );
     }
     return requests;
   }
 
-  void _throwIfFailed(String? message) {
-    if (message != null) throw GitHubSponsorAuthenticationException(message);
+  void _throwIfFailed(rust.SponsorFailure? failure) {
+    if (failure != null) throw _failure(failure);
+  }
+
+  /// The exception for a failure the Rust core read, its English message
+  /// for logs. A failed poll always carries one; a missing one reads as an
+  /// answer that isn't GitHub's.
+  GitHubSponsorAuthenticationException _failure(
+    rust.SponsorFailure? failure,
+  ) {
+    if (failure == null) {
+      return const GitHubSponsorAuthenticationException(
+        'GitHub returned an invalid response.',
+        fault: GitHubSponsorFault.invalidResponse,
+      );
+    }
+    final (GitHubSponsorFault fault, String message) = switch (failure.kind) {
+      rust.SponsorFailureKind.httpStatus => (
+          GitHubSponsorFault.httpStatus,
+          'GitHub returned HTTP ${failure.status}.',
+        ),
+      rust.SponsorFailureKind.invalidResponse => (
+          GitHubSponsorFault.invalidResponse,
+          'GitHub returned an invalid response.',
+        ),
+      rust.SponsorFailureKind.missingField => (
+          GitHubSponsorFault.missingField,
+          'GitHub response is missing ${failure.field}.',
+        ),
+      rust.SponsorFailureKind.authorizationFailed => (
+          GitHubSponsorFault.authorizationFailed,
+          failure.description ??
+              'GitHub authorization failed: ${failure.error}.',
+        ),
+      rust.SponsorFailureKind.codeExpired => (
+          GitHubSponsorFault.codeExpired,
+          'The GitHub sign-in code expired. Start again.',
+        ),
+      rust.SponsorFailureKind.accessDenied => (
+          GitHubSponsorFault.accessDenied,
+          'GitHub sign-in was cancelled.',
+        ),
+      rust.SponsorFailureKind.noToken => (
+          GitHubSponsorFault.noToken,
+          'GitHub did not return an access token.',
+        ),
+      rust.SponsorFailureKind.tokenRefused => (
+          GitHubSponsorFault.tokenRefused,
+          'The saved GitHub authorization is no longer valid.',
+        ),
+      rust.SponsorFailureKind.notVerified => (
+          GitHubSponsorFault.notVerified,
+          'GitHub could not verify the sponsorship.',
+        ),
+      rust.SponsorFailureKind.sponsorAccountNotFound => (
+          GitHubSponsorFault.sponsorAccountNotFound,
+          'The GitHub sponsor account ${_config.sponsorableLogin} '
+              'was not found.',
+        ),
+    };
+    return GitHubSponsorAuthenticationException(message, fault: fault);
   }
 }

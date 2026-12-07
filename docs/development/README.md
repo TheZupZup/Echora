@@ -22,6 +22,7 @@ codebase tour.
 | [Unified library](unified-library.md) | Playing the same music from several sources at once |
 | [Playback source strategy](playback-source-strategy.md) | Which copy plays when a song is on more than one provider |
 | [Remote playback cache](remote-playback-cache.md) | Buffering ahead so remote playback does not cut out |
+| [Rust engine for Linux](linux-audio-engine.md) | A proposal for replacing libmpv with symphonia and cpal |
 
 ## Testing and maintenance
 

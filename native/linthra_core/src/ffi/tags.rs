@@ -152,6 +152,21 @@ pub unsafe extern "C" fn linthra_tags_track_number(result: *const TagsResult) ->
     })
 }
 
+/// The disc number, or 0 when there is none (a real one is always positive).
+///
+/// # Safety
+///
+/// As for [linthra_tags_status].
+#[no_mangle]
+pub unsafe extern "C" fn linthra_tags_disc_number(result: *const TagsResult) -> i64 {
+    crate::ffi::guard(0, || {
+        result
+            .as_ref()
+            .and_then(|r| r.tags.disc_number)
+            .unwrap_or(0)
+    })
+}
+
 /// The length in microseconds, or 0 when unknown (a real one is positive).
 ///
 /// # Safety
@@ -235,6 +250,7 @@ mod tests {
             assert_eq!(text(result, TAGS_ALBUM).as_deref(), Some("Album"));
             assert_eq!(text(result, 9), None);
             assert_eq!(linthra_tags_track_number(result), 3);
+            assert_eq!(linthra_tags_disc_number(result), 0);
             assert_eq!(linthra_tags_duration_micros(result), 3_000_000);
             let mut len = 0usize;
             let cover = linthra_tags_cover(result, &mut len);
@@ -269,6 +285,7 @@ mod tests {
             assert!(linthra_tags_text(ptr::null(), TAGS_TITLE, &mut len).is_null());
             assert_eq!(len, 0);
             assert!(linthra_tags_cover(ptr::null(), ptr::null_mut()).is_null());
+            assert_eq!(linthra_tags_disc_number(ptr::null()), 0);
             linthra_tags_free(ptr::null_mut());
         }
     }

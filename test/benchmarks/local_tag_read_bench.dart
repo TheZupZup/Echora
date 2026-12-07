@@ -2,8 +2,8 @@
 //
 // Times FilesystemLocalMetadataReader over a folder of FLAC, Ogg Vorbis,
 // Opus, MP3, M4A and WAV files (FLAC, Ogg, Opus and MP3 with covers), as a
-// first scan reads them: once with the Rust core reading the tags, once with
-// the package path (then a second read for the FLAC artists). Each
+// first scan reads them: once with the Rust core reading the tags, once on
+// the second track (the package, which reads after a core fault). Each
 // run gets an empty artwork cache, so every cover is extracted and stored.
 //
 // Named `_bench.dart` so `flutter test` does not pick it up. Run it with:
