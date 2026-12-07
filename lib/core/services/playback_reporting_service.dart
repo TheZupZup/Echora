@@ -2,25 +2,9 @@ import 'dart:async';
 
 import '../models/playback_state.dart';
 import '../models/track.dart';
-import 'playback_history_recorder.dart';
+import '../native/api/play_reports.dart' as rust;
+import 'play_report_rules.dart';
 import 'server_playback_reporter.dart';
-
-/// What the service last told reporters about the current track, so raw state
-/// emissions (several a second while playing) collapse into the few lifecycle
-/// transitions a server cares about.
-enum _ReportedPhase {
-  /// Nothing reported yet for this track (it may still be loading).
-  none,
-
-  /// Last report said the track is playing.
-  playing,
-
-  /// Last report said the track is paused.
-  paused,
-
-  /// Last report said playback stopped; a later play reports a fresh start.
-  stopped,
-}
 
 /// Watches live playback and reports its lifecycle to the
 /// [ServerPlaybackReporter] — the bridge that makes the user's own media
@@ -74,19 +58,13 @@ class PlaybackReportingService {
   late final StreamSubscription<PlaybackState> _subscription;
 
   Track? _track;
-  _ReportedPhase _phase = _ReportedPhase.none;
-  DateTime? _lastProgressAt;
 
-  /// The last real position/duration observed for [_track]. Kept because a
-  /// stop or error emits a *fresh* state whose position is zero — reporting
-  /// that would tell the server the user stopped at 0:00 regardless of where
-  /// they actually were.
-  Duration _lastPosition = Duration.zero;
-  Duration _lastDuration = Duration.zero;
-
-  /// The furthest position reached in the current play of [_track], which is
-  /// what tells a replay of the same track (see [_isReplay]) from a seek.
-  Duration _furthest = Duration.zero;
+  /// What the service last told the servers about [_track], and the last
+  /// real position and duration seen for it (a stop emits a fresh state whose
+  /// position is zero, which would report the user stopped at 0:00). The
+  /// rules that read and change it are the Rust core's
+  /// (native/linthra_core/src/play_reports.rs, `report_step`).
+  rust.ReportMemory _memory = freshReportMemory;
 
   /// Pending reporter calls, dispatched strictly in order, one at a time.
   /// Each was built when its event happened, against the reporter as it
@@ -100,127 +78,61 @@ class PlaybackReportingService {
   Future<void>? _disposal;
 
   void _onState(PlaybackState state) {
-    final Track? track = state.currentTrack;
+    final Track? next = state.currentTrack;
     final Track? previous = _track;
-
-    if (track?.uri != previous?.uri) {
-      // The queue moved (skip, natural advance, a same-id provider fallback, or
-      // cleared to nothing). Compare by uri so a fallback that swaps providers
-      // but keeps the bare id (jellyfin:101 → subsonic:101) still closes the
-      // outgoing session and opens one for the copy actually playing. Tell
-      // reporters even when the new track never starts, so the outgoing track's
-      // session is always closed.
-      if (previous != null && _isActive) {
-        final Track? next = track;
-        _enqueue((ServerPlaybackReporter reporter) =>
-            reporter.onTrackChanged(previous, next));
-      }
-      _track = track;
-      _phase = _ReportedPhase.none;
-      _lastPosition = Duration.zero;
-      _lastDuration = Duration.zero;
-      _furthest = Duration.zero;
-    }
-
-    final Track? current = _track;
-    if (current == null) return;
-
-    // The same track starting over is a new play too. Repeat-one replays the
-    // track in place (and so does repeat-all with one track queued): the
-    // controller seeks it back to the start, with no track change and no
-    // completed status in between. Unreported, a server would hear one play
-    // stretched over every pass, and count (or scrobble) none of them.
-    if (_isActive && _isReplay(state)) {
-      final Duration end = _furthest;
-      final Duration length = _lastDuration;
-      _phase = _ReportedPhase.stopped;
-      _enqueue((ServerPlaybackReporter reporter) =>
-          reporter.onPlaybackStopped(current, end, length));
-      _lastPosition = Duration.zero;
-      _furthest = Duration.zero;
-    }
-
-    // Prefer the engine's live values; fall back to the catalog's duration
-    // (and the last observed position for the zeroed stop/error states).
-    final Duration duration =
-        state.duration > Duration.zero ? state.duration : current.duration;
-    if (state.position > Duration.zero) _lastPosition = state.position;
-    if (state.position > _furthest) _furthest = state.position;
-    if (duration > Duration.zero) _lastDuration = duration;
-
-    switch (state.status) {
-      case PlaybackStatus.playing:
-        final Duration position = state.position;
-        switch (_phase) {
-          case _ReportedPhase.none:
-          case _ReportedPhase.stopped:
-            _phase = _ReportedPhase.playing;
-            // A play of its own (the song played again after it ended or was
-            // stopped): how far an earlier one got, already reported, or a
-            // place it was put back at before it played, is not this one's.
-            _furthest = position;
-            _lastProgressAt = _now();
-            _enqueue((ServerPlaybackReporter reporter) =>
-                reporter.onPlaybackStarted(current, position, duration));
-          case _ReportedPhase.paused:
-            _phase = _ReportedPhase.playing;
-            _lastProgressAt = _now();
-            _enqueue((ServerPlaybackReporter reporter) =>
-                reporter.onPlaybackResumed(current, position, duration));
-          case _ReportedPhase.playing:
-            final DateTime now = _now();
-            final DateTime? last = _lastProgressAt;
-            if (last == null || now.difference(last) >= progressInterval) {
-              _lastProgressAt = now;
-              _enqueue((ServerPlaybackReporter reporter) =>
-                  reporter.onPlaybackProgress(current, position, duration));
-            }
-        }
-      case PlaybackStatus.paused:
-        if (_phase == _ReportedPhase.playing) {
-          final Duration position = state.position;
-          _phase = _ReportedPhase.paused;
-          _enqueue((ServerPlaybackReporter reporter) =>
-              reporter.onPlaybackPaused(current, position, duration));
-        }
-      case PlaybackStatus.idle:
-      case PlaybackStatus.completed:
-      case PlaybackStatus.error:
-        if (_isActive) {
-          // stop() and an error emit a fresh, zero-position state; report the
-          // last position actually observed so the server settles honestly.
-          final Duration position = _lastPosition;
-          final Duration lastDuration = _lastDuration;
-          _phase = _ReportedPhase.stopped;
-          _enqueue((ServerPlaybackReporter reporter) =>
-              reporter.onPlaybackStopped(current, position, lastDuration));
-        }
-      case PlaybackStatus.loading:
-      case PlaybackStatus.buffering:
-      case PlaybackStatus.reconnecting:
-        // Indeterminate: keep the last reported phase. A re-buffer / reconnect
-        // stays "playing"; a fresh load reports nothing until it actually plays.
-        break;
-    }
+    final rust.ReportStep step = reportStep(
+      _memory,
+      uri: next?.uri,
+      status: rust.PlayStatus.values[state.status.index],
+      positionUs: state.position.inMicroseconds,
+      stateDurationUs: state.duration.inMicroseconds,
+      trackDurationUs: next?.duration.inMicroseconds ?? 0,
+      nowUs: _now().microsecondsSinceEpoch,
+      progressIntervalUs: progressInterval.inMicroseconds,
+    );
+    _memory = step.memory;
+    // The queue moved (skip, natural advance, a same-id provider fallback, or
+    // cleared to nothing). Compared by uri so a fallback that swaps providers
+    // but keeps the bare id (jellyfin:101 -> subsonic:101) still closes the
+    // outgoing session and opens one for the copy actually playing. Reporters
+    // hear of it even when the new track never starts.
+    _track = next;
+    _send(step, current: next, previous: previous, next: next);
   }
 
-  /// Whether the server currently believes this track has an open session.
-  bool get _isActive =>
-      _phase == _ReportedPhase.playing || _phase == _ReportedPhase.paused;
-
-  /// Whether [state] is the current track starting again after its play
-  /// reached the end, rather than a seek within it: the rule the
-  /// recent-playback history closes a pass by ([PlaybackHistoryRecorder]),
-  /// so the two never disagree about what one play is.
-  bool _isReplay(PlaybackState state) {
-    final Duration length = _lastDuration;
-    if (length <= Duration.zero) return false;
-    if (state.position > PlaybackHistoryRecorder.replayThreshold) return false;
-    if (_furthest <= PlaybackHistoryRecorder.replayThreshold) return false;
-    // The end tolerance, capped at a quarter of a short track.
-    final Duration quarter = length ~/ 4;
-    const Duration tolerance = PlaybackHistoryRecorder.endTolerance;
-    return _furthest >= length - (quarter < tolerance ? quarter : tolerance);
+  /// Queues what [step] says to report, in its order. A change of track is
+  /// told with the track before it and the one after; the rest go with
+  /// [current].
+  void _send(
+    rust.ReportStep step, {
+    required Track? current,
+    Track? previous,
+    Track? next,
+  }) {
+    for (final rust.PlayReport report in step.reports) {
+      final Duration position = Duration(microseconds: report.positionUs);
+      final Duration duration = Duration(microseconds: report.durationUs);
+      if (report.kind == rust.ReportKind.trackChanged) {
+        _enqueue((ServerPlaybackReporter reporter) =>
+            reporter.onTrackChanged(previous, next));
+        continue;
+      }
+      final Track? track = current;
+      if (track == null) continue;
+      _enqueue((ServerPlaybackReporter reporter) => switch (report.kind) {
+            rust.ReportKind.started =>
+              reporter.onPlaybackStarted(track, position, duration),
+            rust.ReportKind.progress =>
+              reporter.onPlaybackProgress(track, position, duration),
+            rust.ReportKind.paused =>
+              reporter.onPlaybackPaused(track, position, duration),
+            rust.ReportKind.resumed =>
+              reporter.onPlaybackResumed(track, position, duration),
+            rust.ReportKind.stopped ||
+            rust.ReportKind.trackChanged =>
+              reporter.onPlaybackStopped(track, position, duration),
+          });
+    }
   }
 
   void _enqueue(
@@ -273,13 +185,8 @@ class PlaybackReportingService {
 
   Future<void> _dispose() async {
     await _subscription.cancel();
-    final Track? track = _track;
-    if (track != null && _isActive) {
-      final Duration position = _lastPosition;
-      final Duration duration = _lastDuration;
-      _phase = _ReportedPhase.stopped;
-      _enqueue((ServerPlaybackReporter reporter) =>
-          reporter.onPlaybackStopped(track, position, duration));
-    }
+    final rust.ReportStep step = reportDispose(_memory);
+    _memory = step.memory;
+    _send(step, current: _track);
   }
 }

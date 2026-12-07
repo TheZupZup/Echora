@@ -59,6 +59,7 @@ pub mod offline_files;
 pub mod optical;
 pub mod ordered;
 pub mod paging;
+pub mod play_reports;
 #[cfg(test)]
 mod playback_policy_cases_test;
 pub mod playback_rules;

@@ -4,6 +4,8 @@ import '../catalog/now_playing_match.dart';
 import '../models/playback_history.dart';
 import '../models/playback_state.dart';
 import '../models/track.dart';
+import '../native/api/play_reports.dart' as rust;
+import 'play_report_rules.dart';
 
 /// Notified when a track has left the player, with how it left.
 typedef PlaybackHistoryRecord = void Function(
@@ -34,7 +36,7 @@ typedef PlaybackHistoryRecord = void Function(
 /// the outgoing track is judged on how far it actually got:
 ///
 ///  * it reached its end (within [endTolerance], clamped for short tracks —
-///    see [_endThreshold]) → [PlaybackHistoryOutcome.completed];
+///   , the rule in `play_reports.rs`) → [PlaybackHistoryOutcome.completed];
 ///  * a [PlaybackStatus.completed] state arrived for it (the queue ran out with
 ///    repeat off, so there is no track change to observe) → completed, recorded
 ///    right then;
@@ -44,7 +46,7 @@ typedef PlaybackHistoryRecord = void Function(
 /// *same* track starts again, and the controller publishes no `completed`
 /// status for it (`_onCompleted` replays without emitting). Left alone, the
 /// second pass would inherit the first pass's furthest position and a skip
-/// halfway through it would be recorded as a completed play. [_isReplay]
+/// halfway through it would be recorded as a completed play. the replay rule
 /// closes each pass at the restart instead.
 ///
 /// A track that never actually started — a load that errored, a queue restored
@@ -81,19 +83,10 @@ class PlaybackHistoryRecorder {
   /// The track currently being watched, or null when nothing is loaded.
   Track? _observed;
 
-  /// The furthest position seen for [_observed]. Furthest, not latest: seeking
-  /// backwards near the end must not turn a finished track into a skip.
-  Duration _furthest = Duration.zero;
-
-  /// The last non-zero duration seen for [_observed].
-  Duration _duration = Duration.zero;
-
-  /// Whether playback ever really got going for [_observed].
-  bool _started = false;
-
-  /// Whether [_observed] has already been reported, so a completed track that
-  /// is then replaced cannot be recorded twice.
-  bool _reported = false;
+  /// What the recorder knows of [_observed]: how far it got, whether audio
+  /// really played, whether it was recorded. Read and changed by the Rust
+  /// core's rule (native/linthra_core/src/play_reports.rs, `history_step`).
+  rust.HistoryMemory _memory = freshHistoryMemory;
 
   /// Begins observing. Idempotent: calling it twice never adds a second
   /// listener, which is what keeps this from ever double-recording.
@@ -101,108 +94,38 @@ class PlaybackHistoryRecorder {
     _subscription ??= _states.listen(onState);
   }
 
-  /// Feeds one state in. Public so the transition rules can be exercised
-  /// without a stream, and used by [start] as the listener.
+  /// Reads one playback state: the Rust core's rule says what it means for
+  /// the track being watched, and this reports it.
   void onState(PlaybackState state) {
     final Track? current = state.currentTrack;
     final Track? observed = _observed;
-
-    if (observed != null &&
-        (current == null ||
-            !isCurrentPlaybackTrack(observed, current) ||
-            _isReplay(state))) {
-      _flush();
-      _begin(current);
-    } else if (observed == null && current != null) {
-      _begin(current);
-    }
-    if (_observed == null) return;
-
-    if (state.position > _furthest) _furthest = state.position;
-    if (state.duration > Duration.zero) _duration = state.duration;
-    switch (state.status) {
-      case PlaybackStatus.playing:
-      case PlaybackStatus.buffering:
-      case PlaybackStatus.reconnecting:
-        _started = true;
-      case PlaybackStatus.paused:
-        // Deliberately does *not* start an observation. A paused state is not
-        // evidence that audio played: a crash-restored queue is loaded paused
-        // on purpose, and the engine reaches paused/ready before an autoplay
-        // call takes effect. It only preserves a `_started` an active status
-        // already set, so pausing a track that did play still records it.
-        break;
-      case PlaybackStatus.completed:
-        _started = true;
-        // The queue ran out with repeat off: no track change will ever follow,
-        // so this is the only chance to record it.
-        if (!_reported) {
-          _reported = true;
-          _onPlayed(_observed!, PlaybackHistoryOutcome.completed, _now());
-        }
-      case PlaybackStatus.idle:
-      case PlaybackStatus.loading:
-      case PlaybackStatus.error:
-        break;
-    }
-  }
-
-  /// Whether [state] is the same track starting *again* rather than continuing.
-  ///
-  /// The signal is a position that has jumped back to the very beginning after
-  /// the track had already reached its end — which is exactly what repeat-one
-  /// produces (`_replayCurrent` seeks to zero and plays) and what an ordinary
-  /// seek does not: a listener scrubbing backwards lands somewhere in the
-  /// track, not at [replayThreshold] from zero, and a track that never reached
-  /// its end is not replaying anything.
-  bool _isReplay(PlaybackState state) =>
-      _started &&
-      _reachedEnd &&
-      state.position <= replayThreshold &&
-      _furthest > replayThreshold;
-
-  /// Reports the track being watched, if it earned an entry.
-  void _flush() {
-    final Track? outgoing = _observed;
-    if (outgoing == null || _reported || !_started) return;
-    _reported = true;
-    _onPlayed(
-      outgoing,
-      _reachedEnd
-          ? PlaybackHistoryOutcome.completed
-          : PlaybackHistoryOutcome.skipped,
-      _now(),
+    final rust.HistoryStep step = historyStep(
+      _memory,
+      hasCurrent: current != null,
+      sameTrack: observed != null &&
+          current != null &&
+          isCurrentPlaybackTrack(observed, current),
+      status: rust.PlayStatus.values[state.status.index],
+      positionUs: state.position.inMicroseconds,
+      durationUs: state.duration.inMicroseconds,
     );
+    _memory = step.memory;
+    final rust.HistoryOutcome? flushed = step.flushed;
+    if (flushed != null && observed != null) {
+      _onPlayed(observed, _outcome(flushed), _now());
+    }
+    if (step.begins) _observed = current;
+    final Track? watched = _observed;
+    if (step.completed && watched != null) {
+      _onPlayed(watched, PlaybackHistoryOutcome.completed, _now());
+    }
   }
 
-  /// The position at or past which a track counts as finished.
-  ///
-  /// [endTolerance] is a *fixed* two seconds, which is right for a song and
-  /// nonsense for a two-second interlude: subtracting it there yields a
-  /// threshold of zero or less, and every skip of a short track would be
-  /// recorded as a completed play. The tolerance is therefore capped at a
-  /// quarter of the track, so it always leaves something to fall short of.
-  Duration get _endThreshold {
-    final Duration quarter = _duration ~/ 4;
-    return _duration - (quarter < endTolerance ? quarter : endTolerance);
-  }
-
-  /// Whether the observed track got far enough to count as played to the end.
-  ///
-  /// Requires actual progress as well: a track sitting at position zero has not
-  /// finished, however short it is.
-  bool get _reachedEnd =>
-      _duration > Duration.zero &&
-      _furthest > Duration.zero &&
-      _furthest >= _endThreshold;
-
-  void _begin(Track? track) {
-    _observed = track;
-    _furthest = Duration.zero;
-    _duration = Duration.zero;
-    _started = false;
-    _reported = false;
-  }
+  static PlaybackHistoryOutcome _outcome(rust.HistoryOutcome outcome) =>
+      switch (outcome) {
+        rust.HistoryOutcome.completed => PlaybackHistoryOutcome.completed,
+        rust.HistoryOutcome.skipped => PlaybackHistoryOutcome.skipped,
+      };
 
   Future<void> dispose() async {
     final StreamSubscription<PlaybackState>? subscription = _subscription;
