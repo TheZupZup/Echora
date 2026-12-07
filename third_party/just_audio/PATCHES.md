@@ -6,7 +6,7 @@ actually decode, and both of those caused #674: on an Android 7 device with no
 FLAC decoder, a FLAC track "played" in complete silence, with the session
 reporting PLAYING, the position advancing and no error anywhere. Everything
 here is upstream source except the hunks in [`upstream.patch`](upstream.patch):
-four changes in `android/.../AudioPlayer.java`, plus a tooling-only exclusion
+five changes in `android/.../AudioPlayer.java`, plus a tooling-only exclusion
 in `analysis_options.yaml`.
 
 ## Provenance
@@ -38,7 +38,7 @@ implementation are untouched. Linux keeps using `just_audio_media_kit`.
 
 ## The patch
 
-Four changes to `android/src/main/java/com/ryanheise/just_audio/AudioPlayer.java`.
+Five changes to `android/src/main/java/com/ryanheise/just_audio/AudioPlayer.java`.
 
 **1. Extension renderers after the platform ones.** The player is built with a
 `DefaultRenderersFactory` in `EXTENSION_RENDERER_MODE_ON` instead of the
@@ -84,6 +84,15 @@ of the song where one exists and never retries the same bytes.
 codec name, or `libflac` for the fallback), so an `adb logcat` from a field
 report shows which path actually played. Decoder names only; nothing about the
 media or its location.
+
+**3b. The audio format, for the "show audio quality" line.** The same listener
+also records what ExoPlayer announces about the audio: the MIME type, sample
+rate, channel count and bitrate going into the decoder
+(`onAudioInputFormatChanged`), and the encoding and sample rate the
+`AudioTrack` was opened with (`onAudioTrackInitialized`). They sit in a static
+map, cleared by `load()`, which the app reads through
+`AudioPlayer.audioFormatSnapshot()` from its own platform channel. Integers
+and a MIME type only; the method and event channel protocol is untouched.
 
 **4. An error releases a pending seek.** Upstream answers `seek()` only from
 the READY that follows it, and a source that fails never gets there, so a seek

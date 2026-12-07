@@ -82,6 +82,35 @@ void main() {
     });
   });
 
+  group('AudioQualityLabel output stage', () {
+    test('shows a 96 kHz FLAC that reaches the mixer as 16-bit', () {
+      const AudioStreamQuality quality = AudioStreamQuality(
+        codec: 'flac',
+        sampleRateHz: 96000,
+        outputSampleRateHz: 96000,
+        outputBitDepth: 16,
+      );
+      expect(
+        AudioQualityLabel.text(en, quality),
+        'FLAC · Lossless · 96 kHz · out 16-bit',
+      );
+    });
+
+    test('names a resample and float output', () {
+      const AudioStreamQuality quality = AudioStreamQuality(
+        codec: 'flac',
+        sampleRateHz: 96000,
+        outputSampleRateHz: 48000,
+        outputBitDepth: 32,
+        outputIsFloat: true,
+      );
+      expect(
+        AudioQualityLabel.text(en, quality),
+        'FLAC · Lossless · 96 kHz · out 48 kHz · out 32-bit float',
+      );
+    });
+  });
+
   test('semantics spell the units out', () {
     expect(
       AudioQualityLabel.semantics(

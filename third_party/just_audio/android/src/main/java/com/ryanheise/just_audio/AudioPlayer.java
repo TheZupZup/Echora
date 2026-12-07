@@ -8,7 +8,11 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.annotation.Nullable;
 import androidx.media3.common.C;
+import androidx.media3.common.Format;
+import androidx.media3.exoplayer.DecoderReuseEvaluation;
+import androidx.media3.exoplayer.audio.AudioSink;
 import androidx.media3.exoplayer.DefaultLivePlaybackSpeedControl;
 import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.analytics.AnalyticsListener;
@@ -749,6 +753,7 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
 
     private void load(final MediaSource mediaSource, final long initialPosition, final Integer initialIndex, final Result result) {
         unsupportedAudioReported = false;
+        clearAudioFormat();
         this.initialPos = initialPosition;
         this.initialIndex = initialIndex;
         currentIndex = initialIndex != null ? initialIndex : 0;
@@ -870,7 +875,56 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
                 long initializationDurationMs) {
             Log.i(TAG, "Audio decoder: " + decoderName);
         }
+
+        @Override
+        public void onAudioInputFormatChanged(
+                AnalyticsListener.EventTime eventTime,
+                Format format,
+                @Nullable DecoderReuseEvaluation decoderReuseEvaluation) {
+            putAudioFormat("inputMimeType", format.sampleMimeType);
+            putAudioFormat("inputSampleRate", format.sampleRate);
+            putAudioFormat("inputChannelCount", format.channelCount);
+            putAudioFormat("inputBitrate", format.averageBitrate);
+        }
+
+        @Override
+        public void onAudioTrackInitialized(
+                AnalyticsListener.EventTime eventTime,
+                AudioSink.AudioTrackConfig audioTrackConfig) {
+            putAudioFormat("outputEncoding", audioTrackConfig.encoding);
+            putAudioFormat("outputSampleRate", audioTrackConfig.sampleRate);
+        }
     };
+
+    // The format of the audio the player is working on, for the "show audio
+    // quality" line: what went into the decoder and what the AudioTrack was
+    // opened with. Numbers and a MIME type only, nothing about the media or its
+    // location. Static because Linthra reads it from outside the plugin, and
+    // the app only ever has the one player.
+    private static final Object audioFormatLock = new Object();
+    private static final Map<String, Object> audioFormat = new HashMap<>();
+
+    private static void clearAudioFormat() {
+        synchronized (audioFormatLock) {
+            audioFormat.clear();
+        }
+    }
+
+    private static void putAudioFormat(String key, @Nullable Object value) {
+        // Format.NO_VALUE (-1) and C.RATE_UNSET_INT mean "not stated".
+        if (value == null || (value instanceof Integer && (Integer) value <= 0)) {
+            return;
+        }
+        synchronized (audioFormatLock) {
+            audioFormat.put(key, value);
+        }
+    }
+
+    public static Map<String, Object> audioFormatSnapshot() {
+        synchronized (audioFormatLock) {
+            return new HashMap<>(audioFormat);
+        }
+    }
 
     private void setAudioAttributes(int contentType, int flags, int usage) {
         AudioAttributes.Builder builder = new AudioAttributes.Builder();

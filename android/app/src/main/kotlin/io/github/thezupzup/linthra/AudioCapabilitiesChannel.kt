@@ -50,6 +50,11 @@ class AudioCapabilitiesChannel(
                             result.error("audio_capabilities", it.javaClass.simpleName, null)
                         },
                     )
+                // The format ExoPlayer last announced, kept by the vendored
+                // just_audio (PATCHES.md, hunk 3). A copy of a small map: no
+                // worker needed, and nothing is asked of the player.
+                "getAudioOutput" ->
+                    result.success(com.ryanheise.just_audio.AudioPlayer.audioFormatSnapshot())
                 else -> result.notImplemented()
             }
         }
