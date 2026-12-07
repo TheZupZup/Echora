@@ -73,6 +73,9 @@ dependencies:
   # only by SharedPreferencesSelectedMusicFolderRepository, behind the
   # SelectedMusicFolderRepository interface.
   shared_preferences: ^2.3.3
+  # Held below 2.5 for the same reason as path_provider_android (#681): 2.5
+  # depends on jni. See docs/development/dependency-updates.md.
+  shared_preferences_android: ">=2.4.11 <2.5.0"
   # Already in the tree through shared_preferences; declared directly because
   # LinuxSharedPreferencesStore implements its store interface, so a save on
   # Linux replaces the file atomically instead of rewriting it in place.

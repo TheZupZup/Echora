@@ -219,7 +219,7 @@ class SafDocumentScanner(
         val documents = ArrayList<Map<String, String?>>()
         val cueSheets = ArrayList<Map<String, Any?>>()
         // The covers this walk extracts or reuses; see SafArtworkCache.
-        val artwork = SafArtworkCache(File(context.cacheDir, ARTWORK_CACHE_DIR))
+        val artwork = SafArtworkCache(File(context.cacheDir, SafArtworkCache.DIR_NAME))
         var filesVisited = 0
         var foldersVisited = 0
         var readFailures = 0
@@ -485,26 +485,10 @@ class SafDocumentScanner(
         artwork: SafArtworkCache,
         sizeBytes: Long?,
         lastModifiedMs: Long?,
-    ): String? {
-        return try {
-            val document = uri.toString()
-            artwork.cached(document, sizeBytes, lastModifiedMs)?.let {
-                return Uri.fromFile(it).toString()
-            }
-            // Not cached for the file as it is now. A cover cached for it
-            // before is from bytes it no longer has, whether or not it has a
-            // cover now.
-            artwork.dropOtherVersions(document, sizeBytes, lastModifiedMs)
-            val picture = retriever.embeddedPicture
-            if (picture == null || picture.isEmpty()) {
-                return null
-            }
-            artwork.store(document, sizeBytes, lastModifiedMs, picture)
-                ?.let { Uri.fromFile(it).toString() }
-        } catch (e: Exception) {
-            null
-        }
-    }
+    ): String? =
+        artwork.resolve(uri.toString(), sizeBytes, lastModifiedMs) {
+            retriever.embeddedPicture
+        }?.let { Uri.fromFile(it).toString() }
 
     /** Raised inside [walk] when a newer scan superseded this one. */
     private class ScanSuperseded : Exception()
@@ -538,10 +522,6 @@ class SafDocumentScanner(
 
         private val AUDIO_EXTENSIONS =
             listOf(".mp3", ".flac", ".m4a", ".aac", ".ogg", ".opus", ".wav")
-
-        // Subfolder of cacheDir holding extracted embedded cover art. App-private
-        // and OS-reclaimable; never contains a user file name or path.
-        private const val ARTWORK_CACHE_DIR = "linthra_local_artwork"
 
         // Cap on a sidecar lyrics file we'll read into memory. Real .lrc/.txt
         // lyrics are a few KB; a larger match is more likely a wrong document
