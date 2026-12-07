@@ -24,6 +24,14 @@ abstract final class LinthraBridgeLoader {
   /// [ensureReady].
   static bool get isUp => _up;
 
+  /// Throws [RustCoreUnavailable] unless the bridge is up already: what a
+  /// synchronous call checks first, since it can't start the bridge itself
+  /// and the generated call would only fail with a plain [StateError].
+  static void requireUp() {
+    if (_up) return;
+    throw RustCoreUnavailable("The Rust core's bridge isn't up.");
+  }
+
   /// Starts the bridge on first use, and throws when it can't start.
   ///
   /// Once it is up this returns without waiting on [ready]'s future, which

@@ -4,6 +4,7 @@ import 'local_music_roots.dart';
 import 'local_root_availability.dart';
 import 'local_root_fault.dart';
 import 'local_root_probe.dart';
+import 'local_root_rules.dart';
 
 /// Tracks whether each configured local music folder is reachable, and notices
 /// when one that was away comes back.
@@ -136,8 +137,9 @@ class LocalRootAvailabilityMonitor {
   /// and it clears only that root.
   Future<void> syncRoots(List<String> roots) async {
     if (_disposed) return;
-    final List<String> wanted = LocalMusicRoots.normalize(roots);
-    final Set<String> keep = wanted.toSet();
+    final ({List<String> wanted, List<String> fresh}) plan =
+        LocalRootRules.syncPlan(_roots.keys.toList(growable: false), roots);
+    final Set<String> keep = plan.wanted.toSet();
     final int before = _roots.length;
     _roots.removeWhere((String root, _) => !keep.contains(root));
     _requeued.removeWhere((String root) => !keep.contains(root));
@@ -146,11 +148,9 @@ class LocalRootAvailabilityMonitor {
     // afresh instead of waiting on the listing stuck on the old mount.
     _pending.removeWhere((String root, _) => !keep.contains(root));
     _stuck.removeWhere((String root) => !keep.contains(root));
-    final List<String> fresh = <String>[];
-    for (final String root in wanted) {
-      if (_roots.containsKey(root)) continue;
+    final List<String> fresh = plan.fresh;
+    for (final String root in fresh) {
       _roots[root] = LocalRootState.checking(root);
-      fresh.add(root);
     }
     if (fresh.isNotEmpty || _roots.length != before) _publish();
     await _probeRoots(fresh);
@@ -262,21 +262,16 @@ class LocalRootAvailabilityMonitor {
         changed |= _roots.remove(root) != null;
         continue;
       }
-      final LocalRootState? before = _roots[root];
-      final bool wasUnavailable = before?.isUnavailable ?? false;
       // A folder a scan found empty while the library has music from it stays
       // that way while it still holds nothing: on its own, the probe can't
       // tell a mount point waiting for its share from a folder that is just
       // empty, and taking it for back would rescan it on every poll.
       // The share coming back brings files, and that reads as back.
-      final LocalRootFault? fault = answer.isAvailable &&
-              answer.holdsNothing &&
-              before?.fault == LocalRootFault.empty
-          ? LocalRootFault.empty
-          : answer.fault;
-      final bool settled = _settle(root, fault: fault);
+      final ({LocalRootFault? fault, bool returned}) step =
+          LocalRootRules.probeStep(_roots[root], answer);
+      final bool settled = _settle(root, fault: step.fault);
       changed |= settled;
-      if (settled && fault == null && wasUnavailable) returned.add(root);
+      if (settled && step.returned) returned.add(root);
     }
     if (changed) _publish();
     return returned;
@@ -296,7 +291,7 @@ class LocalRootAvailabilityMonitor {
     if (pending == null) {
       final Future<LocalRootReading?> asked = _probe.inspect(
         root,
-        askHoldsNothing: _roots[root]?.fault == LocalRootFault.empty,
+        askHoldsNothing: LocalRootRules.asksHoldsNothing(_roots[root]?.fault),
       );
       pending = _pending[root] = asked;
       asked.whenComplete(() {
@@ -361,17 +356,18 @@ class LocalRootAvailabilityMonitor {
 
   void _syncPoll() {
     final Duration? interval = pollInterval;
-    final bool shouldPoll = !_disposed &&
-        _pollingEnabled &&
-        interval != null &&
-        interval > Duration.zero &&
-        _roots.values.any((LocalRootState state) => state.isUnavailable);
+    final bool shouldPoll = LocalRootRules.shouldPoll(
+      enabled: !_disposed && _pollingEnabled,
+      interval: interval,
+      anyUnavailable:
+          _roots.values.any((LocalRootState state) => state.isUnavailable),
+    );
     if (!shouldPoll) {
       _poll?.cancel();
       _poll = null;
       return;
     }
-    _poll ??= Timer.periodic(interval, (_) => unawaited(_pollOnce()));
+    _poll ??= Timer.periodic(interval!, (_) => unawaited(_pollOnce()));
   }
 
   /// One poll tick: ask only about the folders that are away. The ones that are

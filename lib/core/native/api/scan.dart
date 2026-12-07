@@ -8,6 +8,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import '../frb_generated.dart';
 
 // These functions are ignored because they are not marked as `pub`: `cwd`, `failed_walk`, `file_stamp`, `folder_walk`, `is_file_gone_with`, `stamp_file_with`, `stamp_files_with`, `walk_folder_with`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`, `clone`, `from`, `from`, `from`, `from`
 
 /// Walks `folder` for `NativeAudioFileScanner.listFiles` (see
 /// `scan::walk`), waiting at most `stall_limit_ms` for each next entry.
@@ -121,6 +122,54 @@ Uint32List localScanMovedAway(
     LinthraBridge.instance.api
         .crateApiScanLocalScanMovedAway(unseen: unseen, appeared: appeared);
 
+/// `classifyErrno`. A panic can't name the failure: unknown.
+LocalRootFaultKind localRootClassifyErrno({PlatformInt64? code}) =>
+    LinthraBridge.instance.api.crateApiScanLocalRootClassifyErrno(code: code);
+
+/// What a settled answer makes a folder. A panic reads the fault alone.
+LocalRootAvailabilityKind localRootSettled({LocalRootFaultKind? fault}) =>
+    LinthraBridge.instance.api.crateApiScanLocalRootSettled(fault: fault);
+
+/// One probe answer for a folder that was `before_availability` (none when
+/// it is no longer tracked) with `before_fault`. A panic takes the reading
+/// as it is and announces no return: a rescan nobody asked for is the
+/// costlier mistake.
+LocalRootProbeStep localRootProbeStep(
+        {LocalRootAvailabilityKind? beforeAvailability,
+        LocalRootFaultKind? beforeFault,
+        LocalRootFaultKind? reading,
+        required bool holdsNothing}) =>
+    LinthraBridge.instance.api.crateApiScanLocalRootProbeStep(
+        beforeAvailability: beforeAvailability,
+        beforeFault: beforeFault,
+        reading: reading,
+        holdsNothing: holdsNothing);
+
+/// Whether a probe also asks if the folder holds any files. A panic doesn't
+/// ask, so nothing is walked.
+bool localRootAsksHoldsNothing({LocalRootFaultKind? fault}) =>
+    LinthraBridge.instance.api
+        .crateApiScanLocalRootAsksHoldsNothing(fault: fault);
+
+/// `syncRoots`'s plan for `selection`, given the folders `tracked` now. A
+/// panic keeps what is tracked and probes nothing new: no folder is
+/// dropped on a guess.
+LocalRootSyncPlan localRootsSyncPlan(
+        {required List<String> tracked, required List<String> selection}) =>
+    LinthraBridge.instance.api
+        .crateApiScanLocalRootsSyncPlan(tracked: tracked, selection: selection);
+
+/// Whether the return-trip poll runs. A panic doesn't poll: the app coming
+/// back on screen and Retry still re-probe.
+bool localRootsShouldPoll(
+        {required bool enabled,
+        PlatformInt64? intervalMicros,
+        required bool anyUnavailable}) =>
+    LinthraBridge.instance.api.crateApiScanLocalRootsShouldPoll(
+        enabled: enabled,
+        intervalMicros: intervalMicros,
+        anyUnavailable: anyUnavailable);
+
 /// A file's size and last-modified time (`LocalFileStamp`).
 class FileStamp {
   final PlatformInt64 sizeBytes;
@@ -190,6 +239,24 @@ class FolderWalk {
           failure == other.failure;
 }
 
+/// `LocalRootAvailability`, in the Dart enum's order.
+enum LocalRootAvailabilityKind {
+  checking,
+  available,
+  unavailable,
+  ;
+}
+
+/// `LocalRootFault`, in the Dart enum's order.
+enum LocalRootFaultKind {
+  missing,
+  permissionDenied,
+  unavailable,
+  unknown,
+  empty,
+  ;
+}
+
 class LocalRootMerge {
   final LocalRootStatus status;
   final int imported;
@@ -215,6 +282,28 @@ class LocalRootMerge {
           carriedOver == other.carriedOver;
 }
 
+/// What one probe answer does to a tracked folder.
+class LocalRootProbeStep {
+  final LocalRootFaultKind? fault;
+  final bool returned;
+
+  const LocalRootProbeStep({
+    this.fault,
+    required this.returned,
+  });
+
+  @override
+  int get hashCode => fault.hashCode ^ returned.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LocalRootProbeStep &&
+          runtimeType == other.runtimeType &&
+          fault == other.fault &&
+          returned == other.returned;
+}
+
 /// What became of one folder in the merge.
 enum LocalRootStatus {
   read,
@@ -223,6 +312,28 @@ enum LocalRootStatus {
   /// Read, but empty where the library has music: an unmounted drive.
   empty,
   ;
+}
+
+/// What tracking a selection means.
+class LocalRootSyncPlan {
+  final List<String> wanted;
+  final List<String> fresh;
+
+  const LocalRootSyncPlan({
+    required this.wanted,
+    required this.fresh,
+  });
+
+  @override
+  int get hashCode => wanted.hashCode ^ fresh.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LocalRootSyncPlan &&
+          runtimeType == other.runtimeType &&
+          wanted == other.wanted &&
+          fresh == other.fresh;
 }
 
 /// The merged catalog, as positions: row `i` is the scanned track

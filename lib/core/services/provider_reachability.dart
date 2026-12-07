@@ -1,4 +1,6 @@
+import '../native/api/reachability.dart' as rust;
 import 'reachability.dart';
+import 'reachability_rules.dart';
 
 /// A short-lived, per-provider memory of the last reachability outcome, so the
 /// app can stop hammering a server that just failed and instead fall straight to
@@ -36,18 +38,24 @@ abstract interface class ProviderReachability {
   void clear();
 }
 
-/// In-memory [ProviderReachability] with a per-entry time-to-live.
+/// In-memory [ProviderReachability] with a per-entry time-to-live, held by
+/// the Rust core (native/linthra_core/src/reachability.rs).
 ///
-/// Holds only a tiny map of `key -> (status, recordedAt)` on the heap; nothing
-/// is persisted, so a restart starts fresh (the safe default — it just re-probes
-/// once). The [clock] is injectable so tests can advance time deterministically
-/// without sleeping, and so the TTL logic is exercised without flakiness.
+/// Holds only a tiny map of `key -> (status, recordedAt)`; nothing is
+/// persisted, so a restart starts fresh (the safe default: it just re-probes
+/// once). The [clock] is injectable so tests can advance time
+/// deterministically without sleeping.
+///
+/// If the core breaks, [ReachabilityCore.rail] switches this to the Dart map
+/// below for the rest of the session, starting empty: what the core
+/// remembered is lost exactly as a restart would lose it.
 class CachingProviderReachability implements ProviderReachability {
   CachingProviderReachability({
     Duration ttl = defaultTtl,
     DateTime Function()? clock,
   })  : _ttl = ttl,
-        _now = clock ?? DateTime.now;
+        _now = clock ?? DateTime.now,
+        _second = _DartMemory(ttl);
 
   /// How long an outage is remembered by default. Anything that wants its next
   /// attempt to really reach the server, rather than be answered from this
@@ -55,40 +63,73 @@ class CachingProviderReachability implements ProviderReachability {
   static const Duration defaultTtl = Duration(seconds: 10);
 
   /// How long a remembered status stays valid. Short by design: it only needs to
-  /// span a burst of plays (an album), not a long absence — a server that
+  /// span a burst of plays (an album), not a long absence: a server that
   /// recovers should be retried within a few seconds, not minutes.
   final Duration _ttl;
   final DateTime Function() _now;
 
-  final Map<String, _Entry> _entries = <String, _Entry>{};
+  rust.ReachabilityMemory? _core;
+  final _DartMemory _second;
+
+  rust.ReachabilityMemory get _memory =>
+      _core ??= rust.ReachabilityMemory(ttlMicros: _ttl.inMicroseconds);
+
+  int get _nowMicros => _now().microsecondsSinceEpoch;
 
   @override
-  ReachabilityStatus? statusOf(String key) {
+  ReachabilityStatus? statusOf(String key) => ReachabilityCore.run(
+        () => ReachabilityCore.fromRust(
+          _memory.statusOf(key: key, nowMicros: _nowMicros),
+        ),
+        () => _second.statusOf(key, _now()),
+      );
+
+  @override
+  void record(String key, ReachabilityStatus status) => ReachabilityCore.run(
+        () => _memory.record(
+          key: key,
+          status: ReachabilityCore.toRust(status),
+          nowMicros: _nowMicros,
+        ),
+        () => _second.record(key, status, _now()),
+      );
+
+  @override
+  void forget(String key) => ReachabilityCore.run(
+        () => _memory.forget(key: key),
+        () => _second.forget(key),
+      );
+
+  @override
+  void clear() => ReachabilityCore.run(_memory.clear, _second.clear);
+}
+
+/// The second track of [CachingProviderReachability]: the memory as it was
+/// in Dart.
+class _DartMemory {
+  _DartMemory(this._ttl);
+
+  final Duration _ttl;
+  final Map<String, _Entry> _entries = <String, _Entry>{};
+
+  ReachabilityStatus? statusOf(String key, DateTime now) {
     final _Entry? entry = _entries[key];
     if (entry == null) return null;
-    if (_now().difference(entry.recordedAt) >= _ttl) {
-      // Aged out: drop it so the map can't grow without bound, and report
-      // "unknown" so the caller probes for a fresh answer.
+    if (now.difference(entry.recordedAt) >= _ttl) {
+      // Aged out: drop it so the map can't grow without bound.
       _entries.remove(key);
       return null;
     }
     return entry.status;
   }
 
-  @override
-  void record(String key, ReachabilityStatus status) {
-    _entries[key] = _Entry(status, _now());
+  void record(String key, ReachabilityStatus status, DateTime now) {
+    _entries[key] = _Entry(status, now);
   }
 
-  @override
-  void forget(String key) {
-    _entries.remove(key);
-  }
+  void forget(String key) => _entries.remove(key);
 
-  @override
-  void clear() {
-    _entries.clear();
-  }
+  void clear() => _entries.clear();
 }
 
 /// A remembered status and when it was recorded, for TTL comparison.

@@ -12,6 +12,7 @@ signing releases, and publishing them on each store.
 | [Verifying a release's artifacts](release-artifact-verification.md) | Checking that published files are the ones CI built |
 | [Store listing assets](listing-assets.md) | Icons, feature graphic and screenshots for the stores |
 | [Reddit release announcements](reddit-release-announcements.md) | The automated release post |
+| [Mastodon release announcements](mastodon-release-announcements.md) | The automated release toot |
 
 ## Google Play
 

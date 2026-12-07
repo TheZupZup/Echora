@@ -31,6 +31,7 @@ use crate::api::jellyfin::*;
 use crate::api::mpris::*;
 use crate::api::offline_files::*;
 use crate::api::plex::*;
+use crate::api::reachability::*;
 use crate::api::subsonic::*;
 use flutter_rust_bridge::for_generated::byteorder::{NativeEndian, ReadBytesExt, WriteBytesExt};
 use flutter_rust_bridge::for_generated::{transform_result_dco, Lifetimeable, Lockable};
@@ -44,7 +45,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.11.1";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -695795883;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 631990864;
 
 // Section: executor
 
@@ -3550,6 +3551,385 @@ fn wire__crate__api__plex__PlexPinPoll_poll_again_impl(
         },
     )
 }
+fn wire__crate__api__reachability__ReachabilityLedger_new_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "ReachabilityLedger_new",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::reachability::ReachabilityLedger::new())?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__reachability__ReachabilityLedger_settle_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "ReachabilityLedger_settle",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityLedger>,
+            >>::sse_decode(&mut deserializer);
+            let api_key = <String>::sse_decode(&mut deserializer);
+            let api_attempt = <i64>::sse_decode(&mut deserializer);
+            let api_outcome =
+                <crate::api::reachability::AttemptOutcome>::sse_decode(&mut deserializer);
+            let api_error = <Option<crate::api::reachability::ResolutionErrorKind>>::sse_decode(
+                &mut deserializer,
+            );
+            let api_remembers_outage = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::reachability::ReachabilityLedger::settle(
+                        &*api_that_guard,
+                        api_key,
+                        api_attempt,
+                        api_outcome,
+                        api_error,
+                        api_remembers_outage,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__reachability__ReachabilityLedger_start_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "ReachabilityLedger_start",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityLedger>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::reachability::ReachabilityLedger::start(&*api_that_guard),
+                )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__reachability__ReachabilityMemory_clear_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "ReachabilityMemory_clear",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>,
+            >>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok({
+                    crate::api::reachability::ReachabilityMemory::clear(&*api_that_guard);
+                })?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__reachability__ReachabilityMemory_forget_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "ReachabilityMemory_forget",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>,
+            >>::sse_decode(&mut deserializer);
+            let api_key = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok({
+                    crate::api::reachability::ReachabilityMemory::forget(&*api_that_guard, api_key);
+                })?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__reachability__ReachabilityMemory_new_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "ReachabilityMemory_new",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_ttl_micros = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::reachability::ReachabilityMemory::new(api_ttl_micros),
+                )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__reachability__ReachabilityMemory_record_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "ReachabilityMemory_record",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>,
+            >>::sse_decode(&mut deserializer);
+            let api_key = <String>::sse_decode(&mut deserializer);
+            let api_status =
+                <crate::api::reachability::ReachabilityStatus>::sse_decode(&mut deserializer);
+            let api_now_micros = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok = Result::<_, ()>::Ok({
+                    crate::api::reachability::ReachabilityMemory::record(
+                        &*api_that_guard,
+                        api_key,
+                        api_status,
+                        api_now_micros,
+                    );
+                })?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__reachability__ReachabilityMemory_status_of_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "ReachabilityMemory_status_of",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_that = <RustOpaqueMoi<
+                flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>,
+            >>::sse_decode(&mut deserializer);
+            let api_key = <String>::sse_decode(&mut deserializer);
+            let api_now_micros = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let mut api_that_guard = None;
+                let decode_indices_ =
+                    flutter_rust_bridge::for_generated::lockable_compute_decode_order(vec![
+                        flutter_rust_bridge::for_generated::LockableOrderInfo::new(
+                            &api_that, 0, false,
+                        ),
+                    ]);
+                for i in decode_indices_ {
+                    match i {
+                        0 => api_that_guard = Some(api_that.lockable_decode_sync_ref()),
+                        _ => unreachable!(),
+                    }
+                }
+                let api_that_guard = api_that_guard.unwrap();
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::reachability::ReachabilityMemory::status_of(
+                        &*api_that_guard,
+                        api_key,
+                        api_now_micros,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__subsonic__SubsonicWalk_album_read_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -4922,6 +5302,39 @@ fn wire__crate__api__local_network__local_network_is_vpn_interface_impl(
         },
     )
 }
+fn wire__crate__api__scan__local_root_asks_holds_nothing_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "local_root_asks_holds_nothing",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_fault =
+                <Option<crate::api::scan::LocalRootFaultKind>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::scan::local_root_asks_holds_nothing(api_fault),
+                )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__scan__local_root_canonicalize_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -4948,6 +5361,37 @@ fn wire__crate__api__scan__local_root_canonicalize_impl(
             transform_result_sse::<_, ()>((move || {
                 let output_ok =
                     Result::<_, ()>::Ok(crate::api::scan::local_root_canonicalize(api_root))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__scan__local_root_classify_errno_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "local_root_classify_errno",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_code = <Option<i64>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::scan::local_root_classify_errno(api_code))?;
                 Ok(output_ok)
             })())
         },
@@ -5018,6 +5462,81 @@ fn wire__crate__api__scan__local_root_owner_of_impl(
         },
     )
 }
+fn wire__crate__api__scan__local_root_probe_step_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "local_root_probe_step",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_before_availability =
+                <Option<crate::api::scan::LocalRootAvailabilityKind>>::sse_decode(
+                    &mut deserializer,
+                );
+            let api_before_fault =
+                <Option<crate::api::scan::LocalRootFaultKind>>::sse_decode(&mut deserializer);
+            let api_reading =
+                <Option<crate::api::scan::LocalRootFaultKind>>::sse_decode(&mut deserializer);
+            let api_holds_nothing = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::scan::local_root_probe_step(
+                    api_before_availability,
+                    api_before_fault,
+                    api_reading,
+                    api_holds_nothing,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__scan__local_root_settled_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "local_root_settled",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_fault =
+                <Option<crate::api::scan::LocalRootFaultKind>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::scan::local_root_settled(api_fault))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__scan__local_roots_normalize_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -5044,6 +5563,76 @@ fn wire__crate__api__scan__local_roots_normalize_impl(
             transform_result_sse::<_, ()>((move || {
                 let output_ok =
                     Result::<_, ()>::Ok(crate::api::scan::local_roots_normalize(api_roots))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__scan__local_roots_should_poll_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "local_roots_should_poll",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_enabled = <bool>::sse_decode(&mut deserializer);
+            let api_interval_micros = <Option<i64>>::sse_decode(&mut deserializer);
+            let api_any_unavailable = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::scan::local_roots_should_poll(
+                    api_enabled,
+                    api_interval_micros,
+                    api_any_unavailable,
+                ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__scan__local_roots_sync_plan_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "local_roots_sync_plan",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_tracked = <Vec<String>>::sse_decode(&mut deserializer);
+            let api_selection = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(crate::api::scan::local_roots_sync_plan(
+                    api_tracked,
+                    api_selection,
+                ))?;
                 Ok(output_ok)
             })())
         },
@@ -6761,6 +7350,113 @@ fn wire__crate__api__downloads__precache_room_impl(
         },
     )
 }
+fn wire__crate__api__reachability__reachability_fails_fast_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "reachability_fails_fast",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_remembered = <Option<crate::api::reachability::ReachabilityStatus>>::sse_decode(
+                &mut deserializer,
+            );
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::reachability::reachability_fails_fast(api_remembered),
+                )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__reachability__reachability_for_error_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "reachability_for_error",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_kind =
+                <crate::api::reachability::ResolutionErrorKind>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok = Result::<_, ()>::Ok(
+                    crate::api::reachability::reachability_for_error(api_kind),
+                )?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
+fn wire__crate__api__reachability__reachability_retries_quickly_impl(
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) -> flutter_rust_bridge::for_generated::WireSyncRust2DartSse {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_sync::<flutter_rust_bridge::for_generated::SseCodec, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "reachability_retries_quickly",
+            port: None,
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Sync,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_kind =
+                <crate::api::reachability::ResolutionErrorKind>::sse_decode(&mut deserializer);
+            let api_elapsed_micros = <i64>::sse_decode(&mut deserializer);
+            let api_may_retry = <bool>::sse_decode(&mut deserializer);
+            let api_has_pause = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            transform_result_sse::<_, ()>((move || {
+                let output_ok =
+                    Result::<_, ()>::Ok(crate::api::reachability::reachability_retries_quickly(
+                        api_kind,
+                        api_elapsed_micros,
+                        api_may_retry,
+                        api_has_pause,
+                    ))?;
+                Ok(output_ok)
+            })())
+        },
+    )
+}
 fn wire__crate__api__audiobookshelf__read_audiobookshelf_impl(
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
     rust_vec_len_: i32,
@@ -8017,6 +8713,12 @@ flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>
 );
 flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityLedger>
+);
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
+    flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>
+);
+flutter_rust_bridge::frb_generated_moi_arc_impl_value!(
     flutter_rust_bridge::for_generated::RustAutoOpaqueInner<SubsonicWalk>
 );
 
@@ -8120,6 +8822,26 @@ impl SseDecode for PlexPinPoll {
     }
 }
 
+impl SseDecode for ReachabilityLedger {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityLedger>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
+impl SseDecode for ReachabilityMemory {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <RustOpaqueMoi<
+            flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>,
+        >>::sse_decode(deserializer);
+        return flutter_rust_bridge::for_generated::rust_auto_opaque_decode_owned(inner);
+    }
+}
+
 impl SseDecode for SubsonicWalk {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -8212,6 +8934,26 @@ impl SseDecode
 
 impl SseDecode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
+    }
+}
+
+impl SseDecode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityLedger>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <usize>::sse_decode(deserializer);
+        return decode_rust_opaque_moi(inner);
+    }
+}
+
+impl SseDecode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -8430,6 +9172,33 @@ impl SseDecode for crate::api::caches::ArtworkTrim {
             order: var_order,
             total: var_total,
             target: var_target,
+        };
+    }
+}
+
+impl SseDecode for crate::api::reachability::AttemptOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::reachability::AttemptOutcome::Resolved,
+            1 => crate::api::reachability::AttemptOutcome::Offline,
+            2 => crate::api::reachability::AttemptOutcome::Failed,
+            _ => unreachable!("Invalid variant for AttemptOutcome: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::reachability::AttemptVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_record =
+            <Option<crate::api::reachability::ReachabilityStatus>>::sse_decode(deserializer);
+        let mut var_observe =
+            <Option<crate::api::reachability::ReachabilityStatus>>::sse_decode(deserializer);
+        return crate::api::reachability::AttemptVerdict {
+            record: var_record,
+            observe: var_observe,
         };
     }
 }
@@ -10079,6 +10848,34 @@ impl SseDecode for Vec<crate::api::subsonic::SubsonicSong> {
     }
 }
 
+impl SseDecode for crate::api::scan::LocalRootAvailabilityKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::scan::LocalRootAvailabilityKind::Checking,
+            1 => crate::api::scan::LocalRootAvailabilityKind::Available,
+            2 => crate::api::scan::LocalRootAvailabilityKind::Unavailable,
+            _ => unreachable!("Invalid variant for LocalRootAvailabilityKind: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::scan::LocalRootFaultKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::scan::LocalRootFaultKind::Missing,
+            1 => crate::api::scan::LocalRootFaultKind::PermissionDenied,
+            2 => crate::api::scan::LocalRootFaultKind::Unavailable,
+            3 => crate::api::scan::LocalRootFaultKind::Unknown,
+            4 => crate::api::scan::LocalRootFaultKind::Empty,
+            _ => unreachable!("Invalid variant for LocalRootFaultKind: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::scan::LocalRootMerge {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -10093,6 +10890,19 @@ impl SseDecode for crate::api::scan::LocalRootMerge {
     }
 }
 
+impl SseDecode for crate::api::scan::LocalRootProbeStep {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_fault =
+            <Option<crate::api::scan::LocalRootFaultKind>>::sse_decode(deserializer);
+        let mut var_returned = <bool>::sse_decode(deserializer);
+        return crate::api::scan::LocalRootProbeStep {
+            fault: var_fault,
+            returned: var_returned,
+        };
+    }
+}
+
 impl SseDecode for crate::api::scan::LocalRootStatus {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -10102,6 +10912,18 @@ impl SseDecode for crate::api::scan::LocalRootStatus {
             1 => crate::api::scan::LocalRootStatus::Failed,
             2 => crate::api::scan::LocalRootStatus::Empty,
             _ => unreachable!("Invalid variant for LocalRootStatus: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for crate::api::scan::LocalRootSyncPlan {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_wanted = <Vec<String>>::sse_decode(deserializer);
+        let mut var_fresh = <Vec<String>>::sse_decode(deserializer);
+        return crate::api::scan::LocalRootSyncPlan {
+            wanted: var_wanted,
+            fresh: var_fresh,
         };
     }
 }
@@ -10736,6 +11558,32 @@ impl SseDecode for Option<crate::api::jellyfin::JellyfinVersion> {
     }
 }
 
+impl SseDecode for Option<crate::api::scan::LocalRootAvailabilityKind> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::scan::LocalRootAvailabilityKind>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::scan::LocalRootFaultKind> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::scan::LocalRootFaultKind>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<crate::api::media_browser::MediaBrowsePageData> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -10813,6 +11661,32 @@ impl SseDecode for Option<crate::api::plex::PlexContainerRead> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<crate::api::plex::PlexContainerRead>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::reachability::ReachabilityStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::reachability::ReachabilityStatus>::sse_decode(
+                deserializer,
+            ));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<crate::api::reachability::ResolutionErrorKind> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<crate::api::reachability::ResolutionErrorKind>::sse_decode(
                 deserializer,
             ));
         } else {
@@ -11632,6 +12506,21 @@ impl SseDecode for crate::api::mpris::PortalTakes {
     }
 }
 
+impl SseDecode for crate::api::reachability::ReachabilityStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::reachability::ReachabilityStatus::Reachable,
+            1 => crate::api::reachability::ReachabilityStatus::NetworkUnavailable,
+            2 => crate::api::reachability::ReachabilityStatus::ServerUnreachable,
+            3 => crate::api::reachability::ReachabilityStatus::AuthFailure,
+            4 => crate::api::reachability::ReachabilityStatus::Timeout,
+            _ => unreachable!("Invalid variant for ReachabilityStatus: {}", inner),
+        };
+    }
+}
+
 impl SseDecode for crate::api::caches::RemoteCacheIndexRecord {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -11672,6 +12561,25 @@ impl SseDecode for crate::api::playback_policy::ReplayGainValues {
             track_peak: var_trackPeak,
             album_gain_db: var_albumGainDb,
             album_peak: var_albumPeak,
+        };
+    }
+}
+
+impl SseDecode for crate::api::reachability::ResolutionErrorKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => crate::api::reachability::ResolutionErrorKind::NotSignedIn,
+            1 => crate::api::reachability::ResolutionErrorKind::SessionExpired,
+            2 => crate::api::reachability::ResolutionErrorKind::ServerUnreachable,
+            3 => crate::api::reachability::ResolutionErrorKind::InvalidStream,
+            4 => crate::api::reachability::ResolutionErrorKind::ServerReturnedWebPage,
+            5 => crate::api::reachability::ResolutionErrorKind::StreamUnavailable,
+            6 => crate::api::reachability::ResolutionErrorKind::LocalFileMissing,
+            7 => crate::api::reachability::ResolutionErrorKind::MediaUnsupported,
+            8 => crate::api::reachability::ResolutionErrorKind::PlaybackEngineUnavailable,
+            _ => unreachable!("Invalid variant for ResolutionErrorKind: {}", inner),
         };
     }
 }
@@ -12473,54 +13381,54 @@ fn pde_ffi_dispatcher_primary_impl(
             rust_vec_len,
             data_len,
         ),
-        85 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
-        86 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
-        88 => wire__crate__api__offline_files__create_offline_draft_impl(
+        93 => wire__crate__api__core__bridge_abi_version_impl(port, ptr, rust_vec_len, data_len),
+        94 => wire__crate__api__core__bridge_count_impl(port, ptr, rust_vec_len, data_len),
+        96 => wire__crate__api__offline_files__create_offline_draft_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        89 => wire__crate__api__scan__cut_by_sheets_impl(port, ptr, rust_vec_len, data_len),
-        90 => wire__crate__api__offline_files__delete_offline_file_impl(
+        97 => wire__crate__api__scan__cut_by_sheets_impl(port, ptr, rust_vec_len, data_len),
+        98 => wire__crate__api__offline_files__delete_offline_file_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        96 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
-        97 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
-        105 => {
+        104 => wire__crate__api__http__http_fetch_impl(port, ptr, rust_vec_len, data_len),
+        105 => wire__crate__api__scan__is_file_gone_impl(port, ptr, rust_vec_len, data_len),
+        113 => {
             wire__crate__api__caches__list_artwork_covers_impl(port, ptr, rust_vec_len, data_len)
         }
-        132 => wire__crate__api__offline_files__offline_file_path_impl(
+        146 => wire__crate__api__offline_files__offline_file_path_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        133 => wire__crate__api__offline_files__offline_file_size_impl(
+        147 => wire__crate__api__offline_files__offline_file_size_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        174 => wire__crate__api__plex__read_plex_container_in_background_impl(
+        191 => wire__crate__api__plex__read_plex_container_in_background_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        185 => wire__crate__api__offline_files__remove_abandoned_offline_files_impl(
+        202 => wire__crate__api__offline_files__remove_abandoned_offline_files_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        192 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
-        193 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
-        197 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
-        198 => {
+        209 => wire__crate__api__scan__stamp_file_impl(port, ptr, rust_vec_len, data_len),
+        210 => wire__crate__api__scan__stamp_files_impl(port, ptr, rust_vec_len, data_len),
+        214 => wire__crate__api__scan__walk_folder_impl(port, ptr, rust_vec_len, data_len),
+        215 => {
             wire__crate__api__caches__write_artwork_cover_impl(port, ptr, rust_vec_len, data_len)
         }
         _ => unreachable!(),
@@ -12692,212 +13600,269 @@ fn pde_ffi_dispatcher_sync_impl(
         70 => wire__crate__api__plex__PlexPinPoll_failed_impl(ptr, rust_vec_len, data_len),
         71 => wire__crate__api__plex__PlexPinPoll_new_impl(ptr, rust_vec_len, data_len),
         72 => wire__crate__api__plex__PlexPinPoll_poll_again_impl(ptr, rust_vec_len, data_len),
-        73 => wire__crate__api__subsonic__SubsonicWalk_album_read_impl(ptr, rust_vec_len, data_len),
-        74 => wire__crate__api__subsonic__SubsonicWalk_batch_delivered_impl(
+        73 => {
+            wire__crate__api__reachability__ReachabilityLedger_new_impl(ptr, rust_vec_len, data_len)
+        }
+        74 => wire__crate__api__reachability__ReachabilityLedger_settle_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        75 => wire__crate__api__subsonic__SubsonicWalk_failed_impl(ptr, rust_vec_len, data_len),
-        76 => wire__crate__api__subsonic__SubsonicWalk_new_impl(ptr, rust_vec_len, data_len),
-        77 => wire__crate__api__subsonic__SubsonicWalk_page_read_impl(ptr, rust_vec_len, data_len),
-        78 => wire__crate__api__subsonic__SubsonicWalk_pinged_impl(ptr, rust_vec_len, data_len),
-        79 => wire__crate__api__subsonic__SubsonicWalk_start_impl(ptr, rust_vec_len, data_len),
-        80 => wire__crate__api__caches__artwork_looks_like_image_impl(ptr, rust_vec_len, data_len),
-        81 => wire__crate__api__audiobookshelf__audiobookshelf_has_more_impl(
+        75 => wire__crate__api__reachability__ReachabilityLedger_start_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        82 => wire__crate__api__audiobookshelf__audiobookshelf_library_items_impl(
+        76 => wire__crate__api__reachability__ReachabilityMemory_clear_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        83 => {
+        77 => wire__crate__api__reachability__ReachabilityMemory_forget_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        78 => {
+            wire__crate__api__reachability__ReachabilityMemory_new_impl(ptr, rust_vec_len, data_len)
+        }
+        79 => wire__crate__api__reachability__ReachabilityMemory_record_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        80 => wire__crate__api__reachability__ReachabilityMemory_status_of_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        81 => wire__crate__api__subsonic__SubsonicWalk_album_read_impl(ptr, rust_vec_len, data_len),
+        82 => wire__crate__api__subsonic__SubsonicWalk_batch_delivered_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        83 => wire__crate__api__subsonic__SubsonicWalk_failed_impl(ptr, rust_vec_len, data_len),
+        84 => wire__crate__api__subsonic__SubsonicWalk_new_impl(ptr, rust_vec_len, data_len),
+        85 => wire__crate__api__subsonic__SubsonicWalk_page_read_impl(ptr, rust_vec_len, data_len),
+        86 => wire__crate__api__subsonic__SubsonicWalk_pinged_impl(ptr, rust_vec_len, data_len),
+        87 => wire__crate__api__subsonic__SubsonicWalk_start_impl(ptr, rust_vec_len, data_len),
+        88 => wire__crate__api__caches__artwork_looks_like_image_impl(ptr, rust_vec_len, data_len),
+        89 => wire__crate__api__audiobookshelf__audiobookshelf_has_more_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        90 => wire__crate__api__audiobookshelf__audiobookshelf_library_items_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        91 => {
             wire__crate__api__audiobookshelf__audiobookshelf_paths_impl(ptr, rust_vec_len, data_len)
         }
-        84 => wire__crate__api__audiobookshelf__audiobookshelf_status_impl(
+        92 => wire__crate__api__audiobookshelf__audiobookshelf_status_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        87 => wire__crate__api__downloads__cache_entry_evictable_impl(ptr, rust_vec_len, data_len),
-        91 => wire__crate__api__diagnostics__describe_diagnostics_server_impl(
+        95 => wire__crate__api__downloads__cache_entry_evictable_impl(ptr, rust_vec_len, data_len),
+        99 => wire__crate__api__diagnostics__describe_diagnostics_server_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        92 => wire__crate__api__diagnostics__diagnostics_report_impl(ptr, rust_vec_len, data_len),
-        93 => wire__crate__api__scan__folder_kind_impl(ptr, rust_vec_len, data_len),
-        94 => wire__crate__api__diagnostics__format_cache_bytes_impl(ptr, rust_vec_len, data_len),
-        95 => wire__crate__api__playback_policy__history_record_keeps_impl(
+        100 => wire__crate__api__diagnostics__diagnostics_report_impl(ptr, rust_vec_len, data_len),
+        101 => wire__crate__api__scan__folder_kind_impl(ptr, rust_vec_len, data_len),
+        102 => wire__crate__api__diagnostics__format_cache_bytes_impl(ptr, rust_vec_len, data_len),
+        103 => wire__crate__api__playback_policy__history_record_keeps_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        98 => wire__crate__api__media__is_media_document_impl(ptr, rust_vec_len, data_len),
-        99 => wire__crate__api__jellyfin__jellyfin_auth_header_impl(ptr, rust_vec_len, data_len),
-        100 => {
+        106 => wire__crate__api__media__is_media_document_impl(ptr, rust_vec_len, data_len),
+        107 => wire__crate__api__jellyfin__jellyfin_auth_header_impl(ptr, rust_vec_len, data_len),
+        108 => {
             wire__crate__api__jellyfin__jellyfin_server_support_impl(ptr, rust_vec_len, data_len)
         }
-        101 => wire__crate__api__jellyfin__jellyfin_url_impl(ptr, rust_vec_len, data_len),
-        102 => wire__crate__api__jellyfin__judge_jellyfin_status_impl(ptr, rust_vec_len, data_len),
-        103 => wire__crate__api__jellyfin__judge_jellyfin_stream_impl(ptr, rust_vec_len, data_len),
-        104 => wire__crate__api__subsonic__judge_subsonic_stream_impl(ptr, rust_vec_len, data_len),
-        106 => wire__crate__api__local_network__local_network_any_local_impl(
+        109 => wire__crate__api__jellyfin__jellyfin_url_impl(ptr, rust_vec_len, data_len),
+        110 => wire__crate__api__jellyfin__judge_jellyfin_status_impl(ptr, rust_vec_len, data_len),
+        111 => wire__crate__api__jellyfin__judge_jellyfin_stream_impl(ptr, rust_vec_len, data_len),
+        112 => wire__crate__api__subsonic__judge_subsonic_stream_impl(ptr, rust_vec_len, data_len),
+        114 => wire__crate__api__local_network__local_network_any_local_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        107 => wire__crate__api__local_network__local_network_classify_impl(
+        115 => wire__crate__api__local_network__local_network_classify_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        108 => wire__crate__api__local_network__local_network_is_vpn_interface_impl(
+        116 => wire__crate__api__local_network__local_network_is_vpn_interface_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        109 => wire__crate__api__scan__local_root_canonicalize_impl(ptr, rust_vec_len, data_len),
-        110 => wire__crate__api__scan__local_root_is_covered_by_impl(ptr, rust_vec_len, data_len),
-        111 => wire__crate__api__scan__local_root_owner_of_impl(ptr, rust_vec_len, data_len),
-        112 => wire__crate__api__scan__local_roots_normalize_impl(ptr, rust_vec_len, data_len),
-        113 => wire__crate__api__scan__local_scan_moved_away_impl(ptr, rust_vec_len, data_len),
-        114 => wire__crate__api__scan__local_tracks_removed_with_impl(ptr, rust_vec_len, data_len),
-        115 => {
+        117 => {
+            wire__crate__api__scan__local_root_asks_holds_nothing_impl(ptr, rust_vec_len, data_len)
+        }
+        118 => wire__crate__api__scan__local_root_canonicalize_impl(ptr, rust_vec_len, data_len),
+        119 => wire__crate__api__scan__local_root_classify_errno_impl(ptr, rust_vec_len, data_len),
+        120 => wire__crate__api__scan__local_root_is_covered_by_impl(ptr, rust_vec_len, data_len),
+        121 => wire__crate__api__scan__local_root_owner_of_impl(ptr, rust_vec_len, data_len),
+        122 => wire__crate__api__scan__local_root_probe_step_impl(ptr, rust_vec_len, data_len),
+        123 => wire__crate__api__scan__local_root_settled_impl(ptr, rust_vec_len, data_len),
+        124 => wire__crate__api__scan__local_roots_normalize_impl(ptr, rust_vec_len, data_len),
+        125 => wire__crate__api__scan__local_roots_should_poll_impl(ptr, rust_vec_len, data_len),
+        126 => wire__crate__api__scan__local_roots_sync_plan_impl(ptr, rust_vec_len, data_len),
+        127 => wire__crate__api__scan__local_scan_moved_away_impl(ptr, rust_vec_len, data_len),
+        128 => wire__crate__api__scan__local_tracks_removed_with_impl(ptr, rust_vec_len, data_len),
+        129 => {
             wire__crate__api__media_browser__media_browse_page_row_impl(ptr, rust_vec_len, data_len)
         }
-        116 => wire__crate__api__media_browser__media_browse_plan_impl(ptr, rust_vec_len, data_len),
-        117 => {
+        130 => wire__crate__api__media_browser__media_browse_plan_impl(ptr, rust_vec_len, data_len),
+        131 => {
             wire__crate__api__media_browser__media_browse_window_impl(ptr, rust_vec_len, data_len)
         }
-        118 => {
+        132 => {
             wire__crate__api__media_browser__media_id_browse_page_impl(ptr, rust_vec_len, data_len)
         }
-        119 => wire__crate__api__media_browser__media_id_leaf_impl(ptr, rust_vec_len, data_len),
-        120 => {
+        133 => wire__crate__api__media_browser__media_id_leaf_impl(ptr, rust_vec_len, data_len),
+        134 => {
             wire__crate__api__media_browser__media_id_listed_track_impl(ptr, rust_vec_len, data_len)
         }
-        121 => {
+        135 => {
             wire__crate__api__media_browser__media_id_queue_row_impl(ptr, rust_vec_len, data_len)
         }
-        122 => wire__crate__api__scan__merge_local_scan_impl(ptr, rust_vec_len, data_len),
-        123 => wire__crate__api__mpris__mpris_bus_names_impl(ptr, rust_vec_len, data_len),
-        124 => wire__crate__api__mpris__mpris_call_impl(ptr, rust_vec_len, data_len),
-        125 => wire__crate__api__mpris__mpris_set_property_impl(ptr, rust_vec_len, data_len),
-        126 => wire__crate__api__mpris__notification_body_markup_impl(ptr, rust_vec_len, data_len),
-        127 => wire__crate__api__mpris__notification_image_impl(ptr, rust_vec_len, data_len),
-        128 => wire__crate__api__mpris__notification_image_fits_impl(ptr, rust_vec_len, data_len),
-        129 => wire__crate__api__mpris__now_playing_content_impl(ptr, rust_vec_len, data_len),
-        130 => wire__crate__api__offline_files__offline_file_name_impl(ptr, rust_vec_len, data_len),
-        131 => wire__crate__api__offline_files__offline_file_name_valid_impl(
+        136 => wire__crate__api__scan__merge_local_scan_impl(ptr, rust_vec_len, data_len),
+        137 => wire__crate__api__mpris__mpris_bus_names_impl(ptr, rust_vec_len, data_len),
+        138 => wire__crate__api__mpris__mpris_call_impl(ptr, rust_vec_len, data_len),
+        139 => wire__crate__api__mpris__mpris_set_property_impl(ptr, rust_vec_len, data_len),
+        140 => wire__crate__api__mpris__notification_body_markup_impl(ptr, rust_vec_len, data_len),
+        141 => wire__crate__api__mpris__notification_image_impl(ptr, rust_vec_len, data_len),
+        142 => wire__crate__api__mpris__notification_image_fits_impl(ptr, rust_vec_len, data_len),
+        143 => wire__crate__api__mpris__now_playing_content_impl(ptr, rust_vec_len, data_len),
+        144 => wire__crate__api__offline_files__offline_file_name_impl(ptr, rust_vec_len, data_len),
+        145 => wire__crate__api__offline_files__offline_file_name_valid_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        134 => {
+        148 => {
             wire__crate__api__offline_files__open_offline_drafts_impl(ptr, rust_vec_len, data_len)
         }
-        135 => wire__crate__api__jellyfin__parse_jellyfin_version_impl(ptr, rust_vec_len, data_len),
-        136 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
-        137 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
-        138 => wire__crate__api__caches__plan_artwork_trim_impl(ptr, rust_vec_len, data_len),
-        139 => wire__crate__api__playlists__plan_playlist_clear_impl(ptr, rust_vec_len, data_len),
-        140 => wire__crate__api__playlists__plan_playlist_merge_impl(ptr, rust_vec_len, data_len),
-        141 => wire__crate__api__playlists__playlist_add_tracks_impl(ptr, rust_vec_len, data_len),
-        142 => {
+        149 => wire__crate__api__jellyfin__parse_jellyfin_version_impl(ptr, rust_vec_len, data_len),
+        150 => wire__crate__api__lyrics__parse_lrc_lyrics_impl(ptr, rust_vec_len, data_len),
+        151 => wire__crate__api__lyrics__parse_plain_lyrics_impl(ptr, rust_vec_len, data_len),
+        152 => wire__crate__api__caches__plan_artwork_trim_impl(ptr, rust_vec_len, data_len),
+        153 => wire__crate__api__playlists__plan_playlist_clear_impl(ptr, rust_vec_len, data_len),
+        154 => wire__crate__api__playlists__plan_playlist_merge_impl(ptr, rust_vec_len, data_len),
+        155 => wire__crate__api__playlists__playlist_add_tracks_impl(ptr, rust_vec_len, data_len),
+        156 => {
             wire__crate__api__playlists__playlist_index_of_shown_impl(ptr, rust_vec_len, data_len)
         }
-        143 => wire__crate__api__playlists__playlist_migrations_impl(ptr, rust_vec_len, data_len),
-        144 => wire__crate__api__playlists__playlist_remove_track_impl(ptr, rust_vec_len, data_len),
-        145 => wire__crate__api__playlists__playlist_reordered_impl(ptr, rust_vec_len, data_len),
-        146 => {
+        157 => wire__crate__api__playlists__playlist_migrations_impl(ptr, rust_vec_len, data_len),
+        158 => wire__crate__api__playlists__playlist_remove_track_impl(ptr, rust_vec_len, data_len),
+        159 => wire__crate__api__playlists__playlist_reordered_impl(ptr, rust_vec_len, data_len),
+        160 => {
             wire__crate__api__playlists__playlist_replace_track_impl(ptr, rust_vec_len, data_len)
         }
-        147 => {
+        161 => {
             wire__crate__api__playlists__playlist_restore_track_impl(ptr, rust_vec_len, data_len)
         }
-        148 => wire__crate__api__playlists__playlist_with_move_impl(ptr, rust_vec_len, data_len),
-        149 => wire__crate__api__plex__plex_connection_order_impl(ptr, rust_vec_len, data_len),
-        150 => wire__crate__api__plex__plex_cover_art_impl(ptr, rust_vec_len, data_len),
-        151 => wire__crate__api__plex__plex_download_query_impl(ptr, rust_vec_len, data_len),
-        152 => wire__crate__api__plex__plex_metadata_path_impl(ptr, rust_vec_len, data_len),
-        153 => wire__crate__api__plex__plex_provides_server_impl(ptr, rust_vec_len, data_len),
-        154 => wire__crate__api__plex__plex_redact_token_impl(ptr, rust_vec_len, data_len),
-        155 => wire__crate__api__plex__plex_section_items_impl(ptr, rust_vec_len, data_len),
-        156 => wire__crate__api__plex__plex_server_order_impl(ptr, rust_vec_len, data_len),
-        157 => wire__crate__api__plex__plex_status_impl(ptr, rust_vec_len, data_len),
-        158 => wire__crate__api__plex__plex_timeline_query_impl(ptr, rust_vec_len, data_len),
-        159 => wire__crate__api__plex__plex_tv_auth_app_impl(ptr, rust_vec_len, data_len),
-        160 => wire__crate__api__plex__plex_tv_switch_user_impl(ptr, rust_vec_len, data_len),
-        161 => wire__crate__api__plex__plex_with_token_impl(ptr, rust_vec_len, data_len),
-        162 => wire__crate__api__downloads__precache_room_impl(ptr, rust_vec_len, data_len),
-        163 => {
+        162 => wire__crate__api__playlists__playlist_with_move_impl(ptr, rust_vec_len, data_len),
+        163 => wire__crate__api__plex__plex_connection_order_impl(ptr, rust_vec_len, data_len),
+        164 => wire__crate__api__plex__plex_cover_art_impl(ptr, rust_vec_len, data_len),
+        165 => wire__crate__api__plex__plex_download_query_impl(ptr, rust_vec_len, data_len),
+        166 => wire__crate__api__plex__plex_metadata_path_impl(ptr, rust_vec_len, data_len),
+        167 => wire__crate__api__plex__plex_provides_server_impl(ptr, rust_vec_len, data_len),
+        168 => wire__crate__api__plex__plex_redact_token_impl(ptr, rust_vec_len, data_len),
+        169 => wire__crate__api__plex__plex_section_items_impl(ptr, rust_vec_len, data_len),
+        170 => wire__crate__api__plex__plex_server_order_impl(ptr, rust_vec_len, data_len),
+        171 => wire__crate__api__plex__plex_status_impl(ptr, rust_vec_len, data_len),
+        172 => wire__crate__api__plex__plex_timeline_query_impl(ptr, rust_vec_len, data_len),
+        173 => wire__crate__api__plex__plex_tv_auth_app_impl(ptr, rust_vec_len, data_len),
+        174 => wire__crate__api__plex__plex_tv_switch_user_impl(ptr, rust_vec_len, data_len),
+        175 => wire__crate__api__plex__plex_with_token_impl(ptr, rust_vec_len, data_len),
+        176 => wire__crate__api__downloads__precache_room_impl(ptr, rust_vec_len, data_len),
+        177 => wire__crate__api__reachability__reachability_fails_fast_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        178 => {
+            wire__crate__api__reachability__reachability_for_error_impl(ptr, rust_vec_len, data_len)
+        }
+        179 => wire__crate__api__reachability__reachability_retries_quickly_impl(
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        180 => {
             wire__crate__api__audiobookshelf__read_audiobookshelf_impl(ptr, rust_vec_len, data_len)
         }
-        164 => wire__crate__api__downloads__read_download_records_impl(ptr, rust_vec_len, data_len),
-        165 => wire__crate__api__store_documents__read_favorites_document_impl(
+        181 => wire__crate__api__downloads__read_download_records_impl(ptr, rust_vec_len, data_len),
+        182 => wire__crate__api__store_documents__read_favorites_document_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        166 => wire__crate__api__jellyfin__read_jellyfin_impl(ptr, rust_vec_len, data_len),
-        167 => wire__crate__api__jellyfin__read_jellyfin_message_impl(ptr, rust_vec_len, data_len),
-        168 => wire__crate__api__store_documents__read_library_added_document_impl(
+        183 => wire__crate__api__jellyfin__read_jellyfin_impl(ptr, rust_vec_len, data_len),
+        184 => wire__crate__api__jellyfin__read_jellyfin_message_impl(ptr, rust_vec_len, data_len),
+        185 => wire__crate__api__store_documents__read_library_added_document_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        169 => wire__crate__api__store_documents__read_pending_moves_document_impl(
+        186 => wire__crate__api__store_documents__read_pending_moves_document_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        170 => wire__crate__api__store_documents__read_play_history_document_impl(
+        187 => wire__crate__api__store_documents__read_play_history_document_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        171 => wire__crate__api__store_documents__read_playlists_document_impl(
+        188 => wire__crate__api__store_documents__read_playlists_document_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        172 => wire__crate__api__plex__read_plex_impl(ptr, rust_vec_len, data_len),
-        173 => wire__crate__api__plex__read_plex_container_impl(ptr, rust_vec_len, data_len),
-        175 => wire__crate__api__plex__read_plex_lyrics_impl(ptr, rust_vec_len, data_len),
-        176 => wire__crate__api__caches__read_remote_cache_index_impl(ptr, rust_vec_len, data_len),
-        177 => wire__crate__api__session__read_session_impl(ptr, rust_vec_len, data_len),
-        178 => wire__crate__api__session__read_session_track_impl(ptr, rust_vec_len, data_len),
-        179 => {
+        189 => wire__crate__api__plex__read_plex_impl(ptr, rust_vec_len, data_len),
+        190 => wire__crate__api__plex__read_plex_container_impl(ptr, rust_vec_len, data_len),
+        192 => wire__crate__api__plex__read_plex_lyrics_impl(ptr, rust_vec_len, data_len),
+        193 => wire__crate__api__caches__read_remote_cache_index_impl(ptr, rust_vec_len, data_len),
+        194 => wire__crate__api__session__read_session_impl(ptr, rust_vec_len, data_len),
+        195 => wire__crate__api__session__read_session_track_impl(ptr, rust_vec_len, data_len),
+        196 => {
             wire__crate__api__sponsor__read_sponsor_device_code_impl(ptr, rust_vec_len, data_len)
         }
-        180 => wire__crate__api__sponsor__read_sponsor_poll_impl(ptr, rust_vec_len, data_len),
-        181 => {
+        197 => wire__crate__api__sponsor__read_sponsor_poll_impl(ptr, rust_vec_len, data_len),
+        198 => {
             wire__crate__api__sponsor__read_sponsor_verification_impl(ptr, rust_vec_len, data_len)
         }
-        182 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
-        183 => {
+        199 => wire__crate__api__subsonic__read_subsonic_impl(ptr, rust_vec_len, data_len),
+        200 => {
             wire__crate__api__diagnostics__redact_diagnostics_path_impl(ptr, rust_vec_len, data_len)
         }
-        184 => wire__crate__api__caches__remote_cache_key_source_impl(ptr, rust_vec_len, data_len),
-        186 => {
+        201 => wire__crate__api__caches__remote_cache_key_source_impl(ptr, rust_vec_len, data_len),
+        203 => {
             wire__crate__api__playback_policy__replay_gain_volume_impl(ptr, rust_vec_len, data_len)
         }
-        187 => wire__crate__api__session__session_artwork_is_persistable_impl(
+        204 => wire__crate__api__session__session_artwork_is_persistable_impl(
             ptr,
             rust_vec_len,
             data_len,
         ),
-        188 => wire__crate__api__session__session_candidates_impl(ptr, rust_vec_len, data_len),
-        189 => wire__crate__api__session__session_safe_owners_impl(ptr, rust_vec_len, data_len),
-        190 => wire__crate__api__session__session_uri_is_logical_impl(ptr, rust_vec_len, data_len),
-        191 => wire__crate__api__sponsor__sponsor_requests_impl(ptr, rust_vec_len, data_len),
-        194 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
-        195 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
-        196 => wire__crate__api__caches__trim_remote_cache_index_impl(ptr, rust_vec_len, data_len),
+        205 => wire__crate__api__session__session_candidates_impl(ptr, rust_vec_len, data_len),
+        206 => wire__crate__api__session__session_safe_owners_impl(ptr, rust_vec_len, data_len),
+        207 => wire__crate__api__session__session_uri_is_logical_impl(ptr, rust_vec_len, data_len),
+        208 => wire__crate__api__sponsor__sponsor_requests_impl(ptr, rust_vec_len, data_len),
+        211 => wire__crate__api__subsonic__subsonic_token_impl(ptr, rust_vec_len, data_len),
+        212 => wire__crate__api__subsonic__subsonic_url_impl(ptr, rust_vec_len, data_len),
+        213 => wire__crate__api__caches__trim_remote_cache_index_impl(ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -13038,6 +14003,42 @@ impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive for FrbWrapper<
 
 impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<PlexPinPoll>> for PlexPinPoll {
     fn into_into_dart(self) -> FrbWrapper<PlexPinPoll> {
+        self.into()
+    }
+}
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<ReachabilityLedger> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<ReachabilityLedger>
+{
+}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ReachabilityLedger>> for ReachabilityLedger {
+    fn into_into_dart(self) -> FrbWrapper<ReachabilityLedger> {
+        self.into()
+    }
+}
+
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<ReachabilityMemory> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self.0)
+            .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<ReachabilityMemory>
+{
+}
+
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<ReachabilityMemory>> for ReachabilityMemory {
+    fn into_into_dart(self) -> FrbWrapper<ReachabilityMemory> {
         self.into()
     }
 }
@@ -13309,6 +14310,49 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::caches::ArtworkTrim>
     for crate::api::caches::ArtworkTrim
 {
     fn into_into_dart(self) -> crate::api::caches::ArtworkTrim {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::reachability::AttemptOutcome {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Resolved => 0.into_dart(),
+            Self::Offline => 1.into_dart(),
+            Self::Failed => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::reachability::AttemptOutcome
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::reachability::AttemptOutcome>
+    for crate::api::reachability::AttemptOutcome
+{
+    fn into_into_dart(self) -> crate::api::reachability::AttemptOutcome {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::reachability::AttemptVerdict {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.record.into_into_dart().into_dart(),
+            self.observe.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::reachability::AttemptVerdict
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::reachability::AttemptVerdict>
+    for crate::api::reachability::AttemptVerdict
+{
+    fn into_into_dart(self) -> crate::api::reachability::AttemptVerdict {
         self
     }
 }
@@ -14303,6 +15347,52 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::jellyfin::JellyfinVersion>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::scan::LocalRootAvailabilityKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Checking => 0.into_dart(),
+            Self::Available => 1.into_dart(),
+            Self::Unavailable => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::scan::LocalRootAvailabilityKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::scan::LocalRootAvailabilityKind>
+    for crate::api::scan::LocalRootAvailabilityKind
+{
+    fn into_into_dart(self) -> crate::api::scan::LocalRootAvailabilityKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::scan::LocalRootFaultKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Missing => 0.into_dart(),
+            Self::PermissionDenied => 1.into_dart(),
+            Self::Unavailable => 2.into_dart(),
+            Self::Unknown => 3.into_dart(),
+            Self::Empty => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::scan::LocalRootFaultKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::scan::LocalRootFaultKind>
+    for crate::api::scan::LocalRootFaultKind
+{
+    fn into_into_dart(self) -> crate::api::scan::LocalRootFaultKind {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::scan::LocalRootMerge {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -14325,6 +15415,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::scan::LocalRootMerge>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::scan::LocalRootProbeStep {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.fault.into_into_dart().into_dart(),
+            self.returned.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::scan::LocalRootProbeStep
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::scan::LocalRootProbeStep>
+    for crate::api::scan::LocalRootProbeStep
+{
+    fn into_into_dart(self) -> crate::api::scan::LocalRootProbeStep {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::scan::LocalRootStatus {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self {
@@ -14343,6 +15454,27 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::scan::LocalRootStatus>
     for crate::api::scan::LocalRootStatus
 {
     fn into_into_dart(self) -> crate::api::scan::LocalRootStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::scan::LocalRootSyncPlan {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.wanted.into_into_dart().into_dart(),
+            self.fresh.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::scan::LocalRootSyncPlan
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::scan::LocalRootSyncPlan>
+    for crate::api::scan::LocalRootSyncPlan
+{
+    fn into_into_dart(self) -> crate::api::scan::LocalRootSyncPlan {
         self
     }
 }
@@ -15691,6 +16823,30 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::mpris::PortalTakes>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::reachability::ReachabilityStatus {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::Reachable => 0.into_dart(),
+            Self::NetworkUnavailable => 1.into_dart(),
+            Self::ServerUnreachable => 2.into_dart(),
+            Self::AuthFailure => 3.into_dart(),
+            Self::Timeout => 4.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::reachability::ReachabilityStatus
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::reachability::ReachabilityStatus>
+    for crate::api::reachability::ReachabilityStatus
+{
+    fn into_into_dart(self) -> crate::api::reachability::ReachabilityStatus {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for crate::api::caches::RemoteCacheIndexRecord {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -15754,6 +16910,34 @@ impl flutter_rust_bridge::IntoIntoDart<crate::api::playback_policy::ReplayGainVa
     for crate::api::playback_policy::ReplayGainValues
 {
     fn into_into_dart(self) -> crate::api::playback_policy::ReplayGainValues {
+        self
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for crate::api::reachability::ResolutionErrorKind {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self {
+            Self::NotSignedIn => 0.into_dart(),
+            Self::SessionExpired => 1.into_dart(),
+            Self::ServerUnreachable => 2.into_dart(),
+            Self::InvalidStream => 3.into_dart(),
+            Self::ServerReturnedWebPage => 4.into_dart(),
+            Self::StreamUnavailable => 5.into_dart(),
+            Self::LocalFileMissing => 6.into_dart(),
+            Self::MediaUnsupported => 7.into_dart(),
+            Self::PlaybackEngineUnavailable => 8.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for crate::api::reachability::ResolutionErrorKind
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<crate::api::reachability::ResolutionErrorKind>
+    for crate::api::reachability::ResolutionErrorKind
+{
+    fn into_into_dart(self) -> crate::api::reachability::ResolutionErrorKind {
         self
     }
 }
@@ -16727,6 +17911,20 @@ impl SseEncode for PlexPinPoll {
     }
 }
 
+impl SseEncode for ReachabilityLedger {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityLedger>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
+impl SseEncode for ReachabilityMemory {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>>>::sse_encode(flutter_rust_bridge::for_generated::rust_auto_opaque_encode::<_, MoiArc<_>>(self), serializer);
+    }
+}
+
 impl SseEncode for SubsonicWalk {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -16824,6 +18022,28 @@ impl SseEncode
 
 impl SseEncode
     for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
+    }
+}
+
+impl SseEncode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityLedger>>
+{
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        let (ptr, size) = self.sse_encode_raw();
+        <usize>::sse_encode(ptr, serializer);
+        <i32>::sse_encode(size, serializer);
+    }
+}
+
+impl SseEncode
+    for RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>>
 {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -16992,6 +18212,34 @@ impl SseEncode for crate::api::caches::ArtworkTrim {
         <Vec<u32>>::sse_encode(self.order, serializer);
         <i64>::sse_encode(self.total, serializer);
         <i64>::sse_encode(self.target, serializer);
+    }
+}
+
+impl SseEncode for crate::api::reachability::AttemptOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::reachability::AttemptOutcome::Resolved => 0,
+                crate::api::reachability::AttemptOutcome::Offline => 1,
+                crate::api::reachability::AttemptOutcome::Failed => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::reachability::AttemptVerdict {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::api::reachability::ReachabilityStatus>>::sse_encode(self.record, serializer);
+        <Option<crate::api::reachability::ReachabilityStatus>>::sse_encode(
+            self.observe,
+            serializer,
+        );
     }
 }
 
@@ -18234,12 +19482,56 @@ impl SseEncode for Vec<crate::api::subsonic::SubsonicSong> {
     }
 }
 
+impl SseEncode for crate::api::scan::LocalRootAvailabilityKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::scan::LocalRootAvailabilityKind::Checking => 0,
+                crate::api::scan::LocalRootAvailabilityKind::Available => 1,
+                crate::api::scan::LocalRootAvailabilityKind::Unavailable => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for crate::api::scan::LocalRootFaultKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::scan::LocalRootFaultKind::Missing => 0,
+                crate::api::scan::LocalRootFaultKind::PermissionDenied => 1,
+                crate::api::scan::LocalRootFaultKind::Unavailable => 2,
+                crate::api::scan::LocalRootFaultKind::Unknown => 3,
+                crate::api::scan::LocalRootFaultKind::Empty => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::scan::LocalRootMerge {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <crate::api::scan::LocalRootStatus>::sse_encode(self.status, serializer);
         <u32>::sse_encode(self.imported, serializer);
         <u32>::sse_encode(self.carried_over, serializer);
+    }
+}
+
+impl SseEncode for crate::api::scan::LocalRootProbeStep {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<crate::api::scan::LocalRootFaultKind>>::sse_encode(self.fault, serializer);
+        <bool>::sse_encode(self.returned, serializer);
     }
 }
 
@@ -18257,6 +19549,14 @@ impl SseEncode for crate::api::scan::LocalRootStatus {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for crate::api::scan::LocalRootSyncPlan {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Vec<String>>::sse_encode(self.wanted, serializer);
+        <Vec<String>>::sse_encode(self.fresh, serializer);
     }
 }
 
@@ -18773,6 +20073,26 @@ impl SseEncode for Option<crate::api::jellyfin::JellyfinVersion> {
     }
 }
 
+impl SseEncode for Option<crate::api::scan::LocalRootAvailabilityKind> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::scan::LocalRootAvailabilityKind>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::scan::LocalRootFaultKind> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::scan::LocalRootFaultKind>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<crate::api::media_browser::MediaBrowsePageData> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -18839,6 +20159,26 @@ impl SseEncode for Option<crate::api::plex::PlexContainerRead> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <crate::api::plex::PlexContainerRead>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::reachability::ReachabilityStatus> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::reachability::ReachabilityStatus>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<crate::api::reachability::ResolutionErrorKind> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <crate::api::reachability::ResolutionErrorKind>::sse_encode(value, serializer);
         }
     }
 }
@@ -19470,6 +20810,25 @@ impl SseEncode for crate::api::mpris::PortalTakes {
     }
 }
 
+impl SseEncode for crate::api::reachability::ReachabilityStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::reachability::ReachabilityStatus::Reachable => 0,
+                crate::api::reachability::ReachabilityStatus::NetworkUnavailable => 1,
+                crate::api::reachability::ReachabilityStatus::ServerUnreachable => 2,
+                crate::api::reachability::ReachabilityStatus::AuthFailure => 3,
+                crate::api::reachability::ReachabilityStatus::Timeout => 4,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
 impl SseEncode for crate::api::caches::RemoteCacheIndexRecord {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -19495,6 +20854,29 @@ impl SseEncode for crate::api::playback_policy::ReplayGainValues {
         <Option<f64>>::sse_encode(self.track_peak, serializer);
         <Option<f64>>::sse_encode(self.album_gain_db, serializer);
         <Option<f64>>::sse_encode(self.album_peak, serializer);
+    }
+}
+
+impl SseEncode for crate::api::reachability::ResolutionErrorKind {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                crate::api::reachability::ResolutionErrorKind::NotSignedIn => 0,
+                crate::api::reachability::ResolutionErrorKind::SessionExpired => 1,
+                crate::api::reachability::ResolutionErrorKind::ServerUnreachable => 2,
+                crate::api::reachability::ResolutionErrorKind::InvalidStream => 3,
+                crate::api::reachability::ResolutionErrorKind::ServerReturnedWebPage => 4,
+                crate::api::reachability::ResolutionErrorKind::StreamUnavailable => 5,
+                crate::api::reachability::ResolutionErrorKind::LocalFileMissing => 6,
+                crate::api::reachability::ResolutionErrorKind::MediaUnsupported => 7,
+                crate::api::reachability::ResolutionErrorKind::PlaybackEngineUnavailable => 8,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
     }
 }
 
@@ -20050,6 +21432,7 @@ mod io {
     use crate::api::mpris::*;
     use crate::api::offline_files::*;
     use crate::api::plex::*;
+    use crate::api::reachability::*;
     use crate::api::subsonic::*;
     use flutter_rust_bridge::for_generated::byteorder::{
         NativeEndian, ReadBytesExt, WriteBytesExt,
@@ -20185,6 +21568,34 @@ mod io {
         ptr: *const std::ffi::c_void,
     ) {
         MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<PlexPinPoll>>::decrement_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityLedger>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityLedger>>::decrement_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>>::increment_strong_count(ptr as _);
+    }
+
+    #[unsafe(no_mangle)]
+    pub extern "C" fn frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityMemory(
+        ptr: *const std::ffi::c_void,
+    ) {
+        MoiArc::<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<ReachabilityMemory>>::decrement_strong_count(ptr as _);
     }
 
     #[unsafe(no_mangle)]

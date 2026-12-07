@@ -1,0 +1,35 @@
+name: Mastodon release announcement tests
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/mastodon-release-announcement.yml"
+      - ".github/workflows/mastodon-release-announcement-tests.yml"
+      - "scripts/mastodon_release_status.jq"
+      - "test/tooling/mastodon_release_status_test.py"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/mastodon-release-announcement.yml"
+      - ".github/workflows/mastodon-release-announcement-tests.yml"
+      - "scripts/mastodon_release_status.jq"
+      - "test/tooling/mastodon_release_status_test.py"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Mastodon announcement tooling
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Run tests
+        run: python3 test/tooling/mastodon_release_status_test.py

@@ -62,6 +62,21 @@ final class RustRail {
     }
   }
 
+  /// [run] for a call that must answer synchronously: a rule asked on a
+  /// path that can't wait a turn (the order of its awaits is part of its
+  /// behaviour). The same switch: a core fault from [rust] runs this call and
+  /// every later one on [second].
+  T runSync<T>(T Function() rust, T Function() second) {
+    if (switched) return second();
+    try {
+      return rust();
+    } catch (error) {
+      if (!isRustCoreFault(error)) rethrow;
+      trip(error);
+      return second();
+    }
+  }
+
   /// Switches the rail to its second path, logging [fault] if this is the
   /// first time.
   void trip(Object fault) {
