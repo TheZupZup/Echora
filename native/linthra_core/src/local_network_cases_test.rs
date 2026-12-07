@@ -2,6 +2,9 @@
 //! interface names with what the Dart rules answered before they moved
 //! here. A host the Dart code looked up was answered with no addresses
 //! (so it read as unknown), and the case records the name it asked for.
+//!
+//! A scope naming an interface (`fe80::1%eth0`) depends on the machine, so
+//! those cases live in `named_scope_*` below instead of the fixture.
 
 use crate::local_network::{self, Host};
 use crate::subsonic::json::{self, Value};
@@ -61,5 +64,28 @@ fn replays_every_recorded_case() {
             other => panic!("unknown call {other:?}"),
         }
     }
-    assert_eq!(counts, [4000, 3000, 22]);
+    assert_eq!(counts, [3990, 3000, 22]);
+}
+
+/// The loopback interface every unix machine has, under its usual name.
+#[cfg(unix)]
+const LOOPBACK: &str = if cfg!(target_os = "linux") {
+    "lo"
+} else {
+    "lo0"
+};
+
+#[cfg(unix)]
+#[test]
+fn named_scope_of_an_interface_the_device_has_is_an_address() {
+    assert_eq!(
+        local_network::classify(&format!("fe80::1%{LOOPBACK}")),
+        Host::Local
+    );
+}
+
+#[test]
+fn named_scope_of_a_missing_interface_is_looked_up() {
+    let host = "fe80::1%linthra-no-such-if";
+    assert_eq!(local_network::classify(host), Host::Lookup(host.to_owned()));
 }

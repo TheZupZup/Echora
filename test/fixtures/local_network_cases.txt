@@ -199,7 +199,6 @@
 {"call":"host","in":"jelly","lookup":"jelly","result":"unknown"}
 {"call":"host","in":"LOCALHOST","lookup":null,"result":"internet"}
 {"call":"host","in":"0:a0b7:d67:681c:4db3:3ce8:e5f6:bdd0","lookup":null,"result":"internet"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":"8.127.189.63","lookup":null,"result":"internet"}
 {"call":"host","in":"fc00:f936::9ec6","lookup":null,"result":"local"}
 {"call":"host","in":"nas.LOCAL","lookup":null,"result":"local"}
@@ -868,7 +867,6 @@
 {"call":"host","in":"nas.lan","lookup":"nas.lan","result":"unknown"}
 {"call":"host","in":"1.2.3.4 5","lookup":"1.2.3.4 5","result":"unknown"}
 {"call":"host","in":"2001:1bb7::7cf0","lookup":null,"result":"internet"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":"[::172.247.37.64]","lookup":null,"result":"internet"}
 {"call":"host","in":"[::102.32.16.255]","lookup":null,"result":"internet"}
 {"call":"host","in":"127.1","lookup":"127.1","result":"unknown"}
@@ -1065,7 +1063,6 @@
 {"call":"host","in":"fec0::1","lookup":null,"result":"internet"}
 {"call":"host","in":"jelly.local","lookup":null,"result":"local"}
 {"call":"host","in":" 119.255.128.168 ","lookup":null,"result":"internet"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":"256.1.1.1","lookup":"256.1.1.1","result":"unknown"}
 {"call":"host","in":"x.lan","lookup":"x.lan","result":"unknown"}
 {"call":"host","in":"121.15.15.168","lookup":null,"result":"internet"}
@@ -1620,7 +1617,6 @@
 {"call":"host","in":"nas.example.com","lookup":"nas.example.com","result":"unknown"}
 {"call":"host","in":"Plex.local.","lookup":null,"result":"local"}
 {"call":"host","in":"example.com","lookup":"example.com","result":"unknown"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":" 192.16.152.255 ","lookup":null,"result":"internet"}
 {"call":"host","in":"::169.1.1.16","lookup":null,"result":"internet"}
 {"call":"host","in":"fbff:897d::72ef","lookup":null,"result":"internet"}
@@ -1828,7 +1824,6 @@
 {"call":"host","in":"nas.local","lookup":null,"result":"local"}
 {"call":"host","in":"1.2.3","lookup":"1.2.3","result":"unknown"}
 {"call":"host","in":"172.127.32.127","lookup":null,"result":"internet"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":"x.local.","lookup":null,"result":"local"}
 {"call":"host","in":"101.254.16.254.","lookup":null,"result":"internet"}
 {"call":"host","in":"192.206.63.128","lookup":null,"result":"internet"}
@@ -2234,7 +2229,6 @@
 {"call":"host","in":"127.31.0.63.","lookup":null,"result":"internet"}
 {"call":"host","in":"[feff:1ab1:9f53:1e11:5fb5:82eb:1457:30d1]","lookup":null,"result":"internet"}
 {"call":"host","in":"fec0:8255:2ce2:e34f:8710:a5f4:1770:d41d","lookup":null,"result":"internet"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":"jelly.local.","lookup":null,"result":"local"}
 {"call":"host","in":"x.localdomain","lookup":"x.localdomain","result":"unknown"}
 {"call":"host","in":"::127.15.1.32","lookup":null,"result":"internet"}
@@ -3454,7 +3448,6 @@
 {"call":"host","in":"0::1","lookup":null,"result":"internet"}
 {"call":"host","in":"Plex.lan","lookup":"plex.lan","result":"unknown"}
 {"call":"host","in":"Plex.lan","lookup":"plex.lan","result":"unknown"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":"Plex.home","lookup":"plex.home","result":"unknown"}
 {"call":"host","in":"Plex.local.","lookup":null,"result":"local"}
 {"call":"host","in":"239.2.168.1","lookup":null,"result":"local"}
@@ -3577,7 +3570,6 @@
 {"call":"host","in":"100.254.127.255","lookup":null,"result":"internet"}
 {"call":"host","in":"nas.local","lookup":null,"result":"local"}
 {"call":"host","in":"224.127.128.168","lookup":null,"result":"local"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":"Plex.LOCAL","lookup":null,"result":"local"}
 {"call":"host","in":"Plex.local","lookup":null,"result":"local"}
 {"call":"host","in":"120.1.254.31","lookup":null,"result":"internet"}
@@ -3642,7 +3634,6 @@
 {"call":"host","in":"255.0.88.254","lookup":null,"result":"internet"}
 {"call":"host","in":"nas","lookup":"nas","result":"unknown"}
 {"call":"host","in":"fec0::1","lookup":null,"result":"internet"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":"x","lookup":"x","result":"unknown"}
 {"call":"host","in":" 239.31.254.16 ","lookup":null,"result":"local"}
 {"call":"host","in":"nas.home","lookup":"nas.home","result":"unknown"}
@@ -3933,7 +3924,6 @@
 {"call":"host","in":"[febf::1]","lookup":null,"result":"local"}
 {"call":"host","in":"1.2.3.4 5","lookup":"1.2.3.4 5","result":"unknown"}
 {"call":"host","in":"169.168.1.168.","lookup":null,"result":"internet"}
-{"call":"host","in":"fe80::1%eth0","lookup":null,"result":"local"}
 {"call":"host","in":"129.255.1.63","lookup":null,"result":"internet"}
 {"call":"host","in":"nas.lan","lookup":"nas.lan","result":"unknown"}
 {"call":"host","in":"Plex.LOCAL","lookup":null,"result":"local"}
