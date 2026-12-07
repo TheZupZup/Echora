@@ -21,8 +21,11 @@ void main() {
   });
 
   test('MediaStore track numbers decode the disc-encoded thousands field', () {
+    // The split itself is covered by MediaStoreTrackTest on the JVM.
     expect(channel, contains('val rawTrack = cursor.getInt(trackIndex)'));
-    expect(channel, contains('(rawTrack % 1000).takeIf { it > 0 }'));
+    expect(channel, contains('MediaStoreTrack.track(rawTrack)'));
+    expect(channel, contains('MediaStoreTrack.disc(rawTrack)'));
+    expect(channel, contains('"disc" to disc'));
   });
 
   test('MediaStore rows carry a stable source-namespaced album id', () {
