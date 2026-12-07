@@ -70,6 +70,20 @@ doc = false
 bench = false
 
 [[bin]]
+name = "tags_matroska"
+path = "fuzz_targets/tags_matroska.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tags_wavpack"
+path = "fuzz_targets/tags_wavpack.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
 name = "tags_any"
 path = "fuzz_targets/tags_any.rs"
 test = false

@@ -6,6 +6,8 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/core/native/native_tags.dart';
+import 'package:linthra/core/native/rust_rail.dart';
 import 'package:linthra/core/services/local_artwork_cache.dart';
 import 'package:linthra/core/sources/local/filesystem_local_metadata_reader.dart';
 import 'package:linthra/core/sources/local/local_audio_metadata.dart';
@@ -47,6 +49,53 @@ void main() {
 
   String write(String name, Uint8List bytes) =>
       (File('${root.path}/$name')..writeAsBytesSync(bytes, flush: true)).path;
+
+  test('a core that gives no answer moves every later read to the package',
+      () async {
+    // WavPack shows which track read it: the Rust core reads its length
+    // from the block header, the package doesn't.
+    final Uint8List wavpack =
+        File('test/fixtures/tags/real_wavpack.wv').readAsBytesSync();
+    final String before = write('first.wv', wavpack);
+    final String broken = write('broken.flac',
+        AudioTagFixtures.flac(title: 'Broken core', artist: 'A'));
+    final String after = write('after.wv', wavpack);
+    final RustRail rail = RustRail('tags-test');
+    final FilesystemLocalMetadataReader breaking =
+        FilesystemLocalMetadataReader(
+      artworkCache: LocalArtworkCache(directory: () async => artworkDir),
+      rail: rail,
+      nativeRead: _breaksOnBroken,
+    );
+    addTearDown(breaking.close);
+
+    final LocalAudioMetadata? onRust = await breaking.readFromPath(before);
+    expect(onRust!.duration, const Duration(milliseconds: 250));
+    expect(onRust.discNumber, 2);
+    expect(rail.switched, isFalse);
+
+    // The file the core broke on is still read, by the package.
+    final LocalAudioMetadata? rescued = await breaking.readFromPath(broken);
+    expect(rescued!.title, 'Broken core');
+    expect(rail.switched, isTrue);
+
+    final LocalAudioMetadata? onPackage = await breaking.readFromPath(after);
+    expect(onPackage!.title, 'Real');
+    expect(onPackage.duration, isNull, reason: 'read by the package');
+  });
+
+  test('a file the core does not take keeps its filename, without the package',
+      () async {
+    // ADTS AAC with no tag: the package reads nothing from it either
+    // (test/fixtures/tags/corpus_cases.txt), and it is a settled read.
+    final String path = write('plain.aac',
+        File('test/fixtures/tags/real_adts.aac').readAsBytesSync());
+
+    final LocalMetadataRead read = await reader.readWithOutcome(path);
+
+    expect(read.failed, isFalse);
+    expect(read.metadata, isNull);
+  });
 
   test('a blank first title gives way to the next one', () async {
     // The package keeps the first TITLE whatever it holds, and a blank one
@@ -181,3 +230,11 @@ void main() {
     });
   });
 }
+
+/// The Rust core giving no answer for any file named `broken.*`, as when its
+/// read and its own panic answer both failed; every other file reads as
+/// usual. Top-level, to cross to the parser isolate.
+NativeTagRead? _breaksOnBroken(String path, bool withCover) =>
+    path.contains('broken.')
+        ? null
+        : NativeTags.read(path, withCover: withCover);

@@ -22,6 +22,7 @@ mod ape;
 pub(crate) mod dart;
 mod flac;
 mod id3v2;
+mod matroska;
 mod mp3;
 mod mp4;
 mod mpeg;
@@ -29,8 +30,11 @@ mod ogg;
 mod picture;
 mod riff;
 #[cfg(test)]
+mod corpus_cases_test;
+#[cfg(test)]
 mod shared_cases_test;
 mod vorbis_comments;
+mod wavpack;
 
 /// Each format's reader on its own, for the fuzz targets in `fuzz/`: through
 /// [read] a format is only reached once the fuzzer has found its magic.
@@ -52,6 +56,8 @@ pub mod fuzz {
                 "wav" => super::riff::read_wav(&mut source, with_cover).map(|_| ()),
                 "aiff" => super::riff::read_aiff(&mut source, with_cover).map(|_| ()),
                 "ape" => super::ape::read_monkeys_audio(&mut source, with_cover).map(|_| ()),
+                "matroska" => super::matroska::read(&mut source, with_cover).map(|_| ()),
+                "wavpack" => super::wavpack::read(&mut source, with_cover).map(|_| ()),
                 "any" => super::read(&mut source, with_cover).map(|_| ()),
                 _ => panic!("no fuzz target for {format}"),
             };
@@ -100,6 +106,9 @@ pub struct AudioTags {
     pub album_artist: Option<String>,
     pub album: Option<String>,
     pub track_number: Option<i64>,
+    /// The disc of a multi-disc release: DISCNUMBER, TPOS, `disk` or APE's
+    /// Disc, read by [disc_number].
+    pub disc_number: Option<i64>,
     pub duration_micros: Option<i64>,
     /// The front cover, or the first picture when none is marked as one.
     pub cover: Option<Vec<u8>>,
@@ -130,6 +139,9 @@ pub fn read<R: Read + Seek>(source: &mut R, with_cover: bool) -> io::Result<Opti
     if ogg::is_page(magic, 0) {
         return Ok(ogg::read(source, with_cover)?.map(AudioTags::from_vorbis));
     }
+    if matroska::claims(&head) {
+        return Ok(matroska::read(source, with_cover)?.map(AudioTags::from_vorbis));
+    }
     if mp4::claims(&head) {
         return mp4::read(source, with_cover);
     }
@@ -142,13 +154,86 @@ pub fn read<R: Read + Seek>(source: &mut R, with_cover: bool) -> io::Result<Opti
     if ape::claims_monkeys_audio(&head) {
         return ape::read_monkeys_audio(source, with_cover);
     }
+    if wavpack::claims(&head) {
+        return wavpack::read(source, with_cover);
+    }
+    if let Some((start, id3)) = mp3::tag_before_stream(source, with_cover)? {
+        return Ok(Some(
+            stream_after_tag(source, start, with_cover)?.merged_under(id3),
+        ));
+    }
     if mp3::claims(magic) {
         return mp3::read(source, with_cover);
     }
     Ok(None)
 }
 
+/// The FLAC or Ogg stream that starts at `start`, after an ID3v2 tag some
+/// taggers put in front of it. Empty when that stream doesn't read.
+fn stream_after_tag<R: Read + Seek>(
+    source: &mut R,
+    start: u64,
+    with_cover: bool,
+) -> io::Result<AudioTags> {
+    let mut stream = Offset {
+        inner: source,
+        start,
+    };
+    stream.seek(SeekFrom::Start(0))?;
+    let magic = read_up_to(&mut stream, 4)?;
+    let read = if flac::is_flac(&magic) {
+        flac::read(&mut stream, with_cover)?
+    } else {
+        ogg::read(&mut stream, with_cover)?
+    };
+    Ok(read.map(AudioTags::from_vorbis).unwrap_or_default())
+}
+
+/// A source seen from `start` on, so a reader that seeks from the start of
+/// a file reads a stream that starts further in.
+struct Offset<'a, R> {
+    inner: &'a mut R,
+    start: u64,
+}
+
+impl<R: Read> Read for Offset<'_, R> {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        self.inner.read(buf)
+    }
+}
+
+impl<R: Seek> Seek for Offset<'_, R> {
+    fn seek(&mut self, to: SeekFrom) -> io::Result<u64> {
+        let to = match to {
+            SeekFrom::Start(n) => SeekFrom::Start(self.start.saturating_add(n)),
+            other => other,
+        };
+        let at = self.inner.seek(to)?;
+        at.checked_sub(self.start)
+            .ok_or_else(|| io::Error::new(io::ErrorKind::InvalidInput, "before the stream"))
+    }
+}
+
 impl AudioTags {
+    /// These tags, each field this lacks taken from the ID3v2 tag in front.
+    fn merged_under(self, id3: id3v2::Id3v2) -> AudioTags {
+        AudioTags {
+            title: self.title.or_else(|| first(&id3.title)),
+            artist: self.artist.or_else(|| joined(&id3.artist)),
+            album_artist: self.album_artist.or_else(|| joined(&id3.album_artist)),
+            album: self.album.or_else(|| first(&id3.album)),
+            track_number: self.track_number.or_else(|| {
+                id3.track
+                    .as_ref()
+                    .and_then(|values| values.first())
+                    .and_then(|value| track_number(value))
+            }),
+            disc_number: self.disc_number.or_else(|| id3.disc_number()),
+            duration_micros: self.duration_micros,
+            cover: self.cover.or_else(|| picture::cover(id3.pictures)),
+        }
+    }
+
     fn from_vorbis(raw: VorbisTags) -> Self {
         let fields = &raw.fields;
         let artists = non_blank(fields.get("ARTIST"));
@@ -167,6 +252,10 @@ impl AudioTags {
                 .and_then(|values| values.first())
                 .and_then(|value| dart::leading_number(value))
                 .filter(|number| *number > 0),
+            disc_number: fields
+                .get("DISCNUMBER")
+                .and_then(|values| values.first())
+                .and_then(|value| disc_number(value)),
             duration_micros: raw.duration_micros.filter(|micros| *micros > 0),
             cover: raw.cover,
         }
@@ -200,6 +289,17 @@ fn track_number(value: &str) -> Option<i64> {
         return None;
     }
     number.parse().ok().filter(|n| *n > 0)
+}
+
+/// A disc field (`1`, `1/2`, `02`): the digits it starts with once trimmed,
+/// as the Android listing reads the disc it is handed
+/// (`MethodChannelSafDocumentLister._discNumber`), so a folder reads the same
+/// disc on either platform. A value that doesn't start with a digit (`-1`,
+/// `/2`, `Disc 1`, `A`) says nothing trustworthy, and zero is no disc.
+fn disc_number(value: &str) -> Option<i64> {
+    let value = dart::trim(value);
+    let digits = value.len() - value.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+    value[..digits].parse().ok().filter(|n| *n > 0)
 }
 
 /// The first non-blank value.
@@ -254,7 +354,29 @@ fn u32_be(bytes: &[u8], at: usize) -> u32 {
 
 #[cfg(test)]
 mod tests {
-    use super::track_number;
+    use super::{disc_number, track_number};
+
+    #[test]
+    fn a_disc_is_the_number_the_field_starts_with() {
+        assert_eq!(disc_number("1"), Some(1));
+        assert_eq!(disc_number(" 2/3 "), Some(2));
+        assert_eq!(disc_number("02"), Some(2));
+        assert_eq!(disc_number("3 of 4"), Some(3));
+        assert_eq!(disc_number("\u{feff}4"), Some(4));
+        for odd in [
+            "",
+            "0",
+            "00/2",
+            "-1",
+            "/2",
+            "Disc 1",
+            "A",
+            "+1",
+            "99999999999999999999",
+        ] {
+            assert_eq!(disc_number(odd), None, "{odd:?}");
+        }
+    }
 
     #[test]
     fn a_track_is_a_number_or_a_number_out_of_a_total() {

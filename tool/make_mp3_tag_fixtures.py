@@ -258,10 +258,12 @@ def build() -> dict[str, bytes]:
     ape_footer = b"APETAGEX" + struct.pack("<IIII", 2000, 32, 0, 0) + bytes(8)
     files["ape_tagged.mp3"] = audio(4) + ape_footer
 
+    # A tag in front of a FLAC whose blocks don't read: the tag's fields.
     files["id3_before_flac.mp3"] = (
         tag(3, frame23("TIT2", latin1("X"))) + b"fLaC" + bytes(64)
     )
 
+    # A version after 2.4: skipped unread by its size, the audio still read.
     files["id3v25.mp3"] = tag(5, frame23("TIT2", latin1("Future"))) + audio(2)
 
     files["no_mpeg.bin"] = bytes(range(256)) * 4

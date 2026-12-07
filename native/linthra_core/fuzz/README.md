@@ -10,7 +10,7 @@ unreadable, so every one found is a bug to fix, with a regression test.
 
 | Target | Reads |
 | --- | --- |
-| `tags_flac`, `tags_ogg`, `tags_mp3`, `tags_mp4`, `tags_wav`, `tags_aiff`, `tags_ape` | one format's reader, from the start of the file |
+| `tags_flac`, `tags_ogg`, `tags_mp3`, `tags_mp4`, `tags_wav`, `tags_aiff`, `tags_ape`, `tags_matroska`, `tags_wavpack` | one format's reader, from the start of the file |
 | `tags_any` | `tags::read`, which picks the reader by the file's magic |
 | `tags_id3v2` | an ID3v2 body (first two bytes: version, flags) |
 | `tags_vorbis_comments` | a Vorbis comment block |

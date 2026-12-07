@@ -12,8 +12,9 @@ enum NativeTagOutcome {
   /// Its tags were read: [NativeTagRead.tags] holds them.
   read,
 
-  /// Not a format the Rust reader handles (today FLAC, Ogg Vorbis, Opus, MP3,
-  /// MP4, WAV, AIFF and Monkey's Audio), or one whose tags don't hold together: read it another way.
+  /// Not a format the Rust reader handles (FLAC, Ogg Vorbis, Opus, MP3, MP4,
+  /// WAV, AIFF, Monkey's Audio, WavPack and Matroska/WebM), or one whose
+  /// container doesn't hold together: the file has no tags to read.
   notHandled,
 
   /// The file could not be read, so nothing is known about its tags.
@@ -29,8 +30,9 @@ typedef NativeTagRead = ({
 
 /// Reads audio tags in the Rust core (native/linthra_core/src/tags/).
 ///
-/// `FilesystemLocalMetadataReader` asks this first, on its parser isolate,
-/// and hands a file it doesn't handle to `audio_metadata_reader`.
+/// `FilesystemLocalMetadataReader` asks this on its parser isolate; only a
+/// call that gives no answer at all (null, or the library missing) moves it
+/// to `audio_metadata_reader`, its rail's second track.
 abstract final class NativeTags {
   /// The tags of the file at [path], and its cover when [withCover]; null
   /// only when the read and its own panic answer both failed.
@@ -73,6 +75,7 @@ abstract final class NativeTags {
           );
         }
         final int track = linthraTagsTrackNumber(result);
+        final int disc = linthraTagsDiscNumber(result);
         final int micros = linthraTagsDurationMicros(result);
         // Copied out at once: [length] is reused for every field below.
         final Pointer<Uint8> coverBytes = linthraTagsCover(result, length);
@@ -87,6 +90,7 @@ abstract final class NativeTags {
             albumArtist: text(LinthraTags.albumArtist),
             album: text(LinthraTags.album),
             trackNumber: track > 0 ? track : null,
+            discNumber: disc > 0 ? disc : null,
             duration: micros > 0 ? Duration(microseconds: micros) : null,
           ),
           cover: cover,

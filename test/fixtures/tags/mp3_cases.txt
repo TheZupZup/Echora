@@ -26,6 +26,6 @@ id3v23_blank_values.mp3	-	Present	-	-	-	52125	-
 id3v23_no_audio.mp3	Tag only	-	-	-	-	-	-
 ape_tagged.mp3	-	-	-	-	-	104250	-
 leading_junk.mp3	Junk first	-	-	-	-	104250	-
-id3_before_flac.mp3	NONE
-id3v25.mp3	NONE
+id3_before_flac.mp3	X	-	-	-	-	-	-
+id3v25.mp3	-	-	-	-	-	52125	-
 no_mpeg.bin	NONE
