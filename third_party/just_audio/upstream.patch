@@ -61,7 +61,7 @@
  
      private void load(final MediaSource mediaSource, final long initialPosition, final Integer initialIndex, final Result result) {
 +        unsupportedAudioReported = false;
-+        clearAudioFormat();
++        JustAudioPlugin.clearAudioFormat();
          this.initialPos = initialPosition;
          this.initialIndex = initialIndex;
          currentIndex = initialIndex != null ? initialIndex : 0;
@@ -74,14 +74,14 @@
              if (loadControl != null) {
                  builder.setLoadControl(loadControl);
              }
-@@ -798,6 +814,115 @@
+@@ -798,9 +814,88 @@
              );
              setAudioSessionId(player.getAudioSessionId());
              player.addListener(this);
 +            player.addAnalyticsListener(decoderLogger);
-+        }
-+    }
-+
+         }
+     }
+ 
 +    // Linthra patch (#674): Media3's extension renderers are appended *after*
 +    // the platform MediaCodec renderers (EXTENSION_RENDERER_MODE_ON, not
 +    // PREFER), and the track selector only moves past a renderer that does not
@@ -145,52 +145,25 @@
 +                AnalyticsListener.EventTime eventTime,
 +                Format format,
 +                @Nullable DecoderReuseEvaluation decoderReuseEvaluation) {
-+            putAudioFormat("inputMimeType", format.sampleMimeType);
-+            putAudioFormat("inputSampleRate", format.sampleRate);
-+            putAudioFormat("inputChannelCount", format.channelCount);
-+            putAudioFormat("inputBitrate", format.averageBitrate);
++            JustAudioPlugin.putAudioFormat("inputMimeType", format.sampleMimeType);
++            JustAudioPlugin.putAudioFormat("inputSampleRate", format.sampleRate);
++            JustAudioPlugin.putAudioFormat("inputChannelCount", format.channelCount);
++            JustAudioPlugin.putAudioFormat("inputBitrate", format.averageBitrate);
 +        }
 +
 +        @Override
 +        public void onAudioTrackInitialized(
 +                AnalyticsListener.EventTime eventTime,
 +                AudioSink.AudioTrackConfig audioTrackConfig) {
-+            putAudioFormat("outputEncoding", audioTrackConfig.encoding);
-+            putAudioFormat("outputSampleRate", audioTrackConfig.sampleRate);
++            JustAudioPlugin.putAudioFormat("outputEncoding", audioTrackConfig.encoding);
++            JustAudioPlugin.putAudioFormat("outputSampleRate", audioTrackConfig.sampleRate);
 +        }
 +    };
 +
-+    // The format of the audio the player is working on, for the "show audio
-+    // quality" line: what went into the decoder and what the AudioTrack was
-+    // opened with. Numbers and a MIME type only, nothing about the media or its
-+    // location. Static because Linthra reads it from outside the plugin, and
-+    // the app only ever has the one player.
-+    private static final Object audioFormatLock = new Object();
-+    private static final Map<String, Object> audioFormat = new HashMap<>();
-+
-+    private static void clearAudioFormat() {
-+        synchronized (audioFormatLock) {
-+            audioFormat.clear();
-+        }
-+    }
-+
-+    private static void putAudioFormat(String key, @Nullable Object value) {
-+        // Format.NO_VALUE (-1) and C.RATE_UNSET_INT mean "not stated".
-+        if (value == null || (value instanceof Integer && (Integer) value <= 0)) {
-+            return;
-+        }
-+        synchronized (audioFormatLock) {
-+            audioFormat.put(key, value);
-+        }
-+    }
-+
-+    public static Map<String, Object> audioFormatSnapshot() {
-+        synchronized (audioFormatLock) {
-+            return new HashMap<>(audioFormat);
-         }
-     }
- 
-@@ -950,6 +1075,13 @@
+     private void setAudioAttributes(int contentType, int flags, int usage) {
+         AudioAttributes.Builder builder = new AudioAttributes.Builder();
+         builder.setContentType(contentType);
+@@ -950,6 +1045,13 @@
          }
  
          eventChannel.error(errorCode, errorMsg, details);
@@ -204,3 +177,59 @@
      }
  
      private String getLowerCaseExtension(Uri uri) {
+--- a/android/src/main/java/com/ryanheise/just_audio/JustAudioPlugin.java
++++ b/android/src/main/java/com/ryanheise/just_audio/JustAudioPlugin.java
+@@ -2,6 +2,7 @@
+ 
+ import android.content.Context;
+ import androidx.annotation.NonNull;
++import androidx.annotation.Nullable;
+ import io.flutter.embedding.engine.FlutterEngine;
+ import io.flutter.embedding.engine.FlutterEngine.EngineLifecycleListener;
+ import io.flutter.embedding.engine.plugins.FlutterPlugin;
+@@ -10,11 +11,45 @@
+ import io.flutter.plugin.common.MethodChannel;
+ import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
+ import io.flutter.plugin.common.MethodChannel.Result;
++import java.util.HashMap;
++import java.util.Map;
+ 
+ /**
+  * JustAudioPlugin
+  */
+ public class JustAudioPlugin implements FlutterPlugin {
++    // Linthra patch: the format of the audio the player is working on, for the
++    // "show audio quality" line. What went into the decoder and what the
++    // AudioTrack was opened with: numbers and a MIME type only, nothing about
++    // the media or its location. It lives here, not on AudioPlayer, so the app
++    // can read it without Media3 types on its own classpath (AudioPlayer's
++    // supertypes are Media3 interfaces). Static because the app only ever has
++    // the one player.
++    private static final Object audioFormatLock = new Object();
++    private static final Map<String, Object> audioFormat = new HashMap<>();
++
++    static void clearAudioFormat() {
++        synchronized (audioFormatLock) {
++            audioFormat.clear();
++        }
++    }
++
++    static void putAudioFormat(String key, @Nullable Object value) {
++        // Format.NO_VALUE (-1) and C.RATE_UNSET_INT mean "not stated".
++        if (value == null || (value instanceof Integer && (Integer) value <= 0)) {
++            return;
++        }
++        synchronized (audioFormatLock) {
++            audioFormat.put(key, value);
++        }
++    }
++
++    public static Map<String, Object> audioFormatSnapshot() {
++        synchronized (audioFormatLock) {
++            return new HashMap<>(audioFormat);
++        }
++    }
++
+     private MethodChannel channel;
+     private MainMethodCallHandler methodCallHandler;
+ 

@@ -54,7 +54,7 @@ class AudioCapabilitiesChannel(
                 // just_audio (PATCHES.md, hunk 3). A copy of a small map: no
                 // worker needed, and nothing is asked of the player.
                 "getAudioOutput" ->
-                    result.success(com.ryanheise.just_audio.AudioPlayer.audioFormatSnapshot())
+                    result.success(com.ryanheise.just_audio.JustAudioPlugin.audioFormatSnapshot())
                 else -> result.notImplemented()
             }
         }
