@@ -982,6 +982,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryMoreAlbumActions => 'More album actions';
 
   @override
+  String get libraryMoreArtistActions => 'More artist actions';
+
+  @override
   String get foldersAddMusicFolder => 'Add music folder';
 
   @override

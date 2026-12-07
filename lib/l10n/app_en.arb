@@ -523,6 +523,7 @@
   "libraryAlbumRemoved": "It may have been removed from your library.",
   "libraryDownloadAll": "Download all songs",
   "libraryMoreAlbumActions": "More album actions",
+  "libraryMoreArtistActions": "More artist actions",
   "foldersAddMusicFolder": "Add music folder",
   "foldersLoading": "Loading folders",
   "foldersNone": "No music folders yet",

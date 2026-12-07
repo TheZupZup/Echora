@@ -265,6 +265,7 @@
   "libraryAlbumRemoved": "Il a peut-être été retiré de votre bibliothèque.",
   "libraryDownloadAll": "Télécharger tous les titres",
   "libraryMoreAlbumActions": "Autres actions sur l’album",
+  "libraryMoreArtistActions": "Autres actions sur l’artiste",
   "foldersAddMusicFolder": "Ajouter un dossier de musique",
   "foldersLoading": "Chargement des dossiers",
   "foldersNone": "Pas encore de dossier de musique",

@@ -1001,6 +1001,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryMoreAlbumActions => 'Autres actions sur l’album';
 
   @override
+  String get libraryMoreArtistActions => 'Autres actions sur l’artiste';
+
+  @override
   String get foldersAddMusicFolder => 'Ajouter un dossier de musique';
 
   @override

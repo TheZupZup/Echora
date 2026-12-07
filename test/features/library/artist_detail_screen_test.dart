@@ -124,6 +124,31 @@ void main() {
       expect(controller.state.upNext.map((Track t) => t.id), <String>['2']);
     });
 
+    for (final (String entry, bool next) in <(String, bool)>[
+      ('Play next', true),
+      ('Add to queue', false),
+    ]) {
+      testWidgets('$entry hands every artist track over once, in page order',
+          (tester) async {
+        final FakePlaybackController controller = await _pump(tester);
+        await _openArtist(tester, 'Daft Punk');
+
+        await tester.tap(find.byTooltip('More artist actions'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(entry));
+        await tester.pumpAndSettle();
+
+        final List<List<Track>> got =
+            next ? controller.playNextAllCalls : controller.addAllToQueueCalls;
+        expect(
+          got.map((List<Track> c) => c.map((Track t) => t.id).toList()),
+          <List<String>>[
+            <String>['1', '2'],
+          ],
+        );
+      });
+    }
+
     testWidgets(
       'tapping an album in the artist detail opens that album',
       (tester) async {
