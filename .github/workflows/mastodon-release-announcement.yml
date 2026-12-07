@@ -1,0 +1,96 @@
+name: Mastodon release announcement
+
+# Mirrors a published stable GitHub Release to Mastodon. The release stays the
+# source of truth: this never creates, edits or blocks the release itself.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Stable release tag to preview, e.g. v0.2.13. Manual runs never post."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mastodon-release-${{ github.event.release.tag_name || inputs.release_tag || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    name: Announce on Mastodon
+    runs-on: ubuntu-latest
+    # Forks never post, and neither do drafts or prereleases.
+    if: >-
+      ${{ github.repository == 'TheZupZup/Linthra' &&
+          (github.event_name == 'workflow_dispatch' ||
+           (github.event.release.draft == false &&
+            github.event.release.prerelease == false)) }}
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Load release metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_EVENT_NAME}" == "release" ]]; then
+            jq '.release' "${GITHUB_EVENT_PATH}" > release.json
+          else
+            gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" > release.json
+          fi
+
+      - name: Build status
+        run: |
+          set -euo pipefail
+          jq -r -f scripts/mastodon_release_status.jq release.json > status.txt
+          {
+            echo "## Mastodon release preview"
+            echo
+            echo '```text'
+            cat status.txt
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Post to Mastodon
+        # Only the release event can reach this step. A manual run is a preview.
+        if: ${{ github.event_name == 'release' }}
+        env:
+          MASTODON_INSTANCE_URL: ${{ secrets.MASTODON_INSTANCE_URL }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+          RELEASE_ID: ${{ github.event.release.id }}
+        run: |
+          set -euo pipefail
+
+          if [[ -z "${MASTODON_INSTANCE_URL}" || -z "${MASTODON_ACCESS_TOKEN}" ]]; then
+            echo "::notice::Mastodon secrets are not set, skipping the announcement."
+            exit 0
+          fi
+
+          instance="${MASTODON_INSTANCE_URL%/}"
+          if [[ ! "${instance}" =~ ^https://[^/[:space:]]+$ ]]; then
+            echo "::error::MASTODON_INSTANCE_URL must look like https://mastodon.example"
+            exit 1
+          fi
+
+          # The token goes through a file descriptor so it never lands in argv
+          # or the log. The idempotency key makes a rerun of the same release
+          # return the first status instead of posting twice.
+          curl --silent --show-error --fail-with-body \
+            --max-time 30 --retry 3 --retry-all-errors \
+            --header @<(printf 'Authorization: Bearer %s\n' "${MASTODON_ACCESS_TOKEN}") \
+            --header "Idempotency-Key: linthra-release-${RELEASE_ID}" \
+            --data-urlencode "status@status.txt" \
+            --data-urlencode "visibility=public" \
+            --data-urlencode "language=en" \
+            --output response.json \
+            "${instance}/api/v1/statuses"
+
+          echo "Posted: $(jq -r '.url // .uri' response.json)"
