@@ -3,6 +3,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 
 import '../../app/dimens.dart';
+import '../../l10n/l10n_context.dart';
 import '../focus/focus_ring.dart';
 
 /// The modifier the move chord is spelled with on [platform].
@@ -124,9 +125,10 @@ class ReorderHandle extends StatelessWidget {
         child: Semantics(
           customSemanticsActions: <CustomSemanticsAction, VoidCallback>{
             if (canMoveUp)
-              const CustomSemanticsAction(label: 'Move up'): () => onMoveBy(-1),
+              CustomSemanticsAction(label: context.l10n.reorderMoveUp): () =>
+                  onMoveBy(-1),
             if (canMoveDown)
-              const CustomSemanticsAction(label: 'Move down'): () =>
+              CustomSemanticsAction(label: context.l10n.reorderMoveDown): () =>
                   onMoveBy(1),
           },
           child: Padding(
@@ -143,8 +145,9 @@ class ReorderHandle extends StatelessWidget {
                   child: ReorderableDragStartListener(
                     index: index,
                     child: Tooltip(
-                      message: 'Reorder (drag, or '
-                          '${reorderModifierLabel(theme.platform)} + ↑ / ↓)',
+                      message: context.l10n.reorderHandleTooltip(
+                        reorderModifierLabel(theme.platform),
+                      ),
                       // Hover only. The default long-press trigger puts a
                       // long-press recognizer in the arena next to the drag
                       // listener, and on a handle the press *is* the drag: the
@@ -152,11 +155,11 @@ class ReorderHandle extends StatelessWidget {
                       // desktop trigger anyway, and the handle is still named
                       // for screen readers either way.
                       triggerMode: TooltipTriggerMode.manual,
-                      child: const Padding(
-                        padding: EdgeInsets.all(AppSpacing.xs),
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.xs),
                         child: Icon(
                           Icons.drag_handle,
-                          semanticLabel: 'Reorder',
+                          semanticLabel: context.l10n.reorderHandleLabel,
                         ),
                       ),
                     ),

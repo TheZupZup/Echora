@@ -227,9 +227,9 @@ class _CacheLimitDialogState extends State<_CacheLimitDialog> {
                   title: Text(CacheSize.formatBytes(preset)),
                   value: preset,
                 ),
-              const RadioListTile<Object>(
+              RadioListTile<Object>(
                 contentPadding: EdgeInsets.zero,
-                title: Text('Custom'),
+                title: Text(context.l10n.settingsCustom),
                 value: _CacheLimitChoice.custom,
               ),
               if (_custom)
@@ -254,13 +254,13 @@ class _CacheLimitDialogState extends State<_CacheLimitDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
         FilledButton(
           onPressed: _resolvedBytes == null
               ? null
               : () => Navigator.of(context).pop(_resolvedBytes),
-          child: const Text('Save'),
+          child: Text(context.l10n.settingsSave),
         ),
       ],
     );
@@ -303,7 +303,7 @@ class _ClearCacheDialog extends StatelessWidget {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(context.l10n.commonCancel),
         ),
       ],
     );

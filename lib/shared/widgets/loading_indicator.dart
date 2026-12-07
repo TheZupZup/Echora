@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n_context.dart';
+
 /// The spinner a screen shows while it has nothing else to show yet.
 ///
 /// A bare `CircularProgressIndicator` is **silent**: Flutter only builds a
@@ -18,17 +20,21 @@ import 'package:flutter/material.dart';
 /// that names the thing being loaded ("Loading your library") gives a listener
 /// on any platform the context a spinner cannot.
 class LoadingIndicator extends StatelessWidget {
-  const LoadingIndicator({this.label = 'Loading', super.key});
+  const LoadingIndicator({this.label, super.key});
 
   /// What is being loaded, as a short phrase. Kept as a plain noun phrase
   /// rather than a sentence, because a screen reader will already be saying it
   /// in the middle of its own announcement.
-  final String label;
+  ///
+  /// Left out, it reads as plain "Loading".
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: CircularProgressIndicator(semanticsLabel: label),
+      child: CircularProgressIndicator(
+        semanticsLabel: label ?? context.l10n.commonLoading,
+      ),
     );
   }
 }

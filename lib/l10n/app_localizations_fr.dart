@@ -4237,4 +4237,270 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get autoSkipStay => 'Rester sur ce titre';
+
+  @override
+  String get localMusicDeviceAlreadyAdded =>
+      'Toute la musique de cet appareil est déjà dans votre bibliothèque. Utilisez Modifier pour choisir des dossiers à la place.';
+
+  @override
+  String get localMusicFolderAlreadyAdded =>
+      'Ce dossier fait déjà partie de votre bibliothèque.';
+
+  @override
+  String get localMusicFolderRemoved =>
+      'Dossier retiré. Vos fichiers n’ont pas été supprimés.';
+
+  @override
+  String get localMusicDevicePermissionDenied =>
+      'L’accès à la musique de l’appareil n’a pas été accordé. Vous pouvez continuer avec un dossier sélectionné.';
+
+  @override
+  String get localMusicForgotten =>
+      'Musique locale oubliée. Vos fichiers n’ont pas été supprimés.';
+
+  @override
+  String get localMusicLibraryUpdateFailed =>
+      'Impossible de mettre à jour votre bibliothèque, rien n’a été modifié. Réessayez.';
+
+  @override
+  String get localMusicScanDevicePermission =>
+      'Impossible d’analyser la musique de l’appareil. Vérifiez l’accès à la musique dans les réglages d’Android, ou choisissez un dossier à la place.';
+
+  @override
+  String get localMusicScanDeviceFailed =>
+      'Impossible de lire la bibliothèque musicale partagée d’Android. Réessayez, ou choisissez un dossier à la place.';
+
+  @override
+  String get localMusicScanAllFoldersFailed =>
+      'Impossible de lire vos dossiers de musique. Vérifiez que les disques sont connectés, ou sélectionnez-les de nouveau.';
+
+  @override
+  String get localMusicScanFolderFailed =>
+      'Impossible d’analyser ce dossier. Essayez de le sélectionner de nouveau.';
+
+  @override
+  String get localMusicSourceDevice => 'cet appareil';
+
+  @override
+  String get localMusicSourceThisFolder => 'ce dossier';
+
+  @override
+  String localMusicSourceFolders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dossiers',
+      one: '1 dossier',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localMusicTracksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count titres',
+      one: '1 titre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localMusicAdded(String tracks, String source) {
+    return 'Ajout de $tracks depuis $source.';
+  }
+
+  @override
+  String localMusicAddedPartial(String tracks, String source, String note) {
+    return 'Ajout de $tracks depuis $source. $note';
+  }
+
+  @override
+  String localMusicUnavailableNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count dossiers n’ont pas pu être lus, leur musique a donc été conservée telle quelle.',
+      one:
+          '1 dossier n’a pas pu être lu, sa musique a donc été conservée telle quelle.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get localMusicNoneInMediaStore =>
+      'Aucune musique trouvée dans la médiathèque d’Android.';
+
+  @override
+  String localMusicNonePartial(String note) {
+    return 'Aucune musique trouvée dans les dossiers que Linthra a pu lire. $note';
+  }
+
+  @override
+  String get localMusicNoneMaybeBlocked =>
+      'Aucune musique trouvée. Linthra n’a peut-être pas accès à ce dossier : essayez de le sélectionner de nouveau.';
+
+  @override
+  String get localMusicNoneInFolders =>
+      'Aucun audio lisible trouvé dans ces dossiers.';
+
+  @override
+  String get localMusicNoneInFolder =>
+      'Aucun audio lisible trouvé dans ce dossier.';
+
+  @override
+  String get localMusicStillDevicePermission =>
+      'Linthra n’est toujours pas autorisé à lire la musique de cet appareil. Réactivez l’accès à la musique dans les réglages d’Android, ou utilisez un dossier à la place.';
+
+  @override
+  String get localMusicStillDeviceFailed =>
+      'Linthra n’a toujours pas pu lire la musique de cet appareil. Réessayez, ou utilisez un dossier à la place.';
+
+  @override
+  String get localMusicStillMissing =>
+      'Ce dossier est toujours introuvable. Reconnectez le disque, ou sélectionnez de nouveau le dossier si la musique a été déplacée.';
+
+  @override
+  String get localMusicStillPermission =>
+      'Linthra n’est toujours pas autorisé à lire ce dossier. Vérifiez ses autorisations, ou sélectionnez de nouveau le dossier.';
+
+  @override
+  String get localMusicStillUnavailable =>
+      'Ce stockage ne répond toujours pas. Reconnectez-le et réessayez.';
+
+  @override
+  String get localMusicStillUnknown =>
+      'Linthra n’a toujours pas pu lire ce dossier. Essayez de le sélectionner de nouveau.';
+
+  @override
+  String get localMusicStillEmpty =>
+      'Ce dossier est toujours vide. Montez le disque ou le partage sur lequel il se trouve, ou indiquez à Linthra qu’il est vide volontairement.';
+
+  @override
+  String get localMusicReplaceMissing =>
+      'Linthra ne trouve pas ce dossier, votre bibliothèque est donc restée telle quelle. Reconnectez le disque, ou choisissez un autre dossier.';
+
+  @override
+  String get localMusicReplacePermission =>
+      'Linthra n’est pas autorisé à lire ce dossier, votre bibliothèque est donc restée telle quelle. Vérifiez ses autorisations, ou choisissez un autre dossier.';
+
+  @override
+  String get localMusicReplaceUnavailable =>
+      'Le stockage de ce dossier ne répond pas, votre bibliothèque est donc restée telle quelle. Reconnectez-le, ou choisissez un autre dossier.';
+
+  @override
+  String get localMusicReplaceUnknown =>
+      'Linthra n’a pas pu lire ce dossier, votre bibliothèque est donc restée telle quelle. Réessayez, ou choisissez un autre dossier.';
+
+  @override
+  String get localMusicReplaceEmpty =>
+      'Ce dossier est vide, votre bibliothèque est donc restée telle quelle. Montez le disque ou le partage sur lequel il se trouve, ou choisissez un autre dossier.';
+
+  @override
+  String get commonLoading => 'Chargement';
+
+  @override
+  String get libraryLoadingLibrary => 'Chargement de votre bibliothèque';
+
+  @override
+  String get nowPlayingIndicator => 'En cours de lecture';
+
+  @override
+  String get nowPlayingIndicatorPaused => 'En cours de lecture, en pause';
+
+  @override
+  String get reorderMoveUp => 'Monter';
+
+  @override
+  String get reorderMoveDown => 'Descendre';
+
+  @override
+  String get reorderHandleLabel => 'Réorganiser';
+
+  @override
+  String reorderHandleTooltip(String modifier) {
+    return 'Réorganiser (glisser, ou $modifier + ↑ / ↓)';
+  }
+
+  @override
+  String get audioQualityLossless => 'Sans perte';
+
+  @override
+  String get audioQualityLosslessSpoken => 'sans perte';
+
+  @override
+  String audioQualityKilohertzSpoken(String value) {
+    return '$value kilohertz';
+  }
+
+  @override
+  String audioQualityBitrateSpoken(int value) {
+    return '$value kilobits par seconde';
+  }
+
+  @override
+  String audioQualitySpoken(String parts) {
+    return 'Qualité audio : $parts';
+  }
+
+  @override
+  String get supportActionSponsorsTitle => 'GitHub Sponsors';
+
+  @override
+  String get supportActionSponsorsHint =>
+      'Parrainez Linthra sur GitHub, une fois ou chaque mois.';
+
+  @override
+  String get supportActionModelTitle => 'Financement et modèle de soutien';
+
+  @override
+  String get supportActionModelHint =>
+      'Comment le soutien est utilisé et ce qui est prévu.';
+
+  @override
+  String get supportActionSourceTitle => 'Voir le code source';
+
+  @override
+  String get supportActionSourceHint =>
+      'Linthra est open source : lisez le code, compilez-le et contribuez.';
+
+  @override
+  String get supportActionPlayTitle => 'Devenir supporter';
+
+  @override
+  String get supportActionPlayHint =>
+      'Les achats de soutien ponctuels arrivent dans l’édition Play Store.';
+
+  @override
+  String get sponsorNotConfigured =>
+      'La vérification du parrainage GitHub n’est pas configurée dans cette version.';
+
+  @override
+  String get sponsorRemoveFailed =>
+      'Impossible de retirer l’autorisation GitHub de cet appareil. Réessayez.';
+
+  @override
+  String get sponsorNoActive =>
+      'Ce compte GitHub n’a pas de parrainage mensuel actif.';
+
+  @override
+  String get sponsorAuthChanged =>
+      'L’autorisation GitHub a changé pendant la vérification. Réessayez.';
+
+  @override
+  String get sponsorVerifyFailed =>
+      'La vérification du parrainage GitHub a échoué. Réessayez.';
+
+  @override
+  String get sponsorSignInCancelled => 'La connexion à GitHub a été annulée.';
+
+  @override
+  String get sponsorAuthorizationCancelled =>
+      'L’autorisation GitHub a été annulée.';
+
+  @override
+  String get sponsorCodeExpired =>
+      'Le code de connexion GitHub a expiré. Recommencez.';
 }

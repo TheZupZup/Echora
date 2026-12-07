@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/models/audio_stream_quality.dart';
+import '../../../l10n/l10n_context.dart';
 import '../../../shared/format/audio_quality_label.dart';
 import '../audio_quality_providers.dart';
 
@@ -29,7 +30,7 @@ class AudioQualityLine extends ConsumerWidget {
       color: theme.colorScheme.onSurfaceVariant,
     );
     final String? text =
-        quality == null ? null : AudioQualityLabel.text(quality);
+        quality == null ? null : AudioQualityLabel.text(context.l10n, quality);
 
     final double fontSize = style?.fontSize ?? 12.0;
     final double lineHeight = style?.height ?? 1.2;
@@ -52,7 +53,8 @@ class AudioQualityLine extends ConsumerWidget {
                   Flexible(
                     child: Text(
                       text,
-                      semanticsLabel: AudioQualityLabel.semantics(quality!),
+                      semanticsLabel:
+                          AudioQualityLabel.semantics(context.l10n, quality!),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: style,

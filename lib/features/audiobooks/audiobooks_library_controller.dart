@@ -4,8 +4,10 @@ import '../../core/models/audiobookshelf_session.dart';
 import '../../core/native/api/audiobookshelf.dart' as rust;
 import '../../core/sources/audiobookshelf/audiobookshelf_api.dart';
 import '../../core/sources/audiobookshelf/audiobookshelf_exception.dart';
+import '../language/app_language_controller.dart';
 import '../settings/audiobookshelf/audiobookshelf_settings_controller.dart';
 import '../settings/audiobookshelf/audiobookshelf_settings_providers.dart';
+import '../settings/source/connection_messages.dart';
 import 'audiobooks_library_state.dart';
 
 /// Drives the audiobook browser: picks a library and pages through its books.
@@ -215,7 +217,10 @@ class AudiobooksLibraryController extends Notifier<AudiobooksLibraryState> {
       // the next page didn't come.
       state = state.copyWith(
         isLoadingMore: false,
-        errorMessage: error.message,
+        errorMessage: audiobookshelfErrorMessage(
+          ref.read(appStringsProvider),
+          error,
+        ),
         errorKind: error.kind,
       );
     }
@@ -327,7 +332,10 @@ class AudiobooksLibraryController extends Notifier<AudiobooksLibraryState> {
       isLoading: false,
       isLoadingMore: false,
       hasLoaded: true,
-      errorMessage: error.message,
+      errorMessage: audiobookshelfErrorMessage(
+        ref.read(appStringsProvider),
+        error,
+      ),
       errorKind: error.kind,
     );
   }
