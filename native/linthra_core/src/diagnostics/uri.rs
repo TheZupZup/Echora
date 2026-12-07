@@ -40,8 +40,12 @@ pub fn parse(text: &str) -> Option<Parsed> {
     let has_port = match port {
         None | Some("") => false,
         Some(port) => {
-            let number = int_try_parse(crate::dart_str::trim(port))?;
-            number != default_port(&scheme)
+            let port = crate::dart_str::trim(port);
+            // Dart reads a number too big for an int as a port all the same.
+            if !is_port(port) {
+                return None;
+            }
+            int_try_parse(port) != Some(default_port(&scheme))
         }
     };
     Some(Parsed {
@@ -49,6 +53,19 @@ pub fn parse(text: &str) -> Option<Parsed> {
         host,
         has_port,
     })
+}
+
+/// Whether `int.parse` reads `text` as a number, its size aside: a sign,
+/// then decimal digits or `0x` and hex digits.
+fn is_port(text: &str) -> bool {
+    let unsigned = text.strip_prefix(['-', '+']).unwrap_or(text);
+    match unsigned
+        .strip_prefix("0x")
+        .or_else(|| unsigned.strip_prefix("0X"))
+    {
+        Some(hex) => !hex.is_empty() && hex.bytes().all(|b| b.is_ascii_hexdigit()),
+        None => !unsigned.is_empty() && unsigned.bytes().all(|b| b.is_ascii_digit()),
+    }
 }
 
 /// Splits what follows `//` as Dart's scanner does: the user info ends at

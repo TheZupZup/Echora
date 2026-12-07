@@ -1,11 +1,18 @@
 //! Which local files moved and which are gone after a scan: the rules of
 //! `LocalCatalogReconciliation.resolve`
 //! (lib/core/sources/local/local_catalog_reconciliation.dart), with the
-//! identity of `LocalTrackIdentity.of`
-//! (lib/core/sources/local/local_track_identity.dart).
+//! identity the Dart `LocalTrackIdentity.of` gave ([identity]).
 //!
-//! The Dart files hold the reasoning. What matters here is giving the same
-//! answer: a wrong move hands one song's play count and heart to another.
+//! The identity is built from the tags the scan read, never from the path:
+//! the mapper fills a missing tag from the file and folder names, so matching
+//! on those would be matching on the path in disguise, and two unrelated
+//! albums that both hold an `01 - Intro.mp3` would look alike. A decoded
+//! duration is what proves tags were read (the name fallback has none), and
+//! two files agreeing to the millisecond on it and on title, artist, album,
+//! album artist, track number and album id are the same recording. A
+//! re-encode or re-tag changes one of them, and then no move is claimed: the
+//! safe way to be wrong, since a wrong move hands one song's play count and
+//! heart to another.
 //! Dart lower-cases every tag before it crosses (its case table is the one
 //! the identity is built with); trimming and the whitespace collapse happen
 //! here, with Dart's `trim` and `RegExp(r'\s+')` character sets.
@@ -113,7 +120,7 @@ impl UniqueByIdentity {
     }
 }
 
-/// `LocalTrackIdentity.of`: the same fields joined by NUL, so two tracks
+/// A local track's identity: the same fields Dart's `LocalTrackIdentity.of` joined, by NUL, so two tracks
 /// collide here exactly when they collide in Dart. None without a decoded
 /// duration or a title.
 pub fn identity(track: &ReconcileTrack) -> Option<String> {

@@ -1,7 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/track.dart';
+import 'package:linthra/core/native/api/scan.dart';
+import 'package:linthra/core/native/native_local_reconcile.dart';
 import 'package:linthra/core/sources/local/local_catalog_reconciliation.dart';
-import 'package:linthra/core/sources/local/local_track_identity.dart';
 
 /// A tagged track: the duration is what tells the scan apart from the
 /// name/folder fallback, so every track meant to be matchable has one.
@@ -39,40 +40,56 @@ Track _untagged(String path, {String title = 'Holocene'}) => Track(
 bool _everythingRefreshed(String uri) => true;
 
 void main() {
-  group('LocalTrackIdentity', () {
+  // The identity is the Rust core's (local_reconcile::identity); these ask
+  // it through the moved-file check the scan runs.
+  bool same(Track a, Track b) => localScanMovedAway(
+        unseen: <LocalTrackTags>[NativeLocalReconcile.tags(a)],
+        appeared: <LocalTrackTags>[NativeLocalReconcile.tags(b)],
+      ).isNotEmpty;
+
+  group('local track identity', () {
     test('a file whose tags were read has an identity', () {
-      expect(LocalTrackIdentity.of(_tagged('/music/a.flac')), isNotNull);
+      expect(same(_tagged('/music/a.flac'), _tagged('/music/a.flac')), isTrue);
     });
 
     test('a file with no tags has none, so it can never match', () {
-      expect(LocalTrackIdentity.of(_untagged('/music/a.flac')), isNull);
+      expect(
+        same(_untagged('/music/a.flac'), _untagged('/music/a.flac')),
+        isFalse,
+      );
     });
 
     test('identity ignores the path entirely', () {
       expect(
-        LocalTrackIdentity.of(_tagged('/music/a.flac')),
-        LocalTrackIdentity.of(_tagged('/elsewhere/deep/b.flac')),
+        same(_tagged('/music/a.flac'), _tagged('/elsewhere/deep/b.flac')),
+        isTrue,
       );
     });
 
     test('casing and padding do not break a match', () {
       expect(
-        LocalTrackIdentity.of(_tagged('/a.flac', title: 'Holocene')),
-        LocalTrackIdentity.of(_tagged('/b.flac', title: '  HOLOCENE  ')),
+        same(
+          _tagged('/a.flac', title: 'Holocene'),
+          _tagged('/b.flac', title: '  HOLOCENE  '),
+        ),
+        isTrue,
       );
     });
 
     test('a different length is a different track', () {
       expect(
-        LocalTrackIdentity.of(_tagged('/a.flac', ms: 337000)),
-        isNot(LocalTrackIdentity.of(_tagged('/b.flac', ms: 337001))),
+        same(_tagged('/a.flac', ms: 337000), _tagged('/b.flac', ms: 337001)),
+        isFalse,
       );
     });
 
     test('an album id sharpens the match rather than being ignored', () {
       expect(
-        LocalTrackIdentity.of(_tagged('/a.flac', albumId: 'mb-1')),
-        isNot(LocalTrackIdentity.of(_tagged('/b.flac', albumId: 'mb-2'))),
+        same(
+          _tagged('/a.flac', albumId: 'mb-1'),
+          _tagged('/b.flac', albumId: 'mb-2'),
+        ),
+        isFalse,
       );
     });
   });

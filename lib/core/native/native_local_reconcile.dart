@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:ffi/ffi.dart';
 
 import '../models/track.dart';
+import 'api/scan.dart';
 import 'linthra_core_ffi.dart';
 
 /// Works out moved and deleted local files in the Rust core
@@ -27,7 +28,7 @@ abstract final class NativeLocalReconcile {
     final BytesBuilder text = BytesBuilder(copy: false);
     final Uint32List spans = Uint32List(12 * count);
     void add(int at, String part) {
-      final Uint8List bytes = utf8.encode(_wellFormed(part));
+      final Uint8List bytes = utf8.encode(wellFormed(part));
       spans[at] = text.length;
       spans[at + 1] = bytes.length;
       text.add(bytes);
@@ -37,8 +38,8 @@ abstract final class NativeLocalReconcile {
         i < previous.length ? previous[i] : scanned[i - previous.length];
     for (int i = 0; i < count; i++) {
       final Track t = track(i);
-      // Lower-cased here, not in Rust: Dart's case table is the one
-      // LocalTrackIdentity is built with.
+      // Lower-cased here, not in Rust: Dart's case table is the one the
+      // identity is built with.
       add(12 * i, t.uri);
       add(12 * i + 2, t.title.toLowerCase());
       add(12 * i + 4, t.artistName?.toLowerCase() ?? '');
@@ -97,11 +98,23 @@ abstract final class NativeLocalReconcile {
     });
   }
 
+  /// What [track]'s identity (`local_reconcile::identity`) is made of, for
+  /// the bridge's calls: lower-cased as [resolve] hands its tags over.
+  static LocalTrackTags tags(Track track) => LocalTrackTags(
+        title: wellFormed(track.title.toLowerCase()),
+        artist: wellFormed(track.artistName?.toLowerCase() ?? ''),
+        album: wellFormed(track.albumName?.toLowerCase() ?? ''),
+        albumArtist: wellFormed(track.albumArtistName?.toLowerCase() ?? ''),
+        albumId: wellFormed(track.albumId?.toLowerCase() ?? ''),
+        durationMicros: track.duration.inMicroseconds,
+        trackNumber: track.trackNumber,
+      );
+
   /// [text] with each surrogate that lacks its other half (which UTF-8
   /// cannot carry) turned into its own private-use character, U+F0000 and
   /// up. U+FFFD would do for display, but two different malformed paths
   /// would then cross as one, and this compares them.
-  static String _wellFormed(String text) {
+  static String wellFormed(String text) {
     StringBuffer? out;
     int copied = 0;
     for (int i = 0; i < text.length; i++) {

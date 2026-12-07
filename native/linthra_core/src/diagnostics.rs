@@ -7,7 +7,7 @@
 //! fixed words ([describe_server]) without copying anything out of them.
 //! test/fixtures/diagnostics_cases.txt holds what the Dart version answered.
 
-mod uri;
+pub(crate) mod uri;
 
 use crate::api::diagnostics::DiagnosticsData;
 
