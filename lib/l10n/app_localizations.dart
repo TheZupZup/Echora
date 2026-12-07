@@ -7114,6 +7114,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The GitHub sign-in code expired. Start again.'**
   String get sponsorCodeExpired;
+
+  /// No description provided for @playbackMsgCantPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play this track.'**
+  String get playbackMsgCantPlay;
+
+  /// No description provided for @playbackMsgCantStream.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t stream this track.'**
+  String get playbackMsgCantStream;
+
+  /// No description provided for @playbackMsgCantPlayAnySource.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t play this track from any available source.'**
+  String get playbackMsgCantPlayAnySource;
+
+  /// No description provided for @playbackMsgNotPlayableNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This track can\'t be played right now.'**
+  String get playbackMsgNotPlayableNow;
+
+  /// No description provided for @playbackMsgFormatUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This track\'s format isn\'t supported on this device.'**
+  String get playbackMsgFormatUnsupported;
+
+  /// No description provided for @playbackMsgOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You appear to be offline. Connect to a network to stream this track, or play a downloaded copy.'**
+  String get playbackMsgOffline;
+
+  /// No description provided for @playbackMsgServerNotResponding.
+  ///
+  /// In en, this message translates to:
+  /// **'Your music server isn\'t responding right now.'**
+  String get playbackMsgServerNotResponding;
+
+  /// No description provided for @playbackMsgServerMaybeOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your music server. It may be offline.'**
+  String get playbackMsgServerMaybeOffline;
+
+  /// No description provided for @playbackMsgCouldntReachServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your music server.'**
+  String get playbackMsgCouldntReachServer;
+
+  /// No description provided for @playbackMsgServerCheckConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your music server. Check your connection and try again.'**
+  String get playbackMsgServerCheckConnection;
+
+  /// No description provided for @playbackMsgSecureConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t make a secure connection to your music server.'**
+  String get playbackMsgSecureConnection;
+
+  /// No description provided for @playbackMsgConnectionDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped while streaming. Check your connection and try again.'**
+  String get playbackMsgConnectionDropped;
+
+  /// No description provided for @playbackMsgInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback was interrupted. Trying again…'**
+  String get playbackMsgInterrupted;
+
+  /// No description provided for @playbackMsgSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired. Sign in again to keep streaming.'**
+  String get playbackMsgSessionExpired;
+
+  /// No description provided for @playbackMsgLocalNetworkOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Local network access is off for Linthra, so it can\'t reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.'**
+  String get playbackMsgLocalNetworkOff;
+
+  /// No description provided for @playbackMsgLocalNetworkNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra needs local network access to reach a server on your network. Allow it when Android asks, or under Settings > Connections > Local network access.'**
+  String get playbackMsgLocalNetworkNeeded;
+
+  /// No description provided for @playbackMsgFileMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn\'t where Linthra last saw it. It may have been moved or deleted, or the drive it lives on may not be connected. Rescan your music folders to update the library.'**
+  String get playbackMsgFileMissing;
+
+  /// No description provided for @playbackMsgFileUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is still there, but Linthra couldn\'t read it. It may be damaged, or the drive it\'s on or its permissions may be getting in the way.'**
+  String get playbackMsgFileUnreadable;
+
+  /// No description provided for @playbackMsgDocumentUnreadable.
+  ///
+  /// In en, this message translates to:
+  /// **'Linthra couldn\'t read this file. It may have been moved or deleted, the drive it lives on may not be connected, or the file may be damaged. If it moved, rescan your music folders.'**
+  String get playbackMsgDocumentUnreadable;
+
+  /// No description provided for @playbackMsgPlatformUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio playback is not available on this platform yet.'**
+  String get playbackMsgPlatformUnsupported;
+
+  /// No description provided for @playbackMsgSubsonicSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your Subsonic/Navidrome server before streaming this track.'**
+  String get playbackMsgSubsonicSignIn;
+
+  /// No description provided for @playbackMsgSubsonicSessionRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Subsonic session was rejected. Sign in again.'**
+  String get playbackMsgSubsonicSessionRejected;
+
+  /// No description provided for @playbackMsgSubsonicWebPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server returned a web page instead of audio. Check your reverse proxy / Cloudflare access.'**
+  String get playbackMsgSubsonicWebPage;
+
+  /// No description provided for @playbackMsgSubsonicUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This track isn\'t available from your server right now.'**
+  String get playbackMsgSubsonicUnavailable;
+
+  /// No description provided for @playbackMsgSubsonicUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your music server returned a response Linthra could not use. It may be running an unsupported version.'**
+  String get playbackMsgSubsonicUnsupported;
+
+  /// No description provided for @playbackMsgJellyfinSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to Jellyfin before streaming this track.'**
+  String get playbackMsgJellyfinSignIn;
+
+  /// No description provided for @playbackMsgJellyfinSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Jellyfin session expired. Sign in again.'**
+  String get playbackMsgJellyfinSessionExpired;
+
+  /// No description provided for @playbackMsgJellyfinWebPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server returned a web page instead of audio. Check Cloudflare/Jellyfin access.'**
+  String get playbackMsgJellyfinWebPage;
+
+  /// No description provided for @playbackMsgJellyfinNoStream.
+  ///
+  /// In en, this message translates to:
+  /// **'Jellyfin did not return an audio stream.'**
+  String get playbackMsgJellyfinNoStream;
+
+  /// No description provided for @playbackMsgJellyfinUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Jellyfin server returned a response Linthra could not use. It may be running an unsupported version.'**
+  String get playbackMsgJellyfinUnsupported;
+
+  /// No description provided for @playbackMsgJellyfinUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This track isn\'t available to stream from your server right now.'**
+  String get playbackMsgJellyfinUnavailable;
+
+  /// No description provided for @playbackMsgJellyfinUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your Jellyfin server.'**
+  String get playbackMsgJellyfinUnreachable;
+
+  /// No description provided for @playbackMsgPlexSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to your Plex server in Settings before streaming this track.'**
+  String get playbackMsgPlexSignIn;
+
+  /// No description provided for @playbackMsgPlexNoFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This track has no playable file on your Plex server.'**
+  String get playbackMsgPlexNoFile;
+
+  /// No description provided for @playbackMsgPlexSessionRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex session was rejected by the server. Connect again in Settings with a new token.'**
+  String get playbackMsgPlexSessionRejected;
+
+  /// No description provided for @playbackMsgPlexWebPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server returned a web page instead of audio. Check your reverse proxy / server address.'**
+  String get playbackMsgPlexWebPage;
+
+  /// No description provided for @playbackMsgPlexUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This track isn\'t available from your Plex server right now.'**
+  String get playbackMsgPlexUnavailable;
+
+  /// No description provided for @playbackMsgPlexUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Plex server returned a response Linthra could not use. It may be running an unsupported version.'**
+  String get playbackMsgPlexUnsupported;
+
+  /// No description provided for @playbackMsgPlexUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach your Plex server.'**
+  String get playbackMsgPlexUnreachable;
 }
 
 class _AppLocalizationsDelegate

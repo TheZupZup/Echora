@@ -1,3 +1,4 @@
+import '../../models/playback_failure.dart';
 import '../../models/playback_source.dart';
 import '../../models/track.dart';
 import '../../services/playable_uri_resolver.dart';
@@ -34,6 +35,7 @@ class JellyfinPlayableUriResolver implements PlayableUriResolver {
     if (source == null) {
       throw const PlaybackResolutionException(
         'Sign in to Jellyfin before streaming this track.',
+        reason: PlaybackFailureReason.jellyfinSignIn,
         kind: PlaybackResolutionErrorKind.notSignedIn,
       );
     }
@@ -55,6 +57,7 @@ class JellyfinPlayableUriResolver implements PlayableUriResolver {
     if (uri == null) {
       throw const PlaybackResolutionException(
         "Couldn't stream this track.",
+        reason: PlaybackFailureReason.cantStream,
         kind: PlaybackResolutionErrorKind.streamUnavailable,
       );
     }
@@ -70,6 +73,7 @@ class JellyfinPlayableUriResolver implements PlayableUriResolver {
       case JellyfinErrorKind.unauthorized:
         return const PlaybackResolutionException(
           'Your Jellyfin session expired. Sign in again.',
+          reason: PlaybackFailureReason.jellyfinSessionExpired,
           kind: PlaybackResolutionErrorKind.sessionExpired,
         );
       case JellyfinErrorKind.webPage:
@@ -77,34 +81,40 @@ class JellyfinPlayableUriResolver implements PlayableUriResolver {
         return const PlaybackResolutionException(
           'Your server returned a web page instead of audio. Check '
           'Cloudflare/Jellyfin access.',
+          reason: PlaybackFailureReason.jellyfinWebPage,
           kind: PlaybackResolutionErrorKind.serverReturnedWebPage,
         );
       case JellyfinErrorKind.notAudioStream:
         return const PlaybackResolutionException(
           'Jellyfin did not return an audio stream.',
+          reason: PlaybackFailureReason.jellyfinNoStream,
           kind: PlaybackResolutionErrorKind.invalidStream,
         );
       case JellyfinErrorKind.unsupportedResponse:
         return const PlaybackResolutionException(
           'Your Jellyfin server returned a response Linthra could not use. '
           'It may be running an unsupported version.',
+          reason: PlaybackFailureReason.jellyfinUnsupported,
           kind: PlaybackResolutionErrorKind.invalidStream,
         );
       case JellyfinErrorKind.streamUnavailable:
         return const PlaybackResolutionException(
           "This track isn't available to stream from your server right now.",
+          reason: PlaybackFailureReason.jellyfinUnavailable,
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         );
       case JellyfinErrorKind.notReachable:
       case JellyfinErrorKind.serverError:
         return const PlaybackResolutionException(
           "Couldn't reach your Jellyfin server.",
+          reason: PlaybackFailureReason.jellyfinUnreachable,
           kind: PlaybackResolutionErrorKind.serverUnreachable,
         );
       case JellyfinErrorKind.invalidUrl:
       case JellyfinErrorKind.unexpected:
         return const PlaybackResolutionException(
           "Couldn't stream this track.",
+          reason: PlaybackFailureReason.cantStream,
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         );
     }

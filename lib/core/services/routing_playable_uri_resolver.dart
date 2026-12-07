@@ -1,3 +1,4 @@
+import '../models/playback_failure.dart';
 import '../models/track.dart';
 import 'playable_uri_resolver.dart';
 
@@ -28,6 +29,7 @@ class RoutingPlayableUriResolver implements PlayableUriResolver {
     // resolvers), not a synchronous throw, for callers that `await`.
     throw const PlaybackResolutionException(
       "This track can't be played right now.",
+      reason: PlaybackFailureReason.notPlayableNow,
       kind: PlaybackResolutionErrorKind.streamUnavailable,
     );
   }

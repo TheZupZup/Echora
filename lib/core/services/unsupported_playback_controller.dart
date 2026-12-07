@@ -43,6 +43,9 @@ class UnsupportedPlaybackController implements LocalPlaybackController {
   late final PlaybackFailure _failure = PlaybackFailure(
     kind: PlaybackFailureKind.unplayableMedia,
     message: _reason,
+    reason: _reason == defaultReason
+        ? PlaybackFailureReason.platformUnsupported
+        : null,
   );
   final StreamController<PlaybackState> _states =
       StreamController<PlaybackState>.broadcast();

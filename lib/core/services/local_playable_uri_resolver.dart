@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../models/playback_failure.dart';
 import '../models/playback_source.dart';
 import '../models/track.dart';
 import '../sources/local/cue_track_uri.dart';
@@ -74,6 +75,7 @@ class LocalPlayableUriResolver implements PlayableUriResolver {
   static const PlaybackResolutionException missingFile =
       PlaybackResolutionException(
     missingFileMessage,
+    reason: PlaybackFailureReason.fileMissing,
     kind: PlaybackResolutionErrorKind.localFileMissing,
   );
 

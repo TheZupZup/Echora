@@ -82,6 +82,99 @@ enum PlaybackFailureCause {
   unrecognized,
 }
 
+/// Which fixed sentence a failure carries, so the UI can say it in the app's
+/// language instead of showing [PlaybackFailure.message] as written.
+///
+/// Finer than [PlaybackFailureKind] and [PlaybackFailureCause] because the
+/// sentence names the provider ("Your Plex session was rejected") and says
+/// what to do ("Sign in again"), which neither of those can. A failure without
+/// one (a test fake, a message the core has not classified) is shown by its
+/// [PlaybackFailure.message], which stays English and secret-free.
+enum PlaybackFailureReason {
+  /// "Couldn't play this track."
+  cantPlay,
+
+  /// "Couldn't stream this track."
+  cantStream,
+
+  /// Every copy of the song failed.
+  cantPlayAnySource,
+
+  /// Nothing could resolve the track at all.
+  notPlayableNow,
+
+  /// This device has no decoder for the track.
+  formatUnsupported,
+
+  /// The device has no network.
+  offline,
+
+  /// The music server stopped answering.
+  serverNotResponding,
+
+  /// The music server is probably offline.
+  serverMaybeOffline,
+
+  /// The music server could not be reached.
+  couldntReachServer,
+
+  /// The music server could not be reached, with a nudge to check the
+  /// connection.
+  serverUnreachableCheckConnection,
+
+  /// No secure connection could be made to the music server.
+  secureConnectionFailed,
+
+  /// The connection dropped while streaming.
+  connectionDropped,
+
+  /// Playback was interrupted and is being retried.
+  interrupted,
+
+  /// The session expired, whichever provider it was.
+  sessionExpired,
+
+  /// Android's local network permission is off for good.
+  localNetworkOff,
+
+  /// Android's local network permission is not granted yet.
+  localNetworkNeeded,
+
+  /// An on-device file is not where the library has it.
+  fileMissing,
+
+  /// An on-device file is there but could not be read.
+  fileUnreadable,
+
+  /// An on-device document could not be read and nothing says why.
+  documentUnreadable,
+
+  /// This host has no audio backend.
+  platformUnsupported,
+
+  subsonicSignIn,
+  subsonicSessionRejected,
+  subsonicWebPage,
+  subsonicUnavailable,
+  subsonicUnsupported,
+
+  jellyfinSignIn,
+  jellyfinSessionExpired,
+  jellyfinWebPage,
+  jellyfinNoStream,
+  jellyfinUnsupported,
+  jellyfinUnavailable,
+  jellyfinUnreachable,
+
+  plexSignIn,
+  plexNoFile,
+  plexSessionRejected,
+  plexWebPage,
+  plexUnavailable,
+  plexUnsupported,
+  plexUnreachable,
+}
+
 /// A recovery the listener can take from a failed track.
 ///
 /// Deliberately small: everything else (open Settings, rescan, sign in) is a
@@ -150,6 +243,7 @@ class PlaybackFailure {
   const PlaybackFailure({
     required this.kind,
     required this.message,
+    this.reason,
     this.cause,
     this.acrossSources = false,
     this.canRetry = false,
@@ -163,6 +257,10 @@ class PlaybackFailure {
 
   /// A friendly, secret-free explanation safe to show as-is.
   final String message;
+
+  /// Which fixed sentence [message] is, when the core knows. The UI says that
+  /// sentence in the app's language and falls back to [message] without it.
+  final PlaybackFailureReason? reason;
 
   /// What went wrong, more precisely than [kind], when the controller knows.
   /// Null when it doesn't, which the details say rather than guess at.

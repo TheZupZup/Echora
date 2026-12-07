@@ -4437,6 +4437,159 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get sponsorCodeExpired =>
       'The GitHub sign-in code expired. Start again.';
+
+  @override
+  String get playbackMsgCantPlay => 'Couldn\'t play this track.';
+
+  @override
+  String get playbackMsgCantStream => 'Couldn\'t stream this track.';
+
+  @override
+  String get playbackMsgCantPlayAnySource =>
+      'Couldn\'t play this track from any available source.';
+
+  @override
+  String get playbackMsgNotPlayableNow =>
+      'This track can\'t be played right now.';
+
+  @override
+  String get playbackMsgFormatUnsupported =>
+      'This track\'s format isn\'t supported on this device.';
+
+  @override
+  String get playbackMsgOffline =>
+      'You appear to be offline. Connect to a network to stream this track, or play a downloaded copy.';
+
+  @override
+  String get playbackMsgServerNotResponding =>
+      'Your music server isn\'t responding right now.';
+
+  @override
+  String get playbackMsgServerMaybeOffline =>
+      'Couldn\'t reach your music server. It may be offline.';
+
+  @override
+  String get playbackMsgCouldntReachServer =>
+      'Couldn\'t reach your music server.';
+
+  @override
+  String get playbackMsgServerCheckConnection =>
+      'Couldn\'t reach your music server. Check your connection and try again.';
+
+  @override
+  String get playbackMsgSecureConnection =>
+      'Couldn\'t make a secure connection to your music server.';
+
+  @override
+  String get playbackMsgConnectionDropped =>
+      'The connection dropped while streaming. Check your connection and try again.';
+
+  @override
+  String get playbackMsgInterrupted =>
+      'Playback was interrupted. Trying again…';
+
+  @override
+  String get playbackMsgSessionExpired =>
+      'Your session expired. Sign in again to keep streaming.';
+
+  @override
+  String get playbackMsgLocalNetworkOff =>
+      'Local network access is off for Linthra, so it can\'t reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.';
+
+  @override
+  String get playbackMsgLocalNetworkNeeded =>
+      'Linthra needs local network access to reach a server on your network. Allow it when Android asks, or under Settings > Connections > Local network access.';
+
+  @override
+  String get playbackMsgFileMissing =>
+      'This file isn\'t where Linthra last saw it. It may have been moved or deleted, or the drive it lives on may not be connected. Rescan your music folders to update the library.';
+
+  @override
+  String get playbackMsgFileUnreadable =>
+      'This file is still there, but Linthra couldn\'t read it. It may be damaged, or the drive it\'s on or its permissions may be getting in the way.';
+
+  @override
+  String get playbackMsgDocumentUnreadable =>
+      'Linthra couldn\'t read this file. It may have been moved or deleted, the drive it lives on may not be connected, or the file may be damaged. If it moved, rescan your music folders.';
+
+  @override
+  String get playbackMsgPlatformUnsupported =>
+      'Audio playback is not available on this platform yet.';
+
+  @override
+  String get playbackMsgSubsonicSignIn =>
+      'Sign in to your Subsonic/Navidrome server before streaming this track.';
+
+  @override
+  String get playbackMsgSubsonicSessionRejected =>
+      'Your Subsonic session was rejected. Sign in again.';
+
+  @override
+  String get playbackMsgSubsonicWebPage =>
+      'Your server returned a web page instead of audio. Check your reverse proxy / Cloudflare access.';
+
+  @override
+  String get playbackMsgSubsonicUnavailable =>
+      'This track isn\'t available from your server right now.';
+
+  @override
+  String get playbackMsgSubsonicUnsupported =>
+      'Your music server returned a response Linthra could not use. It may be running an unsupported version.';
+
+  @override
+  String get playbackMsgJellyfinSignIn =>
+      'Sign in to Jellyfin before streaming this track.';
+
+  @override
+  String get playbackMsgJellyfinSessionExpired =>
+      'Your Jellyfin session expired. Sign in again.';
+
+  @override
+  String get playbackMsgJellyfinWebPage =>
+      'Your server returned a web page instead of audio. Check Cloudflare/Jellyfin access.';
+
+  @override
+  String get playbackMsgJellyfinNoStream =>
+      'Jellyfin did not return an audio stream.';
+
+  @override
+  String get playbackMsgJellyfinUnsupported =>
+      'Your Jellyfin server returned a response Linthra could not use. It may be running an unsupported version.';
+
+  @override
+  String get playbackMsgJellyfinUnavailable =>
+      'This track isn\'t available to stream from your server right now.';
+
+  @override
+  String get playbackMsgJellyfinUnreachable =>
+      'Couldn\'t reach your Jellyfin server.';
+
+  @override
+  String get playbackMsgPlexSignIn =>
+      'Connect to your Plex server in Settings before streaming this track.';
+
+  @override
+  String get playbackMsgPlexNoFile =>
+      'This track has no playable file on your Plex server.';
+
+  @override
+  String get playbackMsgPlexSessionRejected =>
+      'Your Plex session was rejected by the server. Connect again in Settings with a new token.';
+
+  @override
+  String get playbackMsgPlexWebPage =>
+      'Your server returned a web page instead of audio. Check your reverse proxy / server address.';
+
+  @override
+  String get playbackMsgPlexUnavailable =>
+      'This track isn\'t available from your Plex server right now.';
+
+  @override
+  String get playbackMsgPlexUnsupported =>
+      'Your Plex server returned a response Linthra could not use. It may be running an unsupported version.';
+
+  @override
+  String get playbackMsgPlexUnreachable => 'Couldn\'t reach your Plex server.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
