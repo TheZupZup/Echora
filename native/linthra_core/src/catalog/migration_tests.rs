@@ -34,6 +34,16 @@ album_id TEXT NULL, album_artist_name TEXT NULL, duration_ms INTEGER NOT NULL DE
 track_number INTEGER NULL, artwork_uri TEXT NULL, file_size_bytes INTEGER NULL, \
 file_modified_at_ms INTEGER NULL, server_added_at INTEGER NULL, PRIMARY KEY (uri));";
 
+/// v7, the last schema without discs: v6 plus the CUE columns at the end,
+/// as the add-column steps leave them.
+const V7: &str = "CREATE TABLE tracks (id TEXT NOT NULL, source_id TEXT NOT NULL, \
+title TEXT NOT NULL, uri TEXT NOT NULL, artist_name TEXT NULL, album_name TEXT NULL, \
+album_id TEXT NULL, album_artist_name TEXT NULL, duration_ms INTEGER NOT NULL DEFAULT 0, \
+track_number INTEGER NULL, artwork_uri TEXT NULL, file_size_bytes INTEGER NULL, \
+file_modified_at_ms INTEGER NULL, server_added_at INTEGER NULL, cue_start_ms INTEGER NULL, \
+cue_end_ms INTEGER NULL, cue_sheet_size_bytes INTEGER NULL, \
+cue_sheet_modified_at_ms INTEGER NULL, PRIMARY KEY (uri));";
+
 const INDEX: &str = "CREATE INDEX tracks_source_id ON tracks (source_id);";
 
 /// A file of `version` built from `statements`, then opened.
@@ -109,6 +119,7 @@ fn takes_new_columns(catalog: &Catalog) {
                 file_size_bytes: Some(4096),
                 file_modified_at_ms: Some(1_700_000_000_000),
                 server_added_at_ms: Some(1_793_449_800_000),
+                disc_number: Some(2),
                 ..new_row("/music/new.flac")
             }],
         )
@@ -122,6 +133,7 @@ fn takes_new_columns(catalog: &Catalog) {
     assert_eq!(written.file_size_bytes, Some(4096));
     assert_eq!(written.file_modified_at_ms, Some(1_700_000_000_000));
     assert_eq!(written.server_added_at_ms, Some(1_793_449_800_000));
+    assert_eq!(written.disc_number, Some(2));
 }
 
 #[test]
@@ -278,6 +290,63 @@ fn v6_gets_cue_positions_and_keeps_its_tracks() {
 }
 
 #[test]
+fn v7_gets_disc_numbers_and_keeps_every_value() {
+    let catalog = from(
+        7,
+        &[
+            V7,
+            INDEX,
+            "INSERT INTO tracks (id, source_id, title, uri, album_id, duration_ms, \
+             track_number, file_size_bytes, file_modified_at_ms, cue_start_ms, cue_end_ms) \
+             VALUES ('d2', 'local', 'Disc two, one', 'content://doc/d2', 'album-1', 200000, \
+             1, 4096, 1700000000000, 5000, 9000);",
+        ],
+    );
+    let old = catalog.by_uri("content://doc/d2").unwrap().unwrap();
+    assert_eq!(old.title, "Disc two, one");
+    assert_eq!(old.album_id.as_deref(), Some("album-1"));
+    assert_eq!(old.track_number, Some(1));
+    assert_eq!(old.file_size_bytes, Some(4096));
+    assert_eq!((old.cue_start_ms, old.cue_end_ms), (Some(5000), Some(9000)));
+    // Read as no disc until the source is scanned again.
+    assert_eq!(old.disc_number, None);
+    takes_new_columns(&catalog);
+    // The next scan's rows replace it with the disc they read.
+    catalog
+        .replace_source(
+            "local",
+            &[NewRow {
+                disc_number: Some(2),
+                track_number: Some(1),
+                ..new_row("content://doc/d2")
+            }],
+        )
+        .unwrap();
+    let rescanned = catalog.by_uri("content://doc/d2").unwrap().unwrap();
+    assert_eq!(rescanned.disc_number, Some(2));
+    assert_eq!(version(&catalog), SCHEMA_VERSION);
+}
+
+/// A v7 file whose disc column an interrupted upgrade already added (the
+/// version was never written): the column isn't added twice.
+#[test]
+fn v7_with_the_disc_column_already_there() {
+    let catalog = from(
+        7,
+        &[
+            V7,
+            INDEX,
+            "ALTER TABLE tracks ADD COLUMN disc_number INTEGER NULL;",
+            "INSERT INTO tracks (id, source_id, title, uri, disc_number) \
+             VALUES ('a', 'local', 'A', '/music/a.flac', 3);",
+        ],
+    );
+    let a = catalog.by_uri("/music/a.flac").unwrap().unwrap();
+    assert_eq!(a.disc_number, Some(3));
+    assert_eq!(version(&catalog), SCHEMA_VERSION);
+}
+
+#[test]
 fn a_fresh_file_has_the_whole_schema() {
     let catalog = Catalog::open_in_memory().unwrap();
     assert!(has_source_index(&catalog));
@@ -361,6 +430,7 @@ fn create_with_one_track(path: &str) {
                 album_id: Some("album-1".into()),
                 file_size_bytes: Some(4096),
                 file_modified_at_ms: Some(1_700_000_000_000),
+                disc_number: Some(2),
                 ..new_row("/music/one.mp3")
             }],
         )
@@ -382,7 +452,7 @@ fn open_with_older_release(path: &str, older: i64) {
 
 #[test]
 fn coming_back_from_an_older_release_keeps_the_library() {
-    for older in [3, 4, 5, 6] {
+    for older in [3, 4, 5, 6, 7] {
         let dir = Dir::new(&format!("older_{older}"));
         create_with_one_track(&dir.file());
         open_with_older_release(&dir.file(), older);
@@ -392,6 +462,8 @@ fn coming_back_from_an_older_release_keeps_the_library() {
         assert_eq!(one.album_id.as_deref(), Some("album-1"));
         assert_eq!(one.file_size_bytes, Some(4096));
         assert_eq!(one.file_modified_at_ms, Some(1_700_000_000_000));
+        // A release without discs left the column alone, so it comes back.
+        assert_eq!(one.disc_number, Some(2));
         assert!(has_source_index(&catalog));
         assert_eq!(version(&catalog), SCHEMA_VERSION);
         catalog.put("local", &[new_row("/music/two.mp3")]).unwrap();
@@ -405,7 +477,7 @@ fn a_newer_file_opens_and_records_this_version() {
     create_with_one_track(&dir.file());
     Connection::open(dir.file())
         .unwrap()
-        .execute_batch("PRAGMA user_version = 8;")
+        .execute_batch("PRAGMA user_version = 9;")
         .unwrap();
     let catalog = Catalog::open(&dir.file()).unwrap();
     assert_eq!(catalog.count(None).unwrap(), 1);

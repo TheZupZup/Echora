@@ -101,6 +101,9 @@ abstract final class LocalTrackMapper {
         albumId: native.albumId,
         albumArtistName: native.albumArtist,
         trackNumber: native.trackNumber,
+        // Read by the tag reader as it is (never guessed from a name), so it
+        // needs no mapping rule of its own.
+        discNumber: metadata?.discNumber,
         duration: Duration(microseconds: native.durationUs),
         artworkUri: metadata?.artworkUri,
       );

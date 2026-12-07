@@ -34,6 +34,7 @@ Track trackFromRow(CatalogRow row) {
     albumArtistName: _maybeText(row.albumArtistName),
     duration: Duration(milliseconds: row.durationMs),
     trackNumber: row.trackNumber,
+    discNumber: row.discNumber,
     cueStart:
         row.cueStartMs == null ? null : Duration(milliseconds: row.cueStartMs!),
     cueEnd: row.cueEndMs == null ? null : Duration(milliseconds: row.cueEndMs!),
@@ -84,6 +85,7 @@ CatalogNewRow trackToRow(Track track, {LocalFileStamp? stamp}) {
     albumArtistName: _maybeUnits(track.albumArtistName),
     durationMs: track.duration.inMilliseconds,
     trackNumber: track.trackNumber,
+    discNumber: track.discNumber,
     cueStartMs: track.cueStart?.inMilliseconds,
     cueEndMs: track.cueEnd?.inMilliseconds,
     cueSheetSizeBytes: track.cueSheetSizeBytes,

@@ -83,7 +83,9 @@ Map<String, Object?> _encTrack(Track t) => <String, Object?>{
       'cueEndUs': t.cueEnd?.inMicroseconds,
       'cueSheetSizeBytes': t.cueSheetSizeBytes,
       'cueSheetModifiedAtMs': t.cueSheetModifiedAtMs,
-      'discNumber': t.discNumber,
+      // Not compared: drift had no column for it and read every disc back
+      // as null; the catalog keeps it now (#85, covered in
+      // catalog_music_library_repository_test.dart).
       'serverAddedAt': t.serverAddedAt == null
           ? null
           : <Object>[
@@ -182,6 +184,17 @@ Future<Object?> _apply(
   throw StateError('unknown op ${step['op']}');
 }
 
+/// [recorded] without the disc numbers drift read back (always null, see
+/// [_encTrack]).
+Object? _withoutDisc(Object? recorded) => switch (recorded) {
+      Map<String, Object?>() => <String, Object?>{
+          for (final MapEntry<String, Object?> e in recorded.entries)
+            if (e.key != 'discNumber') e.key: _withoutDisc(e.value),
+        },
+      List<Object?>() => recorded.map(_withoutDisc).toList(),
+      _ => recorded,
+    };
+
 void main() {
   final List<String> lines = File('test/fixtures/catalog_operation_cases.txt')
       .readAsLinesSync()
@@ -205,7 +218,7 @@ void main() {
         expect(expected.containsKey('error'), isFalse);
         expect(
           await _apply(repo, step),
-          expected['ok'],
+          _withoutDisc(expected['ok']),
           reason: 'step $s: ${step['op']}',
         );
       }

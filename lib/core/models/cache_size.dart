@@ -1,3 +1,5 @@
+import '../native/api/diagnostics.dart' show formatCacheBytes;
+
 /// Cache-size presets, the default limit, and byte formatting — the small,
 /// pure pieces the cache settings UI and persistence share.
 ///
@@ -43,24 +45,8 @@ abstract final class CacheSize {
   static bool isPreset(int bytes) => presets.contains(bytes);
 
   /// A short, human-friendly size label (e.g. `4 GB`, `1.5 GB`, `512 MB`,
-  /// `0 B`). Whole numbers drop the decimal; otherwise one decimal place.
-  static String formatBytes(int bytes) {
-    if (bytes < bytesPerKb) return '$bytes B';
-    final double value;
-    final String unit;
-    if (bytes >= bytesPerGb) {
-      value = bytes / bytesPerGb;
-      unit = 'GB';
-    } else if (bytes >= bytesPerMb) {
-      value = bytes / bytesPerMb;
-      unit = 'MB';
-    } else {
-      value = bytes / bytesPerKb;
-      unit = 'KB';
-    }
-    final String text = value == value.roundToDouble()
-        ? value.toStringAsFixed(0)
-        : value.toStringAsFixed(1);
-    return '$text $unit';
-  }
+  /// `0 B`). Whole numbers drop the decimal; otherwise one decimal place,
+  /// rounded half up. Written in the Rust core
+  /// (native/linthra_core/src/diagnostics.rs).
+  static String formatBytes(int bytes) => formatCacheBytes(bytes: bytes);
 }

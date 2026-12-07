@@ -493,9 +493,9 @@ class FilesystemLocalMetadataReader
   /// Maps one parsed container to Linthra's source-agnostic holder.
   ///
   /// Only the fields the catalog can actually store are mapped. The package
-  /// also exposes disc number, year and genre, which `Track` has nowhere to put
-  /// today. Surfacing those needs a catalog/schema change, so they are left
-  /// unread rather than parsed into a field nothing reads.
+  /// also exposes year and genre, which `Track` has nowhere to put. The disc
+  /// number has a column now, but this path (and the Rust tag reader in front
+  /// of it) doesn't read one yet; only Android folders do.
   ///
   /// Typed as [Object] on purpose: the package's common supertype (`ParserTag`)
   /// lives under `src/` and is not exported, and reaching into another

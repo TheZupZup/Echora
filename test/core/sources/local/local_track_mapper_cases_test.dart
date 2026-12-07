@@ -27,6 +27,10 @@ void main() {
       final String? root = c['root'] as String?;
       final LocalAudioMetadata? metadata = _metadata(c['tags']);
       final String reason = lines[i];
+      // The Dart mapper dropped the disc; the tags' disc is kept now (#85).
+      List<Object?> withDisc(Object? recorded) =>
+          List<Object?>.of(recorded! as List<Object?>)
+            ..[_disc] = metadata?.discNumber;
 
       expect(
         _describe(LocalTrackMapper.fromPath(
@@ -34,7 +38,7 @@ void main() {
           scanRoot: root,
           metadata: metadata,
         )),
-        c['file'],
+        withDisc(c['file']),
         reason: reason,
       );
       expect(
@@ -43,7 +47,7 @@ void main() {
           name: path.split('/').last,
           metadata: metadata,
         ))),
-        c['document'],
+        withDisc(c['document']),
         reason: reason,
       );
       final Object? cue = c['cue'];
@@ -58,7 +62,7 @@ void main() {
           cueSheetSizeBytes: 10,
           cueSheetModifiedAtMs: 20,
         )),
-        c['cueTrack'],
+        withDisc(c['cueTrack']),
         reason: reason,
       );
     }
@@ -113,6 +117,9 @@ CueSheetTrack _cue(Object json, String audioPath) {
     albumPerformer: c[6] as String?,
   );
 }
+
+/// Where [_describe] puts the disc number.
+const int _disc = 13;
 
 List<Object?> _describe(Track t) => <Object?>[
       t.id,

@@ -18,6 +18,10 @@ pub enum HttpFailure {
     Insecure,
     BadResponse,
     BadRequest,
+    /// The Rust core broke on this request (a panic, or no thread to run
+    /// it on), not the server or the network. Dart sends the request again
+    /// on its own HTTP stack and keeps to it (`FailSafeHttpClient`).
+    Internal,
 }
 
 /// One part of an answer. The first carries `status` and `headers`, or a
@@ -53,8 +57,8 @@ pub fn http_fetch(
     download: bool,
     sink: StreamSink<HttpPart>,
 ) {
-    std::thread::spawn(move || {
-        let fetched = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+    let run = move || {
+        let broke = guarded(|| {
             fetch(
                 &method,
                 url,
@@ -64,12 +68,30 @@ pub fn http_fetch(
                 download,
                 &sink,
             )
-        }));
-        if fetched.is_err() {
-            // A panic is an answer that broke: say so, as a failure.
-            let _ = sink.add(failed(Failure::BadResponse));
+        });
+        if let Some(part) = broke {
+            let _ = sink.add(part);
         }
-    });
+    };
+    // With no thread to run on, the closure and the sink with it are
+    // dropped: the stream closes with no answer, which Dart reads as the
+    // core breaking (every other path sends a part first).
+    let _ = std::thread::Builder::new()
+        .name("linthra-http".to_owned())
+        .spawn(run);
+}
+
+/// Runs `fetch`; when it panics, the part that tells Dart so. A panic is
+/// the core breaking, not the server: Dart then switches to its own stack.
+fn guarded(fetch: impl FnOnce()) -> Option<HttpPart> {
+    std::panic::catch_unwind(std::panic::AssertUnwindSafe(fetch))
+        .err()
+        .map(|_| HttpPart {
+            status: None,
+            headers: Vec::new(),
+            chunk: Vec::new(),
+            failure: Some(HttpFailure::Internal),
+        })
 }
 
 fn fetch(
@@ -162,5 +184,22 @@ fn failed(failure: Failure) -> HttpPart {
             Failure::BadResponse => HttpFailure::BadResponse,
             Failure::BadRequest => HttpFailure::BadRequest,
         }),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_panic_is_told_apart_from_a_bad_server() {
+        let part = guarded(|| panic!("injected")).expect("a part for the panic");
+        assert!(matches!(part.failure, Some(HttpFailure::Internal)));
+        assert!(part.status.is_none() && part.chunk.is_empty());
+    }
+
+    #[test]
+    fn a_fetch_that_returns_sends_nothing_more() {
+        assert!(guarded(|| ()).is_none());
     }
 }

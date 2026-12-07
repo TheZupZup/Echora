@@ -91,6 +91,7 @@ class CatalogNewRow {
   final PlatformInt64? fileSizeBytes;
   final PlatformInt64? fileModifiedAtMs;
   final PlatformInt64? serverAddedAtMs;
+  final PlatformInt64? discNumber;
 
   const CatalogNewRow({
     required this.id,
@@ -110,6 +111,7 @@ class CatalogNewRow {
     this.fileSizeBytes,
     this.fileModifiedAtMs,
     this.serverAddedAtMs,
+    this.discNumber,
   });
 
   @override
@@ -130,7 +132,8 @@ class CatalogNewRow {
       artworkUri.hashCode ^
       fileSizeBytes.hashCode ^
       fileModifiedAtMs.hashCode ^
-      serverAddedAtMs.hashCode;
+      serverAddedAtMs.hashCode ^
+      discNumber.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -153,7 +156,8 @@ class CatalogNewRow {
           artworkUri == other.artworkUri &&
           fileSizeBytes == other.fileSizeBytes &&
           fileModifiedAtMs == other.fileModifiedAtMs &&
-          serverAddedAtMs == other.serverAddedAtMs;
+          serverAddedAtMs == other.serverAddedAtMs &&
+          discNumber == other.discNumber;
 }
 
 /// One stored track, read back (see `catalog::Row`).
@@ -177,6 +181,7 @@ class CatalogRow {
 
   /// Milliseconds since the epoch, whole seconds as stored.
   final PlatformInt64? serverAddedAtMs;
+  final PlatformInt64? discNumber;
 
   const CatalogRow({
     required this.id,
@@ -196,6 +201,7 @@ class CatalogRow {
     this.fileSizeBytes,
     this.fileModifiedAtMs,
     this.serverAddedAtMs,
+    this.discNumber,
   });
 
   @override
@@ -216,7 +222,8 @@ class CatalogRow {
       artworkUri.hashCode ^
       fileSizeBytes.hashCode ^
       fileModifiedAtMs.hashCode ^
-      serverAddedAtMs.hashCode;
+      serverAddedAtMs.hashCode ^
+      discNumber.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -239,5 +246,6 @@ class CatalogRow {
           artworkUri == other.artworkUri &&
           fileSizeBytes == other.fileSizeBytes &&
           fileModifiedAtMs == other.fileModifiedAtMs &&
-          serverAddedAtMs == other.serverAddedAtMs;
+          serverAddedAtMs == other.serverAddedAtMs &&
+          discNumber == other.discNumber;
 }

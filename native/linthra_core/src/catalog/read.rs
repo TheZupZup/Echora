@@ -44,6 +44,7 @@ pub struct Row {
     pub file_size_bytes: Option<i64>,
     pub file_modified_at_ms: Option<i64>,
     pub server_added_at_ms: Option<i64>,
+    pub disc_number: Option<i64>,
 }
 
 /// Where each column of `SELECT * FROM tracks` sits, by name: a file
@@ -101,6 +102,7 @@ impl Columns {
             file_size_bytes: self.int(row, "file_size_bytes"),
             file_modified_at_ms: self.int(row, "file_modified_at_ms"),
             server_added_at_ms: self.int(row, "server_added_at").and_then(date_ms),
+            disc_number: self.int(row, "disc_number"),
         }
     }
 }

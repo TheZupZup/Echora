@@ -63,6 +63,7 @@ pub struct CatalogRow {
     pub file_modified_at_ms: Option<i64>,
     /// Milliseconds since the epoch, whole seconds as stored.
     pub server_added_at_ms: Option<i64>,
+    pub disc_number: Option<i64>,
 }
 
 impl From<Row> for CatalogRow {
@@ -86,6 +87,7 @@ impl From<Row> for CatalogRow {
             file_size_bytes: r.file_size_bytes,
             file_modified_at_ms: r.file_modified_at_ms,
             server_added_at_ms: r.server_added_at_ms,
+            disc_number: r.disc_number,
         }
     }
 }
@@ -109,6 +111,7 @@ pub struct CatalogNewRow {
     pub file_size_bytes: Option<i64>,
     pub file_modified_at_ms: Option<i64>,
     pub server_added_at_ms: Option<i64>,
+    pub disc_number: Option<i64>,
 }
 
 impl From<&CatalogNewRow> for NewRow {
@@ -132,6 +135,7 @@ impl From<&CatalogNewRow> for NewRow {
             file_size_bytes: r.file_size_bytes,
             file_modified_at_ms: r.file_modified_at_ms,
             server_added_at_ms: r.server_added_at_ms,
+            disc_number: r.disc_number,
         }
     }
 }
@@ -318,6 +322,7 @@ mod tests {
             file_size_bytes: None,
             file_modified_at_ms: None,
             server_added_at_ms: Some(1_500),
+            disc_number: Some(2),
         };
         store.put(units("s"), vec![row]).ok().unwrap();
         let read = store.track_by_uri(units("u")).ok().flatten().unwrap();
@@ -327,5 +332,6 @@ mod tests {
         assert_eq!(read.title, units("\u{FFFD}x"));
         assert_eq!(read.artist_name, Some(Vec::new()));
         assert_eq!(read.server_added_at_ms, Some(1_000));
+        assert_eq!(read.disc_number, Some(2));
     }
 }

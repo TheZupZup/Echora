@@ -20,6 +20,9 @@ pub mod cue_sheet;
 mod dart_num;
 mod dart_str;
 pub mod desktop_notify;
+pub mod diagnostics;
+#[cfg(test)]
+mod diagnostics_cases_test;
 pub mod download_gate;
 #[cfg(test)]
 mod download_gate_cases_test;

@@ -242,6 +242,37 @@ void main() {
     });
   });
 
+  group('LocalTrackMapper disc numbers (#85)', () {
+    test('a document keeps the disc its tags give', () {
+      const doc = SafAudioDocument(
+        uri: 'content://x/1',
+        name: '01 Song.flac',
+        metadata: LocalAudioMetadata(title: 'Song', discNumber: 2),
+      );
+      expect(LocalTrackMapper.fromSafDocument(doc).discNumber, 2);
+    });
+
+    test('no disc tag means no disc, never one guessed from the name', () {
+      const doc = SafAudioDocument(
+        uri: 'content://x/1',
+        name: '2-03 Song.flac',
+        metadata: LocalAudioMetadata(title: 'Song'),
+      );
+      expect(LocalTrackMapper.fromSafDocument(doc).discNumber, isNull);
+      const untagged = SafAudioDocument(uri: 'content://x/2', name: 'CD2.mp3');
+      expect(LocalTrackMapper.fromSafDocument(untagged).discNumber, isNull);
+    });
+
+    test('a file on disk keeps the disc its tags give', () {
+      final track = LocalTrackMapper.fromPath(
+        '/music/Album/2-01 Song.flac',
+        metadata: const LocalAudioMetadata(title: 'Song', discNumber: 2),
+        scanRoot: '/music',
+      );
+      expect(track.discNumber, 2);
+    });
+  });
+
   group('LocalTrackMapper — embedded cover art', () {
     final Uri art = Uri.parse(
       'file:///data/user/0/app/cache/linthra_local_artwork/abc123.img',
