@@ -18,6 +18,7 @@ import 'api/downloads.dart';
 import 'api/favorites.dart';
 import 'api/http.dart';
 import 'api/jellyfin.dart';
+import 'api/local_network.dart';
 import 'api/lyrics.dart';
 import 'api/media.dart';
 import 'api/media_browser.dart';
@@ -467,6 +468,12 @@ abstract class LinthraBridgeApiImplPlatform
   HistoryKeeps dco_decode_history_keeps(dynamic raw);
 
   @protected
+  HostClass dco_decode_host_class(dynamic raw);
+
+  @protected
+  HostKind dco_decode_host_kind(dynamic raw);
+
+  @protected
   HttpFailure dco_decode_http_failure(dynamic raw);
 
   @protected
@@ -593,6 +600,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<Uint16List> dco_decode_list_list_prim_u_16_strict(dynamic raw);
+
+  @protected
+  List<Uint8List> dco_decode_list_list_prim_u_8_strict(dynamic raw);
 
   @protected
   List<LocalRootMerge> dco_decode_list_local_root_merge(dynamic raw);
@@ -1600,6 +1610,12 @@ abstract class LinthraBridgeApiImplPlatform
   HistoryKeeps sse_decode_history_keeps(SseDeserializer deserializer);
 
   @protected
+  HostClass sse_decode_host_class(SseDeserializer deserializer);
+
+  @protected
+  HostKind sse_decode_host_kind(SseDeserializer deserializer);
+
+  @protected
   HttpFailure sse_decode_http_failure(SseDeserializer deserializer);
 
   @protected
@@ -1738,6 +1754,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<Uint16List> sse_decode_list_list_prim_u_16_strict(
+      SseDeserializer deserializer);
+
+  @protected
+  List<Uint8List> sse_decode_list_list_prim_u_8_strict(
       SseDeserializer deserializer);
 
   @protected
@@ -2840,6 +2860,12 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_history_keeps(HistoryKeeps self, SseSerializer serializer);
 
   @protected
+  void sse_encode_host_class(HostClass self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_host_kind(HostKind self, SseSerializer serializer);
+
+  @protected
   void sse_encode_http_failure(HttpFailure self, SseSerializer serializer);
 
   @protected
@@ -2991,6 +3017,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_list_list_prim_u_16_strict(
       List<Uint16List> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_list_prim_u_8_strict(
+      List<Uint8List> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_local_root_merge(
