@@ -12,16 +12,22 @@
      strict-inference: true
 --- a/android/src/main/java/com/ryanheise/just_audio/AudioPlayer.java
 +++ b/android/src/main/java/com/ryanheise/just_audio/AudioPlayer.java
-@@ -10,6 +10,8 @@ import android.os.Handler;
+@@ -8,8 +8,14 @@
+ import android.os.Build;
+ import android.os.Handler;
  import android.os.Looper;
++import androidx.annotation.Nullable;
  import androidx.media3.common.C;
++import androidx.media3.common.Format;
++import androidx.media3.exoplayer.DecoderReuseEvaluation;
++import androidx.media3.exoplayer.audio.AudioSink;
  import androidx.media3.exoplayer.DefaultLivePlaybackSpeedControl;
 +import androidx.media3.exoplayer.DefaultRenderersFactory;
 +import androidx.media3.exoplayer.analytics.AnalyticsListener;
  import androidx.media3.exoplayer.DefaultLoadControl;
  import androidx.media3.exoplayer.ExoPlaybackException;
  import androidx.media3.exoplayer.LivePlaybackSpeedControl;
-@@ -98,6 +100,9 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
+@@ -98,6 +104,9 @@
      private List<AudioEffect> audioEffects = new ArrayList<AudioEffect>();
      private Map<String, AudioEffect> audioEffectsMap = new HashMap<String, AudioEffect>();
      private int lastPlaylistLength = 0;
@@ -31,7 +37,7 @@
      private Map<String, Object> pendingPlaybackEvent;
  
      private ExoPlayer player;
-@@ -227,6 +232,7 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
+@@ -227,6 +236,7 @@
  
      @Override
      public void onTracksChanged(Tracks tracks) {
@@ -39,7 +45,7 @@
          for (int i = 0; i < tracks.getGroups().size(); i++) {
              TrackGroup trackGroup = tracks.getGroups().get(i).getMediaTrackGroup();
  
-@@ -314,6 +320,10 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
+@@ -314,6 +324,10 @@
  
      @Override
      public void onPlaybackStateChanged(int playbackState) {
@@ -50,15 +56,16 @@
          switch (playbackState) {
          case Player.STATE_READY:
              if (player.getPlayWhenReady())
-@@ -738,6 +748,7 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
+@@ -738,6 +752,8 @@
      }
  
      private void load(final MediaSource mediaSource, final long initialPosition, final Integer initialIndex, final Result result) {
 +        unsupportedAudioReported = false;
++        JustAudioPlugin.clearAudioFormat();
          this.initialPos = initialPosition;
          this.initialIndex = initialIndex;
          currentIndex = initialIndex != null ? initialIndex : 0;
-@@ -765,7 +776,7 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
+@@ -765,7 +781,7 @@
  
      private void ensurePlayerInitialized() {
          if (player == null) {
@@ -67,7 +74,7 @@
              if (loadControl != null) {
                  builder.setLoadControl(loadControl);
              }
-@@ -798,9 +809,69 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
+@@ -798,9 +814,88 @@
              );
              setAudioSessionId(player.getAudioSessionId());
              player.addListener(this);
@@ -132,12 +139,31 @@
 +                long initializationDurationMs) {
 +            Log.i(TAG, "Audio decoder: " + decoderName);
 +        }
++
++        @Override
++        public void onAudioInputFormatChanged(
++                AnalyticsListener.EventTime eventTime,
++                Format format,
++                @Nullable DecoderReuseEvaluation decoderReuseEvaluation) {
++            JustAudioPlugin.putAudioFormat("inputMimeType", format.sampleMimeType);
++            JustAudioPlugin.putAudioFormat("inputSampleRate", format.sampleRate);
++            JustAudioPlugin.putAudioFormat("inputChannelCount", format.channelCount);
++            JustAudioPlugin.putAudioFormat("inputBitrate", format.averageBitrate);
++        }
++
++        @Override
++        public void onAudioTrackInitialized(
++                AnalyticsListener.EventTime eventTime,
++                AudioSink.AudioTrackConfig audioTrackConfig) {
++            JustAudioPlugin.putAudioFormat("outputEncoding", audioTrackConfig.encoding);
++            JustAudioPlugin.putAudioFormat("outputSampleRate", audioTrackConfig.sampleRate);
++        }
 +    };
 +
      private void setAudioAttributes(int contentType, int flags, int usage) {
          AudioAttributes.Builder builder = new AudioAttributes.Builder();
          builder.setContentType(contentType);
-@@ -950,6 +1021,13 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
+@@ -950,6 +1045,13 @@
          }
  
          eventChannel.error(errorCode, errorMsg, details);
@@ -151,3 +177,59 @@
      }
  
      private String getLowerCaseExtension(Uri uri) {
+--- a/android/src/main/java/com/ryanheise/just_audio/JustAudioPlugin.java
++++ b/android/src/main/java/com/ryanheise/just_audio/JustAudioPlugin.java
+@@ -2,6 +2,7 @@
+ 
+ import android.content.Context;
+ import androidx.annotation.NonNull;
++import androidx.annotation.Nullable;
+ import io.flutter.embedding.engine.FlutterEngine;
+ import io.flutter.embedding.engine.FlutterEngine.EngineLifecycleListener;
+ import io.flutter.embedding.engine.plugins.FlutterPlugin;
+@@ -10,11 +11,45 @@
+ import io.flutter.plugin.common.MethodChannel;
+ import io.flutter.plugin.common.MethodChannel.MethodCallHandler;
+ import io.flutter.plugin.common.MethodChannel.Result;
++import java.util.HashMap;
++import java.util.Map;
+ 
+ /**
+  * JustAudioPlugin
+  */
+ public class JustAudioPlugin implements FlutterPlugin {
++    // Linthra patch: the format of the audio the player is working on, for the
++    // "show audio quality" line. What went into the decoder and what the
++    // AudioTrack was opened with: numbers and a MIME type only, nothing about
++    // the media or its location. It lives here, not on AudioPlayer, so the app
++    // can read it without Media3 types on its own classpath (AudioPlayer's
++    // supertypes are Media3 interfaces). Static because the app only ever has
++    // the one player.
++    private static final Object audioFormatLock = new Object();
++    private static final Map<String, Object> audioFormat = new HashMap<>();
++
++    static void clearAudioFormat() {
++        synchronized (audioFormatLock) {
++            audioFormat.clear();
++        }
++    }
++
++    static void putAudioFormat(String key, @Nullable Object value) {
++        // Format.NO_VALUE (-1) and C.RATE_UNSET_INT mean "not stated".
++        if (value == null || (value instanceof Integer && (Integer) value <= 0)) {
++            return;
++        }
++        synchronized (audioFormatLock) {
++            audioFormat.put(key, value);
++        }
++    }
++
++    public static Map<String, Object> audioFormatSnapshot() {
++        synchronized (audioFormatLock) {
++            return new HashMap<>(audioFormat);
++        }
++    }
++
+     private MethodChannel channel;
+     private MainMethodCallHandler methodCallHandler;
+ 

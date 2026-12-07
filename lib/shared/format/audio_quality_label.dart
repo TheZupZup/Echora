@@ -16,6 +16,7 @@ abstract final class AudioQualityLabel {
         '${_kilohertz(quality.sampleRateHz!)} kHz',
       if (quality.bitDepth != null) '${quality.bitDepth}-bit',
       if (quality.bitrateKbps != null) '${quality.bitrateKbps} kbps',
+      ..._output(quality),
     ];
     return parts.isEmpty ? null : parts.join(_separator);
   }
@@ -30,8 +31,22 @@ abstract final class AudioQualityLabel {
       if (quality.bitDepth != null) '${quality.bitDepth}-bit',
       if (quality.bitrateKbps != null)
         l10n.audioQualityBitrateSpoken(quality.bitrateKbps!),
+      ..._output(quality),
     ];
     return parts.isEmpty ? null : l10n.audioQualitySpoken(parts.join(', '));
+  }
+
+  /// What reaches the platform mixer, only where it differs from the decoder
+  /// facts above (a 96 kHz FLAC opened as 16-bit is the case worth showing).
+  static List<String> _output(AudioStreamQuality quality) {
+    final int? rate = quality.outputSampleRateHz;
+    final int? depth = quality.outputBitDepth;
+    return <String>[
+      if (rate != null && rate != quality.sampleRateHz)
+        'out ${_kilohertz(rate)} kHz',
+      if (depth != null)
+        'out $depth-bit${quality.outputIsFloat ? ' float' : ''}',
+    ];
   }
 
   /// The familiar name for an engine codec id. An id this does not know is

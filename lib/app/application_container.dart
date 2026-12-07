@@ -106,6 +106,9 @@ List<Override> productionApplicationOverrides({
       // "Show audio quality" setting only exists here.
       mediaKitAudioQualityProbeOverride,
     ],
+    // ExoPlayer's input and output format, read through the vendored
+    // just_audio.
+    if (resolvedHost == HostPlatform.android) androidAudioQualityProbeOverride,
     fileSystemOfflineFileStoreOverride,
     remoteTrackDownloaderOverride,
     playbackCandidateSourceOverride,

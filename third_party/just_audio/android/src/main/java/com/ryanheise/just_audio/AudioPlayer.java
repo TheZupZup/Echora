@@ -8,7 +8,11 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.annotation.Nullable;
 import androidx.media3.common.C;
+import androidx.media3.common.Format;
+import androidx.media3.exoplayer.DecoderReuseEvaluation;
+import androidx.media3.exoplayer.audio.AudioSink;
 import androidx.media3.exoplayer.DefaultLivePlaybackSpeedControl;
 import androidx.media3.exoplayer.DefaultRenderersFactory;
 import androidx.media3.exoplayer.analytics.AnalyticsListener;
@@ -749,6 +753,7 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
 
     private void load(final MediaSource mediaSource, final long initialPosition, final Integer initialIndex, final Result result) {
         unsupportedAudioReported = false;
+        JustAudioPlugin.clearAudioFormat();
         this.initialPos = initialPosition;
         this.initialIndex = initialIndex;
         currentIndex = initialIndex != null ? initialIndex : 0;
@@ -869,6 +874,25 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
                 long initializedTimestampMs,
                 long initializationDurationMs) {
             Log.i(TAG, "Audio decoder: " + decoderName);
+        }
+
+        @Override
+        public void onAudioInputFormatChanged(
+                AnalyticsListener.EventTime eventTime,
+                Format format,
+                @Nullable DecoderReuseEvaluation decoderReuseEvaluation) {
+            JustAudioPlugin.putAudioFormat("inputMimeType", format.sampleMimeType);
+            JustAudioPlugin.putAudioFormat("inputSampleRate", format.sampleRate);
+            JustAudioPlugin.putAudioFormat("inputChannelCount", format.channelCount);
+            JustAudioPlugin.putAudioFormat("inputBitrate", format.averageBitrate);
+        }
+
+        @Override
+        public void onAudioTrackInitialized(
+                AnalyticsListener.EventTime eventTime,
+                AudioSink.AudioTrackConfig audioTrackConfig) {
+            JustAudioPlugin.putAudioFormat("outputEncoding", audioTrackConfig.encoding);
+            JustAudioPlugin.putAudioFormat("outputSampleRate", audioTrackConfig.sampleRate);
         }
     };
 

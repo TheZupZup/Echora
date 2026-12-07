@@ -16,6 +16,9 @@ class AudioStreamQuality {
     this.sampleRateHz,
     this.bitDepth,
     this.bitrateKbps,
+    this.outputSampleRateHz,
+    this.outputBitDepth,
+    this.outputIsFloat = false,
   });
 
   /// The engine's codec id for the stream, lower case (`flac`, `mp3`, `aac`,
@@ -30,6 +33,18 @@ class AudioStreamQuality {
 
   /// The stream's average bitrate as its container reports it, in kbps.
   final int? bitrateKbps;
+
+  /// The sample rate the output stage was opened with, in Hz, when the engine
+  /// reports that separately from the decoder (Android's AudioTrack).
+  final int? outputSampleRateHz;
+
+  /// Bits per sample of the PCM handed to the platform mixer, when the engine
+  /// states it. This is the output stage, not the file: a 24-bit FLAC that
+  /// reaches the mixer as 16-bit PCM reads 16 here.
+  final int? outputBitDepth;
+
+  /// Whether [outputBitDepth] is floating point.
+  final bool outputIsFloat;
 
   /// Codecs whose every stream is lossless. WavPack is missing on purpose: its
   /// hybrid mode is lossy and uses the same decoder.
@@ -59,7 +74,9 @@ class AudioStreamQuality {
       codec == null &&
       sampleRateHz == null &&
       bitDepth == null &&
-      bitrateKbps == null;
+      bitrateKbps == null &&
+      outputSampleRateHz == null &&
+      outputBitDepth == null;
 
   @override
   bool operator ==(Object other) =>
@@ -68,15 +85,29 @@ class AudioStreamQuality {
           other.codec == codec &&
           other.sampleRateHz == sampleRateHz &&
           other.bitDepth == bitDepth &&
-          other.bitrateKbps == bitrateKbps);
+          other.bitrateKbps == bitrateKbps &&
+          other.outputSampleRateHz == outputSampleRateHz &&
+          other.outputBitDepth == outputBitDepth &&
+          other.outputIsFloat == outputIsFloat);
 
   @override
-  int get hashCode => Object.hash(codec, sampleRateHz, bitDepth, bitrateKbps);
+  int get hashCode => Object.hash(
+        codec,
+        sampleRateHz,
+        bitDepth,
+        bitrateKbps,
+        outputSampleRateHz,
+        outputBitDepth,
+        outputIsFloat,
+      );
 
   @override
   String toString() => 'AudioStreamQuality('
       'codec: ${codec ?? 'unknown'}, '
       'sampleRateHz: ${sampleRateHz ?? 'unknown'}, '
       'bitDepth: ${bitDepth ?? 'unknown'}, '
-      'bitrateKbps: ${bitrateKbps ?? 'unknown'})';
+      'bitrateKbps: ${bitrateKbps ?? 'unknown'}'
+      '${outputSampleRateHz == null ? '' : ', outputSampleRateHz: $outputSampleRateHz'}'
+      '${outputBitDepth == null ? '' : ', outputBitDepth: $outputBitDepth${outputIsFloat ? ' float' : ''}'}'
+      ')';
 }
