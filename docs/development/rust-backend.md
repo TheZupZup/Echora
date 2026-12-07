@@ -90,5 +90,5 @@ Before the first phase moves:
 
 - **`native/linthra_audio` (the C++ DSP)**: not wired into playback today (see the FLAC research notes), so there is nothing to keep in parity yet. If it is wired up, write it in Rust from the start (`dasp`-style processing in `linthra_core`) rather than port the C++ afterwards.
 - **`native/linthra_desktop` (window state)**: a small amount of C++ that talks to the windowing toolkit. A Rust port would still have to call the same toolkit, so it only pays off together with a Rust Linux shell, which is a bigger decision for you to make.
-- **A Rust playback engine for Linux** (symphonia and cpal): worth it for gapless playback and a bit-exact output path, not for Android, where MediaCodec and the media session stay.
+- **A Rust playback engine for Linux** (symphonia and cpal): worth it for gapless playback and a bit-exact output path, not for Android, where MediaCodec and the media session stay. The design, its stages and the open questions are in [linux-audio-engine.md](linux-audio-engine.md).
 
