@@ -28,6 +28,7 @@ import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
 import 'package:linthra/core/models/playback_state.dart';
 import 'package:linthra/core/models/track.dart';
+import 'package:linthra/core/native/linthra_bridge.dart';
 import 'package:linthra/core/services/linux_playback_controller.dart';
 import 'package:linthra/core/sources/local/audio_file_scanner.dart';
 import 'package:linthra/core/sources/local/filesystem_local_metadata_reader.dart';
@@ -73,6 +74,9 @@ Future<void> main() async {
   JustAudioMediaKit.mpvProperties = <String, String>{'ao': config.audioOutput};
 
   WidgetsFlutterBinding.ensureInitialized();
+  // As main does: the scan's folder rules are synchronous calls into the
+  // Rust core, which can't start the bridge themselves.
+  await LinthraBridgeLoader.ensureReady();
 
   int result = 0;
   try {

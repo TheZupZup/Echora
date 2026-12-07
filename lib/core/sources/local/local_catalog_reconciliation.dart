@@ -2,7 +2,6 @@ import 'dart:typed_data';
 
 import '../../models/track.dart';
 import '../../native/native_local_reconcile.dart';
-import 'local_track_identity.dart';
 
 /// One file that the scan proved is the same track at a new path.
 ///
@@ -64,8 +63,8 @@ class LocalCatalogReconciliation {
   /// The matching rule is deliberately conservative, and refuses in three
   /// separate ways:
   ///
-  ///  * a track with no tag-derived identity ([LocalTrackIdentity.of] returning
-  ///    null) never matches, because its title and folders come from the path;
+  ///  * a track with no tag-derived identity (no decoded duration, or no
+  ///    title) never matches, because its title and folders come from the path;
   ///  * an identity carried by more than one disappeared track is ambiguous,
   ///    because we cannot tell which of them the new file is;
   ///  * an identity carried by more than one newly-seen file is ambiguous too,

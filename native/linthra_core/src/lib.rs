@@ -42,6 +42,9 @@ mod hash_cases_test;
 pub mod http;
 pub mod jellyfin;
 pub mod library_grouping;
+pub mod local_network;
+#[cfg(test)]
+mod local_network_cases_test;
 pub mod local_reconcile;
 pub mod lyrics;
 #[cfg(test)]

@@ -15,8 +15,8 @@
 /// `store is TrackIdentityReassignable` and skips the ones that are not.
 ///
 /// **Only ever called for a move the scan proved.** The identity rules live in
-/// `LocalTrackIdentity` and are tag-based, never name-based, and refuse on any
-/// ambiguity, so implementations can treat a call as authoritative and do not
+/// native/linthra_core/src/local_reconcile.rs and are tag-based, never
+/// name-based, and refuse on any ambiguity, so implementations can treat a call as authoritative and do not
 /// second-guess it.
 abstract interface class TrackIdentityReassignable {
   /// Moves whatever is stored under [fromUri] to [toUri], completing with

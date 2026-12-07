@@ -192,12 +192,16 @@ class LibraryController extends Notifier<LibraryState> {
       try {
         final List<StampedTrack>? current = await _localCatalogSnapshot();
         if (current != null) {
+          final Set<int> removed = LocalMusicRoots.removedWith(
+            folder,
+            remaining: stillSelected,
+            uris: <String>[
+              for (final StampedTrack stamped in current) stamped.track.uri,
+            ],
+          ).toSet();
           final List<StampedTrack> kept = <StampedTrack>[
-            for (final StampedTrack stamped in current)
-              if (!LocalMusicRoots.owns(folder, stamped.track.uri) ||
-                  LocalMusicRoots.ownerOf(stamped.track.uri, stillSelected) !=
-                      null)
-                stamped,
+            for (int i = 0; i < current.length; i++)
+              if (!removed.contains(i)) current[i],
           ];
           if (kept.length < current.length) {
             final MusicLibraryRepository repository =

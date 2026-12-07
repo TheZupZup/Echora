@@ -10,6 +10,8 @@ use std::time::Duration;
 use crate::scan::files::{self, Files, SystemFiles};
 use crate::scan::listing;
 use crate::scan::walk::{walk, Fault, Lister, SystemLister, Walk, WalkFailure};
+use crate::scan::{merge, roots};
+use flutter_rust_bridge::frb;
 
 /// What walking a folder found, or why it couldn't.
 pub struct FolderWalk {
@@ -197,6 +199,289 @@ pub async fn cut_by_sheets(
         album_performer: cut.track.track.album_performer,
     })
     .collect()
+}
+
+/// The working directory a relative folder is read against, as
+/// `package:path`'s `current`.
+fn cwd() -> String {
+    std::env::current_dir()
+        .ok()
+        .and_then(|d| d.to_str().map(str::to_owned))
+        .unwrap_or_else(|| "/".to_owned())
+}
+
+/// How a selected folder is addressed (`FolderLocation.parse`).
+pub enum FolderKind {
+    FilesystemPath,
+    ContentUri,
+    AndroidMediaStore,
+}
+
+/// `FolderLocation.parse(raw).kind`. A panic reads the sentinel and any
+/// `content:` prefix, and takes the rest for a path.
+#[frb(sync)]
+pub fn folder_kind(raw: String) -> FolderKind {
+    let kind = crate::ffi::fail_safe(
+        || roots::kind(&raw),
+        || {
+            if raw == roots::MEDIA_STORE {
+                roots::Kind::AndroidMediaStore
+            } else if raw
+                .get(..8)
+                .is_some_and(|p| p.eq_ignore_ascii_case("content:"))
+            {
+                roots::Kind::ContentUri
+            } else {
+                roots::Kind::FilesystemPath
+            }
+        },
+    );
+    match kind {
+        roots::Kind::FilesystemPath => FolderKind::FilesystemPath,
+        roots::Kind::ContentUri => FolderKind::ContentUri,
+        roots::Kind::AndroidMediaStore => FolderKind::AndroidMediaStore,
+    }
+}
+
+/// `LocalMusicRoots.canonicalize`. A panic only trims.
+#[frb(sync)]
+pub fn local_root_canonicalize(root: String) -> String {
+    crate::ffi::fail_safe(
+        || roots::canonicalize(&root),
+        || crate::dart_str::trim(&root).to_owned(),
+    )
+}
+
+/// `LocalMusicRoots.normalize`. A panic keeps every distinct folder as
+/// given, trimmed: one walked twice costs time, not music.
+#[frb(sync)]
+pub fn local_roots_normalize(roots: Vec<String>) -> Vec<String> {
+    crate::ffi::fail_safe(
+        || roots::normalize(&roots, &cwd()),
+        || {
+            let mut kept: Vec<String> = Vec::new();
+            for root in &roots {
+                let root = crate::dart_str::trim(root);
+                if !root.is_empty() && !kept.iter().any(|k| k == root) {
+                    kept.push(root.to_owned());
+                }
+            }
+            kept
+        },
+    )
+}
+
+/// `LocalMusicRoots.isCoveredBy`. A panic says it isn't, so the folder is
+/// added as asked.
+#[frb(sync)]
+pub fn local_root_is_covered_by(root: String, roots: Vec<String>) -> bool {
+    crate::ffi::fail_safe(|| roots::is_covered_by(&root, &roots, &cwd()), || false)
+}
+
+/// `LocalMusicRoots.ownerOf`: the folder of `roots` that `uri` was scanned
+/// from. A panic names none, which keeps whatever asked about it.
+#[frb(sync)]
+pub fn local_root_owner_of(uri: String, roots: Vec<String>) -> Option<String> {
+    crate::ffi::fail_safe(|| roots::owner_of(&uri, &roots, &cwd()), || None)
+}
+
+/// The positions in `uris` of the catalog's tracks that go when the user
+/// removes `folder` and keeps `remaining`: the ones `folder` owns that no
+/// folder left does. A panic removes nothing.
+#[frb(sync)]
+pub fn local_tracks_removed_with(
+    folder: String,
+    remaining: Vec<String>,
+    uris: Vec<String>,
+) -> Vec<u32> {
+    crate::ffi::fail_safe(
+        || {
+            let cwd = cwd();
+            let still = roots::normalize(&remaining, &cwd);
+            uris.iter()
+                .enumerate()
+                .filter(|(_, uri)| {
+                    roots::owns(&folder, uri, &cwd) && roots::owner_of(uri, &still, &cwd).is_none()
+                })
+                .map(|(i, _)| i as u32)
+                .collect()
+        },
+        Vec::new,
+    )
+}
+
+/// What scanning one folder gave, for [merge_local_scan].
+pub struct ScannedRoot {
+    /// The scan threw; the other fields mean nothing.
+    pub failed: bool,
+    /// Every track's uri, in scan order.
+    pub uris: Vec<String>,
+    /// `LocalScan.vanished`.
+    pub vanished: Vec<String>,
+    /// `LocalScan.unreadableDirectories`.
+    pub unreadable: Vec<String>,
+    /// `LocalScan.hasUnlocatedReadFailures`.
+    pub unlocated: bool,
+    /// `LocalScan.foundNoFiles`.
+    pub found_no_files: bool,
+}
+
+/// What became of one folder in the merge.
+pub enum LocalRootStatus {
+    Read,
+    Failed,
+    /// Read, but empty where the library has music: an unmounted drive.
+    Empty,
+}
+
+pub struct LocalRootMerge {
+    pub status: LocalRootStatus,
+    pub imported: u32,
+    pub carried_over: u32,
+}
+
+/// The merged catalog, as positions: row `i` is the scanned track
+/// `entry_index[i]` of folder `entry_root[i]`, or the previous catalog's
+/// track `entry_index[i]` when `entry_root[i]` is -1.
+pub struct LocalScanMerge {
+    pub entry_root: Vec<i32>,
+    pub entry_index: Vec<u32>,
+    pub roots: Vec<LocalRootMerge>,
+    pub retention_unavailable: bool,
+    /// Rows (positions in the entries) kept for files not seen at their own
+    /// path in a folder that was read.
+    pub unseen: Vec<u32>,
+    /// Rows whose uri the previous catalog didn't have; only when `unseen`
+    /// isn't empty.
+    pub appeared: Vec<u32>,
+    pub seen: Vec<String>,
+    /// Previous tracks under a folder that was read.
+    pub refreshed_previous: Vec<u32>,
+}
+
+/// `LocalLibraryScanner.scan`'s merge (see `scan::merge`): `roots`
+/// normalized, one scan each. A panic writes nothing: every folder reads
+/// as unread and the catalog is left as it is.
+#[frb(sync)]
+pub fn merge_local_scan(
+    roots: Vec<String>,
+    scans: Vec<ScannedRoot>,
+    previous: Option<Vec<String>>,
+    accept_empty: Vec<String>,
+) -> LocalScanMerge {
+    let count = roots.len();
+    let merged = crate::ffi::fail_safe(
+        || {
+            let scans: Vec<merge::RootScan> = scans
+                .iter()
+                .map(|s| {
+                    if s.failed {
+                        merge::RootScan::Failed
+                    } else {
+                        merge::RootScan::Read {
+                            tracks: s.uris.iter().map(String::as_str).collect(),
+                            vanished: s.vanished.iter().map(String::as_str).collect(),
+                            unreadable: s.unreadable.iter().map(String::as_str).collect(),
+                            unlocated: s.unlocated,
+                            found_no_files: s.found_no_files,
+                        }
+                    }
+                })
+                .collect();
+            let previous: Option<Vec<&str>> = previous
+                .as_ref()
+                .map(|p| p.iter().map(String::as_str).collect());
+            merge::merge(&roots, &scans, previous.as_deref(), &accept_empty, &cwd())
+        },
+        || merge::Merge::unwritable(count),
+    );
+    let positions = |v: Vec<usize>| v.into_iter().map(|p| p as u32).collect();
+    LocalScanMerge {
+        entry_root: merged
+            .entries
+            .iter()
+            .map(|e| match *e {
+                merge::Entry::Scanned { root, .. } => root as i32,
+                merge::Entry::Previous { .. } => -1,
+            })
+            .collect(),
+        entry_index: merged
+            .entries
+            .iter()
+            .map(|e| match *e {
+                merge::Entry::Scanned { index, .. } | merge::Entry::Previous { index } => {
+                    index as u32
+                }
+            })
+            .collect(),
+        roots: merged
+            .roots
+            .iter()
+            .map(|r| LocalRootMerge {
+                status: match r.status {
+                    merge::RootStatus::Read => LocalRootStatus::Read,
+                    merge::RootStatus::Failed => LocalRootStatus::Failed,
+                    merge::RootStatus::Empty => LocalRootStatus::Empty,
+                },
+                imported: r.imported as u32,
+                carried_over: r.carried_over as u32,
+            })
+            .collect(),
+        retention_unavailable: merged.retention_unavailable,
+        unseen: positions(merged.unseen),
+        appeared: positions(merged.appeared),
+        seen: merged.seen,
+        refreshed_previous: positions(merged.refreshed_previous),
+    }
+}
+
+/// The tags a local track's identity is made of (`local_reconcile::identity`),
+/// lower-cased by Dart.
+pub struct LocalTrackTags {
+    pub title: String,
+    pub artist: String,
+    pub album: String,
+    pub album_artist: String,
+    pub album_id: String,
+    pub duration_micros: i64,
+    pub track_number: Option<i64>,
+}
+
+/// Of the `unseen` rows, the ones whose identity turned up at a path new to
+/// the catalog (`appeared`): a file moved while the walk ran, whose old row
+/// goes once its old path is shown to be gone. Positions in `unseen`. A
+/// panic drops nothing.
+#[frb(sync)]
+pub fn local_scan_moved_away(
+    unseen: Vec<LocalTrackTags>,
+    appeared: Vec<LocalTrackTags>,
+) -> Vec<u32> {
+    crate::ffi::fail_safe(
+        || {
+            let ids = |tracks: &[LocalTrackTags]| -> Vec<Option<String>> {
+                tracks
+                    .iter()
+                    .map(|t| {
+                        crate::local_reconcile::identity(&crate::local_reconcile::ReconcileTrack {
+                            uri: "",
+                            title: &t.title,
+                            artist: &t.artist,
+                            album: &t.album,
+                            album_artist: &t.album_artist,
+                            album_id: &t.album_id,
+                            duration_micros: t.duration_micros,
+                            track_number: t.track_number,
+                        })
+                    })
+                    .collect()
+            };
+            merge::moved_away(&ids(&unseen), &ids(&appeared))
+                .into_iter()
+                .map(|i| i as u32)
+                .collect()
+        },
+        Vec::new,
+    )
 }
 
 #[cfg(test)]

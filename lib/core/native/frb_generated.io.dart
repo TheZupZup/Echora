@@ -18,6 +18,7 @@ import 'api/downloads.dart';
 import 'api/favorites.dart';
 import 'api/http.dart';
 import 'api/jellyfin.dart';
+import 'api/local_network.dart';
 import 'api/lyrics.dart';
 import 'api/media.dart';
 import 'api/media_browser.dart';
@@ -458,10 +459,19 @@ abstract class LinthraBridgeApiImplPlatform
   FileStamp dco_decode_file_stamp(dynamic raw);
 
   @protected
+  FolderKind dco_decode_folder_kind(dynamic raw);
+
+  @protected
   FolderWalk dco_decode_folder_walk(dynamic raw);
 
   @protected
   HistoryKeeps dco_decode_history_keeps(dynamic raw);
+
+  @protected
+  HostClass dco_decode_host_class(dynamic raw);
+
+  @protected
+  HostKind dco_decode_host_kind(dynamic raw);
 
   @protected
   HttpFailure dco_decode_http_failure(dynamic raw);
@@ -592,6 +602,15 @@ abstract class LinthraBridgeApiImplPlatform
   List<Uint16List> dco_decode_list_list_prim_u_16_strict(dynamic raw);
 
   @protected
+  List<Uint8List> dco_decode_list_list_prim_u_8_strict(dynamic raw);
+
+  @protected
+  List<LocalRootMerge> dco_decode_list_local_root_merge(dynamic raw);
+
+  @protected
+  List<LocalTrackTags> dco_decode_list_local_track_tags(dynamic raw);
+
+  @protected
   List<LyricsLine> dco_decode_list_lyrics_line(dynamic raw);
 
   @protected
@@ -687,6 +706,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<RemoteCacheStamp> dco_decode_list_remote_cache_stamp(dynamic raw);
 
   @protected
+  List<ScannedRoot> dco_decode_list_scanned_root(dynamic raw);
+
+  @protected
   List<SessionOwner> dco_decode_list_session_owner(dynamic raw);
 
   @protected
@@ -724,6 +746,18 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<SubsonicSong> dco_decode_list_subsonic_song(dynamic raw);
+
+  @protected
+  LocalRootMerge dco_decode_local_root_merge(dynamic raw);
+
+  @protected
+  LocalRootStatus dco_decode_local_root_status(dynamic raw);
+
+  @protected
+  LocalScanMerge dco_decode_local_scan_merge(dynamic raw);
+
+  @protected
+  LocalTrackTags dco_decode_local_track_tags(dynamic raw);
 
   @protected
   LyricsLine dco_decode_lyrics_line(dynamic raw);
@@ -1049,6 +1083,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   ReplayGainValues dco_decode_replay_gain_values(dynamic raw);
+
+  @protected
+  ScannedRoot dco_decode_scanned_root(dynamic raw);
 
   @protected
   SessionCandidates dco_decode_session_candidates(dynamic raw);
@@ -1564,10 +1601,19 @@ abstract class LinthraBridgeApiImplPlatform
   FileStamp sse_decode_file_stamp(SseDeserializer deserializer);
 
   @protected
+  FolderKind sse_decode_folder_kind(SseDeserializer deserializer);
+
+  @protected
   FolderWalk sse_decode_folder_walk(SseDeserializer deserializer);
 
   @protected
   HistoryKeeps sse_decode_history_keeps(SseDeserializer deserializer);
+
+  @protected
+  HostClass sse_decode_host_class(SseDeserializer deserializer);
+
+  @protected
+  HostKind sse_decode_host_kind(SseDeserializer deserializer);
 
   @protected
   HttpFailure sse_decode_http_failure(SseDeserializer deserializer);
@@ -1711,6 +1757,18 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<Uint8List> sse_decode_list_list_prim_u_8_strict(
+      SseDeserializer deserializer);
+
+  @protected
+  List<LocalRootMerge> sse_decode_list_local_root_merge(
+      SseDeserializer deserializer);
+
+  @protected
+  List<LocalTrackTags> sse_decode_list_local_track_tags(
+      SseDeserializer deserializer);
+
+  @protected
   List<LyricsLine> sse_decode_list_lyrics_line(SseDeserializer deserializer);
 
   @protected
@@ -1819,6 +1877,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<ScannedRoot> sse_decode_list_scanned_root(SseDeserializer deserializer);
+
+  @protected
   List<SessionOwner> sse_decode_list_session_owner(
       SseDeserializer deserializer);
 
@@ -1868,6 +1929,18 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   List<SubsonicSong> sse_decode_list_subsonic_song(
       SseDeserializer deserializer);
+
+  @protected
+  LocalRootMerge sse_decode_local_root_merge(SseDeserializer deserializer);
+
+  @protected
+  LocalRootStatus sse_decode_local_root_status(SseDeserializer deserializer);
+
+  @protected
+  LocalScanMerge sse_decode_local_scan_merge(SseDeserializer deserializer);
+
+  @protected
+  LocalTrackTags sse_decode_local_track_tags(SseDeserializer deserializer);
 
   @protected
   LyricsLine sse_decode_lyrics_line(SseDeserializer deserializer);
@@ -2234,6 +2307,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   ReplayGainValues sse_decode_replay_gain_values(SseDeserializer deserializer);
+
+  @protected
+  ScannedRoot sse_decode_scanned_root(SseDeserializer deserializer);
 
   @protected
   SessionCandidates sse_decode_session_candidates(SseDeserializer deserializer);
@@ -2775,10 +2851,19 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_file_stamp(FileStamp self, SseSerializer serializer);
 
   @protected
+  void sse_encode_folder_kind(FolderKind self, SseSerializer serializer);
+
+  @protected
   void sse_encode_folder_walk(FolderWalk self, SseSerializer serializer);
 
   @protected
   void sse_encode_history_keeps(HistoryKeeps self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_host_class(HostClass self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_host_kind(HostKind self, SseSerializer serializer);
 
   @protected
   void sse_encode_http_failure(HttpFailure self, SseSerializer serializer);
@@ -2934,6 +3019,18 @@ abstract class LinthraBridgeApiImplPlatform
       List<Uint16List> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_list_prim_u_8_strict(
+      List<Uint8List> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_local_root_merge(
+      List<LocalRootMerge> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_local_track_tags(
+      List<LocalTrackTags> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_lyrics_line(
       List<LyricsLine> self, SseSerializer serializer);
 
@@ -3050,6 +3147,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<RemoteCacheStamp> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_scanned_root(
+      List<ScannedRoot> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_session_owner(
       List<SessionOwner> self, SseSerializer serializer);
 
@@ -3099,6 +3200,22 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_list_subsonic_song(
       List<SubsonicSong> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_local_root_merge(
+      LocalRootMerge self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_local_root_status(
+      LocalRootStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_local_scan_merge(
+      LocalScanMerge self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_local_track_tags(
+      LocalTrackTags self, SseSerializer serializer);
 
   @protected
   void sse_encode_lyrics_line(LyricsLine self, SseSerializer serializer);
@@ -3483,6 +3600,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_replay_gain_values(
       ReplayGainValues self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scanned_root(ScannedRoot self, SseSerializer serializer);
 
   @protected
   void sse_encode_session_candidates(

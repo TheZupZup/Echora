@@ -1,7 +1,9 @@
-import 'package:path/path.dart' as p;
+import 'dart:typed_data';
 
 import '../../models/local_file_stamp.dart';
 import '../../models/track.dart';
+import '../../native/api/scan.dart';
+import '../../native/native_local_reconcile.dart';
 import 'audio_file_scanner.dart';
 import 'cue_track_uri.dart';
 import 'folder_location.dart';
@@ -11,7 +13,6 @@ import 'local_music_roots.dart';
 import 'local_music_source.dart';
 import 'local_root_fault.dart';
 import 'local_scan_report.dart';
-import 'local_track_identity.dart';
 
 /// Scans one selected folder. [LocalMusicSource] is the production
 /// implementation; tests pass a closure so the merge rules can be exercised
@@ -228,128 +229,99 @@ class LocalLibraryScanner {
       );
     }
 
-    // Insertion-ordered so the catalog keeps the user's folder order, and so
-    // the first folder to claim a uri keeps it.
-    final Map<String, StampedTrack> merged = <String, StampedTrack>{};
-    final List<LocalScanReport> reports = <LocalScanReport>[];
-    final List<LocalRootOutcome> outcomes = <LocalRootOutcome>[];
-    // The folders that actually answered. Only a file under one of these can
-    // be called moved or deleted: the others were never looked at. Within
-    // them, a file under a part the walk could not read is carried over below,
-    // so it is never missing from the result either.
-    final List<String> refreshedRoots = <String>[];
-    bool retentionUnavailable = false;
-    // Rows carried over for files this scan did not see at their own path,
-    // in a folder it did read: listed and then unreadable, or under a
-    // subfolder that stopped answering. See [_dropMovedAway].
-    final Set<String> unseen = <String>{};
-    final Set<String> seen = <String>{};
-
-    final Set<String> confirmedEmpty = <String>{
-      for (final String root in acceptEmpty) LocalMusicRoots.canonicalize(root),
-    };
+    // Every folder is scanned first, in the user's order; what the scans
+    // add up to is decided in the Rust core (native/linthra_core/src/scan/
+    // merge.rs), as positions into these.
+    final List<LocalScan?> scans = <LocalScan?>[];
+    final List<Object?> errors = <Object?>[];
     for (final String root in effective) {
       try {
-        final LocalScan scan = await scanRoot(root);
-        if (scan.foundNoFiles &&
-            scan.isComplete &&
-            !confirmedEmpty.contains(root) &&
-            _hadMusic(root, effective, previousTracks)) {
-          // Raised like any folder that could not be read, so its music is
-          // kept below the same way.
-          throw rootFaultException(root, LocalRootFault.empty);
-        }
-        refreshedRoots.add(root);
-        int imported = 0;
-        int carriedOver = 0;
-        for (final Track track in scan.tracks) {
-          if (!scan.vanished.contains(track.uri)) seen.add(track.uri);
-          if (merged.containsKey(track.uri)) continue;
-          merged[track.uri] = StampedTrack(
-            track: track,
-            stamp: scan.stamps[track.uri],
-          );
-          if (scan.vanished.contains(track.uri)) unseen.add(track.uri);
-          imported++;
-        }
-        if (!scan.isComplete) {
-          // The folder answered, but the walk could not read all of it, so it
-          // returned only the part it reached. A file indexed under the rest
-          // was not found, which is not the same as not there: it is kept,
-          // stamp and all, exactly as for a folder that could not be read at
-          // all. Without this, one subfolder that stopped answering would
-          // delete every track indexed under it, and the artwork sweep after
-          // the write would take their covers with them.
-          if (previousTracks == null) {
-            retentionUnavailable = true;
-          } else {
-            final bool Function(String uri) unread =
-                _unreadPartOf(scan, root, effective);
-            for (final StampedTrack stamped in previousTracks) {
-              final String uri = stamped.track.uri;
-              if (merged.containsKey(uri) || !unread(uri)) continue;
-              merged[uri] = stamped;
-              unseen.add(uri);
-              imported++;
-              carriedOver++;
-            }
-          }
-        }
-        reports.add(scan.report);
-        outcomes.add(
-          LocalRootOutcome(
-            root: root,
-            importedTracks: imported,
-            carriedOver: carriedOver,
-          ),
-        );
+        scans.add(await scanRoot(root));
+        errors.add(null);
       } catch (error) {
-        final LocalScanError classified = classifyRootError(root, error);
-        final LocalRootFault fault = classifyRootFault(error);
-        if (previousTracks == null) {
-          retentionUnavailable = true;
-          outcomes.add(
-            LocalRootOutcome(
-              root: root,
-              importedTracks: 0,
-              error: classified,
-              fault: fault,
-              message: error is FolderScanException ? error.message : null,
-            ),
-          );
-          continue;
-        }
-        int retained = 0;
-        for (final StampedTrack stamped in previousTracks) {
-          final String uri = stamped.track.uri;
-          if (LocalMusicRoots.ownerOf(uri, effective) != root) continue;
-          if (merged.containsKey(uri)) continue;
-          // Stamp and all: this folder was not read, so nothing about these
-          // files is newly known, and dropping the stamp would re-parse the
-          // whole folder the next time it can be read.
-          merged[uri] = stamped;
-          retained++;
-        }
-        outcomes.add(
-          LocalRootOutcome(
-            root: root,
-            importedTracks: retained,
-            error: classified,
-            fault: fault,
-            message: error is FolderScanException ? error.message : null,
-          ),
-        );
+        scans.add(null);
+        errors.add(error);
       }
     }
+    final LocalScanMerge merge = mergeLocalScan(
+      roots: effective,
+      scans: <ScannedRoot>[
+        for (final LocalScan? scan in scans)
+          scan == null
+              ? const ScannedRoot(
+                  failed: true,
+                  uris: <String>[],
+                  vanished: <String>[],
+                  unreadable: <String>[],
+                  unlocated: false,
+                  foundNoFiles: false,
+                )
+              : ScannedRoot(
+                  failed: false,
+                  uris: <String>[
+                    for (final Track track in scan.tracks) track.uri,
+                  ],
+                  vanished: scan.vanished.toList(),
+                  unreadable: scan.unreadableDirectories,
+                  unlocated: scan.hasUnlocatedReadFailures,
+                  foundNoFiles: scan.foundNoFiles,
+                ),
+      ],
+      previous: previousTracks == null
+          ? null
+          : <String>[
+              for (final StampedTrack stamped in previousTracks)
+                stamped.track.uri,
+            ],
+      acceptEmpty: acceptEmpty.toList(),
+    );
 
+    StampedTrack entry(int i) {
+      final int root = merge.entryRoot[i];
+      final int index = merge.entryIndex[i];
+      if (root < 0) return previousTracks![index];
+      final LocalScan scan = scans[root]!;
+      final Track track = scan.tracks[index];
+      return StampedTrack(track: track, stamp: scan.stamps[track.uri]);
+    }
+
+    final List<StampedTrack?> merged = <StampedTrack?>[
+      for (int i = 0; i < merge.entryRoot.length; i++) entry(i),
+    ];
     final LocalPathGone? gone = isGone;
-    if (gone != null && previousTracks != null && unseen.isNotEmpty) {
-      await _dropMovedAway(
-        merged,
-        unseen: unseen,
-        previousTracks: previousTracks,
-        roots: effective,
-        isGone: gone,
+    if (gone != null && previousTracks != null && merge.unseen.isNotEmpty) {
+      await _dropMovedAway(merged,
+          merge: merge, roots: effective, isGone: gone);
+    }
+
+    final List<LocalScanReport> reports = <LocalScanReport>[];
+    final List<LocalRootOutcome> outcomes = <LocalRootOutcome>[];
+    for (int i = 0; i < effective.length; i++) {
+      final String root = effective[i];
+      final LocalRootMerge rootMerge = merge.roots[i];
+      if (rootMerge.status == LocalRootStatus.read) {
+        reports.add(scans[i]!.report);
+        outcomes.add(
+          LocalRootOutcome(
+            root: root,
+            importedTracks: rootMerge.imported,
+            carriedOver: rootMerge.carriedOver,
+          ),
+        );
+        continue;
+      }
+      final Object error = switch (rootMerge.status) {
+        LocalRootStatus.empty => rootFaultException(root, LocalRootFault.empty),
+        _ => errors[i] ?? StateError('the scan of $root could not be merged'),
+      };
+      outcomes.add(
+        LocalRootOutcome(
+          root: root,
+          importedTracks: rootMerge.imported,
+          error: classifyRootError(root, error),
+          fault: classifyRootFault(error),
+          message: error is FolderScanException ? error.message : null,
+        ),
       );
     }
 
@@ -365,10 +337,16 @@ class LocalLibraryScanner {
       firstFault = outcome.fault;
       break;
     }
-    final List<StampedTrack> tracks = merged.values.toList(growable: false);
+    final List<StampedTrack> tracks = <StampedTrack>[
+      for (final StampedTrack? stamped in merged)
+        if (stamped != null) stamped,
+    ];
     final List<Track> plainTracks = <Track>[
       for (final StampedTrack stamped in tracks) stamped.track,
     ];
+    final Set<String> refreshedPrevious = <String>{
+      for (final int i in merge.refreshedPrevious) previousTracks![i].track.uri,
+    };
     return LocalLibraryScan(
       tracks: tracks,
       report: LocalScanReport.merged(
@@ -384,8 +362,8 @@ class LocalLibraryScanner {
         fault: firstFault,
       ),
       roots: outcomes,
-      retentionUnavailable: retentionUnavailable,
-      seen: seen,
+      retentionUnavailable: merge.retentionUnavailable,
+      seen: merge.seen.toSet(),
       // Only meaningful against a known previous state, and only worth
       // computing for a scan whose result may actually be written.
       reconciliation: previousTracks == null || everyRootFailed
@@ -396,32 +374,14 @@ class LocalLibraryScanner {
                   stamped.track,
               ],
               scanned: plainTracks,
-              wasRefreshed: (String uri) =>
-                  LocalMusicRoots.ownerOf(uri, refreshedRoots) != null,
+              wasRefreshed: refreshedPrevious.contains,
             ),
     );
   }
 
-  /// Whether the library had music from the filesystem folder [root] before
-  /// this scan. When the previous tracks could not be read it may have had,
-  /// and an empty walk is then not taken as the music being gone either.
-  static bool _hadMusic(
-    String root,
-    List<String> roots,
-    List<StampedTrack>? previousTracks,
-  ) {
-    if (!FolderLocation.parse(root).isFilesystemPath) return false;
-    if (previousTracks == null) return true;
-    for (final StampedTrack stamped in previousTracks) {
-      if (LocalMusicRoots.ownerOf(stamped.track.uri, roots) == root) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  /// Drops the rows in [unseen] whose file this same scan found at a new path,
-  /// when the folder they were in now answers without them.
+  /// Drops the rows kept for files this scan didn't see at their own path
+  /// (`merge.unseen`) whose file it found at a new path, once the folder
+  /// they were in shows the old path is gone.
   ///
   /// A file moved while the walk runs can be listed at both paths: at the old
   /// one before the move, at the new one after it. The old path then cannot be
@@ -433,38 +393,36 @@ class LocalLibraryScanner {
   /// while the walk was inside the library, every track of it does).
   ///
   /// So a row goes here only when two things hold: a file with its identity
-  /// ([LocalTrackIdentity]) turned up at a path this scan saw for the first
-  /// time, and [isGone] answers that the old path is gone, which is the
-  /// evidence a later walk would have. Both go into
-  /// [LocalCatalogReconciliation.resolve] as usual, which matches them by the
-  /// same rules as any move: an identity two files share is still no move.
-  /// Without such a file the row stays, so a move to a folder the walk had
-  /// already listed is still recognised by the next scan, as before. Without
-  /// that evidence it stays too: a file on a drive that went away, or one that
-  /// failed to read for a moment, beside a copy of it that is new, is not a
-  /// move.
+  /// turned up at a path this scan saw for the first time (decided in the
+  /// Rust core, `local_scan_moved_away`), and [isGone] answers that the old
+  /// path is gone, which is the evidence a later walk would have. Both go
+  /// into [LocalCatalogReconciliation.resolve] as usual, which matches them
+  /// by the same rules as any move: an identity two files share is still no
+  /// move. Without such a file the row stays, so a move to a folder the walk
+  /// had already listed is still recognised by the next scan, as before.
+  /// Without that evidence it stays too: a file on a drive that went away,
+  /// or one that failed to read for a moment, beside a copy of it that is
+  /// new, is not a move.
   static Future<void> _dropMovedAway(
-    Map<String, StampedTrack> merged, {
-    required Set<String> unseen,
-    required List<StampedTrack> previousTracks,
+    List<StampedTrack?> merged, {
+    required LocalScanMerge merge,
     required List<String> roots,
     required LocalPathGone isGone,
   }) async {
-    final Set<String> previousUris = <String>{
-      for (final StampedTrack stamped in previousTracks) stamped.track.uri,
-    };
-    final Set<LocalTrackIdentity> appeared = <LocalTrackIdentity>{};
-    for (final StampedTrack stamped in merged.values) {
-      if (previousUris.contains(stamped.track.uri)) continue;
-      final LocalTrackIdentity? identity = LocalTrackIdentity.of(stamped.track);
-      if (identity != null) appeared.add(identity);
-    }
-    if (appeared.isEmpty) return;
-    for (final String uri in unseen) {
-      final StampedTrack? kept = merged[uri];
-      if (kept == null) continue;
-      final LocalTrackIdentity? identity = LocalTrackIdentity.of(kept.track);
-      if (identity == null || !appeared.contains(identity)) continue;
+    if (merge.appeared.isEmpty) return;
+    final Uint32List candidates = localScanMovedAway(
+      unseen: <LocalTrackTags>[
+        for (final int p in merge.unseen)
+          NativeLocalReconcile.tags(merged[p]!.track),
+      ],
+      appeared: <LocalTrackTags>[
+        for (final int p in merge.appeared)
+          NativeLocalReconcile.tags(merged[p]!.track),
+      ],
+    );
+    for (final int candidate in candidates) {
+      final int position = merge.unseen[candidate];
+      final String uri = merged[position]!.track.uri;
       final String? root = LocalMusicRoots.ownerOf(uri, roots);
       if (root == null) continue;
       bool gone;
@@ -473,45 +431,8 @@ class LocalLibraryScanner {
       } catch (_) {
         gone = false;
       }
-      if (gone) merged.remove(uri);
+      if (gone) merged[position] = null;
     }
-  }
-
-  /// Answers, for a track indexed before and missing from [scan], whether it
-  /// sits under a part of [root] the walk could not read, so that not finding
-  /// it says nothing about whether it is still there.
-  ///
-  /// The desktop walk names every subfolder it could not list, so only what is
-  /// under those is kept, and the rest of the folder is refreshed as usual: a
-  /// file deleted from a subfolder that was read still goes. No ownership
-  /// check is needed there, since a named subfolder lies inside the walk of
-  /// [root], and one would wrongly skip a SAF folder walked through its
-  /// resolved path, whose tracks are paths that a `content://` selection never
-  /// owns. Android's SAF walk only counts what it skipped, so any track [root]
-  /// owns could be one it missed.
-  static bool Function(String uri) _unreadPartOf(
-    LocalScan scan,
-    String root,
-    List<String> roots,
-  ) {
-    // Spelled once per walk rather than once per indexed track, of which a
-    // library can hold a hundred thousand.
-    final List<String> directories = <String>[
-      for (final String directory in scan.unreadableDirectories)
-        LocalMusicRoots.canonicalize(directory),
-    ];
-    return (String uri) {
-      if (scan.hasUnlocatedReadFailures &&
-          LocalMusicRoots.ownerOf(uri, roots) == root) {
-        return true;
-      }
-      // Only a path can sit under a folder; a `content://` uri never does.
-      if (!p.isAbsolute(uri)) return false;
-      for (final String directory in directories) {
-        if (p.isWithin(directory, uri)) return true;
-      }
-      return false;
-    };
   }
 
   /// Turns a folder's scan failure into the recovery-shaped reason the UI

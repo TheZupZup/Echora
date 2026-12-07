@@ -1,3 +1,5 @@
+import '../../native/api/scan.dart';
+
 /// How a selected local-music location is addressed on the current platform.
 ///
 /// The folder picker normally hands back a single opaque string (see
@@ -27,21 +29,20 @@ class FolderLocation {
 
   /// Classifies [raw]. The Linthra MediaStore sentinel wins first, then any
   /// `content` URI is a SAF selection; everything else is a filesystem path.
+  /// Decided in the Rust core (native/linthra_core/src/scan/roots.rs).
   factory FolderLocation.parse(String raw) {
-    if (raw == androidMediaStoreAudio) {
-      return const FolderLocation(
-        kind: FolderLocationKind.androidMediaStore,
-        raw: androidMediaStoreAudio,
-      );
+    switch (folderKind(raw: raw)) {
+      case FolderKind.androidMediaStore:
+        return const FolderLocation(
+          kind: FolderLocationKind.androidMediaStore,
+          raw: androidMediaStoreAudio,
+        );
+      case FolderKind.contentUri:
+        return FolderLocation(kind: FolderLocationKind.contentUri, raw: raw);
+      case FolderKind.filesystemPath:
+        return FolderLocation(
+            kind: FolderLocationKind.filesystemPath, raw: raw);
     }
-    final Uri? uri = Uri.tryParse(raw);
-    final bool isContent = uri != null && uri.scheme.toLowerCase() == 'content';
-    return FolderLocation(
-      kind: isContent
-          ? FolderLocationKind.contentUri
-          : FolderLocationKind.filesystemPath,
-      raw: raw,
-    );
   }
 
   final FolderLocationKind kind;

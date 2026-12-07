@@ -7,7 +7,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `failed_walk`, `file_stamp`, `folder_walk`, `is_file_gone_with`, `stamp_file_with`, `stamp_files_with`, `walk_folder_with`
+// These functions are ignored because they are not marked as `pub`: `cwd`, `failed_walk`, `file_stamp`, `folder_walk`, `is_file_gone_with`, `stamp_file_with`, `stamp_files_with`, `walk_folder_with`
 
 /// Walks `folder` for `NativeAudioFileScanner.listFiles` (see
 /// `scan::walk`), waiting at most `stall_limit_ms` for each next entry.
@@ -60,6 +60,67 @@ Future<List<SheetCut>> cutBySheets(
     LinthraBridge.instance.api.crateApiScanCutBySheets(
         audio: audio, sheets: sheets, stallLimitMs: stallLimitMs);
 
+/// `FolderLocation.parse(raw).kind`. A panic reads the sentinel and any
+/// `content:` prefix, and takes the rest for a path.
+FolderKind folderKind({required String raw}) =>
+    LinthraBridge.instance.api.crateApiScanFolderKind(raw: raw);
+
+/// `LocalMusicRoots.canonicalize`. A panic only trims.
+String localRootCanonicalize({required String root}) =>
+    LinthraBridge.instance.api.crateApiScanLocalRootCanonicalize(root: root);
+
+/// `LocalMusicRoots.normalize`. A panic keeps every distinct folder as
+/// given, trimmed: one walked twice costs time, not music.
+List<String> localRootsNormalize({required List<String> roots}) =>
+    LinthraBridge.instance.api.crateApiScanLocalRootsNormalize(roots: roots);
+
+/// `LocalMusicRoots.isCoveredBy`. A panic says it isn't, so the folder is
+/// added as asked.
+bool localRootIsCoveredBy(
+        {required String root, required List<String> roots}) =>
+    LinthraBridge.instance.api
+        .crateApiScanLocalRootIsCoveredBy(root: root, roots: roots);
+
+/// `LocalMusicRoots.ownerOf`: the folder of `roots` that `uri` was scanned
+/// from. A panic names none, which keeps whatever asked about it.
+String? localRootOwnerOf({required String uri, required List<String> roots}) =>
+    LinthraBridge.instance.api
+        .crateApiScanLocalRootOwnerOf(uri: uri, roots: roots);
+
+/// The positions in `uris` of the catalog's tracks that go when the user
+/// removes `folder` and keeps `remaining`: the ones `folder` owns that no
+/// folder left does. A panic removes nothing.
+Uint32List localTracksRemovedWith(
+        {required String folder,
+        required List<String> remaining,
+        required List<String> uris}) =>
+    LinthraBridge.instance.api.crateApiScanLocalTracksRemovedWith(
+        folder: folder, remaining: remaining, uris: uris);
+
+/// `LocalLibraryScanner.scan`'s merge (see `scan::merge`): `roots`
+/// normalized, one scan each. A panic writes nothing: every folder reads
+/// as unread and the catalog is left as it is.
+LocalScanMerge mergeLocalScan(
+        {required List<String> roots,
+        required List<ScannedRoot> scans,
+        List<String>? previous,
+        required List<String> acceptEmpty}) =>
+    LinthraBridge.instance.api.crateApiScanMergeLocalScan(
+        roots: roots,
+        scans: scans,
+        previous: previous,
+        acceptEmpty: acceptEmpty);
+
+/// Of the `unseen` rows, the ones whose identity turned up at a path new to
+/// the catalog (`appeared`): a file moved while the walk ran, whose old row
+/// goes once its old path is shown to be gone. Positions in `unseen`. A
+/// panic drops nothing.
+Uint32List localScanMovedAway(
+        {required List<LocalTrackTags> unseen,
+        required List<LocalTrackTags> appeared}) =>
+    LinthraBridge.instance.api
+        .crateApiScanLocalScanMovedAway(unseen: unseen, appeared: appeared);
+
 /// A file's size and last-modified time (`LocalFileStamp`).
 class FileStamp {
   final PlatformInt64 sizeBytes;
@@ -80,6 +141,14 @@ class FileStamp {
           runtimeType == other.runtimeType &&
           sizeBytes == other.sizeBytes &&
           modifiedAtMs == other.modifiedAtMs;
+}
+
+/// How a selected folder is addressed (`FolderLocation.parse`).
+enum FolderKind {
+  filesystemPath,
+  contentUri,
+  androidMediaStore,
+  ;
 }
 
 /// What walking a folder found, or why it couldn't.
@@ -119,6 +188,195 @@ class FolderWalk {
           unreadable == other.unreadable &&
           unopenable == other.unopenable &&
           failure == other.failure;
+}
+
+class LocalRootMerge {
+  final LocalRootStatus status;
+  final int imported;
+  final int carriedOver;
+
+  const LocalRootMerge({
+    required this.status,
+    required this.imported,
+    required this.carriedOver,
+  });
+
+  @override
+  int get hashCode =>
+      status.hashCode ^ imported.hashCode ^ carriedOver.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LocalRootMerge &&
+          runtimeType == other.runtimeType &&
+          status == other.status &&
+          imported == other.imported &&
+          carriedOver == other.carriedOver;
+}
+
+/// What became of one folder in the merge.
+enum LocalRootStatus {
+  read,
+  failed,
+
+  /// Read, but empty where the library has music: an unmounted drive.
+  empty,
+  ;
+}
+
+/// The merged catalog, as positions: row `i` is the scanned track
+/// `entry_index[i]` of folder `entry_root[i]`, or the previous catalog's
+/// track `entry_index[i]` when `entry_root[i]` is -1.
+class LocalScanMerge {
+  final Int32List entryRoot;
+  final Uint32List entryIndex;
+  final List<LocalRootMerge> roots;
+  final bool retentionUnavailable;
+
+  /// Rows (positions in the entries) kept for files not seen at their own
+  /// path in a folder that was read.
+  final Uint32List unseen;
+
+  /// Rows whose uri the previous catalog didn't have; only when `unseen`
+  /// isn't empty.
+  final Uint32List appeared;
+  final List<String> seen;
+
+  /// Previous tracks under a folder that was read.
+  final Uint32List refreshedPrevious;
+
+  const LocalScanMerge({
+    required this.entryRoot,
+    required this.entryIndex,
+    required this.roots,
+    required this.retentionUnavailable,
+    required this.unseen,
+    required this.appeared,
+    required this.seen,
+    required this.refreshedPrevious,
+  });
+
+  @override
+  int get hashCode =>
+      entryRoot.hashCode ^
+      entryIndex.hashCode ^
+      roots.hashCode ^
+      retentionUnavailable.hashCode ^
+      unseen.hashCode ^
+      appeared.hashCode ^
+      seen.hashCode ^
+      refreshedPrevious.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LocalScanMerge &&
+          runtimeType == other.runtimeType &&
+          entryRoot == other.entryRoot &&
+          entryIndex == other.entryIndex &&
+          roots == other.roots &&
+          retentionUnavailable == other.retentionUnavailable &&
+          unseen == other.unseen &&
+          appeared == other.appeared &&
+          seen == other.seen &&
+          refreshedPrevious == other.refreshedPrevious;
+}
+
+/// The tags a local track's identity is made of (`local_reconcile::identity`),
+/// lower-cased by Dart.
+class LocalTrackTags {
+  final String title;
+  final String artist;
+  final String album;
+  final String albumArtist;
+  final String albumId;
+  final PlatformInt64 durationMicros;
+  final PlatformInt64? trackNumber;
+
+  const LocalTrackTags({
+    required this.title,
+    required this.artist,
+    required this.album,
+    required this.albumArtist,
+    required this.albumId,
+    required this.durationMicros,
+    this.trackNumber,
+  });
+
+  @override
+  int get hashCode =>
+      title.hashCode ^
+      artist.hashCode ^
+      album.hashCode ^
+      albumArtist.hashCode ^
+      albumId.hashCode ^
+      durationMicros.hashCode ^
+      trackNumber.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LocalTrackTags &&
+          runtimeType == other.runtimeType &&
+          title == other.title &&
+          artist == other.artist &&
+          album == other.album &&
+          albumArtist == other.albumArtist &&
+          albumId == other.albumId &&
+          durationMicros == other.durationMicros &&
+          trackNumber == other.trackNumber;
+}
+
+/// What scanning one folder gave, for [merge_local_scan].
+class ScannedRoot {
+  /// The scan threw; the other fields mean nothing.
+  final bool failed;
+
+  /// Every track's uri, in scan order.
+  final List<String> uris;
+
+  /// `LocalScan.vanished`.
+  final List<String> vanished;
+
+  /// `LocalScan.unreadableDirectories`.
+  final List<String> unreadable;
+
+  /// `LocalScan.hasUnlocatedReadFailures`.
+  final bool unlocated;
+
+  /// `LocalScan.foundNoFiles`.
+  final bool foundNoFiles;
+
+  const ScannedRoot({
+    required this.failed,
+    required this.uris,
+    required this.vanished,
+    required this.unreadable,
+    required this.unlocated,
+    required this.foundNoFiles,
+  });
+
+  @override
+  int get hashCode =>
+      failed.hashCode ^
+      uris.hashCode ^
+      vanished.hashCode ^
+      unreadable.hashCode ^
+      unlocated.hashCode ^
+      foundNoFiles.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ScannedRoot &&
+          runtimeType == other.runtimeType &&
+          failed == other.failed &&
+          uris == other.uris &&
+          vanished == other.vanished &&
+          unreadable == other.unreadable &&
+          unlocated == other.unlocated &&
+          foundNoFiles == other.foundNoFiles;
 }
 
 /// One track a CUE sheet cuts from a listed audio file.
