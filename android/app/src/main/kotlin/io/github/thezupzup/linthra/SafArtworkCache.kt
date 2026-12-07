@@ -124,6 +124,35 @@ internal class SafArtworkCache(private val dir: File) {
         return target
     }
 
+    /**
+     * The cover for [documentUri] as the file is now: the one already cached,
+     * or else whatever [picture] reads, stored. Null when the file has no
+     * cover, or it could not be read or written.
+     *
+     * [picture] only runs on a miss, so a rescan never pulls the image bytes
+     * of a cover it already has. A miss also drops the covers cached for
+     * earlier versions of the file, whether or not it has one now.
+     *
+     * Deliberately total: a failure leaves the track on the placeholder and
+     * never costs the scan the rest of what it read.
+     */
+    fun resolve(
+        documentUri: String,
+        sizeBytes: Long?,
+        lastModifiedMs: Long?,
+        picture: () -> ByteArray?,
+    ): File? {
+        return try {
+            cached(documentUri, sizeBytes, lastModifiedMs)?.let { return it }
+            dropOtherVersions(documentUri, sizeBytes, lastModifiedMs)
+            val bytes = picture()
+            if (bytes == null || bytes.isEmpty()) return null
+            store(documentUri, sizeBytes, lastModifiedMs, bytes)
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     private fun index(): MutableMap<String, MutableSet<String>> {
         namesByDocument?.let { return it }
         val index = HashMap<String, MutableSet<String>>()
@@ -137,7 +166,14 @@ internal class SafArtworkCache(private val dir: File) {
         return index
     }
 
-    private companion object {
-        const val PREFIX_LENGTH = 40
+    companion object {
+        /**
+         * Subfolder of cacheDir holding extracted embedded covers, for both the
+         * folder scan and the device-wide library. App-private and
+         * OS-reclaimable; never contains a user file name or path.
+         */
+        const val DIR_NAME = "linthra_local_artwork"
+
+        private const val PREFIX_LENGTH = 40
     }
 }

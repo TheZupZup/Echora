@@ -172,4 +172,70 @@ class SafArtworkCacheTest {
         // Nothing half-written is left behind.
         assertEquals(setOf(stored.name), (missing.list() ?: emptyArray()).toSet())
     }
+
+    // #902: the device-wide library resolves covers through the same cache,
+    // keyed on MediaStore's content URI.
+    private val mediaStoreSong = "content://media/external/audio/media/42"
+
+    @Test
+    fun resolveReadsAndStoresACoverOnAMiss() {
+        var reads = 0
+        val cover = SafArtworkCache(dir).resolve(mediaStoreSong, 100L, 1_000L) {
+            reads++
+            byteArrayOf(4, 2)
+        }
+
+        assertEquals(1, reads)
+        assertArrayEquals(byteArrayOf(4, 2), cover!!.readBytes())
+        assertEquals(setOf(SafArtworkCacheKey.fileName(mediaStoreSong, 100L, 1_000L)), names())
+    }
+
+    @Test
+    fun resolveNeverReadsTheFileForACoverItAlreadyHas() {
+        SafArtworkCache(dir).resolve(mediaStoreSong, 100L, 1_000L) { byteArrayOf(1) }
+
+        val cover = SafArtworkCache(dir).resolve(mediaStoreSong, 100L, 1_000L) {
+            throw AssertionError("a cached cover was read again")
+        }
+
+        assertArrayEquals(byteArrayOf(1), cover!!.readBytes())
+    }
+
+    @Test
+    fun resolveDropsTheOldCoverWhenTheRewrittenFileHasNone() {
+        val old = SafArtworkCache(dir).resolve(mediaStoreSong, 100L, 1_000L) { byteArrayOf(1) }!!
+
+        val cover = SafArtworkCache(dir).resolve(mediaStoreSong, 90L, 2_000L) { null }
+
+        assertNull(cover)
+        assertFalse(old.exists())
+        assertTrue(names().isEmpty())
+    }
+
+    @Test
+    fun resolveTreatsAnEmptyPictureAsNoCover() {
+        assertNull(SafArtworkCache(dir).resolve(mediaStoreSong, 100L, 1_000L) { ByteArray(0) })
+        assertTrue(names().isEmpty())
+    }
+
+    @Test
+    fun aFileThatCannotBeReadKeepsThePlaceholderAndTheScanGoesOn() {
+        val cache = SafArtworkCache(dir)
+
+        val broken = cache.resolve(mediaStoreSong, 100L, 1_000L) {
+            throw RuntimeException("setDataSource failed")
+        }
+        val next = cache.resolve(song, 100L, 1_000L) { byteArrayOf(3) }
+
+        assertNull(broken)
+        assertArrayEquals(byteArrayOf(3), next!!.readBytes())
+    }
+
+    @Test
+    fun anUnwritableCacheLeavesThePlaceholder() {
+        // A plain file where the directory should be: mkdirs fails.
+        val blocked = File(dir, "blocked").apply { writeBytes(byteArrayOf(0)) }
+
+        assertNull(SafArtworkCache(blocked).resolve(mediaStoreSong, 100L, 1_000L) { byteArrayOf(1) })
+    }
 }
