@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 
 import '../../models/jellyfin_session.dart';
 import '../../models/track.dart';
+import '../../native/api/play_reports.dart' as rust;
+import '../../services/play_report_rules.dart';
 import '../../services/server_playback_reporter.dart';
 import 'jellyfin_api.dart';
 import 'jellyfin_client.dart';
@@ -109,11 +111,12 @@ class JellyfinPlaybackReporter implements ServerPlaybackReporter {
     // (another Jellyfin track, another provider's, or nothing). The incoming
     // track announces itself via onPlaybackStarted once it actually plays.
     if (previousTrack == null || !handles(previousTrack)) return;
-    final bool remembered = previousTrack.uri == _play.lastReportedUri;
+    final ({int positionUs, int durationUs}) at =
+        timelineStopAt(_play.value, previousTrack.uri);
     await _report(
       previousTrack,
       JellyfinPlaybackEvent.stopped,
-      remembered ? _play.lastReportedPosition : Duration.zero,
+      Duration(microseconds: at.positionUs),
     );
   }
 
@@ -135,20 +138,18 @@ class JellyfinPlaybackReporter implements ServerPlaybackReporter {
     // and only that account hears the rest of the play (through another
     // address too). One that starts while nobody is signed in is bound to
     // nobody, so an account signing in during it isn't told about it either.
-    if (event == JellyfinPlaybackEvent.started || track.uri != _play.playUri) {
-      _play.playUri = track.uri;
-      _play.playUserId = session?.userId;
-    } else if (session?.userId != _play.playUserId) {
-      return;
-    }
-    if (session == null) return;
-
-    if (event == JellyfinPlaybackEvent.stopped) {
-      if (track.uri == _play.lastReportedUri) _play.lastReportedUri = null;
-    } else {
-      _play.lastReportedUri = track.uri;
-      _play.lastReportedPosition = position;
-    }
+    // The core decides it (`timeline_report` in play_reports.rs).
+    final rust.TimelineStep step = timelineReport(
+      _play.value,
+      track.uri,
+      starts: event == JellyfinPlaybackEvent.started,
+      stops: event == JellyfinPlaybackEvent.stopped,
+      positionUs: position.inMicroseconds,
+      durationUs: 0,
+      owner: session?.userId,
+    );
+    _play.value = step.play;
+    if (!step.send || session == null) return;
 
     try {
       await _client().reportPlayback(
@@ -175,17 +176,7 @@ class JellyfinPlaybackReporter implements ServerPlaybackReporter {
 /// What [JellyfinPlaybackReporter] remembers about the play in progress,
 /// shared with every [JellyfinPlaybackReporter.capture] of it.
 class _JellyfinPlay {
-  /// The last position actually reported for the current track, so
-  /// [JellyfinPlaybackReporter.onTrackChanged] can close the outgoing track's
-  /// session at an honest position (that event carries no position of its
-  /// own).
-  String? lastReportedUri;
-  Duration lastReportedPosition = Duration.zero;
-
-  /// The play reported last, and the account its first report went to.
-  /// Signing out never stops playback, so a song can play on while the
-  /// listener signs in as someone else. The rest of that play still belongs
-  /// to the account it started under, and is not reported to the new one.
-  String? playUri;
-  String? playUserId;
+  /// Where the play was last reported and whose it is. The rules that change
+  /// it are the Rust core's (`timeline_report` in play_reports.rs).
+  rust.TimelinePlay value = freshTimelinePlay;
 }

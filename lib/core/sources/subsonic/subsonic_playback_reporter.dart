@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 
 import '../../models/subsonic_session.dart';
 import '../../models/track.dart';
+import '../../native/api/play_reports.dart' as rust;
+import '../../services/play_report_rules.dart';
 import '../../services/server_playback_reporter.dart';
 import 'subsonic_client.dart';
 import 'subsonic_exception.dart';
@@ -139,8 +141,18 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
     // onPlaybackStarted once it actually plays. This event carries no
     // position, so the settle uses the last one observed.
     if (previousTrack == null || !handles(previousTrack)) return;
-    if (previousTrack.uri != _play.nowPlayingUri) return;
-    await _settle(previousTrack, _play.lastPosition, _play.lastDuration);
+    if (_songId(previousTrack).isEmpty) return;
+    final rust.ScrobbleSettle settled =
+        scrobbleTrackChanged(_play.value, previousTrack.uri);
+    if (_settled(settled)) {
+      await _scrobble(_songId(previousTrack), submission: true);
+    }
+  }
+
+  /// Takes in what a settle decided, and whether it submits.
+  bool _settled(rust.ScrobbleSettle settled) {
+    _play.value = settled.play;
+    return settled.submit;
   }
 
   /// Closes the play of [track]: submits a scrobble when enough of it ran to
@@ -153,21 +165,21 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
   ) async {
     final String songId = _songId(track);
     if (songId.isEmpty) return;
-    if (track.uri != _play.nowPlayingUri) return;
-    _play.nowPlayingUri = null;
-    if (!playedEnoughToSubmit(position, duration)) return;
-    await _scrobble(songId, submission: true);
+    final bool submit = _settled(scrobbleSettle(
+      _play.value,
+      track.uri,
+      position.inMicroseconds,
+      duration.inMicroseconds,
+    ));
+    if (submit) await _scrobble(songId, submission: true);
   }
 
   /// Whether a play that ended at [position] counts as a completed play:
   /// at least half of a known [duration], or at least [submissionFloor]
   /// regardless. A play whose position was never observed counts nothing.
   @visibleForTesting
-  static bool playedEnoughToSubmit(Duration position, Duration duration) {
-    if (position <= Duration.zero) return false;
-    if (position >= submissionFloor) return true;
-    return duration > Duration.zero && position * 2 >= duration;
-  }
+  static bool playedEnoughToSubmit(Duration position, Duration duration) =>
+      scrobblePlayedEnough(position.inMicroseconds, duration.inMicroseconds);
 
   /// The song id from the opaque `subsonic:<id>` uri, or `''` when the track
   /// isn't this provider's (or the uri is corrupt) — the caller's cue to
@@ -178,17 +190,14 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
   }
 
   void _remember(Track track, Duration position, Duration duration) {
-    if (track.uri != _play.nowPlayingUri) {
-      // A fresh play: drop the previous play's leftovers so they can never
-      // bleed into this track's settle judgement, and bind it to the account
-      // signed in now.
-      _play.nowPlayingUri = track.uri;
-      _play.lastPosition = Duration.zero;
-      _play.lastDuration = Duration.zero;
-      _play.playUser = _session()?.username;
-    }
-    if (position > Duration.zero) _play.lastPosition = position;
-    if (duration > Duration.zero) _play.lastDuration = duration;
+    // Another track is a fresh play, bound to the account signed in now.
+    _play.value = scrobbleNote(
+      _play.value,
+      track.uri,
+      position.inMicroseconds,
+      duration.inMicroseconds,
+      _session()?.username,
+    );
   }
 
   /// Sends one scrobble call, best-effort. Signed out is a silent no-op; a
@@ -199,7 +208,7 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
     if (session == null) return;
     // The play belongs to the account it started under, which keeps
     // scrobbling it through another address too.
-    if (session.username != _play.playUser) return;
+    if (!scrobbleMaySend(_play.value, session.username)) return;
     final String what = submission ? 'scrobble' : 'now-playing';
     try {
       await _client().scrobble(session, songId, submission: submission);
@@ -221,18 +230,9 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
 /// What [SubsonicPlaybackReporter] remembers about the play in progress,
 /// shared with every [SubsonicPlaybackReporter.capture] of it.
 class _SubsonicPlay {
-  /// The track currently announced as now playing, with the last position
-  /// and duration observed for it — what a settle (stop or track change)
-  /// judges the play by. One play submits at most once: settling clears it.
-  String? nowPlayingUri;
-  Duration lastPosition = Duration.zero;
-  Duration lastDuration = Duration.zero;
-
-  /// The account signed in when the current play started, or null when
-  /// nobody was. Signing out never stops playback, so a song can play on
-  /// while the listener signs in as someone else. The rest of that play
-  /// still belongs to the account it started under: the new one must not
-  /// count it, nor list it as playing. A play that started while signed out
-  /// is nobody's.
-  String? playUser;
+  /// The track announced as now playing, the last position and duration
+  /// observed for it, and the account the play started under: what a settle
+  /// (stop or track change) judges the play by. The rules that change it are
+  /// the Rust core's (`scrobble_*` in play_reports.rs).
+  rust.ScrobblePlay value = freshScrobblePlay;
 }

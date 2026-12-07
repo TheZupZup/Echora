@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 
 import '../../models/plex_session.dart';
 import '../../models/track.dart';
+import '../../native/api/play_reports.dart' as rust;
+import '../../services/play_report_rules.dart';
 import '../../services/server_playback_reporter.dart';
 import 'plex_api.dart';
 import 'plex_client.dart';
@@ -108,14 +110,13 @@ class PlexPlaybackReporter implements ServerPlaybackReporter {
     // next (another Plex track, another provider's, or nothing). The incoming
     // track announces itself via onPlaybackStarted once it actually plays.
     if (previousTrack == null || !handles(previousTrack)) return;
-    final bool remembered = previousTrack.uri == _play.lastReportedUri;
+    final ({int positionUs, int durationUs}) at =
+        timelineStopAt(_play.value, previousTrack.uri);
     await _report(
       previousTrack,
       PlexTimelineState.stopped,
-      remembered ? _play.lastReportedPosition : Duration.zero,
-      remembered
-          ? (_play.lastReportedDuration ?? Duration.zero)
-          : Duration.zero,
+      Duration(microseconds: at.positionUs),
+      Duration(microseconds: at.durationUs),
     );
   }
 
@@ -139,23 +140,20 @@ class PlexPlaybackReporter implements ServerPlaybackReporter {
     // connected now, and only they hear the rest of the play (through another
     // address too). One that starts while no server is connected is bound to
     // none, so a server connected during it isn't told about it either.
+    // The core decides it (`timeline_report` in play_reports.rs).
     final String? owner =
         session == null ? null : plexSessionFingerprint(session);
-    if (starts || track.uri != _play.playUri) {
-      _play.playUri = track.uri;
-      _play.playSession = owner;
-    } else if (owner != _play.playSession) {
-      return;
-    }
-    if (session == null) return;
-
-    if (state == PlexTimelineState.stopped) {
-      if (track.uri == _play.lastReportedUri) _play.lastReportedUri = null;
-    } else {
-      _play.lastReportedUri = track.uri;
-      _play.lastReportedPosition = position;
-      _play.lastReportedDuration = duration > Duration.zero ? duration : null;
-    }
+    final rust.TimelineStep step = timelineReport(
+      _play.value,
+      track.uri,
+      starts: starts,
+      stops: state == PlexTimelineState.stopped,
+      positionUs: position.inMicroseconds,
+      durationUs: duration.inMicroseconds,
+      owner: owner,
+    );
+    _play.value = step.play;
+    if (!step.send || session == null) return;
 
     try {
       await _client().reportTimeline(
@@ -184,21 +182,7 @@ class PlexPlaybackReporter implements ServerPlaybackReporter {
 /// What [PlexPlaybackReporter] remembers about the play in progress, shared
 /// with every [PlexPlaybackReporter.capture] of it.
 class _PlexPlay {
-  /// The last position/duration actually reported for the current track, so
-  /// [PlexPlaybackReporter.onTrackChanged] can close the outgoing track's
-  /// session at an honest position (that event carries no position of its
-  /// own).
-  String? lastReportedUri;
-  Duration lastReportedPosition = Duration.zero;
-  Duration? lastReportedDuration;
-
-  /// The play reported last, and the server and Home profile connected when
-  /// it started ([plexSessionFingerprint]), or null when none was.
-  /// Connecting to another server leaves the song playing, and a ratingKey
-  /// only means something on the server that issued it: the rest of that
-  /// play is not reported to the new server, where the same number names
-  /// another item. Nor to another Home profile of the same server, whose
-  /// token would put it in that person's history.
-  String? playUri;
-  String? playSession;
+  /// Where the play was last reported and whose it is. The rules that change
+  /// it are the Rust core's (`timeline_report` in play_reports.rs).
+  rust.TimelinePlay value = freshTimelinePlay;
 }
