@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,6 +26,7 @@ import 'library_state.dart';
 import 'track_selection.dart';
 import 'unified_library_providers.dart';
 import 'widgets/album_tile.dart';
+import 'widgets/collection_menu.dart';
 import 'widgets/selection_escape_scope.dart';
 import 'widgets/track_tile.dart';
 
@@ -105,6 +108,18 @@ class _ArtistDetailScreenState extends ConsumerState<ArtistDetailScreen> {
                   icon: const Icon(Icons.playlist_add),
                   tooltip: context.l10n.libraryAddAllToPlaylist,
                   onPressed: () => showAddToPlaylistSheet(context, tracks),
+                ),
+                // Play all and Shuffle all replace the queue; these extend it,
+                // with the same entries and commands as the artist row's
+                // right-click menu, over the list this page shows (#418).
+                PopupMenuButton<CollectionAction>(
+                  icon: const Icon(Icons.more_vert),
+                  tooltip: context.l10n.libraryMoreArtistActions,
+                  itemBuilder: (BuildContext context) =>
+                      queueMenuItems(context.l10n),
+                  onSelected: (CollectionAction action) => unawaited(
+                    runCollectionAction(context, ref, action, tracks),
+                  ),
                 ),
               ],
             ),

@@ -1691,6 +1691,12 @@ abstract class AppLocalizations {
   /// **'More album actions'**
   String get libraryMoreAlbumActions;
 
+  /// No description provided for @libraryMoreArtistActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More artist actions'**
+  String get libraryMoreArtistActions;
+
   /// No description provided for @foldersAddMusicFolder.
   ///
   /// In en, this message translates to:

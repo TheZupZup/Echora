@@ -227,7 +227,10 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
                     ?: title
                     ?: "Audio $id"
                 val rawTrack = cursor.getInt(trackIndex)
-                val track = (rawTrack % 1000).takeIf { it > 0 }
+                val track = MediaStoreTrack.track(rawTrack)
+                // #85: dropping the thousands left multi-disc albums with
+                // every disc's track 1 side by side.
+                val disc = MediaStoreTrack.disc(rawTrack)
                 val volume = if (volumeIndex >= 0) {
                     cleanMediaValue(cursor.getString(volumeIndex))
                 } else {
@@ -259,6 +262,7 @@ class AndroidMediaLibraryChannel(private val activity: Activity) {
                     "album" to cleanMediaValue(cursor.getString(albumIndex)),
                     "albumId" to albumId,
                     "track" to track,
+                    "disc" to disc,
                     "durationMs" to durationMs,
                 )
                 rows.add(DeviceAudioRow(uri, sizeBytes, modifiedMs, fields))

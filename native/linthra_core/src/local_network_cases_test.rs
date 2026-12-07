@@ -2,6 +2,9 @@
 //! interface names with what the Dart rules answered before they moved
 //! here. A host the Dart code looked up was answered with no addresses
 //! (so it read as unknown), and the case records the name it asked for.
+//!
+//! An IPv6 scope naming an interface depends on the machine, so
+//! those cases live in tests/local_network_scopes.rs instead of the fixture.
 
 use crate::local_network::{self, Host};
 use crate::subsonic::json::{self, Value};
@@ -61,5 +64,5 @@ fn replays_every_recorded_case() {
             other => panic!("unknown call {other:?}"),
         }
     }
-    assert_eq!(counts, [4000, 3000, 22]);
+    assert_eq!(counts, [3990, 3000, 22]);
 }
