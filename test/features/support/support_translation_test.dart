@@ -107,7 +107,8 @@ void main() {
 
   test('a failure read by the core is worded by the app, never quoted',
       () async {
-    final Map<GitHubSponsorFault, String> wording = <GitHubSponsorFault, String>{
+    final Map<GitHubSponsorFault, String> wording =
+        <GitHubSponsorFault, String>{
       GitHubSponsorFault.accessDenied: fr.sponsorSignInCancelled,
       GitHubSponsorFault.notConfigured: fr.sponsorNotConfigured,
       GitHubSponsorFault.httpStatus: fr.sponsorVerifyFailed,
