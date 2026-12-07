@@ -19,6 +19,8 @@
 //! not finish says nothing about the tags.
 
 mod ape;
+#[cfg(test)]
+mod corpus_cases_test;
 pub(crate) mod dart;
 mod flac;
 mod id3v2;
@@ -29,8 +31,6 @@ mod mpeg;
 mod ogg;
 mod picture;
 mod riff;
-#[cfg(test)]
-mod corpus_cases_test;
 #[cfg(test)]
 mod shared_cases_test;
 mod vorbis_comments;

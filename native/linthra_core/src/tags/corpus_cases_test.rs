@@ -124,5 +124,8 @@ fn the_corpus_reads_as_recorded() {
         std::fs::write(&path, out).unwrap();
     }
     assert_eq!(cases, 6011);
-    assert_eq!(lost, ACCEPTED, "cases the Dart fallback read and Rust doesn't");
+    assert_eq!(
+        lost, ACCEPTED,
+        "cases the Dart fallback read and Rust doesn't"
+    );
 }
