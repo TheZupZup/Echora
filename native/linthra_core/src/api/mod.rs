@@ -20,6 +20,7 @@ pub mod offline_files;
 pub mod playback_policy;
 pub mod playlists;
 pub mod plex;
+pub mod reachability;
 pub mod scan;
 pub mod session;
 pub mod sponsor;

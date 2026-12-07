@@ -1,4 +1,6 @@
+import '../native/api/reachability.dart' as rust;
 import 'playable_uri_resolver.dart';
+import 'reachability_rules.dart';
 
 /// Why a provider (Jellyfin, Plex, Subsonic/Navidrome) could or couldn't be
 /// reached, at a finer grain than a bare "online/offline".
@@ -77,7 +79,20 @@ enum ReachabilityStatus {
 /// [PlaybackResolutionErrorKind.notSignedIn]: the server may well be fine for
 /// the *next* track, so caching "unreachable" off one of these would wrongly
 /// suppress good copies.
+///
+/// Decided by the Rust core (native/linthra_core/src/reachability.rs); the
+/// switch below is its second track.
 ReachabilityStatus? reachabilityFromPlaybackError(
+  PlaybackResolutionErrorKind kind,
+) =>
+    ReachabilityCore.run(
+      () => ReachabilityCore.fromRust(
+        rust.reachabilityForError(kind: ReachabilityCore.kindToRust(kind)),
+      ),
+      () => _reachabilityFromPlaybackError(kind),
+    );
+
+ReachabilityStatus? _reachabilityFromPlaybackError(
   PlaybackResolutionErrorKind kind,
 ) {
   switch (kind) {

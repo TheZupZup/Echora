@@ -10,7 +10,7 @@ use std::time::Duration;
 use crate::scan::files::{self, Files, SystemFiles};
 use crate::scan::listing;
 use crate::scan::walk::{walk, Fault, Lister, SystemLister, Walk, WalkFailure};
-use crate::scan::{merge, roots};
+use crate::scan::{availability, merge, roots};
 use flutter_rust_bridge::frb;
 
 /// What walking a folder found, or why it couldn't.
@@ -569,4 +569,173 @@ mod tests {
         let stamped = stamp_files_with(Arc::new(SystemFiles), vec!["/nonexistent".into()], LIMIT);
         assert_eq!(stamped.len(), 1);
     }
+}
+
+/// `LocalRootFault`, in the Dart enum's order.
+#[derive(Clone, Copy)]
+pub enum LocalRootFaultKind {
+    Missing,
+    PermissionDenied,
+    Unavailable,
+    Unknown,
+    Empty,
+}
+
+/// `LocalRootAvailability`, in the Dart enum's order.
+#[derive(Clone, Copy)]
+pub enum LocalRootAvailabilityKind {
+    Checking,
+    Available,
+    Unavailable,
+}
+
+impl From<availability::Fault> for LocalRootFaultKind {
+    fn from(f: availability::Fault) -> Self {
+        match f {
+            availability::Fault::Missing => LocalRootFaultKind::Missing,
+            availability::Fault::PermissionDenied => LocalRootFaultKind::PermissionDenied,
+            availability::Fault::Unavailable => LocalRootFaultKind::Unavailable,
+            availability::Fault::Unknown => LocalRootFaultKind::Unknown,
+            availability::Fault::Empty => LocalRootFaultKind::Empty,
+        }
+    }
+}
+
+impl From<LocalRootFaultKind> for availability::Fault {
+    fn from(f: LocalRootFaultKind) -> Self {
+        match f {
+            LocalRootFaultKind::Missing => availability::Fault::Missing,
+            LocalRootFaultKind::PermissionDenied => availability::Fault::PermissionDenied,
+            LocalRootFaultKind::Unavailable => availability::Fault::Unavailable,
+            LocalRootFaultKind::Unknown => availability::Fault::Unknown,
+            LocalRootFaultKind::Empty => availability::Fault::Empty,
+        }
+    }
+}
+
+impl From<availability::Availability> for LocalRootAvailabilityKind {
+    fn from(a: availability::Availability) -> Self {
+        match a {
+            availability::Availability::Checking => LocalRootAvailabilityKind::Checking,
+            availability::Availability::Available => LocalRootAvailabilityKind::Available,
+            availability::Availability::Unavailable => LocalRootAvailabilityKind::Unavailable,
+        }
+    }
+}
+
+impl From<LocalRootAvailabilityKind> for availability::Availability {
+    fn from(a: LocalRootAvailabilityKind) -> Self {
+        match a {
+            LocalRootAvailabilityKind::Checking => availability::Availability::Checking,
+            LocalRootAvailabilityKind::Available => availability::Availability::Available,
+            LocalRootAvailabilityKind::Unavailable => availability::Availability::Unavailable,
+        }
+    }
+}
+
+/// `classifyErrno`. A panic can't name the failure: unknown.
+#[frb(sync)]
+pub fn local_root_classify_errno(code: Option<i64>) -> LocalRootFaultKind {
+    crate::ffi::fail_safe(
+        || availability::classify_errno(code),
+        || availability::Fault::Unknown,
+    )
+    .into()
+}
+
+/// What a settled answer makes a folder. A panic reads the fault alone.
+#[frb(sync)]
+pub fn local_root_settled(fault: Option<LocalRootFaultKind>) -> LocalRootAvailabilityKind {
+    let fault = fault.map(availability::Fault::from);
+    crate::ffi::fail_safe(
+        || availability::settled(fault),
+        || {
+            if fault.is_none() {
+                availability::Availability::Available
+            } else {
+                availability::Availability::Unavailable
+            }
+        },
+    )
+    .into()
+}
+
+/// What one probe answer does to a tracked folder.
+pub struct LocalRootProbeStep {
+    pub fault: Option<LocalRootFaultKind>,
+    pub returned: bool,
+}
+
+/// One probe answer for a folder that was `before_availability` (none when
+/// it is no longer tracked) with `before_fault`. A panic takes the reading
+/// as it is and announces no return: a rescan nobody asked for is the
+/// costlier mistake.
+#[frb(sync)]
+pub fn local_root_probe_step(
+    before_availability: Option<LocalRootAvailabilityKind>,
+    before_fault: Option<LocalRootFaultKind>,
+    reading: Option<LocalRootFaultKind>,
+    holds_nothing: bool,
+) -> LocalRootProbeStep {
+    let reading = reading.map(availability::Fault::from);
+    let before = before_availability.map(|a| (a.into(), before_fault.map(Into::into)));
+    let step = crate::ffi::fail_safe(
+        || availability::probe_step(before, reading, holds_nothing),
+        || availability::ProbeStep {
+            fault: reading,
+            returned: false,
+        },
+    );
+    LocalRootProbeStep {
+        fault: step.fault.map(Into::into),
+        returned: step.returned,
+    }
+}
+
+/// Whether a probe also asks if the folder holds any files. A panic doesn't
+/// ask, so nothing is walked.
+#[frb(sync)]
+pub fn local_root_asks_holds_nothing(fault: Option<LocalRootFaultKind>) -> bool {
+    crate::ffi::fail_safe(
+        || availability::asks_holds_nothing(fault.map(Into::into)),
+        || false,
+    )
+}
+
+/// What tracking a selection means.
+pub struct LocalRootSyncPlan {
+    pub wanted: Vec<String>,
+    pub fresh: Vec<String>,
+}
+
+/// `syncRoots`'s plan for `selection`, given the folders `tracked` now. A
+/// panic keeps what is tracked and probes nothing new: no folder is
+/// dropped on a guess.
+#[frb(sync)]
+pub fn local_roots_sync_plan(tracked: Vec<String>, selection: Vec<String>) -> LocalRootSyncPlan {
+    let plan = crate::ffi::fail_safe(
+        || availability::sync_plan(&tracked, &selection, &cwd()),
+        || availability::SyncPlan {
+            wanted: tracked.clone(),
+            fresh: Vec::new(),
+        },
+    );
+    LocalRootSyncPlan {
+        wanted: plan.wanted,
+        fresh: plan.fresh,
+    }
+}
+
+/// Whether the return-trip poll runs. A panic doesn't poll: the app coming
+/// back on screen and Retry still re-probe.
+#[frb(sync)]
+pub fn local_roots_should_poll(
+    enabled: bool,
+    interval_micros: Option<i64>,
+    any_unavailable: bool,
+) -> bool {
+    crate::ffi::fail_safe(
+        || availability::should_poll(enabled, interval_micros, any_unavailable),
+        || false,
+    )
 }
