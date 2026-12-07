@@ -1,6 +1,7 @@
 //! The local music scan, moving here from lib/core/sources/local/ phase by
 //! phase (docs/development/rust-backend.md).
 
+pub mod availability;
 pub mod documents;
 pub mod files;
 pub mod incremental;

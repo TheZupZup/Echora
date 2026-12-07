@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'local_root_rules.dart';
+
 /// Why a configured local music folder cannot be read **right now**.
 ///
 /// Availability already answers "did this path answer?" as a yes/no
@@ -83,42 +85,6 @@ enum LocalRootFault {
   }
 }
 
-/// `errno` values that mean "you may not read this".
-///
-/// The same numbers on Linux and on the BSD-derived platforms, so no dialect
-/// switch is needed for the case that matters most.
-const Set<int> _permissionErrno = <int>{
-  1, // EPERM
-  13, // EACCES
-};
-
-/// `errno` values that mean "this path is not there".
-const Set<int> _missingErrno = <int>{
-  2, // ENOENT
-  20, // ENOTDIR: a path component stopped being a directory
-};
-
-/// `errno` values that mean "the storage behind this path is not answering".
-///
-/// Linux numbering, which is what the Linux desktop build and the Flatpak run
-/// on. A value that means something else on another Unix simply falls through
-/// to [LocalRootFault.unknown], which is the honest answer rather than a
-/// confident wrong one; the two sets above are portable and carry the cases a
-/// desktop user actually hits.
-const Set<int> _unavailableErrno = <int>{
-  5, // EIO
-  19, // ENODEV
-  100, // ENETDOWN
-  101, // ENETUNREACH
-  103, // ECONNABORTED
-  104, // ECONNRESET
-  107, // ENOTCONN
-  110, // ETIMEDOUT
-  112, // EHOSTDOWN
-  113, // EHOSTUNREACH
-  116, // ESTALE
-};
-
 /// Classifies a `dart:io` failure into the fault the user is shown.
 ///
 /// The whole point of this function is that it is the *only* place an
@@ -135,10 +101,11 @@ LocalRootFault classifyFilesystemFault(Object error) {
 /// [classifyFilesystemFault] for a bare errno, as the Rust walk reports it
 /// (native/linthra_core/src/scan/walk.rs): null or unrecognised is
 /// [LocalRootFault.unknown].
-LocalRootFault classifyErrno(int? code) {
-  if (code == null) return LocalRootFault.unknown;
-  if (_permissionErrno.contains(code)) return LocalRootFault.permissionDenied;
-  if (_missingErrno.contains(code)) return LocalRootFault.missing;
-  if (_unavailableErrno.contains(code)) return LocalRootFault.unavailable;
-  return LocalRootFault.unknown;
-}
+///
+/// Decided by the Rust core (src/scan/availability.rs): EPERM/EACCES and
+/// ENOENT/ENOTDIR, portable, and the storage-not-answering set in Linux
+/// numbering, which is what the desktop build and the Flatpak run on. A
+/// value that means something else on another Unix falls through to
+/// [LocalRootFault.unknown], the honest answer rather than a confident
+/// wrong one.
+LocalRootFault classifyErrno(int? code) => LocalRootRules.classifyErrno(code);

@@ -401,6 +401,13 @@ abstract class LinthraBridgeApiImplPlatform
   JellyfinVersion dco_decode_box_autoadd_jellyfin_version(dynamic raw);
 
   @protected
+  LocalRootAvailabilityKind dco_decode_box_autoadd_local_root_availability_kind(
+      dynamic raw);
+
+  @protected
+  LocalRootFaultKind dco_decode_box_autoadd_local_root_fault_kind(dynamic raw);
+
+  @protected
   MediaBrowsePageData dco_decode_box_autoadd_media_browse_page_data(
       dynamic raw);
 
@@ -799,10 +806,23 @@ abstract class LinthraBridgeApiImplPlatform
   List<SubsonicSong> dco_decode_list_subsonic_song(dynamic raw);
 
   @protected
+  LocalRootAvailabilityKind dco_decode_local_root_availability_kind(
+      dynamic raw);
+
+  @protected
+  LocalRootFaultKind dco_decode_local_root_fault_kind(dynamic raw);
+
+  @protected
   LocalRootMerge dco_decode_local_root_merge(dynamic raw);
 
   @protected
+  LocalRootProbeStep dco_decode_local_root_probe_step(dynamic raw);
+
+  @protected
   LocalRootStatus dco_decode_local_root_status(dynamic raw);
+
+  @protected
+  LocalRootSyncPlan dco_decode_local_root_sync_plan(dynamic raw);
 
   @protected
   LocalScanMerge dco_decode_local_scan_merge(dynamic raw);
@@ -933,6 +953,14 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion? dco_decode_opt_box_autoadd_jellyfin_version(dynamic raw);
+
+  @protected
+  LocalRootAvailabilityKind?
+      dco_decode_opt_box_autoadd_local_root_availability_kind(dynamic raw);
+
+  @protected
+  LocalRootFaultKind? dco_decode_opt_box_autoadd_local_root_fault_kind(
+      dynamic raw);
 
   @protected
   MediaBrowsePageData? dco_decode_opt_box_autoadd_media_browse_page_data(
@@ -1589,6 +1617,14 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  LocalRootAvailabilityKind sse_decode_box_autoadd_local_root_availability_kind(
+      SseDeserializer deserializer);
+
+  @protected
+  LocalRootFaultKind sse_decode_box_autoadd_local_root_fault_kind(
+      SseDeserializer deserializer);
+
+  @protected
   MediaBrowsePageData sse_decode_box_autoadd_media_browse_page_data(
       SseDeserializer deserializer);
 
@@ -2040,10 +2076,26 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  LocalRootAvailabilityKind sse_decode_local_root_availability_kind(
+      SseDeserializer deserializer);
+
+  @protected
+  LocalRootFaultKind sse_decode_local_root_fault_kind(
+      SseDeserializer deserializer);
+
+  @protected
   LocalRootMerge sse_decode_local_root_merge(SseDeserializer deserializer);
 
   @protected
+  LocalRootProbeStep sse_decode_local_root_probe_step(
+      SseDeserializer deserializer);
+
+  @protected
   LocalRootStatus sse_decode_local_root_status(SseDeserializer deserializer);
+
+  @protected
+  LocalRootSyncPlan sse_decode_local_root_sync_plan(
+      SseDeserializer deserializer);
 
   @protected
   LocalScanMerge sse_decode_local_scan_merge(SseDeserializer deserializer);
@@ -2188,6 +2240,15 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   JellyfinVersion? sse_decode_opt_box_autoadd_jellyfin_version(
+      SseDeserializer deserializer);
+
+  @protected
+  LocalRootAvailabilityKind?
+      sse_decode_opt_box_autoadd_local_root_availability_kind(
+          SseDeserializer deserializer);
+
+  @protected
+  LocalRootFaultKind? sse_decode_opt_box_autoadd_local_root_fault_kind(
       SseDeserializer deserializer);
 
   @protected
@@ -2891,6 +2952,14 @@ abstract class LinthraBridgeApiImplPlatform
       JellyfinVersion self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_local_root_availability_kind(
+      LocalRootAvailabilityKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_local_root_fault_kind(
+      LocalRootFaultKind self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_media_browse_page_data(
       MediaBrowsePageData self, SseSerializer serializer);
 
@@ -3373,12 +3442,28 @@ abstract class LinthraBridgeApiImplPlatform
       List<SubsonicSong> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_local_root_availability_kind(
+      LocalRootAvailabilityKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_local_root_fault_kind(
+      LocalRootFaultKind self, SseSerializer serializer);
+
+  @protected
   void sse_encode_local_root_merge(
       LocalRootMerge self, SseSerializer serializer);
 
   @protected
+  void sse_encode_local_root_probe_step(
+      LocalRootProbeStep self, SseSerializer serializer);
+
+  @protected
   void sse_encode_local_root_status(
       LocalRootStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_local_root_sync_plan(
+      LocalRootSyncPlan self, SseSerializer serializer);
 
   @protected
   void sse_encode_local_scan_merge(
@@ -3536,6 +3621,14 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_jellyfin_version(
       JellyfinVersion? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_local_root_availability_kind(
+      LocalRootAvailabilityKind? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_local_root_fault_kind(
+      LocalRootFaultKind? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_media_browse_page_data(

@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import 'local_music_roots.dart';
 import 'local_root_fault.dart';
+import 'local_root_rules.dart';
 
 /// Whether one configured local music root can be reached **right now**, as
 /// opposed to whether it is configured at all.
@@ -104,15 +105,13 @@ class LocalRootState {
   /// and unavailable for that fault otherwise.
   LocalRootState settled(
       {required LocalRootFault? fault, required DateTime at}) {
-    final bool available = fault == null;
+    final LocalRootAvailability next = LocalRootRules.settled(fault);
     return LocalRootState(
       root: root,
-      availability: available
-          ? LocalRootAvailability.available
-          : LocalRootAvailability.unavailable,
+      availability: next,
       fault: fault,
       lastCheckedAt: at,
-      lastAvailableAt: available ? at : lastAvailableAt,
+      lastAvailableAt: next.isAvailable ? at : lastAvailableAt,
     );
   }
 
