@@ -8,6 +8,7 @@ import '../../../core/services/playback_controller.dart';
 import '../../../l10n/l10n_context.dart';
 import '../../settings/playback/auto_skip_controller.dart';
 import '../playback_failure_label.dart';
+import '../playback_failure_message.dart';
 import '../player_providers.dart';
 import 'playback_error_notice.dart';
 
@@ -97,7 +98,10 @@ class _AutoSkipIntroPanelState extends ConsumerState<AutoSkipIntroPanel> {
               ],
             ),
             const SizedBox(height: AppSpacing.xs),
-            Text(failure.message, style: theme.textTheme.bodyMedium),
+            Text(
+              playbackFailureMessage(context.l10n, failure),
+              style: theme.textTheme.bodyMedium,
+            ),
             const SizedBox(height: AppSpacing.sm),
             Text(
               context.l10n.autoSkipIntroBody,

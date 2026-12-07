@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../l10n/l10n_context.dart';
+
 /// A small, subtle "now playing" marker for track rows.
 ///
 /// While playback is playing it animates as an equalizer — a few accent-coloured
@@ -114,7 +116,9 @@ class _NowPlayingIndicatorState extends State<NowPlayingIndicator>
           )
         : bars;
     return Semantics(
-      label: widget.animating ? 'Now playing' : 'Now playing, paused',
+      label: widget.animating
+          ? context.l10n.nowPlayingIndicator
+          : context.l10n.nowPlayingIndicatorPaused,
       child: content,
     );
   }

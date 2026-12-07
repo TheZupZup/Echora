@@ -4172,4 +4172,422 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get autoSkipStay => 'Stay on this track';
+
+  @override
+  String get localMusicDeviceAlreadyAdded =>
+      'All music on this device is already in your library. Use Change to pick folders instead.';
+
+  @override
+  String get localMusicFolderAlreadyAdded =>
+      'That folder is already part of your library.';
+
+  @override
+  String get localMusicFolderRemoved =>
+      'Folder removed. Your files were not deleted.';
+
+  @override
+  String get localMusicDevicePermissionDenied =>
+      'Device music access was not granted. You can keep using a selected folder instead.';
+
+  @override
+  String get localMusicForgotten =>
+      'Local music forgotten. Your files were not deleted.';
+
+  @override
+  String get localMusicLibraryUpdateFailed =>
+      'Couldn\'t update your library, so nothing was changed. Try again.';
+
+  @override
+  String get localMusicScanDevicePermission =>
+      'Could not scan the device music library. Check device music access in Android settings, or choose a folder instead.';
+
+  @override
+  String get localMusicScanDeviceFailed =>
+      'Couldn\'t read Android\'s shared music library. Try again, or choose a folder instead.';
+
+  @override
+  String get localMusicScanAllFoldersFailed =>
+      'Couldn\'t read any of your music folders. Check that the drives are connected, or select them again.';
+
+  @override
+  String get localMusicScanFolderFailed =>
+      'Couldn\'t scan that folder. Try selecting it again.';
+
+  @override
+  String get localMusicSourceDevice => 'this device';
+
+  @override
+  String get localMusicSourceThisFolder => 'this folder';
+
+  @override
+  String localMusicSourceFolders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count folders',
+      one: '1 folder',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localMusicTracksCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tracks',
+      one: '1 track',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String localMusicAdded(String tracks, String source) {
+    return 'Added $tracks from $source.';
+  }
+
+  @override
+  String localMusicAddedPartial(String tracks, String source, String note) {
+    return 'Added $tracks from $source. $note';
+  }
+
+  @override
+  String localMusicUnavailableNote(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count folders could not be read, so their music was kept as it was.',
+      one: '1 folder could not be read, so their music was kept as it was.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get localMusicNoneInMediaStore =>
+      'No music was found in Android MediaStore.';
+
+  @override
+  String localMusicNonePartial(String note) {
+    return 'No music found in the folders Linthra could read. $note';
+  }
+
+  @override
+  String get localMusicNoneMaybeBlocked =>
+      'No music found. Linthra may not have access to that folder — try selecting it again.';
+
+  @override
+  String get localMusicNoneInFolders =>
+      'No playable audio found in those folders.';
+
+  @override
+  String get localMusicNoneInFolder =>
+      'No playable audio found in that folder.';
+
+  @override
+  String get localMusicStillDevicePermission =>
+      'Linthra still isn\'t allowed to read this device\'s music library. Re-enable music access in Android settings, or use a folder instead.';
+
+  @override
+  String get localMusicStillDeviceFailed =>
+      'Linthra still couldn\'t read this device\'s music library. Try again, or use a folder instead.';
+
+  @override
+  String get localMusicStillMissing =>
+      'That folder still isn\'t there. Reconnect the drive, or select the folder again if the music moved.';
+
+  @override
+  String get localMusicStillPermission =>
+      'Linthra still isn\'t allowed to read that folder. Check its permissions, or select the folder again.';
+
+  @override
+  String get localMusicStillUnavailable =>
+      'That storage still is not responding. Reconnect it and try again.';
+
+  @override
+  String get localMusicStillUnknown =>
+      'Linthra still couldn\'t read that folder. Try selecting it again.';
+
+  @override
+  String get localMusicStillEmpty =>
+      'That folder is still empty. Mount the drive or share it\'s on, or tell Linthra it is empty on purpose.';
+
+  @override
+  String get localMusicReplaceMissing =>
+      'Linthra can\'t find that folder, so your library was left as it was. Reconnect the drive, or pick another folder.';
+
+  @override
+  String get localMusicReplacePermission =>
+      'Linthra isn\'t allowed to read that folder, so your library was left as it was. Check its permissions, or pick another folder.';
+
+  @override
+  String get localMusicReplaceUnavailable =>
+      'That folder\'s storage isn\'t responding, so your library was left as it was. Reconnect it, or pick another folder.';
+
+  @override
+  String get localMusicReplaceUnknown =>
+      'Linthra couldn\'t read that folder, so your library was left as it was. Try again, or pick another folder.';
+
+  @override
+  String get localMusicReplaceEmpty =>
+      'That folder is empty, so your library was left as it was. Mount the drive or share it is on, or pick another folder.';
+
+  @override
+  String get commonLoading => 'Loading';
+
+  @override
+  String get libraryLoadingLibrary => 'Loading your library';
+
+  @override
+  String get nowPlayingIndicator => 'Now playing';
+
+  @override
+  String get nowPlayingIndicatorPaused => 'Now playing, paused';
+
+  @override
+  String get reorderMoveUp => 'Move up';
+
+  @override
+  String get reorderMoveDown => 'Move down';
+
+  @override
+  String get reorderHandleLabel => 'Reorder';
+
+  @override
+  String reorderHandleTooltip(String modifier) {
+    return 'Reorder (drag, or $modifier + ↑ / ↓)';
+  }
+
+  @override
+  String get audioQualityLossless => 'Lossless';
+
+  @override
+  String get audioQualityLosslessSpoken => 'lossless';
+
+  @override
+  String audioQualityKilohertzSpoken(String value) {
+    return '$value kilohertz';
+  }
+
+  @override
+  String audioQualityBitrateSpoken(int value) {
+    return '$value kilobits per second';
+  }
+
+  @override
+  String audioQualitySpoken(String parts) {
+    return 'Audio quality: $parts';
+  }
+
+  @override
+  String get supportActionSponsorsTitle => 'GitHub Sponsors';
+
+  @override
+  String get supportActionSponsorsHint =>
+      'Sponsor Linthra on GitHub — one-off or monthly.';
+
+  @override
+  String get supportActionModelTitle => 'Funding & supporter model';
+
+  @override
+  String get supportActionModelHint =>
+      'How support is used and what is planned.';
+
+  @override
+  String get supportActionSourceTitle => 'View source code';
+
+  @override
+  String get supportActionSourceHint =>
+      'Linthra is open source — read, build, and contribute.';
+
+  @override
+  String get supportActionPlayTitle => 'Become a supporter';
+
+  @override
+  String get supportActionPlayHint =>
+      'One-time supporter purchases are coming to the Play Store edition.';
+
+  @override
+  String get sponsorNotConfigured =>
+      'GitHub sponsor verification is not configured in this build.';
+
+  @override
+  String get sponsorRemoveFailed =>
+      'Could not remove the GitHub authorization from this device. Try again.';
+
+  @override
+  String get sponsorNoActive =>
+      'This GitHub account does not have an active monthly sponsorship.';
+
+  @override
+  String get sponsorAuthChanged =>
+      'GitHub authorization changed while checking. Try again.';
+
+  @override
+  String get sponsorVerifyFailed =>
+      'GitHub sponsor verification failed. Try again.';
+
+  @override
+  String get sponsorSignInCancelled => 'GitHub sign-in was cancelled.';
+
+  @override
+  String get sponsorAuthorizationCancelled =>
+      'GitHub authorization was cancelled.';
+
+  @override
+  String get sponsorCodeExpired =>
+      'The GitHub sign-in code expired. Start again.';
+
+  @override
+  String get playbackMsgCantPlay => 'Couldn\'t play this track.';
+
+  @override
+  String get playbackMsgCantStream => 'Couldn\'t stream this track.';
+
+  @override
+  String get playbackMsgCantPlayAnySource =>
+      'Couldn\'t play this track from any available source.';
+
+  @override
+  String get playbackMsgNotPlayableNow =>
+      'This track can\'t be played right now.';
+
+  @override
+  String get playbackMsgFormatUnsupported =>
+      'This track\'s format isn\'t supported on this device.';
+
+  @override
+  String get playbackMsgOffline =>
+      'You appear to be offline. Connect to a network to stream this track, or play a downloaded copy.';
+
+  @override
+  String get playbackMsgServerNotResponding =>
+      'Your music server isn\'t responding right now.';
+
+  @override
+  String get playbackMsgServerMaybeOffline =>
+      'Couldn\'t reach your music server. It may be offline.';
+
+  @override
+  String get playbackMsgCouldntReachServer =>
+      'Couldn\'t reach your music server.';
+
+  @override
+  String get playbackMsgServerCheckConnection =>
+      'Couldn\'t reach your music server. Check your connection and try again.';
+
+  @override
+  String get playbackMsgSecureConnection =>
+      'Couldn\'t make a secure connection to your music server.';
+
+  @override
+  String get playbackMsgConnectionDropped =>
+      'The connection dropped while streaming. Check your connection and try again.';
+
+  @override
+  String get playbackMsgInterrupted =>
+      'Playback was interrupted. Trying again…';
+
+  @override
+  String get playbackMsgSessionExpired =>
+      'Your session expired. Sign in again to keep streaming.';
+
+  @override
+  String get playbackMsgLocalNetworkOff =>
+      'Local network access is off for Linthra, so it can\'t reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.';
+
+  @override
+  String get playbackMsgLocalNetworkNeeded =>
+      'Linthra needs local network access to reach a server on your network. Allow it when Android asks, or under Settings > Connections > Local network access.';
+
+  @override
+  String get playbackMsgFileMissing =>
+      'This file isn\'t where Linthra last saw it. It may have been moved or deleted, or the drive it lives on may not be connected. Rescan your music folders to update the library.';
+
+  @override
+  String get playbackMsgFileUnreadable =>
+      'This file is still there, but Linthra couldn\'t read it. It may be damaged, or the drive it\'s on or its permissions may be getting in the way.';
+
+  @override
+  String get playbackMsgDocumentUnreadable =>
+      'Linthra couldn\'t read this file. It may have been moved or deleted, the drive it lives on may not be connected, or the file may be damaged. If it moved, rescan your music folders.';
+
+  @override
+  String get playbackMsgPlatformUnsupported =>
+      'Audio playback is not available on this platform yet.';
+
+  @override
+  String get playbackMsgSubsonicSignIn =>
+      'Sign in to your Subsonic/Navidrome server before streaming this track.';
+
+  @override
+  String get playbackMsgSubsonicSessionRejected =>
+      'Your Subsonic session was rejected. Sign in again.';
+
+  @override
+  String get playbackMsgSubsonicWebPage =>
+      'Your server returned a web page instead of audio. Check your reverse proxy / Cloudflare access.';
+
+  @override
+  String get playbackMsgSubsonicUnavailable =>
+      'This track isn\'t available from your server right now.';
+
+  @override
+  String get playbackMsgSubsonicUnsupported =>
+      'Your music server returned a response Linthra could not use. It may be running an unsupported version.';
+
+  @override
+  String get playbackMsgJellyfinSignIn =>
+      'Sign in to Jellyfin before streaming this track.';
+
+  @override
+  String get playbackMsgJellyfinSessionExpired =>
+      'Your Jellyfin session expired. Sign in again.';
+
+  @override
+  String get playbackMsgJellyfinWebPage =>
+      'Your server returned a web page instead of audio. Check Cloudflare/Jellyfin access.';
+
+  @override
+  String get playbackMsgJellyfinNoStream =>
+      'Jellyfin did not return an audio stream.';
+
+  @override
+  String get playbackMsgJellyfinUnsupported =>
+      'Your Jellyfin server returned a response Linthra could not use. It may be running an unsupported version.';
+
+  @override
+  String get playbackMsgJellyfinUnavailable =>
+      'This track isn\'t available to stream from your server right now.';
+
+  @override
+  String get playbackMsgJellyfinUnreachable =>
+      'Couldn\'t reach your Jellyfin server.';
+
+  @override
+  String get playbackMsgPlexSignIn =>
+      'Connect to your Plex server in Settings before streaming this track.';
+
+  @override
+  String get playbackMsgPlexNoFile =>
+      'This track has no playable file on your Plex server.';
+
+  @override
+  String get playbackMsgPlexSessionRejected =>
+      'Your Plex session was rejected by the server. Connect again in Settings with a new token.';
+
+  @override
+  String get playbackMsgPlexWebPage =>
+      'Your server returned a web page instead of audio. Check your reverse proxy / server address.';
+
+  @override
+  String get playbackMsgPlexUnavailable =>
+      'This track isn\'t available from your Plex server right now.';
+
+  @override
+  String get playbackMsgPlexUnsupported =>
+      'Your Plex server returned a response Linthra could not use. It may be running an unsupported version.';
+
+  @override
+  String get playbackMsgPlexUnreachable => 'Couldn\'t reach your Plex server.';
 }

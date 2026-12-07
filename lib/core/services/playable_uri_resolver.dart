@@ -1,3 +1,4 @@
+import '../models/playback_failure.dart';
 import '../models/playback_source.dart';
 import '../models/track.dart';
 
@@ -84,11 +85,15 @@ class PlaybackResolutionException implements Exception {
   const PlaybackResolutionException(
     this.message, {
     required this.kind,
+    this.reason,
     this.acrossSources = false,
   });
 
   /// A user-facing explanation safe to show in the UI.
   final String message;
+
+  /// Which fixed sentence [message] is, for the UI to say in the app language.
+  final PlaybackFailureReason? reason;
 
   /// What broadly went wrong, for the UI to branch on.
   final PlaybackResolutionErrorKind kind;

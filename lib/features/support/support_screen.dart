@@ -208,6 +208,27 @@ class _ActionsCard extends StatelessWidget {
   }
 }
 
+/// The row's title in the app's language. The registry keeps its English text
+/// as data; an action this does not know (none today) falls back to it.
+String supportActionTitle(AppLocalizations l10n, SupportAction action) =>
+    switch (action.id) {
+      'github-sponsors' => l10n.supportActionSponsorsTitle,
+      'supporter-model' => l10n.supportActionModelTitle,
+      'source-code' => l10n.supportActionSourceTitle,
+      'play-supporter' => l10n.supportActionPlayTitle,
+      _ => action.title,
+    };
+
+/// The row's description, with the same fallback as [supportActionTitle].
+String supportActionDescription(AppLocalizations l10n, SupportAction action) =>
+    switch (action.id) {
+      'github-sponsors' => l10n.supportActionSponsorsHint,
+      'supporter-model' => l10n.supportActionModelHint,
+      'source-code' => l10n.supportActionSourceHint,
+      'play-supporter' => l10n.supportActionPlayHint,
+      _ => action.description,
+    };
+
 class _SupportActionRow extends StatelessWidget {
   const _SupportActionRow({required this.action, required this.onOpenLink});
 
@@ -223,8 +244,8 @@ class _SupportActionRow extends StatelessWidget {
       case SupportActionKind.externalLink:
         return ListTile(
           leading: Icon(action.icon, color: theme.colorScheme.primary),
-          title: Text(action.title),
-          subtitle: Text(action.description),
+          title: Text(supportActionTitle(context.l10n, action)),
+          subtitle: Text(supportActionDescription(context.l10n, action)),
           trailing: Icon(Icons.open_in_new, size: 18, color: muted),
           onTap: () => onOpenLink(action),
         );
@@ -232,8 +253,8 @@ class _SupportActionRow extends StatelessWidget {
         return ListTile(
           enabled: false,
           leading: Icon(action.icon, color: muted),
-          title: Text(action.title),
-          subtitle: Text(action.description),
+          title: Text(supportActionTitle(context.l10n, action)),
+          subtitle: Text(supportActionDescription(context.l10n, action)),
           trailing: Text(
             context.l10n.supportComingSoon,
             style: theme.textTheme.labelSmall?.copyWith(color: muted),

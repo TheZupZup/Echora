@@ -1,3 +1,4 @@
+import '../../models/playback_failure.dart';
 import '../../models/playback_source.dart';
 import '../../models/track.dart';
 import '../../services/playable_uri_resolver.dart';
@@ -36,6 +37,7 @@ class PlexPlayableUriResolver implements PlayableUriResolver {
     if (source == null) {
       throw const PlaybackResolutionException(
         'Connect to your Plex server in Settings before streaming this track.',
+        reason: PlaybackFailureReason.plexSignIn,
         kind: PlaybackResolutionErrorKind.notSignedIn,
       );
     }
@@ -60,6 +62,7 @@ class PlexPlayableUriResolver implements PlayableUriResolver {
       // stream" that reads like a network failure.
       throw const PlaybackResolutionException(
         'This track has no playable file on your Plex server.',
+        reason: PlaybackFailureReason.plexNoFile,
         kind: PlaybackResolutionErrorKind.streamUnavailable,
       );
     }
@@ -77,35 +80,41 @@ class PlexPlayableUriResolver implements PlayableUriResolver {
         return const PlaybackResolutionException(
           'Your Plex session was rejected by the server. Connect again in '
           'Settings with a new token.',
+          reason: PlaybackFailureReason.plexSessionRejected,
           kind: PlaybackResolutionErrorKind.sessionExpired,
         );
       case PlexErrorKind.notPlex:
         return const PlaybackResolutionException(
           'Your server returned a web page instead of audio. Check your '
           'reverse proxy / server address.',
+          reason: PlaybackFailureReason.plexWebPage,
           kind: PlaybackResolutionErrorKind.serverReturnedWebPage,
         );
       case PlexErrorKind.notFound:
         return const PlaybackResolutionException(
           "This track isn't available from your Plex server right now.",
+          reason: PlaybackFailureReason.plexUnavailable,
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         );
       case PlexErrorKind.unsupportedResponse:
         return const PlaybackResolutionException(
           'Your Plex server returned a response Linthra could not use. '
           'It may be running an unsupported version.',
+          reason: PlaybackFailureReason.plexUnsupported,
           kind: PlaybackResolutionErrorKind.invalidStream,
         );
       case PlexErrorKind.notReachable:
       case PlexErrorKind.serverError:
         return const PlaybackResolutionException(
           "Couldn't reach your Plex server.",
+          reason: PlaybackFailureReason.plexUnreachable,
           kind: PlaybackResolutionErrorKind.serverUnreachable,
         );
       case PlexErrorKind.invalidUrl:
       case PlexErrorKind.unexpected:
         return const PlaybackResolutionException(
           "Couldn't stream this track.",
+          reason: PlaybackFailureReason.cantStream,
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         );
     }

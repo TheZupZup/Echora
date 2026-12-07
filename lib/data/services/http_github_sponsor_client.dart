@@ -72,6 +72,7 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
       if (isCancelled?.call() ?? false) {
         throw const GitHubSponsorAuthenticationException(
           'GitHub sign-in was cancelled.',
+          fault: GitHubSponsorFault.signInCancelled,
         );
       }
       final http.Response response = await _httpClient.post(
@@ -104,6 +105,7 @@ class HttpGitHubSponsorClient implements GitHubSponsorClient {
 
     throw const GitHubSponsorAuthenticationException(
       'The GitHub sign-in code expired. Start again.',
+      fault: GitHubSponsorFault.codeExpired,
     );
   }
 

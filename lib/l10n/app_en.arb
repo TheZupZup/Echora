@@ -2477,5 +2477,186 @@
       }
     }
   },
-  "autoSkipStay": "Stay on this track"
+  "autoSkipStay": "Stay on this track",
+  "localMusicDeviceAlreadyAdded": "All music on this device is already in your library. Use Change to pick folders instead.",
+  "localMusicFolderAlreadyAdded": "That folder is already part of your library.",
+  "localMusicFolderRemoved": "Folder removed. Your files were not deleted.",
+  "localMusicDevicePermissionDenied": "Device music access was not granted. You can keep using a selected folder instead.",
+  "localMusicForgotten": "Local music forgotten. Your files were not deleted.",
+  "localMusicLibraryUpdateFailed": "Couldn't update your library, so nothing was changed. Try again.",
+  "localMusicScanDevicePermission": "Could not scan the device music library. Check device music access in Android settings, or choose a folder instead.",
+  "localMusicScanDeviceFailed": "Couldn't read Android's shared music library. Try again, or choose a folder instead.",
+  "localMusicScanAllFoldersFailed": "Couldn't read any of your music folders. Check that the drives are connected, or select them again.",
+  "localMusicScanFolderFailed": "Couldn't scan that folder. Try selecting it again.",
+  "localMusicSourceDevice": "this device",
+  "localMusicSourceThisFolder": "this folder",
+  "localMusicSourceFolders": "{count, plural, =1{1 folder} other{{count} folders}}",
+  "@localMusicSourceFolders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localMusicTracksCount": "{count, plural, =1{1 track} other{{count} tracks}}",
+  "@localMusicTracksCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localMusicAdded": "Added {tracks} from {source}.",
+  "@localMusicAdded": {
+    "placeholders": {
+      "tracks": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "localMusicAddedPartial": "Added {tracks} from {source}. {note}",
+  "@localMusicAddedPartial": {
+    "placeholders": {
+      "tracks": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "localMusicUnavailableNote": "{count, plural, =1{1 folder could not be read, so their music was kept as it was.} other{{count} folders could not be read, so their music was kept as it was.}}",
+  "@localMusicUnavailableNote": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "localMusicNoneInMediaStore": "No music was found in Android MediaStore.",
+  "localMusicNonePartial": "No music found in the folders Linthra could read. {note}",
+  "@localMusicNonePartial": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "localMusicNoneMaybeBlocked": "No music found. Linthra may not have access to that folder — try selecting it again.",
+  "localMusicNoneInFolders": "No playable audio found in those folders.",
+  "localMusicNoneInFolder": "No playable audio found in that folder.",
+  "localMusicStillDevicePermission": "Linthra still isn't allowed to read this device's music library. Re-enable music access in Android settings, or use a folder instead.",
+  "localMusicStillDeviceFailed": "Linthra still couldn't read this device's music library. Try again, or use a folder instead.",
+  "localMusicStillMissing": "That folder still isn't there. Reconnect the drive, or select the folder again if the music moved.",
+  "localMusicStillPermission": "Linthra still isn't allowed to read that folder. Check its permissions, or select the folder again.",
+  "localMusicStillUnavailable": "That storage still is not responding. Reconnect it and try again.",
+  "localMusicStillUnknown": "Linthra still couldn't read that folder. Try selecting it again.",
+  "localMusicStillEmpty": "That folder is still empty. Mount the drive or share it's on, or tell Linthra it is empty on purpose.",
+  "localMusicReplaceMissing": "Linthra can't find that folder, so your library was left as it was. Reconnect the drive, or pick another folder.",
+  "localMusicReplacePermission": "Linthra isn't allowed to read that folder, so your library was left as it was. Check its permissions, or pick another folder.",
+  "localMusicReplaceUnavailable": "That folder's storage isn't responding, so your library was left as it was. Reconnect it, or pick another folder.",
+  "localMusicReplaceUnknown": "Linthra couldn't read that folder, so your library was left as it was. Try again, or pick another folder.",
+  "localMusicReplaceEmpty": "That folder is empty, so your library was left as it was. Mount the drive or share it is on, or pick another folder.",
+  "commonLoading": "Loading",
+  "libraryLoadingLibrary": "Loading your library",
+  "nowPlayingIndicator": "Now playing",
+  "nowPlayingIndicatorPaused": "Now playing, paused",
+  "reorderMoveUp": "Move up",
+  "reorderMoveDown": "Move down",
+  "reorderHandleLabel": "Reorder",
+  "reorderHandleTooltip": "Reorder (drag, or {modifier} + ↑ / ↓)",
+  "@reorderHandleTooltip": {
+    "placeholders": {
+      "modifier": {
+        "type": "String"
+      }
+    }
+  },
+  "audioQualityLossless": "Lossless",
+  "audioQualityLosslessSpoken": "lossless",
+  "audioQualityKilohertzSpoken": "{value} kilohertz",
+  "@audioQualityKilohertzSpoken": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "audioQualityBitrateSpoken": "{value} kilobits per second",
+  "@audioQualityBitrateSpoken": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "audioQualitySpoken": "Audio quality: {parts}",
+  "@audioQualitySpoken": {
+    "placeholders": {
+      "parts": {
+        "type": "String"
+      }
+    }
+  },
+  "supportActionSponsorsTitle": "GitHub Sponsors",
+  "supportActionSponsorsHint": "Sponsor Linthra on GitHub — one-off or monthly.",
+  "supportActionModelTitle": "Funding & supporter model",
+  "supportActionModelHint": "How support is used and what is planned.",
+  "supportActionSourceTitle": "View source code",
+  "supportActionSourceHint": "Linthra is open source — read, build, and contribute.",
+  "supportActionPlayTitle": "Become a supporter",
+  "supportActionPlayHint": "One-time supporter purchases are coming to the Play Store edition.",
+  "sponsorNotConfigured": "GitHub sponsor verification is not configured in this build.",
+  "sponsorRemoveFailed": "Could not remove the GitHub authorization from this device. Try again.",
+  "sponsorNoActive": "This GitHub account does not have an active monthly sponsorship.",
+  "sponsorAuthChanged": "GitHub authorization changed while checking. Try again.",
+  "sponsorVerifyFailed": "GitHub sponsor verification failed. Try again.",
+  "sponsorSignInCancelled": "GitHub sign-in was cancelled.",
+  "sponsorAuthorizationCancelled": "GitHub authorization was cancelled.",
+  "sponsorCodeExpired": "The GitHub sign-in code expired. Start again.",
+  "playbackMsgCantPlay": "Couldn't play this track.",
+  "playbackMsgCantStream": "Couldn't stream this track.",
+  "playbackMsgCantPlayAnySource": "Couldn't play this track from any available source.",
+  "playbackMsgNotPlayableNow": "This track can't be played right now.",
+  "playbackMsgFormatUnsupported": "This track's format isn't supported on this device.",
+  "playbackMsgOffline": "You appear to be offline. Connect to a network to stream this track, or play a downloaded copy.",
+  "playbackMsgServerNotResponding": "Your music server isn't responding right now.",
+  "playbackMsgServerMaybeOffline": "Couldn't reach your music server. It may be offline.",
+  "playbackMsgCouldntReachServer": "Couldn't reach your music server.",
+  "playbackMsgServerCheckConnection": "Couldn't reach your music server. Check your connection and try again.",
+  "playbackMsgSecureConnection": "Couldn't make a secure connection to your music server.",
+  "playbackMsgConnectionDropped": "The connection dropped while streaming. Check your connection and try again.",
+  "playbackMsgInterrupted": "Playback was interrupted. Trying again…",
+  "playbackMsgSessionExpired": "Your session expired. Sign in again to keep streaming.",
+  "playbackMsgLocalNetworkOff": "Local network access is off for Linthra, so it can't reach a server on your network. Turn it on in Android settings: Apps > Linthra > Permissions > Nearby devices.",
+  "playbackMsgLocalNetworkNeeded": "Linthra needs local network access to reach a server on your network. Allow it when Android asks, or under Settings > Connections > Local network access.",
+  "playbackMsgFileMissing": "This file isn't where Linthra last saw it. It may have been moved or deleted, or the drive it lives on may not be connected. Rescan your music folders to update the library.",
+  "playbackMsgFileUnreadable": "This file is still there, but Linthra couldn't read it. It may be damaged, or the drive it's on or its permissions may be getting in the way.",
+  "playbackMsgDocumentUnreadable": "Linthra couldn't read this file. It may have been moved or deleted, the drive it lives on may not be connected, or the file may be damaged. If it moved, rescan your music folders.",
+  "playbackMsgPlatformUnsupported": "Audio playback is not available on this platform yet.",
+  "playbackMsgSubsonicSignIn": "Sign in to your Subsonic/Navidrome server before streaming this track.",
+  "playbackMsgSubsonicSessionRejected": "Your Subsonic session was rejected. Sign in again.",
+  "playbackMsgSubsonicWebPage": "Your server returned a web page instead of audio. Check your reverse proxy / Cloudflare access.",
+  "playbackMsgSubsonicUnavailable": "This track isn't available from your server right now.",
+  "playbackMsgSubsonicUnsupported": "Your music server returned a response Linthra could not use. It may be running an unsupported version.",
+  "playbackMsgJellyfinSignIn": "Sign in to Jellyfin before streaming this track.",
+  "playbackMsgJellyfinSessionExpired": "Your Jellyfin session expired. Sign in again.",
+  "playbackMsgJellyfinWebPage": "Your server returned a web page instead of audio. Check Cloudflare/Jellyfin access.",
+  "playbackMsgJellyfinNoStream": "Jellyfin did not return an audio stream.",
+  "playbackMsgJellyfinUnsupported": "Your Jellyfin server returned a response Linthra could not use. It may be running an unsupported version.",
+  "playbackMsgJellyfinUnavailable": "This track isn't available to stream from your server right now.",
+  "playbackMsgJellyfinUnreachable": "Couldn't reach your Jellyfin server.",
+  "playbackMsgPlexSignIn": "Connect to your Plex server in Settings before streaming this track.",
+  "playbackMsgPlexNoFile": "This track has no playable file on your Plex server.",
+  "playbackMsgPlexSessionRejected": "Your Plex session was rejected by the server. Connect again in Settings with a new token.",
+  "playbackMsgPlexWebPage": "Your server returned a web page instead of audio. Check your reverse proxy / server address.",
+  "playbackMsgPlexUnavailable": "This track isn't available from your Plex server right now.",
+  "playbackMsgPlexUnsupported": "Your Plex server returned a response Linthra could not use. It may be running an unsupported version.",
+  "playbackMsgPlexUnreachable": "Couldn't reach your Plex server."
 }

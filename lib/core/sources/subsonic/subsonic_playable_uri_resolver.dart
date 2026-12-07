@@ -1,3 +1,4 @@
+import '../../models/playback_failure.dart';
 import '../../models/playback_source.dart';
 import '../../models/track.dart';
 import '../../services/playable_uri_resolver.dart';
@@ -34,6 +35,7 @@ class SubsonicPlayableUriResolver implements PlayableUriResolver {
     if (source == null) {
       throw const PlaybackResolutionException(
         'Sign in to your Subsonic/Navidrome server before streaming this track.',
+        reason: PlaybackFailureReason.subsonicSignIn,
         kind: PlaybackResolutionErrorKind.notSignedIn,
       );
     }
@@ -51,6 +53,7 @@ class SubsonicPlayableUriResolver implements PlayableUriResolver {
     if (uri == null) {
       throw const PlaybackResolutionException(
         "Couldn't stream this track.",
+        reason: PlaybackFailureReason.cantStream,
         kind: PlaybackResolutionErrorKind.streamUnavailable,
       );
     }
@@ -65,41 +68,48 @@ class SubsonicPlayableUriResolver implements PlayableUriResolver {
       case SubsonicErrorKind.unauthorized:
         return const PlaybackResolutionException(
           'Your Subsonic session was rejected. Sign in again.',
+          reason: PlaybackFailureReason.subsonicSessionRejected,
           kind: PlaybackResolutionErrorKind.sessionExpired,
         );
       case SubsonicErrorKind.notSubsonic:
         return const PlaybackResolutionException(
           'Your server returned a web page instead of audio. Check your '
           'reverse proxy / Cloudflare access.',
+          reason: PlaybackFailureReason.subsonicWebPage,
           kind: PlaybackResolutionErrorKind.serverReturnedWebPage,
         );
       case SubsonicErrorKind.streamUnavailable:
         return const PlaybackResolutionException(
           "This track isn't available from your server right now.",
+          reason: PlaybackFailureReason.subsonicUnavailable,
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         );
       case SubsonicErrorKind.unsupportedResponse:
         return const PlaybackResolutionException(
           'Your music server returned a response Linthra could not use. '
           'It may be running an unsupported version.',
+          reason: PlaybackFailureReason.subsonicUnsupported,
           kind: PlaybackResolutionErrorKind.invalidStream,
         );
       case SubsonicErrorKind.notReachable:
       case SubsonicErrorKind.serverError:
         return const PlaybackResolutionException(
           "Couldn't reach your music server.",
+          reason: PlaybackFailureReason.couldntReachServer,
           kind: PlaybackResolutionErrorKind.serverUnreachable,
         );
       case SubsonicErrorKind.cleartextBlocked:
       case SubsonicErrorKind.insecureConnection:
         return const PlaybackResolutionException(
           "Couldn't make a secure connection to your music server.",
+          reason: PlaybackFailureReason.secureConnectionFailed,
           kind: PlaybackResolutionErrorKind.serverUnreachable,
         );
       case SubsonicErrorKind.invalidUrl:
       case SubsonicErrorKind.unexpected:
         return const PlaybackResolutionException(
           "Couldn't stream this track.",
+          reason: PlaybackFailureReason.cantStream,
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         );
     }

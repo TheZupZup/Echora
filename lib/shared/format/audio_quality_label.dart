@@ -1,4 +1,5 @@
 import '../../core/models/audio_stream_quality.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Display text for an [AudioStreamQuality]: only the parts the engine
 /// reported, in a fixed order (codec, lossless, sample rate, bit depth,
@@ -7,10 +8,10 @@ abstract final class AudioQualityLabel {
   static const String _separator = ' · ';
 
   /// "FLAC · Lossless · 44.1 kHz", or `null` when nothing is known.
-  static String? text(AudioStreamQuality quality) {
+  static String? text(AppLocalizations l10n, AudioStreamQuality quality) {
     final List<String> parts = <String>[
       if (quality.codec != null) codecName(quality.codec!),
-      if (quality.isLossless) 'Lossless',
+      if (quality.isLossless) l10n.audioQualityLossless,
       if (quality.sampleRateHz != null)
         '${_kilohertz(quality.sampleRateHz!)} kHz',
       if (quality.bitDepth != null) '${quality.bitDepth}-bit',
@@ -20,17 +21,17 @@ abstract final class AudioQualityLabel {
   }
 
   /// The same facts with the units spelled out, for screen readers.
-  static String? semantics(AudioStreamQuality quality) {
+  static String? semantics(AppLocalizations l10n, AudioStreamQuality quality) {
     final List<String> parts = <String>[
       if (quality.codec != null) codecName(quality.codec!),
-      if (quality.isLossless) 'lossless',
+      if (quality.isLossless) l10n.audioQualityLosslessSpoken,
       if (quality.sampleRateHz != null)
-        '${_kilohertz(quality.sampleRateHz!)} kilohertz',
+        l10n.audioQualityKilohertzSpoken(_kilohertz(quality.sampleRateHz!)),
       if (quality.bitDepth != null) '${quality.bitDepth}-bit',
       if (quality.bitrateKbps != null)
-        '${quality.bitrateKbps} kilobits per second',
+        l10n.audioQualityBitrateSpoken(quality.bitrateKbps!),
     ];
-    return parts.isEmpty ? null : 'Audio quality: ${parts.join(', ')}';
+    return parts.isEmpty ? null : l10n.audioQualitySpoken(parts.join(', '));
   }
 
   /// The familiar name for an engine codec id. An id this does not know is

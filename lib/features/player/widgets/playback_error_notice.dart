@@ -8,6 +8,7 @@ import '../../../core/services/playback_controller.dart';
 import '../../../core/services/playback_source_label.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/l10n_context.dart';
+import '../playback_failure_message.dart';
 import '../player_providers.dart';
 import 'playback_failure_details_sheet.dart';
 
@@ -100,7 +101,7 @@ class _PlaybackErrorNoticeState extends ConsumerState<PlaybackErrorNotice> {
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
-                    widget.failure.message,
+                    playbackFailureMessage(context.l10n, widget.failure),
                     style: theme.textTheme.bodyMedium?.copyWith(color: onError),
                   ),
                 ),

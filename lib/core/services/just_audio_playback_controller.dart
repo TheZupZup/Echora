@@ -1400,16 +1400,19 @@ class JustAudioPlaybackController implements LocalPlaybackController {
           StreamInterruptionKind.localFileUnavailable,
           LocalPlayableUriResolver.missingFileMessage,
           retryable: false,
+          reason: PlaybackFailureReason.fileMissing,
         ),
       _LocalReadFailure.unreadable => const StreamInterruption(
           StreamInterruptionKind.localFileUnavailable,
           _unreadableFileMessage,
           retryable: false,
+          reason: PlaybackFailureReason.fileUnreadable,
         ),
       _LocalReadFailure.unknown => const StreamInterruption(
           StreamInterruptionKind.localFileUnavailable,
           _unreadableDocumentMessage,
           retryable: false,
+          reason: PlaybackFailureReason.documentUnreadable,
         ),
     };
   }
@@ -1475,6 +1478,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
         interruption.message,
         playbackFailureKindForInterruption(interruption.kind),
         playbackFailureCauseForInterruption(interruption.kind),
+        interruption.reason,
       );
     } finally {
       // Unless a load the listener started took over from it meanwhile, and
@@ -1546,6 +1550,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
       const StreamInterruption(
         StreamInterruptionKind.serverUnreachable,
         "Couldn't reach your music server. Check your connection and try again.",
+        reason: PlaybackFailureReason.serverUnreachableCheckConnection,
         retryable: true,
       ),
     );
@@ -1558,6 +1563,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
     String message,
     PlaybackFailureKind kind,
     PlaybackFailureCause cause,
+    PlaybackFailureReason? reason,
   ) async {
     final Track? current = _queue.current;
     final List<Track> candidates = _candidates.candidatesFor(track);
@@ -1572,7 +1578,13 @@ class JustAudioPlaybackController implements LocalPlaybackController {
     if (remaining.isEmpty) {
       _giveUp(
         track,
-        _failureFor(track: track, message: message, kind: kind, cause: cause),
+        _failureFor(
+          track: track,
+          message: message,
+          kind: kind,
+          cause: cause,
+          reason: reason,
+        ),
       );
       return;
     }
@@ -2761,6 +2773,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
         StabilityDiagnostics.playbackError('resolution-unknown');
         failures.add(const PlaybackResolutionException(
           "Couldn't play this track.",
+          reason: PlaybackFailureReason.cantPlay,
           kind: PlaybackResolutionErrorKind.streamUnavailable,
         ));
         continue;
@@ -2796,6 +2809,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
             failure.kind == failures.first.kind);
     throw PlaybackResolutionException(
       "Couldn't play this track from any available source.",
+      reason: PlaybackFailureReason.cantPlayAnySource,
       kind: sameKind
           ? failures.first.kind
           : PlaybackResolutionErrorKind.streamUnavailable,
@@ -3018,6 +3032,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
         StreamInterruptionKind.formatUnsupported) {
       return const PlaybackResolutionException(
         "This track's format isn't supported on this device.",
+        reason: PlaybackFailureReason.formatUnsupported,
         kind: PlaybackResolutionErrorKind.mediaUnsupported,
       );
     }
@@ -3038,16 +3053,21 @@ class JustAudioPlaybackController implements LocalPlaybackController {
         _LocalReadFailure.missing => LocalPlayableUriResolver.missingFile,
         _LocalReadFailure.unreadable => const PlaybackResolutionException(
             _unreadableFileMessage,
+            reason: PlaybackFailureReason.fileUnreadable,
             kind: PlaybackResolutionErrorKind.localFileMissing,
           ),
         _LocalReadFailure.unknown => const PlaybackResolutionException(
             _unreadableDocumentMessage,
+            reason: PlaybackFailureReason.documentUnreadable,
             kind: PlaybackResolutionErrorKind.localFileMissing,
           ),
       };
     }
     return PlaybackResolutionException(
       _loadErrorFor(source),
+      reason: source == PlaybackSource.streamingDirect
+          ? PlaybackFailureReason.cantStream
+          : PlaybackFailureReason.cantPlay,
       kind: PlaybackResolutionErrorKind.streamUnavailable,
     );
   }
@@ -3337,6 +3357,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
       _failureFor(
         track: track,
         message: failure.message,
+        reason: failure.reason,
         kind: failure.kind,
         cause: failure.cause,
         acrossSources: failure.acrossSources,
@@ -3398,6 +3419,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
       _failureFor(
         track: track,
         message: error.message,
+        reason: error.reason,
         kind: playbackFailureKindForResolution(error.kind),
         cause: playbackFailureCauseForResolution(error.kind),
         acrossSources: error.acrossSources,
@@ -3417,6 +3439,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
     required String message,
     required PlaybackFailureKind kind,
     PlaybackFailureCause? cause,
+    PlaybackFailureReason? reason,
     bool acrossSources = false,
   }) {
     final bool hasAttemptsLeft = _recoveryAttemptsLeftFor(track) > 0;
@@ -3428,6 +3451,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
     return PlaybackFailure(
       kind: kind,
       message: message,
+      reason: reason,
       cause: cause,
       acrossSources: acrossSources,
       canRetry: kind.isWorthRetrying && (engineFailure || hasAttemptsLeft),
