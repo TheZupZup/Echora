@@ -1792,51 +1792,51 @@
 {"call":"primaryImage","args":{"base":"http://localhost:8096","id":"[]","tag":"café"},"url":"http://localhost:8096/Items/%5B%5D/Images/Primary?tag=caf%C3%A9&maxWidth=1024&maxHeight=1024"}
 {"call":"audioStream","args":{"base":"http://localhost:8096","id":"[]","token":"a&b=c","user":"🎵","device":"%2"},"url":"http://localhost:8096/Audio/%5B%5D/stream?static=true&ApiKey=a%26b%3Dc&UserId=%F0%9F%8E%B5&DeviceId=%252"}
 {"call":"download","args":{"base":"http://localhost:8096","id":"[]","token":"a&b=c"},"url":"http://localhost:8096/Items/%5B%5D/Download?ApiKey=a%26b%3Dc"}
-{"call":"authHeader","args":{"device":"a1b2c3d4e5f60718293a4b5c6d7e8f90"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a1b2c3d4e5f60718293a4b5c6d7e8f90\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"a1b2c3d4e5f60718293a4b5c6d7e8f90","token":"placeholder-token"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a1b2c3d4e5f60718293a4b5c6d7e8f90\", Version=\"0.2.13\", Token=\"placeholder-token\""}
-{"call":"authHeader","args":{"device":"id-1"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"id-1\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"id-1","token":"{}"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"id-1\", Version=\"0.2.13\", Token=\"{}\""}
-{"call":"authHeader","args":{"device":"abc DEF"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"abc DEF\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"abc DEF","token":""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"abc DEF\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"café"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"café\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"café","token":"🎵"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"café\", Version=\"0.2.13\", Token=\"🎵\""}
-{"call":"authHeader","args":{"device":"🎵"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"🎵\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"🎵","token":"%2"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"🎵\", Version=\"0.2.13\", Token=\"%2\""}
-{"call":"authHeader","args":{"device":""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"","token":""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":" "},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\" \", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":" ","token":"back\\slash"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\" \", Version=\"0.2.13\", Token=\"back\\slash\""}
-{"call":"authHeader","args":{"device":"a+b"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a+b\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"a+b","token":"!$&'()*,;="},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a+b\", Version=\"0.2.13\", Token=\"!$&'()*,;=\""}
-{"call":"authHeader","args":{"device":"a&b=c"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a&b=c\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"a&b=c","token":""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a&b=c\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"100%"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"100%\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"100%","token":"line\nbreak"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"100%\", Version=\"0.2.13\", Token=\"line\nbreak\""}
-{"call":"authHeader","args":{"device":"%41"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%41\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"%41","token":"<>"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%41\", Version=\"0.2.13\", Token=\"<>\""}
-{"call":"authHeader","args":{"device":"%2"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%2\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"%2","token":"{}"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%2\", Version=\"0.2.13\", Token=\"{}\""}
-{"call":"authHeader","args":{"device":"%zz"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%zz\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"%zz","token":"🎵"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%zz\", Version=\"0.2.13\", Token=\"🎵\""}
-{"call":"authHeader","args":{"device":"x:y@z"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"x:y@z\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"x:y@z","token":"back\\slash"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"x:y@z\", Version=\"0.2.13\", Token=\"back\\slash\""}
-{"call":"authHeader","args":{"device":"!$&'()*,;="},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"!$&'()*,;=\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"!$&'()*,;=","token":"🎵"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"!$&'()*,;=\", Version=\"0.2.13\", Token=\"🎵\""}
-{"call":"authHeader","args":{"device":"[]"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"[]\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"[]","token":"<>"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"[]\", Version=\"0.2.13\", Token=\"<>\""}
-{"call":"authHeader","args":{"device":"{}"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"{}\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"{}","token":"tab\tx"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"{}\", Version=\"0.2.13\", Token=\"tab\tx\""}
-{"call":"authHeader","args":{"device":"\"q\""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"\"q\"\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"\"q\"","token":"%2"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"\"q\"\", Version=\"0.2.13\", Token=\"%2\""}
-{"call":"authHeader","args":{"device":"back\\slash"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"back\\slash\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"back\\slash","token":"x:y@z"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"back\\slash\", Version=\"0.2.13\", Token=\"x:y@z\""}
-{"call":"authHeader","args":{"device":"<>"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"<>\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"<>","token":"id-1"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"<>\", Version=\"0.2.13\", Token=\"id-1\""}
-{"call":"authHeader","args":{"device":"^`|"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"^`|\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"^`|","token":"a+b"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"^`|\", Version=\"0.2.13\", Token=\"a+b\""}
-{"call":"authHeader","args":{"device":"~-._"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"~-._\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"~-._","token":"abc DEF"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"~-._\", Version=\"0.2.13\", Token=\"abc DEF\""}
-{"call":"authHeader","args":{"device":"tab\tx"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"tab\tx\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"tab\tx","token":"!$&'()*,;="},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"tab\tx\", Version=\"0.2.13\", Token=\"!$&'()*,;=\""}
-{"call":"authHeader","args":{"device":"line\nbreak"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"line\nbreak\", Version=\"0.2.13\""}
-{"call":"authHeader","args":{"device":"line\nbreak","token":"placeholder-token"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"line\nbreak\", Version=\"0.2.13\", Token=\"placeholder-token\""}
+{"call":"authHeader","args":{"device":"a1b2c3d4e5f60718293a4b5c6d7e8f90"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a1b2c3d4e5f60718293a4b5c6d7e8f90\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"a1b2c3d4e5f60718293a4b5c6d7e8f90","token":"placeholder-token"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a1b2c3d4e5f60718293a4b5c6d7e8f90\", Version=\"{appVersion}\", Token=\"placeholder-token\""}
+{"call":"authHeader","args":{"device":"id-1"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"id-1\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"id-1","token":"{}"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"id-1\", Version=\"{appVersion}\", Token=\"{}\""}
+{"call":"authHeader","args":{"device":"abc DEF"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"abc DEF\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"abc DEF","token":""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"abc DEF\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"café"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"café\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"café","token":"🎵"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"café\", Version=\"{appVersion}\", Token=\"🎵\""}
+{"call":"authHeader","args":{"device":"🎵"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"🎵\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"🎵","token":"%2"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"🎵\", Version=\"{appVersion}\", Token=\"%2\""}
+{"call":"authHeader","args":{"device":""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"","token":""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":" "},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\" \", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":" ","token":"back\\slash"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\" \", Version=\"{appVersion}\", Token=\"back\\slash\""}
+{"call":"authHeader","args":{"device":"a+b"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a+b\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"a+b","token":"!$&'()*,;="},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a+b\", Version=\"{appVersion}\", Token=\"!$&'()*,;=\""}
+{"call":"authHeader","args":{"device":"a&b=c"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a&b=c\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"a&b=c","token":""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"a&b=c\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"100%"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"100%\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"100%","token":"line\nbreak"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"100%\", Version=\"{appVersion}\", Token=\"line\nbreak\""}
+{"call":"authHeader","args":{"device":"%41"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%41\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"%41","token":"<>"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%41\", Version=\"{appVersion}\", Token=\"<>\""}
+{"call":"authHeader","args":{"device":"%2"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%2\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"%2","token":"{}"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%2\", Version=\"{appVersion}\", Token=\"{}\""}
+{"call":"authHeader","args":{"device":"%zz"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%zz\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"%zz","token":"🎵"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"%zz\", Version=\"{appVersion}\", Token=\"🎵\""}
+{"call":"authHeader","args":{"device":"x:y@z"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"x:y@z\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"x:y@z","token":"back\\slash"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"x:y@z\", Version=\"{appVersion}\", Token=\"back\\slash\""}
+{"call":"authHeader","args":{"device":"!$&'()*,;="},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"!$&'()*,;=\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"!$&'()*,;=","token":"🎵"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"!$&'()*,;=\", Version=\"{appVersion}\", Token=\"🎵\""}
+{"call":"authHeader","args":{"device":"[]"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"[]\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"[]","token":"<>"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"[]\", Version=\"{appVersion}\", Token=\"<>\""}
+{"call":"authHeader","args":{"device":"{}"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"{}\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"{}","token":"tab\tx"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"{}\", Version=\"{appVersion}\", Token=\"tab\tx\""}
+{"call":"authHeader","args":{"device":"\"q\""},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"\"q\"\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"\"q\"","token":"%2"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"\"q\"\", Version=\"{appVersion}\", Token=\"%2\""}
+{"call":"authHeader","args":{"device":"back\\slash"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"back\\slash\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"back\\slash","token":"x:y@z"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"back\\slash\", Version=\"{appVersion}\", Token=\"x:y@z\""}
+{"call":"authHeader","args":{"device":"<>"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"<>\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"<>","token":"id-1"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"<>\", Version=\"{appVersion}\", Token=\"id-1\""}
+{"call":"authHeader","args":{"device":"^`|"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"^`|\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"^`|","token":"a+b"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"^`|\", Version=\"{appVersion}\", Token=\"a+b\""}
+{"call":"authHeader","args":{"device":"~-._"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"~-._\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"~-._","token":"abc DEF"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"~-._\", Version=\"{appVersion}\", Token=\"abc DEF\""}
+{"call":"authHeader","args":{"device":"tab\tx"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"tab\tx\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"tab\tx","token":"!$&'()*,;="},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"tab\tx\", Version=\"{appVersion}\", Token=\"!$&'()*,;=\""}
+{"call":"authHeader","args":{"device":"line\nbreak"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"line\nbreak\", Version=\"{appVersion}\""}
+{"call":"authHeader","args":{"device":"line\nbreak","token":"placeholder-token"},"url":"MediaBrowser Client=\"Linthra\", Device=\"Linthra\", DeviceId=\"line\nbreak\", Version=\"{appVersion}\", Token=\"placeholder-token\""}

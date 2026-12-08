@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/core/app_info.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_auth_header.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_endpoints.dart';
@@ -11,6 +12,10 @@ import 'package:linthra/core/sources/jellyfin/jellyfin_endpoints.dart';
 /// users, tokens and names that need escaping, and the `Authorization`
 /// header, with what the Dart builders made before building moved to the
 /// Rust core.
+///
+/// The header carries the app version, so the fixture records it as
+/// `{appVersion}` and the current version goes in at replay: a release bump
+/// doesn't need a fixture change.
 void main() {
   test('every recorded URL and header is built the same', () {
     final List<String> lines =
@@ -24,7 +29,9 @@ void main() {
       if (_inPath(c['call']! as String, a).any((s) => s.contains(r'\'))) {
         continue;
       }
-      expect(_build(c['call']! as String, a), c['url'], reason: line);
+      final String expected =
+          (c['url']! as String).replaceAll('{appVersion}', AppInfo.version);
+      expect(_build(c['call']! as String, a), expected, reason: line);
     }
   });
 
