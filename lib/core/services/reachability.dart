@@ -67,9 +67,7 @@ enum ReachabilityStatus {
 /// failure says nothing reliable about whether the server is reachable.
 ///
 /// This is the single bridge between the playback layer's per-track resolution
-/// errors and the provider-wide reachability cache, so the two never drift: a
-/// new [PlaybackResolutionErrorKind] is a compile error here rather than a
-/// silently-misclassified outage.
+/// errors and the provider-wide reachability cache.
 ///
 /// Returns `null` for track-specific or content failures
 /// ([PlaybackResolutionErrorKind.streamUnavailable],
@@ -80,8 +78,9 @@ enum ReachabilityStatus {
 /// the *next* track, so caching "unreachable" off one of these would wrongly
 /// suppress good copies.
 ///
-/// Decided by the Rust core (native/linthra_core/src/reachability.rs); the
-/// switch below is its second track.
+/// Decided by the Rust core (native/linthra_core/src/reachability.rs). If
+/// the core breaks, no failure says anything about a server: nothing is
+/// remembered from it.
 ReachabilityStatus? reachabilityFromPlaybackError(
   PlaybackResolutionErrorKind kind,
 ) =>
@@ -89,33 +88,5 @@ ReachabilityStatus? reachabilityFromPlaybackError(
       () => ReachabilityCore.fromRust(
         rust.reachabilityForError(kind: ReachabilityCore.kindToRust(kind)),
       ),
-      () => _reachabilityFromPlaybackError(kind),
+      () => null,
     );
-
-ReachabilityStatus? _reachabilityFromPlaybackError(
-  PlaybackResolutionErrorKind kind,
-) {
-  switch (kind) {
-    case PlaybackResolutionErrorKind.serverUnreachable:
-      return ReachabilityStatus.serverUnreachable;
-    case PlaybackResolutionErrorKind.sessionExpired:
-      return ReachabilityStatus.authFailure;
-    case PlaybackResolutionErrorKind.notSignedIn:
-    case PlaybackResolutionErrorKind.invalidStream:
-    case PlaybackResolutionErrorKind.serverReturnedWebPage:
-    case PlaybackResolutionErrorKind.streamUnavailable:
-    // An on-device file that isn't there says nothing whatsoever about a
-    // server: no provider was contacted, and caching an outage off it would
-    // suppress perfectly good remote copies of the same song.
-    case PlaybackResolutionErrorKind.localFileMissing:
-    // Nor does one track the backend couldn't decode: the server delivered the
-    // bytes it was asked for, so the next track may well play fine.
-    case PlaybackResolutionErrorKind.mediaUnsupported:
-    // And an audio engine that will not start says nothing about any server at
-    // all: no request was made. Recording an outage off it would suppress
-    // perfectly healthy providers for as long as the machine's runtime is
-    // broken.
-    case PlaybackResolutionErrorKind.playbackEngineUnavailable:
-      return null;
-  }
-}

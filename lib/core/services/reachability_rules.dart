@@ -9,10 +9,11 @@ import 'reachability.dart';
 /// How playback remembers an unreachable server, decided by the Rust core
 /// (native/linthra_core/src/reachability.rs).
 ///
-/// Every call goes through [rail]. The Dart copies below are its second
-/// track: if the core breaks, they answer for the rest of the session. A
-/// switch loses what the core remembered, which is the same as a restart:
-/// at worst one more request goes to a server that was down a moment ago.
+/// Every call goes through [rail]. If the core breaks, the second track
+/// doesn't copy the rules: it gives the answer that can't block playback,
+/// for the rest of the session. Nothing is remembered, no request is held
+/// back or retried, and only a server that answered is reported, so a
+/// library hidden by an outage the core saw comes back on the next play.
 abstract final class ReachabilityCore {
   /// Shared by the memory, the attempt ledger and the rules, so one fault
   /// moves all of them together and they never answer from two places.
@@ -47,7 +48,7 @@ bool reachabilityFailsFast(ReachabilityStatus? remembered) =>
         remembered:
             remembered == null ? null : ReachabilityCore.toRust(remembered),
       ),
-      () => remembered?.isServerOutage ?? false,
+      () => false,
     );
 
 /// Whether a failure of [kind] after [elapsed] is tried once more after the
@@ -66,11 +67,7 @@ bool reachabilityRetriesQuickly(
         mayRetry: mayRetry,
         hasPause: hasPause,
       ),
-      () =>
-          mayRetry &&
-          hasPause &&
-          kind == PlaybackResolutionErrorKind.serverUnreachable &&
-          elapsed < reachabilityQuickFailure,
+      () => false,
     );
 
 /// How an attempt ended, for [ReachabilityAttempts.settle].
@@ -91,12 +88,10 @@ class ReachabilityVerdict {
 /// after a newer one got through can't overwrite that answer.
 class ReachabilityAttempts {
   rust.ReachabilityLedger? _core;
-  final _DartLedger _second = _DartLedger();
 
-  /// The last number the core handed out. The second track carries on from
-  /// it: attempts already in flight hold core numbers, and a ledger that
-  /// started over at 1 would take their late answers for newer news than
-  /// every attempt that follows, until it counted past them.
+  /// The last number handed out. The second track carries on from it:
+  /// attempts already in flight hold core numbers, so numbers keep climbing
+  /// across a switch.
   int _issued = 0;
 
   rust.ReachabilityLedger get _ledger => _core ??= rust.ReachabilityLedger();
@@ -104,12 +99,15 @@ class ReachabilityAttempts {
   /// The next attempt's number.
   int start() => ReachabilityCore.run(
         () => _issued = _ledger.start(),
-        () => _second.start(after: _issued),
+        () => ++_issued,
       );
 
   /// What [attempt]'s answer for [key] changes. [error] is the failure's
   /// kind for [ReachabilityOutcome.failed]; [remembersOutage] whether an
   /// outage is remembered for [key] already.
+  ///
+  /// On the second track only a resolved attempt says anything, and it
+  /// can't be stale news: nothing else is ever reported there.
   ReachabilityVerdict settle(
     String key,
     int attempt,
@@ -131,43 +129,8 @@ class ReachabilityAttempts {
             observe: ReachabilityCore.fromRust(v.observe),
           );
         },
-        () => _second.settle(key, attempt, outcome, error, remembersOutage),
+        () => outcome == ReachabilityOutcome.resolved
+            ? const ReachabilityVerdict(observe: ReachabilityStatus.reachable)
+            : const ReachabilityVerdict(),
       );
-}
-
-/// The second track of [ReachabilityAttempts]: the rules as they were in
-/// Dart.
-class _DartLedger {
-  int _attempts = 0;
-  final Map<String, int> _newest = <String, int>{};
-
-  int start({required int after}) {
-    if (_attempts < after) _attempts = after;
-    return ++_attempts;
-  }
-
-  ReachabilityVerdict settle(
-    String key,
-    int attempt,
-    ReachabilityOutcome outcome,
-    PlaybackResolutionErrorKind? error,
-    bool remembersOutage,
-  ) {
-    final ReachabilityStatus? status = switch (outcome) {
-      ReachabilityOutcome.resolved => ReachabilityStatus.reachable,
-      ReachabilityOutcome.offline => ReachabilityStatus.networkUnavailable,
-      ReachabilityOutcome.failed =>
-        error == null ? null : reachabilityFromPlaybackError(error),
-    };
-    if (status == null) return const ReachabilityVerdict();
-    final int? newest = _newest[key];
-    if (newest != null && newest > attempt) return const ReachabilityVerdict();
-    _newest[key] = attempt;
-    final bool remember = outcome != ReachabilityOutcome.offline &&
-        !(status.isServerOutage && remembersOutage);
-    return ReachabilityVerdict(
-      record: remember ? status : null,
-      observe: status,
-    );
-  }
 }

@@ -2,106 +2,82 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
     show PanicException;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/diagnostics/safe_event_log.dart';
+import 'package:linthra/core/models/playback_source.dart';
+import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/services/playable_uri_resolver.dart';
 import 'package:linthra/core/services/provider_reachability.dart';
 import 'package:linthra/core/services/reachability.dart';
+import 'package:linthra/core/services/reachability_aware_playable_uri_resolver.dart';
 import 'package:linthra/core/services/reachability_rules.dart';
 
-import 'provider_reachability_test.dart' as memory_suite;
-import 'reachability_aware_playable_uri_resolver_test.dart' as resolver_suite;
-import 'reachability_test.dart' as rules_suite;
-
-/// The reachability memory and rules are in the Rust core, with the Dart
-/// copies as the second track. These break the core and check playback
-/// still remembers an unreachable server the same way.
+/// The reachability memory and rules are in the Rust core. When it breaks,
+/// the second track gives the answers that can't hold playback back: these
+/// break the core and check nothing is remembered, blocked or retried, and
+/// that a server answering is still reported.
 void main() {
   setUp(SafeEventLog.instance.clear);
   tearDown(ReachabilityCore.rail.reset);
 
   void breakCore() => ReachabilityCore.rail.trip(PanicException('injected'));
 
-  /// Every answer of the small rules, for every input, on whichever track
-  /// the rail is on.
-  List<Object?> everyRuleAnswer() => <Object?>[
-        for (final PlaybackResolutionErrorKind kind
-            in PlaybackResolutionErrorKind.values) ...<Object?>[
-          reachabilityFromPlaybackError(kind),
-          for (final int ms in <int>[0, 4999, 5000, 60000])
-            for (final bool mayRetry in <bool>[true, false])
-              for (final bool hasPause in <bool>[true, false])
-                reachabilityRetriesQuickly(
-                  kind,
-                  Duration(milliseconds: ms),
-                  mayRetry: mayRetry,
-                  hasPause: hasPause,
-                ),
-        ],
-        reachabilityFailsFast(null),
-        for (final ReachabilityStatus s in ReachabilityStatus.values)
-          reachabilityFailsFast(s),
-      ];
-
-  /// Attempts settled out of order, over every outcome and kind.
-  List<Object?> everySettle() {
-    final ReachabilityAttempts attempts = ReachabilityAttempts();
-    final List<Object?> answers = <Object?>[];
-    final List<int> started = <int>[
-      for (int i = 0; i < 40; i++) attempts.start()
-    ];
-    int at = 0;
-    for (final ReachabilityOutcome outcome in ReachabilityOutcome.values) {
-      final List<PlaybackResolutionErrorKind?> errors =
-          outcome == ReachabilityOutcome.failed
-              ? <PlaybackResolutionErrorKind?>[
-                  null,
-                  ...PlaybackResolutionErrorKind.values,
-                ]
-              : <PlaybackResolutionErrorKind?>[null];
-      for (final PlaybackResolutionErrorKind? error in errors) {
-        for (final bool remembers in <bool>[false, true]) {
-          // Every third answer arrives older than the one before it.
-          final int attempt = started[at % 3 == 2 ? at - 2 : at];
-          at++;
-          final ReachabilityVerdict v = attempts.settle(
-            at.isEven ? 'jellyfin' : 'plex',
-            attempt,
-            outcome,
-            error: error,
-            remembersOutage: remembers,
-          );
-          answers.add('${v.record}/${v.observe}');
-        }
-      }
-    }
-    return answers;
-  }
-
-  test('the Dart copies answer exactly as the core does', () {
-    final List<Object?> rules = everyRuleAnswer();
-    final List<Object?> settles = everySettle();
-    expect(ReachabilityCore.rail.switched, isFalse);
-
+  test('no rule holds a request back on the second track', () {
     breakCore();
-    expect(everyRuleAnswer(), rules);
-    expect(everySettle(), settles);
+    for (final PlaybackResolutionErrorKind kind
+        in PlaybackResolutionErrorKind.values) {
+      expect(reachabilityFromPlaybackError(kind), isNull, reason: '$kind');
+      expect(
+        reachabilityRetriesQuickly(kind, Duration.zero,
+            mayRetry: true, hasPause: true),
+        isFalse,
+        reason: '$kind',
+      );
+    }
+    for (final ReachabilityStatus? s in <ReachabilityStatus?>[
+      null,
+      ...ReachabilityStatus.values,
+    ]) {
+      expect(reachabilityFailsFast(s), isFalse, reason: '$s');
+    }
   });
 
-  test('a break mid-session starts the memory fresh and keeps it working', () {
-    DateTime now = DateTime(2026, 12, 7, 12);
-    final CachingProviderReachability memory =
-        CachingProviderReachability(clock: () => now);
+  test('the memory remembers nothing once the core breaks', () {
+    final CachingProviderReachability memory = CachingProviderReachability();
     memory.record('jellyfin', ReachabilityStatus.serverUnreachable);
     expect(memory.statusOf('jellyfin'), ReachabilityStatus.serverUnreachable);
 
     breakCore();
-    // What the core remembered is gone, as after a restart: the server is
-    // asked once more rather than blocked on a guess.
     expect(memory.statusOf('jellyfin'), isNull);
     memory.record('jellyfin', ReachabilityStatus.timeout);
-    now = now.add(const Duration(seconds: 9));
-    expect(memory.statusOf('jellyfin'), ReachabilityStatus.timeout);
-    now = now.add(const Duration(seconds: 1));
     expect(memory.statusOf('jellyfin'), isNull);
+    memory.forget('jellyfin');
+    memory.clear();
+  });
+
+  test('only a resolved attempt is reported on the second track', () {
+    final ReachabilityAttempts attempts = ReachabilityAttempts();
+    breakCore();
+    for (final ReachabilityOutcome outcome in ReachabilityOutcome.values) {
+      for (final PlaybackResolutionErrorKind? error
+          in <PlaybackResolutionErrorKind?>[
+        null,
+        ...PlaybackResolutionErrorKind.values,
+      ]) {
+        final ReachabilityVerdict v = attempts.settle(
+          'plex',
+          attempts.start(),
+          outcome,
+          error: error,
+          remembersOutage: false,
+        );
+        expect(v.record, isNull);
+        expect(
+          v.observe,
+          outcome == ReachabilityOutcome.resolved
+              ? ReachabilityStatus.reachable
+              : isNull,
+        );
+      }
+    }
   });
 
   test('attempts started before a break don\'t outrank the ones after it', () {
@@ -129,6 +105,38 @@ void main() {
     expect(verdict.observe, ReachabilityStatus.reachable);
   });
 
+  test('a server the core saw go down is asked again on every play', () async {
+    final _Inner inner = _Inner();
+    final List<ReachabilityStatus> observed = <ReachabilityStatus>[];
+    final CachingProviderReachability memory = CachingProviderReachability();
+    final ReachabilityAwarePlayableUriResolver resolver =
+        ReachabilityAwarePlayableUriResolver(
+      inner: inner,
+      providerKey: () => 'jellyfin',
+      reachability: memory,
+      onReachabilityObserved: observed.add,
+      quickFailureRetryDelay: Duration.zero,
+    );
+    const Track track = Track(id: 't1', title: 'One', uri: 'jellyfin:t1');
+
+    // On the core: one outage is remembered and the next play fails fast.
+    inner.fails = true;
+    await expectLater(resolver.resolve(track), throwsA(anything));
+    final int onCore = inner.calls;
+    await expectLater(resolver.resolve(track), throwsA(anything));
+    expect(inner.calls, onCore, reason: 'the core fails fast');
+
+    breakCore();
+    // Every play now reaches the server, once each, and the first answer
+    // brings the library back.
+    await expectLater(resolver.resolve(track), throwsA(anything));
+    expect(inner.calls, onCore + 1);
+    inner.fails = false;
+    await resolver.resolve(track);
+    expect(inner.calls, onCore + 2);
+    expect(observed.last, ReachabilityStatus.reachable);
+  });
+
   test('the switch is logged once, whatever runs on the second track', () {
     breakCore();
     final CachingProviderReachability memory = CachingProviderReachability();
@@ -144,12 +152,27 @@ void main() {
       <String>['reachability:panic'],
     );
   });
+}
 
-  // The whole memory, rules and resolver suites again, on the second track.
-  group('on the second track', () {
-    setUp(breakCore);
-    memory_suite.main();
-    rules_suite.main();
-    resolver_suite.main();
-  });
+class _Inner implements PlayableUriResolver {
+  bool fails = false;
+  int calls = 0;
+
+  @override
+  bool handles(Track track) => true;
+
+  @override
+  Future<ResolvedPlayable> resolve(Track track) async {
+    calls++;
+    if (fails) {
+      throw const PlaybackResolutionException(
+        'down',
+        kind: PlaybackResolutionErrorKind.serverUnreachable,
+      );
+    }
+    return ResolvedPlayable(
+      Uri.parse('https://stream/${track.id}'),
+      PlaybackSource.streamingDirect,
+    );
+  }
 }

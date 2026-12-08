@@ -742,6 +742,39 @@ mod tests {
         assert!(checked >= 98, "only {checked} entry points found");
     }
 
+    /// The other half of the boundary: flutter_rust_bridge's calls. Each one
+    /// runs inside the bridge's handler, which catches a panic and hands Dart
+    /// a `PanicException` (what a `RustRail` switches on). The only exported
+    /// functions the generated file adds besides are the opaque objects'
+    /// reference counters, whose drops run no code of ours that can panic.
+    #[test]
+    fn every_bridge_call_runs_through_the_handler() {
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/frb_generated.rs");
+        let source = std::fs::read_to_string(path).unwrap();
+        let mut calls = 0;
+        for (at, _) in source.match_indices("\nfn wire__") {
+            let rest = &source[at + 1..];
+            let name = &rest[3..rest.find('(').unwrap()];
+            let body = rest[rest.find('{').unwrap() + 1..].trim_start();
+            assert!(
+                body.starts_with("FLUTTER_RUST_BRIDGE_HANDLER.wrap_"),
+                "{name} doesn't run through the bridge's handler"
+            );
+            calls += 1;
+        }
+        assert!(calls >= 200, "only {calls} bridge calls found");
+
+        for (at, _) in source.match_indices("extern \"C\" fn ") {
+            let rest = &source[at + 14..];
+            let name = &rest[..rest.find('(').unwrap()];
+            assert!(
+                name.contains("_rust_arc_increment_strong_count_")
+                    || name.contains("_rust_arc_decrement_strong_count_"),
+                "{name} is exported outside the bridge's handler"
+            );
+        }
+    }
+
     #[test]
     fn a_rule_that_panics_gets_its_safe_answer() {
         assert_eq!(fail_safe(|| -> i32 { panic!("a rule's bug") }, || 7), 7);

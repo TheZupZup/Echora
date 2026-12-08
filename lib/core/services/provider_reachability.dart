@@ -46,16 +46,14 @@ abstract interface class ProviderReachability {
 /// once). The [clock] is injectable so tests can advance time
 /// deterministically without sleeping.
 ///
-/// If the core breaks, [ReachabilityCore.rail] switches this to the Dart map
-/// below for the rest of the session, starting empty: what the core
-/// remembered is lost exactly as a restart would lose it.
+/// If the core breaks, [ReachabilityCore.rail] switches this off for the
+/// rest of the session: it remembers nothing, so every play asks the server.
 class CachingProviderReachability implements ProviderReachability {
   CachingProviderReachability({
     Duration ttl = defaultTtl,
     DateTime Function()? clock,
   })  : _ttl = ttl,
-        _now = clock ?? DateTime.now,
-        _second = _DartMemory(ttl);
+        _now = clock ?? DateTime.now;
 
   /// How long an outage is remembered by default. Anything that wants its next
   /// attempt to really reach the server, rather than be answered from this
@@ -69,7 +67,6 @@ class CachingProviderReachability implements ProviderReachability {
   final DateTime Function() _now;
 
   rust.ReachabilityMemory? _core;
-  final _DartMemory _second;
 
   rust.ReachabilityMemory get _memory =>
       _core ??= rust.ReachabilityMemory(ttlMicros: _ttl.inMicroseconds);
@@ -81,7 +78,7 @@ class CachingProviderReachability implements ProviderReachability {
         () => ReachabilityCore.fromRust(
           _memory.statusOf(key: key, nowMicros: _nowMicros),
         ),
-        () => _second.statusOf(key, _now()),
+        () => null,
       );
 
   @override
@@ -91,51 +88,15 @@ class CachingProviderReachability implements ProviderReachability {
           status: ReachabilityCore.toRust(status),
           nowMicros: _nowMicros,
         ),
-        () => _second.record(key, status, _now()),
+        () {},
       );
 
   @override
   void forget(String key) => ReachabilityCore.run(
         () => _memory.forget(key: key),
-        () => _second.forget(key),
+        () {},
       );
 
   @override
-  void clear() => ReachabilityCore.run(_memory.clear, _second.clear);
-}
-
-/// The second track of [CachingProviderReachability]: the memory as it was
-/// in Dart.
-class _DartMemory {
-  _DartMemory(this._ttl);
-
-  final Duration _ttl;
-  final Map<String, _Entry> _entries = <String, _Entry>{};
-
-  ReachabilityStatus? statusOf(String key, DateTime now) {
-    final _Entry? entry = _entries[key];
-    if (entry == null) return null;
-    if (now.difference(entry.recordedAt) >= _ttl) {
-      // Aged out: drop it so the map can't grow without bound.
-      _entries.remove(key);
-      return null;
-    }
-    return entry.status;
-  }
-
-  void record(String key, ReachabilityStatus status, DateTime now) {
-    _entries[key] = _Entry(status, now);
-  }
-
-  void forget(String key) => _entries.remove(key);
-
-  void clear() => _entries.clear();
-}
-
-/// A remembered status and when it was recorded, for TTL comparison.
-class _Entry {
-  _Entry(this.status, this.recordedAt);
-
-  final ReachabilityStatus status;
-  final DateTime recordedAt;
+  void clear() => ReachabilityCore.run(_memory.clear, () {});
 }
