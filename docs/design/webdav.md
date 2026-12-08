@@ -771,7 +771,8 @@ log sink the engine has.
 Stream preloading, the remote prebuffer cache, the one-retry mid-stream
 recovery, the offline-first resolver, the playback-failure model and its
 recovery actions are all provider-neutral and need nothing new. `RemoteCacheKey`
-gains `webdav` in its `remoteSchemes` set; that is the whole integration.
+gains `webdav` in the Rust core's remote source list (`SOURCES` in
+`native/linthra_core/src/remote_cache.rs`); that is the whole integration.
 
 ## Offline downloads and cache behaviour
 
@@ -996,7 +997,7 @@ Nothing here changes behaviour for an existing provider.
 | `lib/core/sources/music_provider.dart` | Add `MusicProviders.webdav` with the capability set above; register `webdav:` in `forTrackUri` and in `bareRemoteIdForTrackUri`'s scheme list. |
 | `lib/core/services/playable_uri_resolver.dart` | Add the optional `headers` field to `ResolvedPlayable`. No new error kinds. |
 | `lib/core/services/just_audio_playback_controller.dart` | Pass `resolved.headers` to the two `setUrl` calls. |
-| `lib/core/services/remote_cache/remote_cache_key.dart` | Add `sourceIdWebdav` and include it in `remoteSchemes`. |
+| `lib/core/services/remote_cache/remote_cache_key.dart` | Add `sourceIdWebdav`, and `webdav` to `SOURCES` in `native/linthra_core/src/remote_cache.rs`. |
 | `lib/core/services/playback_source_label.dart` | Add the `webdav` case so the "Playing from" badge is honest. |
 | `lib/core/catalog/source_capability.dart` | Add `SourceProviderType.webdav` with a fixed, non-identifying display name, and its `sourceId` mapping. |
 | `lib/features/player/player_providers.dart` | Add the resolver to the remote source router and the downloader to the routing downloader (PR 6). |

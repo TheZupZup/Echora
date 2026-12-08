@@ -35,8 +35,8 @@ typedef PlaybackHistoryRecord = void Function(
 /// next track — so the rule cannot be "wait for a completed status". Instead
 /// the outgoing track is judged on how far it actually got:
 ///
-///  * it reached its end (within [endTolerance], clamped for short tracks —
-///   , the rule in `play_reports.rs`) → [PlaybackHistoryOutcome.completed];
+///  * it reached its end (within two seconds, clamped for short tracks: the
+///    rule in `play_reports.rs`) → [PlaybackHistoryOutcome.completed];
 ///  * a [PlaybackStatus.completed] state arrived for it (the queue ran out with
 ///    repeat off, so there is no track change to observe) → completed, recorded
 ///    right then;
@@ -60,19 +60,6 @@ class PlaybackHistoryRecorder {
   })  : _states = states,
         _onPlayed = onPlayed,
         _now = now ?? DateTime.now;
-
-  /// How close to the end counts as having finished the track.
-  ///
-  /// Engines stop reporting positions a beat before the true end, and a track
-  /// whose duration is only known approximately (a stream without a precise
-  /// header) can stop a second short. Two seconds absorbs both without turning
-  /// a real skip near the end into a "completed".
-  static const Duration endTolerance = Duration(seconds: 2);
-
-  /// How close to zero a position has to be to count as "started over" rather
-  /// than "seeked backwards". One second: the first position tick of a replay
-  /// lands within it, a deliberate scrub back does not.
-  static const Duration replayThreshold = Duration(seconds: 1);
 
   final Stream<PlaybackState> _states;
   final PlaybackHistoryRecord _onPlayed;

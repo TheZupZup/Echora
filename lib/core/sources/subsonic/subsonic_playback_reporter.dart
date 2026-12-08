@@ -24,7 +24,7 @@ import 'subsonic_track_mapper.dart';
 ///  - **progress / pause** → no request; only the position is remembered, so a
 ///    later settle can judge how much actually played.
 ///  - **stop / track change** → `scrobble(submission=true)` when the play
-///    *counts*: at least half the track, or at least [submissionFloor] of it,
+///    *counts*: at least half the track, or at least four minutes of it,
 ///    was played — the classic scrobbling rule, applied client-side because
 ///    the server records whatever a client submits. A skipped-early track
 ///    submits nothing.
@@ -59,10 +59,6 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
 
   /// Supplies the live client.
   final SubsonicClient Function() _client;
-
-  /// A play always counts once this much of it ran, even when that is less
-  /// than half (the long-track half of the half-or-four-minutes rule).
-  static const Duration submissionFloor = Duration(minutes: 4);
 
   @override
   bool handles(Track track) =>
@@ -175,8 +171,8 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
   }
 
   /// Whether a play that ended at [position] counts as a completed play:
-  /// at least half of a known [duration], or at least [submissionFloor]
-  /// regardless. A play whose position was never observed counts nothing.
+  /// at least half of a known [duration], or at least four minutes
+  /// regardless (`play_reports.rs`). A play whose position was never observed counts nothing.
   @visibleForTesting
   static bool playedEnoughToSubmit(Duration position, Duration duration) =>
       scrobblePlayedEnough(position.inMicroseconds, duration.inMicroseconds);
