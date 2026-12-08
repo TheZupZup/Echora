@@ -378,12 +378,22 @@ List<Track> _albumTracks() {
 PlaybackState _playback(ProviderContainer container) =>
     container.read(playbackControllerProvider).state;
 
-/// Leaves an album page. On a wide window the album opens in a pane next to
-/// the grid, so there is nothing to leave.
+/// Back to the album grid with the system back action, as a phone user
+/// would: on a phone, playing a song can open the full player over the album
+/// page, so it may take more than one. On a wide window the album opens in a
+/// pane next to the grid, and there is nothing to leave.
 Future<void> _backToAlbums(WidgetTester tester) async {
-  if (find.byType(AlbumGrid).hitTestable().evaluate().isNotEmpty) return;
-  await tester.pageBack();
-  await tester.pump(const Duration(milliseconds: 500));
+  for (int presses = 0; presses < 3; presses++) {
+    if (find.byType(AlbumGrid).hitTestable().evaluate().isNotEmpty) return;
+    await tester.binding.handlePopRoute();
+    await tester.pump(const Duration(milliseconds: 500));
+  }
+  await _pumpUntil(
+    tester,
+    () => find.byType(AlbumGrid).hitTestable().evaluate().isNotEmpty,
+    'the album grid after pressing back',
+    timeout: const Duration(seconds: 5),
+  );
 }
 
 /// Scrolls [finder] into view first: a card past the fold isn't tappable.
