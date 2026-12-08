@@ -122,6 +122,45 @@ void main() {
       await two.cancel();
     });
 
+    test('an answer for a cancelled listener does not reach the next one',
+        () async {
+      // The first song's poll is still in flight when the song changes.
+      final Completer<Object?> stale = Completer<Object?>();
+      bool holdFirst = true;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (MethodCall call) {
+        if (holdFirst) {
+          holdFirst = false;
+          return stale.future;
+        }
+        return Future<Object?>.value(<String, Object?>{
+          'inputMimeType': 'audio/mpeg',
+          'outputEncoding': 2,
+        });
+      });
+      final AndroidAudioQualityProbe probe = AndroidAudioQualityProbe(
+        channel: channel,
+        pollInterval: const Duration(milliseconds: 10),
+      );
+      final StreamIterator<void> one = StreamIterator<void>(probe.changes());
+      final Future<bool> oneNext = one.moveNext();
+      await Future<void>.delayed(Duration.zero);
+      await one.cancel();
+      await oneNext;
+
+      final StreamIterator<void> two = StreamIterator<void>(probe.changes());
+      expect(await two.moveNext().timeout(const Duration(seconds: 2)), isTrue);
+      expect(probe.current()?.codec, 'mp3');
+
+      // The previous song's answer lands late. The new song's poll has
+      // already stopped (its format is complete), so nothing would put the
+      // right report back.
+      stale.complete(<String, Object?>{'inputMimeType': 'audio/flac'});
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+      expect(probe.current()?.codec, 'mp3');
+      await two.cancel();
+    });
+
     test('stops asking once the format is complete', () async {
       final AndroidAudioQualityProbe probe = AndroidAudioQualityProbe(
         channel: channel,
