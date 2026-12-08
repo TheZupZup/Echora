@@ -48,11 +48,6 @@ class AudioOutputSettingsState {
   /// on its own if the backend comes back.
   final bool outputRecoveryFailed;
 
-  /// Whether playback is currently somewhere other than the output the
-  /// listener asked for. What the card shows a "your output is not available"
-  /// note for.
-  bool get isUsingFallback => savedDeviceUnavailable;
-
   /// Whether [selected] will still be in effect after a restart. False for the
   /// system default (there is nothing to remember) and for devices named by an
   /// unstable handle, which Linthra deliberately does not store.

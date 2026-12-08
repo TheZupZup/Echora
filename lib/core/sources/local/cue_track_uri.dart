@@ -11,8 +11,6 @@ abstract final class CueTrackUri {
   }) =>
       '$audioPath$_marker${Uri.encodeComponent(cuePath)}:$trackNumber';
 
-  static bool isCueTrack(String uri) => _parts(uri) != null;
-
   static String audioPath(String uri) {
     final int marker = uri.lastIndexOf(_marker);
     if (marker < 0 || _parts(uri) == null) return uri;

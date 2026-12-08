@@ -173,8 +173,8 @@ the widgets hold no playback logic of their own.
   implementation is a `LyricsResolver` that routes each track, by the source
   that owns its URI (`MusicProviders.forTrackUri` — the same registry playback
   and capabilities key off), to that source's registered `LyricsProvider`:
-  Jellyfin, Subsonic/Navidrome, the local sidecar `.lrc`/`.txt` reader, and an
-  explicit `NoLyricsProvider` placeholder for Plex until its lyrics path lands.
+  Jellyfin, Subsonic/Navidrome, Plex, and the local sidecar `.lrc`/`.txt`
+  reader.
   Missing lyrics are `null` (the calm "no lyrics" state), never an error;
   lookups run on demand off the playback path; failures are logged by type
   only through the secret-free `LyricsDiagnostics`.

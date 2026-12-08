@@ -100,11 +100,6 @@ class BulkDownloadSummary {
   /// How many tracks the batch actually asks the repository for.
   int get requested => total - alreadyOffline;
 
-  /// Requested tracks the batch produced nothing for because it stopped early:
-  /// the ones it never reached, plus (when [outOfSpace]) the one the full cache
-  /// refused. Zero for a batch that ran to the end.
-  int get notAttempted => requested - completed;
-
   BulkDownloadSummary copyWith({
     int? alreadyOffline,
     int? completed,

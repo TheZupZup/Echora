@@ -19,9 +19,6 @@ import '../../services/remote_command.dart';
 /// case-insensitive on both the message type and the command name, so a casing
 /// difference between server versions can't silently drop a command.
 abstract final class JellyfinRemoteCommand {
-  /// The `MessageType` that carries a playstate transport command.
-  static const String playstateMessageType = 'Playstate';
-
   /// Translates one decoded WebSocket [message] into a neutral command, or
   /// returns `null` when it is not a transport command Linthra applies.
   static RemoteCommand? fromMessage(Map<String, dynamic> message) =>

@@ -22,9 +22,6 @@ abstract final class AppColors {
   /// Deeper violet for gradient bottoms and pressed states.
   static const Color brandDeep = Color(0xFF5B3FD9);
 
-  /// Low-emphasis violet for tinted containers/indicators on dark surfaces.
-  static const Color brandMuted = Color(0xFF463B73);
-
   // Warm orange — the "live" accent.
   /// The accent: playback / active / selected states, key highlights, progress.
   static const Color accent = Color(0xFFFF9F43);
