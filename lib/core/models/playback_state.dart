@@ -181,9 +181,6 @@ class PlaybackState {
       status == PlaybackStatus.buffering ||
       status == PlaybackStatus.reconnecting;
 
-  /// Whether a temporary network drop is being recovered (fresh URL resolve).
-  bool get isReconnecting => status == PlaybackStatus.reconnecting;
-
   /// Whether a play/pause toggle reads this as playing, so pressing it pauses:
   /// sound is coming out, or a stall ([isBuffering]) is working its way back
   /// to sound the listener still wants. A stall the listener paused reads as

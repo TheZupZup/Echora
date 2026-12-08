@@ -8,7 +8,6 @@ import 'package:linthra/core/services/jellyfin_lyrics_provider.dart';
 import 'package:linthra/core/services/local_lyrics_provider.dart';
 import 'package:linthra/core/services/lyrics_provider.dart';
 import 'package:linthra/core/services/lyrics_resolver.dart';
-import 'package:linthra/core/services/no_lyrics_provider.dart';
 import 'package:linthra/core/services/plex_lyrics_provider.dart';
 import 'package:linthra/core/services/subsonic_lyrics_provider.dart';
 import 'package:linthra/core/sources/local/local_lyrics_reader.dart';
@@ -189,10 +188,10 @@ void main() {
     });
   });
 
-  group('LyricsResolver and the Plex placeholder', () {
+  group('LyricsResolver and plex: tracks', () {
     test(
-        'a plex: track resolves to "no lyrics" via NoLyricsProvider without '
-        'consulting any other source\'s provider', () async {
+        'a plex: track resolves to "no lyrics" through a declining Plex '
+        'provider without consulting any other source\'s provider', () async {
       // Regression guard for the drift this resolver exists to prevent: the
       // old per-backend scheme blacklists predated `plex:`, so a Plex track
       // fell through to the local sidecar reader.
@@ -200,26 +199,20 @@ void main() {
       final resolver = LyricsResolver(<LyricsProvider>[
         _StubLyricsProvider('jellyfin', lyrics: _plain),
         local,
-        NoLyricsProvider(MusicProviders.plex.sourceId),
+        _StubLyricsProvider(MusicProviders.plex.sourceId),
       ]);
 
       expect(await resolver.lyricsFor(_plexTrack), isNull);
       expect(local.called, isFalse);
     });
 
-    test('a plex: track resolves to null even with no placeholder registered',
+    test('a plex: track resolves to null even with no Plex provider registered',
         () async {
       final local = _StubLyricsProvider('local', lyrics: _plain);
       final resolver = LyricsResolver(<LyricsProvider>[local]);
 
       expect(await resolver.lyricsFor(_plexTrack), isNull);
       expect(local.called, isFalse);
-    });
-
-    test('NoLyricsProvider always resolves to null', () async {
-      const provider = NoLyricsProvider('plex');
-      expect(provider.sourceId, 'plex');
-      expect(await provider.lyricsFor(_plexTrack), isNull);
     });
   });
 

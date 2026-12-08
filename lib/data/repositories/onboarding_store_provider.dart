@@ -11,11 +11,6 @@ final onboardingStoreProvider = Provider<OnboardingStore>((ref) {
   return const SharedPreferencesOnboardingStore();
 });
 
-final sharedPreferencesOnboardingStoreOverride =
-    onboardingStoreProvider.overrideWithValue(
-  const SharedPreferencesOnboardingStore(),
-);
-
 Future<bool?> readStoredOnboardingCompleted([
   OnboardingStore store = const SharedPreferencesOnboardingStore(),
 ]) async {

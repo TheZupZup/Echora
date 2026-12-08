@@ -18,9 +18,8 @@ import 'lyrics_service.dart';
 /// `plex:` rating key must never be looked up against a Jellyfin server or a
 /// sidecar reader.
 ///
-/// Missing lyrics are not an error: a source with no registered provider, a
-/// [NoLyricsProvider] placeholder, or every provider declining all resolve to
-/// `null` — the UI's calm "No lyrics available" state. A provider that
+/// Missing lyrics are not an error: a source with no registered provider, or
+/// every provider declining, resolves to `null` — the UI's calm "No lyrics available" state. A provider that
 /// *throws* (its server is offline, the session expired) propagates, so the UI
 /// can still tell "couldn't load" apart from "no lyrics"; the failure is
 /// logged by type only (never the message) through [LyricsDiagnostics].
