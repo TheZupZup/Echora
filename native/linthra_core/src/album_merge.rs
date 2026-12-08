@@ -146,8 +146,9 @@ fn names_edition(part: &str) -> bool {
 /// One album as one server holds it.
 struct ServerAlbum {
     source: u32,
-    /// Its title's number in [Words]: the smallest of its tracks' titles, so
-    /// it doesn't depend on which track came first.
+    /// Its title's number in [Words]: the title most of its tracks carry
+    /// (the smallest on a tie), so one badly tagged track can't rename it and
+    /// the order tracks come in doesn't matter.
     title: u32,
     /// The title's number with its edition set aside.
     edition_free: u32,
@@ -298,12 +299,17 @@ impl<'a, 't> Catalog<'a, 't> {
                 albums.len() - 1
             });
             let album = &mut self.albums[slot];
-            if title != album.title && words.text(title) < words.text(album.title) {
-                album.title = title;
-            }
             album.rank = album.rank.min(track.rank);
             album.tracks.push(i);
             self.album_of[i] = Some(slot);
+        }
+        for album in &mut self.albums {
+            let titles: Vec<u32> = album
+                .tracks
+                .iter()
+                .map(|&t| words.of(tracks[t].album))
+                .collect();
+            album.title = majority(titles.into_iter(), words);
         }
         self.group_of = vec![None; self.albums.len()];
     }
@@ -427,14 +433,13 @@ impl<'a, 't> Catalog<'a, 't> {
     fn edition_free_title(&mut self, album: usize) -> u32 {
         if self.albums[album].edition_free == 0 {
             let tracks = self.tracks;
-            let mut best = 0;
-            for &t in &self.albums[album].tracks {
-                let free = self.words.of(edition_free(tracks[t].album));
-                if free != 0 && (best == 0 || self.words.text(free) < self.words.text(best)) {
-                    best = free;
-                }
-            }
-            self.albums[album].edition_free = best;
+            let words = &mut self.words;
+            let free: Vec<u32> = self.albums[album]
+                .tracks
+                .iter()
+                .map(|&t| words.of(edition_free(tracks[t].album)))
+                .collect();
+            self.albums[album].edition_free = majority(free.into_iter(), words);
         }
         self.albums[album].edition_free
     }
@@ -495,6 +500,19 @@ impl<'a, 't> Catalog<'a, 't> {
         }
         adopted
     }
+}
+
+/// The non-empty title number most of `titles` hold, the smallest text on a
+/// tie; 0 when every one is empty.
+fn majority(titles: impl Iterator<Item = u32>, words: &Words) -> u32 {
+    let mut counts: HashMap<u32, usize> = HashMap::new();
+    for title in titles.filter(|&t| t != 0) {
+        *counts.entry(title).or_default() += 1;
+    }
+    counts
+        .into_iter()
+        .max_by(|&(x, nx), &(y, ny)| nx.cmp(&ny).then_with(|| words.text(y).cmp(words.text(x))))
+        .map_or(0, |(title, _)| title)
 }
 
 /// The artist words that name an album: the words its album artists share

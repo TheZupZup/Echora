@@ -111,6 +111,8 @@ mod track_end_cases_test;
 pub mod track_unifier;
 #[cfg(test)]
 mod track_unifier_cases_test;
+#[cfg(test)]
+mod track_unifier_property_test;
 pub mod typos;
 mod url;
 
