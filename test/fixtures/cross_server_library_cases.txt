@@ -1,0 +1,137 @@
+# Shared cases: one library from a main server and a backup.
+#
+# Replayed by both sides of the boundary, so they cannot drift apart:
+#   - native/linthra_core/src/track_unifier_cases_test.rs (Rust)
+#   - test/core/catalog/cross_server_library_cases_test.dart (Dart, through
+#     the C ABI)
+#
+# Fields are separated by a single TAB. `#` starts a comment.
+#
+# case	<name>
+# track	uri	source	rank	title	artist	album	album artist	album id	seconds	number	disc
+#   (`-` for no number; an empty field is empty text)
+# rows	the library rows, space separated, each a comma list of track indices
+# albums	for each track, the track whose album id it shows, or `-`
+
+case	main and backup share an album; the backup has one more song and no length for another
+track	jellyfin:j1	0	0	Give Life Back to Music	Daft Punk	Random Access Memories	Daft Punk	jellyfin:ram	274	1	-
+track	jellyfin:j2	0	0	The Game of Love	Daft Punk	Random Access Memories	Daft Punk	jellyfin:ram	321	2	-
+track	jellyfin:j3	0	0	Giorgio by Moroder	Daft Punk	Random Access Memories	Daft Punk	jellyfin:ram	544	3	-
+track	subsonic:s1	1	1	Give Life Back to Music	Daft Punk	Random Access Memories		subsonic:200	275	1	-
+track	subsonic:s2	1	1	The Game of Love	Daft Punk	Random Access Memories		subsonic:200	0	2	-
+track	subsonic:s3	1	1	Giorgio by Moroder	Daft Punk	Random Access Memories		subsonic:200	544	3	-
+track	subsonic:s4	1	1	Within	Daft Punk	Random Access Memories		subsonic:200	228	4	-
+rows	0,3 1,4 2,5 6
+albums	0 0 0 0 0 0 0
+
+case	the backup is preferred, so its copies and its album id come first
+track	jellyfin:j1	0	1	Give Life Back to Music	Daft Punk	Random Access Memories	Daft Punk	jellyfin:ram	274	1	-
+track	jellyfin:j2	0	1	The Game of Love	Daft Punk	Random Access Memories	Daft Punk	jellyfin:ram	321	2	-
+track	subsonic:s1	1	0	Give Life Back to Music	Daft Punk	Random Access Memories		subsonic:200	275	1	-
+track	subsonic:s2	1	0	The Game of Love	Daft Punk	Random Access Memories		subsonic:200	0	2	-
+track	subsonic:s4	1	0	Within	Daft Punk	Random Access Memories		subsonic:200	228	4	-
+rows	2,0 3,1 4
+albums	2 2 2 2 2
+
+case	a backup spelling the artist another way still merges inside the shared album
+track	jellyfin:j1	0	0	Blinding Lights	The Weeknd	After Hours	The Weeknd	jellyfin:ah	200	9	-
+track	subsonic:s1	1	1	Blinding Lights	Weeknd	After Hours	The Weeknd	subsonic:ah	200	9	-
+rows	0,1
+albums	0 0
+
+case	only one server: nothing merges and no album id changes
+track	jellyfin:j1	0	0	Song	Artist	Album	Artist	jellyfin:1	200	1	-
+track	jellyfin:j2	0	0	Song	Artist	Album	Artist	jellyfin:2	200	1	-
+track	jellyfin:j3	0	0	Other	Artist	Album	Artist	jellyfin:1	200	2	-
+rows	0 1 2
+albums	- - -
+
+case	two albums of one title on one server stay apart, and keep the backup's from picking one
+track	jellyfin:j1	0	0	Bohemian Rhapsody	Queen	Greatest Hits	Queen	jellyfin:gh1	355	1	-
+track	jellyfin:j2	0	0	Bohemian Rhapsody	Queen	Greatest Hits	Queen	jellyfin:gh2	355	1	-
+track	subsonic:s1	1	1	Bohemian Rhapsody	Queen	Greatest Hits		subsonic:gh	355	1	-
+rows	0,2 1
+albums	- - -
+
+case	same title, different artists: two albums
+track	jellyfin:j1	0	0	We Will Rock You	Queen	Greatest Hits	Queen	jellyfin:gh	122	1	-
+track	subsonic:s1	1	1	Dancing Queen	ABBA	Greatest Hits	ABBA	subsonic:gh	231	1	-
+rows	0 1
+albums	- -
+
+case	a deluxe edition sharing a song with the plain one is the same album
+track	jellyfin:j1	0	0	Hello	Adele	25	Adele	jellyfin:25	295	1	-
+track	subsonic:s1	1	1	Hello	Adele	25 (Deluxe Edition)	Adele	subsonic:25d	295	1	-
+track	subsonic:s2	1	1	Love in the Dark	Adele	25 (Deluxe Edition)	Adele	subsonic:25d	286	10	-
+rows	0,1 2
+albums	0 0 0
+
+case	a deluxe edition sharing no song stays its own album
+track	jellyfin:j1	0	0	Hello	Adele	25	Adele	jellyfin:25	295	1	-
+track	subsonic:s1	1	1	Love in the Dark	Adele	25 (Deluxe)	Adele	subsonic:25d	286	10	-
+rows	0 1
+albums	- -
+
+case	a re-recording is another album, not an edition
+track	jellyfin:j1	0	0	Love Story	Taylor Swift	Fearless	Taylor Swift	jellyfin:f	235	3	-
+track	subsonic:s1	1	1	Love Story	Taylor Swift	Fearless (Taylor's Version)	Taylor Swift	subsonic:ftv	235	3	-
+rows	0,1
+albums	- -
+
+case	a remaster after a dash and a bracketed bonus edition, in either order
+track	subsonic:s1	1	1	Come Together	The Beatles	Abbey Road - 2019 Remaster		subsonic:ar	259	1	-
+track	jellyfin:j1	0	0	Come Together	Beatles	Abbey Road [Super Deluxe]	The Beatles	jellyfin:ar	259	1	-
+rows	1,0
+albums	1 1
+
+case	a compilation whose tracks share no artist never merges
+track	jellyfin:j1	0	0	Song A	Sia	Now 100		jellyfin:n	200	1	-
+track	jellyfin:j2	0	0	Song B	Drake	Now 100		jellyfin:n	200	2	-
+track	subsonic:s1	1	1	Song A	Sia	Now 100		subsonic:n	200	1	-
+track	subsonic:s2	1	1	Song B	Drake	Now 100		subsonic:n	200	2	-
+rows	0,2 1,3
+albums	- - - -
+
+case	a title used twice on the album only merges on agreeing track numbers
+track	jellyfin:j1	0	0	Intro	Artist	Album	Artist	jellyfin:a	0	1	-
+track	jellyfin:j2	0	0	Intro	Artist	Album	Artist	jellyfin:a	0	7	-
+track	subsonic:s1	1	1	Intro	Artist	Album		subsonic:a	0	-	-
+track	subsonic:s2	1	1	Intro	Artist	Album		subsonic:a	0	7	-
+rows	0 1,3 2
+albums	0 0 0 0
+
+case	different discs or different track numbers keep songs apart
+track	jellyfin:j1	0	0	Interlude	Artist	Album	Artist	jellyfin:a	60	1	1
+track	subsonic:s1	1	1	Interlude	Artist	Album		subsonic:a	60	1	2
+track	jellyfin:j2	0	0	Outro	Artist	Album	Artist	jellyfin:a	60	3	1
+track	subsonic:s2	1	1	Outro	Artist	Album		subsonic:a	60	4	1
+rows	0 1 2 3
+albums	0 0 0 0
+
+case	lengths far apart inside the album are different songs
+track	jellyfin:j1	0	0	Song	Artist	Album	Artist	jellyfin:a	200	1	-
+track	subsonic:s1	1	1	Song	Artist	Album		subsonic:a	420	1	-
+rows	0 1
+albums	0 0
+
+case	local files with no album id join the server's album
+track	jellyfin:j1	0	0	Song	Artist	Album	Artist	jellyfin:a	200	1	-
+track	/music/Artist/Album/01 Song.flac	2	2	Song	Artist	Album	Artist		201	1	-
+track	/music/Artist/Album/02 Other.flac	2	2	Other	Artist	Album	Artist		180	2	-
+rows	0,1 2
+albums	0 0 0
+
+case	a backup sending broken rows: blanks, no album, odd numbers and lengths
+track	jellyfin:j1	0	0	Song	Artist	Album	Artist	jellyfin:a	200	1	-
+track	subsonic:s1	1	1			Album		subsonic:a	-5	-3	0
+track	subsonic:s2	1	1	Song	Artist			subsonic:	200	1	-
+track	subsonic:s3	1	1	Song	Artist	   	   	   	200	1	-
+track	subsonic:s4	1	1	Song	Artist	Album		subsonic:a	-9223372036854775808	1	-
+rows	0,4 1 2 3
+albums	0 0 - - 0
+
+case	a length no server could mean is not a match
+track	jellyfin:j1	0	0	Song	Artist	Album	Artist	jellyfin:a	200	1	-
+track	subsonic:s1	1	1	Song	Artist	Album		subsonic:a	9223372036854775807	1	-
+rows	0 1
+albums	0 0

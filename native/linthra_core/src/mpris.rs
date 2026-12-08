@@ -59,6 +59,7 @@ impl Track {
             album: &self.album,
             duration_secs: self.duration_secs,
             track_number: self.track_number,
+            ..UnifyTrack::default()
         }
     }
 }

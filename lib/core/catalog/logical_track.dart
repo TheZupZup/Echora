@@ -42,14 +42,20 @@ class LogicalTrack {
   /// Wraps the ordered [candidates] of a song. Callers must pass a non-empty,
   /// preference-ordered list — `unifyTracks` and [LogicalTrack.single] are the
   /// only constructors used in practice and both uphold that.
-  const LogicalTrack(this.candidates);
+  const LogicalTrack(this.candidates, {this.albumId});
 
   /// A logical track wrapping a single source copy. The everyday case.
   LogicalTrack.single(TrackSourceCandidate candidate)
-      : candidates = <TrackSourceCandidate>[candidate];
+      : candidates = <TrackSourceCandidate>[candidate],
+        albumId = null;
 
   /// Source copies of this song, ordered most-preferred first.
   final List<TrackSourceCandidate> candidates;
+
+  /// The album id the song shows when its album is held by more than one
+  /// provider: the most preferred provider's own id for it, so the album is
+  /// one album in the Library. Null to show the primary's own.
+  final String? albumId;
 
   /// The preferred copy — what the row displays and what playback resolves to.
   TrackSourceCandidate get primary => candidates.first;
@@ -79,11 +85,15 @@ class LogicalTrack {
   /// carrying the best available artwork ([displayArtworkUri]) so a primary that
   /// lacks a cover does not hide one a fallback copy has. Its [Track.id] and
   /// [Track.uri] are the primary's, so playback resolution, the "Playing from …"
-  /// source indicator, and removal are all unchanged — only the cover is filled.
+  /// source indicator, and removal are all unchanged — only the cover is filled,
+  /// and the album id is [albumId] when the album is shared.
   Track get displayTrack {
     final Uri? art = displayArtworkUri;
-    if (art == primaryTrack.artworkUri) return primaryTrack;
-    return primaryTrack.copyWith(artworkUri: art);
+    final String? album = albumId ?? primaryTrack.albumId;
+    if (art == primaryTrack.artworkUri && album == primaryTrack.albumId) {
+      return primaryTrack;
+    }
+    return primaryTrack.copyWith(artworkUri: art, albumId: album);
   }
 
   /// A stable id for the logical row: the preferred copy's provider-namespaced
@@ -109,8 +119,10 @@ class LogicalTrack {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is LogicalTrack && listEquals(other.candidates, candidates));
+      (other is LogicalTrack &&
+          other.albumId == albumId &&
+          listEquals(other.candidates, candidates));
 
   @override
-  int get hashCode => Object.hashAll(candidates);
+  int get hashCode => Object.hash(albumId, Object.hashAll(candidates));
 }

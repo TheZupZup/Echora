@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/catalog/track_unifier.dart';
 import '../../core/models/track.dart';
 import '../../data/repositories/music_library_repository_provider.dart';
 import '../library/library_controller.dart';
 import '../library/library_state.dart';
+import '../library/source_preference_controller.dart';
 import '../player/favorites_providers.dart';
 
 /// The favourited tracks to show in the Favorites view.
@@ -20,10 +22,12 @@ final favoriteTracksProvider = FutureProvider<List<Track>>((ref) async {
   ref.watch(libraryControllerProvider.select((LibraryState s) => s.tracks));
   final Set<String> ids = await ref.watch(favoriteIdsProvider.future);
   if (ids.isEmpty) return const <Track>[];
+  final priority = ref.watch(librarySourcePriorityProvider);
   final List<Track> tracks =
       await ref.watch(musicLibraryRepositoryProvider).getAllTracks();
-  return <Track>[
+  // A song hearted on both a main server and its backup is one favourite.
+  return oneCopyPerSong(<Track>[
     for (final Track track in tracks)
       if (ids.contains(track.uri)) track,
-  ];
+  ], priority);
 });
