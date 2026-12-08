@@ -603,32 +603,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Follows your mobile-data setting and cache limit';
 
   @override
-  String get settingsPrecacheCount => 'Songs to pre-cache';
-
-  @override
-  String settingsPrecacheUpcoming(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count upcoming tracks',
-      one: '1 upcoming track',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get settingsChange => 'Change';
-
-  @override
-  String get settingsCustom => 'Custom';
-
-  @override
-  String get settingsSongsField => 'Songs';
-
-  @override
-  String settingsPrecacheRange(int min, int max) {
-    return 'Between $min and $max';
-  }
 
   @override
   String get settingsSave => 'Save';
@@ -648,9 +623,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCacheMax => 'Maximum cache size';
-
-  @override
-  String get settingsCacheSize => 'Size';
 
   @override
   String get settingsCacheClear => 'Clear cache';

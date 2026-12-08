@@ -63,9 +63,11 @@ class SmartPrecacheService {
     required DownloadPreferences preferences,
     Stream<NetworkStatus>? networkChanges,
     String? Function(Track track)? sessionScopeOf,
+    int aheadCount = kDefaultPrecacheCount,
   })  : _prefetcher = prefetcher,
         _preferences = preferences,
-        _sessionScopeOf = sessionScopeOf {
+        _sessionScopeOf = sessionScopeOf,
+        _aheadCount = sanitizePrecacheCount(aheadCount) {
     _subscription = playbackStates.listen(_onState);
     _networkSubscription = networkChanges?.listen(
       _onNetwork,
@@ -83,6 +85,10 @@ class SmartPrecacheService {
   /// per provider when a queue is first seen; a track is only fetched, and its
   /// bytes only kept, while its provider is still on that same account.
   final String? Function(Track track)? _sessionScopeOf;
+
+  /// How many upcoming tracks a pass warms: [kDefaultPrecacheCount] in the
+  /// app, tunable in tests.
+  final int _aheadCount;
 
   late final StreamSubscription<PlaybackState> _subscription;
   StreamSubscription<NetworkStatus>? _networkSubscription;
@@ -120,8 +126,7 @@ class SmartPrecacheService {
     // Otherwise compare what would actually be warmed. That is the
     // de-duplicated window, not the raw head of the queue: `[A, A, …, B]`
     // becoming `[A, A, …, C]` changes it even when the first entries match.
-    final List<Track> upcoming =
-        upcomingTracks(state, count: kMaxPrecacheCount);
+    final List<Track> upcoming = upcomingTracks(state, count: _aheadCount);
     final _PrecacheJob? lastJob = _lastJob;
     _lastInputs = state;
     if (sameSurroundings &&
@@ -195,12 +200,7 @@ class SmartPrecacheService {
       StabilityDiagnostics.precache('skip:repeat-one');
       return;
     }
-    final int aheadCount = sanitizePrecacheCount(
-      await _preferences.precacheCount(),
-    );
-    // The first [aheadCount] of the window worked out when the queue was seen:
-    // [upcomingTracks] keeps order, so this is exactly the shorter window.
-    final List<Track> upcoming = job.upcoming.take(aheadCount).toList();
+    final List<Track> upcoming = job.upcoming;
     if (upcoming.isEmpty || !_isCurrent(generation)) return;
     // What a warm must not evict to make room: the playing track and the
     // tracks that play before the one being warmed. Farther ones stay fair

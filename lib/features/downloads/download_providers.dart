@@ -174,28 +174,6 @@ final smartPrecacheEnabledProvider =
   SmartPrecacheEnabledController.new,
 );
 
-/// Owns the "Songs to pre-cache" count: loads the persisted value and writes
-/// changes back through [DownloadPreferences], clamped to the supported range
-/// ([kMinPrecacheCount]–[kMaxPrecacheCount]) so a corrupt or hand-typed value
-/// can never disable pre-cache or queue a flood of downloads.
-class PrecacheCountController extends AsyncNotifier<int> {
-  @override
-  Future<int> build() {
-    return ref.read(downloadPreferencesProvider).precacheCount();
-  }
-
-  Future<void> setCount(int value) async {
-    final int sanitized = sanitizePrecacheCount(value);
-    await ref.read(downloadPreferencesProvider).setPrecacheCount(sanitized);
-    state = AsyncData<int>(sanitized);
-  }
-}
-
-final precacheCountProvider =
-    AsyncNotifierProvider<PrecacheCountController, int>(
-  PrecacheCountController.new,
-);
-
 /// Production binding: makes remote (Jellyfin, Subsonic/Navidrome, and Plex)
 /// tracks downloadable for offline use by routing the remote downloader across
 /// every source, each wired to its live signed-in source (read lazily, so

@@ -10,6 +10,9 @@ void main() {
         4 * CacheSize.bytesPerGb,
         8 * CacheSize.bytesPerGb,
         16 * CacheSize.bytesPerGb,
+        32 * CacheSize.bytesPerGb,
+        64 * CacheSize.bytesPerGb,
+        128 * CacheSize.bytesPerGb,
       ]);
       expect(CacheSize.defaultLimit, 4 * CacheSize.bytesPerGb);
       expect(CacheSize.isPreset(CacheSize.defaultLimit), isTrue);
