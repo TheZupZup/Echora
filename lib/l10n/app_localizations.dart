@@ -1205,12 +1205,6 @@ abstract class AppLocalizations {
   /// **'Off by default. Your desktop already shows what is playing through Linthra’s media controls.'**
   String get settingsNotifyOnChangeHint;
 
-  /// No description provided for @settingsDensity.
-  ///
-  /// In en, this message translates to:
-  /// **'Density'**
-  String get settingsDensity;
-
   /// No description provided for @settingsLocalNetwork.
   ///
   /// In en, this message translates to:
@@ -4156,30 +4150,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeModeDark;
-
-  /// No description provided for @densityCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Compact'**
-  String get densityCompact;
-
-  /// No description provided for @densityComfortable.
-  ///
-  /// In en, this message translates to:
-  /// **'Comfortable'**
-  String get densityComfortable;
-
-  /// No description provided for @densityCompactHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tighter rows and grids, so more of your library fits on screen.'**
-  String get densityCompactHint;
-
-  /// No description provided for @densityComfortableHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Roomier rows and grids, easier to read and to aim at.'**
-  String get densityComfortableHint;
 
   /// No description provided for @iconClassic.
   ///

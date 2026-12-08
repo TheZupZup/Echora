@@ -1,4 +1,3 @@
-import '../../core/models/desktop_density.dart';
 import '../../core/models/theme_mode_preference.dart';
 import '../../l10n/app_localizations.dart';
 import 'app_icon_variant.dart';
@@ -12,18 +11,6 @@ String themeModeLabel(AppLocalizations l10n, ThemeModePreference mode) =>
       ThemeModePreference.system => l10n.themeModeSystem,
       ThemeModePreference.light => l10n.themeModeLight,
       ThemeModePreference.dark => l10n.themeModeDark,
-    };
-
-String desktopDensityLabel(AppLocalizations l10n, DesktopDensity density) =>
-    switch (density) {
-      DesktopDensity.compact => l10n.densityCompact,
-      DesktopDensity.comfortable => l10n.densityComfortable,
-    };
-
-String desktopDensityHint(AppLocalizations l10n, DesktopDensity density) =>
-    switch (density) {
-      DesktopDensity.compact => l10n.densityCompactHint,
-      DesktopDensity.comfortable => l10n.densityComfortableHint,
     };
 
 String appIconLabel(AppLocalizations l10n, AppIconVariant variant) =>
