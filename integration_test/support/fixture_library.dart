@@ -73,8 +73,11 @@ class FixtureLibrary {
   Future<void> _write() async {
     await Directory(discAlbumPath).create(recursive: true);
     for (final FixtureTrack song in discTracks) {
+      // Disc and track as one number (101, 102, 201...), the way many rips
+      // name multi-disc albums, so a reader that only has the file name still
+      // gets the title and the disc order right.
       final String number =
-          '${song.disc}-${song.track.toString().padLeft(2, '0')}';
+          '${song.disc}${song.track.toString().padLeft(2, '0')}';
       // The titles are in the names too, since that is all a reader that
       // skips tags (Android's plain-folder scan) has to go on. The second
       // copy leaves them out, so a title there can only have come from the
