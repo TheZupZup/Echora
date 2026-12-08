@@ -1,0 +1,9 @@
+Linthra 0.2.14
+
+- Language setting, with almost every screen in French.
+- Albums and songs no longer show twice across a main server and its backup.
+- Covers for "All music on this device" on Android.
+- Multi-disc albums play in disc order.
+- Audio quality line on Android.
+- Play next / Add to queue from an artist page.
+- More of the app runs on the Rust core, with a safe fallback if it fails.
