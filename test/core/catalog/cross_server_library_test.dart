@@ -5,6 +5,7 @@ import 'package:linthra/core/catalog/source_priority.dart';
 import 'package:linthra/core/catalog/track_unifier.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/track.dart';
+import 'package:linthra/core/repositories/download_store.dart';
 
 /// A listener with a main server and a backup that mirrors it. The Library
 /// shows each album and each song once, and every copy still plays from the
@@ -123,6 +124,55 @@ void main() {
           expect(catalog, contains(copy.track));
         }
       }
+    });
+  });
+
+  group('per-server storage keys', () {
+    // Both servers number their songs from 1, so bare ids collide.
+    final List<Track> catalog = <Track>[
+      _main('101', 'Give Life Back to Music', number: 1),
+      _main('102', 'The Game of Love', number: 2),
+      _backup('101', 'Within', number: 4),
+      _backup('102', 'Give Life Back to Music', number: 1),
+    ];
+
+    test(
+        'a shown song keeps its own server\'s download, favourite and '
+        'history keys', () {
+      for (final SourcePriority priority in <SourcePriority>[
+        _mainFirst,
+        _backupFirst,
+      ]) {
+        for (final LogicalTrack song in unifyTracks(catalog, priority)) {
+          final Track shown = song.displayTrack;
+          // Downloads, offline copies and the cache key on scheme + id;
+          // favourites, history and the queue on the uri.
+          expect(shown.uri, song.primaryTrack.uri);
+          expect(shown.id, song.primaryTrack.id);
+          expect(
+            CachedTrack.cacheKeyForTrack(shown),
+            CachedTrack.cacheKeyForTrack(song.primaryTrack),
+          );
+          final Set<String> keys = <String>{
+            for (final TrackSourceCandidate copy in song.candidates)
+              CachedTrack.cacheKeyForTrack(copy.track),
+          };
+          expect(keys, hasLength(song.candidates.length));
+        }
+      }
+    });
+
+    test('the same bare id on two servers is two songs', () {
+      final List<LogicalTrack> songs = unifyTracks(catalog, _mainFirst);
+      final Map<String, List<String>> byTitle = <String, List<String>>{
+        for (final LogicalTrack song in songs)
+          song.primaryTrack.title: song.allTrackUris,
+      };
+      expect(byTitle['Within'], <String>['subsonic:101']);
+      expect(byTitle['Give Life Back to Music'],
+          <String>['jellyfin:101', 'subsonic:102']);
+      expect(CachedTrack.cacheKeyForTrack(catalog[0]),
+          isNot(CachedTrack.cacheKeyForTrack(catalog[2])));
     });
   });
 }
