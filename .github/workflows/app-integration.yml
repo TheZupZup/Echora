@@ -113,6 +113,30 @@ jobs:
       - name: Install dependencies (lockfile-enforced)
         run: flutter pub get --enforce-lockfile
 
+      # `flutter test` finds the activity to launch by looking for a
+      # MAIN/LAUNCHER intent filter on an <activity>, and Linthra keeps that
+      # filter on the launcher-icon <activity-alias> entries instead (one per
+      # icon variant, see the manifest). So the tool stops with "package
+      # identifier or launch activity not found" before any test runs. This
+      # gives MainActivity the filter too, in this job's checkout only: the
+      # manifest people build and ship is untouched.
+      - name: Let flutter test find the launch activity
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          text = manifest.read_text()
+          anchor = 'android:resource="@style/NormalTheme"\n              />'
+          if text.count(anchor) != 1:
+              raise SystemExit("MainActivity's NormalTheme meta-data moved; update this step.")
+          manifest.write_text(text.replace(anchor, anchor + '''
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>''', 1))
+          PY
+
       - name: Run the app integration tests on an emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
