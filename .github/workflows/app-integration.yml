@@ -1,0 +1,148 @@
+name: App integration tests
+
+# Runs the real app and uses it: integration_test/app_test.dart goes through a
+# first launch (onboarding, picking a music folder, the scan, the library, a
+# multi-disc album, a CUE album, playback, pause, next, queue edits, a song
+# ending into the next one) on the production startup graph, with the real
+# Rust core, catalog and audio engine. On Linux it also breaks the Rust tag
+# reader mid-session and checks the library keeps working on its second track.
+#
+# The unit and widget tests in the Flutter job fake the engine and the
+# platform; this is the one place the pieces run together.
+#
+# What it can't check: the sound itself (the Linux run uses libmpv's `null`
+# output, which keeps real timing but has no device behind it), and anything
+# that needs a real phone's MediaStore or a SAF folder grant, such as
+# MediaStore artwork. Those stay manual (docs/development/manual-test-checklist.md).
+#
+# Not path-filtered, for the same reason as the startup benchmark: what it
+# walks through is most of the app, so a path list would be wrong the first
+# time someone moves a file.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux app integration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The same list as linux-desktop-build.yml, which explains each one.
+      - name: Install Linux build dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update || echo 'apt-get update was incomplete; the install below decides'
+          sudo apt-get install -y --no-install-recommends \
+            clang \
+            cmake \
+            ninja-build \
+            pkg-config \
+            libgtk-3-dev \
+            liblzma-dev \
+            libstdc++-12-dev \
+            libsecret-1-dev \
+            libmpv-dev \
+            xauth \
+            xvfb
+
+      - name: Set up Flutter
+        uses: ./.github/actions/setup-flutter
+
+      - name: Enable Linux desktop
+        run: flutter config --enable-linux-desktop
+
+      - name: Install dependencies (lockfile-enforced)
+        run: flutter pub get --enforce-lockfile
+
+      # The test itself takes seconds once built. The limit is for a hang in
+      # libmpv or the display, which would otherwise hold the job for hours.
+      # A desktop-sized screen, so the window gets the layout people use
+      # (xvfb's default is 640x480).
+      - name: Run the app integration tests
+        timeout-minutes: 25
+        run: >-
+          xvfb-run --auto-servernum --server-args='-screen 0 1600x1000x24'
+          flutter test integration_test -d linux
+
+  # The same tests in an Android emulator, through ExoPlayer. Allowed to fail
+  # while it proves it is stable: emulators on shared runners are slower and
+  # flakier than the Linux job, and a red check nobody trusts teaches people
+  # to ignore red checks.
+  #
+  # On Android the test folder is a plain path, so the scan goes through the
+  # file listing rather than MediaStore or SAF, and tags come from file names.
+  # The tag, disc and Rust-fault assertions are Linux-only for that reason.
+  android:
+    name: Android app integration (emulator)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # The emulator needs hardware acceleration, which GitHub's Linux runners
+      # have but don't hand to the runner user by default.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version-file: .java-version
+
+      - name: Set up Flutter
+        uses: ./.github/actions/setup-flutter
+
+      - name: Set up Rust
+        uses: ./.github/actions/setup-rust-android
+
+      - name: Install dependencies (lockfile-enforced)
+        run: flutter pub get --enforce-lockfile
+
+      # `flutter test` finds the activity to launch by looking for a
+      # MAIN/LAUNCHER intent filter on an <activity>, and Linthra keeps that
+      # filter on the launcher-icon <activity-alias> entries instead (one per
+      # icon variant, see the manifest). So the tool stops with "package
+      # identifier or launch activity not found" before any test runs. This
+      # gives MainActivity the filter too, in this job's checkout only: the
+      # manifest people build and ship is untouched.
+      - name: Let flutter test find the launch activity
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          text = manifest.read_text()
+          anchor = 'android:resource="@style/NormalTheme"\n              />'
+          if text.count(anchor) != 1:
+              raise SystemExit("MainActivity's NormalTheme meta-data moved; update this step.")
+          manifest.write_text(text.replace(anchor, anchor + '''
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>''', 1))
+          PY
+
+      - name: Run the app integration tests on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: flutter test integration_test -d emulator-5554

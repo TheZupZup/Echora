@@ -72,20 +72,6 @@ jobs:
       - name: Test the Rust core APK check
         run: python3 test/tooling/check_apk_rust_core_test.py
 
-      # A debug APK does not execute lintVitalRelease. Run that task explicitly
-      # so invalid release-only Android resources fail on the PR instead of
-      # breaking a stable tag after it has already been created.
-      - name: Validate release Android lint
-        working-directory: android
-        run: ./gradlew lintVitalRelease
-
-      # The JVM unit tests under android/app/src/test: the app's plain-Kotlin
-      # parts, such as the SAF cover cache key that has to change when a file
-      # is re-tagged in place (#742).
-      - name: Run Android unit tests
-        working-directory: android
-        run: ./gradlew :app:testDebugUnitTest
-
       # Fail fast if the build produced no usable artifact. The upload step
       # below also guards with if-no-files-found: error, but checking here gives
       # a clearer "build produced nothing" signal independent of the uploader,
@@ -121,6 +107,27 @@ jobs:
       # `python3 scripts/check_android_target_sdk.py --target 37 --min 24 <apk/aab>`.
       - name: Build release App Bundle
         run: flutter build appbundle --release
+
+      # These two call Gradle directly, so they compile whatever
+      # GeneratedPluginRegistrant the last `flutter build` wrote. They run after
+      # the release build on purpose: a debug build registers dev-dependency
+      # plugins (integration_test), which aren't on the release classpath, and
+      # lintVitalRelease then fails to compile. The release build writes the
+      # registrant without them, which the debug unit tests compile fine.
+      #
+      # A debug APK does not execute lintVitalRelease. Run that task explicitly
+      # so invalid release-only Android resources fail on the PR instead of
+      # breaking a stable tag after it has already been created.
+      - name: Validate release Android lint
+        working-directory: android
+        run: ./gradlew lintVitalRelease
+
+      # The JVM unit tests under android/app/src/test: the app's plain-Kotlin
+      # parts, such as the SAF cover cache key that has to change when a file
+      # is re-tagged in place (#742).
+      - name: Run Android unit tests
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest
 
       - name: Check the SDK levels in the built APK and App Bundle
         run: |

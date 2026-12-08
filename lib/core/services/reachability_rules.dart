@@ -35,11 +35,6 @@ abstract final class ReachabilityCore {
       rust.ResolutionErrorKind.values[k.index];
 }
 
-/// A failure that came back faster than this was a refused, cut or reset
-/// connection, not a request that ran into its timeout. The core holds the
-/// same value (`QUICK_FAILURE`).
-const Duration reachabilityQuickFailure = Duration(seconds: 5);
-
 /// Whether a remembered status stops a new attempt before it starts: only a
 /// server-level outage does.
 bool reachabilityFailsFast(ReachabilityStatus? remembered) =>

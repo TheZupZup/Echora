@@ -66,13 +66,6 @@ abstract final class PlexEndpoints {
   static const String widthParam = 'width';
   static const String heightParam = 'height';
 
-  /// Whether the transcoder treats width/height as a *minimum* box the result
-  /// must cover (`1`), and whether it may upscale a smaller source (`1`) —
-  /// mirroring the defaults Plex's own clients (and python-plexapi) send, so the
-  /// request hits the transcoder's best-tested path.
-  static const String minSizeParam = 'minSize';
-  static const String upscaleParam = 'upscale';
-
   // --- Timeline (playback reporting) query keys; see [timeline]. ---
 
   /// The reported item's stable per-server id.
