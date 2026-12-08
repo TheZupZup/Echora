@@ -154,28 +154,6 @@ final maxCacheBytesControllerProvider =
   MaxCacheBytesController.new,
 );
 
-/// Owns the "Allow mobile data" switch: loads the persisted value and writes
-/// changes back through [DownloadPreferences]. When off (the safe default),
-/// downloads and smart pre-cache run only on Wi-Fi.
-class AllowMobileDataController extends AsyncNotifier<bool> {
-  @override
-  Future<bool> build() {
-    return ref.read(downloadPreferencesProvider).allowMobileData();
-  }
-
-  Future<void> setAllowMobileData(bool value) async {
-    await ref.read(downloadPreferencesProvider).setAllowMobileData(value);
-    state = AsyncData<bool>(value);
-    // Downloads queued for Wi-Fi may run now.
-    unawaited(ref.read(downloadRepositoryProvider).retryHeldDownloads());
-  }
-}
-
-final allowMobileDataControllerProvider =
-    AsyncNotifierProvider<AllowMobileDataController, bool>(
-  AllowMobileDataController.new,
-);
-
 /// Owns the "Smart pre-cache" on/off switch: loads the persisted value and
 /// writes changes back through [DownloadPreferences]. When on, the player warms
 /// the next few queued tracks into the cache ahead of play.

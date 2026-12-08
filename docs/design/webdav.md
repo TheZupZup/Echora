@@ -1001,7 +1001,7 @@ Nothing here changes behaviour for an existing provider.
 | `lib/core/services/playback_source_label.dart` | Add the `webdav` case so the "Playing from" badge is honest. |
 | `lib/core/catalog/source_capability.dart` | Add `SourceProviderType.webdav` with a fixed, non-identifying display name, and its `sourceId` mapping. |
 | `lib/features/player/player_providers.dart` | Add the resolver to the remote source router and the downloader to the routing downloader (PR 6). |
-| `lib/core/services/lyrics_resolver.dart` wiring | Register `WebDavLyricsProvider` for `webdav:` tracks (PR 5); until then the existing `NoLyricsProvider` placeholder pattern applies. |
+| `lib/core/services/lyrics_resolver.dart` wiring | Register `WebDavLyricsProvider` for `webdav:` tracks (PR 5); until then `webdav:` tracks have no provider and resolve to no lyrics. |
 | Artwork resolution wiring | Recognize `webdav-art:` at render time alongside `subsonic-cover:` and `plex-thumb:` (PR 5). |
 | `lib/features/settings/` | A new `webdav/` settings section, registered in the settings hub. |
 | `docs/servers/overview.md`, `docs/README.md`, `README.md` | Provider matrix row, docs index entry, feature table row. |

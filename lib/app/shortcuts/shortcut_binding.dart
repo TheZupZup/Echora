@@ -294,9 +294,6 @@ class ShortcutBinding {
   /// modifier here, widening Ctrl+K into Ctrl+Shift+K.
   bool get hasPrimaryModifier => control || alt || meta;
 
-  /// Whether any modifier at all is held, Shift included.
-  bool get hasModifier => control || shift || alt || meta;
-
   /// The activator Flutter matches key events against.
   ///
   /// `includeRepeats: false` is the whole answer to "holding the key fired the
