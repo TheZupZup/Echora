@@ -8,7 +8,7 @@ import '../../../l10n/l10n_context.dart';
 import '../desktop/desktop_notifications_section.dart';
 import '../desktop/desktop_window_section.dart';
 import '../desktop/keyboard_shortcuts_section.dart';
-import '../playback/audio_output_settings_section.dart';
+import '../playback/audio_settings_section.dart';
 import '../playback/playback_settings_section.dart';
 import '../source/default_provider_section.dart';
 import '../source/playback_source_strategy_section.dart';
@@ -17,10 +17,10 @@ import 'settings_detail_scaffold.dart';
 /// The "Music & playback" page of the Settings hub.
 ///
 /// Groups the choices about *which* copy of a song plays and *how* it sounds:
-/// the default source, the playback source strategy, volume normalization, and
-/// (where the platform lets Linthra route audio itself) which output device
-/// plays. Each card is the existing section, unchanged: nothing here touches
-/// the playback engine or provider logic.
+/// the default source, the playback source strategy, the Audio card (volume
+/// normalization and, where the platform lets Linthra route audio itself,
+/// which output device plays) and what happens when a track can't play.
+/// Nothing here touches the playback engine or provider logic.
 ///
 /// On a desktop host it also carries the close-window behaviour: what
 /// closing the window does is a playback choice there, since the answer is
@@ -48,10 +48,9 @@ class MusicAndPlaybackScreen extends ConsumerWidget {
         const SizedBox(height: AppSpacing.md),
         const PlaybackSourceStrategySettingsSection(),
         const SizedBox(height: AppSpacing.md),
-        const PlaybackSettingsSection(),
-        // Renders nothing where output routing belongs to the system (Android).
+        const AudioSettingsSection(),
         const SizedBox(height: AppSpacing.md),
-        const AudioOutputSettingsSection(),
+        const PlaybackSettingsSection(),
         if (host.isDesktop) ...<Widget>[
           const SizedBox(height: AppSpacing.md),
           const DesktopWindowSettingsSection(),

@@ -132,6 +132,7 @@
   "settingsAppInfoCopied": "Infos de l’app copiées dans le presse-papiers.",
   "settingsWhatsNew": "Nouveautés",
   "settingsVersionNumber": "Version {version}",
+  "settingsAudio": "Audio",
   "settingsAudioOutput": "Sortie audio",
   "settingsAudioRefresh": "Actualiser les sorties",
   "settingsAudioIntro": "Choisissez les haut-parleurs, le casque ou le DAC utilisés par Linthra. « Par défaut du système » suit ce que votre bureau utilise.",

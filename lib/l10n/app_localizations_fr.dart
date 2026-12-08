@@ -523,6 +523,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get settingsAudio => 'Audio';
+
+  @override
   String get settingsAudioOutput => 'Sortie audio';
 
   @override

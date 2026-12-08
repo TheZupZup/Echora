@@ -4,20 +4,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/external_link_launcher_provider.dart';
+import 'package:linthra/core/models/audio_stream_quality.dart';
 import 'package:linthra/core/models/custom_theme_settings.dart';
 import 'package:linthra/core/models/github_device_authorization.dart';
 import 'package:linthra/core/models/github_sponsor_status.dart';
 import 'package:linthra/core/models/github_sponsor_verification.dart';
 import 'package:linthra/core/models/theme_mode_preference.dart';
+import 'package:linthra/core/services/audio_quality_probe.dart';
 import 'package:linthra/core/services/external_link_launcher.dart';
 import 'package:linthra/core/services/github_sponsor_client.dart';
 import 'package:linthra/data/repositories/app_icon_variant_store_provider.dart';
+import 'package:linthra/data/repositories/audio_quality_probe_provider.dart';
 import 'package:linthra/data/repositories/custom_theme_store_provider.dart';
 import 'package:linthra/data/repositories/github_sponsor_token_store_provider.dart';
 import 'package:linthra/data/repositories/in_memory_app_icon_variant_store.dart';
 import 'package:linthra/data/repositories/in_memory_custom_theme_store.dart';
 import 'package:linthra/data/repositories/in_memory_github_sponsor_token_store.dart';
+import 'package:linthra/data/repositories/in_memory_playback_preferences.dart';
 import 'package:linthra/data/repositories/in_memory_theme_mode_store.dart';
+import 'package:linthra/data/repositories/playback_preferences_provider.dart';
 import 'package:linthra/data/repositories/theme_mode_store_provider.dart';
 import 'package:linthra/data/services/github_sponsor_client_provider.dart';
 import 'package:linthra/features/appearance/app_icon_controller.dart';
@@ -27,6 +32,7 @@ import 'package:linthra/features/appearance/custom_theme_controller.dart';
 import 'package:linthra/features/appearance/linthra_logo_mark.dart';
 import 'package:linthra/features/appearance/theme_mode_controller.dart';
 import 'package:linthra/features/settings/hub/about_screen.dart';
+import 'package:linthra/features/settings/playback/show_audio_quality_controller.dart';
 import 'package:linthra/features/support/github_sponsor_config.dart';
 import 'package:linthra/features/support/github_sponsor_controller.dart';
 import 'package:linthra/features/support/support_actions_provider.dart';
@@ -64,6 +70,20 @@ class _OfflineSponsorClient implements GitHubSponsorClient {
   @override
   Future<GitHubSponsorVerification> verifySponsorship(String accessToken) =>
       throw UnimplementedError();
+}
+
+/// A probe for an engine that can report, so "Show audio quality" is offered.
+class _ReadableEngine implements AudioQualityProbe {
+  const _ReadableEngine();
+
+  @override
+  bool get isAvailable => true;
+
+  @override
+  AudioStreamQuality? current() => null;
+
+  @override
+  Stream<void> changes() => const Stream<void>.empty();
 }
 
 void main() {
@@ -480,6 +500,65 @@ void main() {
       expect(find.textContaining('follows your device'), findsNothing);
       expect(
           find.textContaining('always uses the light theme'), findsOneWidget);
+    });
+
+    group('Show audio quality', () {
+      late InMemoryPlaybackPreferences preferences;
+
+      Future<ProviderContainer> pumpQuality(
+        WidgetTester tester, {
+        bool engineReports = true,
+        bool saved = false,
+      }) {
+        preferences = InMemoryPlaybackPreferences(showAudioQuality: saved);
+        return pump(
+          tester,
+          extraOverrides: <Override>[
+            playbackPreferencesProvider.overrideWithValue(preferences),
+            if (engineReports)
+              audioQualityProbeProvider
+                  .overrideWithValue(const _ReadableEngine()),
+          ],
+        );
+      }
+
+      testWidgets('is not offered where the engine cannot report',
+          (tester) async {
+        await pumpQuality(tester, engineReports: false);
+        expect(find.text('Show audio quality'), findsNothing);
+      });
+
+      testWidgets('is offered off by default', (tester) async {
+        await pumpQuality(tester);
+        final SwitchListTile tile = tester.widget(
+          find.widgetWithText(SwitchListTile, 'Show audio quality'),
+        );
+        expect(tile.value, isFalse);
+      });
+
+      testWidgets('keeps a choice saved before it moved here', (tester) async {
+        await pumpQuality(tester, saved: true);
+        final SwitchListTile tile = tester.widget(
+          find.widgetWithText(SwitchListTile, 'Show audio quality'),
+        );
+        expect(tile.value, isTrue);
+      });
+
+      testWidgets('persists both ways', (tester) async {
+        final ProviderContainer container = await pumpQuality(tester);
+
+        await tester.tap(find.text('Show audio quality'));
+        await tester.pumpAndSettle();
+        expect(await preferences.showAudioQuality(), isTrue);
+        expect(
+          container.read(showAudioQualityControllerProvider).valueOrNull,
+          isTrue,
+        );
+
+        await tester.tap(find.text('Show audio quality'));
+        await tester.pumpAndSettle();
+        expect(await preferences.showAudioQuality(), isFalse);
+      });
     });
   });
 
