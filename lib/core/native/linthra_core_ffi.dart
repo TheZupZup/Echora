@@ -731,6 +731,7 @@ final class LinthraUnifyResult extends Opaque {}
       Pointer<Uint32>,
       Pointer<Int64>,
       Pointer<Int64>,
+      Pointer<Int64>,
       Size,
     )>(symbol: 'linthra_unify_tracks')
 external Pointer<LinthraUnifyResult> linthraUnifyTracks(
@@ -741,6 +742,7 @@ external Pointer<LinthraUnifyResult> linthraUnifyTracks(
   Pointer<Uint32> ranks,
   Pointer<Int64> durations,
   Pointer<Int64> trackNumbers,
+  Pointer<Int64> discNumbers,
   int count,
 );
 
@@ -763,6 +765,17 @@ external Pointer<Uint32> linthraUnifyStarts(Pointer<LinthraUnifyResult> result);
 external Pointer<Uint32> linthraUnifyIndices(
   Pointer<LinthraUnifyResult> result,
 );
+
+@Native<Pointer<Uint32> Function(Pointer<LinthraUnifyResult>)>(
+  symbol: 'linthra_unify_album_from',
+  isLeaf: true,
+)
+external Pointer<Uint32> linthraUnifyAlbumFrom(
+  Pointer<LinthraUnifyResult> result,
+);
+
+/// `NO_ALBUM` on the Rust side: a track that keeps its own album.
+const int linthraUnifyNoAlbum = 0xFFFFFFFF;
 
 @Native<Void Function(Pointer<LinthraUnifyResult>)>(
   symbol: 'linthra_unify_free',

@@ -6,17 +6,28 @@ import 'package:ffi/ffi.dart';
 
 import 'linthra_core_ffi.dart';
 
-/// What the Rust unifier reads of one catalog row.
+/// What the Rust unifier reads of one catalog row. [albumId], [albumArtist]
+/// and [discNumber] only count for [NativeTrackUnifier.unify]; the playing
+/// match reads the rest.
 typedef NativeUnifyTrack = ({
   String uri,
   String title,
   String artist,
   String album,
+  String albumId,
+  String albumArtist,
   int source,
   int rank,
   int durationSeconds,
   int? trackNumber,
+  int? discNumber,
 });
+
+/// What the Rust unifier makes of a catalog: the library rows, each a list
+/// of indices into the tracks, and for each track the index of the track
+/// whose album id it shows (its album is held by more than one server), or
+/// null to keep its own.
+typedef NativeUnified = ({List<List<int>> rows, List<int?> albumFrom});
 
 /// Merges one song's copies from different servers in the Rust core
 /// (native/linthra_core/src/track_unifier.rs). Use `unifyTracks` and
@@ -27,11 +38,11 @@ typedef NativeUnifyTrack = ({
 abstract final class NativeTrackUnifier {
   static const int _noNumber = -0x8000000000000000;
 
-  /// The library rows, each a list of indices into [tracks].
-  static List<List<int>> unify(List<NativeUnifyTrack> tracks) {
+  /// The library [tracks] make.
+  static NativeUnified unify(List<NativeUnifyTrack> tracks) {
     final int count = tracks.length;
     final BytesBuilder text = BytesBuilder(copy: false);
-    final Uint32List spans = Uint32List(8 * count);
+    final Uint32List spans = Uint32List(12 * count);
     void add(int at, String part) {
       final Uint8List bytes = utf8.encode(part);
       spans[at] = text.length;
@@ -41,10 +52,12 @@ abstract final class NativeTrackUnifier {
 
     for (int i = 0; i < count; i++) {
       final NativeUnifyTrack t = tracks[i];
-      add(8 * i, t.uri);
-      add(8 * i + 2, t.title);
-      add(8 * i + 4, t.artist);
-      add(8 * i + 6, t.album);
+      add(12 * i, t.uri);
+      add(12 * i + 2, t.title);
+      add(12 * i + 4, t.artist);
+      add(12 * i + 6, t.album);
+      add(12 * i + 8, t.albumId);
+      add(12 * i + 10, t.albumArtist);
     }
     final Uint8List bytes = text.toBytes();
     return using((Arena arena) {
@@ -56,12 +69,14 @@ abstract final class NativeTrackUnifier {
       final Pointer<Uint32> ranks = arena<Uint32>(count + 1);
       final Pointer<Int64> durations = arena<Int64>(count + 1);
       final Pointer<Int64> numbers = arena<Int64>(count + 1);
+      final Pointer<Int64> discs = arena<Int64>(count + 1);
       for (int i = 0; i < count; i++) {
         final NativeUnifyTrack t = tracks[i];
         sources[i] = t.source;
         ranks[i] = t.rank;
         durations[i] = t.durationSeconds;
         numbers[i] = t.trackNumber ?? _noNumber;
+        discs[i] = t.discNumber ?? _noNumber;
       }
       final Pointer<LinthraUnifyResult> result = linthraUnifyTracks(
         textPointer,
@@ -71,6 +86,7 @@ abstract final class NativeTrackUnifier {
         ranks,
         durations,
         numbers,
+        discs,
         count,
       );
       // Refused (the two sides of the ABI disagree), or Rust's safe answer
@@ -84,10 +100,18 @@ abstract final class NativeTrackUnifier {
             linthraUnifyStarts(result).asTypedList(rows + 1);
         final Uint32List indices =
             linthraUnifyIndices(result).asTypedList(starts[rows]);
-        return <List<int>>[
-          for (int r = 0; r < rows; r++)
-            List<int>.of(indices.sublist(starts[r], starts[r + 1])),
-        ];
+        final Uint32List albumFrom =
+            linthraUnifyAlbumFrom(result).asTypedList(count);
+        return (
+          rows: <List<int>>[
+            for (int r = 0; r < rows; r++)
+              List<int>.of(indices.sublist(starts[r], starts[r + 1])),
+          ],
+          albumFrom: <int?>[
+            for (final int from in albumFrom)
+              from == linthraUnifyNoAlbum ? null : from,
+          ],
+        );
       } finally {
         linthraUnifyFree(result);
       }

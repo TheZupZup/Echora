@@ -17,13 +17,21 @@
 //! Text is read with the search tokenizer ([crate::normalize]), which keeps
 //! the letters of every script, so a song tagged in Cyrillic, Greek or CJK
 //! merges like a Latin-tagged one.
+//!
+//! Inside one album that two servers both hold ([crate::album_merge]), the
+//! album already says the songs belong together, so a song there merges on its
+//! title alone: the same words, no conflicting disc or track number, and no
+//! length gap past two seconds when both servers report one. That catches the
+//! copies the score misses, a backup server that reports no length or a
+//! different artist spelling, without loosening anything outside the album.
 
 use std::collections::{HashMap, HashSet};
 
+use crate::album_merge::{self, AlbumTrack};
 use crate::normalize::normalized_tokens;
 
 /// What the unifier needs to know about one catalog row.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 pub struct UnifyTrack<'a> {
     pub uri: &'a str,
     /// The server it comes from; two copies from one server never merge.
@@ -35,11 +43,41 @@ pub struct UnifyTrack<'a> {
     pub album: &'a str,
     pub duration_secs: i64,
     pub track_number: Option<i64>,
+    /// The server's album id (`jellyfin:al-1`), empty when it reported none.
+    pub album_id: &'a str,
+    pub album_artist: &'a str,
+    pub disc_number: Option<i64>,
+}
+
+impl UnifyTrack<'_> {
+    fn album_track(&self) -> AlbumTrack<'_> {
+        AlbumTrack {
+            source: self.source,
+            rank: self.rank,
+            album_id: self.album_id,
+            album: self.album,
+            artist: self.artist,
+            album_artist: self.album_artist,
+        }
+    }
+}
+
+/// The library the catalog makes.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Unified {
+    /// Each row a list of indices into the tracks: one track that merges
+    /// with nothing, or every copy of a song found on two or more servers,
+    /// best-preferred first. In the order of each row's first track.
+    pub rows: Vec<Vec<u32>>,
+    /// For each track, the track whose album id it shows when its album is
+    /// held by more than one server ([album_merge::merge]); None to keep its
+    /// own.
+    pub album_from: Vec<Option<u32>>,
 }
 
 /// Copies whose lengths differ by more than this are different songs (a radio
 /// edit and an extended mix); a re-encode can move a length by a second.
-const NEAR_DURATION_SECS: i64 = 2;
+const NEAR_DURATION_SECS: u64 = 2;
 const W_TITLE: f64 = 0.45;
 const W_ALBUM: f64 = 0.30;
 const W_ARTIST: f64 = 0.25;
@@ -172,15 +210,14 @@ fn containment(a: &HashSet<String>, b: &HashSet<String>) -> f64 {
 }
 
 /// How confidently two eligible rows are the same song, in [0, 1]; 0 for a
-/// veto (lengths more than two seconds apart, or conflicting track numbers).
+/// veto (lengths more than two seconds apart, or conflicting track or disc
+/// numbers).
 fn score(a: &UnifyTrack, ia: &Identity, b: &UnifyTrack, ib: &Identity) -> f64 {
-    if (a.duration_secs - b.duration_secs).abs() > NEAR_DURATION_SECS {
+    if a.duration_secs.abs_diff(b.duration_secs) > NEAR_DURATION_SECS {
         return 0.0;
     }
-    if let (Some(na), Some(nb)) = (a.track_number, b.track_number) {
-        if na != nb {
-            return 0.0;
-        }
+    if !agree(a.track_number, b.track_number) || !agree(a.disc_number, b.disc_number) {
+        return 0.0;
     }
     let title = if ia.title == ib.title {
         1.0
@@ -214,18 +251,87 @@ fn utf16_cmp(a: &str, b: &str) -> std::cmp::Ordering {
     a.encode_utf16().cmp(b.encode_utf16())
 }
 
-/// The library rows `tracks` make: each a list of indices into `tracks`. A
-/// row of one for a track that merges with nothing; for a song found on two
-/// or more servers, every copy, best-preferred first. Rows come in the order
-/// of each one's first track.
-pub fn unify(tracks: &[UnifyTrack]) -> Vec<Vec<u32>> {
+/// The library `tracks` make: its rows, and which albums two servers share.
+pub fn unify(tracks: &[UnifyTrack]) -> Unified {
     let identities: Vec<Identity> = tracks.iter().map(Identity::of).collect();
+    let album_tracks: Vec<AlbumTrack> = tracks.iter().map(UnifyTrack::album_track).collect();
+    let album_from = album_merge::merge(&album_tracks);
+    let merged_album = album_merge::merged_album_of(&album_tracks, &album_from);
 
-    // Block: only rows that share an artist's first word and a title's first
-    // word are ever compared.
+    let by_preference = |&a: &usize, &b: &usize| {
+        tracks[a]
+            .rank
+            .cmp(&tracks[b].rank)
+            .then_with(|| utf16_cmp(tracks[a].uri, tracks[b].uri))
+    };
+
+    // Each block's rows join groups the same way: each joins the first group
+    // whose anchor (its most preferred copy) it matches and whose server it
+    // doesn't already have, else starts its own.
+    let place = |groups: &mut Vec<Vec<usize>>,
+                 members: &mut Vec<usize>,
+                 matches: &dyn Fn(usize, usize) -> bool| {
+        members.sort_by(by_preference);
+        let first_group = groups.len();
+        for &i in members.iter() {
+            let target = (first_group..groups.len()).find(|&g| {
+                let group = &groups[g];
+                !group.iter().any(|&m| tracks[m].source == tracks[i].source) && matches(group[0], i)
+            });
+            match target {
+                Some(g) => groups[g].push(i),
+                None => groups.push(vec![i]),
+            }
+        }
+    };
+    let mut groups: Vec<Vec<usize>> = Vec::new();
+
+    // First, songs inside an album two servers share, by title.
+    let mut album_blocks: HashMap<(u32, &[String]), Vec<usize>> = HashMap::new();
+    let mut album_block_order: Vec<(u32, &[String])> = Vec::new();
+    for (i, album) in merged_album.iter().enumerate() {
+        let (Some(album), false) = (album, identities[i].title.is_empty()) else {
+            continue;
+        };
+        let key = (*album, identities[i].title.as_slice());
+        album_blocks
+            .entry(key)
+            .or_insert_with(|| {
+                album_block_order.push(key);
+                Vec::new()
+            })
+            .push(i);
+    }
+    for key in album_block_order {
+        let mut members = album_blocks.remove(&key).unwrap_or_default();
+        // A title one server uses twice on the album (two `Intro`s) only
+        // merges on agreeing track numbers.
+        let mut per_source: HashMap<u32, usize> = HashMap::new();
+        for &m in &members {
+            *per_source.entry(tracks[m].source).or_default() += 1;
+        }
+        let repeated = per_source.values().any(|&n| n > 1);
+        let matches =
+            |anchor: usize, i: usize| same_album_song(&tracks[anchor], &tracks[i], repeated);
+        place(&mut groups, &mut members, &matches);
+    }
+    // Every group so far came from the album pass: its merged rows sit out
+    // the second.
+    let merged: HashSet<usize> = groups
+        .iter()
+        .filter(|g| g.len() > 1)
+        .flatten()
+        .copied()
+        .collect();
+
+    // Then every other row, by score. Block: only rows that share an
+    // artist's first word and a title's first word are ever compared.
     let mut blocks: HashMap<&str, Vec<usize>> = HashMap::new();
     let mut block_order: Vec<&str> = Vec::new();
     for (i, identity) in identities.iter().enumerate() {
+        if merged.contains(&i) {
+            continue;
+        }
         if let Some(key) = identity.block.as_deref() {
             blocks
                 .entry(key)
@@ -236,44 +342,23 @@ pub fn unify(tracks: &[UnifyTrack]) -> Vec<Vec<u32>> {
                 .push(i);
         }
     }
-
-    let by_preference = |&a: &usize, &b: &usize| {
-        tracks[a]
-            .rank
-            .cmp(&tracks[b].rank)
-            .then_with(|| utf16_cmp(tracks[a].uri, tracks[b].uri))
-    };
-
-    // Within a block: each row joins the first group whose anchor (its most
-    // preferred copy) it confidently matches and whose server it doesn't
-    // already have, else starts its own.
-    let mut group_of_uri: HashMap<&str, usize> = HashMap::new();
-    let mut groups: Vec<Vec<usize>> = Vec::new();
     for key in block_order {
         let mut members = blocks.remove(key).unwrap_or_default();
-        members.sort_by(by_preference);
-        let first_group = groups.len();
-        for i in members {
-            let target = (first_group..groups.len()).find(|&g| {
-                let group = &groups[g];
-                let anchor = group[0];
-                !group.iter().any(|&m| tracks[m].source == tracks[i].source)
-                    && score(
-                        &tracks[anchor],
-                        &identities[anchor],
-                        &tracks[i],
-                        &identities[i],
-                    ) >= MATCH_SCORE
-            });
-            match target {
-                Some(g) => groups[g].push(i),
-                None => groups.push(vec![i]),
-            }
-        }
-        for (g, group) in groups.iter().enumerate().skip(first_group) {
-            for &m in group {
-                group_of_uri.insert(tracks[m].uri, g);
-            }
+        let matches = |anchor: usize, i: usize| {
+            score(
+                &tracks[anchor],
+                &identities[anchor],
+                &tracks[i],
+                &identities[i],
+            ) >= MATCH_SCORE
+        };
+        place(&mut groups, &mut members, &matches);
+    }
+
+    let mut group_of_uri: HashMap<&str, usize> = HashMap::new();
+    for (g, group) in groups.iter().enumerate() {
+        for &m in group {
+            group_of_uri.insert(tracks[m].uri, g);
         }
     }
 
@@ -300,7 +385,31 @@ pub fn unify(tracks: &[UnifyTrack]) -> Vec<Vec<u32>> {
             _ => rows.push(vec![i as u32]),
         }
     }
-    rows
+    Unified { rows, album_from }
+}
+
+/// Whether two copies of one title, from two servers, on an album both hold
+/// are the same song: no disc or track number that disagrees (and agreeing
+/// track numbers when `repeated`, a server using the title twice), and
+/// lengths within [NEAR_DURATION_SECS] when both servers report one.
+fn same_album_song(a: &UnifyTrack, b: &UnifyTrack, repeated: bool) -> bool {
+    if repeated && (a.track_number.is_none() || b.track_number.is_none()) {
+        return false;
+    }
+    if !agree(a.track_number, b.track_number) || !agree(a.disc_number, b.disc_number) {
+        return false;
+    }
+    a.duration_secs <= 0
+        || b.duration_secs <= 0
+        || a.duration_secs.abs_diff(b.duration_secs) <= NEAR_DURATION_SECS
+}
+
+/// Two numbers that don't conflict: equal, or one of them unknown.
+fn agree(x: Option<i64>, y: Option<i64>) -> bool {
+    match (x, y) {
+        (Some(x), Some(y)) => x == y,
+        _ => true,
+    }
 }
 
 #[cfg(test)]
@@ -323,6 +432,7 @@ mod tests {
             album,
             duration_secs: 200,
             track_number: None,
+            ..UnifyTrack::default()
         }
     }
 
@@ -356,7 +466,7 @@ mod tests {
         ];
         // The two Jellyfin rows never merge with each other; the Subsonic one
         // joins the first.
-        assert_eq!(unify(&tracks), vec![vec![0, 1], vec![2]]);
+        assert_eq!(unify(&tracks).rows, vec![vec![0, 1], vec![2]]);
     }
 
     #[test]
@@ -367,7 +477,7 @@ mod tests {
             track("jellyfin:2", 0, "夜に駆ける", "YOASOBI", "THE BOOK"),
             track("subsonic:2", 1, "夜に駆ける", "YOASOBI", "THE BOOK"),
         ];
-        assert_eq!(unify(&tracks), vec![vec![0, 1], vec![2, 3]]);
+        assert_eq!(unify(&tracks).rows, vec![vec![0, 1], vec![2, 3]]);
     }
 
     #[test]
@@ -375,11 +485,11 @@ mod tests {
         let mut a = track("jellyfin:1", 0, "Song", "Artist", "Album");
         let mut b = track("subsonic:1", 1, "Song", "Artist", "Album");
         b.duration_secs = 260;
-        assert_eq!(unify(&[a.clone(), b.clone()]), vec![vec![0], vec![1]]);
+        assert_eq!(unify(&[a.clone(), b.clone()]).rows, vec![vec![0], vec![1]]);
         b.duration_secs = 201;
         a.track_number = Some(1);
         b.track_number = Some(2);
-        assert_eq!(unify(&[a, b]), vec![vec![0], vec![1]]);
+        assert_eq!(unify(&[a, b]).rows, vec![vec![0], vec![1]]);
     }
 }
 
@@ -397,6 +507,7 @@ mod current_playback_tests {
             album: "The Search",
             duration_secs: 180,
             track_number: number,
+            ..UnifyTrack::default()
         }
     }
 

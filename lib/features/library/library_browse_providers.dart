@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/catalog/library_grouping.dart';
+import '../../core/catalog/logical_track.dart';
 import '../../core/models/album.dart';
 import '../../core/models/artist.dart';
 import 'unified_library_providers.dart';
@@ -33,6 +34,20 @@ final libraryAlbumIdsProvider = Provider<Set<String>>((ref) {
   return <String>{
     for (final Album album in ref.watch(libraryAlbumsProvider)) album.id,
   };
+});
+
+/// The album page each library copy belongs to, by `Track.uri`: a song's
+/// every server copy opens the album its library row shows, so the backup's
+/// copy of a song on an album both servers hold opens that one album.
+final libraryAlbumIdByUriProvider = Provider<Map<String, String>>((ref) {
+  final Map<String, String> byUri = <String, String>{};
+  for (final LogicalTrack song in ref.watch(libraryLogicalTracksProvider)) {
+    final String album = albumIdForTrack(song.displayTrack);
+    for (final String uri in song.allTrackUris) {
+      byUri[uri] = album;
+    }
+  }
+  return byUri;
 });
 
 /// The artist ids the catalog can open a page for. See [libraryAlbumIdsProvider].

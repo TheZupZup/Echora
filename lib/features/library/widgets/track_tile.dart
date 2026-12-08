@@ -414,7 +414,13 @@ class _OverflowMenu extends ConsumerWidget {
 /// that moment. Both detail screens derive their ids the same way, so a hit
 /// here is the page the Albums tab would have opened.
 bool _hasAlbumPage(WidgetRef ref, Track track) =>
-    ref.read(libraryAlbumIdsProvider).contains(albumIdForTrack(track));
+    ref.read(libraryAlbumIdsProvider).contains(_albumPageId(ref, track));
+
+/// The album page [track] opens: the one its library row shows, so the
+/// backup server's copy of a song opens the album both servers share. A
+/// track the library doesn't hold falls back to its own album id.
+String _albumPageId(WidgetRef ref, Track track) =>
+    ref.read(libraryAlbumIdByUriProvider)[track.uri] ?? albumIdForTrack(track);
 
 /// Whether this track's artist has a page to open. See [_hasAlbumPage].
 bool _hasArtistPage(WidgetRef ref, Track track) =>
@@ -548,7 +554,7 @@ Future<void> _runTrackAction(
       // The same derived ids the Albums and Artists grids route with, so the
       // menu lands on exactly the page those tabs would have opened.
       unawaited(
-        context.push(AppRoutes.albumDetailPath(albumIdForTrack(track))),
+        context.push(AppRoutes.albumDetailPath(_albumPageId(ref, track))),
       );
     case _TrackAction.showArtist:
       unawaited(

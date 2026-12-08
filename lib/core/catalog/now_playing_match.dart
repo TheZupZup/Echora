@@ -46,8 +46,11 @@ NativeUnifyTrack _native(Track track) => (
       title: track.title,
       artist: track.artistName ?? '',
       album: track.albumName ?? '',
+      albumId: '',
+      albumArtist: '',
       source: 0,
       rank: 0,
       durationSeconds: track.duration.inSeconds,
       trackNumber: track.trackNumber,
+      discNumber: null,
     );

@@ -8,6 +8,7 @@
 
 use std::collections::{BTreeMap, HashSet};
 
+pub mod album_merge;
 pub mod api;
 pub mod artwork_cache;
 pub mod audio_focus;
@@ -108,6 +109,8 @@ pub mod track_end;
 #[cfg(test)]
 mod track_end_cases_test;
 pub mod track_unifier;
+#[cfg(test)]
+mod track_unifier_cases_test;
 pub mod typos;
 mod url;
 

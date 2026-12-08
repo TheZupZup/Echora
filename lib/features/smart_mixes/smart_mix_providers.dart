@@ -2,6 +2,8 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/catalog/source_priority.dart';
+import '../../core/catalog/track_unifier.dart';
 import '../../core/models/play_history.dart';
 import '../../core/models/smart_playlist.dart';
 import '../../core/models/track.dart';
@@ -13,6 +15,7 @@ import '../../data/repositories/music_library_repository_provider.dart';
 import '../../data/repositories/play_history_repository_provider.dart';
 import '../library/library_controller.dart';
 import '../library/library_state.dart';
+import '../library/source_preference_controller.dart';
 import '../player/favorites_providers.dart';
 
 /// The shared resolver. Stateless and const, so every mix is computed the same
@@ -85,11 +88,12 @@ typedef SmartMixSummary = ({SmartPlaylist mix, int trackCount});
 /// (even empty ones) so the section is stable and discoverable; an empty mix
 /// presents a friendly empty state when opened.
 final smartMixesProvider = FutureProvider<List<SmartMixSummary>>((ref) async {
+  final SourcePriority priority = ref.watch(librarySourcePriorityProvider);
   final SmartPlaylistInputs inputs =
       await ref.watch(smartPlaylistInputsProvider.future);
   return <SmartMixSummary>[
     for (final SmartPlaylist mix in SmartPlaylist.all)
-      (mix: mix, trackCount: _resolve(mix.kind, inputs).length),
+      (mix: mix, trackCount: _resolve(mix.kind, inputs, priority).length),
   ];
 });
 
@@ -101,32 +105,44 @@ final smartPlaylistTracksProvider = FutureProvider.autoDispose
         (ref, SmartPlaylistKind kind) async {
   // The random mix needs only the catalog; not watching the other signals
   // keeps it from reshuffling when an unrelated favourite or play is recorded.
+  final SourcePriority priority = ref.watch(librarySourcePriorityProvider);
   if (kind == SmartPlaylistKind.random) {
     final library = ref.watch(musicLibraryRepositoryProvider);
     final List<Track> allTracks = await library.getAllTracks();
-    return _resolver.resolve(
-      kind,
-      allTracks: allTracks,
-      history: PlayHistory.empty,
-      addedAt: const <String, DateTime>{},
-      favoriteIds: const <String>{},
-      downloadedKeys: const <String>{},
-      random: Random(),
+    return oneCopyPerSong(
+      _resolver.resolve(
+        kind,
+        allTracks: allTracks,
+        history: PlayHistory.empty,
+        addedAt: const <String, DateTime>{},
+        favoriteIds: const <String>{},
+        downloadedKeys: const <String>{},
+        random: Random(),
+      ),
+      priority,
     );
   }
   final SmartPlaylistInputs inputs =
       await ref.watch(smartPlaylistInputsProvider.future);
-  return _resolve(kind, inputs);
+  return _resolve(kind, inputs, priority);
 });
 
-List<Track> _resolve(SmartPlaylistKind kind, SmartPlaylistInputs inputs) {
-  return _resolver.resolve(
-    kind,
-    allTracks: inputs.allTracks,
-    history: inputs.history,
-    addedAt: inputs.addedAt,
-    favoriteIds: inputs.favoriteIds,
-    downloadedKeys: inputs.downloadedKeys,
-    random: Random(),
+/// The mix's tracks, a song held by a main server and its backup once.
+List<Track> _resolve(
+  SmartPlaylistKind kind,
+  SmartPlaylistInputs inputs,
+  SourcePriority priority,
+) {
+  return oneCopyPerSong(
+    _resolver.resolve(
+      kind,
+      allTracks: inputs.allTracks,
+      history: inputs.history,
+      addedAt: inputs.addedAt,
+      favoriteIds: inputs.favoriteIds,
+      downloadedKeys: inputs.downloadedKeys,
+      random: Random(),
+    ),
+    priority,
   );
 }
