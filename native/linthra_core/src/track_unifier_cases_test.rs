@@ -69,5 +69,5 @@ fn replays_every_shared_case() {
             other => panic!("unknown line kind {other:?}"),
         }
     }
-    assert_eq!(replayed, 14);
+    assert_eq!(replayed, 17);
 }

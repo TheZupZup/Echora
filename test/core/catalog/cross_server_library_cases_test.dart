@@ -57,6 +57,6 @@ void main() {
           fail('unknown line kind ${f[0]}');
       }
     }
-    expect(replayed, 14);
+    expect(replayed, 17);
   });
 }

@@ -99,13 +99,23 @@ struct Identity {
 impl Identity {
     fn of(track: &UnifyTrack) -> Self {
         let artist_tokens = normalized_tokens(track.artist);
-        let album_tokens = normalized_tokens(track.album);
+        // An edition (`(Deluxe)`, `- 2019 Remaster`) says nothing about which
+        // song this is.
+        let album_tokens = normalized_tokens(album_merge::edition_free(track.album));
         let title = core_title_tokens(track.title);
         let block = (track.duration_secs > 0
             && !artist_tokens.is_empty()
             && !album_tokens.is_empty()
             && !title.is_empty())
-        .then(|| format!("{}|{}", artist_tokens[0], title[0]));
+        .then(|| {
+            // `The Beatles` and `Beatles` block together.
+            let lead = match artist_tokens.as_slice() {
+                [the, next, ..] if the == "the" => next,
+                [first, ..] => first,
+                [] => unreachable!("checked above"),
+            };
+            format!("{lead}|{}", title[0])
+        });
         Identity {
             artist: artist_tokens
                 .into_iter()
@@ -255,8 +265,9 @@ fn utf16_cmp(a: &str, b: &str) -> std::cmp::Ordering {
 pub fn unify(tracks: &[UnifyTrack]) -> Unified {
     let identities: Vec<Identity> = tracks.iter().map(Identity::of).collect();
     let album_tracks: Vec<AlbumTrack> = tracks.iter().map(UnifyTrack::album_track).collect();
-    let album_from = album_merge::merge(&album_tracks);
-    let merged_album = album_merge::merged_album_of(&album_tracks, &album_from);
+    let mut albums = album_merge::Catalog::new(&album_tracks);
+    albums.merge_titles();
+    let merged_album = album_merge::merged_album_of(&album_tracks, &albums.adopted());
 
     let by_preference = |&a: &usize, &b: &usize| {
         tracks[a]
@@ -385,7 +396,12 @@ pub fn unify(tracks: &[UnifyTrack]) -> Unified {
             _ => rows.push(vec![i as u32]),
         }
     }
-    Unified { rows, album_from }
+    // Editions merge last: they need the songs matched across them.
+    albums.merge_editions(&rows);
+    Unified {
+        rows,
+        album_from: albums.adopted(),
+    }
 }
 
 /// Whether two copies of one title, from two servers, on an album both hold

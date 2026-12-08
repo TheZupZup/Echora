@@ -59,11 +59,30 @@ track	subsonic:s1	1	1	Dancing Queen	ABBA	Greatest Hits	ABBA	subsonic:gh	231	1	-
 rows	0 1
 albums	- -
 
-case	a deluxe edition is another album, though its songs still merge by score
+case	a deluxe edition sharing a song with the plain one is the same album
 track	jellyfin:j1	0	0	Hello	Adele	25	Adele	jellyfin:25	295	1	-
-track	subsonic:s1	1	1	Hello	Adele	25 (Deluxe)	Adele	subsonic:25d	295	1	-
+track	subsonic:s1	1	1	Hello	Adele	25 (Deluxe Edition)	Adele	subsonic:25d	295	1	-
+track	subsonic:s2	1	1	Love in the Dark	Adele	25 (Deluxe Edition)	Adele	subsonic:25d	286	10	-
+rows	0,1 2
+albums	0 0 0
+
+case	a deluxe edition sharing no song stays its own album
+track	jellyfin:j1	0	0	Hello	Adele	25	Adele	jellyfin:25	295	1	-
+track	subsonic:s1	1	1	Love in the Dark	Adele	25 (Deluxe)	Adele	subsonic:25d	286	10	-
+rows	0 1
+albums	- -
+
+case	a re-recording is another album, not an edition
+track	jellyfin:j1	0	0	Love Story	Taylor Swift	Fearless	Taylor Swift	jellyfin:f	235	3	-
+track	subsonic:s1	1	1	Love Story	Taylor Swift	Fearless (Taylor's Version)	Taylor Swift	subsonic:ftv	235	3	-
 rows	0,1
 albums	- -
+
+case	a remaster after a dash and a bracketed bonus edition, in either order
+track	subsonic:s1	1	1	Come Together	The Beatles	Abbey Road - 2019 Remaster		subsonic:ar	259	1	-
+track	jellyfin:j1	0	0	Come Together	Beatles	Abbey Road [Super Deluxe]	The Beatles	jellyfin:ar	259	1	-
+rows	1,0
+albums	1 1
 
 case	a compilation whose tracks share no artist never merges
 track	jellyfin:j1	0	0	Song A	Sia	Now 100		jellyfin:n	200	1	-

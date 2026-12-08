@@ -8,25 +8,37 @@
 //! opens a second album with the same title.
 //!
 //! So albums from different servers are merged here when they are plainly the
-//! same album: the same title and a compatible artist. The rules lean towards
-//! leaving two albums apart:
+//! same album, in two passes that both lean towards leaving albums apart.
+//!
+//! The title pass ([Catalog::merge_titles]) runs before songs are matched:
 //!
 //! - Two albums of one server never merge, whatever they are called.
-//! - The title must match word for word (after case and accents fold), so
-//!   `25` and `25 (Deluxe)` stay two albums.
+//! - The title must match word for word (after case and accents fold).
 //! - The artist must be known and the same words on both sides: an album
 //!   artist on one server can stand against the artist every track shares
-//!   on the other, and `feat.` guests drop out. An album whose tracks share
-//!   no artist (a compilation with no album artist) never merges.
+//!   on the other; `feat.` guests, `and` and a leading `The` drop out. An
+//!   album whose tracks share no artist (a compilation with no album artist)
+//!   never merges.
 //! - When a server has two albums that could join the same album on the other
 //!   (two `Greatest Hits` by one artist, say), none of them merge.
+//!
+//! The edition pass ([Catalog::merge_editions]) runs once songs are matched.
+//! `25` on one server and `25 (Deluxe Edition)` on the other merge only when
+//! the titles agree once edition words in a trailing bracket or after a
+//! dash are set aside, the artist matches as above, and at least one song
+//! was matched across the two. A deluxe edition nobody shares a song with
+//! stays its own album.
 //!
 //! A merged album takes the album id of its most preferred server that has
 //! one, so the Library's album ids, routes and Android Auto ids keep working
 //! unchanged. The rows themselves are never touched: every copy keeps its own
 //! uri and plays from its own server.
+//!
+//! Nothing here depends on the order tracks arrive in: an album's title and
+//! artist are worked out from all its tracks, and every choice is broken by
+//! preference, then by id.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use crate::normalize::normalized_tokens;
 
@@ -48,60 +60,32 @@ pub struct AlbumTrack<'a> {
 /// Words that tie artists together rather than name one.
 const ARTIST_STOPWORDS: [&str; 4] = ["feat", "ft", "featuring", "and"];
 
-/// For each track, the index of the track whose album id it should show, or
-/// `None` to keep its own. Only tracks of a merged album get one; a merged
-/// album whose servers reported no album id at all keeps every track as it is
-/// (the Library already groups those by name).
+/// Words that mark an edition of an album rather than another album, read in
+/// a trailing bracket or after a trailing dash. `Version` is left out on
+/// purpose: `(Taylor's Version)` is a re-recording, not an edition.
+const EDITION_WORDS: [&str; 9] = [
+    "deluxe",
+    "edition",
+    "remaster",
+    "remastered",
+    "expanded",
+    "anniversary",
+    "bonus",
+    "reissue",
+    "explicit",
+];
+
+/// For each track, the index of a track whose album id it should show, or
+/// `None` to keep its own: the title pass alone. See [Catalog].
 pub fn merge(tracks: &[AlbumTrack]) -> Vec<Option<u32>> {
-    // Nothing to show without an id, or without a second server.
-    let first_source = tracks.first().map(|t| t.source);
-    if !tracks.iter().any(|t| !t.album_id.trim().is_empty())
-        || tracks.iter().all(|t| Some(t.source) == first_source)
-    {
-        return vec![None; tracks.len()];
-    }
-    let mut words = Words::new();
-    let mut albums = server_albums(tracks, &mut words);
-
-    // Only albums with the same title, from more than one server, are ever
-    // compared, and only when one of them has an id to show.
-    let mut by_title: HashMap<u32, Vec<usize>> = HashMap::new();
-    for (a, album) in albums.iter().enumerate() {
-        by_title.entry(album.title).or_default().push(a);
-    }
-    let mut titles: Vec<Vec<usize>> = by_title
-        .into_values()
-        .filter(|members| {
-            members.iter().any(|&a| albums[a].has_id)
-                && members
-                    .iter()
-                    .any(|&a| albums[a].source != albums[members[0]].source)
-        })
-        .collect();
-    titles.sort_by_key(|members| members[0]);
-    for &a in titles.iter().flatten() {
-        albums[a].label = label(tracks, &albums[a].tracks, &mut words);
-    }
-
-    let mut adopted = vec![None; tracks.len()];
-    for members in &titles {
-        for group in merged_groups(&albums, members) {
-            let Some(canonical) = canonical(&albums, tracks, &group) else {
-                continue;
-            };
-            for &a in &group {
-                for &t in &albums[a].tracks {
-                    adopted[t] = Some(canonical as u32);
-                }
-            }
-        }
-    }
-    adopted
+    let mut catalog = Catalog::new(tracks);
+    catalog.merge_titles();
+    catalog.adopted()
 }
 
 /// For each track, which merged album it belongs to (numbered from 0), or
 /// `None` when its album was not merged. Two tracks share a number exactly
-/// when [merge] gives them the same album.
+/// when they show the same album id.
 pub fn merged_album_of(tracks: &[AlbumTrack], adopted: &[Option<u32>]) -> Vec<Option<u32>> {
     let mut numbers: HashMap<&str, u32> = HashMap::new();
     adopted
@@ -117,16 +101,63 @@ pub fn merged_album_of(tracks: &[AlbumTrack], adopted: &[Option<u32>]) -> Vec<Op
         .collect()
 }
 
+/// `title` without the edition it names: trailing brackets and dashed
+/// suffixes that hold an edition word are cut, as often as they repeat.
+/// `Abbey Road (2019 Remaster) [Deluxe]` is `Abbey Road`; `Hello (Live)` and
+/// `Fearless (Taylor's Version)` keep their brackets.
+pub fn edition_free(title: &str) -> &str {
+    let mut rest = title.trim_end();
+    loop {
+        let cut = trailing_bracket(rest).or_else(|| trailing_dash(rest));
+        match cut {
+            // A title that is nothing but an edition (`(Deluxe)`) keeps it.
+            Some((kept, part)) if names_edition(part) && !kept.trim().is_empty() => {
+                rest = kept.trim_end()
+            }
+            _ => return rest,
+        }
+    }
+}
+
+/// `text` split before its trailing `( … )` or `[ … ]`, and that bracket's
+/// inside.
+fn trailing_bracket(text: &str) -> Option<(&str, &str)> {
+    let open = match text.chars().last()? {
+        ')' => '(',
+        ']' => '[',
+        _ => return None,
+    };
+    let start = text.rfind(open)?;
+    Some((&text[..start], &text[start + 1..text.len() - 1]))
+}
+
+/// `text` split before its last ` - `, and what follows it.
+fn trailing_dash(text: &str) -> Option<(&str, &str)> {
+    let at = text.rfind(" - ")?;
+    Some((&text[..at], &text[at + 3..]))
+}
+
+fn names_edition(part: &str) -> bool {
+    normalized_tokens(part)
+        .iter()
+        .any(|w| EDITION_WORDS.contains(&w.as_str()))
+}
+
 /// One album as one server holds it.
 struct ServerAlbum {
     source: u32,
-    /// Its title's number in [Words].
+    /// Its title's number in [Words]: the smallest of its tracks' titles, so
+    /// it doesn't depend on which track came first.
     title: u32,
-    /// Whether the server gave it an id.
-    has_id: bool,
+    /// The title's number with its edition set aside.
+    edition_free: u32,
+    /// The server's album id, empty when it gave none.
+    id: String,
+    /// The best rank among its tracks.
+    rank: u32,
     /// The artist words that name it; empty when they don't (see [label]).
     /// Only worked out for albums that could merge.
-    label: HashSet<String>,
+    label: Option<BTreeSet<String>>,
     tracks: Vec<usize>,
 }
 
@@ -154,110 +185,351 @@ impl<'a> Words<'a> {
             return n;
         }
         let joined = normalized_tokens(text).join(" ");
-        let next = self.joined.len() as u32;
-        let n = *self.by_words.entry(joined).or_insert_with_key(|words| {
-            self.joined.push(words.clone());
-            next
-        });
+        let n = self.number(joined);
         self.by_text.insert(text, n);
         n
     }
 
-    /// The words that name an artist, without the ones that join artists.
-    fn artist(&mut self, text: &'a str) -> HashSet<String> {
+    fn number(&mut self, joined: String) -> u32 {
+        let next = self.joined.len() as u32;
+        *self.by_words.entry(joined).or_insert_with_key(|words| {
+            self.joined.push(words.clone());
+            next
+        })
+    }
+
+    fn text(&self, n: u32) -> &str {
+        &self.joined[n as usize]
+    }
+
+    /// The words that name an artist, without the ones that join artists or
+    /// a leading `The` (`The Weeknd` and `Weeknd`).
+    fn artist(&mut self, text: &'a str) -> BTreeSet<String> {
         let n = self.of(text);
-        self.joined[n as usize]
+        let words: Vec<&str> = self
+            .text(n)
             .split(' ')
             .filter(|w| !w.is_empty() && !ARTIST_STOPWORDS.contains(w))
-            .map(str::to_owned)
-            .collect()
+            .collect();
+        let skip = usize::from(words.len() > 1 && words[0] == "the");
+        words[skip..].iter().map(|w| (*w).to_owned()).collect()
     }
 }
 
-/// Every album of every server, in the order of each one's first track.
-/// Tracks with no album title belong to none.
-fn server_albums<'a>(tracks: &[AlbumTrack<'a>], words: &mut Words<'a>) -> Vec<ServerAlbum> {
-    #[derive(Hash, PartialEq, Eq)]
-    enum Key<'a> {
-        /// The server's own album id.
-        Id(u32, &'a str),
-        /// No id: the title and the track's own artist words, the way the
-        /// Library groups such tracks.
-        Name(u32, u32, u32),
+/// The catalog as album merging sees it: every server's albums, and the
+/// albums merged so far.
+pub struct Catalog<'a, 't> {
+    tracks: &'t [AlbumTrack<'a>],
+    words: Words<'a>,
+    albums: Vec<ServerAlbum>,
+    /// For each track, its album in [Catalog::albums].
+    album_of: Vec<Option<usize>>,
+    /// For each album, the merged album it belongs to: an index into
+    /// [Catalog::groups], or None while it stands alone.
+    group_of: Vec<Option<usize>>,
+    groups: Vec<Vec<usize>>,
+    /// Whether any merge is possible at all: some album id, two servers.
+    active: bool,
+}
+
+impl<'a, 't> Catalog<'a, 't> {
+    pub fn new(tracks: &'t [AlbumTrack<'a>]) -> Self {
+        let first_source = tracks.first().map(|t| t.source);
+        let active = tracks.iter().any(|t| !t.album_id.trim().is_empty())
+            && tracks.iter().any(|t| Some(t.source) != first_source);
+        let mut catalog = Catalog {
+            tracks,
+            words: Words::new(),
+            albums: Vec::new(),
+            album_of: vec![None; tracks.len()],
+            group_of: Vec::new(),
+            groups: Vec::new(),
+            active,
+        };
+        if active {
+            catalog.collect_albums();
+        }
+        catalog
     }
 
-    let mut slots: HashMap<Key, Option<usize>> = HashMap::new();
-    let mut albums: Vec<ServerAlbum> = Vec::new();
-    for (i, track) in tracks.iter().enumerate() {
-        let id = track.album_id.trim();
-        let key = if id.is_empty() {
+    /// Every album of every server. Tracks with no album title belong to
+    /// none.
+    fn collect_albums(&mut self) {
+        #[derive(Hash, PartialEq, Eq)]
+        enum Key<'a> {
+            /// The server's own album id.
+            Id(u32, &'a str),
+            /// No id: the title and the track's own artist words, the way
+            /// the Library groups such tracks.
+            Name(u32, u32, u32),
+        }
+
+        let tracks = self.tracks;
+        let words = &mut self.words;
+        let mut slots: HashMap<Key, usize> = HashMap::new();
+        for (i, track) in tracks.iter().enumerate() {
             let title = words.of(track.album);
             if title == 0 {
                 continue;
             }
-            let album_artist = words.of(track.album_artist);
-            let artist = if album_artist == 0 {
-                words.of(track.artist)
+            let id = track.album_id.trim();
+            let key = if id.is_empty() {
+                let album_artist = words.of(track.album_artist);
+                let artist = if album_artist == 0 {
+                    words.of(track.artist)
+                } else {
+                    album_artist
+                };
+                Key::Name(track.source, title, artist)
             } else {
-                album_artist
+                Key::Id(track.source, id)
             };
-            Key::Name(track.source, title, artist)
-        } else {
-            Key::Id(track.source, id)
-        };
-        // A server's album is titled by its first track; most tracks find
-        // their album by id and read no text at all.
-        let slot = *slots.entry(key).or_insert_with(|| {
-            let title = words.of(track.album);
-            (title != 0).then(|| {
+            let albums = &mut self.albums;
+            let slot = *slots.entry(key).or_insert_with(|| {
                 albums.push(ServerAlbum {
                     source: track.source,
                     title,
-                    has_id: !id.is_empty(),
-                    label: HashSet::new(),
+                    edition_free: 0,
+                    id: id.to_owned(),
+                    rank: track.rank,
+                    label: None,
                     tracks: Vec::new(),
                 });
                 albums.len() - 1
-            })
-        });
-        if let Some(slot) = slot {
-            albums[slot].tracks.push(i);
+            });
+            let album = &mut self.albums[slot];
+            if title != album.title && words.text(title) < words.text(album.title) {
+                album.title = title;
+            }
+            album.rank = album.rank.min(track.rank);
+            album.tracks.push(i);
+            self.album_of[i] = Some(slot);
+        }
+        self.group_of = vec![None; self.albums.len()];
+    }
+
+    /// The album's artist words, worked out on first use.
+    fn label(&mut self, album: usize) -> &BTreeSet<String> {
+        if self.albums[album].label.is_none() {
+            let label = label(self.tracks, &self.albums[album].tracks, &mut self.words);
+            self.albums[album].label = Some(label);
+        }
+        self.albums[album].label.as_ref().expect("set above")
+    }
+
+    /// The title pass: albums of one title from different servers.
+    pub fn merge_titles(&mut self) {
+        if !self.active {
+            return;
+        }
+        let mut by_title: HashMap<u32, Vec<usize>> = HashMap::new();
+        for (a, album) in self.albums.iter().enumerate() {
+            by_title.entry(album.title).or_default().push(a);
+        }
+        let candidates: Vec<Vec<usize>> = by_title
+            .into_values()
+            .filter(|members| self.worth_comparing(members))
+            .collect();
+        for members in candidates {
+            for &a in &members {
+                self.label(a);
+            }
+            let linked = |albums: &[ServerAlbum], x: usize, y: usize| {
+                let (a, b) = (&albums[x], &albums[y]);
+                a.source != b.source && same_artist(a, b)
+            };
+            for group in components(&self.albums, &members, linked) {
+                self.join(group);
+            }
         }
     }
-    albums
+
+    /// The edition pass: albums whose titles agree once their editions are
+    /// set aside, from different servers, that share a matched song. `rows`
+    /// are the library rows the songs make, as indices into the tracks.
+    pub fn merge_editions(&mut self, rows: &[Vec<u32>]) {
+        if !self.active {
+            return;
+        }
+        // The album units so far: a merged album, or an album alone.
+        let unit_of = |catalog: &Self, album: usize| match catalog.group_of[album] {
+            Some(g) => catalog.groups[g][0],
+            None => album,
+        };
+
+        // Which units a matched song links.
+        let mut shared: HashSet<(usize, usize)> = HashSet::new();
+        for row in rows.iter().filter(|r| r.len() > 1) {
+            let units: BTreeSet<usize> = row
+                .iter()
+                .filter_map(|&t| self.album_of[t as usize])
+                .map(|a| unit_of(self, a))
+                .collect();
+            let units: Vec<usize> = units.into_iter().collect();
+            for (k, &x) in units.iter().enumerate() {
+                for &y in &units[k + 1..] {
+                    shared.insert((x, y));
+                    shared.insert((y, x));
+                }
+            }
+        }
+        if shared.is_empty() {
+            return;
+        }
+
+        let linked_units: BTreeSet<usize> = shared.iter().map(|&(x, _)| x).collect();
+        let mut by_title: HashMap<u32, Vec<usize>> = HashMap::new();
+        for &unit in &linked_units {
+            let free = self.edition_free_title(unit);
+            by_title.entry(free).or_default().push(unit);
+        }
+        for members in by_title.into_values().filter(|m| m.len() > 1) {
+            for &unit in &members {
+                self.label(unit);
+            }
+            let sources: Vec<HashSet<u32>> = members
+                .iter()
+                .map(|&u| {
+                    self.unit_members(u)
+                        .iter()
+                        .map(|&a| self.albums[a].source)
+                        .collect()
+                })
+                .collect();
+            let index: HashMap<usize, usize> =
+                members.iter().enumerate().map(|(k, &u)| (u, k)).collect();
+            let linked = |albums: &[ServerAlbum], x: usize, y: usize| {
+                albums[x].title != albums[y].title
+                    && shared.contains(&(x, y))
+                    && sources[index[&x]].is_disjoint(&sources[index[&y]])
+                    && same_artist(&albums[x], &albums[y])
+            };
+            for group in components(&self.albums, &members, linked) {
+                // Each server once across the whole merged album.
+                let mut seen: HashSet<u32> = HashSet::new();
+                let all: Vec<usize> = group.iter().flat_map(|&u| self.unit_members(u)).collect();
+                if all.iter().all(|&a| seen.insert(self.albums[a].source)) {
+                    self.join(all);
+                }
+            }
+        }
+    }
+
+    /// The albums of the unit `unit` leads.
+    fn unit_members(&self, unit: usize) -> Vec<usize> {
+        match self.group_of[unit] {
+            Some(g) => self.groups[g].clone(),
+            None => vec![unit],
+        }
+    }
+
+    /// The number of `album`'s title with its edition set aside.
+    fn edition_free_title(&mut self, album: usize) -> u32 {
+        if self.albums[album].edition_free == 0 {
+            let tracks = self.tracks;
+            let mut best = 0;
+            for &t in &self.albums[album].tracks {
+                let free = self.words.of(edition_free(tracks[t].album));
+                if free != 0 && (best == 0 || self.words.text(free) < self.words.text(best)) {
+                    best = free;
+                }
+            }
+            self.albums[album].edition_free = best;
+        }
+        self.albums[album].edition_free
+    }
+
+    /// Whether any two of `members` (albums of one title) could merge: two
+    /// servers, and an id to show.
+    fn worth_comparing(&self, members: &[usize]) -> bool {
+        members.iter().any(|&a| !self.albums[a].id.is_empty())
+            && members
+                .iter()
+                .any(|&a| self.albums[a].source != self.albums[members[0]].source)
+    }
+
+    /// Records `albums` (and the merged albums they already belong to) as
+    /// one merged album.
+    fn join(&mut self, albums: Vec<usize>) {
+        let mut members: BTreeSet<usize> = BTreeSet::new();
+        for a in albums {
+            match self.group_of[a] {
+                Some(g) => members.extend(std::mem::take(&mut self.groups[g])),
+                None => {
+                    members.insert(a);
+                }
+            }
+        }
+        let members: Vec<usize> = members.into_iter().collect();
+        let g = self.groups.len();
+        for &a in &members {
+            self.group_of[a] = Some(g);
+        }
+        self.groups.push(members);
+    }
+
+    /// For each track, the index of a track whose album id it shows, or
+    /// `None` to keep its own: the merged albums' most preferred id, ties
+    /// broken by the id itself.
+    pub fn adopted(&self) -> Vec<Option<u32>> {
+        let mut adopted = vec![None; self.tracks.len()];
+        for group in self.groups.iter().filter(|g| g.len() > 1) {
+            let Some(canonical) = group
+                .iter()
+                .filter(|&&a| !self.albums[a].id.is_empty())
+                .min_by(|&&x, &&y| {
+                    let (x, y) = (&self.albums[x], &self.albums[y]);
+                    x.rank
+                        .cmp(&y.rank)
+                        .then_with(|| x.id.encode_utf16().cmp(y.id.encode_utf16()))
+                })
+            else {
+                continue;
+            };
+            let shown = self.albums[*canonical].tracks[0] as u32;
+            for &a in group {
+                for &t in &self.albums[a].tracks {
+                    adopted[t] = Some(shown);
+                }
+            }
+        }
+        adopted
+    }
 }
 
-/// The artist words that name an album: its album artist when a track has
-/// one, else the artist words every track that names an artist shares. Empty
-/// when they share none, which keeps the album from merging.
+/// The artist words that name an album: the words its album artists share
+/// when its tracks have one, else the words every track that names an artist
+/// shares. Empty when they share none, which keeps the album from merging.
 fn label<'a>(
     tracks: &[AlbumTrack<'a>],
     members: &[usize],
     words: &mut Words<'a>,
-) -> HashSet<String> {
-    if let Some(&t) = members.iter().find(|&&t| {
-        !tracks[t].album_artist.trim().is_empty() && words.of(tracks[t].album_artist) != 0
-    }) {
-        return words.artist(tracks[t].album_artist);
+) -> BTreeSet<String> {
+    let album_artists = shared_words(members.iter().map(|&t| tracks[t].album_artist), words);
+    if !album_artists.is_empty() {
+        return album_artists;
     }
-    // Tracks of one album mostly name one artist: each distinct one is read
-    // once.
-    let mut artists: Vec<&'a str> = Vec::new();
+    shared_words(members.iter().map(|&t| tracks[t].artist), words)
+}
+
+/// The artist words every non-empty one of `texts` holds. Tracks of one
+/// album mostly repeat one name, so each distinct one is read once.
+fn shared_words<'a>(
+    texts: impl Iterator<Item = &'a str>,
+    words: &mut Words<'a>,
+) -> BTreeSet<String> {
     let mut seen: HashSet<u32> = HashSet::new();
     let mut last: Option<&str> = None;
-    for &t in members {
-        let artist = tracks[t].artist;
-        if last == Some(artist) {
+    let mut shared: Option<BTreeSet<String>> = None;
+    for text in texts {
+        if text.trim().is_empty() || last == Some(text) {
             continue;
         }
-        last = Some(artist);
-        if seen.insert(words.of(artist)) {
-            artists.push(artist);
+        last = Some(text);
+        if !seen.insert(words.of(text)) {
+            continue;
         }
-    }
-    let mut shared: Option<HashSet<String>> = None;
-    for artist in artists {
-        let mine = words.artist(artist);
+        let mine = words.artist(text);
         if mine.is_empty() {
             continue;
         }
@@ -269,21 +541,23 @@ fn label<'a>(
     shared.unwrap_or_default()
 }
 
-/// Whether two albums of the same title, from two servers, name the same
-/// artist: known, and the same words.
+/// Whether two albums name the same artist: known, and the same words.
 fn same_artist(a: &ServerAlbum, b: &ServerAlbum) -> bool {
-    !a.label.is_empty() && a.label == b.label
+    match (&a.label, &b.label) {
+        (Some(x), Some(y)) => !x.is_empty() && x == y,
+        _ => false,
+    }
 }
 
-/// The groups of `members` (albums sharing a title) to merge: albums linked
-/// through a shared artist across servers, kept only when every album in the
-/// group matches every other and no server appears twice.
-fn merged_groups(albums: &[ServerAlbum], members: &[usize]) -> Vec<Vec<usize>> {
+/// The groups of `members` to merge: albums connected through `linked`, kept
+/// only when every album in the group is linked to every other. A group
+/// that isn't (one album that could join two) stays apart, whole.
+fn components(
+    albums: &[ServerAlbum],
+    members: &[usize],
+    linked: impl Fn(&[ServerAlbum], usize, usize) -> bool,
+) -> Vec<Vec<usize>> {
     let n = members.len();
-    let linked = |x: usize, y: usize| {
-        let (a, b) = (&albums[members[x]], &albums[members[y]]);
-        a.source != b.source && same_artist(a, b)
-    };
     let mut seen = vec![false; n];
     let mut groups = Vec::new();
     for start in 0..n {
@@ -297,7 +571,7 @@ fn merged_groups(albums: &[ServerAlbum], members: &[usize]) -> Vec<Vec<usize>> {
             let x = component[next];
             next += 1;
             for (y, seen_y) in seen.iter_mut().enumerate() {
-                if !*seen_y && linked(x, y) {
+                if !*seen_y && linked(albums, members[x], members[y]) {
                     *seen_y = true;
                     component.push(y);
                 }
@@ -306,38 +580,20 @@ fn merged_groups(albums: &[ServerAlbum], members: &[usize]) -> Vec<Vec<usize>> {
         if component.len() < 2 {
             continue;
         }
+        let complete = component.iter().enumerate().all(|(k, &x)| {
+            component[k + 1..]
+                .iter()
+                .all(|&y| linked(albums, members[x], members[y]))
+        });
         let sources: HashSet<u32> = component
             .iter()
             .map(|&x| albums[members[x]].source)
             .collect();
-        let complete = component
-            .iter()
-            .enumerate()
-            .all(|(k, &x)| component[k + 1..].iter().all(|&y| linked(x, y)));
-        if sources.len() == component.len() && complete {
+        if complete && sources.len() == component.len() {
             groups.push(component.into_iter().map(|x| members[x]).collect());
         }
     }
     groups
-}
-
-/// The track whose album id a merged album shows: the first track of the
-/// most preferred server's album that has an id, ties broken by the id. None
-/// when no album in the group has one.
-fn canonical(albums: &[ServerAlbum], tracks: &[AlbumTrack], group: &[usize]) -> Option<usize> {
-    group
-        .iter()
-        .map(|&a| albums[a].tracks[0])
-        .filter(|&t| !tracks[t].album_id.trim().is_empty())
-        .min_by(|&x, &y| {
-            tracks[x].rank.cmp(&tracks[y].rank).then_with(|| {
-                tracks[x]
-                    .album_id
-                    .trim()
-                    .encode_utf16()
-                    .cmp(tracks[y].album_id.trim().encode_utf16())
-            })
-        })
 }
 
 #[cfg(test)]
@@ -358,6 +614,61 @@ mod tests {
             artist,
             album_artist: "",
         }
+    }
+
+    #[test]
+    fn sets_editions_aside() {
+        assert_eq!(
+            edition_free("Abbey Road (2019 Remaster) [Deluxe]"),
+            "Abbey Road"
+        );
+        assert_eq!(edition_free("Abbey Road - 2019 Remaster"), "Abbey Road");
+        assert_eq!(edition_free("25 (Deluxe Edition)  "), "25");
+        assert_eq!(edition_free("Hello (Live)"), "Hello (Live)");
+        assert_eq!(
+            edition_free("Fearless (Taylor's Version)"),
+            "Fearless (Taylor's Version)"
+        );
+        assert_eq!(edition_free("(Deluxe)"), "(Deluxe)");
+        assert_eq!(edition_free("Live - In Paris"), "Live - In Paris");
+        assert_eq!(edition_free("Odd ) bracket"), "Odd ) bracket");
+        assert_eq!(edition_free("Ünïcode [Édition Deluxe]"), "Ünïcode");
+        assert_eq!(edition_free(""), "");
+    }
+
+    #[test]
+    fn a_leading_the_names_the_same_artist() {
+        let mut main = track(0, "jellyfin:1", "Abbey Road", "The Beatles");
+        main.album_artist = "The Beatles";
+        let tracks = [main, track(1, "subsonic:1", "Abbey Road", "Beatles")];
+        assert_eq!(merge(&tracks), vec![Some(0), Some(0)]);
+        // `The The` is an artist too: its name keeps a word.
+        let mut words = Words::new();
+        assert_eq!(words.artist("The The"), BTreeSet::from(["the".to_owned()]));
+        assert_eq!(words.artist("The"), BTreeSet::from(["the".to_owned()]));
+    }
+
+    #[test]
+    fn the_order_tracks_arrive_in_changes_nothing() {
+        let tracks = [
+            track(0, "jellyfin:1", "Album", "Artist"),
+            track(0, "jellyfin:1", "Album (typo)", "Artist"),
+            track(1, "subsonic:1", "Album", "Artist feat. Guest"),
+            track(1, "subsonic:1", "Album", "Artist"),
+        ];
+        let ids = |tracks: &[AlbumTrack]| -> Vec<Option<String>> {
+            merge(tracks)
+                .iter()
+                .map(|a| a.map(|t| tracks[t as usize].album_id.to_owned()))
+                .collect()
+        };
+        let forward = ids(&tracks);
+        assert_eq!(forward, vec![Some("jellyfin:1".to_owned()); 4]);
+        let mut reversed = tracks;
+        reversed.reverse();
+        let mut backward = ids(&reversed);
+        backward.reverse();
+        assert_eq!(backward, forward);
     }
 
     #[test]
