@@ -165,6 +165,14 @@ dev_dependencies:
   flutter_lints: ^5.0.0
   flutter_test:
     sdk: flutter
+  # Test-only. Drives the real app on a device or desktop runner
+  # (integration_test/, run by .github/workflows/app-integration.yml).
+  integration_test:
+    sdk: flutter
+  # Test-only. Already in the graph through path_provider. The integration
+  # tests point the app's storage at a throwaway folder through it, so a run
+  # never reads or writes a real profile.
+  path_provider_platform_interface: ^2.1.2
   # Test-only. The hash the tests name expected cache files and keys with. The
   # app computes its own in the Rust core (native/linthra_core/src/hash.rs);
   # a test that builds a name with a different implementation is what keeps
