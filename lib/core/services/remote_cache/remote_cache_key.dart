@@ -42,18 +42,13 @@ class RemoteCacheKey {
   static const String sourceIdSubsonic = 'subsonic';
   static const String sourceIdPlex = 'plex';
 
-  static const Set<String> remoteSchemes = <String>{
-    sourceIdJellyfin,
-    sourceIdSubsonic,
-    sourceIdPlex,
-  };
-
   /// The key for [track], or `null` when the track is not a cacheable remote
   /// stream (a local file, a `content://` document, or anything tokenized).
   static RemoteCacheKey? forTrack(Track track) => forUri(track.uri);
 
   /// The key for a raw [uri], or `null` when it is not a safe remote id: one
-  /// of [remoteSchemes], with nothing in it that could be a credential (a
+  /// of the remote sources ([sourceIdJellyfin], [sourceIdSubsonic],
+  /// [sourceIdPlex]), with nothing in it that could be a credential (a
   /// query, a token, an api key, a password, an authorization, a salt).
   static RemoteCacheKey? forUri(String uri) {
     // Decided in the Rust core (native/linthra_core/src/remote_cache.rs).

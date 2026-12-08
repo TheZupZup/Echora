@@ -68,13 +68,9 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
         _now = clock ?? DateTime.now;
 
   /// The pause the app takes before trying a server once more when it could
-  /// not be reached and that came back quickly ([quickFailure]).
+  /// not be reached and that came back quickly (under five seconds, the
+  /// core's `QUICK_FAILURE`).
   static const Duration defaultQuickFailureRetryDelay = Duration(seconds: 1);
-
-  /// A failure that came back faster than this was a connection refused, cut
-  /// or reset (a request lost to a brief drop, a Wi-Fi/LTE handover, a server
-  /// restarting), not a request that ran into its timeout.
-  static const Duration quickFailure = reachabilityQuickFailure;
 
   final PlayableUriResolver _inner;
 
@@ -108,9 +104,10 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
   final LocalNetworkAccess? _localNetwork;
   final Uri? Function()? _serverUri;
 
-  /// How long to wait before trying the server a second time after a
-  /// [quickFailure] to reach it, or null for no second try (the default, so a
-  /// bare resolver makes exactly one attempt).
+  /// How long to wait before trying the server a second time after a quick
+  /// failure to reach it (a connection refused, cut or reset, not a request
+  /// that ran into its timeout), or null for no second try (the default, so
+  /// a bare resolver makes exactly one attempt).
   ///
   /// Without it, one request lost to a brief drop fails the track, and the
   /// player then waits out the remembered outage (about ten seconds, the
