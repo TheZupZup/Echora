@@ -49,17 +49,21 @@ class AndroidAudioQualityProbe implements AudioQualityProbe {
   Stream<void> changes() {
     Timer? timer;
     bool polling = false;
+    // Set once this listener is gone. An answer still in flight then belongs
+    // to the previous song and must not land in [_last], which the next
+    // listener already owns.
+    bool cancelled = false;
     late StreamController<void> controller;
 
     Future<void> poll() async {
-      if (polling || controller.isClosed) return;
+      if (polling || cancelled) return;
       polling = true;
       try {
         final Object? raw = await _channel.invokeMethod<Object?>(
           'getAudioOutput',
         );
         final AudioStreamQuality? next = fromPlatform(raw);
-        if (controller.isClosed || next == _last) return;
+        if (cancelled || next == _last) return;
         _last = next;
         controller.add(null);
         // Both ends are known, and a song does not change its format: stop
@@ -81,6 +85,7 @@ class AndroidAudioQualityProbe implements AudioQualityProbe {
         timer = Timer.periodic(pollInterval, (_) => unawaited(poll()));
       },
       onCancel: () {
+        cancelled = true;
         timer?.cancel();
         timer = null;
         _last = null;
