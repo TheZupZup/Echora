@@ -965,12 +965,6 @@ abstract class AppLocalizations {
   /// **'Output device'**
   String get settingsAudioDevice;
 
-  /// No description provided for @settingsPlayback.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback'**
-  String get settingsPlayback;
-
   /// No description provided for @settingsNormalizeIntro.
   ///
   /// In en, this message translates to:
@@ -988,18 +982,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play tracks at a more even loudness using their ReplayGain tags. Off by default.'**
   String get settingsNormalizeHint;
-
-  /// No description provided for @settingsAutoSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'Automatically skip tracks that can\'t play'**
-  String get settingsAutoSkip;
-
-  /// No description provided for @settingsAutoSkipHint.
-  ///
-  /// In en, this message translates to:
-  /// **'After Linthra finishes its recovery attempts, continue with the next playable track instead of stopping. It shows why and counts down first, so you can stay on the track.'**
-  String get settingsAutoSkipHint;
 
   /// No description provided for @settingsShowQuality.
   ///
@@ -5261,24 +5243,6 @@ abstract class AppLocalizations {
   /// **'Audio engine unavailable'**
   String get failureKindEngineUnavailable;
 
-  /// No description provided for @autoSkipIntroTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Sorry, Linthra couldn\'t play this song'**
-  String get autoSkipIntroTitle;
-
-  /// No description provided for @autoSkipIntroBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra can automatically move to the next song when a track can\'t be played after its recovery attempts, so your music doesn\'t stop.'**
-  String get autoSkipIntroBody;
-
-  /// No description provided for @autoSkipWhatHappened.
-  ///
-  /// In en, this message translates to:
-  /// **'What happened: {reason}.'**
-  String autoSkipWhatHappened(String reason);
-
   /// No description provided for @ctrlStorageUnavailable.
   ///
   /// In en, this message translates to:
@@ -6208,30 +6172,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your Audiobookshelf server returned a response Linthra could not use. It may be running an unsupported version.'**
   String get ctrlAbsUnsupported;
-
-  /// No description provided for @autoSkipIntroDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.'**
-  String get autoSkipIntroDetails;
-
-  /// No description provided for @autoSkipAllow.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow automatic skip'**
-  String get autoSkipAllow;
-
-  /// No description provided for @commonNotNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Not now'**
-  String get commonNotNow;
-
-  /// No description provided for @commonHideDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide details'**
-  String get commonHideDetails;
 
   /// No description provided for @commonDetails.
   ///
