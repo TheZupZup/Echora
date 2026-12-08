@@ -27,8 +27,11 @@ import '../../support/counting_audio_player.dart';
 import '../../support/fake_local_file_presence.dart';
 
 // The same songs on a home Jellyfin server and on this device. Jellyfin is the
-// preferred copy (signing in makes it so), so that is what a queue holds. Then
+// preferred source (signing in makes it so), so that is what a queue holds. Then
 // the listener walks away from the server's network while the queue plays.
+//
+// Candidates are ordered automatically, so the copy on this device plays first
+// from the start and the server going away never interrupts the queue.
 
 const JellyfinSession _session = JellyfinSession(
   baseUrl: 'http://192.168.22.1:8096',
@@ -81,8 +84,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-      'a queued song from a server that can no longer be reached plays from '
-      'its copy on this device', () async {
+      'a queued server song plays from its copy on this device, before and '
+      'after the server can no longer be reached', () async {
     final List<Track> jellyfin = <Track>[
       _jellyfin('1', 'Hello'),
       _jellyfin('2', 'Send My Love'),
@@ -143,19 +146,17 @@ void main() {
     final PlaybackController playback =
         container.read(playbackControllerProvider);
     await playback.playTracks(jellyfin);
-    expect(playback.state.currentTrack?.uri, 'jellyfin:1');
+    // The copy on this device goes ahead of the server copy.
+    expect(playback.state.currentTrack?.uri, local[0].uri);
+    expect(player.opened.last, Uri.file(local[0].uri).toString());
 
     // Away from home: the server stops answering.
     client.verifyError = JellyfinException.notReachable();
 
-    // The next song tries the server, can't reach it, and falls back to the
-    // copy on this device. That failure also tells the library the server is
-    // unreachable.
     await playback.skipToNext();
     expect(playback.state.status, isNot(PlaybackStatus.error));
     expect(playback.state.currentTrack?.uri, local[1].uri);
-    expect(container.read(jellyfinAvailabilityProvider).status,
-        SourceAvailability.unreachable);
+    expect(player.opened.last, Uri.file(local[1].uri).toString());
 
     // The song after it is on this device too, and must play from there.
     await playback.skipToNext();

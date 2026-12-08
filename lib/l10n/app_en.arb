@@ -736,8 +736,6 @@
   "providerPreferLocal": "Prefer a copy on this device when one exists.",
   "providerDefaultSource": "Default source",
   "providerDefaultSourceHint": "When the same song is available from more than one place, play it from this source. If that source does not have the song, Linthra uses another available copy.",
-  "providerStrategy": "Playback source strategy",
-  "providerStrategyHint": "When the same song is available from more than one place, choose which copy Linthra plays first. If that copy fails, Linthra still falls back to another one.",
   "foldersBack": "Back to previous folder",
   "foldersOpenFailed": "Could not open this folder.",
   "foldersEmpty": "This folder is empty",

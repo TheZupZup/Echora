@@ -436,7 +436,6 @@ class BackupPreferences {
   const BackupPreferences({
     this.defaultProvider,
     this.preferredSourceOrder = const <String>[],
-    this.playbackSourceStrategy,
     this.cache,
     this.playback,
     this.appearance,
@@ -448,10 +447,6 @@ class BackupPreferences {
 
   /// Source ids, most-preferred first. May be empty.
   final List<String> preferredSourceOrder;
-
-  /// Playback-source strategy enum name (e.g. `preferLocalCache`), or `null`
-  /// for the default.
-  final String? playbackSourceStrategy;
 
   /// Offline-cache preferences, or `null` when none are set.
   final BackupCachePreferences? cache;
@@ -472,8 +467,6 @@ class BackupPreferences {
       if (defaultProvider != null) 'defaultProvider': defaultProvider,
       if (preferredSourceOrder.isNotEmpty)
         'preferredSourceOrder': preferredSourceOrder,
-      if (playbackSourceStrategy != null)
-        'playbackSourceStrategy': playbackSourceStrategy,
       if (cacheJson != null && cacheJson.isNotEmpty) 'cache': cacheJson,
       if (playbackJson != null && playbackJson.isNotEmpty)
         'playback': playbackJson,
@@ -491,7 +484,6 @@ class BackupPreferences {
     return BackupPreferences(
       defaultProvider: _backupString(map['defaultProvider']),
       preferredSourceOrder: _backupStringList(map['preferredSourceOrder']),
-      playbackSourceStrategy: _backupString(map['playbackSourceStrategy']),
       cache: BackupCachePreferences.fromJson(map['cache']),
       playback: BackupPlaybackPreferences.fromJson(map['playback']),
       appearance: BackupAppearancePreferences.fromJson(map['appearance']),
