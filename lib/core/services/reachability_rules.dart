@@ -93,12 +93,18 @@ class ReachabilityAttempts {
   rust.ReachabilityLedger? _core;
   final _DartLedger _second = _DartLedger();
 
+  /// The last number the core handed out. The second track carries on from
+  /// it: attempts already in flight hold core numbers, and a ledger that
+  /// started over at 1 would take their late answers for newer news than
+  /// every attempt that follows, until it counted past them.
+  int _issued = 0;
+
   rust.ReachabilityLedger get _ledger => _core ??= rust.ReachabilityLedger();
 
   /// The next attempt's number.
   int start() => ReachabilityCore.run(
-        () => _ledger.start(),
-        _second.start,
+        () => _issued = _ledger.start(),
+        () => _second.start(after: _issued),
       );
 
   /// What [attempt]'s answer for [key] changes. [error] is the failure's
@@ -135,7 +141,10 @@ class _DartLedger {
   int _attempts = 0;
   final Map<String, int> _newest = <String, int>{};
 
-  int start() => ++_attempts;
+  int start({required int after}) {
+    if (_attempts < after) _attempts = after;
+    return ++_attempts;
+  }
 
   ReachabilityVerdict settle(
     String key,

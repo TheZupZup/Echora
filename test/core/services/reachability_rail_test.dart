@@ -104,6 +104,31 @@ void main() {
     expect(memory.statusOf('jellyfin'), isNull);
   });
 
+  test('attempts started before a break don\'t outrank the ones after it', () {
+    final ReachabilityAttempts attempts = ReachabilityAttempts();
+    int last = 0;
+    for (int i = 0; i < 50; i++) {
+      last = attempts.start();
+    }
+    // The core breaks while the 50th attempt is still in flight.
+    breakCore();
+    final int fresh = attempts.start();
+    expect(fresh, greaterThan(last));
+
+    // The old attempt answers late, then a newer one reaches the server:
+    // the newer answer must be taken in.
+    attempts.settle('jellyfin', last, ReachabilityOutcome.failed,
+        error: PlaybackResolutionErrorKind.serverUnreachable,
+        remembersOutage: false);
+    final ReachabilityVerdict verdict = attempts.settle(
+      'jellyfin',
+      fresh,
+      ReachabilityOutcome.resolved,
+      remembersOutage: true,
+    );
+    expect(verdict.observe, ReachabilityStatus.reachable);
+  });
+
   test('the switch is logged once, whatever runs on the second track', () {
     breakCore();
     final CachingProviderReachability memory = CachingProviderReachability();
