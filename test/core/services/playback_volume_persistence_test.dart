@@ -40,12 +40,6 @@ class _RawPreferences implements PlaybackPreferences {
   Future<void> setAudioOutputDeviceId(String? id) async {}
 
   @override
-  Future<bool?> autoSkipUnplayable() async => null;
-
-  @override
-  Future<void> setAutoSkipUnplayable(bool value) async {}
-
-  @override
   Future<bool> showAudioQuality() async => false;
 
   @override

@@ -96,7 +96,7 @@ Future<void> _pumpPlayer(
       overrides: <Override>[
         playbackControllerProvider.overrideWithValue(controller),
         playbackPreferencesProvider.overrideWithValue(
-          InMemoryPlaybackPreferences(autoSkipUnplayable: false),
+          InMemoryPlaybackPreferences(),
         ),
         sourceAvailabilityProvider.overrideWithValue(
           const <String, SourceAvailability>{
@@ -272,7 +272,7 @@ void main() {
         overrides: <Override>[
           playbackControllerProvider.overrideWithValue(controller),
           playbackPreferencesProvider.overrideWithValue(
-            InMemoryPlaybackPreferences(autoSkipUnplayable: false),
+            InMemoryPlaybackPreferences(),
           ),
           sourceAvailabilityProvider
               .overrideWithValue(const <String, SourceAvailability>{}),

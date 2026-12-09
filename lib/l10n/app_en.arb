@@ -357,12 +357,9 @@
   "settingsAudioNone": "No outputs were reported by the audio backend. Playback uses the system default.",
   "settingsAudioLooking": "Looking for audio outputs…",
   "settingsAudioDevice": "Output device",
-  "settingsPlayback": "Playback",
   "settingsNormalizeIntro": "Normalize volume evens out loudness between tracks using ReplayGain tags when a track has them. It only turns loud tracks down (never up) and never changes the files themselves.",
   "settingsNormalize": "Normalize volume",
   "settingsNormalizeHint": "Play tracks at a more even loudness using their ReplayGain tags. Off by default.",
-  "settingsAutoSkip": "Automatically skip tracks that can't play",
-  "settingsAutoSkipHint": "After Linthra finishes its recovery attempts, continue with the next playable track instead of stopping. It shows why and counts down first, so you can stay on the track.",
   "settingsShowQuality": "Show audio quality",
   "settingsShowQualityHint": "Show the format, sample rate and bitrate of what is playing on Now Playing, as the audio engine reports them. Anything it does not report stays hidden.",
   "settingsPrecache": "Smart pre-cache",
@@ -1574,16 +1571,6 @@
   "failureKindSignInNeeded": "Sign-in needed",
   "failureKindCantPlay": "Can't play this track",
   "failureKindEngineUnavailable": "Audio engine unavailable",
-  "autoSkipIntroTitle": "Sorry, Linthra couldn't play this song",
-  "autoSkipIntroBody": "Linthra can automatically move to the next song when a track can't be played after its recovery attempts, so your music doesn't stop.",
-  "autoSkipWhatHappened": "What happened: {reason}.",
-  "@autoSkipWhatHappened": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "ctrlStorageUnavailable": "This device has no keyring available to store it securely.",
   "ctrlStorageLocked": "Unlock your keyring and try again.",
   "ctrlStorageDenied": "Your keyring refused access to Linthra.",
@@ -2158,10 +2145,6 @@
     }
   },
   "ctrlAbsUnsupported": "Your Audiobookshelf server returned a response Linthra could not use. It may be running an unsupported version.",
-  "autoSkipIntroDetails": "Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.",
-  "autoSkipAllow": "Allow automatic skip",
-  "commonNotNow": "Not now",
-  "commonHideDetails": "Hide details",
   "commonDetails": "Details",
   "lyricsPlayFromLine": "Play from this line",
   "queueSaveAsPlaylist": "Save queue as playlist",

@@ -26,7 +26,7 @@ void main() {
         overrides: <Override>[
           playbackControllerProvider.overrideWithValue(controller),
           playbackPreferencesProvider.overrideWithValue(
-            InMemoryPlaybackPreferences(autoSkipUnplayable: false),
+            InMemoryPlaybackPreferences(),
           ),
         ],
         child: MaterialApp(
