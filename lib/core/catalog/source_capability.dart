@@ -20,8 +20,8 @@ enum SourceProviderType {
 }
 
 /// How a candidate's audio would actually reach the player. Separate from the
-/// owning [SourceProviderType] so "prefer cache/local" or "prefer lower data"
-/// strategies (PR3b) can reason about delivery cost without re-deriving it.
+/// owning [SourceProviderType] so candidate ordering (`orderPlaybackCandidates`)
+/// can reason about delivery cost without re-deriving it.
 enum SourceDelivery {
   /// An on-device file (or Android SAF document) played from its own path.
   localFile,
@@ -37,12 +37,11 @@ enum SourceDelivery {
 }
 
 /// An immutable snapshot of *what Linthra knows* about one playback source
-/// candidate — the foundation for future smart source strategies (PR3b: prefer
-/// local/cache, prefer highest quality, prefer lower data, automatic balanced).
+/// candidate, read by `orderPlaybackCandidates` to put a downloaded or on-device
+/// copy first.
 ///
-/// **PR3a is metadata-only.** This model describes a candidate; it never decides
-/// the winner and is not yet wired into playback selection, the default-source
-/// behaviour, or runtime fallback. PR3b will consume it.
+/// This model only describes a candidate; it never decides the winner on its
+/// own.
 ///
 /// ## Honesty over guessing
 ///
@@ -120,7 +119,7 @@ class PlaybackSourceCapability {
   bool get qualityKnown => codec != null || bitrateKbps != null;
 
   /// Whether the data cost (bitrate or file size) is known. A local/cached
-  /// source costs no network data regardless, which PR3b can treat as cheap.
+  /// source costs no network data regardless.
   bool get dataCostKnown => bitrateKbps != null || fileSizeBytes != null;
 
   /// Describes a candidate from its catalog [Track] alone: the owning provider
@@ -130,8 +129,8 @@ class PlaybackSourceCapability {
   ///
   /// [cachedOffline] is a safe, in-memory signal (e.g. the downloaded-track set)
   /// that a *remote* candidate already has an offline copy: when `true` such a
-  /// candidate's delivery becomes [SourceDelivery.cache], so "prefer cache"
-  /// strategies can favour it without a disk scan. It never upgrades a local
+  /// candidate's delivery becomes [SourceDelivery.cache], so ordering can favour
+  /// it without a disk scan. It never upgrades a local
   /// file (already on device) or an unknown source, and defaults to `false`.
   factory PlaybackSourceCapability.fromTrack(
     Track track, {

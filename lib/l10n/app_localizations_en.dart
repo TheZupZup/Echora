@@ -1484,13 +1484,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'When the same song is available from more than one place, play it from this source. If that source does not have the song, Linthra uses another available copy.';
 
   @override
-  String get providerStrategy => 'Playback source strategy';
-
-  @override
-  String get providerStrategyHint =>
-      'When the same song is available from more than one place, choose which copy Linthra plays first. If that copy fails, Linthra still falls back to another one.';
-
-  @override
   String get foldersBack => 'Back to previous folder';
 
   @override
