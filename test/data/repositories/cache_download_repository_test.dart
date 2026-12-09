@@ -166,12 +166,6 @@ class _GatedPreferences implements DownloadPreferences {
 
   @override
   Future<void> setPreloadEnabled(bool value) => _inner.setPreloadEnabled(value);
-
-  @override
-  Future<int> precacheCount() => _inner.precacheCount();
-
-  @override
-  Future<void> setPrecacheCount(int value) => _inner.setPrecacheCount(value);
 }
 
 /// Wraps an in-memory file store and records every delete, so a test can prove

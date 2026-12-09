@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -146,7 +144,9 @@ class CacheSettingsSection extends ConsumerWidget {
   }
 }
 
-/// The "Change limit" dialog: the named presets plus a custom value in GB.
+/// The "Change limit" dialog: one of the named presets. A limit saved before
+/// the custom field went away still applies; the dialog just has no row for it
+/// until a preset is picked.
 class _CacheLimitDialog extends StatefulWidget {
   const _CacheLimitDialog({required this.currentBytes});
 
@@ -156,96 +156,28 @@ class _CacheLimitDialog extends StatefulWidget {
   State<_CacheLimitDialog> createState() => _CacheLimitDialogState();
 }
 
-enum _CacheLimitChoice { custom }
-
 class _CacheLimitDialogState extends State<_CacheLimitDialog> {
-  late bool _custom;
-  late final TextEditingController _customController;
-  late int _selectedPreset;
-
-  @override
-  void initState() {
-    super.initState();
-    _custom = !CacheSize.isPreset(widget.currentBytes);
-    _selectedPreset = CacheSize.isPreset(widget.currentBytes)
-        ? widget.currentBytes
-        : CacheSize.defaultLimit;
-    final double gb = widget.currentBytes / CacheSize.bytesPerGb;
-    final String gbText = gb == gb.roundToDouble()
-        ? gb.toStringAsFixed(0)
-        : gb.toStringAsFixed(1);
-    _customController = TextEditingController(text: gbText);
-  }
-
-  @override
-  void dispose() {
-    _customController.dispose();
-    super.dispose();
-  }
-
-  int? get _resolvedBytes {
-    if (!_custom) return _selectedPreset;
-    final double? gb = double.tryParse(_customController.text.trim());
-    // tryParse also accepts "NaN" and "Infinity" ("1e999" parses to
-    // Infinity), and rounding those to bytes throws.
-    if (gb == null || !gb.isFinite || gb <= 0) return null;
-    // Cap in GB first: a huge finite value like 1e300 still overflows to
-    // Infinity once multiplied out to bytes.
-    const double maxGb = CacheSize.maxLimit / CacheSize.bytesPerGb;
-    return CacheSize.clamp(CacheSize.gigabytes(math.min(gb, maxGb)));
-  }
-
-  Object get _selectedChoice =>
-      _custom ? _CacheLimitChoice.custom : _selectedPreset;
-
-  void _choose(Object? value) {
-    setState(() {
-      if (value == _CacheLimitChoice.custom) {
-        _custom = true;
-      } else if (value is int) {
-        _custom = false;
-        _selectedPreset = value;
-      }
-    });
-  }
+  late int? _selected =
+      CacheSize.isPreset(widget.currentBytes) ? widget.currentBytes : null;
 
   @override
   Widget build(BuildContext context) {
+    final int? selected = _selected;
     return AlertDialog(
       title: Text(context.l10n.settingsCacheMax),
       content: SingleChildScrollView(
-        child: RadioGroup<Object>(
-          groupValue: _selectedChoice,
-          onChanged: _choose,
+        child: RadioGroup<int>(
+          groupValue: selected,
+          onChanged: (int? value) => setState(() => _selected = value),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final int preset in CacheSize.presets)
-                RadioListTile<Object>(
+                RadioListTile<int>(
                   contentPadding: EdgeInsets.zero,
                   title: Text(CacheSize.formatBytes(preset)),
                   value: preset,
-                ),
-              RadioListTile<Object>(
-                contentPadding: EdgeInsets.zero,
-                title: Text(context.l10n.settingsCustom),
-                value: _CacheLimitChoice.custom,
-              ),
-              if (_custom)
-                Padding(
-                  padding: const EdgeInsets.only(left: AppSpacing.md),
-                  child: TextField(
-                    controller: _customController,
-                    autofocus: true,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
-                    onChanged: (_) => setState(() {}),
-                    decoration: InputDecoration(
-                      labelText: context.l10n.settingsCacheSize,
-                      suffixText: 'GB',
-                    ),
-                  ),
                 ),
             ],
           ),
@@ -257,9 +189,9 @@ class _CacheLimitDialogState extends State<_CacheLimitDialog> {
           child: Text(context.l10n.commonCancel),
         ),
         FilledButton(
-          onPressed: _resolvedBytes == null
+          onPressed: selected == null
               ? null
-              : () => Navigator.of(context).pop(_resolvedBytes),
+              : () => Navigator.of(context).pop(selected),
           child: Text(context.l10n.settingsSave),
         ),
       ],
