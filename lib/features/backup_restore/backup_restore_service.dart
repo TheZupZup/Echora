@@ -353,7 +353,6 @@ String? _nonEmptyString(Object? value) =>
 const Set<String> _knownPreferenceKeys = <String>{
   'defaultProvider',
   'preferredSourceOrder',
-  'playbackSourceStrategy',
   'cache',
   'playback',
   'appearance',
