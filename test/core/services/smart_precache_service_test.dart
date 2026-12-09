@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/playback_state.dart';
 import 'package:linthra/core/models/repeat_mode.dart';
 import 'package:linthra/core/models/track.dart';
+import 'package:linthra/core/repositories/download_preferences.dart';
 import 'package:linthra/core/services/smart_precache_service.dart';
 import 'package:linthra/core/services/track_prefetcher.dart';
 import 'package:linthra/data/repositories/in_memory_download_preferences.dart';
@@ -81,10 +82,12 @@ void main() {
       preferences = InMemoryDownloadPreferences();
     });
 
-    SmartPrecacheService build() => SmartPrecacheService(
+    SmartPrecacheService build({int aheadCount = kDefaultPrecacheCount}) =>
+        SmartPrecacheService(
           playbackStates: states.stream,
           prefetcher: prefetcher,
           preferences: preferences,
+          aheadCount: aheadCount,
         );
 
     test('disabled smart pre-cache does nothing', () async {
@@ -98,9 +101,7 @@ void main() {
       await service.dispose();
     });
 
-    test('enabled pre-caches the next N tracks from the count preference',
-        () async {
-      preferences = InMemoryDownloadPreferences(precacheCount: 3);
+    test('enabled pre-caches the next three tracks by default', () async {
       final service = build();
 
       states.add(
@@ -114,8 +115,7 @@ void main() {
     });
 
     test('honours a smaller upcoming-tracks count', () async {
-      preferences = InMemoryDownloadPreferences(precacheCount: 1);
-      final service = build();
+      final service = build(aheadCount: 1);
 
       states.add(_playing(_t('a'), <Track>[_t('b'), _t('c'), _t('d')]));
       await _settle();
@@ -124,12 +124,8 @@ void main() {
       await service.dispose();
     });
 
-    test('honours a large configured count beyond the old 10 ceiling',
-        () async {
-      // The pre-cache loop reads the configured count — there is no hardcoded
-      // 10 — so a user choosing 20 warms 20 upcoming tracks, not 10.
-      preferences = InMemoryDownloadPreferences(precacheCount: 20);
-      final service = build();
+    test('honours a larger count', () async {
+      final service = build(aheadCount: 20);
 
       final upNext = <Track>[for (int i = 0; i < 30; i++) _t('t$i')];
       states.add(_playing(_t('cur'), upNext));
@@ -143,8 +139,7 @@ void main() {
     });
 
     test('shuffle uses the shuffled upcoming order', () async {
-      preferences = InMemoryDownloadPreferences(precacheCount: 3);
-      final service = build();
+      final service = build(aheadCount: 3);
 
       // upNext is already the effective (shuffled) play order, so pre-caching
       // its head pre-caches the shuffled-next songs, not the catalog order.
@@ -163,8 +158,7 @@ void main() {
 
     test('repeat-one does not pre-cache aggressively (caches nothing extra)',
         () async {
-      preferences = InMemoryDownloadPreferences(precacheCount: 3);
-      final service = build();
+      final service = build(aheadCount: 3);
 
       states.add(
         _playing(
@@ -180,8 +174,7 @@ void main() {
     });
 
     test('repeat-all pre-caches the upcoming tracks normally', () async {
-      preferences = InMemoryDownloadPreferences(precacheCount: 3);
-      final service = build();
+      final service = build(aheadCount: 3);
 
       states.add(
         _playing(
@@ -197,8 +190,7 @@ void main() {
     });
 
     test('reacts to a track change, not to every state update', () async {
-      preferences = InMemoryDownloadPreferences(precacheCount: 1);
-      final service = build();
+      final service = build(aheadCount: 1);
 
       states.add(_playing(_t('a'), <Track>[_t('b')]));
       await _settle();
@@ -211,8 +203,7 @@ void main() {
     });
 
     test('re-pre-caches against the new queue after advancing', () async {
-      preferences = InMemoryDownloadPreferences(precacheCount: 1);
-      final service = build();
+      final service = build(aheadCount: 1);
 
       states.add(_playing(_t('a'), <Track>[_t('b'), _t('c')]));
       await _settle();
@@ -224,8 +215,7 @@ void main() {
     });
 
     test('re-pre-caches the new order when shuffle toggles on', () async {
-      preferences = InMemoryDownloadPreferences(precacheCount: 1);
-      final service = build();
+      final service = build(aheadCount: 1);
 
       states.add(_playing(_t('a'), <Track>[_t('b'), _t('c'), _t('d')]));
       await _settle();
@@ -240,8 +230,7 @@ void main() {
     });
 
     test('starts pre-caching once repeat-one is turned off', () async {
-      preferences = InMemoryDownloadPreferences(precacheCount: 1);
-      final service = build();
+      final service = build(aheadCount: 1);
 
       states.add(
         _playing(_t('a'), <Track>[_t('b')], repeat: RepeatMode.one),
@@ -263,8 +252,7 @@ void main() {
       // exactly how the real one behaves when a fetch fails (it swallows the
       // error). So a track that keeps "failing" stays uncached and therefore
       // remains an eligible up-next candidate.
-      preferences = InMemoryDownloadPreferences(precacheCount: 1);
-      final service = build();
+      final service = build(aheadCount: 1);
 
       // Emit the same what-to-cache inputs many times, as the rapid position /
       // status ticks during playback would. The service keys off the playing
@@ -286,12 +274,12 @@ void main() {
       // wedging a pre-cache mid-flight and showing newer states still flow in.
       // (Playback itself resolves independently and streams an uncached track
       // immediately — see offline_first_playable_uri_resolver_test.)
-      preferences = InMemoryDownloadPreferences(precacheCount: 1);
       final gated = _GatedPrefetcher();
       final service = SmartPrecacheService(
         playbackStates: states.stream,
         prefetcher: gated,
         preferences: preferences,
+        aheadCount: 1,
       );
 
       // Start playing 'a'; the service begins warming 'b' and that fetch blocks.
