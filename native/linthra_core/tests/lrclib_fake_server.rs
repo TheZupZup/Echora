@@ -149,3 +149,53 @@ fn a_broken_answer_is_not_lyrics() {
         Answer::Failed
     );
 }
+
+#[test]
+fn a_whole_lookup_goes_through_the_http_stack_and_is_kept() {
+    let search = r#"[{"trackName":"Bohemian Rhapsody","artistName":"Queen","duration":354.2,"instrumental":false,"syncedLyrics":"[00:01.00]Is this the real life?","plainLyrics":null}]"#;
+    let (base, seen) = serve(vec![
+        (404, "", "{}".to_string()),
+        (200, "", search.to_string()),
+    ]);
+    let dir = std::env::temp_dir().join(format!("linthra-lrclib-e2e-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let q = query();
+    let found = lrclib::look_up(&q, &base, "0.2.14", &dir, 0, &lrclib::send_http);
+    assert_eq!(
+        found,
+        Some(Found::Synced("[00:01.00]Is this the real life?".into()))
+    );
+    let get = seen.recv().unwrap();
+    assert!(get[0].starts_with("GET /api/get?"));
+    assert!(get
+        .iter()
+        .any(|h| h.to_lowercase()
+            == "user-agent: linthra/0.2.14 (https://github.com/thezupzup/linthra)"));
+    assert!(seen.recv().unwrap()[0].starts_with("GET /api/search?"));
+    // From the cache now: the fake server has no third answer to give.
+    let again = lrclib::look_up(&q, &base, "0.2.14", &dir, 1, &lrclib::send_http);
+    assert!(again.is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn an_oversized_answer_is_turned_down_over_http() {
+    let huge = format!(
+        "{{\"duration\":354,\"plainLyrics\":\"{}\"}}",
+        "a".repeat(lrclib::MAX_ANSWER_BYTES)
+    );
+    let (base, _seen) = serve(vec![(200, "", huge)]);
+    let reply = lrclib::send_http(&query().get_url(&base), "x").unwrap();
+    assert_eq!(
+        lrclib::read_get(&query(), reply.status, &reply.body, None),
+        Answer::Failed
+    );
+}
+
+#[test]
+fn no_server_is_no_answer() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    drop(listener);
+    assert!(lrclib::send_http(&query().get_url(&base), "x").is_none());
+}

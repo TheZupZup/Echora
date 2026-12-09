@@ -1,12 +1,14 @@
 //! LRCLIB lyrics for Dart: `LrclibLyricsClient` (lib/core/services/) asks
-//! here what to send, sends it, and hands the answer back to read; the cache
-//! on disk is read and written here too. See `crate::lrclib`.
+//! for a song's lyrics and gets them back as lines. The cache, the requests,
+//! which answer is the song and the waits LRCLIB asks for are all here; see
+//! `crate::lrclib`.
 
 use std::path::Path;
 
 use flutter_rust_bridge::frb;
 
-use crate::lrclib::{self, Answer, Cached, Found, Query};
+use crate::frb_generated::StreamSink;
+use crate::lrclib::{self, Found, Query};
 
 /// The song a lookup is for, as the track carries it.
 pub struct LrclibTrack {
@@ -22,34 +24,28 @@ impl LrclibTrack {
     }
 }
 
-/// What to send for a song, and the name its answer is kept under.
-pub struct LrclibRequests {
-    pub get_url: String,
-    pub search_url: String,
-    pub user_agent: String,
-    pub cache_key: String,
+/// A line of lyrics, with when it starts for a synced one.
+pub struct LrclibLine {
+    pub text: String,
+    pub start_ms: Option<i64>,
 }
 
-/// The requests for `track` at `base_url`, or none when the track has too
-/// little to look up by (no title, artist or length).
-#[frb(sync)]
-pub fn lrclib_requests(
-    track: LrclibTrack,
-    base_url: String,
-    app_version: String,
-) -> Option<LrclibRequests> {
-    crate::ffi::fail_safe(
-        || {
-            let query = track.query()?;
-            Some(LrclibRequests {
-                get_url: query.get_url(&base_url),
-                search_url: query.search_url(&base_url),
-                user_agent: lrclib::user_agent(&app_version),
-                cache_key: query.cache_key(),
-            })
-        },
-        || None,
-    )
+/// What a lookup came to. `broken` when the core itself failed (a panic),
+/// which Dart's rail switches on; otherwise `lines`, empty for no lyrics.
+pub struct LrclibLyrics {
+    pub broken: bool,
+    pub synced: bool,
+    pub lines: Vec<LrclibLine>,
+}
+
+impl LrclibLyrics {
+    fn none() -> Self {
+        LrclibLyrics {
+            broken: false,
+            synced: false,
+            lines: Vec::new(),
+        }
+    }
 }
 
 /// The address lookups go to.
@@ -58,152 +54,135 @@ pub fn lrclib_base_url() -> String {
     lrclib::BASE_URL.to_string()
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum LrclibAnswerKind {
-    /// `text` is `.lrc` with timed lines.
-    Synced,
-    /// `text` is plain lyrics.
-    Plain,
-    /// Nothing for this song; keep the miss.
-    Missing,
-    /// Ask `/api/search` next.
-    Search,
-    /// Ask nothing for `retry_after_ms`.
-    RetryAfter,
-    /// Not an answer; don't keep it.
-    Failed,
-}
-
-pub struct LrclibAnswer {
-    pub kind: LrclibAnswerKind,
-    pub text: String,
-    pub retry_after_ms: i64,
-}
-
-impl From<Answer> for LrclibAnswer {
-    fn from(answer: Answer) -> Self {
-        let of = |kind, text: String, retry_after_ms| LrclibAnswer {
-            kind,
-            text,
-            retry_after_ms,
-        };
-        match answer {
-            Answer::Found(Found::Synced(t)) => of(LrclibAnswerKind::Synced, t, 0),
-            Answer::Found(Found::Plain(t)) => of(LrclibAnswerKind::Plain, t, 0),
-            Answer::Missing => of(LrclibAnswerKind::Missing, String::new(), 0),
-            Answer::Search => of(LrclibAnswerKind::Search, String::new(), 0),
-            Answer::RetryAfter(ms) => of(LrclibAnswerKind::RetryAfter, String::new(), ms),
-            Answer::Failed => of(LrclibAnswerKind::Failed, String::new(), 0),
-        }
-    }
-}
-
-impl LrclibAnswer {
-    fn to_answer(&self) -> Option<Answer> {
-        match self.kind {
-            LrclibAnswerKind::Synced => Some(Answer::Found(Found::Synced(self.text.clone()))),
-            LrclibAnswerKind::Plain => Some(Answer::Found(Found::Plain(self.text.clone()))),
-            LrclibAnswerKind::Missing => Some(Answer::Missing),
-            _ => None,
-        }
-    }
-}
-
-fn failed() -> LrclibAnswer {
-    Answer::Failed.into()
-}
-
-/// The answer to `/api/get` (`search` false) or `/api/search` (true) for
-/// `track`. `retry_after` is the `Retry-After` header when one came.
-#[frb(sync)]
-pub fn read_lrclib_answer(
+/// Looks `track` up: the cache in `cache_dir` first, then LRCLIB at
+/// `base_url`, and sends the one answer into `sink`.
+///
+/// On a thread of its own, as `http_fetch` is: a slow LRCLIB holds that
+/// thread and none the bridge's other calls need. If no thread can be had
+/// the stream closes with no answer, which Dart reads as the core breaking.
+pub fn lrclib_lyrics(
     track: LrclibTrack,
-    search: bool,
-    status: i64,
-    body: Vec<u8>,
-    retry_after: Option<String>,
-) -> LrclibAnswer {
+    base_url: String,
+    app_version: String,
+    cache_dir: String,
+    now_ms: i64,
+    sink: StreamSink<LrclibLyrics>,
+) {
+    let run = move || {
+        let answer = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            lyrics_of(&track, &base_url, &app_version, &cache_dir, now_ms)
+        }))
+        .unwrap_or(LrclibLyrics {
+            broken: true,
+            ..LrclibLyrics::none()
+        });
+        let _ = sink.add(answer);
+    };
+    let _ = std::thread::Builder::new()
+        .name("linthra-lrclib".to_owned())
+        .spawn(run);
+}
+
+fn lyrics_of(
+    track: &LrclibTrack,
+    base_url: &str,
+    app_version: &str,
+    cache_dir: &str,
+    now_ms: i64,
+) -> LrclibLyrics {
+    let Some(query) = track.query() else {
+        return LrclibLyrics::none();
+    };
+    let found = lrclib::look_up(
+        &query,
+        base_url,
+        app_version,
+        Path::new(cache_dir),
+        now_ms,
+        &lrclib::send_http,
+    );
+    match found {
+        Some(found) => lines_of(&found),
+        None => LrclibLyrics::none(),
+    }
+}
+
+/// The found text as lines, read the way a sidecar `.lrc` or `.txt` is.
+fn lines_of(found: &Found) -> LrclibLyrics {
+    let (text, parsed, synced) = match found {
+        Found::Synced(t) => (t, crate::lyrics::parse_lrc(t), true),
+        Found::Plain(t) => (t, crate::lyrics::parse_plain(t), false),
+    };
+    let lines: Vec<LrclibLine> = parsed
+        .unwrap_or_default()
+        .into_iter()
+        .map(|line| LrclibLine {
+            text: line.text(text).to_string(),
+            start_ms: line.start_ms,
+        })
+        .collect();
+    LrclibLyrics {
+        broken: false,
+        synced: synced && lines.iter().any(|l| l.start_ms.is_some()),
+        lines,
+    }
+}
+
+/// Turns down LRCLIB's lyrics for `track`: not shown or asked for again
+/// until the cache is cleared. False when it couldn't be kept.
+pub fn dismiss_lrclib_lyrics(track: LrclibTrack, cache_dir: String) -> bool {
     crate::ffi::fail_safe(
-        || {
-            let Some(query) = track.query() else {
-                return failed();
-            };
-            let read = if search {
-                lrclib::read_search
-            } else {
-                lrclib::read_get
-            };
-            read(&query, status, &body, retry_after.as_deref()).into()
-        },
-        failed,
-    )
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum LrclibCachedKind {
-    Absent,
-    Synced,
-    Plain,
-    Missing,
-    Dismissed,
-}
-
-pub struct LrclibCached {
-    pub kind: LrclibCachedKind,
-    pub text: String,
-}
-
-/// What the cache in `dir` holds for `key` at `now_ms`. Absent when it
-/// can't be read.
-pub fn read_lrclib_cache(dir: String, key: String, now_ms: i64) -> LrclibCached {
-    let of = |kind, text| LrclibCached { kind, text };
-    crate::ffi::fail_safe(
-        || match lrclib::cache_read(Path::new(&dir), &key, now_ms) {
-            Cached::Absent => of(LrclibCachedKind::Absent, String::new()),
-            Cached::Found(Found::Synced(t)) => of(LrclibCachedKind::Synced, t),
-            Cached::Found(Found::Plain(t)) => of(LrclibCachedKind::Plain, t),
-            Cached::Missing => of(LrclibCachedKind::Missing, String::new()),
-            Cached::Dismissed => of(LrclibCachedKind::Dismissed, String::new()),
-        },
-        || of(LrclibCachedKind::Absent, String::new()),
-    )
-}
-
-/// Keeps `answer` for `key` when it is lyrics or a miss; anything else is
-/// not kept. False when the write failed.
-pub fn write_lrclib_cache(dir: String, key: String, answer: LrclibAnswer, now_ms: i64) -> bool {
-    crate::ffi::fail_safe(
-        || match answer.to_answer() {
-            Some(answer) => lrclib::cache_write(
-                Path::new(&dir),
-                &key,
-                &answer,
-                now_ms,
-                lrclib::MAX_CACHE_ENTRIES,
-            )
-            .is_ok(),
-            None => true,
+        || match track.query() {
+            Some(query) => lrclib::cache_dismiss(Path::new(&cache_dir), &query.cache_key()).is_ok(),
+            None => false,
         },
         || false,
     )
 }
 
-/// Marks `key` as lyrics the user turned down.
-pub fn dismiss_lrclib_lyrics(dir: String, key: String) -> bool {
-    crate::ffi::fail_safe(
-        || lrclib::cache_dismiss(Path::new(&dir), &key).is_ok(),
-        || false,
-    )
-}
-
-/// Empties the cache in `dir`. How many entries went, or -1 when it
+/// Empties the cache in `cache_dir`. How many entries went, or -1 when it
 /// couldn't be read.
-pub fn clear_lrclib_cache(dir: String) -> i64 {
+pub fn clear_lrclib_cache(cache_dir: String) -> i64 {
     crate::ffi::fail_safe(
-        || match lrclib::cache_clear(Path::new(&dir)) {
+        || match lrclib::cache_clear(Path::new(&cache_dir)) {
             Ok(n) => n as i64,
             Err(_) => -1,
         },
         || -1,
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn found_text_comes_back_as_lines() {
+        let synced = lines_of(&Found::Synced("[00:02.00]b\n[00:01.00]a".into()));
+        assert!(synced.synced);
+        let texts: Vec<(&str, Option<i64>)> = synced
+            .lines
+            .iter()
+            .map(|l| (l.text.as_str(), l.start_ms))
+            .collect();
+        assert_eq!(texts, vec![("a", Some(1000)), ("b", Some(2000))]);
+
+        let plain = lines_of(&Found::Plain("\u{feff}Première\n\nligne  ".into()));
+        assert!(!plain.synced);
+        let texts: Vec<&str> = plain.lines.iter().map(|l| l.text.as_str()).collect();
+        assert_eq!(texts, vec!["\u{feff}Première", "", "ligne"]);
+    }
+
+    #[test]
+    fn a_track_without_enough_to_go_on_is_no_lyrics() {
+        let track = LrclibTrack {
+            title: "Song".into(),
+            artist: String::new(),
+            album: String::new(),
+            duration_ms: 60_000,
+        };
+        let answer = lyrics_of(&track, "http://127.0.0.1:9", "x", "/nonexistent", 0);
+        assert!(!answer.broken && answer.lines.is_empty());
+        assert!(!dismiss_lrclib_lyrics(track, "/nonexistent".into()));
+    }
 }
