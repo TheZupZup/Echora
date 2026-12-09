@@ -60,6 +60,14 @@ abstract class LinthraBridgeApiImplPlatform
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr;
 
   CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_MediaBrowserIndexPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndexPtr;
+
+  CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_MediaBrowserMembershipPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembershipPtr;
+
+  CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_MprisPlayerPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayerPtr;
 
@@ -107,6 +115,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinListing
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          dynamic raw);
+
+  @protected
+  MediaBrowserIndex
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+          dynamic raw);
+
+  @protected
+  MediaBrowserMembership
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
           dynamic raw);
 
   @protected
@@ -195,6 +213,16 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
+  MediaBrowserIndex
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+          dynamic raw);
+
+  @protected
+  MediaBrowserMembership
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+          dynamic raw);
+
+  @protected
   MprisPlayer
       dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
           dynamic raw);
@@ -232,6 +260,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinListing
       dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          dynamic raw);
+
+  @protected
+  MediaBrowserIndex
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+          dynamic raw);
+
+  @protected
+  MediaBrowserMembership
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
           dynamic raw);
 
   @protected
@@ -1404,6 +1442,16 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  MediaBrowserIndex
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+          SseDeserializer deserializer);
+
+  @protected
+  MediaBrowserMembership
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+          SseDeserializer deserializer);
+
+  @protected
   MprisPlayer
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
           SseDeserializer deserializer);
@@ -1489,6 +1537,16 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  MediaBrowserIndex
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+          SseDeserializer deserializer);
+
+  @protected
+  MediaBrowserMembership
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+          SseDeserializer deserializer);
+
+  @protected
   MprisPlayer
       sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
           SseDeserializer deserializer);
@@ -1526,6 +1584,16 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   JellyfinListing
       sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
+          SseDeserializer deserializer);
+
+  @protected
+  MediaBrowserIndex
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+          SseDeserializer deserializer);
+
+  @protected
+  MediaBrowserMembership
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
           SseDeserializer deserializer);
 
   @protected
@@ -2823,6 +2891,16 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+          MediaBrowserIndex self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+          MediaBrowserMembership self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
           MprisPlayer self, SseSerializer serializer);
 
@@ -2908,6 +2986,16 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+          MediaBrowserIndex self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+          MediaBrowserMembership self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
           MprisPlayer self, SseSerializer serializer);
 
@@ -2945,6 +3033,16 @@ abstract class LinthraBridgeApiImplPlatform
   void
       sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing(
           JellyfinListing self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+          MediaBrowserIndex self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+          MediaBrowserMembership self, SseSerializer serializer);
 
   @protected
   void
@@ -4413,6 +4511,70 @@ class LinthraBridgeWire implements BaseWire {
           'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing');
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListing =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerJellyfinListingPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndexPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndexPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndexPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndex =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserIndexPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembershipPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembershipPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembershipPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembership =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMediaBrowserMembershipPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void

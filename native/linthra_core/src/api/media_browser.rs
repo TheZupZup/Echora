@@ -236,3 +236,105 @@ pub fn media_browse_page_row(
         subtitle: crate::ffi::fail_safe(|| browser::page_subtitle(&first, &last), Vec::new),
     }
 }
+
+/// Resolve a track's position in the current list.
+#[frb(sync)]
+pub fn media_resolve_track_position(
+    uris: Vec<Vec<u8>>,
+    listed_at: i64,
+    track_hash: Option<String>,
+) -> i64 {
+    crate::ffi::fail_safe(
+        || browser::resolve_track_position(&uris, listed_at, track_hash.as_deref()),
+        || -1,
+    )
+}
+
+#[frb(sync)]
+pub fn media_classify_id(id: Vec<u16>) -> u8 {
+    crate::ffi::fail_safe(|| browser::classify_id(&id) as u8, || 0)
+}
+
+#[frb(sync)]
+pub fn media_build_id(
+    kind: u8,
+    container: Vec<u16>,
+    index: i64,
+    end: i64,
+    uri: Option<Vec<u8>>,
+) -> Vec<u16> {
+    crate::ffi::fail_safe(
+        || browser::build_id(kind, &container, index, end, uri.as_deref()),
+        Vec::new,
+    )
+}
+
+#[frb(sync)]
+pub fn media_publish_id(id: Vec<u16>, uri: Vec<u8>) -> Vec<u16> {
+    crate::ffi::fail_safe(|| browser::publish_id(&id, &uri), Vec::new)
+}
+
+/// A reusable hash index for one media browser catalog snapshot.
+#[frb(opaque)]
+pub struct MediaBrowserIndex {
+    index: Option<browser::MediaHashIndex>,
+}
+
+impl MediaBrowserIndex {
+    pub fn build(data: Vec<u8>, offsets: Vec<u32>) -> MediaBrowserIndex {
+        let index = crate::ffi::fail_safe(
+            || browser::MediaHashIndex::from_packed(&data, &offsets),
+            || None,
+        );
+        MediaBrowserIndex { index }
+    }
+
+    #[frb(sync)]
+    pub fn find(&self, hash: String) -> i64 {
+        crate::ffi::fail_safe(
+            || self.index.as_ref().map_or(-1, |index| index.find(&hash)),
+            || -1,
+        )
+    }
+}
+
+/// Reusable URI membership index for one catalog snapshot.
+#[frb(opaque)]
+pub struct MediaBrowserMembership {
+    index: Option<browser::MediaMembershipIndex>,
+}
+
+impl MediaBrowserMembership {
+    pub fn build(data: Vec<u16>, offsets: Vec<u32>) -> MediaBrowserMembership {
+        let index = crate::ffi::fail_safe(
+            || browser::MediaMembershipIndex::from_packed(&data, &offsets),
+            || None,
+        );
+
+        MediaBrowserMembership { index }
+    }
+
+    #[frb(sync)]
+    pub fn favorites(&self, selected: Vec<Vec<u16>>) -> Vec<u32> {
+        crate::ffi::fail_safe(
+            || {
+                self.index
+                    .as_ref()
+                    .map_or_else(Vec::new, |index| index.favorites(&selected))
+            },
+            Vec::new,
+        )
+    }
+
+    #[frb(sync)]
+    pub fn playlist(&self, entries: Vec<Vec<u16>>) -> Vec<u32> {
+        crate::ffi::fail_safe(
+            || {
+                self.index
+                    .as_ref()
+                    .map_or_else(Vec::new, |index| index.playlist(&entries))
+            },
+            Vec::new,
+        )
+    }
+}

@@ -56,6 +56,53 @@ MediaPageRowData mediaBrowsePageRow(
     LinthraBridge.instance.api.crateApiMediaBrowserMediaBrowsePageRow(
         section: section, from: from, to: to, first: first, last: last);
 
+/// Resolve a track's position in the current list.
+PlatformInt64 mediaResolveTrackPosition(
+        {required List<Uint8List> uris,
+        required PlatformInt64 listedAt,
+        String? trackHash}) =>
+    LinthraBridge.instance.api.crateApiMediaBrowserMediaResolveTrackPosition(
+        uris: uris, listedAt: listedAt, trackHash: trackHash);
+
+int mediaClassifyId({required List<int> id}) =>
+    LinthraBridge.instance.api.crateApiMediaBrowserMediaClassifyId(id: id);
+
+Uint16List mediaBuildId(
+        {required int kind,
+        required List<int> container,
+        required PlatformInt64 index,
+        required PlatformInt64 end,
+        Uint8List? uri}) =>
+    LinthraBridge.instance.api.crateApiMediaBrowserMediaBuildId(
+        kind: kind, container: container, index: index, end: end, uri: uri);
+
+Uint16List mediaPublishId({required List<int> id, required List<int> uri}) =>
+    LinthraBridge.instance.api
+        .crateApiMediaBrowserMediaPublishId(id: id, uri: uri);
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MediaBrowserIndex>>
+abstract class MediaBrowserIndex implements RustOpaqueInterface {
+  static Future<MediaBrowserIndex> build(
+          {required List<int> data, required List<int> offsets}) =>
+      LinthraBridge.instance.api.crateApiMediaBrowserMediaBrowserIndexBuild(
+          data: data, offsets: offsets);
+
+  PlatformInt64 find({required String hash});
+}
+
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MediaBrowserMembership>>
+abstract class MediaBrowserMembership implements RustOpaqueInterface {
+  static Future<MediaBrowserMembership> build(
+          {required List<int> data, required List<int> offsets}) =>
+      LinthraBridge.instance.api
+          .crateApiMediaBrowserMediaBrowserMembershipBuild(
+              data: data, offsets: offsets);
+
+  Uint32List favorites({required List<Uint16List> selected});
+
+  Uint32List playlist({required List<Uint16List> entries});
+}
+
 /// The section and half-open window a `page/...` id names.
 class MediaBrowsePageData {
   final Uint16List section;
