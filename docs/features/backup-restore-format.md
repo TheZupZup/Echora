@@ -145,7 +145,6 @@ All values below are non-secret user choices read from `shared_preferences`.
 "preferences": {
   "defaultProvider": "jellyfin",
   "preferredSourceOrder": ["local", "jellyfin", "subsonic"],
-  "playbackSourceStrategy": "preferLocalCache",
   "cache": {
     "maxBytes": 5368709120,
     "allowMobileData": false,
@@ -161,13 +160,16 @@ All values below are non-secret user choices read from `shared_preferences`.
 | --- | --- | --- | --- |
 | `defaultProvider` | string? | Explicit default source id (`jellyfin` / `subsonic` / `plex` / `local`), or omitted for Automatic. | Automatic |
 | `preferredSourceOrder` | string[] | Source ids, most-preferred first — picks which copy of a song shared across providers plays. | empty |
-| `playbackSourceStrategy` | string? | Strategy enum name for ordering playback candidates (e.g. `preferLocalCache`), or omitted for the default. | default |
 | `cache.maxBytes` | integer | Offline-cache size ceiling, in bytes (LRU eviction above it). | ~5 GiB |
 | `cache.allowMobileData` | boolean | Whether downloads / pre-cache may use metered data. | `false` |
 | `cache.smartPrecacheEnabled` | boolean | Whether upcoming queued tracks are warmed into the cache. | `true` |
 | `cache.precacheCount` | integer | How many upcoming tracks smart pre-cache warms ahead (1–200). | `3` |
 | `playback.normalizeVolume` | boolean | Apply ReplayGain (attenuation-only) for even loudness. | `false` |
 | `appearance.appIconVariant` | string? | Chosen Linthra logo/branding variant id; cosmetic. | Classic |
+
+Older files may carry `playbackSourceStrategy`. That choice was removed
+(candidates are always ordered automatically), so a reader lists it under
+ignored keys and applies nothing.
 
 A reader applies only the keys present and clamps/validates each to its own
 accepted range (e.g. `precacheCount`, `maxBytes`) exactly as the live setting
@@ -240,8 +242,7 @@ does — a hand-edited or newer file can never push a setting out of bounds.
     "preferences": {
       "defaultProvider": "jellyfin",
       "preferredSourceOrder": ["local", "jellyfin", "subsonic"],
-      "playbackSourceStrategy": "preferLocalCache",
-      "cache": {
+          "cache": {
         "maxBytes": 5368709120,
         "allowMobileData": false,
         "smartPrecacheEnabled": true,
@@ -273,8 +274,7 @@ non-obvious bits.
   `machineIdentifier`, so a future refactor can't accidentally leak a token into a
   plaintext backup. A unit test should assert no backup ever contains those keys.
 - **Preferences come from `shared_preferences`.** `default_provider_source_id_v1`,
-  `preferred_source_order_v1`, `playback_source_strategy_v1`,
-  `selected_app_icon_variant_v1`, `playback_normalize_volume`, and the
+  `preferred_source_order_v1`, `selected_app_icon_variant_v1`, `playback_normalize_volume`, and the
   `downloads_*` keys (see the [appendix](#appendix-current-internal-storage-keys)).
 - **Export/import via the Storage Access Framework** — the same scoped, no-broad-
   permission approach the local-folder picker already uses. No new storage
@@ -326,7 +326,6 @@ format, and free to change. The JSON field names above are the stable contract.
 | `servers[type=local].folderHint` | shared_preferences | `selected_music_folder` | String |
 | `preferences.defaultProvider` | shared_preferences | `default_provider_source_id_v1` | String |
 | `preferences.preferredSourceOrder` | shared_preferences | `preferred_source_order_v1` | JSON array (String) |
-| `preferences.playbackSourceStrategy` | shared_preferences | `playback_source_strategy_v1` | String |
 | `preferences.cache.maxBytes` | shared_preferences | `downloads_max_cache_bytes` | int |
 | `preferences.cache.allowMobileData` | shared_preferences | `downloads_allow_mobile_data` | bool |
 | `preferences.cache.smartPrecacheEnabled` | shared_preferences | `downloads_preload_enabled` | bool |
