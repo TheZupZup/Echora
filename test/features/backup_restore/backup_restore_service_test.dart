@@ -454,6 +454,26 @@ void main() {
       expect(prefs.applied.toJson().containsKey('futurePreference'), isFalse);
     });
 
+    test('a playback source strategy from an older build is ignored', () {
+      // The choice was removed: candidates are always ordered automatically.
+      final String text = _wrap(<String, dynamic>{
+        'formatVersion': 1,
+        'servers': <Object>[],
+        'preferences': <String, dynamic>{
+          'defaultProvider': 'jellyfin',
+          'playbackSourceStrategy': 'preferHighestQuality',
+        },
+      });
+      final BackupPreferencesPlan prefs = _planOf(text).preferences;
+
+      expect(prefs.applied.defaultProvider, 'jellyfin');
+      expect(prefs.ignoredKeys, <String>['playbackSourceStrategy']);
+      expect(
+        prefs.applied.toJson().containsKey('playbackSourceStrategy'),
+        isFalse,
+      );
+    });
+
     test('a wrong-typed preference is dropped, not crashed on', () {
       final String text = _wrap(<String, dynamic>{
         'formatVersion': 1,

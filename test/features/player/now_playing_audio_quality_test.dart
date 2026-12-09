@@ -17,6 +17,7 @@ import 'package:linthra/features/player/audio_quality_providers.dart';
 import 'package:linthra/features/player/cast/cast_providers.dart';
 import 'package:linthra/features/player/player_providers.dart';
 import 'package:linthra/features/player/player_screen.dart';
+import 'package:linthra/features/player/widgets/playback_controls.dart';
 import 'package:linthra/features/player/widgets/playback_progress_bar.dart';
 import 'package:linthra/features/settings/playback/show_audio_quality_controller.dart';
 
@@ -396,8 +397,7 @@ void main() {
     expect(find.text('FLAC · Lossless · 44.1 kHz'), findsOneWidget);
   });
 
-  testWidgets('the line keeps its height whether or not a report is known',
-      (tester) async {
+  testWidgets('a report appearing moves nothing on the screen', (tester) async {
     final _FakeEngine engine = _FakeEngine()..report = _flac;
     final FakePlaybackController controller = FakePlaybackController(
       initial: _state(_songA, status: PlaybackStatus.loading, source: null),
@@ -411,17 +411,18 @@ void main() {
 
     final Finder title = find.text('Song A');
     final Finder progress = find.byType(PlaybackProgressBar);
-    final double lineBefore = tester.getSize(_line).height;
+    final Finder transport = find.byType(PlaybackControls);
     final Offset titleBefore = tester.getTopLeft(title);
-    final Offset progressBefore = tester.getTopLeft(progress);
+    final Rect progressBefore = tester.getRect(progress);
+    final Offset transportBefore = tester.getTopLeft(transport);
 
     await _emit(tester, controller, _state(_songA));
     await _settle(tester);
     expect(find.text('FLAC · Lossless · 44.1 kHz'), findsOneWidget);
 
-    expect(tester.getSize(_line).height, lineBefore);
     expect(tester.getTopLeft(title), titleBefore);
-    expect(tester.getTopLeft(progress), progressBefore);
+    expect(tester.getRect(progress), progressBefore);
+    expect(tester.getTopLeft(transport), transportBefore);
   });
 
   testWidgets('leaving Now Playing stops listening to the engine',
