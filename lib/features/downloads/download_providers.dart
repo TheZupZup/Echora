@@ -111,7 +111,7 @@ final cacheEntriesByKeyProvider = Provider<Map<String, CachedTrack>>((ref) {
 
 /// The provider-aware cache keys ([CachedTrack.cacheKey]) of tracks that have an
 /// offline copy on disk (a downloaded or pre-cached copy with managed bytes) —
-/// the safe, in-memory signal the playback source strategy uses to favour
+/// the safe, in-memory signal playback candidate ordering uses to favour
 /// cache/local copies, without a disk scan or any path/URL. Keyed by cache key
 /// (not bare id), so a download of `subsonic:101` never makes `jellyfin:101` look
 /// cached; join with [CachedTrack.cacheKeyForTrack].
