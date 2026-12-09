@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/colors.dart';
 import '../../app/dimens.dart';
+import '../../data/repositories/audio_quality_probe_provider.dart';
 import '../../data/repositories/host_platform_provider.dart';
 import '../../data/repositories/launcher_icon_service_provider.dart';
 import '../../l10n/l10n_context.dart';
@@ -14,6 +15,7 @@ import 'appearance_labels.dart';
 import 'custom_theme_card.dart';
 import 'desktop_density_card.dart';
 import 'linthra_logo_mark.dart';
+import 'show_audio_quality_card.dart';
 import 'theme_mode_card.dart';
 
 /// "App icon & branding" — reached from Settings → Appearance.
@@ -49,6 +51,10 @@ class AppearanceSettingsScreen extends ConsumerWidget {
           // conditional list entry for that reason.
           if (ref.watch(hostPlatformProvider).isDesktop) ...<Widget>[
             const DesktopDensityCard(),
+            const SizedBox(height: AppSpacing.lg),
+          ],
+          if (ref.watch(audioQualityProbeProvider).isAvailable) ...<Widget>[
+            const ShowAudioQualityCard(),
             const SizedBox(height: AppSpacing.lg),
           ],
           _IntroCard(showCustomPalette: showCustomPalette),
