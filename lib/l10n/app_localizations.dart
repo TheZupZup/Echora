@@ -1187,30 +1187,6 @@ abstract class AppLocalizations {
   /// **'Stops playback and closes the app, background playback included.'**
   String get settingsQuitNowHint;
 
-  /// No description provided for @settingsDesktopNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Desktop notifications'**
-  String get settingsDesktopNotifications;
-
-  /// No description provided for @settingsDesktopNotificationsIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.'**
-  String get settingsDesktopNotificationsIntro;
-
-  /// No description provided for @settingsNotifyOnChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Notify me when the track changes'**
-  String get settingsNotifyOnChange;
-
-  /// No description provided for @settingsNotifyOnChangeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Off by default. Your desktop already shows what is playing through Linthra’s media controls.'**
-  String get settingsNotifyOnChangeHint;
-
   /// No description provided for @settingsDensity.
   ///
   /// In en, this message translates to:
