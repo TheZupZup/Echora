@@ -606,32 +606,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Suit votre réglage de données mobiles et votre limite de cache';
 
   @override
-  String get settingsPrecacheCount => 'Titres à pré-cacher';
-
-  @override
-  String settingsPrecacheUpcoming(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count prochains titres',
-      one: '1 prochain titre',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get settingsChange => 'Modifier';
-
-  @override
-  String get settingsCustom => 'Personnalisé';
-
-  @override
-  String get settingsSongsField => 'Titres';
-
-  @override
-  String settingsPrecacheRange(int min, int max) {
-    return 'Entre $min et $max';
-  }
 
   @override
   String get settingsSave => 'Enregistrer';
@@ -651,9 +626,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsCacheMax => 'Taille maximale du cache';
-
-  @override
-  String get settingsCacheSize => 'Taille';
 
   @override
   String get settingsCacheClear => 'Vider le cache';
@@ -690,20 +662,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsQuitNowHint =>
       'Arrête la lecture et ferme l’app, y compris la lecture en arrière-plan.';
-
-  @override
-  String get settingsDesktopNotifications => 'Notifications du bureau';
-
-  @override
-  String get settingsDesktopNotificationsIntro =>
-      'Affiche une courte notification quand le titre change, avec son titre, son artiste et sa pochette. Rien n’est affiché pour une pause, une reprise ou un déplacement dans le titre, et passer rapidement des titres n’annonce que celui sur lequel vous arrivez.';
-
-  @override
-  String get settingsNotifyOnChange => 'Me notifier quand le titre change';
-
-  @override
-  String get settingsNotifyOnChangeHint =>
-      'Désactivé par défaut. Votre bureau affiche déjà ce qui est lu grâce aux commandes multimédias de Linthra.';
 
   @override
   String get settingsDensity => 'Densité';

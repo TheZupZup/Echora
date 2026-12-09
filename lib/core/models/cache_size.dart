@@ -15,21 +15,25 @@ abstract final class CacheSize {
   /// Convert a whole-GB value to bytes.
   static int gigabytes(num gb) => (gb * bytesPerGb).round();
 
-  /// The preset limits offered in Settings, in bytes: 1, 2, 4, 8, 16 GB.
+  /// The limits offered in Settings, in bytes: 1 GB up to 128 GB, so a big
+  /// offline library fits without typing a number.
   static const List<int> presets = <int>[
     1 * bytesPerGb,
     2 * bytesPerGb,
     4 * bytesPerGb,
     8 * bytesPerGb,
     16 * bytesPerGb,
+    32 * bytesPerGb,
+    64 * bytesPerGb,
+    128 * bytesPerGb,
   ];
 
   /// A sane default that won't fill a phone unexpectedly while still holding a
   /// good amount of offline music.
   static const int defaultLimit = 4 * bytesPerGb;
 
-  /// Guard rails for a custom value so the field can't be set to something
-  /// nonsensical (0, negative, or larger than any phone).
+  /// Guard rails for a stored value (an older custom limit, a backup) so it
+  /// can't be something nonsensical (0, negative, or larger than any phone).
   static const int minLimit = 256 * bytesPerMb;
   static const int maxLimit = 512 * bytesPerGb;
 
@@ -40,8 +44,8 @@ abstract final class CacheSize {
     return bytes;
   }
 
-  /// Whether [bytes] is one of the named [presets] (so the picker can mark it
-  /// selected rather than treating it as a custom value).
+  /// Whether [bytes] is one of the named [presets], so the picker can mark it
+  /// selected.
   static bool isPreset(int bytes) => presets.contains(bytes);
 
   /// A short, human-friendly size label (e.g. `4 GB`, `1.5 GB`, `512 MB`,

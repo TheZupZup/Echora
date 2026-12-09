@@ -596,32 +596,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Follows your mobile-data setting and cache limit';
 
   @override
-  String get settingsPrecacheCount => 'Songs to pre-cache';
-
-  @override
-  String settingsPrecacheUpcoming(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count upcoming tracks',
-      one: '1 upcoming track',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get settingsChange => 'Change';
-
-  @override
-  String get settingsCustom => 'Custom';
-
-  @override
-  String get settingsSongsField => 'Songs';
-
-  @override
-  String settingsPrecacheRange(int min, int max) {
-    return 'Between $min and $max';
-  }
 
   @override
   String get settingsSave => 'Save';
@@ -641,9 +616,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCacheMax => 'Maximum cache size';
-
-  @override
-  String get settingsCacheSize => 'Size';
 
   @override
   String get settingsCacheClear => 'Clear cache';
@@ -679,20 +651,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsQuitNowHint =>
       'Stops playback and closes the app, background playback included.';
-
-  @override
-  String get settingsDesktopNotifications => 'Desktop notifications';
-
-  @override
-  String get settingsDesktopNotificationsIntro =>
-      'Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.';
-
-  @override
-  String get settingsNotifyOnChange => 'Notify me when the track changes';
-
-  @override
-  String get settingsNotifyOnChangeHint =>
-      'Off by default. Your desktop already shows what is playing through Linthra’s media controls.';
 
   @override
   String get settingsDensity => 'Density';

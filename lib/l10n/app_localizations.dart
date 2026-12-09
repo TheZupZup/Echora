@@ -1031,41 +1031,11 @@ abstract class AppLocalizations {
   /// **'Follows your mobile-data setting and cache limit'**
   String get settingsPrecacheToggleHint;
 
-  /// No description provided for @settingsPrecacheCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Songs to pre-cache'**
-  String get settingsPrecacheCount;
-
-  /// No description provided for @settingsPrecacheUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 upcoming track} other{{count} upcoming tracks}}'**
-  String settingsPrecacheUpcoming(int count);
-
   /// No description provided for @settingsChange.
   ///
   /// In en, this message translates to:
   /// **'Change'**
   String get settingsChange;
-
-  /// No description provided for @settingsCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom'**
-  String get settingsCustom;
-
-  /// No description provided for @settingsSongsField.
-  ///
-  /// In en, this message translates to:
-  /// **'Songs'**
-  String get settingsSongsField;
-
-  /// No description provided for @settingsPrecacheRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Between {min} and {max}'**
-  String settingsPrecacheRange(int min, int max);
 
   /// No description provided for @settingsSave.
   ///
@@ -1102,12 +1072,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maximum cache size'**
   String get settingsCacheMax;
-
-  /// No description provided for @settingsCacheSize.
-  ///
-  /// In en, this message translates to:
-  /// **'Size'**
-  String get settingsCacheSize;
 
   /// No description provided for @settingsCacheClear.
   ///
@@ -1168,30 +1132,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stops playback and closes the app, background playback included.'**
   String get settingsQuitNowHint;
-
-  /// No description provided for @settingsDesktopNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Desktop notifications'**
-  String get settingsDesktopNotifications;
-
-  /// No description provided for @settingsDesktopNotificationsIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.'**
-  String get settingsDesktopNotificationsIntro;
-
-  /// No description provided for @settingsNotifyOnChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Notify me when the track changes'**
-  String get settingsNotifyOnChange;
-
-  /// No description provided for @settingsNotifyOnChangeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Off by default. Your desktop already shows what is playing through Linthra’s media controls.'**
-  String get settingsNotifyOnChangeHint;
 
   /// No description provided for @settingsDensity.
   ///

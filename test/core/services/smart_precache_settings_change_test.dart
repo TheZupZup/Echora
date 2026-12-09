@@ -91,10 +91,12 @@ void main() {
       connectivity: _Connectivity(network),
       preferences: preferences,
     );
+    // A long pass, so a setting can change while it is still running.
     final SmartPrecacheService service = SmartPrecacheService(
       playbackStates: states.stream,
       prefetcher: repo,
       preferences: preferences,
+      aheadCount: 10,
     );
     addTearDown(service.dispose);
     return (repo: repo, service: service);
@@ -124,12 +126,12 @@ void main() {
         for (final CachedTrack c in await store.loadDownloads()) c.trackId,
       };
 
-  // A pass warms the next few songs one at a time (up to 200 when the count
-  // is set that high), so a setting can change while it is still running.
+  // A pass warms the next few songs one at a time, so a setting can change
+  // while it is still running.
   group('a pass that is already running', () {
     test('stops when smart pre-cache is turned off', () async {
       final InMemoryDownloadPreferences preferences =
-          InMemoryDownloadPreferences(precacheCount: 10);
+          InMemoryDownloadPreferences();
       build(preferences, NetworkStatus.wifi);
       await startLongPass();
 
@@ -146,7 +148,6 @@ void main() {
     test('stops when "Save data" is picked on mobile data', () async {
       final InMemoryDownloadPreferences preferences =
           InMemoryDownloadPreferences(
-        precacheCount: 10,
         mobileDataProfile: MobileDataProfile.unlimited,
       );
       build(preferences, NetworkStatus.mobile);

@@ -65,66 +65,38 @@ void main() {
       expect(find.textContaining('of 8 GB used'), findsOneWidget);
     });
 
-    Future<void> openCustomLimit(WidgetTester tester) async {
+    testWidgets('offers only presets, up to 128 GB', (tester) async {
+      await pump(tester);
+
       await tester.tap(find.text('Change limit'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Custom'));
-      await tester.pumpAndSettle();
-    }
 
-    testWidgets('custom limit keeps Save disabled for invalid values', (
-      tester,
-    ) async {
-      await pump(tester);
-      await openCustomLimit(tester);
-
-      // double.tryParse accepts "NaN" and "Infinity", and "1e999" parses to
-      // Infinity. The dialog rebuilds on every keystroke, so these used to
-      // throw and replace it with an error widget (#884).
-      for (final String text in <String>[
-        'NaN',
-        'Infinity',
-        '-Infinity',
-        '1e999',
-        '0',
-        '-0',
-        '-1',
-        'abc',
-        '',
-      ]) {
-        await tester.enterText(find.byType(TextField), text);
-        await tester.pump();
-
-        expect(tester.takeException(), isNull, reason: text);
-        expect(_saveButton(tester).onPressed, isNull, reason: text);
-      }
+      expect(find.text('128 GB'), findsOneWidget);
+      expect(find.text('Custom'), findsNothing);
+      expect(find.byType(TextField), findsNothing);
     });
 
-    testWidgets('custom limit saves valid values within the supported range', (
+    testWidgets('a limit saved as a custom value keeps working', (
       tester,
     ) async {
       final container = await pump(tester);
+      await container
+          .read(maxCacheBytesControllerProvider.notifier)
+          .setLimit(CacheSize.gigabytes(1.5));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('of 1.5 GB used'), findsOneWidget);
 
-      for (final (String text, int expected) in <(String, int)>[
-        ('1.5', CacheSize.gigabytes(1.5)),
-        // Finite, but overflows to Infinity if converted to bytes unclamped.
-        ('1e300', CacheSize.maxLimit),
-        ('0.1', CacheSize.minLimit),
-      ]) {
-        await openCustomLimit(tester);
-        await tester.enterText(find.byType(TextField), text);
-        await tester.pump();
-        expect(tester.takeException(), isNull, reason: text);
+      await tester.tap(find.text('Change limit'));
+      await tester.pumpAndSettle();
+      // No preset matches, so nothing is picked and Save waits for one.
+      expect(_saveButton(tester).onPressed, isNull);
 
-        await tester.tap(find.text('Save'));
-        await tester.pumpAndSettle();
-
-        expect(
-          container.read(maxCacheBytesControllerProvider).valueOrNull,
-          expected,
-          reason: text,
-        );
-      }
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(
+        container.read(maxCacheBytesControllerProvider).valueOrNull,
+        CacheSize.gigabytes(1.5),
+      );
     });
 
     testWidgets('clear all empties the cache', (tester) async {
