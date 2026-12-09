@@ -67,8 +67,14 @@ final quickSearchAvailabilityProvider =
 final quickSearchResultsProvider =
     Provider.autoDispose.family<QuickSearchResults, String>((ref, query) {
   if (query.trim().isEmpty) return QuickSearchResults.empty;
-  return runQuickSearch(
-    query: query,
+  return ref.watch(quickSearchCatalogProvider).search(query);
+});
+
+/// The lists quick search ranks, folded once per catalog change rather than
+/// on every keystroke. Built on the first query, dropped with the overlay.
+final quickSearchCatalogProvider =
+    Provider.autoDispose<QuickSearchCatalog>((ref) {
+  return QuickSearchCatalog(
     tracks: ref.watch(libraryUnifiedTracksProvider),
     albums: ref.watch(libraryAlbumsProvider),
     artists: ref.watch(libraryArtistsProvider),

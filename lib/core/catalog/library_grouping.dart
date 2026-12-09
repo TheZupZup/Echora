@@ -1,12 +1,12 @@
-import 'dart:convert';
 import 'dart:typed_data';
 
 import '../models/album.dart';
 import '../models/artist.dart';
 import '../models/track.dart';
+import '../native/api/library.dart';
 import '../native/linthra_core_ffi.dart' show LinthraGrouping;
 import '../native/native_library_grouping.dart';
-import 'text_folding.dart';
+import 'library_rules.dart';
 
 /// Derives [Album] and [Artist] groupings from the flat track catalog.
 ///
@@ -22,7 +22,7 @@ import 'text_folding.dart';
 ///
 /// Lives in `core` so both the Library UI and the Android Auto browse tree share
 /// one grouping implementation (the browse tree must not reach into the library
-/// feature). Grouping keys are built from [foldText], so case and accents never
+/// feature). Grouping keys fold case and common accents, so they never
 /// split one album/artist into two. Album identity, from most to least
 /// specific:
 ///  1. [Track.albumId] — a source-reported, provider-namespaced stable id
@@ -47,16 +47,8 @@ const String kUnknownAlbum = 'Unknown Album';
 /// Display label for tracks with no artist metadata.
 const String kUnknownArtist = 'Unknown Artist';
 
-const String _unknownArtistId = 'unknown-artist';
-
-String _encode(String key) =>
-    base64Url.encode(utf8.encode(key)).replaceAll('=', '');
-
-/// Joins (album, artist) into a key that is injective on the pair: the album's
-/// length is prefixed, so the album portion is read by length and a separator
-/// inside a title can never make ("a b", "c") collide with ("a", "b c").
-String _albumKey(String album, String artist) =>
-    '${album.length}|$album|$artist';
+/// The one artist id every track without an artist shares.
+const String kUnknownArtistId = 'unknown-artist';
 
 /// `value` trimmed to `null` when it is null or blank, so a source's
 /// empty-string field reads the same as an absent one.
@@ -85,31 +77,43 @@ String? _nonBlank(String? value) {
 /// bucket. Every produced id is `al-` + a base64url encoding of the tiered
 /// key: every character is URL-safe, so the id can ride in a route path, or
 /// an Android Auto media id, untouched.
-String albumIdForTrack(Track track) {
-  final String? albumId = _nonBlank(track.albumId);
-  if (albumId != null) {
-    return 'al-${_encode('id:$albumId')}';
-  }
-  final String album = foldText(track.albumName ?? '');
-  if (album.isEmpty) {
-    return 'al-${_encode('un:${foldText(track.artistName ?? '')}')}';
-  }
-  final String? albumArtist = _nonBlank(foldText(track.albumArtistName ?? ''));
-  if (albumArtist != null) {
-    return 'al-${_encode('aa:${_albumKey(album, albumArtist)}')}';
-  }
-  final String artist = foldText(track.artistName ?? '');
-  return 'al-${_encode('ar:${_albumKey(album, artist)}')}';
-}
+String albumIdForTrack(Track track) =>
+    LibraryRules.ids(<Track>[track]).first.albumId;
 
 /// The stable artist id [track] belongs to. Tracks with no artist share the
-/// single [_unknownArtistId]; otherwise the id is `ar-` + a base64url encoding
-/// of the folded name. See [albumIdForTrack] for the URL-safety guarantees.
-String artistIdForTrack(Track track) {
-  final String artist = foldText(track.artistName ?? '');
-  if (artist.isEmpty) return _unknownArtistId;
-  return 'ar-${_encode(artist)}';
+/// single [kUnknownArtistId]; otherwise the id is `ar-` + a base64url
+/// encoding of the folded name. See [albumIdForTrack] for the URL-safety
+/// guarantees.
+String artistIdForTrack(Track track) =>
+    LibraryRules.ids(<Track>[track]).first.artistId;
+
+/// The id of the artist named [name], as [artistIdForTrack] gives it to a
+/// track by them, or null for a blank name.
+String? artistIdForName(String name) {
+  if (name.trim().isEmpty) return null;
+  final String id = LibraryRules.run(
+    () => libraryTrackIds(tracks: <PageTrackInput>[
+      PageTrackInput(
+        id: '',
+        titleLower: '',
+        albumId: '',
+        albumLower: '',
+        artistLower: name.toLowerCase(),
+        albumArtistLower: '',
+      ),
+    ]).first.artistId,
+    () => '',
+  );
+  return id.isEmpty ? null : id;
 }
+
+/// [albumIdForTrack] and [artistIdForTrack] of every one of [tracks], index
+/// for index, in one call to the core: what a loop over a catalog uses.
+List<({String albumId, String artistId})> trackGroupIds(List<Track> tracks) =>
+    <({String albumId, String artistId})>[
+      for (final TrackGroupIds ids in LibraryRules.ids(tracks))
+        (albumId: ids.albumId, artistId: ids.artistId),
+    ];
 
 /// Every album and artist in [tracks], sorted as [groupAlbums] and
 /// [groupArtists] sort them. Cheaper than calling both when a screen needs
@@ -222,62 +226,38 @@ Artist? artistById(List<Track> tracks, String artistId) {
 /// for a single-disc album and for every source that doesn't report one
 /// (local folders on Android and Linux do), which leaves their order as it
 /// was.
-List<Track> tracksForAlbum(List<Track> tracks, String albumId) {
-  final List<Track> result = <Track>[
-    for (final Track t in tracks)
-      if (albumIdForTrack(t) == albumId) t,
-  ];
-  result.sort(_trackInAlbumCompare);
-  return result;
-}
+List<Track> tracksForAlbum(List<Track> tracks, String albumId) =>
+    LibraryRules.run(
+      () => LibraryRules.pick(
+        tracks,
+        albumPageTracks(
+          tracks: LibraryRules.pageTracks(tracks),
+          albumId: albumId,
+        ).positions,
+      ),
+      () => const <Track>[],
+    );
 
-/// Tracks by the artist [artistId], grouped by album then album order, so an
-/// artist's catalog reads album-by-album.
-List<Track> tracksForArtist(List<Track> tracks, String artistId) {
-  final List<Track> result = <Track>[
-    for (final Track t in tracks)
-      if (artistIdForTrack(t) == artistId) t,
-  ];
-  result.sort(_trackForArtistCompare);
-  return result;
-}
+/// Tracks by the artist [artistId], grouped by album (folded title, then
+/// album id, so two albums sharing a title stay apart) then album order, so
+/// an artist's catalog reads album-by-album.
+List<Track> tracksForArtist(List<Track> tracks, String artistId) =>
+    LibraryRules.run(
+      () => LibraryRules.pick(
+        tracks,
+        artistPageTracks(
+          tracks: LibraryRules.pageTracks(tracks),
+          artistId: artistId,
+        ).positions,
+      ),
+      () => const <Track>[],
+    );
 
 /// Albums by the artist [artistId], sorted like [groupAlbums].
 List<Album> albumsForArtist(List<Track> tracks, String artistId) {
+  final List<({String albumId, String artistId})> ids = trackGroupIds(tracks);
   return groupAlbums(<Track>[
-    for (final Track t in tracks)
-      if (artistIdForTrack(t) == artistId) t,
+    for (int i = 0; i < tracks.length; i++)
+      if (ids[i].artistId == artistId) tracks[i],
   ]);
-}
-
-int _trackInAlbumCompare(Track a, Track b) {
-  final int byDisc = _byNumbering(a.discNumber, b.discNumber);
-  if (byDisc != 0) return byDisc;
-  final int byTrack = _byNumbering(a.trackNumber, b.trackNumber);
-  if (byTrack != 0) return byTrack;
-  final int byTitle = foldText(a.title).compareTo(foldText(b.title));
-  if (byTitle != 0) return byTitle;
-  return a.id.compareTo(b.id);
-}
-
-/// Orders one tier of optional 1-based numbering: numbered ascending, a
-/// numbered value before an unnumbered one, and 0 when the two carry the same
-/// number (or neither carries one) so the next tier decides. Shared by the disc
-/// and track tiers, which order identically.
-int _byNumbering(int? a, int? b) {
-  if (a != null && b != null) return a.compareTo(b);
-  if (a != null) return -1;
-  if (b != null) return 1;
-  return 0;
-}
-
-int _trackForArtistCompare(Track a, Track b) {
-  final int byAlbum =
-      foldText(a.albumName ?? '').compareTo(foldText(b.albumName ?? ''));
-  if (byAlbum != 0) return byAlbum;
-  // Two albums can share a title (self-titled albums, Peter Gabriel 1-4):
-  // keep each one's songs together rather than interleaving them.
-  final int byAlbumId = albumIdForTrack(a).compareTo(albumIdForTrack(b));
-  if (byAlbumId != 0) return byAlbumId;
-  return _trackInAlbumCompare(a, b);
 }

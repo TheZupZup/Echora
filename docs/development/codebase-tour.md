@@ -65,7 +65,7 @@ class is bound to its interface, and where tests swap in fakes.
 | Smart pre-cache | `lib/core/services/smart_precache_service.dart` |
 | The local library the UI reads | `lib/core/repositories/music_library_repository.dart` + `lib/data/database/` |
 | Search | `lib/features/library/library_search.dart` |
-| Albums / artists grouping + text folding | `lib/core/catalog/library_grouping.dart`, `lib/core/catalog/text_folding.dart` (shared by the Library UI and the Android Auto browse tree) |
+| Albums / artists grouping, search and orders | `lib/core/catalog/library_grouping.dart`, `lib/core/catalog/library_rules.dart` (shared by the Library UI and the Android Auto browse tree; rules in `native/linthra_core/src/library_search.rs`) |
 | Playlists & favorites | `lib/features/playlists/`, `lib/features/favorites/` |
 | Smart mixes | `lib/features/smart_mixes/`, `lib/core/services/smart_playlist_resolver.dart` |
 | Diagnostics & "Report a bug" | `lib/core/diagnostics/`, `lib/features/settings/bug_report/` |

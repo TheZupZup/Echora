@@ -1,15 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:linthra/core/catalog/search_tokens.dart';
-import 'package:linthra/core/catalog/search_typos.dart';
+import 'package:linthra/core/native/api/library.dart' as rust;
 import 'package:linthra/core/native/linthra_core.dart';
 
 /// Replays test/fixtures/search_cases.txt, the cases the Rust core
 /// (native/linthra_core/src/shared_cases_test.rs) replays too. Rust is the
-/// reference: a failure here means the Library's direct filters, which cut
-/// words and match typos in Dart, would find something the Rust index
-/// doesn't, or miss something it finds.
+/// reference: a failure here means the app reaches a rule that answers
+/// differently from the one the Rust tests check.
 const String _casesPath = 'test/fixtures/search_cases.txt';
 
 /// Undoes the fixture's escapes: \t, \n, \\ and \u{HEX}.
@@ -54,33 +52,6 @@ List<List<String>> _cases() => <List<String>>[
     ];
 
 void main() {
-  test('tokens match the shared cases', () {
-    int seen = 0;
-    for (final List<String> fields in _cases()) {
-      if (fields[0] != 'T') continue;
-      final String text = _optional(fields[1]) ?? '';
-      final List<String> expected =
-          _optional(fields[2])?.split(' ') ?? const <String>[];
-      expect(searchTokens(text), expected, reason: 'tokens of "$text"');
-      seen++;
-    }
-    expect(seen, greaterThan(0), reason: 'no T cases read');
-  });
-
-  test('typos match the shared cases', () {
-    int seen = 0;
-    for (final List<String> fields in _cases()) {
-      if (fields[0] != 'F') continue;
-      expect(
-        matchesWithTypos(_unescape(fields[1]), _unescape(fields[2])),
-        bool.parse(fields[3]),
-        reason: 'typo case $fields',
-      );
-      seen++;
-    }
-    expect(seen, greaterThan(0), reason: 'no F cases read');
-  });
-
   test('the Rust index matches the shared cases', () {
     final List<NativeSearchRecord> tracks = <NativeSearchRecord>[];
     final List<(String, List<int>)> queries = <(String, List<int>)>[];
@@ -118,5 +89,40 @@ void main() {
       expect(index.matchPositions(query), expected,
           reason: 'matches for "$query"');
     }
+  });
+
+  test('the Library filter matches the shared cases', () {
+    final List<rust.SearchItem> items = <rust.SearchItem>[];
+    int seen = 0;
+    for (final List<String> fields in _cases()) {
+      switch (fields[0]) {
+        case 'R':
+          items.add(rust.SearchItem(fields: <String>[
+            for (final String? field in <String?>[
+              _unescape(fields[2]),
+              _unescape(fields[3]),
+              _unescape(fields[4]),
+              _optional(fields[5]),
+              _unescape(fields[6]),
+            ])
+              if (field != null && field.isNotEmpty) field,
+          ]));
+        case 'M':
+          final String query = _optional(fields[1]) ?? '';
+          final List<int> expected =
+              _optional(fields[2])?.split(' ').map(int.parse).toList() ??
+                  const <int>[];
+          final rust.FilterAnswer answer =
+              rust.libraryFilter(query: query, items: items);
+          // A blank query finds nothing in the index and keeps the whole
+          // list in a filter.
+          expect(answer.keepAll, query.trim().isEmpty, reason: '"$query"');
+          if (!answer.keepAll) {
+            expect(answer.positions, expected, reason: 'filter for "$query"');
+          }
+          seen++;
+      }
+    }
+    expect(seen, greaterThan(0), reason: 'no M cases read');
   });
 }

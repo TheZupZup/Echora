@@ -1,10 +1,11 @@
 import 'package:flutter/foundation.dart';
 
-import '../../core/catalog/text_folding.dart';
+import '../../core/catalog/library_rules.dart';
 import '../../core/models/album.dart';
 import '../../core/models/artist.dart';
 import '../../core/models/playlist.dart';
 import '../../core/models/track.dart';
+import '../../core/native/api/library.dart' as rust;
 import '../../l10n/app_localizations.dart';
 
 /// Pure, dependency-free ranking for the desktop quick-search overlay.
@@ -12,12 +13,10 @@ import '../../l10n/app_localizations.dart';
 /// This is the Library search box's sibling, not a replacement: `library_search`
 /// *filters* one tab's list, while this *ranks and caps* across all four kinds
 /// at once so the overlay can show the few best answers without scrolling. Both
-/// fold through [foldText], so "beyonce" still finds "Beyoncé" here too.
+/// fold case and accents, so "beyonce" still finds "Beyoncé" here too.
 ///
-/// It stays a pure function over lists the caller already has (the unified
-/// catalog, the derived albums/artists, the user's playlists) so quick search
-/// never builds a second catalog of its own, and so the ranking is unit-testable
-/// without a widget, a repository, or a provider container.
+/// It works over lists the caller already has (the unified catalog, the
+/// derived albums/artists, the user's playlists), ranked by the Rust core.
 
 /// How many results one group shows. The overlay is a shortlist, not a browse
 /// surface: past a handful of rows per kind, scanning them with the eye is
@@ -182,13 +181,102 @@ class QuickSearchResults {
   bool get isNotEmpty => rows.isNotEmpty;
 }
 
-/// Ranks and caps [tracks], [albums], [artists] and [playlists] against [query].
+/// The four lists quick search ranks, folded once by the Rust core
+/// (`QuickCatalog` in native/linthra_core/src/library_search.rs) so a
+/// keystroke only compares.
 ///
-/// An empty (or whitespace-only) query returns [QuickSearchResults.empty]: the
-/// overlay opens on a prompt, not on the entire library. Each group keeps its
-/// best [limit] matches; within a group, results are ordered by [_score] and
-/// ties fall back to catalog order, so the same library and query always
-/// produce the same list.
+/// Within a group an earlier field outweighs a later one (a song's title
+/// beats its artist, then album, then album artist), and within a field the
+/// whole value beats a prefix, which beats a later word's start, which beats
+/// the middle of a word. Ties keep catalog order, so the same library and
+/// query always produce the same rows.
+class QuickSearchCatalog {
+  QuickSearchCatalog({
+    this.tracks = const <Track>[],
+    this.albums = const <Album>[],
+    this.artists = const <Artist>[],
+    this.playlists = const <Playlist>[],
+  }) : _index = LibraryRules.run<rust.QuickSearchIndex?>(
+          () => rust.QuickSearchIndex.build(groups: <rust.QuickSearchGroup>[
+            _group(
+                tracks,
+                (Track t) => <String?>[
+                      t.title,
+                      t.artistName,
+                      t.albumName,
+                      t.albumArtistName,
+                    ]),
+            _group(albums, (Album a) => <String?>[a.title, a.artistName]),
+            _group(artists, (Artist a) => <String?>[a.name]),
+            _group(playlists, (Playlist p) => <String?>[p.name, p.description]),
+          ]),
+          () => null,
+        );
+
+  final List<Track> tracks;
+  final List<Album> albums;
+  final List<Artist> artists;
+  final List<Playlist> playlists;
+  final rust.QuickSearchIndex? _index;
+
+  static rust.QuickSearchGroup _group<T>(
+    List<T> items,
+    List<String?> Function(T item) fields,
+  ) =>
+      rust.QuickSearchGroup(items: <rust.QuickSearchItem>[
+        for (final T item in items)
+          rust.QuickSearchItem(fields: <String?>[
+            for (final String? field in fields(item)) field?.toLowerCase(),
+          ]),
+      ]);
+
+  /// The best [limit] matches of each kind for [query]. An empty (or
+  /// whitespace-only) query returns [QuickSearchResults.empty]: the overlay
+  /// opens on a prompt, not on the entire library.
+  QuickSearchResults search(String query,
+      {int limit = kQuickSearchGroupLimit}) {
+    final rust.QuickSearchIndex? index = _index;
+    if (index == null || query.trim().isEmpty) return QuickSearchResults.empty;
+    final List<rust.Positions> ranked = LibraryRules.run(
+      () => index.rank(queryLower: query.toLowerCase(), limit: limit),
+      () => const <rust.Positions>[],
+    );
+    if (ranked.length != QuickSearchKind.values.length) {
+      return QuickSearchResults.empty;
+    }
+    final Map<QuickSearchKind, List<QuickSearchResult>> groups =
+        <QuickSearchKind, List<QuickSearchResult>>{};
+    void addGroup<T>(
+      QuickSearchKind kind,
+      List<T> items,
+      QuickSearchResult Function(T item) toResult,
+    ) {
+      final List<int> positions = ranked[kind.index].positions;
+      if (positions.isEmpty) return;
+      groups[kind] = <QuickSearchResult>[
+        for (final int p in positions) toResult(items[p]),
+      ];
+    }
+
+    addGroup(QuickSearchKind.song, tracks, QuickSearchSong.new);
+    addGroup(QuickSearchKind.album, albums, QuickSearchAlbum.new);
+    addGroup(QuickSearchKind.artist, artists, QuickSearchArtist.new);
+    addGroup(QuickSearchKind.playlist, playlists, QuickSearchPlaylist.new);
+
+    return QuickSearchResults(
+      groups:
+          Map<QuickSearchKind, List<QuickSearchResult>>.unmodifiable(groups),
+      rows: List<QuickSearchResult>.unmodifiable(<QuickSearchResult>[
+        for (final QuickSearchKind kind in QuickSearchKind.values)
+          ...?groups[kind],
+      ]),
+    );
+  }
+}
+
+/// Ranks and caps [tracks], [albums], [artists] and [playlists] against
+/// [query] in one go. The overlay keeps a [QuickSearchCatalog] per catalog
+/// instead, so it folds the lists once rather than per keystroke.
 QuickSearchResults runQuickSearch({
   required String query,
   List<Track> tracks = const <Track>[],
@@ -197,174 +285,11 @@ QuickSearchResults runQuickSearch({
   List<Playlist> playlists = const <Playlist>[],
   int limit = kQuickSearchGroupLimit,
 }) {
-  final String folded = foldText(query);
-  if (folded.isEmpty) return QuickSearchResults.empty;
-
-  final Map<QuickSearchKind, List<QuickSearchResult>> groups =
-      <QuickSearchKind, List<QuickSearchResult>>{};
-
-  void addGroup(QuickSearchKind kind, List<QuickSearchResult> results) {
-    if (results.isNotEmpty) groups[kind] = results;
-  }
-
-  addGroup(
-    QuickSearchKind.song,
-    _rank<Track>(
-      tracks,
-      folded,
-      limit,
-      // A song matches on its own title first; artist and album still match, but
-      // rank below a title hit so typing an album name does not bury the song
-      // actually called that.
-      fields: (Track t) =>
-          <String?>[t.title, t.artistName, t.albumName, t.albumArtistName],
-      toResult: QuickSearchSong.new,
-    ),
-  );
-  addGroup(
-    QuickSearchKind.album,
-    _rank<Album>(
-      albums,
-      folded,
-      limit,
-      fields: (Album a) => <String?>[a.title, a.artistName],
-      toResult: QuickSearchAlbum.new,
-    ),
-  );
-  addGroup(
-    QuickSearchKind.artist,
-    _rank<Artist>(
-      artists,
-      folded,
-      limit,
-      fields: (Artist a) => <String?>[a.name],
-      toResult: QuickSearchArtist.new,
-    ),
-  );
-  addGroup(
-    QuickSearchKind.playlist,
-    _rank<Playlist>(
-      playlists,
-      folded,
-      limit,
-      fields: (Playlist p) => <String?>[p.name, p.description],
-      toResult: QuickSearchPlaylist.new,
-    ),
-  );
-
-  return QuickSearchResults(
-    groups: Map<QuickSearchKind, List<QuickSearchResult>>.unmodifiable(groups),
-    rows: List<QuickSearchResult>.unmodifiable(<QuickSearchResult>[
-      for (final QuickSearchKind kind in QuickSearchKind.values)
-        ...?groups[kind],
-    ]),
-  );
-}
-
-/// Scores every item that matches, keeps the best [limit], and maps them to
-/// results.
-///
-/// One pass over the source list, holding only the [limit] best rows seen so
-/// far, so a one-letter query over a 50 000-track library costs a scan and a
-/// handful of comparisons rather than scoring, collecting and sorting every
-/// match. Ties break on catalog position, so the same library and query always
-/// produce the exact same rows in the same order.
-List<QuickSearchResult> _rank<T>(
-  List<T> items,
-  String foldedQuery,
-  int limit, {
-  required List<String?> Function(T item) fields,
-  required QuickSearchResult Function(T item) toResult,
-}) {
-  if (limit <= 0) return const <QuickSearchResult>[];
-  final List<_Scored<T>> best = <_Scored<T>>[];
-  for (int i = 0; i < items.length; i++) {
-    final T item = items[i];
-    final int score = _score(fields(item), foldedQuery);
-    if (score <= 0) continue;
-    // Full and no better than the weakest kept row: nothing to do. Equal scores
-    // lose here, which is the catalog-order tiebreak.
-    if (best.length == limit && score <= best.last.score) continue;
-    int at = best.length;
-    while (at > 0 && best[at - 1].score < score) {
-      at--;
-    }
-    best.insert(at, _Scored<T>(item, score));
-    if (best.length > limit) best.removeLast();
-  }
-  if (best.isEmpty) return const <QuickSearchResult>[];
-  return <QuickSearchResult>[
-    for (final _Scored<T> scored in best) toResult(scored.item),
-  ];
-}
-
-/// How well [fields] match [foldedQuery]; `0` means no match at all.
-///
-/// Earlier fields are worth more than later ones (a title hit beats an artist
-/// hit), and within a field an exact value beats a prefix, which beats a match
-/// at a word boundary, which beats a match anywhere. That ordering is what makes
-/// typing three letters of a song you know put it on the first row.
-int _score(List<String?> fields, String foldedQuery) {
-  int best = 0;
-  for (int i = 0; i < fields.length; i++) {
-    final String? raw = fields[i];
-    if (raw == null || raw.isEmpty) continue;
-    final String folded = foldText(raw);
-    if (!folded.contains(foldedQuery)) continue;
-
-    final int quality;
-    if (folded.length == foldedQuery.length) {
-      quality = 4; // the whole value
-    } else if (folded.startsWith(foldedQuery)) {
-      quality = 3; // starts with the query
-    } else if (_startsAnyWord(folded, foldedQuery)) {
-      quality = 2; // starts a later word
-    } else {
-      quality = 1; // somewhere inside a word
-    }
-
-    // Field weight dominates quality, so a mid-word title hit still outranks an
-    // exact artist hit — the field the user is most likely typing wins first.
-    final int score = (fields.length - i) * 10 + quality;
-    if (score > best) best = score;
-  }
-  return best;
-}
-
-/// Whether [query] begins any word of [text] — checked over every occurrence,
-/// not just the first, so "ark" scores as a word start in "The Dark Ark" rather
-/// than being judged on the mid-word hit that happens to come first.
-bool _startsAnyWord(String text, String query) {
-  int at = text.indexOf(query);
-  while (at >= 0) {
-    if (at > 0 && _wordSeparators.contains(text[at - 1])) return true;
-    at = text.indexOf(query, at + 1);
-  }
-  return false;
-}
-
-/// The characters a word can start after. Deliberately a small, explicit set
-/// rather than a regular expression: it runs once per candidate field on every
-/// keystroke's worth of ranking.
-const Set<String> _wordSeparators = <String>{
-  ' ',
-  '-',
-  '_',
-  '(',
-  '[',
-  '/',
-  '.',
-  ',',
-  ':',
-  "'",
-  '"',
-  '&',
-};
-
-/// An item paired with its score, so the sort never re-computes one.
-class _Scored<T> {
-  const _Scored(this.item, this.score);
-
-  final T item;
-  final int score;
+  if (query.trim().isEmpty) return QuickSearchResults.empty;
+  return QuickSearchCatalog(
+    tracks: tracks,
+    albums: albums,
+    artists: artists,
+    playlists: playlists,
+  ).search(query, limit: limit);
 }

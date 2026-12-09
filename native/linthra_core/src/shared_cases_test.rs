@@ -143,3 +143,32 @@ fn typos_match_the_shared_cases() {
     }
     assert!(seen > 0, "no F cases read");
 }
+
+#[test]
+fn the_library_filter_finds_what_the_index_finds() {
+    let mut items: Vec<Vec<String>> = Vec::new();
+    let mut seen = 0;
+    for (kind, fields) in cases() {
+        match kind {
+            'R' => items.push(vec![
+                unescape(&fields[1]),
+                unescape(&fields[2]),
+                unescape(&fields[3]),
+                optional(&fields[4]).unwrap_or_default(),
+                // Searched like any other field, as the index searches it.
+                unescape(&fields[5]),
+            ]),
+            'M' => {
+                let query = optional(&fields[0]).unwrap_or_default();
+                let expected: Vec<usize> = optional(&fields[1])
+                    .map(|p| p.split(' ').map(|n| n.parse().expect("position")).collect())
+                    .unwrap_or_default();
+                let found = crate::library_search::filter(&query, &items).unwrap_or_default();
+                assert_eq!(found, expected, "filter for {query:?}");
+                seen += 1;
+            }
+            _ => {}
+        }
+    }
+    assert!(seen > 0, "no M cases read");
+}

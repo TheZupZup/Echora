@@ -145,6 +145,29 @@ pub(crate) fn album_ids(tracks: &[GroupingTrack]) -> Vec<String> {
         .collect()
 }
 
+/// `albumIdForTrack` and `artistIdForTrack` for each of `tracks`, index for
+/// index. Each name is folded once, however many tracks share it.
+pub fn track_ids(tracks: &[GroupingTrack]) -> Vec<(String, String)> {
+    let mut names = Names::default();
+    let folded: Vec<FoldedTrack> = tracks.iter().map(|t| names.track(t)).collect();
+    let mut album_ids: HashMap<AlbumKey, String> = HashMap::new();
+    let mut artist_ids: HashMap<u32, String> = HashMap::new();
+    folded
+        .iter()
+        .map(|track| {
+            let album = album_ids
+                .entry(track.album_key(&names))
+                .or_insert_with_key(|key| key.id(&names))
+                .clone();
+            let artist = artist_ids
+                .entry(track.artist)
+                .or_insert_with(|| artist_id(names.text(track.artist)))
+                .clone();
+            (album, artist)
+        })
+        .collect()
+}
+
 /// The rest of Dart's `foldText` once the text is lower-cased: runs of space,
 /// tab, CR and LF become one space, common Latin diacritics fold to their base
 /// letter, and the ends are trimmed as Dart's `trim` does.
@@ -168,7 +191,7 @@ pub fn fold(lower: &str) -> String {
     dart_str::trim(&out).to_owned()
 }
 
-/// The table in `lib/core/catalog/text_folding.dart`.
+/// The table Dart's `foldText` used, kept as it was so ids don't change.
 fn diacritic(ch: char) -> Option<&'static str> {
     Some(match ch {
         'á' | 'à' | 'â' | 'ä' | 'ã' | 'å' | 'ā' | 'ă' | 'ą' => "a",
@@ -467,7 +490,7 @@ impl ArtistBuild {
 /// character above U+FFFF meets one in U+E000..=U+FFFF: in UTF-16 the first
 /// starts with a surrogate (U+D800..=U+DBFF) and sorts before the second.
 #[derive(PartialEq, Eq)]
-struct Utf16Order<'a>(&'a str);
+pub(crate) struct Utf16Order<'a>(pub(crate) &'a str);
 
 impl Ord for Utf16Order<'_> {
     fn cmp(&self, other: &Self) -> Ordering {

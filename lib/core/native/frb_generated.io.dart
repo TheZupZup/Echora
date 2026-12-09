@@ -18,6 +18,7 @@ import 'api/downloads.dart';
 import 'api/favorites.dart';
 import 'api/http.dart';
 import 'api/jellyfin.dart';
+import 'api/library.dart';
 import 'api/local_network.dart';
 import 'api/lrclib.dart';
 import 'api/lyrics.dart';
@@ -75,6 +76,10 @@ abstract class LinthraBridgeApiImplPlatform
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPollPtr;
 
   CrossPlatformFinalizerArg
+      get rust_arc_decrement_strong_count_QuickSearchIndexPtr => wire
+          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndexPtr;
+
+  CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_ReachabilityLedgerPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedgerPtr;
 
@@ -122,6 +127,11 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   PlexPinPoll
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          dynamic raw);
+
+  @protected
+  QuickSearchIndex
+      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
           dynamic raw);
 
   @protected
@@ -195,6 +205,11 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
+  QuickSearchIndex
+      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
+          dynamic raw);
+
+  @protected
   ReachabilityLedger
       dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
           dynamic raw);
@@ -237,6 +252,11 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   PlexPinPoll
       dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          dynamic raw);
+
+  @protected
+  QuickSearchIndex
+      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
           dynamic raw);
 
   @protected
@@ -289,6 +309,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   AbsStatus dco_decode_abs_status(dynamic raw);
+
+  @protected
+  AlbumSortInput dco_decode_album_sort_input(dynamic raw);
+
+  @protected
+  AlbumSortKey dco_decode_album_sort_key(dynamic raw);
 
   @protected
   ArtworkCover dco_decode_artwork_cover(dynamic raw);
@@ -497,6 +523,9 @@ abstract class LinthraBridgeApiImplPlatform
   FileStamp dco_decode_file_stamp(dynamic raw);
 
   @protected
+  FilterAnswer dco_decode_filter_answer(dynamic raw);
+
+  @protected
   FolderKind dco_decode_folder_kind(dynamic raw);
 
   @protected
@@ -600,6 +629,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<AbsLibrary> dco_decode_list_abs_library(dynamic raw);
 
   @protected
+  List<AlbumSortInput> dco_decode_list_album_sort_input(dynamic raw);
+
+  @protected
   List<ArtworkCover> dco_decode_list_artwork_cover(dynamic raw);
 
   @protected
@@ -664,11 +696,17 @@ abstract class LinthraBridgeApiImplPlatform
   List<MediaSpanData> dco_decode_list_media_span_data(dynamic raw);
 
   @protected
+  List<String?> dco_decode_list_opt_String(dynamic raw);
+
+  @protected
   List<FileStamp?> dco_decode_list_opt_box_autoadd_file_stamp(dynamic raw);
 
   @protected
   List<List<Uint16List>?> dco_decode_list_opt_list_list_prim_u_16_strict(
       dynamic raw);
+
+  @protected
+  List<PageTrackInput> dco_decode_list_page_track_input(dynamic raw);
 
   @protected
   List<PlAction> dco_decode_list_pl_action(dynamic raw);
@@ -725,6 +763,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<PlexResourceRead> dco_decode_list_plex_resource_read(dynamic raw);
 
   @protected
+  List<Positions> dco_decode_list_positions(dynamic raw);
+
+  @protected
   Int32List dco_decode_list_prim_i_32_strict(dynamic raw);
 
   @protected
@@ -746,6 +787,12 @@ abstract class LinthraBridgeApiImplPlatform
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
+  List<QuickSearchGroup> dco_decode_list_quick_search_group(dynamic raw);
+
+  @protected
+  List<QuickSearchItem> dco_decode_list_quick_search_item(dynamic raw);
+
+  @protected
   List<RemoteCacheIndexRecord> dco_decode_list_remote_cache_index_record(
       dynamic raw);
 
@@ -754,6 +801,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<ScannedRoot> dco_decode_list_scanned_root(dynamic raw);
+
+  @protected
+  List<SearchItem> dco_decode_list_search_item(dynamic raw);
 
   @protected
   List<SessionOwner> dco_decode_list_session_owner(dynamic raw);
@@ -793,6 +843,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<SubsonicSong> dco_decode_list_subsonic_song(dynamic raw);
+
+  @protected
+  List<TrackGroupIds> dco_decode_list_track_group_ids(dynamic raw);
 
   @protected
   LocalRootAvailabilityKind dco_decode_local_root_availability_kind(
@@ -1062,6 +1115,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<SubsonicLyricLine>? dco_decode_opt_list_subsonic_lyric_line(dynamic raw);
 
   @protected
+  PageTrackInput dco_decode_page_track_input(dynamic raw);
+
+  @protected
   PlAction dco_decode_pl_action(dynamic raw);
 
   @protected
@@ -1161,6 +1217,15 @@ abstract class LinthraBridgeApiImplPlatform
   PlexStatus dco_decode_plex_status(dynamic raw);
 
   @protected
+  Positions dco_decode_positions(dynamic raw);
+
+  @protected
+  QuickSearchGroup dco_decode_quick_search_group(dynamic raw);
+
+  @protected
+  QuickSearchItem dco_decode_quick_search_item(dynamic raw);
+
+  @protected
   ReachabilityStatus dco_decode_reachability_status(dynamic raw);
 
   @protected
@@ -1195,6 +1260,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   ScrobbleSettle dco_decode_scrobble_settle(dynamic raw);
+
+  @protected
+  SearchItem dco_decode_search_item(dynamic raw);
 
   @protected
   SessionCandidates dco_decode_session_candidates(dynamic raw);
@@ -1308,6 +1376,9 @@ abstract class LinthraBridgeApiImplPlatform
   TimelineStep dco_decode_timeline_step(dynamic raw);
 
   @protected
+  TrackGroupIds dco_decode_track_group_ids(dynamic raw);
+
+  @protected
   int dco_decode_u_16(dynamic raw);
 
   @protected
@@ -1361,6 +1432,11 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   PlexPinPoll
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          SseDeserializer deserializer);
+
+  @protected
+  QuickSearchIndex
+      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
           SseDeserializer deserializer);
 
   @protected
@@ -1434,6 +1510,11 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
+  QuickSearchIndex
+      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
+          SseDeserializer deserializer);
+
+  @protected
   ReachabilityLedger
       sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
           SseDeserializer deserializer);
@@ -1476,6 +1557,11 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   PlexPinPoll
       sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
+          SseDeserializer deserializer);
+
+  @protected
+  QuickSearchIndex
+      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
           SseDeserializer deserializer);
 
   @protected
@@ -1530,6 +1616,12 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   AbsStatus sse_decode_abs_status(SseDeserializer deserializer);
+
+  @protected
+  AlbumSortInput sse_decode_album_sort_input(SseDeserializer deserializer);
+
+  @protected
+  AlbumSortKey sse_decode_album_sort_key(SseDeserializer deserializer);
 
   @protected
   ArtworkCover sse_decode_artwork_cover(SseDeserializer deserializer);
@@ -1763,6 +1855,9 @@ abstract class LinthraBridgeApiImplPlatform
   FileStamp sse_decode_file_stamp(SseDeserializer deserializer);
 
   @protected
+  FilterAnswer sse_decode_filter_answer(SseDeserializer deserializer);
+
+  @protected
   FolderKind sse_decode_folder_kind(SseDeserializer deserializer);
 
   @protected
@@ -1871,6 +1966,10 @@ abstract class LinthraBridgeApiImplPlatform
   List<AbsLibrary> sse_decode_list_abs_library(SseDeserializer deserializer);
 
   @protected
+  List<AlbumSortInput> sse_decode_list_album_sort_input(
+      SseDeserializer deserializer);
+
+  @protected
   List<ArtworkCover> sse_decode_list_artwork_cover(
       SseDeserializer deserializer);
 
@@ -1947,11 +2046,18 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<String?> sse_decode_list_opt_String(SseDeserializer deserializer);
+
+  @protected
   List<FileStamp?> sse_decode_list_opt_box_autoadd_file_stamp(
       SseDeserializer deserializer);
 
   @protected
   List<List<Uint16List>?> sse_decode_list_opt_list_list_prim_u_16_strict(
+      SseDeserializer deserializer);
+
+  @protected
+  List<PageTrackInput> sse_decode_list_page_track_input(
       SseDeserializer deserializer);
 
   @protected
@@ -2018,6 +2124,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<Positions> sse_decode_list_positions(SseDeserializer deserializer);
+
+  @protected
   Int32List sse_decode_list_prim_i_32_strict(SseDeserializer deserializer);
 
   @protected
@@ -2039,6 +2148,14 @@ abstract class LinthraBridgeApiImplPlatform
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
+  List<QuickSearchGroup> sse_decode_list_quick_search_group(
+      SseDeserializer deserializer);
+
+  @protected
+  List<QuickSearchItem> sse_decode_list_quick_search_item(
+      SseDeserializer deserializer);
+
+  @protected
   List<RemoteCacheIndexRecord> sse_decode_list_remote_cache_index_record(
       SseDeserializer deserializer);
 
@@ -2048,6 +2165,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<ScannedRoot> sse_decode_list_scanned_root(SseDeserializer deserializer);
+
+  @protected
+  List<SearchItem> sse_decode_list_search_item(SseDeserializer deserializer);
 
   @protected
   List<SessionOwner> sse_decode_list_session_owner(
@@ -2098,6 +2218,10 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<SubsonicSong> sse_decode_list_subsonic_song(
+      SseDeserializer deserializer);
+
+  @protected
+  List<TrackGroupIds> sse_decode_list_track_group_ids(
       SseDeserializer deserializer);
 
   @protected
@@ -2407,6 +2531,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  PageTrackInput sse_decode_page_track_input(SseDeserializer deserializer);
+
+  @protected
   PlAction sse_decode_pl_action(SseDeserializer deserializer);
 
   @protected
@@ -2510,6 +2637,15 @@ abstract class LinthraBridgeApiImplPlatform
   PlexStatus sse_decode_plex_status(SseDeserializer deserializer);
 
   @protected
+  Positions sse_decode_positions(SseDeserializer deserializer);
+
+  @protected
+  QuickSearchGroup sse_decode_quick_search_group(SseDeserializer deserializer);
+
+  @protected
+  QuickSearchItem sse_decode_quick_search_item(SseDeserializer deserializer);
+
+  @protected
   ReachabilityStatus sse_decode_reachability_status(
       SseDeserializer deserializer);
 
@@ -2547,6 +2683,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   ScrobbleSettle sse_decode_scrobble_settle(SseDeserializer deserializer);
+
+  @protected
+  SearchItem sse_decode_search_item(SseDeserializer deserializer);
 
   @protected
   SessionCandidates sse_decode_session_candidates(SseDeserializer deserializer);
@@ -2668,6 +2807,9 @@ abstract class LinthraBridgeApiImplPlatform
   TimelineStep sse_decode_timeline_step(SseDeserializer deserializer);
 
   @protected
+  TrackGroupIds sse_decode_track_group_ids(SseDeserializer deserializer);
+
+  @protected
   int sse_decode_u_16(SseDeserializer deserializer);
 
   @protected
@@ -2723,6 +2865,11 @@ abstract class LinthraBridgeApiImplPlatform
   void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
           PlexPinPoll self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
+          QuickSearchIndex self, SseSerializer serializer);
 
   @protected
   void
@@ -2796,6 +2943,11 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
+      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
+          QuickSearchIndex self, SseSerializer serializer);
+
+  @protected
+  void
       sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerReachabilityLedger(
           ReachabilityLedger self, SseSerializer serializer);
 
@@ -2838,6 +2990,11 @@ abstract class LinthraBridgeApiImplPlatform
   void
       sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll(
           PlexPinPoll self, SseSerializer serializer);
+
+  @protected
+  void
+      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
+          QuickSearchIndex self, SseSerializer serializer);
 
   @protected
   void
@@ -2891,6 +3048,13 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_abs_status(AbsStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_album_sort_input(
+      AlbumSortInput self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_album_sort_key(AlbumSortKey self, SseSerializer serializer);
 
   @protected
   void sse_encode_artwork_cover(ArtworkCover self, SseSerializer serializer);
@@ -3144,6 +3308,9 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_file_stamp(FileStamp self, SseSerializer serializer);
 
   @protected
+  void sse_encode_filter_answer(FilterAnswer self, SseSerializer serializer);
+
+  @protected
   void sse_encode_folder_kind(FolderKind self, SseSerializer serializer);
 
   @protected
@@ -3259,6 +3426,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<AbsLibrary> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_album_sort_input(
+      List<AlbumSortInput> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_artwork_cover(
       List<ArtworkCover> self, SseSerializer serializer);
 
@@ -3342,12 +3513,19 @@ abstract class LinthraBridgeApiImplPlatform
       List<MediaSpanData> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_opt_String(List<String?> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_opt_box_autoadd_file_stamp(
       List<FileStamp?> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_opt_list_list_prim_u_16_strict(
       List<List<Uint16List>?> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_page_track_input(
+      List<PageTrackInput> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_pl_action(List<PlAction> self, SseSerializer serializer);
@@ -3415,6 +3593,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<PlexResourceRead> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_positions(
+      List<Positions> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_prim_i_32_strict(
       Int32List self, SseSerializer serializer);
 
@@ -3442,6 +3624,14 @@ abstract class LinthraBridgeApiImplPlatform
       Uint8List self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_quick_search_group(
+      List<QuickSearchGroup> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_quick_search_item(
+      List<QuickSearchItem> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_remote_cache_index_record(
       List<RemoteCacheIndexRecord> self, SseSerializer serializer);
 
@@ -3452,6 +3642,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_list_scanned_root(
       List<ScannedRoot> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_search_item(
+      List<SearchItem> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_session_owner(
@@ -3503,6 +3697,10 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_list_subsonic_song(
       List<SubsonicSong> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_track_group_ids(
+      List<TrackGroupIds> self, SseSerializer serializer);
 
   @protected
   void sse_encode_local_root_availability_kind(
@@ -3827,6 +4025,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<SubsonicLyricLine>? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_page_track_input(
+      PageTrackInput self, SseSerializer serializer);
+
+  @protected
   void sse_encode_pl_action(PlAction self, SseSerializer serializer);
 
   @protected
@@ -3934,6 +4136,17 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_plex_status(PlexStatus self, SseSerializer serializer);
 
   @protected
+  void sse_encode_positions(Positions self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_quick_search_group(
+      QuickSearchGroup self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_quick_search_item(
+      QuickSearchItem self, SseSerializer serializer);
+
+  @protected
   void sse_encode_reachability_status(
       ReachabilityStatus self, SseSerializer serializer);
 
@@ -3974,6 +4187,9 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_scrobble_settle(
       ScrobbleSettle self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_search_item(SearchItem self, SseSerializer serializer);
 
   @protected
   void sse_encode_session_candidates(
@@ -4107,6 +4323,9 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_timeline_step(TimelineStep self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_track_group_ids(TrackGroupIds self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_16(int self, SseSerializer serializer);
@@ -4363,6 +4582,38 @@ class LinthraBridgeWire implements BaseWire {
           'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll');
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPoll =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerPlexPinPollPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndexPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex');
+  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex =
+      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndexPtr
+          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
+
+  void
+      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
+    ffi.Pointer<ffi.Void> ptr,
+  ) {
+    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex(
+      ptr,
+    );
+  }
+
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndexPtr =
+      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
+          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex');
+  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndex =
+      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerQuickSearchIndexPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void

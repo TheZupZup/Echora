@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/routes.dart';
 import '../../../core/catalog/library_grouping.dart';
-import '../../../core/catalog/text_folding.dart';
+import '../../../core/catalog/library_rules.dart';
 import '../../../core/models/album.dart';
 import '../../../core/models/track.dart';
 import '../../../core/repositories/download_repository.dart';
@@ -342,7 +342,7 @@ class TrackTile extends ConsumerWidget {
   static String? _artistBesides(Track track, Album album) {
     final String artist = (track.artistName ?? '').trim();
     if (artist.isEmpty) return null;
-    if (foldText(artist) == foldText(album.artistName ?? '')) return null;
+    if (LibraryRules.foldAlike(artist, album.artistName ?? '')) return null;
     return artist;
   }
 }
