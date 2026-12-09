@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:linthra/core/app_info.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_api.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_auth_header.dart';
 import 'package:linthra/core/sources/jellyfin/jellyfin_endpoints.dart';
@@ -24,7 +25,9 @@ void main() {
       if (_inPath(c['call']! as String, a).any((s) => s.contains(r'\'))) {
         continue;
       }
-      expect(_build(c['call']! as String, a), c['url'], reason: line);
+      expect(
+          _build(c['call']! as String, a), _atThisVersion(c['url']! as String),
+          reason: line);
     }
   });
 
@@ -47,6 +50,11 @@ void main() {
     );
   });
 }
+
+/// [recorded] with the app version it was recorded at swapped for this
+/// build's, so the `Authorization` cases don't break on every release bump.
+String _atThisVersion(String recorded) => recorded.replaceFirst(
+    RegExp(r'Version="[^"]*"'), 'Version="${AppInfo.version}"');
 
 /// The arguments of [call] that go into its path.
 Iterable<String> _inPath(String call, Map<String, Object?> a) => <String?>[

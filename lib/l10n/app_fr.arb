@@ -410,8 +410,6 @@
   "providerPreferLocal": "Préfère une copie sur cet appareil quand elle existe.",
   "providerDefaultSource": "Source par défaut",
   "providerDefaultSourceHint": "Quand le même titre est disponible à plusieurs endroits, il est lu depuis cette source. Si elle n’a pas le titre, Linthra utilise une autre copie disponible.",
-  "providerStrategy": "Stratégie de source de lecture",
-  "providerStrategyHint": "Quand le même titre est disponible à plusieurs endroits, choisissez quelle copie Linthra lit en premier. Si cette copie échoue, Linthra se rabat tout de même sur une autre.",
   "foldersBack": "Retour au dossier précédent",
   "foldersOpenFailed": "Impossible d’ouvrir ce dossier.",
   "foldersEmpty": "Ce dossier est vide",
