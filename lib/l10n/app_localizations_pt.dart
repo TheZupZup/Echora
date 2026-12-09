@@ -663,9 +663,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Stops playback and closes the app, background playback included.';
 
   @override
-  String get settingsDensity => 'Density';
-
-  @override
   String get settingsLocalNetwork => 'Local network access';
 
   @override
@@ -2411,20 +2408,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get themeModeDark => 'Dark';
-
-  @override
-  String get densityCompact => 'Compact';
-
-  @override
-  String get densityComfortable => 'Comfortable';
-
-  @override
-  String get densityCompactHint =>
-      'Tighter rows and grids, so more of your library fits on screen.';
-
-  @override
-  String get densityComfortableHint =>
-      'Roomier rows and grids, easier to read and to aim at.';
 
   @override
   String get iconClassic => 'Classic';

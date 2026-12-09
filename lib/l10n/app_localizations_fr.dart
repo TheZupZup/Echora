@@ -674,9 +674,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Arrête la lecture et ferme l’app, y compris la lecture en arrière-plan.';
 
   @override
-  String get settingsDensity => 'Densité';
-
-  @override
   String get settingsLocalNetwork => 'Accès au réseau local';
 
   @override
@@ -2446,20 +2443,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get themeModeDark => 'Sombre';
-
-  @override
-  String get densityCompact => 'Compacte';
-
-  @override
-  String get densityComfortable => 'Confortable';
-
-  @override
-  String get densityCompactHint =>
-      'Lignes et grilles plus serrées, pour afficher plus de votre bibliothèque à l’écran.';
-
-  @override
-  String get densityComfortableHint =>
-      'Lignes et grilles plus aérées, plus faciles à lire et à viser.';
 
   @override
   String get iconClassic => 'Classique';
