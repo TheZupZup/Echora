@@ -316,4 +316,73 @@ void main() {
       expect(subsonic.lastLyricsSongId, isNull);
     });
   });
+
+  group('LyricsResolver online fallback', () {
+    const Lyrics online = Lyrics(
+      lines: <LyricLine>[LyricLine(text: 'online', start: Duration.zero)],
+      origin: LyricsOrigin.lrclib,
+    );
+
+    test('is asked for any source once its own providers have nothing',
+        () async {
+      final _StubLyricsProvider local =
+          _StubLyricsProvider(MusicProviders.local.sourceId);
+      final _StubLyricsProvider lrclib =
+          _StubLyricsProvider('lrclib', lyrics: online);
+      final LyricsResolver resolver = LyricsResolver(
+        <LyricsProvider>[local],
+        fallbacks: <LyricsProvider>[lrclib],
+      );
+
+      expect(await resolver.lyricsFor(_localTrack), online);
+      expect(local.called, isTrue);
+      // A source with no provider registered at all gets the fallback too.
+      expect(await resolver.lyricsFor(_plexTrack), online);
+    });
+
+    test('never runs when the track has its own lyrics', () async {
+      final _StubLyricsProvider jellyfin = _StubLyricsProvider(
+          MusicProviders.jellyfin.sourceId,
+          lyrics: _synced);
+      final _StubLyricsProvider lrclib =
+          _StubLyricsProvider('lrclib', lyrics: online);
+      final LyricsResolver resolver = LyricsResolver(
+        <LyricsProvider>[jellyfin],
+        fallbacks: <LyricsProvider>[lrclib],
+      );
+
+      expect(await resolver.lyricsFor(_jellyfinTrack), _synced);
+      expect(lrclib.called, isFalse);
+    });
+
+    test('covers a server that failed, else the failure stands', () async {
+      final _StubLyricsProvider jellyfin = _StubLyricsProvider(
+          MusicProviders.jellyfin.sourceId,
+          error: StateError('offline'));
+      final LyricsResolver covered = LyricsResolver(
+        <LyricsProvider>[jellyfin],
+        fallbacks: <LyricsProvider>[
+          _StubLyricsProvider('lrclib', lyrics: online),
+        ],
+      );
+      expect(await covered.lyricsFor(_jellyfinTrack), online);
+
+      final LyricsResolver uncovered = LyricsResolver(
+        <LyricsProvider>[jellyfin],
+        fallbacks: <LyricsProvider>[_StubLyricsProvider('lrclib')],
+      );
+      await expectLater(
+          uncovered.lyricsFor(_jellyfinTrack), throwsA(isA<StateError>()));
+    });
+
+    test('a fallback that throws is "no lyrics", not an error', () async {
+      final LyricsResolver resolver = LyricsResolver(
+        const <LyricsProvider>[],
+        fallbacks: <LyricsProvider>[
+          _StubLyricsProvider('lrclib', error: StateError('broken')),
+        ],
+      );
+      expect(await resolver.lyricsFor(_localTrack), isNull);
+    });
+  });
 }

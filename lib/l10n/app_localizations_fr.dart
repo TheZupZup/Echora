@@ -4569,4 +4569,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get playbackMsgPlexUnreachable =>
       'Impossible de joindre votre serveur Plex.';
+
+  @override
+  String get settingsLyricsTitle => 'Paroles';
+
+  @override
+  String get settingsOnlineLyrics =>
+      'Chercher les paroles synchronisées en ligne';
+
+  @override
+  String get settingsOnlineLyricsHint =>
+      'Quand une chanson n’a pas de paroles, Linthra les demande à LRCLIB (lrclib.net). Il envoie le titre, l’artiste, l’album et la durée de la chanson, ainsi que votre adresse IP comme toute requête web. Rien d’autre n’est envoyé. LRCLIB est un service communautaire gratuit qui n’est pas géré par Linthra et qui ne publie aucune politique de confidentialité.';
+
+  @override
+  String get settingsOnlineLyricsClear => 'Effacer les paroles enregistrées';
+
+  @override
+  String get settingsOnlineLyricsClearHint =>
+      'Oublie les paroles trouvées sur LRCLIB, y compris celles que vous avez signalées comme fausses.';
+
+  @override
+  String get settingsOnlineLyricsCleared => 'Paroles enregistrées effacées';
+
+  @override
+  String get settingsOnlineLyricsClearFailed =>
+      'Impossible d’effacer les paroles enregistrées';
+
+  @override
+  String get settingsOnlineLyricsCredit => 'À propos de LRCLIB';
+
+  @override
+  String get settingsOnlineLyricsCreditHint =>
+      'Les paroles sont partagées par la communauté LRCLIB. Les paroles fausses ou manquantes peuvent être corrigées sur lrclib.net.';
+
+  @override
+  String get lyricsFromLrclib => 'Paroles de LRCLIB';
+
+  @override
+  String get lyricsWrongMatch => 'Mauvaises paroles ?';
+
+  @override
+  String get lyricsWrongMatchHidden =>
+      'Masquées. Linthra ne les cherchera plus pour cette chanson.';
 }

@@ -30,10 +30,11 @@ Hosts Linthra's own code connects to:
 | `plex.tv` | Only during **Connect with Plex**: create a sign-in PIN, poll it until you approve, list your servers and Plex Home users | all |
 | `github.com` | Only after you tap **Connect GitHub**: GitHub's device sign-in | all, but only a build with GitHub sign-in shows Connect GitHub |
 | `api.github.com` | Checks whether your GitHub account sponsors the project. After you have connected GitHub, this runs again at each launch until you disconnect | all, but only a build with GitHub sign-in shows Connect GitHub |
+| `lrclib.net` | Only after you turn on **Find synced lyrics online** (off by default): looks up the lyrics of a song that has none of its own when the lyrics view opens, sending its title, artist, album and length | all |
 
 Hosts that are only handed to your browser or mail app when you tap a link
 (Linthra never contacts them itself): `github.com` (project, releases, privacy
-policy, sponsors, prefilled bug report), `app.plex.tv` (Plex's sign-in page),
+policy, sponsors, prefilled bug report), `app.plex.tv` (Plex's sign-in page), `lrclib.net` (About LRCLIB in the Lyrics settings),
 `reddit.com` (community link) and `linthra.ca` (the support address the
 Contact and Report a bug actions open a mail draft to).
 
