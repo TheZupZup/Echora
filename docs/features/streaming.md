@@ -164,16 +164,14 @@ same on Android and Linux) takes a few bounded steps on its own:
    memory. The memory counts from when the outage was first seen: a
    background warm that was already on its way and fails a moment later
    doesn't push it back past the retry.
-2. **Then the next track, if you allowed it.** Moving on is the
-   **Automatically skip tracks that can't play** setting (Settings, under
-   Playback), off until you choose. With it on, the player shows the reason
+2. **Then the next track.** The player shows the reason
    and counts down five seconds ("Skipping to the next song in 5 seconds",
    with a Stay on this track button), then moves to the next queue entry that
    hasn't already failed in this run (back to the start under repeat-all), so
    a song queued twice is passed over rather than mistaken for the queue
    coming round. Downloaded, pre-cached and local tracks keep playing while a
-   server is down. Under repeat-one it stays on the track you chose. With it
-   off, the player stops here on the failed track, with Retry, Try another
+   server is down. Under repeat-one it stays on the track you chose. Stay on
+   this track stops it there on the failed track, with Retry, Try another
    source and Skip.
 3. **Then it stops.** After six failures in a row, when every other entry has
    already failed in the same run (so repeat-all can't cycle through a dead
@@ -193,17 +191,10 @@ still load the next track, but starting it is left to the end of the call.
 The countdown lives in the playback state the controller publishes
 (`PlaybackState.autoSkip`), for exactly as long as the controller's own timer
 runs. The screens only draw it, so a skip can't come early, late or twice, and
-anything that calls it off (Next, a pause, a new queue, Stay on this track,
-turning the setting off) removes it at once. While it runs the media session
+anything that calls it off (Next, a pause, a new queue, Stay on this track)
+removes it at once. While it runs the media session
 still reports a busy state, which keeps Android's foreground service, and so
 the timer, alive with the screen off.
-
-The first time a track can't be recovered, while you haven't chosen yet, the
-now-playing screen explains the option once ("Sorry, Linthra couldn't play this
-song", the reason, and Allow automatic skip / Not now / Details). Either answer
-is saved to the same setting and the question isn't asked again. Android Auto
-never asks: it follows whatever was saved, and without it a failed track stops
-with the car's Next button still working.
 
 ## Streaming over mobile data (LTE)
 
@@ -254,7 +245,7 @@ behaviour is in [cast.md](cast.md).
   buffer *durations*, not a per-request byte budget; tuning is at that level.
 - **One retry per drop.** Mid-stream recovery attempts a single quick retry by
   design (never an endless loop); a persistent outage gets one delayed retry,
-  then playback moves on within the bounds above (if automatic skip is on)
+  then playback moves on within the bounds above
   and finally surfaces a friendly error.
 - **Preload warms one track ahead.** Only the immediate next remote track's URL
   is warmed in memory; warming further ahead to *disk* is smart pre-cache's job.

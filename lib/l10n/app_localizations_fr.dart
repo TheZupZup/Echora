@@ -566,9 +566,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsAudioDevice => 'Périphérique de sortie';
 
   @override
-  String get settingsPlayback => 'Lecture';
-
-  @override
   String get settingsNormalizeIntro =>
       'La normalisation du volume uniformise le niveau sonore entre les titres grâce aux balises ReplayGain, quand un titre en a. Elle baisse seulement les titres trop forts (jamais l’inverse) et ne modifie jamais les fichiers.';
 
@@ -578,13 +575,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsNormalizeHint =>
       'Lit les titres à un volume plus homogène grâce à leurs balises ReplayGain. Désactivé par défaut.';
-
-  @override
-  String get settingsAutoSkip => 'Passer automatiquement les titres illisibles';
-
-  @override
-  String get settingsAutoSkipHint =>
-      'Une fois ses tentatives de récupération terminées, Linthra passe au titre lisible suivant au lieu de s’arrêter. Il explique pourquoi et décompte d’abord, pour que vous puissiez rester sur le titre.';
 
   @override
   String get settingsShowQuality => 'Afficher la qualité audio';
@@ -3130,18 +3120,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get failureKindEngineUnavailable => 'Moteur audio indisponible';
 
   @override
-  String get autoSkipIntroTitle => 'Désolé, Linthra n’a pas pu lire ce titre';
-
-  @override
-  String get autoSkipIntroBody =>
-      'Linthra peut passer automatiquement au titre suivant quand un titre reste illisible après ses tentatives de récupération, pour que la musique ne s’arrête pas.';
-
-  @override
-  String autoSkipWhatHappened(String reason) {
-    return 'Ce qui s’est passé : $reason.';
-  }
-
-  @override
   String get ctrlStorageUnavailable =>
       'Cet appareil n’a pas de trousseau de clés pour le stocker de façon sécurisée.';
 
@@ -3844,19 +3822,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get ctrlAbsUnsupported =>
       'Votre serveur Audiobookshelf a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.';
-
-  @override
-  String get autoSkipIntroDetails =>
-      'Avant de passer au suivant, Linthra affiche la raison et fait un décompte de quelques secondes, pour que vous puissiez rester sur le titre. Réessayer, une autre source et Passer restent disponibles quand la lecture s’arrête. Vous pouvez changer ce réglage à tout moment dans Paramètres, section Lecture.';
-
-  @override
-  String get autoSkipAllow => 'Autoriser le passage automatique';
-
-  @override
-  String get commonNotNow => 'Pas maintenant';
-
-  @override
-  String get commonHideDetails => 'Masquer les détails';
 
   @override
   String get commonDetails => 'Détails';

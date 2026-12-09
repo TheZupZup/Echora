@@ -556,9 +556,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsAudioDevice => 'Output device';
 
   @override
-  String get settingsPlayback => 'Playback';
-
-  @override
   String get settingsNormalizeIntro =>
       'Normalize volume evens out loudness between tracks using ReplayGain tags when a track has them. It only turns loud tracks down (never up) and never changes the files themselves.';
 
@@ -568,13 +565,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsNormalizeHint =>
       'Play tracks at a more even loudness using their ReplayGain tags. Off by default.';
-
-  @override
-  String get settingsAutoSkip => 'Automatically skip tracks that can\'t play';
-
-  @override
-  String get settingsAutoSkipHint =>
-      'After Linthra finishes its recovery attempts, continue with the next playable track instead of stopping. It shows why and counts down first, so you can stay on the track.';
 
   @override
   String get settingsShowQuality => 'Show audio quality';
@@ -3087,18 +3077,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get failureKindEngineUnavailable => 'Audio engine unavailable';
 
   @override
-  String get autoSkipIntroTitle => 'Sorry, Linthra couldn\'t play this song';
-
-  @override
-  String get autoSkipIntroBody =>
-      'Linthra can automatically move to the next song when a track can\'t be played after its recovery attempts, so your music doesn\'t stop.';
-
-  @override
-  String autoSkipWhatHappened(String reason) {
-    return 'What happened: $reason.';
-  }
-
-  @override
   String get ctrlStorageUnavailable =>
       'This device has no keyring available to store it securely.';
 
@@ -3785,19 +3763,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get ctrlAbsUnsupported =>
       'Your Audiobookshelf server returned a response Linthra could not use. It may be running an unsupported version.';
-
-  @override
-  String get autoSkipIntroDetails =>
-      'Before moving on, Linthra shows the reason and counts down for a few seconds, so you can stay on the track instead. Retry, another source and Skip stay available whenever it stops. You can change this any time in Settings, under Playback.';
-
-  @override
-  String get autoSkipAllow => 'Allow automatic skip';
-
-  @override
-  String get commonNotNow => 'Not now';
-
-  @override
-  String get commonHideDetails => 'Hide details';
 
   @override
   String get commonDetails => 'Details';

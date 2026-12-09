@@ -47,17 +47,6 @@ abstract interface class PlaybackPreferences {
   /// Stores [id], or clears the preference when it is `null`.
   Future<void> setAudioOutputDeviceId(String? id);
 
-  /// Whether the listener allows automatic skipping of tracks that can't play,
-  /// or `null` while they haven't chosen.
-  ///
-  /// The difference between `null` and `false` is only whether to ask: both
-  /// mean playback stops on a failed track. The question is asked once, the
-  /// first time a track can't be recovered, and never again once answered.
-  Future<bool?> autoSkipUnplayable();
-
-  /// Records the listener's choice, which also stops the question being asked.
-  Future<void> setAutoSkipUnplayable(bool value);
-
   /// Whether Now Playing shows the audio quality the engine reports. Defaults
   /// to `false`.
   Future<bool> showAudioQuality();

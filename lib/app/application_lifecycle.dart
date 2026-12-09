@@ -38,7 +38,6 @@ import '../features/settings/desktop/desktop_window_providers.dart';
 import '../features/settings/jellyfin/jellyfin_settings_controller.dart';
 import '../features/settings/local_network/local_network_providers.dart';
 import '../features/settings/playback/audio_output_controller.dart';
-import '../features/settings/playback/auto_skip_controller.dart';
 import '../features/settings/playback/normalize_volume_controller.dart';
 import '../features/settings/plex/plex_settings_controller.dart';
 import '../features/settings/subsonic/subsonic_settings_controller.dart';
@@ -370,26 +369,13 @@ Future<ApplicationHandle> bootstrapApplication(
       ),
     );
 
-    // Mirror "Automatically skip tracks that can't play" the same way. The
-    // controller enforces it, so every surface (the phone and desktop UI,
-    // the notification, Android Auto, MPRIS) gets the same behaviour, and
-    // not having chosen yet counts as off.
-    handle.ownSubscription(
-      container.listen<AsyncValue<bool?>>(
-        autoSkipControllerProvider,
-        (_, next) {
-          // Nothing to say while the saved choice is still being read: the
-          // controller treats "not read yet" as off, and keeps a failure that
-          // stopped meanwhile for when the choice turns out to be on. Telling
-          // it "off" now would make that a real off. A read that fails is off.
-          if (!next.hasValue && !next.hasError) return;
-          container
-              .read(localPlaybackControllerProvider)
-              .setAutomaticSkipEnabled(next.valueOrNull ?? false);
-        },
-        fireImmediately: true,
-      ),
-    );
+    // Moving past a track that can't play, once recovery is spent, is always
+    // on. The controller enforces it, so every surface (the phone and desktop
+    // UI, the notification, Android Auto, MPRIS) behaves the same, and the
+    // countdown it shows still lets the listener stay on the track.
+    container
+        .read(localPlaybackControllerProvider)
+        .setAutomaticSkipEnabled(true);
 
     // Re-apply a saved audio output (Linux) so a chosen headset, DAC or HDMI
     // sink survives a restart without the listener re-picking it.
