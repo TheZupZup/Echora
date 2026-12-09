@@ -12,16 +12,15 @@ import '../playback/audio_output_settings_section.dart';
 import '../playback/online_lyrics_settings_section.dart';
 import '../playback/playback_settings_section.dart';
 import '../source/default_provider_section.dart';
-import '../source/playback_source_strategy_section.dart';
 import 'settings_detail_scaffold.dart';
 
 /// The "Music & playback" page of the Settings hub.
 ///
 /// Groups the choices about *which* copy of a song plays and *how* it sounds:
-/// the default source, the playback source strategy, volume normalization,
-/// (where the platform lets Linthra route audio itself) which output device
-/// plays, and whether lyrics a song lacks may be looked up on LRCLIB. Each card is the existing section, unchanged: nothing here touches
-/// the playback engine or provider logic.
+/// the default source, volume normalization, (where the platform lets Linthra
+/// route audio itself) which output device plays, and whether lyrics a song
+/// lacks may be looked up on LRCLIB. Each card is the existing section,
+/// unchanged: nothing here touches the playback engine or provider logic.
 ///
 /// On a desktop host it also carries the close-window behaviour: what
 /// closing the window does is a playback choice there, since the answer is
@@ -46,8 +45,6 @@ class MusicAndPlaybackScreen extends ConsumerWidget {
       title: context.l10n.settingsMusicPlaybackTitle,
       children: <Widget>[
         const DefaultProviderSettingsSection(),
-        const SizedBox(height: AppSpacing.md),
-        const PlaybackSourceStrategySettingsSection(),
         const SizedBox(height: AppSpacing.md),
         const PlaybackSettingsSection(),
         // Renders nothing where output routing belongs to the system (Android).

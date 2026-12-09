@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/catalog/logical_track.dart';
 import '../../core/catalog/source_capability.dart';
-import '../../core/catalog/source_strategy.dart';
+import '../../core/catalog/source_order.dart';
 import '../../core/catalog/track_identity.dart';
 import '../../core/catalog/track_unifier.dart';
 import '../../core/models/track.dart';
@@ -11,7 +11,6 @@ import '../../core/services/playback_candidate_source.dart';
 import '../downloads/download_providers.dart';
 import '../player/player_providers.dart';
 import 'library_controller.dart';
-import 'playback_source_strategy_controller.dart';
 import 'source_availability_providers.dart';
 import 'source_preference_controller.dart';
 import 'unified_library_providers.dart';
@@ -36,22 +35,18 @@ import 'unified_library_providers.dart';
 /// the displayed row showed.
 ///
 /// Candidates start in the deterministic, most-preferred-first order
-/// [unifyTracks] produced (honouring the default-source setting), then the chosen
-/// [PlaybackSourceStrategy] reorders them ([orderBySourceStrategy]) — e.g. a
-/// downloaded/local copy first under "prefer local/cache". `preferDefault` is the
-/// identity, so the PR1/PR2 order (and runtime fallback over it) is unchanged.
-/// The map recomputes whenever the library, the source preference, the strategy,
-/// or the offline-available set changes.
+/// [unifyTracks] produced (honouring the default-source setting), then
+/// [orderPlaybackCandidates] moves a downloaded or on-device copy ahead of the
+/// server copies. The map recomputes whenever the library, the source
+/// preference, or the offline-available set changes.
 final playbackCandidatesProvider = Provider<Map<String, List<Track>>>((ref) {
   final List<LogicalTrack> logicals = ref.watch(libraryLogicalTracksProvider);
-  final PlaybackSourceStrategy strategy =
-      ref.watch(playbackSourceStrategyProvider);
   final Set<String> cachedKeys = ref.watch(offlineAvailableTrackKeysProvider);
 
   // A candidate's capability, made cache-aware from the in-memory offline set so
-  // "prefer cache/local" can favour a downloaded copy without a disk scan. Keyed
-  // by the provider-aware cache key so a downloaded `subsonic:101` makes only the
-  // subsonic copy look cached — never a same-id `jellyfin:101` streaming copy.
+  // a downloaded copy can go first without a disk scan. Keyed by the
+  // provider-aware cache key so a downloaded `subsonic:101` makes only the
+  // subsonic copy look cached, never a same-id `jellyfin:101` streaming copy.
   PlaybackSourceCapability profileOf(Track track) =>
       PlaybackSourceCapability.fromTrack(
         track,
@@ -65,10 +60,7 @@ final playbackCandidatesProvider = Provider<Map<String, List<Track>>>((ref) {
       for (final TrackSourceCandidate c in logical.candidates)
         c.track.copyWith(artworkUri: logical.displayArtworkUri),
     ];
-    // Reorder by the chosen strategy. preferDefault is the identity, so the
-    // PR1/PR2 default-source order (and runtime fallback over it) is unchanged.
-    final List<Track> ordered =
-        orderBySourceStrategy(candidates, strategy, profileOf);
+    final List<Track> ordered = orderPlaybackCandidates(candidates, profileOf);
     // Index the same list under every copy's provider-namespaced uri, so
     // whichever copy is queued resolves to it. Uris are globally unique to one
     // copy, so two providers' same-id tracks never collide on one entry.
@@ -96,7 +88,7 @@ final playbackCandidatesProvider = Provider<Map<String, List<Track>>>((ref) {
       final List<Track> held = copies.where(heldOut).toList();
       if (held.isEmpty || held.length == copies.length) continue;
       final List<Track> ordered = <Track>[
-        ...orderBySourceStrategy(copies, strategy, profileOf)
+        ...orderPlaybackCandidates(copies, profileOf)
             .where((Track t) => !heldOut(t)),
         ...held,
       ];

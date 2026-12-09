@@ -40,7 +40,6 @@ LinthraBackup _exampleBackup() => const LinthraBackup(
       preferences: BackupPreferences(
         defaultProvider: 'jellyfin',
         preferredSourceOrder: <String>['local', 'jellyfin', 'subsonic'],
-        playbackSourceStrategy: 'preferLocalCache',
         cache: BackupCachePreferences(
           maxBytes: 5368709120,
           allowMobileData: false,
@@ -403,13 +402,11 @@ void main() {
       const BackupPreferences prefs = BackupPreferences(
         defaultProvider: 'plex',
         preferredSourceOrder: <String>['plex', 'local'],
-        playbackSourceStrategy: 'preferHighestQuality',
         appearance: BackupAppearancePreferences(appIconVariant: 'gold'),
       );
       final BackupPreferences clamped = clampBackupPreferences(prefs);
       expect(clamped.defaultProvider, 'plex');
       expect(clamped.preferredSourceOrder, <String>['plex', 'local']);
-      expect(clamped.playbackSourceStrategy, 'preferHighestQuality');
       expect(clamped.appearance?.appIconVariant, 'gold');
     });
   });

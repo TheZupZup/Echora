@@ -33,7 +33,6 @@ import '../data/repositories/pending_track_move_store_provider.dart';
 import '../data/repositories/play_history_repository_provider.dart';
 import '../data/repositories/playback_preferences_provider.dart';
 import '../data/repositories/playback_session_store_provider.dart';
-import '../data/repositories/playback_source_strategy_store_provider.dart';
 import '../data/repositories/playlist_repository_provider.dart';
 import '../data/repositories/plex_session_store_provider.dart';
 import '../data/repositories/plex_sync_cache_store_provider.dart';
@@ -82,7 +81,6 @@ List<Override> productionApplicationOverrides({
     sharedPreferencesSelectedMusicFolderRepositoryOverride,
     sharedPreferencesPreferredSourceStoreOverride,
     sharedPreferencesDefaultProviderStoreOverride,
-    sharedPreferencesPlaybackSourceStrategyStoreOverride,
     offlineAvailableTrackKeysOverride,
     sharedPreferencesDownloadStoreOverride,
     sharedPreferencesDownloadPreferencesOverride,
