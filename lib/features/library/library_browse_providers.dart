@@ -4,6 +4,7 @@ import '../../core/catalog/library_grouping.dart';
 import '../../core/catalog/logical_track.dart';
 import '../../core/models/album.dart';
 import '../../core/models/artist.dart';
+import '../../core/models/track.dart';
 import 'unified_library_providers.dart';
 
 /// Albums derived from the unified (de-duplicated) catalog, recomputed whenever
@@ -41,8 +42,13 @@ final libraryAlbumIdsProvider = Provider<Set<String>>((ref) {
 /// copy of a song on an album both servers hold opens that one album.
 final libraryAlbumIdByUriProvider = Provider<Map<String, String>>((ref) {
   final Map<String, String> byUri = <String, String>{};
-  for (final LogicalTrack song in ref.watch(libraryLogicalTracksProvider)) {
-    final String album = albumIdForTrack(song.displayTrack);
+  final List<LogicalTrack> songs = ref.watch(libraryLogicalTracksProvider);
+  final List<({String albumId, String artistId})> ids = trackGroupIds(
+    <Track>[for (final LogicalTrack song in songs) song.displayTrack],
+  );
+  for (int i = 0; i < songs.length; i++) {
+    final LogicalTrack song = songs[i];
+    final String album = ids[i].albumId;
     for (final String uri in song.allTrackUris) {
       byUri[uri] = album;
     }

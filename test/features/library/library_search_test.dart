@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:linthra/core/catalog/text_folding.dart';
+import 'package:linthra/core/catalog/library_rules.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/core/models/track.dart';
@@ -20,24 +20,28 @@ Track _track(
     );
 
 void main() {
-  group('foldText', () {
-    test('lower-cases and trims', () {
-      expect(foldText('  Hello World  '), 'hello world');
+  group('foldAlike', () {
+    test('ignores case and surrounding spaces', () {
+      expect(LibraryRules.foldAlike('  Hello World  ', 'hello world'), isTrue);
     });
 
     test('collapses internal whitespace', () {
-      expect(foldText('a\t b\n c'), 'a b c');
+      expect(LibraryRules.foldAlike('a\t b\n c', 'a b c'), isTrue);
     });
 
     test('strips common Latin diacritics', () {
-      expect(foldText('Beyoncé'), 'beyonce');
-      expect(foldText('Amélie'), 'amelie');
-      expect(foldText('Mötley Crüe'), 'motley crue');
-      expect(foldText('Sigur Rós'), 'sigur ros');
+      expect(LibraryRules.foldAlike('Beyoncé', 'beyonce'), isTrue);
+      expect(LibraryRules.foldAlike('Amélie', 'amelie'), isTrue);
+      expect(LibraryRules.foldAlike('Mötley Crüe', 'motley crue'), isTrue);
+      expect(LibraryRules.foldAlike('Sigur Rós', 'sigur ros'), isTrue);
     });
 
     test('expands ligatures', () {
-      expect(foldText('Straße'), 'strasse');
+      expect(LibraryRules.foldAlike('Straße', 'strasse'), isTrue);
+    });
+
+    test('tells different names apart', () {
+      expect(LibraryRules.foldAlike('Abba', 'Abbe'), isFalse);
     });
   });
 

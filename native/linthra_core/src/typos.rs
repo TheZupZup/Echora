@@ -6,8 +6,9 @@
 //! is never matched this way, so a search that finds something today finds
 //! exactly the same tracks.
 //!
-//! The same rule as `lib/core/catalog/search_typos.dart`, held to it by the F
-//! and M cases in `test/fixtures/search_cases.txt`, which both replay.
+//! Used by the song index and the Library's direct filter
+//! (`library_search::filter`), held by the F and M cases in
+//! `test/fixtures/search_cases.txt`, which both replay.
 //!
 //! Rules, on folded tokens, counted in characters:
 //!  - Fewer than 4 characters: no typo allowed. Short words have too many

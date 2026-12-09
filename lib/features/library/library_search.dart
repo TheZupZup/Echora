@@ -1,8 +1,8 @@
-import '../../core/catalog/search_tokens.dart';
-import '../../core/catalog/search_typos.dart';
+import '../../core/catalog/library_rules.dart';
 import '../../core/models/album.dart';
 import '../../core/models/artist.dart';
 import '../../core/models/track.dart';
+import '../../core/native/api/library.dart' as rust;
 
 /// The Library search box's matching rules, shared by every tab: each word
 /// typed must start a word of the item, in any order, ignoring case and
@@ -10,15 +10,11 @@ import '../../core/models/track.dart';
 /// does not, since it starts no word. A word that starts no word of any item
 /// is matched within its typos instead, so "metalica" finds Metallica.
 ///
-/// They are the Rust core's rules (see search_tokens.dart). The Songs tab of
-/// a large library answers from an index instead (song_search_index.dart);
-/// these direct filters are what it falls back to, so both must agree.
-
-/// The tokens of [fields], as the search sees them.
-List<String> _tokensOf(Iterable<String?> fields) => <String>[
-      for (final String? field in fields)
-        if (field != null && field.isNotEmpty) ...searchTokens(field),
-    ];
+/// Decided by the Rust core (`library_search::filter`), with the song
+/// index's own rules. The Songs tab of a large library answers from that
+/// index instead (song_search_index.dart); these direct filters are what it
+/// falls back to, and test/fixtures/search_cases.txt holds both to the same
+/// answers.
 
 /// [items] whose [fields] match [query]. A blank query keeps everything (the
 /// same list instance); a query with no words in it ("!!!") matches nothing.
@@ -27,22 +23,26 @@ List<T> _filter<T>(
   String query,
   Iterable<String?> Function(T item) fields,
 ) {
+  // Nothing to ask: skips sending the whole list to the core on every build
+  // of a tab nobody is searching.
   if (query.trim().isEmpty) return items;
-  final List<String> terms = searchTokens(query);
-  if (terms.isEmpty) return <T>[];
-  final List<List<String>> tokens = <List<String>>[
-    for (final T item in items) _tokensOf(fields(item)),
-  ];
-  // A word that starts no token of any item is matched within its typos.
-  final List<bool Function(String token)>? matchers = termMatchers(
-    terms,
-    <String>{for (final List<String> t in tokens) ...t},
+  return LibraryRules.run(
+    () {
+      final rust.FilterAnswer answer = rust.libraryFilter(
+        query: query,
+        items: <rust.SearchItem>[
+          for (final T item in items)
+            rust.SearchItem(fields: <String>[
+              for (final String? field in fields(item))
+                if (field != null && field.isNotEmpty) field,
+            ]),
+        ],
+      );
+      if (answer.keepAll) return items;
+      return LibraryRules.pick(items, answer.positions);
+    },
+    () => <T>[],
   );
-  if (matchers == null) return <T>[];
-  return <T>[
-    for (int i = 0; i < items.length; i++)
-      if (matchers.every(tokens[i].any)) items[i],
-  ];
 }
 
 /// The fields a song is found by: the same as the Rust index is given.

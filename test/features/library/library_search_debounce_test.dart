@@ -177,7 +177,7 @@ void main() {
       );
       await tester.pump(_afterDebounce);
 
-      // 'levit' matches 'Levitating' (case-insensitive, via foldText).
+      // 'levit' matches 'Levitating' (case-insensitive).
       expect(find.text('Dua'), findsOneWidget);
       expect(find.text('Blinding Lights'), findsNothing);
     });

@@ -1,5 +1,6 @@
-import '../../core/catalog/text_folding.dart';
+import '../../core/catalog/library_rules.dart';
 import '../../core/models/album.dart';
+import '../../core/native/api/library.dart' as rust;
 
 /// What the Albums grid can be sorted on.
 enum AlbumSortField { title, artist, dateAdded }
@@ -47,81 +48,33 @@ enum AlbumSort {
 /// [addedAt] maps an [Album.id] to when the album was added: the earliest of
 /// its songs, which is when it entered the library.
 ///
-/// Stays in Dart: a library has a few thousand albums against hundreds of
-/// thousands of songs, and album_sort_bench.dart sorts 20 000 in a few
-/// milliseconds, less than crossing into the Rust core would cost.
+/// Sorted by the Rust core (`library_search::sort_albums`). If the core
+/// breaks, [albums] keeps the order it came in.
 List<Album> sortAlbums(
   List<Album> albums,
   AlbumSort sort, {
   Map<String, DateTime> addedAt = const <String, DateTime>{},
 }) {
   if (sort == AlbumSort.titleAscending) return albums;
-  final List<_AlbumKey> keys = <_AlbumKey>[
-    for (final Album album in albums) _AlbumKey(album, sort.field, addedAt),
-  ];
-  final int direction = sort.descending ? -1 : 1;
-  final int Function(_AlbumKey a, _AlbumKey b) compareValue =
-      switch (sort.field) {
-    AlbumSortField.title => _AlbumKey.compareTitle,
-    AlbumSortField.artist => _AlbumKey.compareArtist,
-    AlbumSortField.dateAdded => _AlbumKey.compareAdded,
-  };
-  keys.sort((_AlbumKey a, _AlbumKey b) {
-    if (a.missing != b.missing) return a.missing ? 1 : -1;
-    if (!a.missing) {
-      final int byValue = compareValue(a, b);
-      if (byValue != 0) return byValue * direction;
-    }
-    return _AlbumKey.compareTies(a, b);
-  });
-  return <Album>[for (final _AlbumKey key in keys) key.album];
-}
-
-/// An album with what it is ordered by, folded once rather than on every
-/// comparison.
-class _AlbumKey {
-  _AlbumKey(this.album, AlbumSortField field, Map<String, DateTime> addedAt)
-      : title = foldText(album.title),
-        artist = foldText(album.artistName ?? ''),
-        sortArtist = foldText((album.artistName ?? '').trim()),
-        added = field == AlbumSortField.dateAdded
-            ? addedAt[album.id]?.microsecondsSinceEpoch
-            : null,
-        missing = switch (field) {
-          AlbumSortField.title => false,
-          AlbumSortField.artist => (album.artistName ?? '').trim().isEmpty,
-          AlbumSortField.dateAdded => addedAt[album.id] == null,
-        };
-
-  final Album album;
-
-  /// Folded as `groupAlbums` folds them, so title A to Z here and there agree.
-  final String title;
-  final String artist;
-
-  /// The artist without surrounding spaces, which is what the artist order
-  /// sorts on.
-  final String sortArtist;
-  final int? added;
-
-  /// Whether the album has nothing to sort by in this order.
-  final bool missing;
-
-  static int compareTitle(_AlbumKey a, _AlbumKey b) =>
-      a.title.compareTo(b.title);
-
-  static int compareArtist(_AlbumKey a, _AlbumKey b) =>
-      a.sortArtist.compareTo(b.sortArtist);
-
-  static int compareAdded(_AlbumKey a, _AlbumKey b) =>
-      a.added!.compareTo(b.added!);
-
-  /// Title, then artist, then id: `groupAlbums`' own order.
-  static int compareTies(_AlbumKey a, _AlbumKey b) {
-    final int byTitle = a.title.compareTo(b.title);
-    if (byTitle != 0) return byTitle;
-    final int byArtist = a.artist.compareTo(b.artist);
-    if (byArtist != 0) return byArtist;
-    return a.album.id.compareTo(b.album.id);
-  }
+  return LibraryRules.run(
+    () => LibraryRules.pick(
+      albums,
+      rust.sortAlbums(
+        albums: <rust.AlbumSortInput>[
+          for (final Album album in albums)
+            rust.AlbumSortInput(
+              titleLower: album.title.toLowerCase(),
+              artistLower: (album.artistName ?? '').toLowerCase(),
+              id: album.id,
+              addedMicros: sort.field == AlbumSortField.dateAdded
+                  ? addedAt[album.id]?.microsecondsSinceEpoch
+                  : null,
+            ),
+        ],
+        key: rust.AlbumSortKey.values[sort.field.index],
+        descending: sort.descending,
+      ).positions,
+    ),
+    () => albums,
+  );
 }

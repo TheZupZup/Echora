@@ -1,7 +1,7 @@
 // A measurement harness, not a regression test.
 //
 // Times sorting the Albums grid in every order but the grouped one, which is
-// returned as it is, to check that it does not need the Rust core.
+// returned as it is, through the Rust core and the bridge both ways.
 //
 // Named `_bench.dart` so `flutter test` does not pick it up. Run it with:
 //

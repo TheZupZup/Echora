@@ -11,6 +11,7 @@ pub mod downloads;
 pub mod favorites;
 pub mod http;
 pub mod jellyfin;
+pub mod library;
 pub mod local_network;
 pub mod lrclib;
 pub mod lyrics;

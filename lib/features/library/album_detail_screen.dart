@@ -7,8 +7,9 @@ import 'package:go_router/go_router.dart';
 import '../../app/dimens.dart';
 import '../../app/routes.dart';
 import '../../core/catalog/library_grouping.dart';
-import '../../core/catalog/text_folding.dart';
+import '../../core/catalog/library_rules.dart';
 import '../../core/models/album.dart';
+import '../../core/models/artist.dart';
 import '../../core/models/track.dart';
 import '../../data/repositories/download_repository_provider.dart';
 import '../../l10n/l10n_context.dart';
@@ -442,17 +443,28 @@ class _AlbumTitleBlock extends ConsumerWidget {
     final ThemeData theme = Theme.of(context);
     final Color onSurface = theme.colorScheme.onSurface;
     final String? artist = album.artistName;
-    final matchingArtists = ref
+    // Artists are keyed by their folded name, so the only artists named like
+    // the album's artist are the one that name gives and, for a literal
+    // "Unknown Artist", the artist of songs without one.
+    final String? byName = artistIdForName(artist ?? '');
+    final List<Artist> matchingArtists = ref
         .watch(libraryArtistsProvider)
         .where(
-          (candidate) => foldText(candidate.name) == foldText(artist ?? ''),
+          (Artist candidate) =>
+              candidate.id == byName ||
+              (candidate.id == kUnknownArtistId &&
+                  LibraryRules.foldAlike(candidate.name, artist ?? '')),
         )
         .toList();
 
-    final Set<String> trackArtistIds = tracks.map(artistIdForTrack).toSet();
+    final Set<String> trackArtistIds = <String>{
+      for (final ({String albumId, String artistId}) ids
+          in trackGroupIds(tracks))
+        ids.artistId,
+    };
 
-    final matchingTrackArtist = matchingArtists
-        .where((candidate) => trackArtistIds.contains(candidate.id))
+    final Artist? matchingTrackArtist = matchingArtists
+        .where((Artist candidate) => trackArtistIds.contains(candidate.id))
         .firstOrNull;
 
     final String? artistId = matchingTrackArtist?.id ??

@@ -40,10 +40,11 @@ final libraryAlbumAddedAtProvider =
   final Map<String, DateTime> bySong =
       await ref.watch(librarySongAddedAtProvider.future);
   final Map<String, DateTime> byAlbum = <String, DateTime>{};
-  for (final Track track in tracks) {
-    final DateTime? at = bySong[track.uri];
+  final List<({String albumId, String artistId})> ids = trackGroupIds(tracks);
+  for (int i = 0; i < tracks.length; i++) {
+    final DateTime? at = bySong[tracks[i].uri];
     if (at == null) continue;
-    final String album = albumIdForTrack(track);
+    final String album = ids[i].albumId;
     final DateTime? earliest = byAlbum[album];
     if (earliest == null || at.isBefore(earliest)) byAlbum[album] = at;
   }
