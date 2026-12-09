@@ -274,6 +274,43 @@ pub fn media_publish_id(id: Vec<u16>, uri: Vec<u8>) -> Vec<u16> {
     crate::ffi::fail_safe(|| browser::publish_id(&id, &uri), Vec::new)
 }
 
+type MediaBuildJob = Box<dyn FnOnce() + Send + 'static>;
+
+fn build_on_media_worker<T: Send + 'static>(
+    build: impl FnOnce() -> Option<T> + Send + 'static,
+) -> Option<T> {
+    use std::sync::{mpsc, OnceLock};
+
+    static WORKER: OnceLock<Option<mpsc::SyncSender<MediaBuildJob>>> = OnceLock::new();
+
+    let worker = WORKER.get_or_init(|| {
+        let (sender, receiver) = mpsc::sync_channel::<MediaBuildJob>(1);
+
+        std::thread::Builder::new()
+            .name("linthra-media-index".into())
+            .spawn(move || {
+                while let Ok(job) = receiver.recv() {
+                    job();
+                }
+            })
+            .ok()?;
+
+        Some(sender)
+    });
+
+    let worker = worker.as_ref()?;
+    let (sender, receiver) = mpsc::sync_channel(1);
+
+    worker
+        .send(Box::new(move || {
+            let result = crate::ffi::fail_safe(build, || None);
+            let _ = sender.send(result);
+        }))
+        .ok()?;
+
+    receiver.recv().ok().flatten()
+}
+
 /// A reusable hash index for one media browser catalog snapshot.
 #[frb(opaque)]
 pub struct MediaBrowserIndex {
@@ -282,10 +319,8 @@ pub struct MediaBrowserIndex {
 
 impl MediaBrowserIndex {
     pub fn build(data: Vec<u8>, offsets: Vec<u32>) -> MediaBrowserIndex {
-        let index = crate::ffi::fail_safe(
-            || browser::MediaHashIndex::from_packed(&data, &offsets),
-            || None,
-        );
+        let index =
+            build_on_media_worker(move || browser::MediaHashIndex::from_packed(&data, &offsets));
         MediaBrowserIndex { index }
     }
 
@@ -306,10 +341,9 @@ pub struct MediaBrowserMembership {
 
 impl MediaBrowserMembership {
     pub fn build(data: Vec<u16>, offsets: Vec<u32>) -> MediaBrowserMembership {
-        let index = crate::ffi::fail_safe(
-            || browser::MediaMembershipIndex::from_packed(&data, &offsets),
-            || None,
-        );
+        let index = build_on_media_worker(move || {
+            browser::MediaMembershipIndex::from_packed(&data, &offsets)
+        });
 
         MediaBrowserMembership { index }
     }
@@ -336,5 +370,33 @@ impl MediaBrowserMembership {
             },
             Vec::new,
         )
+    }
+}
+
+#[cfg(test)]
+mod media_worker_tests {
+    use super::*;
+
+    #[test]
+    fn builds_reuse_the_same_worker_thread() {
+        let first = build_on_media_worker(|| Some(std::thread::current().id())).unwrap();
+
+        for _ in 0..20 {
+            let next = build_on_media_worker(|| Some(std::thread::current().id())).unwrap();
+
+            assert_eq!(first, next);
+        }
+
+        assert_ne!(first, std::thread::current().id());
+    }
+
+    #[test]
+    fn a_failed_build_does_not_stop_the_worker() {
+        let failed = build_on_media_worker::<u32>(|| {
+            panic!("test build failure");
+        });
+
+        assert_eq!(failed, None);
+        assert_eq!(build_on_media_worker(|| Some(42)), Some(42));
     }
 }
