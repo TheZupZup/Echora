@@ -742,12 +742,8 @@ class _LiveControls extends ConsumerWidget {
           AutoSkipIntroPanel(failure: failure)
         else if (failure != null)
           PlaybackErrorNotice(failure: failure)
-        else ...<Widget>[
+        else
           _StatusSlot(child: _SourceIndicator(state: state)),
-          // Takes no room unless "Show audio quality" is on. Const, so a
-          // position tick rebuilding this column never rebuilds it.
-          const AudioQualityLine(),
-        ],
         const SizedBox(height: AppSpacing.md),
         PlaybackProgressBar(
           // Identity is the track, so a track change disposes the bar's state
@@ -764,6 +760,9 @@ class _LiveControls extends ConsumerWidget {
           playing: state.isPlaying,
           onSeek: (position) =>
               ref.read(playbackControllerProvider).seek(position),
+          // In the time row, so "Show audio quality" takes no height from the
+          // artwork. Const, so a position tick never rebuilds it.
+          caption: const AudioQualityLine(),
         ),
         const SizedBox(height: AppSpacing.sm),
         PlaybackControls(state: state),

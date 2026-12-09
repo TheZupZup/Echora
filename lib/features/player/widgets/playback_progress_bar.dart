@@ -51,6 +51,7 @@ class PlaybackProgressBar extends StatefulWidget {
     this.style = defaultPlaybackProgressStyle,
     this.density = WavySeekBarDensity.standard,
     this.showTimeLabels = true,
+    this.caption,
     super.key,
   });
 
@@ -77,6 +78,11 @@ class PlaybackProgressBar extends StatefulWidget {
   /// *bar* turns it off: it has no room for it, and the full player one tap
   /// away shows both times.
   final bool showTimeLabels;
+
+  /// Shown centred between the two times, ellipsized to the room they leave.
+  /// Now Playing puts the audio quality line here: the row is already there,
+  /// so the line costs the artwork above no height.
+  final Widget? caption;
 
   /// How close [position] has to land to a released seek target before the bar
   /// hands the display back to it.
@@ -295,6 +301,15 @@ class _PlaybackProgressBarState extends State<PlaybackProgressBar> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(_formatMs(barValue), style: labelStyle),
+                if (widget.caption case final Widget caption)
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.sm,
+                      ),
+                      child: Center(child: caption),
+                    ),
+                  ),
                 Text(
                   hasDuration ? formatPlaybackTime(widget.duration) : '--:--',
                   style: labelStyle,
