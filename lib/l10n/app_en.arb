@@ -2493,5 +2493,23 @@
   "playbackMsgPlexWebPage": "Your server returned a web page instead of audio. Check your reverse proxy / server address.",
   "playbackMsgPlexUnavailable": "This track isn't available from your Plex server right now.",
   "playbackMsgPlexUnsupported": "Your Plex server returned a response Linthra could not use. It may be running an unsupported version.",
-  "playbackMsgPlexUnreachable": "Couldn't reach your Plex server."
+  "playbackMsgPlexUnreachable": "Couldn't reach your Plex server.",
+  "settingsLyricsTitle": "Lyrics",
+  "settingsOnlineLyrics": "Find synced lyrics online",
+  "@settingsOnlineLyrics": {
+    "description": "Switch that lets Linthra ask LRCLIB (lrclib.net) for lyrics a song doesn't have. Off by default."
+  },
+  "settingsOnlineLyricsHint": "When a song has no lyrics, Linthra asks LRCLIB (lrclib.net) for them. It sends the song's title, artist, album and length, plus your IP address like any web request. Nothing else is sent. LRCLIB is a free community service not run by Linthra and has no published privacy policy.",
+  "settingsOnlineLyricsClear": "Clear saved lyrics",
+  "settingsOnlineLyricsClearHint": "Forgets lyrics found on LRCLIB, including the ones you marked as wrong.",
+  "settingsOnlineLyricsCleared": "Saved lyrics cleared",
+  "settingsOnlineLyricsClearFailed": "Couldn't clear saved lyrics",
+  "settingsOnlineLyricsCredit": "About LRCLIB",
+  "settingsOnlineLyricsCreditHint": "Lyrics are shared by the LRCLIB community. Wrong or missing lyrics can be fixed on lrclib.net.",
+  "lyricsFromLrclib": "Lyrics from LRCLIB",
+  "lyricsWrongMatch": "Wrong lyrics?",
+  "@lyricsWrongMatch": {
+    "description": "Button under lyrics found on LRCLIB that hides them for this song."
+  },
+  "lyricsWrongMatchHidden": "Hidden. Linthra won't look these up again for this song."
 }

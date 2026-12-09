@@ -1160,5 +1160,17 @@
   "playbackMsgPlexWebPage": "Votre serveur a renvoyé une page web au lieu de l’audio. Vérifiez votre proxy inverse et l’adresse du serveur.",
   "playbackMsgPlexUnavailable": "Ce titre n’est pas disponible sur votre serveur Plex pour le moment.",
   "playbackMsgPlexUnsupported": "Votre serveur Plex a renvoyé une réponse que Linthra ne peut pas utiliser. Il utilise peut-être une version non prise en charge.",
-  "playbackMsgPlexUnreachable": "Impossible de joindre votre serveur Plex."
+  "playbackMsgPlexUnreachable": "Impossible de joindre votre serveur Plex.",
+  "settingsLyricsTitle": "Paroles",
+  "settingsOnlineLyrics": "Chercher les paroles synchronisées en ligne",
+  "settingsOnlineLyricsHint": "Quand une chanson n’a pas de paroles, Linthra les demande à LRCLIB (lrclib.net). Il envoie le titre, l’artiste, l’album et la durée de la chanson, ainsi que votre adresse IP comme toute requête web. Rien d’autre n’est envoyé. LRCLIB est un service communautaire gratuit qui n’est pas géré par Linthra et qui ne publie aucune politique de confidentialité.",
+  "settingsOnlineLyricsClear": "Effacer les paroles enregistrées",
+  "settingsOnlineLyricsClearHint": "Oublie les paroles trouvées sur LRCLIB, y compris celles que vous avez signalées comme fausses.",
+  "settingsOnlineLyricsCleared": "Paroles enregistrées effacées",
+  "settingsOnlineLyricsClearFailed": "Impossible d’effacer les paroles enregistrées",
+  "settingsOnlineLyricsCredit": "À propos de LRCLIB",
+  "settingsOnlineLyricsCreditHint": "Les paroles sont partagées par la communauté LRCLIB. Les paroles fausses ou manquantes peuvent être corrigées sur lrclib.net.",
+  "lyricsFromLrclib": "Paroles de LRCLIB",
+  "lyricsWrongMatch": "Mauvaises paroles ?",
+  "lyricsWrongMatchHidden": "Masquées. Linthra ne les cherchera plus pour cette chanson."
 }

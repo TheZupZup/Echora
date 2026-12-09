@@ -48,6 +48,7 @@ import '../features/library/playback_candidates_provider.dart';
 import '../features/player/cast/cast_providers.dart';
 import '../features/player/favorites_providers.dart';
 import '../features/player/lyrics_providers.dart';
+import '../features/player/online_lyrics_providers.dart';
 import '../features/player/player_providers.dart';
 import '../features/player/song_origins_binding.dart';
 import '../features/settings/jellyfin/jellyfin_availability_controller.dart';
@@ -77,6 +78,7 @@ List<Override> productionApplicationOverrides({
     sharedPreferencesDownloadStoreOverride,
     sharedPreferencesDownloadPreferencesOverride,
     sharedPreferencesPlaybackPreferencesOverride,
+    sharedPreferencesOnlineLyricsPreferenceOverride,
     sharedPreferencesDesktopWindowPreferencesOverride,
     if (keepsPlaybackSession(resolvedHost))
       sharedPreferencesPlaybackSessionStoreOverride,

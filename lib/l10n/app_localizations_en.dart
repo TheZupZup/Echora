@@ -4367,4 +4367,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playbackMsgPlexUnreachable => 'Couldn\'t reach your Plex server.';
+
+  @override
+  String get settingsLyricsTitle => 'Lyrics';
+
+  @override
+  String get settingsOnlineLyrics => 'Find synced lyrics online';
+
+  @override
+  String get settingsOnlineLyricsHint =>
+      'When a song has no lyrics, Linthra asks LRCLIB (lrclib.net) for them. It sends the song\'s title, artist, album and length, plus your IP address like any web request. Nothing else is sent. LRCLIB is a free community service not run by Linthra and has no published privacy policy.';
+
+  @override
+  String get settingsOnlineLyricsClear => 'Clear saved lyrics';
+
+  @override
+  String get settingsOnlineLyricsClearHint =>
+      'Forgets lyrics found on LRCLIB, including the ones you marked as wrong.';
+
+  @override
+  String get settingsOnlineLyricsCleared => 'Saved lyrics cleared';
+
+  @override
+  String get settingsOnlineLyricsClearFailed => 'Couldn\'t clear saved lyrics';
+
+  @override
+  String get settingsOnlineLyricsCredit => 'About LRCLIB';
+
+  @override
+  String get settingsOnlineLyricsCreditHint =>
+      'Lyrics are shared by the LRCLIB community. Wrong or missing lyrics can be fixed on lrclib.net.';
+
+  @override
+  String get lyricsFromLrclib => 'Lyrics from LRCLIB';
+
+  @override
+  String get lyricsWrongMatch => 'Wrong lyrics?';
+
+  @override
+  String get lyricsWrongMatchHidden =>
+      'Hidden. Linthra won\'t look these up again for this song.';
 }

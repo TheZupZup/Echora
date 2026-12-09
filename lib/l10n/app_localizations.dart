@@ -7066,6 +7066,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t reach your Plex server.'**
   String get playbackMsgPlexUnreachable;
+
+  /// No description provided for @settingsLyricsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics'**
+  String get settingsLyricsTitle;
+
+  /// Switch that lets Linthra ask LRCLIB (lrclib.net) for lyrics a song doesn't have. Off by default.
+  ///
+  /// In en, this message translates to:
+  /// **'Find synced lyrics online'**
+  String get settingsOnlineLyrics;
+
+  /// No description provided for @settingsOnlineLyricsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When a song has no lyrics, Linthra asks LRCLIB (lrclib.net) for them. It sends the song\'s title, artist, album and length, plus your IP address like any web request. Nothing else is sent. LRCLIB is a free community service not run by Linthra and has no published privacy policy.'**
+  String get settingsOnlineLyricsHint;
+
+  /// No description provided for @settingsOnlineLyricsClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear saved lyrics'**
+  String get settingsOnlineLyricsClear;
+
+  /// No description provided for @settingsOnlineLyricsClearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgets lyrics found on LRCLIB, including the ones you marked as wrong.'**
+  String get settingsOnlineLyricsClearHint;
+
+  /// No description provided for @settingsOnlineLyricsCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved lyrics cleared'**
+  String get settingsOnlineLyricsCleared;
+
+  /// No description provided for @settingsOnlineLyricsClearFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t clear saved lyrics'**
+  String get settingsOnlineLyricsClearFailed;
+
+  /// No description provided for @settingsOnlineLyricsCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'About LRCLIB'**
+  String get settingsOnlineLyricsCredit;
+
+  /// No description provided for @settingsOnlineLyricsCreditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics are shared by the LRCLIB community. Wrong or missing lyrics can be fixed on lrclib.net.'**
+  String get settingsOnlineLyricsCreditHint;
+
+  /// No description provided for @lyricsFromLrclib.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyrics from LRCLIB'**
+  String get lyricsFromLrclib;
+
+  /// Button under lyrics found on LRCLIB that hides them for this song.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong lyrics?'**
+  String get lyricsWrongMatch;
+
+  /// No description provided for @lyricsWrongMatchHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden. Linthra won\'t look these up again for this song.'**
+  String get lyricsWrongMatchHidden;
 }
 
 class _AppLocalizationsDelegate
