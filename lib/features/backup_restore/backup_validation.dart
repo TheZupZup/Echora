@@ -63,16 +63,14 @@ BackupCachePreferences clampBackupCachePreferences(
 /// to the live ranges, everything else preserved. The eventual restore importer
 /// calls this before applying, so a hand-edited or newer file can never push a
 /// setting out of bounds. Non-numeric choices that the app already resolves with
-/// a fallback at read time (`playbackSourceStrategy` →
-/// `PlaybackSourceStrategy.fromStorage`, `appIconVariant` →
-/// `AppIconVariants.byId`) are left verbatim so that single source of truth
+/// a fallback at read time (`appIconVariant` → `AppIconVariants.byId`) are left
+/// verbatim so that single source of truth
 /// stays in charge.
 BackupPreferences clampBackupPreferences(BackupPreferences preferences) {
   final BackupCachePreferences? cache = preferences.cache;
   return BackupPreferences(
     defaultProvider: preferences.defaultProvider,
     preferredSourceOrder: preferences.preferredSourceOrder,
-    playbackSourceStrategy: preferences.playbackSourceStrategy,
     cache: cache == null ? null : clampBackupCachePreferences(cache),
     playback: preferences.playback,
     appearance: preferences.appearance,

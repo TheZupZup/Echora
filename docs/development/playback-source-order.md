@@ -1,4 +1,4 @@
-# Playback source strategy
+# Playback source order
 
 When the same song exists on more than one provider, Linthra decides *which copy
 to play* in layers (see [unified-library.md](unified-library.md)):
@@ -9,10 +9,10 @@ to play* in layers (see [unified-library.md](unified-library.md)):
    playback tries the next candidate of the same song (PR2).
 3. **Capability metadata** — an honest, derive-only snapshot of *what each
    candidate is* (PR3a).
-4. **Source strategy** — a user-selectable rule that *reorders* the candidates
-   using that metadata before playback (PR3b, below).
+4. **Automatic ordering**: a downloaded or on-device copy goes before the
+   server copies (below).
 
-The strategy only changes the **order** candidates are tried. It never invents a
+Ordering only changes the **order** candidates are tried. It never invents a
 candidate, never changes de-duplication, and never overrides runtime fallback or
 the now-playing source indicator.
 
@@ -57,50 +57,33 @@ It is built two ways, both pure (no network, no disk, no background work):
   are never stored or printed; `toString()` is safe to log.
 - **No decisions.** PR3a never ranks or selects a candidate.
 
-## The strategy (PR3b): `PlaybackSourceStrategy`
+## Automatic ordering
 
-`core/catalog/source_strategy.dart` defines the user-selectable strategy and one
-pure function, `orderBySourceStrategy(candidates, strategy, profileOf)`, that
-reorders a song's candidate list. The user picks the strategy in **Settings →
-Playback source strategy**; it is persisted (`PlaybackSourceStrategyStore`) and
-read by `playbackCandidatesProvider`, which reorders each multi-source song's
-candidates before the runtime-fallback controller tries them.
+`core/catalog/source_order.dart` has one pure function,
+`orderPlaybackCandidates(candidates, profileOf)`, which `playbackCandidatesProvider`
+runs on each multi-source song before the runtime-fallback controller tries the
+copies:
 
-| Strategy | Ordering |
-| -------- | -------- |
-| **Prefer default provider** | Identity — the PR1/PR2 default-source order, unchanged. |
-| **Prefer local/cache** | Downloaded/offline copy first, then on-device file, then server copies. |
-| **Prefer highest quality** | Known higher-bitrate copies first; unknown-quality copies keep their default slot. |
-| **Prefer lower data usage** | Cache/local first, then known lower-bitrate server copies; unknown stays in default order. |
-| **Automatic (balanced)** | Cache/local first, otherwise the default order — no server-vs-server guessing. |
+- A copy that needs no network (downloaded/offline, or an on-device file) goes
+  first.
+- Server copies keep the default-source order. They are never reordered among
+  themselves on a guess, so the chosen source stays stable between songs.
+- The sort is stable: the original order breaks every tie.
 
-### Guarantees
+There is no setting for it. Earlier builds had a "Playback source strategy"
+choice (prefer default, local/cache, highest quality, lower data, automatic).
+Bitrate and size were never captured, so the quality and data options behaved
+like the automatic one anyway; the choice was removed and automatic is the only
+behaviour. The old `playback_source_strategy_v1` preference is deleted at
+startup (`forgetRetiredPreferences`), and a backup that still carries
+`playbackSourceStrategy` reports it as an ignored key.
 
-- **Deterministic & explainable.** Ordering is a stable transform with the
-  original (default-provider) order as the **final tie-breaker**, so equal
-  candidates never swap and `preferDefault` is the exact identity. The same
-  inputs always produce the same order.
-- **Default provider is the fallback tie-breaker.** Every strategy that can't
-  distinguish two candidates leaves them in default-provider order.
-- **Unknown stays unknown.** Quality/data rules move a candidate *only* when the
-  value (e.g. `bitrateKbps`) is actually known. Unknown values never move a row
-  and are never faked — so today, with bitrate/size not yet captured, the quality
-  and lower-data strategies fall back to the default order (after the cache/local
-  step). "Prefer highest quality" therefore never silently picks a lower-quality
-  copy.
-- **Runtime fallback still applies.** Strategy ordering happens *before* the PR2
-  controller, which still tries the next candidate if the first fails.
-- **The indicator shows the real source.** "Playing from …" reflects the copy
-  that actually started, not the strategy's first pick.
-- **Cheap, private, safe.** Cache/local preference uses the in-memory
-  offline-available set (`offlineAvailableTrackIdsProvider`) — no network call,
-  no disk scan, no background polling, no path or URL. The strategy is a
-  non-secret enum name; nothing sensitive is stored or logged.
+Cache/local preference uses the in-memory offline-available set
+(`offlineAvailableTrackKeysProvider`): no network call, no disk scan, no path or
+URL.
 
 ### What stays for later
 
 - Plumb real `codec` / `bitrateKbps` / `fileSizeBytes` from the Subsonic/Jellyfin
-  wire data onto `Track` (and thus into the profile). Once present, the quality
-  and lower-data strategies start ordering server copies by real numbers — no
-  code change to the ordering needed, because it already reads those fields and
-  ignores them only while they are unknown.
+  wire data onto `Track` (and thus into the profile). Ordering could then use
+  real numbers between server copies, but only once they are known.
