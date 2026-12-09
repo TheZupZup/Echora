@@ -318,8 +318,259 @@ pub fn page_subtitle(first: &[u16], last: &[u16]) -> Vec<u16> {
     subtitle
 }
 
+/// Resolve a listed track against the current list.
+/// Prefer the nearest matching copy, with the earlier
+/// position winning ties.
+pub fn resolve_track_position(uris: &[Vec<u8>], listed_at: i64, track_hash: Option<&str>) -> i64 {
+    if listed_at < 0 {
+        return -1;
+    }
+
+    let Some(hash) = track_hash else {
+        return match usize::try_from(listed_at) {
+            Ok(index) if index < uris.len() => listed_at,
+            _ => -1,
+        };
+    };
+
+    if uris.is_empty() {
+        return -1;
+    }
+
+    let center = usize::try_from(listed_at)
+        .unwrap_or(usize::MAX)
+        .min(uris.len() - 1);
+
+    let matches = |index: usize| crate::hash::sha256_hex(&uris[index]) == hash;
+
+    if matches(center) {
+        return center as i64;
+    }
+
+    for distance in 1..uris.len() {
+        if let Some(left) = center.checked_sub(distance) {
+            if matches(left) {
+                return left as i64;
+            }
+        }
+
+        if let Some(right) = center.checked_add(distance) {
+            if right < uris.len() && matches(right) {
+                return right as i64;
+            }
+        }
+    }
+
+    -1
+}
+
+const LIBRARY: &str = "library/";
+
+/// The namespace and shape of a media identifier.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(u8)]
+pub enum MediaIdKind {
+    Unknown = 0,
+    Library = 1,
+    Queue = 2,
+    Favorite = 3,
+    Offline = 4,
+    Page = 5,
+    Album = 6,
+    Artist = 7,
+    Playlist = 8,
+    AlbumTrack = 9,
+    ArtistTrack = 10,
+    PlaylistTrack = 11,
+}
+
+pub fn classify_id(id: &[u16]) -> MediaIdKind {
+    use MediaIdKind::*;
+
+    if has_prefix(id, LIBRARY) {
+        Library
+    } else if has_prefix(id, QUEUE) {
+        Queue
+    } else if has_prefix(id, FAVORITE) {
+        Favorite
+    } else if has_prefix(id, OFFLINE) {
+        Offline
+    } else if has_prefix(id, PAGE) {
+        Page
+    } else if has_prefix(id, ALBUM) {
+        if is_leaf(id, ALBUM) {
+            AlbumTrack
+        } else {
+            Album
+        }
+    } else if has_prefix(id, ARTIST) {
+        if is_leaf(id, ARTIST) {
+            ArtistTrack
+        } else {
+            Artist
+        }
+    } else if has_prefix(id, PLAYLIST) {
+        if is_leaf(id, PLAYLIST) {
+            PlaylistTrack
+        } else {
+            Playlist
+        }
+    } else {
+        Unknown
+    }
+}
+
+/// Build an identifier without changing its existing wire format.
+pub fn build_id(kind: u8, container: &[u16], index: i64, end: i64, uri: Option<&[u8]>) -> Vec<u16> {
+    let prefix = match kind {
+        1 => LIBRARY,
+        2 => QUEUE,
+        3 => FAVORITE,
+        4 => OFFLINE,
+        5 => PAGE,
+        6 | 9 => ALBUM,
+        7 | 10 => ARTIST,
+        8 | 11 => PLAYLIST,
+        _ => return Vec::new(),
+    };
+
+    let mut id = units(prefix);
+
+    match kind {
+        1 => {
+            let Some(uri) = uri else {
+                return Vec::new();
+            };
+            id.extend(units(&crate::hash::sha256_hex(uri)));
+        }
+        2 => {
+            id.extend(units(&index.to_string()));
+            if let Some(uri) = uri {
+                id.push(unit(b'/'));
+                id.extend(units(&crate::hash::sha256_hex(uri)));
+            }
+        }
+        3 | 4 => {
+            id.extend(units(&index.to_string()));
+        }
+        5 => {
+            id.extend_from_slice(container);
+            id.extend(units(&format!("/{index}-{end}")));
+        }
+        6..=8 => {
+            id.extend_from_slice(container);
+        }
+        9..=11 => {
+            id.extend_from_slice(container);
+            id.extend(units(&format!("/{index}")));
+        }
+        _ => unreachable!(),
+    }
+
+    id
+}
+
+/// Publish a positional row with the hash of the track it listed.
+pub fn publish_id(id: &[u16], uri: &[u8]) -> Vec<u16> {
+    let mut published = id.to_vec();
+
+    if names_track_by_position(id) {
+        published.push(unit(b'@'));
+        published.extend(units(&crate::hash::sha256_hex(uri)));
+    }
+
+    published
+}
+
 #[cfg(test)]
 mod tests {
+
+    #[test]
+    fn media_ids_keep_their_wire_format() {
+        use MediaIdKind::*;
+
+        let cases = [
+            (3, "", 7, 0, "favorite/7", Favorite),
+            (4, "", 8, 0, "offline/8", Offline),
+            (5, "album/a", 0, 250, "page/album/a/0-250", Page),
+            (6, "a", 0, 0, "album/a", Album),
+            (7, "a", 0, 0, "artist/a", Artist),
+            (8, "a", 0, 0, "playlist/a", Playlist),
+            (9, "a", 3, 0, "album/a/3", AlbumTrack),
+            (10, "a", 3, 0, "artist/a/3", ArtistTrack),
+            (11, "a", 3, 0, "playlist/a/3", PlaylistTrack),
+        ];
+
+        for (kind, container, index, end, expected, class) in cases {
+            let id = build_id(kind, &u(container), index, end, None);
+            assert_eq!(id, u(expected));
+            assert_eq!(classify_id(&id), class);
+        }
+
+        assert_eq!(classify_id(&u("root")), Unknown);
+        assert_eq!(classify_id(&u("albums")), Unknown);
+        assert_eq!(classify_id(&u("album/")), Album);
+        assert_eq!(classify_id(&u("album/a/b")), AlbumTrack);
+
+        assert_eq!(
+            build_id(5, &u("album/a"), -1, 2, None),
+            u("page/album/a/-1-2")
+        );
+    }
+
+    #[test]
+    fn published_ids_keep_uris_private() {
+        let uri = b"jellyfin:secret-track";
+        let hash = crate::hash::sha256_hex(uri);
+
+        assert_eq!(
+            build_id(1, &[], 0, 0, Some(uri)),
+            u(&format!("library/{hash}"))
+        );
+
+        assert_eq!(
+            build_id(2, &[], 4, 0, Some(uri)),
+            u(&format!("queue/4/{hash}"))
+        );
+
+        assert_eq!(build_id(2, &[], 4, 0, None), u("queue/4"));
+
+        let published = publish_id(&u("album/a/3"), uri);
+        assert_eq!(published, u(&format!("album/a/3@{hash}")));
+
+        assert_eq!(
+            listed_track_of(&published),
+            (u("album/a/3"), Some(u(&hash)))
+        );
+
+        assert_eq!(publish_id(&u("album/a"), uri), u("album/a"));
+    }
+
+    #[test]
+    fn builders_preserve_raw_utf16_units() {
+        let id = build_id(6, &[0xd800], 0, 0, None);
+        let mut expected = u("album/");
+        expected.push(0xd800);
+        assert_eq!(id, expected);
+        assert_eq!(classify_id(&id), MediaIdKind::Album);
+    }
+
+    #[test]
+    fn resolves_the_nearest_listed_copy() {
+        let uris = vec![b"song".to_vec(), b"other".to_vec(), b"song".to_vec()];
+        let hash = crate::hash::sha256_hex(b"song");
+
+        assert_eq!(resolve_track_position(&uris, 0, Some(&hash)), 0);
+        assert_eq!(resolve_track_position(&uris, 1, Some(&hash)), 0);
+        assert_eq!(resolve_track_position(&uris, 2, Some(&hash)), 2);
+        assert_eq!(resolve_track_position(&uris, i64::MAX, Some(&hash)), 2);
+        assert_eq!(resolve_track_position(&uris, -1, Some(&hash)), -1);
+        assert_eq!(resolve_track_position(&uris, 1, None), 1);
+        assert_eq!(resolve_track_position(&uris, 3, None), -1);
+        assert_eq!(resolve_track_position(&uris, 0, Some("missing")), -1);
+        assert_eq!(resolve_track_position(&[], 0, Some(&hash)), -1);
+    }
+
     use super::*;
 
     fn u(text: &str) -> Vec<u16> {
@@ -392,5 +643,290 @@ mod tests {
         let page = browse_page_of(&id).expect("a page");
         assert_eq!(page.section, u("album/x"));
         assert_eq!((page.start, page.end), (250, 500));
+    }
+}
+
+/// Hash lookup over one ordered catalog snapshot.
+fn valid_catalog_offsets(length: usize, offsets: &[u32]) -> bool {
+    offsets.first() == Some(&0)
+        && offsets.last().is_some_and(|&end| end as usize == length)
+        && offsets.windows(2).all(|pair| pair[0] <= pair[1])
+}
+
+pub struct MediaHashIndex {
+    positions: std::collections::HashMap<[u8; 32], i64>,
+}
+
+impl MediaHashIndex {
+    pub fn from_packed(data: &[u8], offsets: &[u32]) -> Option<Self> {
+        if !valid_catalog_offsets(data.len(), offsets) {
+            return None;
+        }
+
+        let mut positions = std::collections::HashMap::with_capacity(offsets.len() - 1);
+
+        for (index, pair) in offsets.windows(2).enumerate() {
+            let uri = &data[pair[0] as usize..pair[1] as usize];
+            let digest = ring::digest::digest(&ring::digest::SHA256, uri);
+
+            let mut key = [0u8; 32];
+            key.copy_from_slice(digest.as_ref());
+
+            positions.entry(key).or_insert(index as i64);
+        }
+
+        Some(Self { positions })
+    }
+
+    pub fn find(&self, hash: &str) -> i64 {
+        let bytes = hash.as_bytes();
+
+        if bytes.len() != 64 {
+            return -1;
+        }
+
+        fn nibble(byte: u8) -> Option<u8> {
+            match byte {
+                b'0'..=b'9' => Some(byte - b'0'),
+                b'a'..=b'f' => Some(byte - b'a' + 10),
+                _ => None,
+            }
+        }
+
+        let mut key = [0u8; 32];
+
+        for (out, pair) in key.iter_mut().zip(bytes.as_chunks::<2>().0) {
+            let (Some(high), Some(low)) = (nibble(pair[0]), nibble(pair[1])) else {
+                return -1;
+            };
+
+            *out = (high << 4) | low;
+        }
+
+        self.positions.get(&key).copied().unwrap_or(-1)
+    }
+}
+
+#[cfg(test)]
+mod hash_index_tests {
+    use super::*;
+
+    fn build_index(entries: Vec<Vec<u8>>) -> MediaHashIndex {
+        let mut data = Vec::new();
+        let mut offsets = vec![0];
+
+        for entry in entries {
+            data.extend_from_slice(&entry);
+            offsets.push(u32::try_from(data.len()).unwrap());
+        }
+
+        MediaHashIndex::from_packed(&data, &offsets).unwrap()
+    }
+
+    #[test]
+    fn keeps_first_duplicate_and_provider_identity() {
+        let index = build_index(vec![
+            b"jellyfin:101".to_vec(),
+            b"subsonic:101".to_vec(),
+            b"jellyfin:101".to_vec(),
+        ]);
+
+        assert_eq!(index.find(&crate::hash::sha256_hex(b"jellyfin:101")), 0);
+        assert_eq!(index.find(&crate::hash::sha256_hex(b"subsonic:101")), 1);
+        assert_eq!(index.find("missing"), -1);
+    }
+
+    #[test]
+    fn malformed_hashes_are_rejected() {
+        let index = build_index(vec![b"song".to_vec()]);
+        let valid = crate::hash::sha256_hex(b"song");
+
+        assert_eq!(index.find(&valid), 0);
+        assert_eq!(index.find(&valid.to_uppercase()), -1);
+        assert_eq!(index.find(&"g".repeat(64)), -1);
+        assert_eq!(index.find(&"0".repeat(63)), -1);
+        assert_eq!(index.find(&"0".repeat(65)), -1);
+        assert_eq!(index.find(""), -1);
+    }
+
+    #[test]
+    fn empty_catalog_returns_no_match() {
+        let index = build_index(Vec::new());
+        assert_eq!(index.find("missing"), -1);
+    }
+}
+
+/// Membership lookup over one ordered catalog snapshot.
+pub struct MediaMembershipIndex {
+    positions: std::collections::HashMap<Vec<u16>, Vec<u32>>,
+}
+
+impl MediaMembershipIndex {
+    pub fn from_packed(data: &[u16], offsets: &[u32]) -> Option<Self> {
+        if !valid_catalog_offsets(data.len(), offsets) {
+            return None;
+        }
+
+        let mut positions = std::collections::HashMap::<Vec<u16>, Vec<u32>>::new();
+
+        for (index, pair) in offsets.windows(2).enumerate() {
+            let uri = &data[pair[0] as usize..pair[1] as usize];
+            let index = u32::try_from(index).ok()?;
+
+            if let Some(existing) = positions.get_mut(uri) {
+                existing.push(index);
+            } else {
+                positions.insert(uri.to_vec(), vec![index]);
+            }
+        }
+
+        Some(Self { positions })
+    }
+
+    pub fn favorites(&self, selected: &[Vec<u16>]) -> Vec<u32> {
+        let selected: std::collections::HashSet<&[u16]> =
+            selected.iter().map(Vec::as_slice).collect();
+
+        let mut result = Vec::new();
+
+        for uri in selected {
+            if let Some(positions) = self.positions.get(uri) {
+                result.extend_from_slice(positions);
+            }
+        }
+
+        result.sort_unstable();
+        result
+    }
+
+    pub fn playlist(&self, entries: &[Vec<u16>]) -> Vec<u32> {
+        entries
+            .iter()
+            .filter_map(|uri| {
+                self.positions
+                    .get(uri.as_slice())
+                    .and_then(|positions| positions.last().copied())
+            })
+            .collect()
+    }
+}
+
+#[cfg(test)]
+mod membership_index_tests {
+    use super::*;
+
+    fn build_index(entries: Vec<Vec<u16>>) -> MediaMembershipIndex {
+        let mut data = Vec::new();
+        let mut offsets = vec![0];
+
+        for entry in entries {
+            data.extend_from_slice(&entry);
+            offsets.push(u32::try_from(data.len()).unwrap());
+        }
+
+        MediaMembershipIndex::from_packed(&data, &offsets).unwrap()
+    }
+
+    fn key(value: &str) -> Vec<u16> {
+        value.encode_utf16().collect()
+    }
+
+    #[test]
+    fn favorites_keep_catalog_order_and_duplicates() {
+        let index = build_index(vec![
+            key("jellyfin:1"),
+            key("subsonic:1"),
+            key("jellyfin:1"),
+            key("plex:2"),
+        ]);
+
+        assert_eq!(
+            index.favorites(&[
+                key("plex:2"),
+                key("jellyfin:1"),
+                key("jellyfin:1"),
+                key("missing"),
+            ]),
+            vec![0, 2, 3]
+        );
+    }
+
+    #[test]
+    fn playlists_keep_entry_order_and_last_catalog_copy() {
+        let index = build_index(vec![
+            key("jellyfin:1"),
+            key("subsonic:1"),
+            key("jellyfin:1"),
+        ]);
+
+        assert_eq!(
+            index.playlist(&[
+                key("subsonic:1"),
+                key("jellyfin:1"),
+                key("missing"),
+                key("jellyfin:1"),
+            ]),
+            vec![1, 2, 2]
+        );
+    }
+
+    #[test]
+    fn membership_preserves_utf16_units() {
+        let index = build_index(vec![vec![0xd800], vec![0xfffd]]);
+
+        assert_eq!(index.favorites(&[vec![0xd800]]), vec![0]);
+        assert_eq!(index.playlist(&[vec![0xfffd]]), vec![1]);
+    }
+
+    #[test]
+    fn empty_membership_is_safe() {
+        let index = build_index(Vec::new());
+
+        assert!(index.favorites(&[key("missing")]).is_empty());
+        assert!(index.playlist(&[key("missing")]).is_empty());
+    }
+}
+
+#[cfg(test)]
+mod packed_catalog_tests {
+    use super::*;
+
+    #[test]
+    fn malformed_offsets_are_rejected() {
+        for offsets in [
+            vec![],
+            vec![1, 3],
+            vec![0, 4],
+            vec![0, 2],
+            vec![0, 3, 2, 3],
+            vec![0, u32::MAX, 3],
+        ] {
+            assert!(MediaHashIndex::from_packed(b"abc", &offsets).is_none());
+            assert!(MediaMembershipIndex::from_packed(&[1, 2, 3], &offsets).is_none());
+        }
+    }
+
+    #[test]
+    fn empty_entries_are_preserved() {
+        let hash = MediaHashIndex::from_packed(b"a", &[0, 0, 1, 1]).unwrap();
+
+        assert_eq!(hash.find(&crate::hash::sha256_hex(b"")), 0);
+        assert_eq!(hash.find(&crate::hash::sha256_hex(b"a")), 1);
+
+        let membership = MediaMembershipIndex::from_packed(&[97], &[0, 0, 1, 1]).unwrap();
+
+        assert_eq!(membership.favorites(&[vec![]]), vec![0, 2]);
+        assert_eq!(membership.playlist(&[vec![]]), vec![2]);
+    }
+
+    #[test]
+    fn unicode_units_remain_distinct() {
+        let membership =
+            MediaMembershipIndex::from_packed(&[0xd800, 0xfffd, 0xd83d, 0xde00], &[0, 1, 2, 4])
+                .unwrap();
+
+        assert_eq!(membership.favorites(&[vec![0xd800]]), vec![0]);
+        assert_eq!(membership.favorites(&[vec![0xfffd]]), vec![1]);
+        assert_eq!(membership.playlist(&[vec![0xd83d, 0xde00]]), vec![2]);
     }
 }

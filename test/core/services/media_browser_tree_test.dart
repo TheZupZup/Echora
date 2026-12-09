@@ -205,6 +205,97 @@ void main() {
       });
     });
 
+    group('native catalog indexes', () {
+      test('concurrent resolutions return the correct positions', () async {
+        final catalog = _bigCatalog(12000);
+        final repo = _CountingLibraryRepository(catalog);
+        final tree = MediaBrowserTree(repo);
+
+        final positions = <int>[0, 6000, 11999, 42, 8000];
+
+        final requests = await Future.wait([
+          for (final position in positions)
+            _pick(tree, MediaId.libraryTrack(catalog[position].uri)),
+        ]);
+
+        for (int i = 0; i < positions.length; i++) {
+          expect(requests[i], isNotNull);
+          expect(requests[i]!.startIndex, positions[i]);
+          expect(
+            requests[i]!.tracks[positions[i]].uri,
+            catalog[positions[i]].uri,
+          );
+        }
+
+        expect(repo.getAllTracksCalls, 1);
+      });
+
+      test('expired snapshots never resolve old catalog positions', () async {
+        final a = _track('a');
+        final b = _track('b');
+        final c = _track('c');
+
+        final catalog = <Track>[a, b, c];
+        final repo = FakeMusicLibraryRepository(tracks: catalog);
+        final tree = MediaBrowserTree(
+          repo,
+          catalogSnapshotTtl: Duration.zero,
+        );
+
+        final first = await _pick(tree, MediaId.libraryTrack(b.uri));
+        expect(first, isNotNull);
+        expect(first!.startIndex, 1);
+
+        catalog
+          ..clear()
+          ..addAll([c, b, a]);
+
+        final second = await _pick(tree, MediaId.libraryTrack(a.uri));
+        expect(second, isNotNull);
+        expect(second!.startIndex, 2);
+
+        catalog.remove(b);
+
+        expect(
+          await _pick(tree, MediaId.libraryTrack(b.uri)),
+          isNull,
+        );
+
+        expect(first.tracks.map((track) => track.uri), [
+          a.uri,
+          b.uri,
+          c.uri,
+        ]);
+      });
+
+      test('favorites follow the refreshed catalog order', () async {
+        final a = _track('a');
+        final b = _track('b');
+        final catalog = <Track>[a, b];
+
+        final tree = MediaBrowserTree(
+          FakeMusicLibraryRepository(tracks: catalog),
+          favorites: FakeFavoritesRepository({a.uri, b.uri}),
+          catalogSnapshotTtl: Duration.zero,
+        );
+
+        final first = await _kids(tree, MediaId.favorites);
+        expect(first.map((node) => node.track!.uri), [a.uri, b.uri]);
+
+        catalog
+          ..clear()
+          ..addAll([b, a]);
+
+        final second = await _kids(tree, MediaId.favorites);
+        expect(second.map((node) => node.track!.uri), [b.uri, a.uri]);
+
+        catalog.remove(a);
+
+        final third = await _kids(tree, MediaId.favorites);
+        expect(third.map((node) => node.track!.uri), [b.uri]);
+      });
+    });
+
     group('songs', () {
       test('exposes every catalog track as a playable leaf', () async {
         final nodes = await _kids(treeOf(library), MediaId.library);

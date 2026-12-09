@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
@@ -80,11 +81,7 @@ abstract final class MediaId {
   static const String _libraryPrefix = 'library/';
   static const String _albumPrefix = 'album/';
   static const String _artistPrefix = 'artist/';
-  static const String _queuePrefix = 'queue/';
   static const String _playlistPrefix = 'playlist/';
-  static const String _favoritePrefix = 'favorite/';
-  static const String _offlinePrefix = 'offline/';
-  static const String _pagePrefix = 'page/';
 
   /// A playable leaf for a flat-"Songs" track, keyed by an opaque hash of the
   /// track's provider-namespaced [Track.uri]. Hashing (not the raw uri) keeps the
@@ -94,8 +91,7 @@ abstract final class MediaId {
   /// hex. It is also stable for a given track (same uri → same hash), so a
   /// `playFromMediaId` resolves deterministically. Resolve by re-hashing each
   /// candidate's uri and matching against [libraryTrackId].
-  static String libraryTrack(String trackUri) =>
-      '$_libraryPrefix${libraryTrackHash(trackUri)}';
+  static String libraryTrack(String trackUri) => _build(1, trackUri: trackUri);
 
   /// The opaque, collision-free, leak-safe hash of [trackUri] used as the Songs
   /// leaf id. SHA-256 hex; carries no scheme/path/token.
@@ -112,33 +108,32 @@ abstract final class MediaId {
   /// whatever had moved into its place. The hash lets [MediaBrowserTree.resolve]
   /// find the song the row showed, or nothing. A bare `queue/<index>` is still
   /// read, by position.
-  static String queueItem(int index, [String? trackUri]) => trackUri == null
-      ? '$_queuePrefix$index'
-      : '$_queuePrefix$index/${libraryTrackHash(trackUri)}';
+  static String queueItem(int index, [String? trackUri]) =>
+      _build(2, index: index, trackUri: trackUri);
 
   /// An album *container* node id (its children are the album's tracks).
-  static String album(String albumId) => '$_albumPrefix$albumId';
+  static String album(String albumId) => _build(6, container: albumId);
 
   /// A playable leaf for the track at [index] within album [albumId].
   static String albumTrack(String albumId, int index) =>
-      '$_albumPrefix$albumId/$index';
+      _build(9, container: albumId, index: index);
 
   /// An artist *container* node id (its children are the artist's tracks).
-  static String artist(String artistId) => '$_artistPrefix$artistId';
+  static String artist(String artistId) => _build(7, container: artistId);
 
   /// A playable leaf for the track at [index] within artist [artistId].
   static String artistTrack(String artistId, int index) =>
-      '$_artistPrefix$artistId/$index';
+      _build(10, container: artistId, index: index);
 
   /// A playlist *container* node id (its children are the playlist's tracks).
-  static String playlist(String playlistId) => '$_playlistPrefix$playlistId';
+  static String playlist(String playlistId) => _build(8, container: playlistId);
 
   /// A playable leaf for the track at [index] within playlist [playlistId].
   static String playlistTrack(String playlistId, int index) =>
-      '$_playlistPrefix$playlistId/$index';
+      _build(11, container: playlistId, index: index);
 
-  static String favoriteItem(int index) => '$_favoritePrefix$index';
-  static String offlineItem(int index) => '$_offlinePrefix$index';
+  static String favoriteItem(int index) => _build(3, index: index);
+  static String offlineItem(int index) => _build(4, index: index);
 
   /// A *browse page* container: the half-open window `[start, end)` of the
   /// children of [sectionId]. Browsable only — deliberately in its own `page/`
@@ -149,9 +144,9 @@ abstract final class MediaId {
   /// [sectionId] may itself contain a `/` (e.g. `album/<id>`); the window is
   /// always the last `/`-segment, so parsing back is unambiguous.
   static String browsePage(String sectionId, int start, int end) =>
-      '$_pagePrefix$sectionId/$start-$end';
+      _build(5, container: sectionId, index: start, end: end);
 
-  static bool isBrowsePage(String id) => id.startsWith(_pagePrefix);
+  static bool isBrowsePage(String id) => _kind(id) == 5;
 
   /// The section and window encoded in a `page/...` id, or null when [id] isn't
   /// a well-formed page container. A malformed or hostile id (a negative bound,
@@ -169,22 +164,21 @@ abstract final class MediaId {
     );
   }
 
-  static bool isLibraryTrack(String id) => id.startsWith(_libraryPrefix);
-  static bool isQueueItem(String id) => id.startsWith(_queuePrefix);
-  static bool isFavoriteItem(String id) => id.startsWith(_favoritePrefix);
-  static bool isOfflineItem(String id) => id.startsWith(_offlinePrefix);
+  static bool isLibraryTrack(String id) => _kind(id) == 1;
+  static bool isQueueItem(String id) => _kind(id) == 2;
+  static bool isFavoriteItem(String id) => _kind(id) == 3;
+  static bool isOfflineItem(String id) => _kind(id) == 4;
 
   /// An album/artist/playlist *container*: `<prefix>/<id>` with no further
   /// `/<index>`.
-  static bool isAlbumCategory(String id) => _isContainer(id, _albumPrefix);
-  static bool isArtistCategory(String id) => _isContainer(id, _artistPrefix);
-  static bool isPlaylistCategory(String id) =>
-      _isContainer(id, _playlistPrefix);
+  static bool isAlbumCategory(String id) => _kind(id) == 6;
+  static bool isArtistCategory(String id) => _kind(id) == 7;
+  static bool isPlaylistCategory(String id) => _kind(id) == 8;
 
   /// An album/artist/playlist *track* leaf: `<prefix>/<id>/<index>`.
-  static bool isAlbumTrack(String id) => _isLeaf(id, _albumPrefix);
-  static bool isArtistTrack(String id) => _isLeaf(id, _artistPrefix);
-  static bool isPlaylistTrack(String id) => _isLeaf(id, _playlistPrefix);
+  static bool isAlbumTrack(String id) => _kind(id) == 9;
+  static bool isArtistTrack(String id) => _kind(id) == 10;
+  static bool isPlaylistTrack(String id) => _kind(id) == 11;
 
   /// The opaque track hash encoded in a library leaf id (`library/<hash>`),
   /// matched against [libraryTrackHash] of a candidate's uri to resolve it.
@@ -238,9 +232,11 @@ abstract final class MediaId {
   /// [MediaBrowserTree.resolve] plays the song the row showed, or nothing.
   /// Songs and Queue rows already carry their track and are returned as they
   /// are.
-  static String listing(String id, String trackUri) => _namesTrackByPosition(id)
-      ? '$id$_listedTrackSeparator${libraryTrackHash(trackUri)}'
-      : id;
+  static String listing(String id, String trackUri) =>
+      String.fromCharCodes(rust.mediaPublishId(
+        id: _units(id),
+        uri: Uint8List.fromList(utf8.encode(trackUri)),
+      ));
 
   /// A published row [id] split back into the id it was made from and the
   /// hash of the track it listed, or [id] itself with no hash when it carries
@@ -255,20 +251,23 @@ abstract final class MediaId {
     );
   }
 
-  static bool _namesTrackByPosition(String id) =>
-      isAlbumTrack(id) ||
-      isArtistTrack(id) ||
-      isPlaylistTrack(id) ||
-      isFavoriteItem(id) ||
-      isOfflineItem(id);
+  static int _kind(String id) => rust.mediaClassifyId(id: _units(id));
 
-  static const String _listedTrackSeparator = '@';
-
-  static bool _isContainer(String id, String prefix) =>
-      id.startsWith(prefix) && !id.substring(prefix.length).contains('/');
-
-  static bool _isLeaf(String id, String prefix) =>
-      id.startsWith(prefix) && id.substring(prefix.length).contains('/');
+  static String _build(
+    int kind, {
+    String container = '',
+    int index = 0,
+    int end = 0,
+    String? trackUri,
+  }) =>
+      String.fromCharCodes(rust.mediaBuildId(
+        kind: kind,
+        container: _units(container),
+        index: index,
+        end: end,
+        uri:
+            trackUri == null ? null : Uint8List.fromList(utf8.encode(trackUri)),
+      ));
 
   /// The kinds [rust.mediaIdLeaf] reads.
   static const int _leafAlbum = 0;
@@ -481,6 +480,121 @@ class MediaBrowserTree {
   DateTime? _catalogSnapshotAt;
   Future<List<Track>>? _catalogInFlight;
 
+  _NativeIndex<rust.MediaBrowserIndex>? _catalogIndex;
+  _NativeIndex<rust.MediaBrowserMembership>? _membershipIndex;
+
+  static Future<rust.MediaBrowserIndex> _buildHashIndex(
+    List<Track> tracks,
+  ) {
+    final offsets = Uint32List(tracks.length + 1);
+    final data = BytesBuilder(copy: false);
+    int length = 0;
+
+    for (int i = 0; i < tracks.length; i++) {
+      final bytes = utf8.encode(tracks[i].uri);
+      length += bytes.length;
+
+      if (length > 0xffffffff) {
+        throw StateError('Media catalog exceeds the packed buffer limit');
+      }
+
+      data.add(bytes);
+      offsets[i + 1] = length;
+    }
+
+    return rust.MediaBrowserIndex.build(
+      data: data.takeBytes(),
+      offsets: offsets,
+    );
+  }
+
+  static Future<rust.MediaBrowserMembership> _buildMembershipIndex(
+    List<Track> tracks,
+  ) {
+    final offsets = Uint32List(tracks.length + 1);
+    int length = 0;
+
+    for (int i = 0; i < tracks.length; i++) {
+      length += tracks[i].uri.length;
+
+      if (length > 0xffffffff) {
+        throw StateError('Media catalog exceeds the packed buffer limit');
+      }
+
+      offsets[i + 1] = length;
+    }
+
+    final data = Uint16List(length);
+
+    for (int i = 0; i < tracks.length; i++) {
+      final uri = tracks[i].uri;
+      final start = offsets[i];
+
+      for (int j = 0; j < uri.length; j++) {
+        data[start + j] = uri.codeUnitAt(j);
+      }
+    }
+
+    return rust.MediaBrowserMembership.build(
+      data: data,
+      offsets: offsets,
+    );
+  }
+
+  Future<T> _withHashIndex<T>(
+    List<Track> tracks,
+    T Function(rust.MediaBrowserIndex) read,
+  ) async {
+    final current = identical(tracks, _catalogSnapshot);
+
+    final entry = (current ? _catalogIndex : null) ??
+        _NativeIndex(
+          _buildHashIndex(tracks),
+          (index) => index.dispose(),
+        );
+
+    if (current) _catalogIndex = entry;
+
+    try {
+      return await entry.use(read);
+    } catch (_) {
+      if (identical(_catalogIndex, entry)) {
+        _catalogIndex = null;
+      }
+      entry.retire();
+      rethrow;
+    } finally {
+      if (!current) entry.retire();
+    }
+  }
+
+  Future<T> _withMembershipIndex<T>(
+    List<Track> tracks,
+    T Function(rust.MediaBrowserMembership) read,
+  ) async {
+    final current = identical(tracks, _catalogSnapshot);
+
+    final entry = (current ? _membershipIndex : null) ??
+        _NativeIndex(
+          _buildMembershipIndex(tracks),
+          (index) => index.dispose(),
+        );
+
+    if (current) _membershipIndex = entry;
+
+    try {
+      return await entry.use(read);
+    } catch (_) {
+      if (identical(_membershipIndex, entry)) {
+        _membershipIndex = null;
+      }
+      entry.retire();
+      rethrow;
+    } finally {
+      if (!current) entry.retire();
+    }
+  }
+
   /// User playlists, or null when not wired (tests, or a build without the
   /// playlist feature). When null, no Playlists node is offered.
   final PlaylistRepository? _playlists;
@@ -643,8 +757,15 @@ class MediaBrowserTree {
       // Match by the uri hash, so two providers' same-id songs resolve to the
       // right copy (the flat Songs list can now hold both).
       final String trackHash = MediaId.libraryTrackId(mediaId);
-      final int index = tracks.indexWhere(
-          (Track t) => MediaId.libraryTrackHash(t.uri) == trackHash);
+      final int index;
+      try {
+        index = await _withHashIndex(
+          tracks,
+          (nativeIndex) => nativeIndex.find(hash: trackHash),
+        );
+      } catch (_) {
+        return null;
+      }
       if (index < 0) return null;
       return MediaPlaybackRequest(tracks: tracks, startIndex: index);
     }
@@ -726,20 +847,20 @@ class MediaBrowserTree {
     int listedAt,
     String trackHash,
   ) {
-    if (listedAt < 0) return -1;
-    bool listedHere(int i) =>
-        i >= 0 &&
-        i < tracks.length &&
-        MediaId.libraryTrackHash(tracks[i].uri) == trackHash;
-    for (int distance = 0;
-        listedAt - distance >= 0 || listedAt + distance < tracks.length;
-        distance++) {
-      if (listedHere(listedAt - distance)) return listedAt - distance;
-      if (distance > 0 && listedHere(listedAt + distance)) {
-        return listedAt + distance;
-      }
+    if (listedAt < 0 || tracks.isEmpty) return -1;
+
+    if (listedAt < tracks.length &&
+        MediaId.libraryTrackHash(tracks[listedAt].uri) == trackHash) {
+      return listedAt;
     }
-    return -1;
+
+    return rust.mediaResolveTrackPosition(
+      uris: [
+        for (final track in tracks) Uint8List.fromList(utf8.encode(track.uri)),
+      ],
+      listedAt: listedAt,
+      trackHash: trackHash,
+    );
   }
 
   /// The top-level categories. Songs / Albums / Artists (the library) and Queue
@@ -902,10 +1023,22 @@ class MediaBrowserTree {
     final List<Track> tracks = await _allTracks();
     // Match on the provider-namespaced uri the favourites set now holds, so a
     // favourite on `jellyfin:101` never surfaces `subsonic:101` in the car.
-    return <Track>[
-      for (final Track track in tracks)
-        if (uris.contains(track.uri)) track,
-    ];
+    try {
+      final positions = await _withMembershipIndex(
+        tracks,
+        (membership) => membership.favorites(
+          selected: [
+            for (final uri in uris) Uint16List.fromList(uri.codeUnits),
+          ],
+        ),
+      );
+
+      return <Track>[
+        for (final index in positions) tracks[index],
+      ];
+    } catch (_) {
+      return const <Track>[];
+    }
   }
 
   /// The downloaded (offline) tracks in stable catalog order, so an
@@ -919,7 +1052,7 @@ class MediaBrowserTree {
     if (keys.isEmpty) return const <Track>[];
     final List<Track> tracks = await _allTracks();
     return <Track>[
-      for (final Track track in tracks)
+      for (final track in tracks)
         if (keys.contains(CachedTrack.cacheKeyForTrack(track))) track,
     ];
   }
@@ -933,14 +1066,24 @@ class MediaBrowserTree {
     if (playlist == null || playlist.trackIds.isEmpty) return const <Track>[];
     // Resolve by the provider-namespaced uri the membership now stores, so a
     // `jellyfin:101` entry can't resolve to a same-id `subsonic:101` track.
-    final Map<String, Track> byUri = <String, Track>{
-      for (final Track track in await _allTracks()) track.uri: track,
-    };
-    // Only the entries made on the servers signed in now.
-    return <Track>[
-      for (final String uri in playlists.entriesHere(playlist))
-        if (byUri[uri] != null) byUri[uri]!,
-    ];
+    final List<Track> tracks = await _allTracks();
+    try {
+      final positions = await _withMembershipIndex(
+        tracks,
+        (membership) => membership.playlist(
+          entries: [
+            for (final uri in playlists.entriesHere(playlist))
+              Uint16List.fromList(uri.codeUnits),
+          ],
+        ),
+      );
+
+      return <Track>[
+        for (final index in positions) tracks[index],
+      ];
+    } catch (_) {
+      return const <Track>[];
+    }
   }
 
   /// Looks up a playlist by id, guarded so a repository error yields null
@@ -1015,7 +1158,12 @@ class MediaBrowserTree {
 
   Future<List<Track>> _readCatalog() async {
     try {
-      final List<Track> tracks = await _library.getAllTracks();
+      final List<Track> tracks =
+          List<Track>.unmodifiable(await _library.getAllTracks());
+      _catalogIndex?.retire();
+      _membershipIndex?.retire();
+      _catalogIndex = null;
+      _membershipIndex = null;
       _catalogSnapshot = tracks;
       _catalogSnapshotAt = DateTime.now();
       return tracks;
@@ -1078,3 +1226,43 @@ class _Section {
 
 MediaNode _noNode(int index) =>
     throw StateError('empty browse section has no child at $index');
+
+/// Owns one native index until its last active reader finishes.
+class _NativeIndex<T> {
+  _NativeIndex(this._pending, this._dispose);
+
+  final Future<T> _pending;
+  final void Function(T) _dispose;
+
+  int _readers = 0;
+  bool _retired = false;
+  bool _releaseStarted = false;
+
+  Future<R> use<R>(R Function(T) read) async {
+    assert(!_retired);
+    _readers++;
+
+    try {
+      return read(await _pending);
+    } finally {
+      _readers--;
+      _releaseIfIdle();
+    }
+  }
+
+  void retire() {
+    _retired = true;
+    _releaseIfIdle();
+  }
+
+  void _releaseIfIdle() {
+    if (!_retired || _readers != 0 || _releaseStarted) return;
+
+    _releaseStarted = true;
+
+    _pending.then<void>(
+      _dispose,
+      onError: (Object error, StackTrace stack) {},
+    );
+  }
+}
