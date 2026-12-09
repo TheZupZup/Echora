@@ -371,36 +371,13 @@
   "settingsPrecacheKeep": "To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.",
   "settingsPrecacheToggle": "Pre-cache upcoming tracks",
   "settingsPrecacheToggleHint": "Follows your mobile-data setting and cache limit",
-  "settingsPrecacheCount": "Songs to pre-cache",
-  "settingsPrecacheUpcoming": "{count, plural, =1{1 upcoming track} other{{count} upcoming tracks}}",
-  "@settingsPrecacheUpcoming": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settingsChange": "Change",
-  "settingsCustom": "Custom",
-  "settingsSongsField": "Songs",
-  "settingsPrecacheRange": "Between {min} and {max}",
-  "@settingsPrecacheRange": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "settingsSave": "Save",
   "settingsCacheTitle": "Offline downloads & cache",
   "settingsCacheIntro": "Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)",
   "settingsCacheChangeLimit": "Change limit",
   "settingsCacheFreeUp": "Free up storage",
   "settingsCacheMax": "Maximum cache size",
-  "settingsCacheSize": "Size",
   "settingsCacheClear": "Clear cache",
   "settingsCacheClearHint": "Free cached tracks and downloads, except songs set to \"Keep offline\".",
   "settingsCacheClearAll": "Clear offline downloads",
@@ -411,7 +388,6 @@
   "settingsCheckAgain": "Check again",
   "settingsQuitNow": "Quit Linthra now",
   "settingsQuitNowHint": "Stops playback and closes the app, background playback included.",
-  "settingsDensity": "Density",
   "settingsLocalNetwork": "Local network access",
   "settingsLocalNetworkOff": "One of your servers is on your local network, and Android has local network access turned off for Linthra. Turn it on under Permissions > Nearby devices to reach that server again. Music on this device keeps playing either way.",
   "settingsLocalNetworkAsk": "One of your servers is on your local network. Android needs your OK before Linthra can reach it. Linthra only uses this to talk to the servers you set up. Music on this device keeps playing either way.",
@@ -1217,10 +1193,6 @@
   "themeModeSystem": "System",
   "themeModeLight": "Light",
   "themeModeDark": "Dark",
-  "densityCompact": "Compact",
-  "densityComfortable": "Comfortable",
-  "densityCompactHint": "Tighter rows and grids, so more of your library fits on screen.",
-  "densityComfortableHint": "Roomier rows and grids, easier to read and to aim at.",
   "iconClassic": "Classic",
   "iconClassicHint": "Linthra's signature violet-to-orange equalizer.",
   "iconNeon": "Neon",

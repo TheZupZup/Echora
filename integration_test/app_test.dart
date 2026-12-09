@@ -42,7 +42,6 @@ import 'package:linthra/core/native/linthra_core.dart';
 import 'package:linthra/core/native/native_tags.dart';
 import 'package:linthra/core/services/folder_picker_service.dart';
 import 'package:linthra/core/sources/local/filesystem_local_metadata_reader.dart';
-import 'package:linthra/data/repositories/desktop_density_store_provider.dart';
 import 'package:linthra/data/repositories/linux_shared_preferences_store.dart';
 import 'package:linthra/data/repositories/theme_mode_store_provider.dart';
 import 'package:linthra/features/library/album_detail_screen.dart';
@@ -329,7 +328,6 @@ Future<ApplicationHandle> _launch(
     overrides: <Override>[
       ...productionApplicationOverrides(
         storedThemeMode: await readStoredThemeMode(),
-        storedDesktopDensity: await readStoredDesktopDensity(),
         // English whatever the runner's locale, since the test finds
         // buttons by their labels.
         storedAppLanguage: AppLanguage.english,

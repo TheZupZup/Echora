@@ -616,32 +616,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Suit votre réglage de données mobiles et votre limite de cache';
 
   @override
-  String get settingsPrecacheCount => 'Titres à pré-cacher';
-
-  @override
-  String settingsPrecacheUpcoming(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count prochains titres',
-      one: '1 prochain titre',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get settingsChange => 'Modifier';
-
-  @override
-  String get settingsCustom => 'Personnalisé';
-
-  @override
-  String get settingsSongsField => 'Titres';
-
-  @override
-  String settingsPrecacheRange(int min, int max) {
-    return 'Entre $min et $max';
-  }
 
   @override
   String get settingsSave => 'Enregistrer';
@@ -661,9 +636,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsCacheMax => 'Taille maximale du cache';
-
-  @override
-  String get settingsCacheSize => 'Taille';
 
   @override
   String get settingsCacheClear => 'Vider le cache';
@@ -700,9 +672,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsQuitNowHint =>
       'Arrête la lecture et ferme l’app, y compris la lecture en arrière-plan.';
-
-  @override
-  String get settingsDensity => 'Densité';
 
   @override
   String get settingsLocalNetwork => 'Accès au réseau local';
@@ -2402,20 +2371,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get themeModeDark => 'Sombre';
-
-  @override
-  String get densityCompact => 'Compacte';
-
-  @override
-  String get densityComfortable => 'Confortable';
-
-  @override
-  String get densityCompactHint =>
-      'Lignes et grilles plus serrées, pour afficher plus de votre bibliothèque à l’écran.';
-
-  @override
-  String get densityComfortableHint =>
-      'Lignes et grilles plus aérées, plus faciles à lire et à viser.';
 
   @override
   String get iconClassic => 'Classique';

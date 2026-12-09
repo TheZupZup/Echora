@@ -1049,41 +1049,11 @@ abstract class AppLocalizations {
   /// **'Follows your mobile-data setting and cache limit'**
   String get settingsPrecacheToggleHint;
 
-  /// No description provided for @settingsPrecacheCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Songs to pre-cache'**
-  String get settingsPrecacheCount;
-
-  /// No description provided for @settingsPrecacheUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 upcoming track} other{{count} upcoming tracks}}'**
-  String settingsPrecacheUpcoming(int count);
-
   /// No description provided for @settingsChange.
   ///
   /// In en, this message translates to:
   /// **'Change'**
   String get settingsChange;
-
-  /// No description provided for @settingsCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom'**
-  String get settingsCustom;
-
-  /// No description provided for @settingsSongsField.
-  ///
-  /// In en, this message translates to:
-  /// **'Songs'**
-  String get settingsSongsField;
-
-  /// No description provided for @settingsPrecacheRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Between {min} and {max}'**
-  String settingsPrecacheRange(int min, int max);
 
   /// No description provided for @settingsSave.
   ///
@@ -1120,12 +1090,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maximum cache size'**
   String get settingsCacheMax;
-
-  /// No description provided for @settingsCacheSize.
-  ///
-  /// In en, this message translates to:
-  /// **'Size'**
-  String get settingsCacheSize;
 
   /// No description provided for @settingsCacheClear.
   ///
@@ -1186,12 +1150,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stops playback and closes the app, background playback included.'**
   String get settingsQuitNowHint;
-
-  /// No description provided for @settingsDensity.
-  ///
-  /// In en, this message translates to:
-  /// **'Density'**
-  String get settingsDensity;
 
   /// No description provided for @settingsLocalNetwork.
   ///
@@ -4024,30 +3982,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeModeDark;
-
-  /// No description provided for @densityCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Compact'**
-  String get densityCompact;
-
-  /// No description provided for @densityComfortable.
-  ///
-  /// In en, this message translates to:
-  /// **'Comfortable'**
-  String get densityComfortable;
-
-  /// No description provided for @densityCompactHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tighter rows and grids, so more of your library fits on screen.'**
-  String get densityCompactHint;
-
-  /// No description provided for @densityComfortableHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Roomier rows and grids, easier to read and to aim at.'**
-  String get densityComfortableHint;
 
   /// No description provided for @iconClassic.
   ///
