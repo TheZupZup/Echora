@@ -1150,7 +1150,7 @@ mod tests {
         let dir = temp_dir("lookup-cache");
         let body = record("Bohemian Rhapsody", "Queen", 354.0, Some(SYNCED), None);
         let fake = Fake::new(move |_| reply(200, body.clone().into_bytes(), None));
-        let base = "http://lookup-cache";
+        let base = "http://lookup-cache.test";
         assert_eq!(
             look(&fake, base, &dir, 10),
             Some(Found::Synced(SYNCED.into()))
@@ -1173,7 +1173,7 @@ mod tests {
                 reply(200, b"[]".to_vec(), None)
             }
         });
-        let base = "http://lookup-miss";
+        let base = "http://lookup-miss.test";
         assert_eq!(look(&fake, base, &dir, 0), None);
         assert_eq!(*fake.asks.borrow(), vec!["/api/get", "/api/search"]);
         assert_eq!(look(&fake, base, &dir, MISSING_TTL_MS - 1), None);
@@ -1197,12 +1197,12 @@ mod tests {
                 reply(200, body.clone().into_bytes(), None)
             }
         });
-        let base = "http://lookup-429";
+        let base = "http://lookup-429.test";
         assert_eq!(look(&fake, base, &dir, 1_000), None);
         assert_eq!(look(&fake, base, &dir, 30_999), None);
         assert_eq!(calls.get(), 1);
         // Another LRCLIB isn't held up by this one's wait.
-        assert!(look(&fake, "http://lookup-429-other", &dir, 2_000).is_some());
+        assert!(look(&fake, "http://lookup-429-other.test", &dir, 2_000).is_some());
         let _ = fs::remove_dir_all(&dir);
         assert!(look(&fake, base, &dir, 31_000).is_some());
         let _ = fs::remove_dir_all(&dir);
@@ -1212,12 +1212,12 @@ mod tests {
     fn failures_are_not_kept() {
         let dir = temp_dir("lookup-fail");
         let fake = Fake::new(|_| None);
-        assert_eq!(look(&fake, "http://lookup-fail", &dir, 0), None);
-        assert_eq!(look(&fake, "http://lookup-fail", &dir, 1), None);
+        assert_eq!(look(&fake, "http://lookup-fail.test", &dir, 0), None);
+        assert_eq!(look(&fake, "http://lookup-fail.test", &dir, 1), None);
         assert_eq!(fake.count(), 2);
         let broken = Fake::new(|_| reply(500, b"{}".to_vec(), None));
-        assert_eq!(look(&broken, "http://lookup-fail", &dir, 2), None);
-        assert_eq!(look(&broken, "http://lookup-fail", &dir, 3), None);
+        assert_eq!(look(&broken, "http://lookup-fail.test", &dir, 2), None);
+        assert_eq!(look(&broken, "http://lookup-fail.test", &dir, 3), None);
         assert_eq!(broken.count(), 2);
         let _ = fs::remove_dir_all(&dir);
     }
@@ -1227,7 +1227,7 @@ mod tests {
         let dir = temp_dir("lookup-dismiss");
         cache_dismiss(&dir, &query().cache_key()).unwrap();
         let fake = Fake::new(|_| panic!("asked"));
-        assert_eq!(look(&fake, "http://lookup-dismiss", &dir, 0), None);
+        assert_eq!(look(&fake, "http://lookup-dismiss.test", &dir, 0), None);
         let _ = fs::remove_dir_all(&dir);
     }
 
@@ -1239,7 +1239,7 @@ mod tests {
         let body = record("Bohemian Rhapsody", "Queen", 354.0, None, Some("p"));
         let fake = Fake::new(move |_| reply(200, body.clone().into_bytes(), None));
         assert_eq!(
-            look(&fake, "http://lookup-unwritable", &dir, 0),
+            look(&fake, "http://lookup-unwritable.test", &dir, 0),
             Some(Found::Plain("p".into()))
         );
         let _ = fs::remove_file(&dir);
@@ -1259,7 +1259,14 @@ mod tests {
                         std::thread::sleep(std::time::Duration::from_millis(50));
                         reply(200, body.clone().into_bytes(), None)
                     };
-                    look_up(&query(), "http://lookup-together", "1.0", &dir, 0, &send)
+                    look_up(
+                        &query(),
+                        "http://lookup-together.test",
+                        "1.0",
+                        &dir,
+                        0,
+                        &send,
+                    )
                 })
             })
             .collect();
