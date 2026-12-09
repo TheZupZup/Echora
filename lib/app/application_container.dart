@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/models/app_language.dart';
-import '../core/models/desktop_density.dart';
 import '../core/models/theme_mode_preference.dart';
 import '../core/platform/host_platform.dart';
 import '../data/repositories/app_icon_variant_store_provider.dart';
@@ -12,16 +11,12 @@ import '../data/repositories/audiobookshelf_session_store_provider.dart';
 import '../data/repositories/background_permission_provider.dart';
 import '../data/repositories/cast_receiver_pin_store_provider.dart';
 import '../data/repositories/default_provider_store_provider.dart';
-import '../data/repositories/desktop_density_store_provider.dart';
-import '../data/repositories/desktop_notification_preferences_provider.dart';
-import '../data/repositories/desktop_notifier_provider.dart';
 import '../data/repositories/desktop_window_controller_provider.dart';
 import '../data/repositories/desktop_window_preferences_provider.dart';
 import '../data/repositories/download_repository_provider.dart';
 import '../data/repositories/favorites_repository_provider.dart';
 import '../data/repositories/jellyfin_auto_sync_store_provider.dart';
 import '../data/repositories/jellyfin_session_store_provider.dart';
-import '../data/repositories/keyboard_shortcut_preferences_provider.dart';
 import '../data/repositories/launcher_icon_service_provider.dart';
 import '../data/repositories/library_added_store_provider.dart';
 import '../data/repositories/library_album_sort_store_provider.dart';
@@ -45,7 +40,6 @@ import '../data/repositories/subsonic_auto_sync_store_provider.dart';
 import '../data/repositories/subsonic_session_store_provider.dart';
 import '../data/repositories/subsonic_sync_pending_store_provider.dart';
 import '../data/repositories/theme_mode_store_provider.dart';
-import '../features/appearance/desktop_density_controller.dart';
 import '../features/appearance/theme_mode_controller.dart';
 import '../features/downloads/download_providers.dart';
 import '../features/language/app_language_controller.dart';
@@ -65,7 +59,6 @@ import '../features/settings/jellyfin/jellyfin_availability_controller.dart';
 /// without calling `runApp`.
 List<Override> productionApplicationOverrides({
   required ThemeModePreference storedThemeMode,
-  DesktopDensity storedDesktopDensity = DesktopDensity.fallback,
   AppLanguage storedAppLanguage = AppLanguage.fallback,
   HostPlatform? host,
 }) {
@@ -87,8 +80,6 @@ List<Override> productionApplicationOverrides({
     sharedPreferencesPlaybackPreferencesOverride,
     sharedPreferencesOnlineLyricsPreferenceOverride,
     sharedPreferencesDesktopWindowPreferencesOverride,
-    sharedPreferencesDesktopNotificationPreferencesOverride,
-    sharedPreferencesKeyboardShortcutPreferencesOverride,
     if (keepsPlaybackSession(resolvedHost))
       sharedPreferencesPlaybackSessionStoreOverride,
     if (resolvedHost == HostPlatform.linux) ...<Override>[
@@ -144,12 +135,9 @@ List<Override> productionApplicationOverrides({
     initialThemeModeProvider.overrideWithValue(storedThemeMode),
     sharedPreferencesAppLanguageStoreOverride,
     initialAppLanguageProvider.overrideWithValue(storedAppLanguage),
-    sharedPreferencesDesktopDensityStoreOverride,
-    initialDesktopDensityProvider.overrideWithValue(storedDesktopDensity),
     platformLauncherIconServiceOverride,
     platformShareServiceOverride,
     platformAudioOutputDeviceServiceOverride,
-    platformDesktopNotifierOverride,
     lyricsServiceOverride,
     // Casting is withheld from production builds by the security
     // containment; see [CastContainment].

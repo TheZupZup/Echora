@@ -64,49 +64,6 @@ void main() {
     );
   });
 
-  test('storage keys are unique', () {
-    final Set<String> keys = <String>{};
-    for (final ShortcutActionDefinition d in ShortcutActions.definitions) {
-      expect(keys.add(d.storageKey), isTrue,
-          reason: 'duplicate ${d.storageKey}');
-      expect(d.storageKey, isNotEmpty);
-    }
-  });
-
-  test('storage keys are pinned, so an existing install keeps its shortcuts',
-      () {
-    // Written out rather than derived. If a rename or a reorder moves one of
-    // these, somebody's saved shortcut lands on a different action — or is
-    // silently forgotten — and this is the only place that would notice.
-    expect(
-      <ShortcutAction, String>{
-        for (final ShortcutActionDefinition d in ShortcutActions.definitions)
-          d.action: d.storageKey,
-      },
-      <ShortcutAction, String>{
-        ShortcutAction.playPause: 'play_pause',
-        ShortcutAction.next: 'next',
-        ShortcutAction.previous: 'previous',
-        ShortcutAction.search: 'search',
-        ShortcutAction.library: 'library',
-        ShortcutAction.queue: 'queue',
-        ShortcutAction.nowPlaying: 'now_playing',
-        ShortcutAction.shortcutsHelp: 'shortcuts_help',
-      },
-    );
-  });
-
-  test('every default is a binding the app would accept', () {
-    for (final ShortcutActionDefinition d in ShortcutActions.definitions) {
-      expect(
-        d.defaultBinding.problem,
-        isNull,
-        reason: '${d.label} ships a default the settings screen would refuse: '
-            '${d.defaultBinding.label}',
-      );
-    }
-  });
-
   test('no two defaults, and no alias, want the same combination', () {
     final Map<ShortcutBinding, String> claimed = <ShortcutBinding, String>{};
     for (final ShortcutActionDefinition d in ShortcutActions.definitions) {
@@ -122,19 +79,6 @@ void main() {
         );
         claimed[binding] = d.label;
       }
-    }
-  });
-
-  test('no default is bound to a media key', () {
-    // Play/pause, next and previous reach Linthra through MPRIS. Binding a
-    // media key here would be a second, worse path that only works while the
-    // window has focus.
-    for (final ShortcutActionDefinition d in ShortcutActions.definitions) {
-      expect(
-        d.defaultBinding.problem,
-        isNot(ShortcutBindingProblem.mediaKey),
-        reason: d.label,
-      );
     }
   });
 
@@ -155,7 +99,6 @@ void main() {
     for (final ShortcutActionDefinition d in ShortcutActions.definitions) {
       for (final ShortcutBinding alias in d.aliases) {
         expect(conflictsWithTextEditing(alias), isFalse, reason: alias.label);
-        expect(alias.problem, isNull, reason: alias.label);
       }
     }
   });

@@ -616,32 +616,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Suit votre réglage de données mobiles et votre limite de cache';
 
   @override
-  String get settingsPrecacheCount => 'Titres à pré-cacher';
-
-  @override
-  String settingsPrecacheUpcoming(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count prochains titres',
-      one: '1 prochain titre',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get settingsChange => 'Modifier';
-
-  @override
-  String get settingsCustom => 'Personnalisé';
-
-  @override
-  String get settingsSongsField => 'Titres';
-
-  @override
-  String settingsPrecacheRange(int min, int max) {
-    return 'Entre $min et $max';
-  }
 
   @override
   String get settingsSave => 'Enregistrer';
@@ -661,9 +636,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsCacheMax => 'Taille maximale du cache';
-
-  @override
-  String get settingsCacheSize => 'Taille';
 
   @override
   String get settingsCacheClear => 'Vider le cache';
@@ -702,23 +674,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Arrête la lecture et ferme l’app, y compris la lecture en arrière-plan.';
 
   @override
-  String get settingsDesktopNotifications => 'Notifications du bureau';
-
-  @override
-  String get settingsDesktopNotificationsIntro =>
-      'Affiche une courte notification quand le titre change, avec son titre, son artiste et sa pochette. Rien n’est affiché pour une pause, une reprise ou un déplacement dans le titre, et passer rapidement des titres n’annonce que celui sur lequel vous arrivez.';
-
-  @override
-  String get settingsNotifyOnChange => 'Me notifier quand le titre change';
-
-  @override
-  String get settingsNotifyOnChangeHint =>
-      'Désactivé par défaut. Votre bureau affiche déjà ce qui est lu grâce aux commandes multimédias de Linthra.';
-
-  @override
-  String get settingsDensity => 'Densité';
-
-  @override
   String get settingsLocalNetwork => 'Accès au réseau local';
 
   @override
@@ -744,10 +699,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsMediaKeysNote =>
       'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
-
-  @override
-  String get settingsShortcutsChangeNote =>
-      'Les raccourcis peuvent être modifiés dans Réglages → Musique et lecture.';
 
   @override
   String get appearanceTitle => 'Icône et identité';
@@ -2314,49 +2265,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shortcutGroupHelp => 'Aide';
 
   @override
-  String get shortcutProblemModifierOnly =>
-      'Ajoutez une touche au modificateur, par exemple Ctrl et K.';
-
-  @override
-  String get shortcutProblemNeedsModifier =>
-      'Ajoutez Ctrl, Alt ou Super, pour que la touche fonctionne encore quand vous écrivez.';
-
-  @override
-  String get shortcutProblemReserved =>
-      'Linthra utilise cette touche pour naviguer et fermer des éléments.';
-
-  @override
-  String get shortcutProblemMedia =>
-      'Les touches multimédias parviennent déjà à Linthra via votre bureau.';
-
-  @override
-  String get shortcutProblemControl =>
-      'Une ligne ayant le focus l’utilise déjà pour se réordonner ou ouvrir son menu.';
-
-  @override
-  String get shortcutProblemDesktop =>
-      'Votre bureau l’utilise pour fermer la fenêtre.';
-
-  @override
-  String shortcutAlreadyUsed(String other) {
-    return 'Déjà utilisé par $other.';
-  }
-
-  @override
-  String get shortcutResetNotSavedAll =>
-      'Réinitialisés pour l’instant, mais l’écriture a échoué. Vos anciens raccourcis reviendront au redémarrage.';
-
-  @override
-  String shortcutResetNotSaved(String name) {
-    return '$name réinitialisé pour l’instant, mais l’écriture a échoué. Votre ancien raccourci reviendra au redémarrage.';
-  }
-
-  @override
-  String shortcutResetFailed(String name, String reason) {
-    return 'Impossible de réinitialiser $name. $reason';
-  }
-
-  @override
   String get shortcutsTitle => 'Raccourcis clavier';
 
   @override
@@ -2364,32 +2272,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
 
   @override
-  String get shortcutsResetAll => 'Tout remettre par défaut';
-
-  @override
   String get shortcutsShowAll => 'Afficher tous les raccourcis';
-
-  @override
-  String shortcutChange(String name) {
-    return 'Changer le raccourci $name';
-  }
-
-  @override
-  String shortcutResetOne(String name) {
-    return 'Remettre $name par défaut';
-  }
-
-  @override
-  String get shortcutSaveFailed =>
-      'Impossible d’enregistrer. Il fonctionnera jusqu’au redémarrage.';
-
-  @override
-  String get shortcutPressKeys => 'Appuyez sur les touches à utiliser';
-
-  @override
-  String shortcutRecorded(String keys) {
-    return '$keys enregistré';
-  }
 
   @override
   String get meteredTitleDesktop => 'Connexions limitées';
@@ -2488,20 +2371,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get themeModeDark => 'Sombre';
-
-  @override
-  String get densityCompact => 'Compacte';
-
-  @override
-  String get densityComfortable => 'Confortable';
-
-  @override
-  String get densityCompactHint =>
-      'Lignes et grilles plus serrées, pour afficher plus de votre bibliothèque à l’écran.';
-
-  @override
-  String get densityComfortableHint =>
-      'Lignes et grilles plus aérées, plus faciles à lire et à viser.';
 
   @override
   String get iconClassic => 'Classique';

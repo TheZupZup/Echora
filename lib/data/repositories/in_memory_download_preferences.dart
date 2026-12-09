@@ -8,19 +8,16 @@ class InMemoryDownloadPreferences implements DownloadPreferences {
     bool allowMobileData = false,
     int maxCacheBytes = CacheSize.defaultLimit,
     bool preloadEnabled = true,
-    int precacheCount = kDefaultPrecacheCount,
   })  : _mobileDataProfile = mobileDataProfile ??
             (allowMobileData
                 ? MobileDataProfile.unlimited
                 : MobileDataProfile.wifiOnly),
         _maxCacheBytes = maxCacheBytes,
-        _preloadEnabled = preloadEnabled,
-        _precacheCount = sanitizePrecacheCount(precacheCount);
+        _preloadEnabled = preloadEnabled;
 
   MobileDataProfile _mobileDataProfile;
   int _maxCacheBytes;
   bool _preloadEnabled;
-  int _precacheCount;
 
   @override
   Future<MobileDataProfile> mobileDataProfile() async => _mobileDataProfile;
@@ -54,13 +51,5 @@ class InMemoryDownloadPreferences implements DownloadPreferences {
   @override
   Future<void> setPreloadEnabled(bool value) async {
     _preloadEnabled = value;
-  }
-
-  @override
-  Future<int> precacheCount() async => _precacheCount;
-
-  @override
-  Future<void> setPrecacheCount(int value) async {
-    _precacheCount = sanitizePrecacheCount(value);
   }
 }

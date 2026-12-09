@@ -1049,41 +1049,11 @@ abstract class AppLocalizations {
   /// **'Follows your mobile-data setting and cache limit'**
   String get settingsPrecacheToggleHint;
 
-  /// No description provided for @settingsPrecacheCount.
-  ///
-  /// In en, this message translates to:
-  /// **'Songs to pre-cache'**
-  String get settingsPrecacheCount;
-
-  /// No description provided for @settingsPrecacheUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 upcoming track} other{{count} upcoming tracks}}'**
-  String settingsPrecacheUpcoming(int count);
-
   /// No description provided for @settingsChange.
   ///
   /// In en, this message translates to:
   /// **'Change'**
   String get settingsChange;
-
-  /// No description provided for @settingsCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom'**
-  String get settingsCustom;
-
-  /// No description provided for @settingsSongsField.
-  ///
-  /// In en, this message translates to:
-  /// **'Songs'**
-  String get settingsSongsField;
-
-  /// No description provided for @settingsPrecacheRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Between {min} and {max}'**
-  String settingsPrecacheRange(int min, int max);
 
   /// No description provided for @settingsSave.
   ///
@@ -1120,12 +1090,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maximum cache size'**
   String get settingsCacheMax;
-
-  /// No description provided for @settingsCacheSize.
-  ///
-  /// In en, this message translates to:
-  /// **'Size'**
-  String get settingsCacheSize;
 
   /// No description provided for @settingsCacheClear.
   ///
@@ -1187,36 +1151,6 @@ abstract class AppLocalizations {
   /// **'Stops playback and closes the app, background playback included.'**
   String get settingsQuitNowHint;
 
-  /// No description provided for @settingsDesktopNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Desktop notifications'**
-  String get settingsDesktopNotifications;
-
-  /// No description provided for @settingsDesktopNotificationsIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.'**
-  String get settingsDesktopNotificationsIntro;
-
-  /// No description provided for @settingsNotifyOnChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Notify me when the track changes'**
-  String get settingsNotifyOnChange;
-
-  /// No description provided for @settingsNotifyOnChangeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Off by default. Your desktop already shows what is playing through Linthra’s media controls.'**
-  String get settingsNotifyOnChangeHint;
-
-  /// No description provided for @settingsDensity.
-  ///
-  /// In en, this message translates to:
-  /// **'Density'**
-  String get settingsDensity;
-
   /// No description provided for @settingsLocalNetwork.
   ///
   /// In en, this message translates to:
@@ -1264,12 +1198,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Media keys are handled by your desktop, so they are not listed here.'**
   String get settingsMediaKeysNote;
-
-  /// No description provided for @settingsShortcutsChangeNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Shortcuts can be changed in Settings → Music & playback.'**
-  String get settingsShortcutsChangeNote;
 
   /// No description provided for @appearanceTitle.
   ///
@@ -3857,66 +3785,6 @@ abstract class AppLocalizations {
   /// **'Help'**
   String get shortcutGroupHelp;
 
-  /// No description provided for @shortcutProblemModifierOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a key to the modifier, such as Ctrl and K.'**
-  String get shortcutProblemModifierOnly;
-
-  /// No description provided for @shortcutProblemNeedsModifier.
-  ///
-  /// In en, this message translates to:
-  /// **'Add Ctrl, Alt or Super, so the key still works when you type.'**
-  String get shortcutProblemNeedsModifier;
-
-  /// No description provided for @shortcutProblemReserved.
-  ///
-  /// In en, this message translates to:
-  /// **'Linthra uses this key to move around and close things.'**
-  String get shortcutProblemReserved;
-
-  /// No description provided for @shortcutProblemMedia.
-  ///
-  /// In en, this message translates to:
-  /// **'Media keys already reach Linthra through your desktop.'**
-  String get shortcutProblemMedia;
-
-  /// No description provided for @shortcutProblemControl.
-  ///
-  /// In en, this message translates to:
-  /// **'A focused row already uses this to reorder or to open its menu.'**
-  String get shortcutProblemControl;
-
-  /// No description provided for @shortcutProblemDesktop.
-  ///
-  /// In en, this message translates to:
-  /// **'Your desktop uses this to close the window.'**
-  String get shortcutProblemDesktop;
-
-  /// No description provided for @shortcutAlreadyUsed.
-  ///
-  /// In en, this message translates to:
-  /// **'Already used by {other}.'**
-  String shortcutAlreadyUsed(String other);
-
-  /// No description provided for @shortcutResetNotSavedAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset for now, but it could not be written. Your old shortcuts will come back when you restart.'**
-  String get shortcutResetNotSavedAll;
-
-  /// No description provided for @shortcutResetNotSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset {name} for now, but it could not be written. Your old shortcut will come back when you restart.'**
-  String shortcutResetNotSaved(String name);
-
-  /// No description provided for @shortcutResetFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not reset {name}. {reason}'**
-  String shortcutResetFailed(String name, String reason);
-
   /// No description provided for @shortcutsTitle.
   ///
   /// In en, this message translates to:
@@ -3929,47 +3797,11 @@ abstract class AppLocalizations {
   /// **'Media keys are handled by your desktop, so they are not listed here.'**
   String get shortcutsMediaKeys;
 
-  /// No description provided for @shortcutsResetAll.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset all to defaults'**
-  String get shortcutsResetAll;
-
   /// No description provided for @shortcutsShowAll.
   ///
   /// In en, this message translates to:
   /// **'Show all shortcuts'**
   String get shortcutsShowAll;
-
-  /// No description provided for @shortcutChange.
-  ///
-  /// In en, this message translates to:
-  /// **'Change the {name} shortcut'**
-  String shortcutChange(String name);
-
-  /// No description provided for @shortcutResetOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset {name} to its default'**
-  String shortcutResetOne(String name);
-
-  /// No description provided for @shortcutSaveFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not save this. It will work until you restart.'**
-  String get shortcutSaveFailed;
-
-  /// No description provided for @shortcutPressKeys.
-  ///
-  /// In en, this message translates to:
-  /// **'Press the keys you want to use'**
-  String get shortcutPressKeys;
-
-  /// No description provided for @shortcutRecorded.
-  ///
-  /// In en, this message translates to:
-  /// **'Recorded {keys}'**
-  String shortcutRecorded(String keys);
 
   /// No description provided for @meteredTitleDesktop.
   ///
@@ -4150,30 +3982,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get themeModeDark;
-
-  /// No description provided for @densityCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Compact'**
-  String get densityCompact;
-
-  /// No description provided for @densityComfortable.
-  ///
-  /// In en, this message translates to:
-  /// **'Comfortable'**
-  String get densityComfortable;
-
-  /// No description provided for @densityCompactHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tighter rows and grids, so more of your library fits on screen.'**
-  String get densityCompactHint;
-
-  /// No description provided for @densityComfortableHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Roomier rows and grids, easier to read and to aim at.'**
-  String get densityComfortableHint;
 
   /// No description provided for @iconClassic.
   ///

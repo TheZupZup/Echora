@@ -854,7 +854,6 @@ started on top of the first.
 | Media notification + `POST_NOTIFICATIONS` | Android-only, by design | There is no equivalent gate on Linux; desktop controls come from MPRIS instead, and a Linux notification needs no runtime permission. |
 | Metered connections | Supported | Downloads and smart pre-cache follow Settings → Network's mobile data choice on a metered connection, the same rule as Android. Linux has no Android network channel, so Linthra asks the desktop's network monitor portal (`org.freedesktop.portal.NetworkMonitor`, `GetMetered`) over the session bus: inside the Flatpak through the portal every sandbox can already reach, so no permission is added. Only metering is read; the portal's "available" flag means a default route, and a server on a network without one is still reachable, so Linux never reports itself offline. The portal's change signal is followed too: a download held for Wi-Fi starts, and smart pre-cache resumes, once the connection is unmetered. A desktop without the portal reads as unknown, which the policy treats like mobile data. |
 | Saved settings and lists | Supported | Playlists, favourites, the music folders, play history, download records, the saved queue and every setting live in one `shared_preferences.json` in the app's data directory, the file `shared_preferences_linux` uses. `LinuxSharedPreferencesStore` writes it the atomic way (temporary file, flushed, renamed over the old one), so a full disk or a crash mid-save leaves the previous contents rather than an empty or cut-off file. A file an older build left damaged is moved aside as `shared_preferences.json.damaged-<time>` and the app starts from defaults instead of failing every read. |
-| Track change notifications | Supported, off by default | Settings → Music & playback → Desktop notifications shows a short notification when the song changes ([issue #400](https://github.com/TheZupZup/Linthra/issues/400)). D-Bus, through the Notification portal where there is one and `org.freedesktop.Notifications` otherwise, so it works in the Flatpak without widening the sandbox. Android is untouched: its per-track notification is the media session's. See [Track change notifications](#track-change-notifications). |
 | Android audio focus | Android-only, by design | `JustAudioPlaybackController` already scopes its focus handling to Android/iOS. |
 | SAF (`content://` folders) | Android-only, by design | Linux picks a real filesystem path. The scanner's desktop path is the one that runs. |
 | Folder chooser | Supported | Linthra's own runner channel (`linux/runner/folder_picker_channel.cc`) opens `GtkFileChooserNative`: the ordinary GTK dialog natively, and the xdg-desktop-portal chooser inside the Flatpak, where `file_picker`'s `zenity`/`kdialog` do not exist ([issue #438](https://github.com/TheZupZup/Linthra/issues/438)). `scripts/check_linux_runner.py` holds the runner's channel name to the Dart side's. |
@@ -871,10 +870,10 @@ started on top of the first.
 | Volume control | Supported | A mute and a slider on Now Playing and the wide mini-player bar, plus MPRIS `Volume`, driven through `PlaybackController` and remembered across launches ([issue #394](https://github.com/TheZupZup/Linthra/issues/394)). See [Volume](#volume). |
 | Desktop layout | Supported | The shell swaps its bottom bar for a navigation rail at 900 px, and feature screens adapt on the width they are given, including a third pane for the Library grids and for Now Playing's queue. On a wide enough window the shell can also keep the queue as a column beside the page ([issue #416](https://github.com/TheZupZup/Linthra/issues/416)). See [How the desktop layout adapts](#how-the-desktop-layout-adapts). |
 | Window geometry | Supported | Size and maximized state survive a restart; position too, on X11. A saved position is re-checked against the monitors attached now. See [Window state](#window-state). |
-| Content density | Supported | Compact by default, switchable to Comfortable in Settings → Appearance and remembered across restarts ([issue #395](https://github.com/thezupzup/linthra/issues/395)). Both are Material `VisualDensity` values, so the choice reaches every list row, grid and control at once. Touch builds are unaffected. See [Density (Compact / Comfortable)](#density-compact--comfortable). |
+| Content density | Supported | Compact on desktop, Material's own `VisualDensity.adaptivePlatformDensity`, so every list row, grid and control follows it. Touch builds keep the standard density. |
 | Pointer affordances | Supported | Compact content density, visible hover feedback, right-click context menus with a keyboard equivalent, and Ctrl/Shift multi-select in track lists — all keyed on the input rather than the window width. See [Pointer, not width](#pointer-not-width). |
 | Keyboard navigation | Supported | The whole UI is reachable without a pointer: predictable Tab/Shift+Tab order, a strong accent focus ring distinct from hover and selection, Enter/Space activation, arrow keys through lists and grids with Home/End at their ends, and panes and dialogs that hand focus back when they close ([issue #390](https://github.com/TheZupZup/Linthra/issues/390)). Shared helpers in `lib/shared/focus/`, keyed on the input device rather than the platform, so touch is untouched. See [Keyboard navigation](#keyboard-navigation). |
-| Keyboard shortcuts | Supported | App-wide transport and navigation chords, remappable in **Settings → Music & playback → Keyboard shortcuts** ([issue #391](https://github.com/TheZupZup/Linthra/issues/391)): play/pause, next, previous, quick search (**Ctrl+K**, with **Ctrl+F** as a fixed alias, [issue #393](https://github.com/TheZupZup/Linthra/issues/393)), library, queue and Now Playing. **Ctrl+/** lists the lot, grouped, showing whatever each one is bound to right now ([issue #392](https://github.com/TheZupZup/Linthra/issues/392)), read off the same registry the app dispatches from, so it cannot drift. They stand down while a text field wants the key, and media keys stay with MPRIS rather than being bound a second time here. The volume control still takes the wheel and arrow keys only when focused; a global volume chord is not offered. See [Keyboard shortcuts](#keyboard-shortcuts), [The shortcuts help window](#the-shortcuts-help-window) and [Quick search](#quick-search-ctrlk). |
+| Keyboard shortcuts | Supported | App-wide transport and navigation chords, listed in **Settings → Music & playback → Keyboard shortcuts** ([issue #391](https://github.com/TheZupZup/Linthra/issues/391)): play/pause, next, previous, quick search (**Ctrl+K**, with **Ctrl+F** as a fixed alias, [issue #393](https://github.com/TheZupZup/Linthra/issues/393)), library, queue and Now Playing. **Ctrl+/** lists the lot, grouped, showing what each one is bound to ([issue #392](https://github.com/TheZupZup/Linthra/issues/392)), read off the same registry the app dispatches from, so it cannot drift. They stand down while a text field wants the key, and media keys stay with MPRIS rather than being bound a second time here. The volume control still takes the wheel and arrow keys only when focused; a global volume chord is not offered. See [Keyboard shortcuts](#keyboard-shortcuts), [The shortcuts help window](#the-shortcuts-help-window) and [Quick search](#quick-search-ctrlk). |
 
 Nothing in that table is faked. Each one is an explicit implementation behind an
 existing interface, so it is visible in the code and covered by tests — with
@@ -1046,44 +1045,6 @@ window and is still driven by a thumb.
   number follow it rather than ignoring it — the songs list's fixed row extent
   (which the A–Z index measures its scroll offsets in) and the artist grid's
   cell floor — and both only give back padding, never room the words need.
-  On desktop the value is also a **preference**: see
-  [Density (Compact / Comfortable)](#density-compact--comfortable).
-### Density (Compact / Comfortable)
-
-Settings → Appearance → **Density** offers two desktop densities
-([issue #395](https://github.com/thezupzup/linthra/issues/395)):
-
-| Mode | Material value | Effect |
-| --- | --- | --- |
-| **Compact** (default) | `VisualDensity.compact` | What a desktop build has always looked like. Fits the most of a library per screen. |
-| **Comfortable** | `VisualDensity.comfortable` | One step back towards the touch layout: roomier rows and grids, still denser than a phone. |
-
-The preference is *only* a choice between two of Material's own
-`VisualDensity` values — there is no second spacing scale. That is what makes
-it reach the whole app for free: every widget that already reads
-`Theme.of(context).visualDensity` (list rows, buttons, popup menus, the songs
-list's row extent, the artist grid's cell floor) follows it with no change of
-its own, and Material's minimum tap targets still apply on top, so neither
-setting can shrink a control below a real click target.
-
-| Piece | File |
-| --- | --- |
-| The preference | `lib/core/models/desktop_density.dart` |
-| Store seam | `lib/core/repositories/desktop_density_store.dart` |
-| Persistence | `lib/data/repositories/shared_preferences_desktop_density_store.dart` |
-| Controller + `VisualDensity` mapping | `lib/features/appearance/desktop_density_controller.dart` |
-| The card | `lib/features/appearance/desktop_density_card.dart` |
-
-Two rules keep touch out of it. The card renders nothing off desktop, and
-`LinthraApp` passes a density to `AppTheme` **only** on a desktop host — off
-desktop the parameter is null and the theme keeps
-`VisualDensity.adaptivePlatformDensity` exactly as before. An Android build can
-therefore never inherit a desktop density, which
-`test/features/appearance/desktop_density_widget_test.dart` pins.
-
-Like the theme mode, the stored value is read before `runApp` so the first
-frame already lays out at the chosen density; changing it afterwards rebuilds
-both themes and relayouts every screen at once, with no restart.
 
 * **Hover** — `hoverColor` carries enough weight to be seen on a black-first
   theme, and every ink surface picks it up at once: list rows, buttons, grid
@@ -1326,9 +1287,9 @@ right on one monitor fails.
 
 ### Keyboard shortcuts
 
-Eight actions are bound out of the box, and every one of them can be remapped
-in **Settings → Music & playback → Keyboard shortcuts**. `Ctrl+/` shows the
-same list inside the app, with whatever each one is bound to right now:
+Eight actions are bound out of the box. **Settings → Music & playback →
+Keyboard shortcuts** lists them, and `Ctrl+/` shows the same list anywhere in
+the app:
 
 | Group | Action | Default | What it does |
 | --- | --- | --- | --- |
@@ -1345,13 +1306,12 @@ The group is the heading the help window lists the action under, and it is a
 field on the action in the registry rather than a second table beside it.
 
 `Ctrl+F` is a fixed alias rather than a second binding: Linthra has always
-answered it, so remapping search does not take it away, and nothing else can be
-bound over it.
+answered it.
 
 **One registry.** `lib/app/shortcuts/shortcut_action.dart` holds the actions,
 their names, their descriptions, their groups and their defaults. The
-dispatcher installs it, the settings card edits it, storage keys off it, and
-the help window reads the same table, so a shortcut cannot be documented as
+dispatcher installs it, and the settings card and the help window read the
+same table, so a shortcut cannot be documented as
 one thing and bound as another.
 
 **No new playback logic.** Every action forwards to the `PlaybackController`,
@@ -1383,9 +1343,7 @@ switching to the Library branch with `goBranch` so the tab keeps its own stack �
 and declines everywhere else, including under a route pushed over it.
 
 **Media keys are not here.** `XF86AudioPlay` and friends reach Linthra through
-MPRIS (#398), which works while the window is not focused. Binding one here
-would be a second, worse path, so [`ShortcutBinding`](../../lib/app/shortcuts/shortcut_binding.dart)
-refuses a media key outright and says why.
+MPRIS (#398), which works while the window is not focused.
 
 **The typing guard is checked against the real thing.**
 `test/app/shortcuts/text_editing_chords_test.dart` presses every bindable chord
@@ -1407,40 +1365,12 @@ uses Alt on a printable key. That last one is AltGr: it is right Alt (and
 Ctrl+Alt on some layouts), and AltGr plus an ordinary key is how a great many
 layouts produce a character — `@` is AltGr+Q on a German keyboard. Flutter
 reports "alt" without saying which side, so such a chord cannot be told apart
-from somebody typing. It stands down inside a field rather than being refused
-outright: refusing would take a whole modifier's worth of combinations away
-from everyone to protect a case that only bites while typing. It is deliberately
+from somebody typing. It is deliberately
 not "no shortcuts while typing": `Ctrl+K` opens search from inside a search
 field, which is where people press it. The rule is one predicate,
 `conflictsWithTextEditing`, and the action is *disabled* rather than silently
 swallowing the key, so the keystroke carries on to the field and the character
 is typed.
-
-**What cannot be bound**, each with a sentence saying what to do instead:
-
-* a bare printable key, or Shift plus one — `Shift+K` is a capital K, and
-  binding it app-wide would eat typing;
-* `Escape` and `Tab`, which the app needs for closing things and moving around,
-  and bare arrows, Enter, Space, Home/End, Page Up/Down, Backspace and Delete;
-* a chord a focused control already answers: `Ctrl`/`Super` + `↑`/`↓` move a row
-  in a reorderable list and `Shift+F10` opens a row's menu (#390). Those sit in
-  a `Shortcuts` nearer the keyboard, so a global action bound to one would look
-  bound and then do nothing whenever such a row had focus. Refusing is the
-  better half of that trade: making the row controls stand aside instead would
-  take keyboard reordering away from whoever bound a shortcut next to it. The
-  refusal is for those chords *exactly* — `Ctrl+Shift+↑` and `Alt+↑` are free —
-  which is why `ContextMenuRegion` now matches its two chords exactly too,
-  instead of taking F10 with Shift and anything else held;
-* `Alt+F4`, which never reaches the app: GTK turns it into the close request
-  `linux/runner/window_lifecycle_channel.cc` answers by hiding or quitting.
-  Only that one is listed — the rest of a desktop's own bindings are the user's
-  to configure and vary by compositor, and a chord the desktop grabs simply
-  does not arrive, the same way a media key does not;
-* a media key, as above;
-* a combination another action already has, including a fixed alias — the
-  refusal names the action that has it.
-
-Function keys are allowed bare: no text field produces one.
 
 **Repeats fire once.** Every activator is built with `includeRepeats: false`, so
 holding `Ctrl+→` skips one track rather than the whole queue.
@@ -1466,43 +1396,15 @@ the buried one is invisible), stand aside otherwise. Registering it with the
 sheet rather than with the caller is what makes the chord able to close a sheet
 the *mini-player button* opened: one queue, however it was put there.
 
-**Reset is a rebinding.** "Reset to default" goes through the same
-`setBinding`, so it is refused with the same wording when the default is no
-longer free — remap Library off `Ctrl+L`, give `Ctrl+L` to Queue, and resetting
-Library would otherwise have put two actions on one chord with the activator
-map silently picking one. Reset-all needs no check: the shipped defaults are
-distinct, and a test holds them to it.
-
-**Persistence.** Only *overrides* are stored, one flat key per action in
-`shared_preferences` (`keyboard_shortcut.play_pause`). An action the user never
-touched has no row, so changing a default in a later release reaches everyone
-who never disagreed with it and nobody who did; typing the original combination
-back removes the override rather than pinning it. The duplicate check runs over
-the composed table rather than one override at a time, because a *swap* (each
-action moving onto the chord the other is leaving) is something the settings
-screen legitimately writes, and checking one at a time would have undone both
-halves of it on the next launch. Key ids from outside Flutter's
-registry are reconstructed when they are Unicode-plane characters, so a chord
-recorded on a non-US layout survives a restart; an id from a plane this build
-has no meaning for is not guessed at. Writes are chained, so a reset-all and a
-rebinding started on top of it reach storage one at a time in the order the
-user asked for. An override that no longer
-parses, that today's rules would refuse, or that would leave two actions on one
-chord is dropped on read and the action keeps its default — a preferences file from a newer build, or one edited by
-hand, degrades to stock behaviour rather than to a broken keyboard.
-
 **Ctrl, not Cmd.** The desktop target is Linux, so the defaults are Ctrl. The
-binding model carries a `meta` flag anyway, so a user can bind Super+key today
-and a macOS build could default to Command without the storage format changing
-under existing installs.
+binding model carries a `meta` flag anyway, so a macOS build could default to
+Command.
 
-Tests: `test/app/shortcuts/` covers the binding rules and storage round trip,
-the registry's own consistency, remapping/conflict/reset/persistence, and
-dispatch — including a held key firing once, a text field keeping `Ctrl+→`, and
-`Ctrl+K` still working inside one.
+Tests: `test/app/shortcuts/` covers the binding model, the registry's own
+consistency and dispatch, including a held key firing once, a text field
+keeping `Ctrl+→`, and `Ctrl+K` still working inside one.
 `test/features/settings/desktop/keyboard_shortcuts_section_test.dart` covers
-recording a chord, being refused one, and the recorder staying escapable with
-Tab and Escape.
+the settings card.
 `test/features/help/keyboard_shortcuts_help_test.dart` covers the help window.
 
 ### The shortcuts help window
@@ -1513,10 +1415,8 @@ answers *right now*
 ([`lib/features/help/keyboard_shortcuts_help.dart`](../../lib/features/help/keyboard_shortcuts_help.dart)).
 
 **It has no list of its own.** The rows come from `ShortcutActions.grouped` and
-the chords from `activeShortcutBindingsProvider`: the registry the dispatcher
-installs and the map the settings card edits. A remap appears in it without
-anything being kept in step by hand, live, while the window is open; so does a
-reset. A second hard-coded table is the failure this window exists to avoid,
+the chords from `activeShortcutBindingsProvider`, the same map the dispatcher
+installs and the settings card lists. A second hard-coded table is the failure this window exists to avoid,
 and a test holds every row to the live map rather than to a written-out list.
 
 **Grouping is deterministic.** Headings follow the `ShortcutGroup` enum's
@@ -1528,10 +1428,9 @@ iteration. A group nothing is filed under is not drawn as an empty heading.
 press the same shortcut and not a second shortcut to learn.
 
 **The chord goes through the registry like any other.** `Ctrl+/` is a
-`ShortcutAction`, which means it is listed, remappable, and cannot be bound
-over by accident. (`Shift+/`, the "?" people also reach for, is not offered:
-Shift plus a printable key is a capital letter, which `ShortcutBinding` refuses
-outright.) Pressing it again while the window is open does nothing rather than
+`ShortcutAction`, which means it is listed like the others. (`Shift+/`, the
+"?" people also reach for, is not offered: Shift plus a printable key is a
+capital letter.) Pressing it again while the window is open does nothing rather than
 stacking a second copy, the same promise quick search makes, and it is a
 promise worth making here because the window lists its own chord.
 
@@ -1706,7 +1605,7 @@ on a real session before a Linux milestone:
 **[docs/linux/compatibility-matrix.md](compatibility-matrix.md)**
 
 It covers launch, window sizing and maximize/restore, light/dark appearance,
-the file/folder portal, local music folder selection, notifications, MPRIS,
+the file/folder portal, local music folder selection, MPRIS,
 media keys, audio output and routing, secure credential storage, Flatpak
 install and launch, Jellyfin/Navidrome/Plex configuration, basic playback, and
 shutdown/relaunch. Wayland is the primary session on both desktops; the X11
@@ -1716,8 +1615,7 @@ backend and are therefore documented rather than worked around, and it carries
 a copy-paste result sheet so a pass is written down rather than remembered.
 
 Nothing in Linthra asks which desktop is running. Every Linux integration goes
-through something both implement: portals for the file chooser and
-notifications, MPRIS for media controls and media keys, the Secret Service for
+through something both implement: the portal for the file chooser, MPRIS for media controls and media keys, the Secret Service for
 credentials, freedesktop window properties for identity, the portal's
 `color-scheme` for appearance. Two guardrails keep it that way, and both fail
 the build on a new desktop check:
@@ -1869,149 +1767,6 @@ desktop can answer, to re-check before a Linux milestone release:
 | Flatpak on Plasma 5.27: close while playing, wait 10 s | Keep playing | No "running in the background" notification any more; playback continues |
 | Flatpak, after `flatpak permission-set background background io.github.thezupzup.linthra no`: choose Keep playing again, then close while playing | Keep playing | The card says the desktop isn't letting Linthra run with its window closed; closing the window quits normally (MPRIS entry gone, no kill) |
 | Then `flatpak permission-set background background io.github.thezupzup.linthra yes` and press **Check again** on the card | Keep playing | The note goes; closing the window while playing hides it again |
-
-## Track change notifications
-
-Off by default. Settings → Music & playback → **Desktop notifications** turns
-on a short notification when the song changes: the title, the catalog's
-"Artist • Album" subtitle, and the cover when there is a safe one to hand over.
-
-It is off by default because a desktop shell already draws a now-playing card
-from Linthra's MPRIS session. A toast per track is a useful addition for
-someone who wants it and an unasked-for interruption otherwise, so it is the
-listener's choice, and the switch turns it off completely rather than making it
-quieter.
-
-### What counts as a track change
-
-`TrackChangeNotifier` watches the same `PlaybackState` stream MPRIS and the
-recent-played recorder read, and is a pure observer of it: it never touches the
-queue, the controller or the audio engine. The stream carries a state several
-times a second, and almost none of them are news, so three rules reduce it to
-real transitions:
-
-* **Identity.** The track's logical identity has to differ from the last one
-  announced. Position ticks, a pause, a resume, a seek, a volume change, a
-  mid-stream reconnect and a queue rebuild that re-creates the same song all
-  say nothing, and neither does repeat-one starting the same song again,
-  because that is not a new song.
-* **Something is actually playing.** A queue restored paused at launch, a track
-  loaded but not started, and a load that errored are all "nothing is playing".
-  Announcing one would be a claim Linthra cannot back.
-* **At most one per five seconds.** Holding *next* down through an album must
-  not put a notification per track on the bus. A burst is coalesced rather than
-  dropped: the newest track replaces whatever was waiting, one timer covers the
-  whole burst, and the track the listener actually landed on is the one
-  announced. Ordinary listening never meets this limit at all.
-
-  A waiting announcement is only made if it is still true when the window
-  closes. Skip to a track and back inside those five seconds, or pause inside
-  them, and it is dropped rather than naming a track the listener has left.
-  The window is measured on a monotonic clock, so a time correction (NTP, a
-  manual change) cannot make the gap since the last notification negative and
-  silence the next one for the length of the correction.
-
-Turning the preference off is read live, so it silences the next track change
-immediately, including one already waiting out that window.
-
-### What it says, and what it never says
-
-`nowPlayingNotification` is the whole of what Linthra is willing to tell a
-notification daemon, and it is a pure function so that the rule is in one
-readable place rather than inside a D-Bus call. It sends the title and the
-artist/album subtitle. It never sends:
-
-* the track's URI: for a remote track that is an authenticated stream URL, for
-  a local one the listener's own file path;
-* the track or album id, or anything naming the server it came from;
-* a cover *reference*, or any URL at all.
-
-Artwork follows the same rule MPRIS publishes `mpris:artUrl` under, narrowed
-for a consumer that opens files rather than fetching URLs:
-
-* a `file:` cover passes through. Every `file:` cover in the catalog is a copy
-  Linthra wrote into its own artwork cache, under the application cache
-  directory, which is the same path inside the Flatpak and outside it, so the
-  daemon can actually open it;
-* an app-internal reference (`subsonic-cover:<id>`, `plex-thumb:<path>`) is
-  published only as the local copy the media-artwork cache has *already*
-  fetched. Nothing is fetched on the track change itself;
-* an `http(s)` cover is dropped: a daemon does not fetch a URL for an image,
-  and a cover URL is the shape a credentialed one would arrive in;
-* a `content:` cover is dropped: that is Android's FileProvider form, and
-  nothing on a Linux desktop can open it.
-
-A track with no title at all reads as "Unknown track", never as its path.
-
-One escaping detail, because the metadata comes from a server the listener
-configured rather than from Linthra: the freedesktop spec's `body` is
-markup-capable, so the subtitle is escaped for that route. Without it an
-ordinary `&` in a name is invalid markup a daemon may drop, and a server could
-put formatting or a link in an artist name and have the desktop render it. The
-portal's `body` is literal text by contract (markup lives behind a separate
-key it is never sent), so it takes the text as it is.
-
-### How it reaches the desktop
-
-A desktop notification is a D-Bus method call, and that is what Linthra makes,
-through the same `dbus` package MPRIS already uses, so there is no new
-dependency, no native code, and **no subprocess**. Shelling out to
-`notify-send` would mean a music player spawning a binary off `PATH` with
-strings built from track metadata, and it does not exist inside the Flatpak
-anyway.
-
-`DBusDesktopNotifier` tries two routes and remembers which one answered:
-
-1. **`org.freedesktop.portal.Notification`** on the desktop portal. First,
-   because it is the only route a sandboxed Linthra has: the Flatpak asks for
-   no `--talk-name` at all (`scripts/check_flatpak_permissions.py` refuses
-   every spelling of one), and the portal is available to every Flatpak with no
-   finish-arg. See [docs/audits/flatpak-permissions.md](../audits/flatpak-permissions.md).
-2. **`org.freedesktop.Notifications`**, the spec interface every notification
-   daemon implements, for a host that has no portal running: a bare window
-   manager with `dunst`, say.
-
-Both keep one notification rather than a pile: the portal route reuses a fixed
-id, which is how the portal replaces a notification, and the spec route passes
-the previous notification's id as `replaces_id`. The spec route also asks for
-low urgency and marks the notification transient, so a track change belongs on
-screen for a moment rather than in the shell's history for the evening.
-
-Artwork goes out in whichever form the route can take safely: an `image-path`
-hint on the spec route, and on the portal route a serialized `bytes` icon,
-only when the running portal reports interface version 2 or newer, which is
-where that icon form was added, and bounded to 512 KiB so a cover cannot
-become a large transfer on every track change.
-
-Failure is silent and total: a missing daemon, a refused call, a bus that went
-away, a cover evicted between being cached and being sent. Every delivery is
-guarded and never awaited by playback, so the worst case is a notification that
-did not appear. Each call is also given a five-second deadline, because nothing
-awaits it. A deadline alone is not enough there: Dart's `Future.timeout` ends
-the wait, not the D-Bus call underneath it, so a timeout also drops the
-connection, which is what abandons the outstanding call and stops it landing a
-stale notification later. The next track change opens a fresh one.
-
-Automated coverage:
-`test/core/services/notifications/track_change_notifier_test.dart`,
-`test/core/services/notifications/now_playing_notification_test.dart`,
-`test/core/services/notifications/dbus_desktop_notifier_test.dart`,
-`test/core/services/notifications/platform_desktop_notifier_test.dart`,
-`test/features/settings/desktop/desktop_notifications_section_test.dart`, and
-`test/data/repositories/shared_preferences_desktop_notification_preferences_test.dart`.
-What only a real desktop can answer, to re-check before a Linux milestone
-release:
-
-| Scenario | Expect |
-| --- | --- |
-| Turn the switch on, then let a track end into the next one | One notification, with title, artist and cover |
-| Pause, resume, seek, change the volume | No notification |
-| Hold *next* through several tracks | One notification, for the track you land on |
-| Turn the switch off, then change track | Nothing at all |
-| Play a local file with embedded art, and a server track whose cover is cached | Cover shown in both |
-| Play a server track whose cover has not been fetched yet | Notification without a cover, never a placeholder or a URL |
-| Same, in the Flatpak | Identical behaviour; `flatpak info --show-permissions` unchanged |
-| Kill the notification daemon, then change track | Playback unaffected, no error anywhere in the app |
 
 ## Crash-safe playback restore
 
