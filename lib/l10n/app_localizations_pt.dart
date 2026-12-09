@@ -513,6 +513,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get settingsAudio => 'Audio';
+
+  @override
   String get settingsAudioOutput => 'Audio output';
 
   @override

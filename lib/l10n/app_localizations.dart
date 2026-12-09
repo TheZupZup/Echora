@@ -893,6 +893,12 @@ abstract class AppLocalizations {
   /// **'Version {version}'**
   String settingsVersionNumber(String version);
 
+  /// No description provided for @settingsAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio'**
+  String get settingsAudio;
+
   /// No description provided for @settingsAudioOutput.
   ///
   /// In en, this message translates to:

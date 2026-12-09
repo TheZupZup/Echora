@@ -460,7 +460,7 @@ that recorded patch.
 
 ### Audio output device
 
-Settings → Music & playback → **Audio output** lists the outputs the host offers
+Settings → Music & playback → Audio → **Audio output** lists the outputs the host offers
 (speakers, headset, HDMI, a USB DAC) and moves playback onto the one the
 listener picks ([issue #402](https://github.com/TheZupZup/Linthra/issues/402)).
 Nothing goes around the backend: the list *is* libmpv's `audio-device-list`, and
@@ -609,7 +609,7 @@ undeclared network access to an isolated `flatpak-builder` build.
 
 ### Audio quality
 
-Settings → Music & playback → **Show audio quality** (off by default) adds a
+Settings → Appearance → **Show audio quality** (off by default) adds a
 line under "Playing from …" on Now Playing, like `FLAC · Lossless · 44.1 kHz`
 or `MP3 · 44.1 kHz · 320 kbps`. It describes the stream libmpv is decoding,
 not the catalog entry, so a Subsonic transcode reads as the transcode and a

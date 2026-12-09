@@ -338,6 +338,7 @@
       }
     }
   },
+  "settingsAudio": "Audio",
   "settingsAudioOutput": "Audio output",
   "settingsAudioRefresh": "Refresh outputs",
   "settingsAudioIntro": "Choose which speakers, headset or DAC Linthra plays through. \"System default\" follows whatever your desktop is using.",
