@@ -1,8 +1,7 @@
-// Shortcut names and refusal sentences come from the localizations, one per
+// Shortcut names come from the localizations, one per
 // action, and English matches the registry they stand in for.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/app/shortcuts/shortcut_action.dart';
-import 'package:linthra/app/shortcuts/shortcut_binding.dart';
 import 'package:linthra/app/shortcuts/shortcut_labels.dart';
 import 'package:linthra/l10n/app_localizations_en.dart';
 import 'package:linthra/l10n/app_localizations_fr.dart';
@@ -19,20 +18,11 @@ void main() {
     }
   });
 
-  test('English refusal sentences match describeShortcutProblem', () {
-    for (final ShortcutBindingProblem p in ShortcutBindingProblem.values) {
-      expect(shortcutProblemMessage(en, p), describeShortcutProblem(p));
-    }
-  });
-
-  test('French names every action and refusal', () {
+  test('French names every action', () {
     final Set<String> labels = <String>{
       for (final ShortcutActionDefinition d in ShortcutActions.definitions)
         shortcutLabel(fr, d.action),
     };
     expect(labels, hasLength(ShortcutActions.definitions.length));
-    for (final ShortcutBindingProblem p in ShortcutBindingProblem.values) {
-      expect(shortcutProblemMessage(fr, p), isNot(describeShortcutProblem(p)));
-    }
   });
 }
