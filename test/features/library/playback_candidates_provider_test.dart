@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/catalog/source_priority.dart';
-import 'package:linthra/core/catalog/source_strategy.dart';
 import 'package:linthra/core/models/album.dart';
 import 'package:linthra/core/models/artist.dart';
 import 'package:linthra/core/models/track.dart';
@@ -12,7 +11,6 @@ import 'package:linthra/data/repositories/music_library_repository_provider.dart
 import 'package:linthra/features/downloads/download_providers.dart';
 import 'package:linthra/features/library/library_controller.dart';
 import 'package:linthra/features/library/playback_candidates_provider.dart';
-import 'package:linthra/features/library/playback_source_strategy_controller.dart';
 import 'package:linthra/features/library/source_availability_providers.dart';
 import 'package:linthra/features/library/source_preference_controller.dart';
 import 'package:linthra/features/player/player_providers.dart';
@@ -47,19 +45,10 @@ class _FixedPreference extends SourcePreferenceController {
   SourcePriority build() => _priority;
 }
 
-/// Pins the playback source strategy for a deterministic test.
-class _FixedStrategy extends PlaybackSourceStrategyController {
-  _FixedStrategy(this._strategy);
-  final PlaybackSourceStrategy _strategy;
-  @override
-  PlaybackSourceStrategy build() => _strategy;
-}
-
 Future<ProviderContainer> _seed({
   required SourcePriority priority,
   required List<Track> jellyfin,
   required List<Track> subsonic,
-  PlaybackSourceStrategy strategy = PlaybackSourceStrategy.preferDefault,
   Set<String> cachedKeys = const <String>{},
   Set<String>? unavailable,
 }) async {
@@ -69,8 +58,6 @@ Future<ProviderContainer> _seed({
       musicLibraryRepositoryProvider.overrideWithValue(repo),
       librarySourcePriorityProvider
           .overrideWith(() => _FixedPreference(priority)),
-      playbackSourceStrategyProvider
-          .overrideWith(() => _FixedStrategy(strategy)),
       offlineAvailableTrackKeysProvider.overrideWithValue(cachedKeys),
       if (unavailable != null)
         unavailableSourceIdsProvider.overrideWithValue(unavailable),
@@ -148,13 +135,12 @@ void main() {
     });
   });
 
-  group('playbackCandidatesProvider — strategy ordering', () {
-    test('preferDefault leaves the default-source order unchanged', () async {
+  group('playbackCandidatesProvider: automatic ordering', () {
+    test('server copies keep the default-source order', () async {
       final container = await _seed(
         priority: const SourcePriority(<String>['jellyfin', 'subsonic']),
         jellyfin: <Track>[_jelly('j', title: 'Hello')],
         subsonic: <Track>[_sub('s', title: 'Hello')],
-        strategy: PlaybackSourceStrategy.preferDefault,
       );
 
       final Map<String, List<Track>> map =
@@ -163,15 +149,13 @@ void main() {
           <String>['jellyfin:j', 'subsonic:s']);
     });
 
-    test('preferLocalCache promotes a cached copy ahead of the default',
-        () async {
+    test('a downloaded copy goes ahead of the default source', () async {
       // Jellyfin is the default (so leads by default), but the Subsonic copy is
-      // downloaded — "prefer local/cache" must play the cached copy first.
+      // downloaded, so it plays first.
       final container = await _seed(
         priority: const SourcePriority(<String>['jellyfin', 'subsonic']),
         jellyfin: <Track>[_jelly('j', title: 'Hello')],
         subsonic: <Track>[_sub('s', title: 'Hello')],
-        strategy: PlaybackSourceStrategy.preferLocalCache,
         cachedKeys: <String>{CachedTrack.cacheKeyFor('subsonic', 's')},
       );
 
@@ -182,17 +166,16 @@ void main() {
           <String>['subsonic:s', 'jellyfin:j']);
     });
 
-    test('preferLocalCache is provider-aware for same-bare-id copies',
+    test('the downloaded copy is picked by provider for same-bare-id copies',
         () async {
       // Jellyfin and Subsonic both expose id 101; only the Subsonic copy is
-      // downloaded. "Prefer local/cache" must lead with the actually-cached
+      // downloaded. Ordering must lead with the actually-cached
       // Subsonic copy — the same-id Jellyfin copy must not be treated as cached
       // just because they share the bare id.
       final container = await _seed(
         priority: const SourcePriority(<String>['jellyfin', 'subsonic']),
         jellyfin: <Track>[_jelly('101', title: 'Hello')],
         subsonic: <Track>[_sub('101', title: 'Hello')],
-        strategy: PlaybackSourceStrategy.preferLocalCache,
         cachedKeys: <String>{CachedTrack.cacheKeyFor('subsonic', '101')},
       );
 
@@ -202,14 +185,11 @@ void main() {
           <String>['subsonic:101', 'jellyfin:101']);
     });
 
-    test(
-        'preferLocalCache keeps the default order when nothing is cached/local',
-        () async {
+    test('the default order stays when nothing is cached or local', () async {
       final container = await _seed(
         priority: const SourcePriority(<String>['jellyfin', 'subsonic']),
         jellyfin: <Track>[_jelly('j', title: 'Hello')],
         subsonic: <Track>[_sub('s', title: 'Hello')],
-        strategy: PlaybackSourceStrategy.preferLocalCache,
         // No offline copies.
       );
 

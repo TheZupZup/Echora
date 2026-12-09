@@ -15,6 +15,7 @@ import 'core/services/android_user_ca_trust.dart';
 import 'data/repositories/app_language_store_provider.dart';
 import 'data/repositories/desktop_density_store_provider.dart';
 import 'data/repositories/linux_shared_preferences_store.dart';
+import 'data/repositories/retired_preferences.dart';
 import 'data/repositories/theme_mode_store_provider.dart';
 
 Future<void> main(List<String> arguments) async {
@@ -57,6 +58,9 @@ Future<void> main(List<String> arguments) async {
   // preferences file atomically, so a full disk or a crash mid-save can't
   // empty it or cut it off. See LinuxSharedPreferencesStore.
   if (Platform.isLinux) useLinuxSharedPreferencesStore();
+
+  // Settings that were removed leave their keys behind on upgrade.
+  await forgetRetiredPreferences();
 
   // Read the saved theme mode before the container exists so the first frame
   // paints in the user's chosen mode.
