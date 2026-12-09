@@ -20,14 +20,26 @@ class LyricLine {
   int get hashCode => Object.hash(text, start);
 }
 
+/// Where a track's lyrics came from.
+enum LyricsOrigin {
+  /// The track's own: a sidecar beside the file, or its server's.
+  track,
+
+  /// LRCLIB (lrclib.net), the opt-in online fallback. The lyrics view credits
+  /// it and lets the user turn a wrong match down.
+  lrclib,
+}
+
 /// A track's lyrics: an ordered list of [lines]. Source-agnostic so the UI
 /// renders the same whether the lines came from Jellyfin or, later, a local
 /// `.lrc`/tag reader.
 @immutable
 class Lyrics {
-  const Lyrics({required this.lines});
+  const Lyrics({required this.lines, this.origin = LyricsOrigin.track});
 
   final List<LyricLine> lines;
+
+  final LyricsOrigin origin;
 
   bool get isEmpty => lines.isEmpty;
   bool get isNotEmpty => lines.isNotEmpty;
@@ -52,8 +64,10 @@ class Lyrics {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Lyrics && listEquals(other.lines, lines));
+      (other is Lyrics &&
+          other.origin == origin &&
+          listEquals(other.lines, lines));
 
   @override
-  int get hashCode => Object.hashAll(lines);
+  int get hashCode => Object.hash(origin, Object.hashAll(lines));
 }

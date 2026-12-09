@@ -8,6 +8,7 @@ import '../../../l10n/l10n_context.dart';
 import '../desktop/desktop_window_section.dart';
 import '../desktop/keyboard_shortcuts_section.dart';
 import '../playback/audio_settings_section.dart';
+import '../playback/online_lyrics_settings_section.dart';
 import '../source/default_provider_section.dart';
 import 'settings_detail_scaffold.dart';
 
@@ -16,8 +17,9 @@ import 'settings_detail_scaffold.dart';
 /// Groups the choices about *which* copy of a song plays and *how* it sounds:
 /// the default source, the Audio card (volume
 /// normalization and, where the platform lets Linthra route audio itself,
-/// which output device plays). Nothing here touches the playback engine or
-/// provider logic.
+/// which output device plays), and whether lyrics a song lacks may be
+/// looked up on LRCLIB.
+/// Nothing here touches the playback engine or provider logic.
 ///
 /// On a desktop host it also carries the close-window behaviour: what
 /// closing the window does is a playback choice there, since the answer is
@@ -37,9 +39,13 @@ class MusicAndPlaybackScreen extends ConsumerWidget {
     return SettingsDetailScaffold(
       title: context.l10n.settingsMusicPlaybackTitle,
       children: <Widget>[
-        const DefaultProviderSettingsSection(),
-        const SizedBox(height: AppSpacing.md),
+        if (DefaultProviderSettingsSection.isOffered(ref)) ...<Widget>[
+          const DefaultProviderSettingsSection(),
+          const SizedBox(height: AppSpacing.md),
+        ],
         const AudioSettingsSection(),
+        const SizedBox(height: AppSpacing.md),
+        const OnlineLyricsSettingsSection(),
         if (host.isDesktop) ...<Widget>[
           const SizedBox(height: AppSpacing.md),
           const DesktopWindowSettingsSection(),

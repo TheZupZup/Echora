@@ -76,8 +76,10 @@ def disclosure_section(path: Path) -> str:
 #: policy says nothing is contacted without a user action, and
 #: test_nothing_is_contacted_without_a_user_action holds that line.
 TRIGGER_PHRASES = {
-    "user-action": "If you choose",
-    "automatic-after-opt-in": "each time the app starts",
+    "user-action": ("If you choose",),
+    # The sponsor check runs at each launch; LRCLIB lookups run as songs
+    # change. Either way the item has to say it happens without a tap.
+    "automatic-after-opt-in": ("each time the app starts", "on its own"),
 }
 BUILD_PHRASES = {"github-sponsor": "GitHub Sponsor APK only"}
 
@@ -224,9 +226,12 @@ class RealRepositoryTest(unittest.TestCase):
                 where = f"{path.relative_to(ROOT)}, {entry.host}"
                 self.assertTrue(matching, f"{where}: no disclosure item names it")
                 item = " ".join(matching)
-                phrase = TRIGGER_PHRASES.get(entry.trigger or "")
-                self.assertIsNotNone(phrase, f"{where}: no phrase for {entry.trigger}")
-                self.assertIn(phrase, item, f"{where}: trigger {entry.trigger}")
+                phrases = TRIGGER_PHRASES.get(entry.trigger or "")
+                self.assertIsNotNone(phrases, f"{where}: no phrase for {entry.trigger}")
+                self.assertTrue(
+                    any(phrase in item for phrase in phrases),
+                    f"{where}: trigger {entry.trigger}",
+                )
                 for build, build_phrase in BUILD_PHRASES.items():
                     if entry.builds == build:
                         self.assertIn(build_phrase, item, f"{where}: build {build}")

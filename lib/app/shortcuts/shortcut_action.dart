@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'shortcut_binding.dart';
 import 'shortcut_intents.dart';
@@ -64,7 +65,6 @@ class ShortcutActionDefinition {
   const ShortcutActionDefinition({
     required this.action,
     required this.group,
-    required this.storageKey,
     required this.label,
     required this.description,
     required this.defaultBinding,
@@ -76,11 +76,6 @@ class ShortcutActionDefinition {
 
   /// The heading the help window lists this action under.
   final ShortcutGroup group;
-
-  /// The stable key this action's override is stored under. Never derived from
-  /// the enum's name or index: renaming a value or reordering the enum must not
-  /// silently move somebody's saved shortcut onto a different action.
-  final String storageKey;
 
   /// The short name a settings row and the help window show.
   final String label;
@@ -132,7 +127,6 @@ abstract final class ShortcutActions {
     ShortcutActionDefinition(
       action: ShortcutAction.playPause,
       group: ShortcutGroup.playback,
-      storageKey: 'play_pause',
       label: 'Play / pause',
       description: 'Start or pause whatever is loaded.',
       // Ctrl+Space rather than bare Space: every button and row is
@@ -146,7 +140,6 @@ abstract final class ShortcutActions {
     ShortcutActionDefinition(
       action: ShortcutAction.next,
       group: ShortcutGroup.playback,
-      storageKey: 'next',
       label: 'Next track',
       description: 'Skip to the next track in the queue.',
       defaultBinding: ShortcutBinding(
@@ -158,7 +151,6 @@ abstract final class ShortcutActions {
     ShortcutActionDefinition(
       action: ShortcutAction.previous,
       group: ShortcutGroup.playback,
-      storageKey: 'previous',
       label: 'Previous track',
       description: 'Go back to the previous track.',
       defaultBinding: ShortcutBinding(
@@ -170,7 +162,6 @@ abstract final class ShortcutActions {
     ShortcutActionDefinition(
       action: ShortcutAction.search,
       group: ShortcutGroup.library,
-      storageKey: 'search',
       label: 'Search',
       description: 'Open quick search.',
       defaultBinding: ShortcutBinding(LogicalKeyboardKey.keyK, control: true),
@@ -182,7 +173,6 @@ abstract final class ShortcutActions {
     ShortcutActionDefinition(
       action: ShortcutAction.library,
       group: ShortcutGroup.library,
-      storageKey: 'library',
       label: 'Library',
       description: 'Go to the Library tab.',
       defaultBinding: ShortcutBinding(LogicalKeyboardKey.keyL, control: true),
@@ -191,7 +181,6 @@ abstract final class ShortcutActions {
     ShortcutActionDefinition(
       action: ShortcutAction.queue,
       group: ShortcutGroup.navigation,
-      storageKey: 'queue',
       label: 'Queue',
       description: 'Show or hide what is up next.',
       defaultBinding: ShortcutBinding(LogicalKeyboardKey.keyU, control: true),
@@ -200,7 +189,6 @@ abstract final class ShortcutActions {
     ShortcutActionDefinition(
       action: ShortcutAction.nowPlaying,
       group: ShortcutGroup.navigation,
-      storageKey: 'now_playing',
       label: 'Now Playing',
       description: 'Open the full-screen player.',
       defaultBinding: ShortcutBinding(LogicalKeyboardKey.keyP, control: true),
@@ -209,7 +197,6 @@ abstract final class ShortcutActions {
     ShortcutActionDefinition(
       action: ShortcutAction.shortcutsHelp,
       group: ShortcutGroup.help,
-      storageKey: 'shortcuts_help',
       // Not "Keyboard shortcuts": that is the name of the settings card this
       // row sits in and of the window it opens, and a row that repeats its own
       // heading says nothing.
@@ -257,21 +244,20 @@ abstract final class ShortcutActions {
     );
   }
 
-  /// The out-of-the-box bindings, as the map the dispatcher and the controller
-  /// both start from.
+  /// The bindings, as the map the dispatcher installs.
   static Map<ShortcutAction, ShortcutBinding> get defaults {
     return <ShortcutAction, ShortcutBinding>{
       for (final ShortcutActionDefinition d in definitions)
         d.action: d.defaultBinding,
     };
   }
-
-  /// The action whose fixed alias is [binding], or `null`. Used by conflict
-  /// detection so nothing can be bound over Ctrl+F.
-  static ShortcutAction? actionWithAlias(ShortcutBinding binding) {
-    for (final ShortcutActionDefinition d in definitions) {
-      if (d.aliases.contains(binding)) return d.action;
-    }
-    return null;
-  }
 }
+
+/// The bindings the dispatcher installs and the help window lists.
+///
+/// The shipped defaults; a provider so a test can swap the whole set in one
+/// line.
+final activeShortcutBindingsProvider =
+    Provider<Map<ShortcutAction, ShortcutBinding>>(
+  (ref) => ShortcutActions.defaults,
+);

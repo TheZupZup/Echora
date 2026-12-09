@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/dimens.dart';
 import '../../../core/models/lyrics.dart';
+import '../../../core/models/track.dart';
 import '../../../l10n/l10n_context.dart';
 import '../../../shared/widgets/empty_state.dart';
 import '../../../shared/widgets/loading_indicator.dart';
 import '../lyrics_providers.dart';
+import '../online_lyrics_providers.dart';
 import 'lyrics/lyrics_viewport.dart';
 
 /// The lyrics experience shown from Now Playing.
@@ -48,11 +50,66 @@ class LyricsView extends ConsumerWidget {
             message: context.l10n.lyricsNoneHint,
           );
         }
-        return value.isSynced
+        final Widget viewport = value.isSynced
             ? SyncedLyricsViewport(lyrics: value)
             : PlainLyricsViewport(lyrics: value);
+        if (value.origin != LyricsOrigin.lrclib) return viewport;
+        return LayoutBuilder(
+          builder: (BuildContext context, BoxConstraints constraints) {
+            // A squeezed stage keeps the lyrics and drops the credit row
+            // rather than overflowing.
+            if (constraints.maxHeight < 160) return viewport;
+            return Column(
+              children: <Widget>[
+                Expanded(child: viewport),
+                const _LrclibCredit(),
+              ],
+            );
+          },
+        );
       },
     );
+  }
+}
+
+/// Under lyrics found on LRCLIB: where they came from, and a way to hide
+/// them when they are another song's.
+class _LrclibCredit extends ConsumerWidget {
+  const _LrclibCredit();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ThemeData theme = Theme.of(context);
+    final Color muted = theme.colorScheme.onSurface.withValues(alpha: 0.6);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.sm,
+        children: <Widget>[
+          Text(
+            context.l10n.lyricsFromLrclib,
+            style: theme.textTheme.labelSmall?.copyWith(color: muted),
+          ),
+          TextButton(
+            onPressed: () => _dismiss(context, ref),
+            child: Text(context.l10n.lyricsWrongMatch),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _dismiss(BuildContext context, WidgetRef ref) async {
+    final Track? track = ref.read(lyricsTrackProvider);
+    if (track == null) return;
+    final ScaffoldMessengerState? messenger =
+        ScaffoldMessenger.maybeOf(context);
+    final String hidden = context.l10n.lyricsWrongMatchHidden;
+    await ref.read(lrclibLyricsClientProvider).dismiss(track);
+    ref.invalidate(trackLyricsProvider(track));
+    messenger?.showSnackBar(SnackBar(content: Text(hidden)));
   }
 }
 

@@ -124,7 +124,7 @@
 
           <h2>Other services Linthra contacts</h2>
           <p>
-            Apart from the servers you configure, Linthra contacts two outside
+            Apart from the servers you configure, Linthra contacts three outside
             services, and only in these cases:
           </p>
           <ul>
@@ -148,6 +148,24 @@
               until you disconnect. The F-Droid, Flatpak and per-architecture
               APK builds do not include GitHub sign-in and never contact GitHub
               on their own; neither does any build until you choose to connect.
+            </li>
+            <li>
+              <strong>LRCLIB lyrics (lrclib.net), off by default.</strong> If you
+              turn on "Find synced lyrics online" (Settings, Music &amp; playback,
+              Lyrics), Linthra asks LRCLIB, a free community lyrics database, for
+              the lyrics of a song that has none of its own (no .lrc file beside
+              it and none from its server). It does so on its own while the
+              lyrics view is open, once per song as songs change; it never looks
+              up your library in bulk. The request carries the song's title,
+              artist, album and length, and a User-Agent naming Linthra and its
+              version. Like any web request it also reveals your IP address to
+              LRCLIB. Nothing else is sent: no account, server address, file path
+              or device identifier. Answers, including "no lyrics found", are
+              kept in the app's cache folder so a song is not asked about again
+              for a while, and "Clear saved lyrics" deletes them. LRCLIB is not
+              run by Linthra and publishes no privacy policy or retention terms,
+              so what it logs is unknown. Turning the switch off stops all
+              requests.
             </li>
           </ul>
           <p>

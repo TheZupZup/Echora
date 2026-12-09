@@ -664,9 +664,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Arrête la lecture et ferme l’app, y compris la lecture en arrière-plan.';
 
   @override
-  String get settingsDensity => 'Densité';
-
-  @override
   String get settingsLocalNetwork => 'Accès au réseau local';
 
   @override
@@ -692,10 +689,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsMediaKeysNote =>
       'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
-
-  @override
-  String get settingsShortcutsChangeNote =>
-      'Les raccourcis peuvent être modifiés dans Réglages → Musique et lecture.';
 
   @override
   String get appearanceTitle => 'Icône et identité';
@@ -2262,49 +2255,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shortcutGroupHelp => 'Aide';
 
   @override
-  String get shortcutProblemModifierOnly =>
-      'Ajoutez une touche au modificateur, par exemple Ctrl et K.';
-
-  @override
-  String get shortcutProblemNeedsModifier =>
-      'Ajoutez Ctrl, Alt ou Super, pour que la touche fonctionne encore quand vous écrivez.';
-
-  @override
-  String get shortcutProblemReserved =>
-      'Linthra utilise cette touche pour naviguer et fermer des éléments.';
-
-  @override
-  String get shortcutProblemMedia =>
-      'Les touches multimédias parviennent déjà à Linthra via votre bureau.';
-
-  @override
-  String get shortcutProblemControl =>
-      'Une ligne ayant le focus l’utilise déjà pour se réordonner ou ouvrir son menu.';
-
-  @override
-  String get shortcutProblemDesktop =>
-      'Votre bureau l’utilise pour fermer la fenêtre.';
-
-  @override
-  String shortcutAlreadyUsed(String other) {
-    return 'Déjà utilisé par $other.';
-  }
-
-  @override
-  String get shortcutResetNotSavedAll =>
-      'Réinitialisés pour l’instant, mais l’écriture a échoué. Vos anciens raccourcis reviendront au redémarrage.';
-
-  @override
-  String shortcutResetNotSaved(String name) {
-    return '$name réinitialisé pour l’instant, mais l’écriture a échoué. Votre ancien raccourci reviendra au redémarrage.';
-  }
-
-  @override
-  String shortcutResetFailed(String name, String reason) {
-    return 'Impossible de réinitialiser $name. $reason';
-  }
-
-  @override
   String get shortcutsTitle => 'Raccourcis clavier';
 
   @override
@@ -2312,32 +2262,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
 
   @override
-  String get shortcutsResetAll => 'Tout remettre par défaut';
-
-  @override
   String get shortcutsShowAll => 'Afficher tous les raccourcis';
-
-  @override
-  String shortcutChange(String name) {
-    return 'Changer le raccourci $name';
-  }
-
-  @override
-  String shortcutResetOne(String name) {
-    return 'Remettre $name par défaut';
-  }
-
-  @override
-  String get shortcutSaveFailed =>
-      'Impossible d’enregistrer. Il fonctionnera jusqu’au redémarrage.';
-
-  @override
-  String get shortcutPressKeys => 'Appuyez sur les touches à utiliser';
-
-  @override
-  String shortcutRecorded(String keys) {
-    return '$keys enregistré';
-  }
 
   @override
   String get meteredTitleDesktop => 'Connexions limitées';
@@ -2436,20 +2361,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get themeModeDark => 'Sombre';
-
-  @override
-  String get densityCompact => 'Compacte';
-
-  @override
-  String get densityComfortable => 'Confortable';
-
-  @override
-  String get densityCompactHint =>
-      'Lignes et grilles plus serrées, pour afficher plus de votre bibliothèque à l’écran.';
-
-  @override
-  String get densityComfortableHint =>
-      'Lignes et grilles plus aérées, plus faciles à lire et à viser.';
 
   @override
   String get iconClassic => 'Classique';
@@ -4488,4 +4399,46 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get playbackMsgPlexUnreachable =>
       'Impossible de joindre votre serveur Plex.';
+
+  @override
+  String get settingsLyricsTitle => 'Paroles';
+
+  @override
+  String get settingsOnlineLyrics =>
+      'Chercher les paroles synchronisées en ligne';
+
+  @override
+  String get settingsOnlineLyricsHint =>
+      'Quand une chanson n’a pas de paroles, Linthra les demande à LRCLIB (lrclib.net). Il envoie le titre, l’artiste, l’album et la durée de la chanson, ainsi que votre adresse IP comme toute requête web. Rien d’autre n’est envoyé. LRCLIB est un service communautaire gratuit qui n’est pas géré par Linthra et qui ne publie aucune politique de confidentialité.';
+
+  @override
+  String get settingsOnlineLyricsClear => 'Effacer les paroles enregistrées';
+
+  @override
+  String get settingsOnlineLyricsClearHint =>
+      'Oublie les paroles trouvées sur LRCLIB, y compris celles que vous avez signalées comme fausses.';
+
+  @override
+  String get settingsOnlineLyricsCleared => 'Paroles enregistrées effacées';
+
+  @override
+  String get settingsOnlineLyricsClearFailed =>
+      'Impossible d’effacer les paroles enregistrées';
+
+  @override
+  String get settingsOnlineLyricsCredit => 'À propos de LRCLIB';
+
+  @override
+  String get settingsOnlineLyricsCreditHint =>
+      'Les paroles sont partagées par la communauté LRCLIB. Les paroles fausses ou manquantes peuvent être corrigées sur lrclib.net.';
+
+  @override
+  String get lyricsFromLrclib => 'Paroles de LRCLIB';
+
+  @override
+  String get lyricsWrongMatch => 'Mauvaises paroles ?';
+
+  @override
+  String get lyricsWrongMatchHidden =>
+      'Masquées. Linthra ne les cherchera plus pour cette chanson.';
 }

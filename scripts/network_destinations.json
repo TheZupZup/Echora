@@ -149,12 +149,13 @@
         "lib/data/repositories/shared_preferences_cast_receiver_pin_store.dart",
         "lib/features/player/cast/cast_providers.dart",
         "linux/packaging/io.github.thezupzup.linthra.metainfo.xml",
+        "native/linthra_core/src/lrclib.rs",
         "third_party/just_audio/android/src/main/java/com/ryanheise/just_audio/AudioPlayer.java",
         "third_party/just_audio/lib/just_audio.dart",
         "third_party/just_audio_media_kit/lib/just_audio_media_kit.dart",
         "third_party/just_audio_media_kit/lib/mediakit_player.dart"
       ],
-      "rationale": "Issue links in doc comments (Linthra's own and upstream's), plus the homepage, bug tracker and source links in the AppStream metadata that software centres display."
+      "rationale": "Issue links in doc comments (Linthra's own and upstream's), plus the homepage, bug tracker and source links in the AppStream metadata that software centres display, and the project link inside the User-Agent the LRCLIB lyrics lookup sends."
     },
     {
       "host": "graphics.stanford.edu",
@@ -183,6 +184,25 @@
         "lib/features/settings/about/support_section.dart"
       ],
       "rationale": "The support address (support@linthra.ca). Contact and Report a bug open a draft in the user's mail app; Linthra sends nothing itself and never contacts linthra.ca."
+    },
+    {
+      "host": "lrclib.net",
+      "kind": "app-request",
+      "trigger": "automatic-after-opt-in",
+      "builds": "all",
+      "paths": [
+        "native/linthra_core/src/lrclib.rs"
+      ],
+      "rationale": "LRCLIB, the community lyrics database. Only after the user turns on Find synced lyrics online (off by default), and only for a song whose own lyrics (sidecar, server) are missing when the lyrics view asks for them: one GET /api/get, and /api/search on a 404, sending title, artist, album and length. Answers are cached on the device; no bulk lookups."
+    },
+    {
+      "host": "lrclib.net",
+      "kind": "browser-link",
+      "builds": "all",
+      "paths": [
+        "lib/features/settings/playback/online_lyrics_settings_section.dart"
+      ],
+      "rationale": "About LRCLIB link in the Lyrics settings card, where wrong or missing lyrics can be fixed. Opens in the browser when tapped."
     },
     {
       "host": "mpv.io",

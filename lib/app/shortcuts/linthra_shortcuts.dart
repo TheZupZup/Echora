@@ -13,7 +13,6 @@ import '../../features/player/player_providers.dart';
 import '../../features/player/widgets/queue_sheet.dart';
 import '../../shared/focus/text_editing_focus.dart';
 import '../routes.dart';
-import 'keyboard_shortcuts_controller.dart';
 import 'shortcut_action.dart';
 import 'shortcut_binding.dart';
 import 'shortcut_intents.dart';
