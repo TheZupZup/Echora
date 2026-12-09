@@ -2549,18 +2549,6 @@ abstract class AppLocalizations {
   /// **'When the same song is available from more than one place, play it from this source. If that source does not have the song, Linthra uses another available copy.'**
   String get providerDefaultSourceHint;
 
-  /// No description provided for @providerStrategy.
-  ///
-  /// In en, this message translates to:
-  /// **'Playback source strategy'**
-  String get providerStrategy;
-
-  /// No description provided for @providerStrategyHint.
-  ///
-  /// In en, this message translates to:
-  /// **'When the same song is available from more than one place, choose which copy Linthra plays first. If that copy fails, Linthra still falls back to another one.'**
-  String get providerStrategyHint;
-
   /// No description provided for @foldersBack.
   ///
   /// In en, this message translates to:

@@ -1490,13 +1490,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Quand le même titre est disponible à plusieurs endroits, il est lu depuis cette source. Si elle n’a pas le titre, Linthra utilise une autre copie disponible.';
 
   @override
-  String get providerStrategy => 'Stratégie de source de lecture';
-
-  @override
-  String get providerStrategyHint =>
-      'Quand le même titre est disponible à plusieurs endroits, choisissez quelle copie Linthra lit en premier. Si cette copie échoue, Linthra se rabat tout de même sur une autre.';
-
-  @override
   String get foldersBack => 'Retour au dossier précédent';
 
   @override
