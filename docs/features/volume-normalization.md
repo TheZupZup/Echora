@@ -4,7 +4,7 @@ Linthra can even out the loudness of tracks during playback so a quiet ballad
 and a loud single sit closer together, instead of you reaching for the volume
 between songs. It does this with **ReplayGain** metadata and is **off by
 default** — audio is never altered unless you turn it on in
-**Settings → Playback → Normalize volume**.
+**Settings → Music & playback → Audio → Normalize volume**.
 
 ## What it does
 

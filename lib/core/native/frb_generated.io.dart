@@ -62,14 +62,6 @@ abstract class LinthraBridgeApiImplPlatform
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayerPtr;
 
   CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_NotificationDeliveryPtr => wire
-          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDeliveryPtr;
-
-  CrossPlatformFinalizerArg
-      get rust_arc_decrement_strong_count_NotificationPacerPtr => wire
-          ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacerPtr;
-
-  CrossPlatformFinalizerArg
       get rust_arc_decrement_strong_count_OfflineDraftPtr => wire
           ._rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraftPtr;
 
@@ -114,16 +106,6 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   MprisPlayer
       dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
-          dynamic raw);
-
-  @protected
-  NotificationDelivery
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          dynamic raw);
-
-  @protected
-  NotificationPacer
-      dco_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
           dynamic raw);
 
   @protected
@@ -172,16 +154,6 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
-  NotificationDelivery
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          dynamic raw);
-
-  @protected
-  NotificationPacer
-      dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-          dynamic raw);
-
-  @protected
   OfflineDraft
       dco_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           dynamic raw);
@@ -217,11 +189,6 @@ abstract class LinthraBridgeApiImplPlatform
           dynamic raw);
 
   @protected
-  NotificationDelivery
-      dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          dynamic raw);
-
-  @protected
   OfflineDraft
       dco_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           dynamic raw);
@@ -254,16 +221,6 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   MprisPlayer
       dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
-          dynamic raw);
-
-  @protected
-  NotificationDelivery
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          dynamic raw);
-
-  @protected
-  NotificationPacer
-      dco_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
           dynamic raw);
 
   @protected
@@ -423,9 +380,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   MprisTrack dco_decode_box_autoadd_mpris_track(dynamic raw);
-
-  @protected
-  NotificationRoute dco_decode_box_autoadd_notification_route(dynamic raw);
 
   @protected
   OfflineFaults dco_decode_box_autoadd_offline_faults(dynamic raw);
@@ -700,9 +654,6 @@ abstract class LinthraBridgeApiImplPlatform
   List<MediaSpanData> dco_decode_list_media_span_data(dynamic raw);
 
   @protected
-  List<NotificationRoute> dco_decode_list_notification_route(dynamic raw);
-
-  @protected
   List<FileStamp?> dco_decode_list_opt_box_autoadd_file_stamp(dynamic raw);
 
   @protected
@@ -910,18 +861,6 @@ abstract class LinthraBridgeApiImplPlatform
   MprisTrack dco_decode_mpris_track(dynamic raw);
 
   @protected
-  NotificationImage dco_decode_notification_image(dynamic raw);
-
-  @protected
-  NotificationOutcome dco_decode_notification_outcome(dynamic raw);
-
-  @protected
-  NotificationRoute dco_decode_notification_route(dynamic raw);
-
-  @protected
-  NowPlayingContent dco_decode_now_playing_content(dynamic raw);
-
-  @protected
   OfflineFaults dco_decode_offline_faults(dynamic raw);
 
   @protected
@@ -999,9 +938,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   MprisTrack? dco_decode_opt_box_autoadd_mpris_track(dynamic raw);
-
-  @protected
-  NotificationRoute? dco_decode_opt_box_autoadd_notification_route(dynamic raw);
 
   @protected
   OfflineFaults? dco_decode_opt_box_autoadd_offline_faults(dynamic raw);
@@ -1093,9 +1029,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   List<SubsonicLyricLine>? dco_decode_opt_list_subsonic_lyric_line(dynamic raw);
-
-  @protected
-  PacerStep dco_decode_pacer_step(dynamic raw);
 
   @protected
   PlAction dco_decode_pl_action(dynamic raw);
@@ -1195,9 +1128,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   PlexStatus dco_decode_plex_status(dynamic raw);
-
-  @protected
-  PortalTakes dco_decode_portal_takes(dynamic raw);
 
   @protected
   ReachabilityStatus dco_decode_reachability_status(dynamic raw);
@@ -1388,16 +1318,6 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
-  NotificationDelivery
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          SseDeserializer deserializer);
-
-  @protected
-  NotificationPacer
-      sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-          SseDeserializer deserializer);
-
-  @protected
   OfflineDraft
       sse_decode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           SseDeserializer deserializer);
@@ -1443,16 +1363,6 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
-  NotificationDelivery
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          SseDeserializer deserializer);
-
-  @protected
-  NotificationPacer
-      sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-          SseDeserializer deserializer);
-
-  @protected
   OfflineDraft
       sse_decode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           SseDeserializer deserializer);
@@ -1488,11 +1398,6 @@ abstract class LinthraBridgeApiImplPlatform
           SseDeserializer deserializer);
 
   @protected
-  NotificationDelivery
-      sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          SseDeserializer deserializer);
-
-  @protected
   OfflineDraft
       sse_decode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           SseDeserializer deserializer);
@@ -1525,16 +1430,6 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   MprisPlayer
       sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
-          SseDeserializer deserializer);
-
-  @protected
-  NotificationDelivery
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          SseDeserializer deserializer);
-
-  @protected
-  NotificationPacer
-      sse_decode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
           SseDeserializer deserializer);
 
   @protected
@@ -1705,10 +1600,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   MprisTrack sse_decode_box_autoadd_mpris_track(SseDeserializer deserializer);
-
-  @protected
-  NotificationRoute sse_decode_box_autoadd_notification_route(
-      SseDeserializer deserializer);
 
   @protected
   OfflineFaults sse_decode_box_autoadd_offline_faults(
@@ -2014,10 +1905,6 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
-  List<NotificationRoute> sse_decode_list_notification_route(
-      SseDeserializer deserializer);
-
-  @protected
   List<FileStamp?> sse_decode_list_opt_box_autoadd_file_stamp(
       SseDeserializer deserializer);
 
@@ -2254,20 +2141,6 @@ abstract class LinthraBridgeApiImplPlatform
   MprisTrack sse_decode_mpris_track(SseDeserializer deserializer);
 
   @protected
-  NotificationImage sse_decode_notification_image(SseDeserializer deserializer);
-
-  @protected
-  NotificationOutcome sse_decode_notification_outcome(
-      SseDeserializer deserializer);
-
-  @protected
-  NotificationRoute sse_decode_notification_route(SseDeserializer deserializer);
-
-  @protected
-  NowPlayingContent sse_decode_now_playing_content(
-      SseDeserializer deserializer);
-
-  @protected
   OfflineFaults sse_decode_offline_faults(SseDeserializer deserializer);
 
   @protected
@@ -2357,10 +2230,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   MprisTrack? sse_decode_opt_box_autoadd_mpris_track(
-      SseDeserializer deserializer);
-
-  @protected
-  NotificationRoute? sse_decode_opt_box_autoadd_notification_route(
       SseDeserializer deserializer);
 
   @protected
@@ -2474,9 +2343,6 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
-  PacerStep sse_decode_pacer_step(SseDeserializer deserializer);
-
-  @protected
   PlAction sse_decode_pl_action(SseDeserializer deserializer);
 
   @protected
@@ -2578,9 +2444,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   PlexStatus sse_decode_plex_status(SseDeserializer deserializer);
-
-  @protected
-  PortalTakes sse_decode_portal_takes(SseDeserializer deserializer);
 
   @protected
   ReachabilityStatus sse_decode_reachability_status(
@@ -2784,16 +2647,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          NotificationDelivery self, SseSerializer serializer);
-
-  @protected
-  void
-      sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-          NotificationPacer self, SseSerializer serializer);
-
-  @protected
-  void
       sse_encode_Auto_Owned_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           OfflineDraft self, SseSerializer serializer);
 
@@ -2839,16 +2692,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          NotificationDelivery self, SseSerializer serializer);
-
-  @protected
-  void
-      sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-          NotificationPacer self, SseSerializer serializer);
-
-  @protected
-  void
       sse_encode_Auto_RefMut_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           OfflineDraft self, SseSerializer serializer);
 
@@ -2884,11 +2727,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void
-      sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          NotificationDelivery self, SseSerializer serializer);
-
-  @protected
-  void
       sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerOfflineDraft(
           OfflineDraft self, SseSerializer serializer);
 
@@ -2921,16 +2759,6 @@ abstract class LinthraBridgeApiImplPlatform
   void
       sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer(
           MprisPlayer self, SseSerializer serializer);
-
-  @protected
-  void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-          NotificationDelivery self, SseSerializer serializer);
-
-  @protected
-  void
-      sse_encode_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-          NotificationPacer self, SseSerializer serializer);
 
   @protected
   void
@@ -3111,10 +2939,6 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_mpris_track(
       MprisTrack self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_box_autoadd_notification_route(
-      NotificationRoute self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_offline_faults(
@@ -3442,10 +3266,6 @@ abstract class LinthraBridgeApiImplPlatform
       List<MediaSpanData> self, SseSerializer serializer);
 
   @protected
-  void sse_encode_list_notification_route(
-      List<NotificationRoute> self, SseSerializer serializer);
-
-  @protected
   void sse_encode_list_opt_box_autoadd_file_stamp(
       List<FileStamp?> self, SseSerializer serializer);
 
@@ -3699,22 +3519,6 @@ abstract class LinthraBridgeApiImplPlatform
   void sse_encode_mpris_track(MprisTrack self, SseSerializer serializer);
 
   @protected
-  void sse_encode_notification_image(
-      NotificationImage self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_notification_outcome(
-      NotificationOutcome self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_notification_route(
-      NotificationRoute self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_now_playing_content(
-      NowPlayingContent self, SseSerializer serializer);
-
-  @protected
   void sse_encode_offline_faults(OfflineFaults self, SseSerializer serializer);
 
   @protected
@@ -3808,10 +3612,6 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_mpris_track(
       MprisTrack? self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_opt_box_autoadd_notification_route(
-      NotificationRoute? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_offline_faults(
@@ -3926,9 +3726,6 @@ abstract class LinthraBridgeApiImplPlatform
       List<SubsonicLyricLine>? self, SseSerializer serializer);
 
   @protected
-  void sse_encode_pacer_step(PacerStep self, SseSerializer serializer);
-
-  @protected
   void sse_encode_pl_action(PlAction self, SseSerializer serializer);
 
   @protected
@@ -4034,9 +3831,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   void sse_encode_plex_status(PlexStatus self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_portal_takes(PortalTakes self, SseSerializer serializer);
 
   @protected
   void sse_encode_reachability_status(
@@ -4372,70 +4166,6 @@ class LinthraBridgeWire implements BaseWire {
           'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer');
   late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayer =
       _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerMprisPlayerPtr
-          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
-
-  void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-    ffi.Pointer<ffi.Void> ptr,
-  ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-      ptr,
-    );
-  }
-
-  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDeliveryPtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery');
-  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery =
-      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDeliveryPtr
-          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
-
-  void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-    ffi.Pointer<ffi.Void> ptr,
-  ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery(
-      ptr,
-    );
-  }
-
-  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDeliveryPtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery');
-  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDelivery =
-      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationDeliveryPtr
-          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
-
-  void
-      rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-    ffi.Pointer<ffi.Void> ptr,
-  ) {
-    return _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-      ptr,
-    );
-  }
-
-  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacerPtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-          'frbgen_linthra_rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer');
-  late final _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer =
-      _rust_arc_increment_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacerPtr
-          .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
-
-  void
-      rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-    ffi.Pointer<ffi.Void> ptr,
-  ) {
-    return _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer(
-      ptr,
-    );
-  }
-
-  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacerPtr =
-      _lookup<ffi.NativeFunction<ffi.Void Function(ffi.Pointer<ffi.Void>)>>(
-          'frbgen_linthra_rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer');
-  late final _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacer =
-      _rust_arc_decrement_strong_count_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerNotificationPacerPtr
           .asFunction<void Function(ffi.Pointer<ffi.Void>)>();
 
   void
