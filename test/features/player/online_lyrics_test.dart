@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:http/http.dart' as http;
 import 'package:linthra/core/models/lyrics.dart';
 import 'package:linthra/core/models/track.dart';
 import 'package:linthra/core/services/lrclib_lyrics_client.dart';
@@ -48,7 +47,6 @@ class _MapLyricsService implements LyricsService {
 class _RecordingLrclib extends LrclibLyricsClient {
   _RecordingLrclib()
       : super(
-          transport: http.Client.new,
           isEnabled: () async => false,
           cacheDirectory: () async => '',
           appVersion: 'test',

@@ -18,11 +18,14 @@
 //! User-Agent [user_agent] writes. Nothing about the device, the account or
 //! the server the song came from.
 
+use std::collections::HashMap;
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, OnceLock};
 use std::time::SystemTime;
 
+use crate::http;
 use crate::lyrics;
 use crate::subsonic::json::{self, Value};
 use crate::url;
@@ -336,6 +339,170 @@ fn collapse(text: &str) -> String {
 
 fn rounded_seconds(ms: i64) -> i64 {
     (ms + 500) / 1000
+}
+
+// The whole lookup, as the lyrics view asks for it: the cache first, then
+// LRCLIB unless it asked us to wait, and whatever it answered kept.
+
+/// An answer: its status, body and `Retry-After`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Reply {
+    pub status: i64,
+    pub body: Vec<u8>,
+    pub retry_after: Option<String>,
+}
+
+/// One request: its URL and User-Agent in, the answer out, or none when no
+/// answer came (offline, timed out).
+pub type Send<'a> = dyn Fn(&str, &str) -> Option<Reply> + 'a;
+
+/// When each LRCLIB (by base URL) may be asked again after a 429 or 503.
+fn quiet_until() -> &'static Mutex<HashMap<String, i64>> {
+    static QUIET: OnceLock<Mutex<HashMap<String, i64>>> = OnceLock::new();
+    QUIET.get_or_init(Mutex::default)
+}
+
+fn song_locks() -> &'static Mutex<HashMap<String, Arc<Mutex<()>>>> {
+    static LOCKS: OnceLock<Mutex<HashMap<String, Arc<Mutex<()>>>>> = OnceLock::new();
+    LOCKS.get_or_init(Mutex::default)
+}
+
+/// One lock per song being looked up, so a second ask for the same song
+/// waits for the first and then reads its answer from the cache instead of
+/// asking again.
+fn song_lock(key: &str) -> Arc<Mutex<()>> {
+    lock(song_locks())
+        .entry(key.to_string())
+        .or_default()
+        .clone()
+}
+
+/// Lets go of `key`'s lock once nobody else is waiting on it.
+fn forget_song_lock(key: &str, held: Arc<Mutex<()>>) {
+    let mut locks = lock(song_locks());
+    // The map's copy and ours: nobody else holds or waits on it.
+    if Arc::strong_count(&held) == 2 {
+        locks.remove(key);
+    }
+}
+
+fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    // A panic elsewhere while holding it leaves the data as it was: still
+    // usable, so carry on rather than fail every later lookup.
+    mutex
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner())
+}
+
+/// The song's lyrics: from the cache when it has an answer, else from
+/// LRCLIB at `base` through `send`, which is then kept in `dir`. None for no
+/// lyrics, a dismissed match, a wait LRCLIB asked for, or any failure.
+pub fn look_up(
+    query: &Query,
+    base: &str,
+    app_version: &str,
+    dir: &Path,
+    now_ms: i64,
+    send: &Send<'_>,
+) -> Option<Found> {
+    let key = query.cache_key();
+    let song = song_lock(&key);
+    let found = {
+        let _asking = lock(&song);
+        look_up_locked(query, base, app_version, dir, now_ms, &key, send)
+    };
+    forget_song_lock(&key, song);
+    found
+}
+
+fn look_up_locked(
+    query: &Query,
+    base: &str,
+    app_version: &str,
+    dir: &Path,
+    now_ms: i64,
+    key: &str,
+    send: &Send<'_>,
+) -> Option<Found> {
+    match cache_read(dir, key, now_ms) {
+        Cached::Found(found) => return Some(found),
+        Cached::Missing | Cached::Dismissed => return None,
+        Cached::Absent => {}
+    }
+    if lock(quiet_until())
+        .get(base)
+        .is_some_and(|&until| now_ms < until)
+    {
+        return None;
+    }
+    let agent = user_agent(app_version);
+    let ask =
+        |url: &str, read: fn(&Query, i64, &[u8], Option<&str>) -> Answer| match send(url, &agent) {
+            Some(reply) => read(
+                query,
+                reply.status,
+                &reply.body,
+                reply.retry_after.as_deref(),
+            ),
+            None => Answer::Failed,
+        };
+    let mut answer = ask(&query.get_url(base), read_get);
+    if answer == Answer::Search {
+        answer = ask(&query.search_url(base), read_search);
+    }
+    match answer {
+        Answer::RetryAfter(ms) => {
+            lock(quiet_until()).insert(base.to_string(), now_ms.saturating_add(ms));
+            None
+        }
+        Answer::Found(_) | Answer::Missing => {
+            // Not kept is only asked again next time.
+            let _ = cache_write(dir, key, &answer, now_ms, MAX_CACHE_ENTRIES);
+            match answer {
+                Answer::Found(found) => Some(found),
+                _ => None,
+            }
+        }
+        Answer::Search | Answer::Failed => None,
+    }
+}
+
+/// [Send] over the app's HTTP stack: a GET with the User-Agent, its body
+/// read up to one byte past [MAX_ANSWER_BYTES] so an oversized answer is
+/// told apart and turned down.
+pub fn send_http(url: &str, user_agent: &str) -> Option<Reply> {
+    let request = http::Request {
+        method: http::Method::Get,
+        url: url.to_string(),
+        headers: vec![
+            ("user-agent".to_string(), user_agent.to_string()),
+            ("accept".to_string(), "application/json".to_string()),
+        ],
+        body: None,
+        follow_redirects: true,
+        transfer: http::Transfer::Answer,
+    };
+    let mut opened = http::open(&request).ok()?;
+    let retry_after = opened
+        .head
+        .headers
+        .iter()
+        .find(|(name, _)| name == "retry-after")
+        .map(|(_, value)| value.clone());
+    let mut body = Vec::new();
+    let mut buf = [0u8; 16 * 1024];
+    while body.len() <= MAX_ANSWER_BYTES {
+        let n = opened.read(&mut buf).ok()?;
+        if n == 0 {
+            break;
+        }
+        body.extend_from_slice(&buf[..n]);
+    }
+    Some(Reply {
+        status: i64::from(opened.head.status),
+        body,
+        retry_after,
+    })
 }
 
 // The cache: one small file per song in a folder of its own. `<key>.lyrics`
@@ -934,6 +1101,179 @@ mod tests {
         assert_eq!(left.len(), 9);
         assert!(left.iter().all(|k| *k != &keys[1] && *k != &keys[2]));
         assert_eq!(cache_read(&dir, &keys[0], 1), Cached::Dismissed);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    fn reply(status: i64, body: Vec<u8>, retry_after: Option<String>) -> Option<Reply> {
+        Some(Reply {
+            status,
+            body,
+            retry_after,
+        })
+    }
+
+    type Answers = Box<dyn Fn(&str) -> Option<Reply>>;
+
+    /// A fake LRCLIB: answers by path, counts the asks.
+    struct Fake {
+        asks: std::cell::RefCell<Vec<String>>,
+        answer: Answers,
+    }
+
+    impl Fake {
+        fn new(answer: impl Fn(&str) -> Option<Reply> + 'static) -> Fake {
+            Fake {
+                asks: Default::default(),
+                answer: Box::new(answer),
+            }
+        }
+
+        fn send(&self, url: &str, agent: &str) -> Option<Reply> {
+            assert_eq!(agent, "Linthra/1.0 (https://github.com/TheZupZup/Linthra)");
+            let path = url.split('?').next().unwrap();
+            let path = path[path.find("/api/").unwrap()..].to_string();
+            self.asks.borrow_mut().push(path.clone());
+            (self.answer)(&path)
+        }
+
+        fn count(&self) -> usize {
+            self.asks.borrow().len()
+        }
+    }
+
+    fn look(fake: &Fake, base: &str, dir: &Path, now_ms: i64) -> Option<Found> {
+        look_up(&query(), base, "1.0", dir, now_ms, &|u, a| fake.send(u, a))
+    }
+
+    #[test]
+    fn a_lookup_asks_once_then_answers_from_the_cache() {
+        let dir = temp_dir("lookup-cache");
+        let body = record("Bohemian Rhapsody", "Queen", 354.0, Some(SYNCED), None);
+        let fake = Fake::new(move |_| reply(200, body.clone().into_bytes(), None));
+        let base = "http://lookup-cache.test";
+        assert_eq!(
+            look(&fake, base, &dir, 10),
+            Some(Found::Synced(SYNCED.into()))
+        );
+        assert_eq!(
+            look(&fake, base, &dir, 20),
+            Some(Found::Synced(SYNCED.into()))
+        );
+        assert_eq!(fake.count(), 1);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_404_goes_to_search_and_a_miss_is_kept() {
+        let dir = temp_dir("lookup-miss");
+        let fake = Fake::new(|path| {
+            if path == "/api/get" {
+                reply(404, b"{}".to_vec(), None)
+            } else {
+                reply(200, b"[]".to_vec(), None)
+            }
+        });
+        let base = "http://lookup-miss.test";
+        assert_eq!(look(&fake, base, &dir, 0), None);
+        assert_eq!(*fake.asks.borrow(), vec!["/api/get", "/api/search"]);
+        assert_eq!(look(&fake, base, &dir, MISSING_TTL_MS - 1), None);
+        assert_eq!(fake.count(), 2);
+        look(&fake, base, &dir, MISSING_TTL_MS);
+        assert_eq!(fake.count(), 4);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_429_keeps_every_song_away_until_its_wait_is_over() {
+        let dir = temp_dir("lookup-429");
+        let calls = std::rc::Rc::new(std::cell::Cell::new(0));
+        let seen = calls.clone();
+        let body = record("Bohemian Rhapsody", "Queen", 354.0, Some(SYNCED), None);
+        let fake = Fake::new(move |_| {
+            seen.set(seen.get() + 1);
+            if seen.get() == 1 {
+                reply(429, Vec::new(), Some("30".into()))
+            } else {
+                reply(200, body.clone().into_bytes(), None)
+            }
+        });
+        let base = "http://lookup-429.test";
+        assert_eq!(look(&fake, base, &dir, 1_000), None);
+        assert_eq!(look(&fake, base, &dir, 30_999), None);
+        assert_eq!(calls.get(), 1);
+        // Another LRCLIB isn't held up by this one's wait.
+        assert!(look(&fake, "http://lookup-429-other.test", &dir, 2_000).is_some());
+        let _ = fs::remove_dir_all(&dir);
+        assert!(look(&fake, base, &dir, 31_000).is_some());
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn failures_are_not_kept() {
+        let dir = temp_dir("lookup-fail");
+        let fake = Fake::new(|_| None);
+        assert_eq!(look(&fake, "http://lookup-fail.test", &dir, 0), None);
+        assert_eq!(look(&fake, "http://lookup-fail.test", &dir, 1), None);
+        assert_eq!(fake.count(), 2);
+        let broken = Fake::new(|_| reply(500, b"{}".to_vec(), None));
+        assert_eq!(look(&broken, "http://lookup-fail.test", &dir, 2), None);
+        assert_eq!(look(&broken, "http://lookup-fail.test", &dir, 3), None);
+        assert_eq!(broken.count(), 2);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_dismissed_song_is_never_asked_about() {
+        let dir = temp_dir("lookup-dismiss");
+        cache_dismiss(&dir, &query().cache_key()).unwrap();
+        let fake = Fake::new(|_| panic!("asked"));
+        assert_eq!(look(&fake, "http://lookup-dismiss.test", &dir, 0), None);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn an_unwritable_cache_still_gives_the_lyrics() {
+        let dir = temp_dir("lookup-unwritable");
+        fs::create_dir_all(dir.parent().unwrap()).unwrap();
+        fs::write(&dir, b"a file, not a folder").unwrap();
+        let body = record("Bohemian Rhapsody", "Queen", 354.0, None, Some("p"));
+        let fake = Fake::new(move |_| reply(200, body.clone().into_bytes(), None));
+        assert_eq!(
+            look(&fake, "http://lookup-unwritable.test", &dir, 0),
+            Some(Found::Plain("p".into()))
+        );
+        let _ = fs::remove_file(&dir);
+    }
+
+    #[test]
+    fn two_asks_for_one_song_at_once_send_one_request() {
+        let dir = temp_dir("lookup-together");
+        let asks = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let body = record("Bohemian Rhapsody", "Queen", 354.0, Some(SYNCED), None);
+        let threads: Vec<_> = (0..4)
+            .map(|_| {
+                let (dir, asks, body) = (dir.clone(), asks.clone(), body.clone());
+                std::thread::spawn(move || {
+                    let send = |_: &str, _: &str| {
+                        asks.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+                        std::thread::sleep(std::time::Duration::from_millis(50));
+                        reply(200, body.clone().into_bytes(), None)
+                    };
+                    look_up(
+                        &query(),
+                        "http://lookup-together.test",
+                        "1.0",
+                        &dir,
+                        0,
+                        &send,
+                    )
+                })
+            })
+            .collect();
+        for t in threads {
+            assert!(t.join().unwrap().is_some());
+        }
+        assert_eq!(asks.load(std::sync::atomic::Ordering::SeqCst), 1);
         let _ = fs::remove_dir_all(&dir);
     }
 }

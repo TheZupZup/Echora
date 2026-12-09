@@ -278,6 +278,10 @@ abstract class LinthraBridgeApiImplPlatform
   RustStreamSink<HttpPart> dco_decode_StreamSink_http_part_Sse(dynamic raw);
 
   @protected
+  RustStreamSink<LrclibLyrics> dco_decode_StreamSink_lrclib_lyrics_Sse(
+      dynamic raw);
+
+  @protected
   RustStreamSink<int> dco_decode_StreamSink_u_32_Sse(dynamic raw);
 
   @protected
@@ -397,12 +401,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   LocalRootFaultKind dco_decode_box_autoadd_local_root_fault_kind(dynamic raw);
-
-  @protected
-  LrclibAnswer dco_decode_box_autoadd_lrclib_answer(dynamic raw);
-
-  @protected
-  LrclibRequests dco_decode_box_autoadd_lrclib_requests(dynamic raw);
 
   @protected
   LrclibTrack dco_decode_box_autoadd_lrclib_track(dynamic raw);
@@ -690,6 +688,9 @@ abstract class LinthraBridgeApiImplPlatform
   List<LocalTrackTags> dco_decode_list_local_track_tags(dynamic raw);
 
   @protected
+  List<LrclibLine> dco_decode_list_lrclib_line(dynamic raw);
+
+  @protected
   List<LyricsLine> dco_decode_list_lyrics_line(dynamic raw);
 
   @protected
@@ -873,19 +874,10 @@ abstract class LinthraBridgeApiImplPlatform
   LocalTrackTags dco_decode_local_track_tags(dynamic raw);
 
   @protected
-  LrclibAnswer dco_decode_lrclib_answer(dynamic raw);
+  LrclibLine dco_decode_lrclib_line(dynamic raw);
 
   @protected
-  LrclibAnswerKind dco_decode_lrclib_answer_kind(dynamic raw);
-
-  @protected
-  LrclibCached dco_decode_lrclib_cached(dynamic raw);
-
-  @protected
-  LrclibCachedKind dco_decode_lrclib_cached_kind(dynamic raw);
-
-  @protected
-  LrclibRequests dco_decode_lrclib_requests(dynamic raw);
+  LrclibLyrics dco_decode_lrclib_lyrics(dynamic raw);
 
   @protected
   LrclibTrack dco_decode_lrclib_track(dynamic raw);
@@ -1012,9 +1004,6 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   LocalRootFaultKind? dco_decode_opt_box_autoadd_local_root_fault_kind(
       dynamic raw);
-
-  @protected
-  LrclibRequests? dco_decode_opt_box_autoadd_lrclib_requests(dynamic raw);
 
   @protected
   MediaBrowsePageData? dco_decode_opt_box_autoadd_media_browse_page_data(
@@ -1584,6 +1573,10 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  RustStreamSink<LrclibLyrics> sse_decode_StreamSink_lrclib_lyrics_Sse(
+      SseDeserializer deserializer);
+
+  @protected
   RustStreamSink<int> sse_decode_StreamSink_u_32_Sse(
       SseDeserializer deserializer);
 
@@ -1712,14 +1705,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   LocalRootFaultKind sse_decode_box_autoadd_local_root_fault_kind(
-      SseDeserializer deserializer);
-
-  @protected
-  LrclibAnswer sse_decode_box_autoadd_lrclib_answer(
-      SseDeserializer deserializer);
-
-  @protected
-  LrclibRequests sse_decode_box_autoadd_lrclib_requests(
       SseDeserializer deserializer);
 
   @protected
@@ -2039,6 +2024,9 @@ abstract class LinthraBridgeApiImplPlatform
       SseDeserializer deserializer);
 
   @protected
+  List<LrclibLine> sse_decode_list_lrclib_line(SseDeserializer deserializer);
+
+  @protected
   List<LyricsLine> sse_decode_list_lyrics_line(SseDeserializer deserializer);
 
   @protected
@@ -2253,19 +2241,10 @@ abstract class LinthraBridgeApiImplPlatform
   LocalTrackTags sse_decode_local_track_tags(SseDeserializer deserializer);
 
   @protected
-  LrclibAnswer sse_decode_lrclib_answer(SseDeserializer deserializer);
+  LrclibLine sse_decode_lrclib_line(SseDeserializer deserializer);
 
   @protected
-  LrclibAnswerKind sse_decode_lrclib_answer_kind(SseDeserializer deserializer);
-
-  @protected
-  LrclibCached sse_decode_lrclib_cached(SseDeserializer deserializer);
-
-  @protected
-  LrclibCachedKind sse_decode_lrclib_cached_kind(SseDeserializer deserializer);
-
-  @protected
-  LrclibRequests sse_decode_lrclib_requests(SseDeserializer deserializer);
+  LrclibLyrics sse_decode_lrclib_lyrics(SseDeserializer deserializer);
 
   @protected
   LrclibTrack sse_decode_lrclib_track(SseDeserializer deserializer);
@@ -2406,10 +2385,6 @@ abstract class LinthraBridgeApiImplPlatform
 
   @protected
   LocalRootFaultKind? sse_decode_opt_box_autoadd_local_root_fault_kind(
-      SseDeserializer deserializer);
-
-  @protected
-  LrclibRequests? sse_decode_opt_box_autoadd_lrclib_requests(
       SseDeserializer deserializer);
 
   @protected
@@ -3016,6 +2991,10 @@ abstract class LinthraBridgeApiImplPlatform
       RustStreamSink<HttpPart> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_StreamSink_lrclib_lyrics_Sse(
+      RustStreamSink<LrclibLyrics> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_StreamSink_u_32_Sse(
       RustStreamSink<int> self, SseSerializer serializer);
 
@@ -3155,14 +3134,6 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_box_autoadd_local_root_fault_kind(
       LocalRootFaultKind self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_box_autoadd_lrclib_answer(
-      LrclibAnswer self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_box_autoadd_lrclib_requests(
-      LrclibRequests self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_lrclib_track(
@@ -3505,6 +3476,10 @@ abstract class LinthraBridgeApiImplPlatform
       List<LocalTrackTags> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_lrclib_line(
+      List<LrclibLine> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_lyrics_line(
       List<LyricsLine> self, SseSerializer serializer);
 
@@ -3735,22 +3710,10 @@ abstract class LinthraBridgeApiImplPlatform
       LocalTrackTags self, SseSerializer serializer);
 
   @protected
-  void sse_encode_lrclib_answer(LrclibAnswer self, SseSerializer serializer);
+  void sse_encode_lrclib_line(LrclibLine self, SseSerializer serializer);
 
   @protected
-  void sse_encode_lrclib_answer_kind(
-      LrclibAnswerKind self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_lrclib_cached(LrclibCached self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_lrclib_cached_kind(
-      LrclibCachedKind self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_lrclib_requests(
-      LrclibRequests self, SseSerializer serializer);
+  void sse_encode_lrclib_lyrics(LrclibLyrics self, SseSerializer serializer);
 
   @protected
   void sse_encode_lrclib_track(LrclibTrack self, SseSerializer serializer);
@@ -3899,10 +3862,6 @@ abstract class LinthraBridgeApiImplPlatform
   @protected
   void sse_encode_opt_box_autoadd_local_root_fault_kind(
       LocalRootFaultKind? self, SseSerializer serializer);
-
-  @protected
-  void sse_encode_opt_box_autoadd_lrclib_requests(
-      LrclibRequests? self, SseSerializer serializer);
 
   @protected
   void sse_encode_opt_box_autoadd_media_browse_page_data(

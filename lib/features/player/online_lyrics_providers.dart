@@ -7,7 +7,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/app_info.dart';
 import '../../core/services/lrclib_lyrics_client.dart';
-import '../settings/local_network/local_network_providers.dart';
 import 'lyrics_providers.dart';
 
 /// Whether Linthra may ask LRCLIB (lrclib.net) for lyrics a track doesn't
@@ -72,7 +71,6 @@ final lrclibLyricsClientProvider = Provider<LrclibLyricsClient>((ref) {
   final OnlineLyricsPreference preference =
       ref.watch(onlineLyricsPreferenceProvider);
   return LrclibLyricsClient(
-    transport: ref.watch(serverTransportProvider),
     isEnabled: preference.enabled,
     cacheDirectory: defaultLrclibCacheDirectory,
     appVersion: AppInfo.version,
