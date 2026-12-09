@@ -460,7 +460,7 @@ that recorded patch.
 
 ### Audio output device
 
-Settings → Music & playback → **Audio output** lists the outputs the host offers
+Settings → Music & playback → Audio → **Audio output** lists the outputs the host offers
 (speakers, headset, HDMI, a USB DAC) and moves playback onto the one the
 listener picks ([issue #402](https://github.com/TheZupZup/Linthra/issues/402)).
 Nothing goes around the backend: the list *is* libmpv's `audio-device-list`, and
@@ -609,7 +609,7 @@ undeclared network access to an isolated `flatpak-builder` build.
 
 ### Audio quality
 
-Settings → Music & playback → **Show audio quality** (off by default) adds a
+Settings → Appearance → **Show audio quality** (off by default) adds a
 line under "Playing from …" on Now Playing, like `FLAC · Lossless · 44.1 kHz`
 or `MP3 · 44.1 kHz · 320 kbps`. It describes the stream libmpv is decoding,
 not the catalog entry, so a Subsonic transcode reads as the transcode and a
@@ -854,7 +854,6 @@ started on top of the first.
 | Media notification + `POST_NOTIFICATIONS` | Android-only, by design | There is no equivalent gate on Linux; desktop controls come from MPRIS instead, and a Linux notification needs no runtime permission. |
 | Metered connections | Supported | Downloads and smart pre-cache follow Settings → Network's mobile data choice on a metered connection, the same rule as Android. Linux has no Android network channel, so Linthra asks the desktop's network monitor portal (`org.freedesktop.portal.NetworkMonitor`, `GetMetered`) over the session bus: inside the Flatpak through the portal every sandbox can already reach, so no permission is added. Only metering is read; the portal's "available" flag means a default route, and a server on a network without one is still reachable, so Linux never reports itself offline. The portal's change signal is followed too: a download held for Wi-Fi starts, and smart pre-cache resumes, once the connection is unmetered. A desktop without the portal reads as unknown, which the policy treats like mobile data. |
 | Saved settings and lists | Supported | Playlists, favourites, the music folders, play history, download records, the saved queue and every setting live in one `shared_preferences.json` in the app's data directory, the file `shared_preferences_linux` uses. `LinuxSharedPreferencesStore` writes it the atomic way (temporary file, flushed, renamed over the old one), so a full disk or a crash mid-save leaves the previous contents rather than an empty or cut-off file. A file an older build left damaged is moved aside as `shared_preferences.json.damaged-<time>` and the app starts from defaults instead of failing every read. |
-| Track change notifications | Supported, off by default | Settings → Music & playback → Desktop notifications shows a short notification when the song changes ([issue #400](https://github.com/TheZupZup/Linthra/issues/400)). D-Bus, through the Notification portal where there is one and `org.freedesktop.Notifications` otherwise, so it works in the Flatpak without widening the sandbox. Android is untouched: its per-track notification is the media session's. See [Track change notifications](#track-change-notifications). |
 | Android audio focus | Android-only, by design | `JustAudioPlaybackController` already scopes its focus handling to Android/iOS. |
 | SAF (`content://` folders) | Android-only, by design | Linux picks a real filesystem path. The scanner's desktop path is the one that runs. |
 | Folder chooser | Supported | Linthra's own runner channel (`linux/runner/folder_picker_channel.cc`) opens `GtkFileChooserNative`: the ordinary GTK dialog natively, and the xdg-desktop-portal chooser inside the Flatpak, where `file_picker`'s `zenity`/`kdialog` do not exist ([issue #438](https://github.com/TheZupZup/Linthra/issues/438)). `scripts/check_linux_runner.py` holds the runner's channel name to the Dart side's. |
@@ -1668,7 +1667,7 @@ on a real session before a Linux milestone:
 **[docs/linux/compatibility-matrix.md](compatibility-matrix.md)**
 
 It covers launch, window sizing and maximize/restore, light/dark appearance,
-the file/folder portal, local music folder selection, notifications, MPRIS,
+the file/folder portal, local music folder selection, MPRIS,
 media keys, audio output and routing, secure credential storage, Flatpak
 install and launch, Jellyfin/Navidrome/Plex configuration, basic playback, and
 shutdown/relaunch. Wayland is the primary session on both desktops; the X11
@@ -1678,8 +1677,7 @@ backend and are therefore documented rather than worked around, and it carries
 a copy-paste result sheet so a pass is written down rather than remembered.
 
 Nothing in Linthra asks which desktop is running. Every Linux integration goes
-through something both implement: portals for the file chooser and
-notifications, MPRIS for media controls and media keys, the Secret Service for
+through something both implement: the portal for the file chooser, MPRIS for media controls and media keys, the Secret Service for
 credentials, freedesktop window properties for identity, the portal's
 `color-scheme` for appearance. Two guardrails keep it that way, and both fail
 the build on a new desktop check:
@@ -1831,149 +1829,6 @@ desktop can answer, to re-check before a Linux milestone release:
 | Flatpak on Plasma 5.27: close while playing, wait 10 s | Keep playing | No "running in the background" notification any more; playback continues |
 | Flatpak, after `flatpak permission-set background background io.github.thezupzup.linthra no`: choose Keep playing again, then close while playing | Keep playing | The card says the desktop isn't letting Linthra run with its window closed; closing the window quits normally (MPRIS entry gone, no kill) |
 | Then `flatpak permission-set background background io.github.thezupzup.linthra yes` and press **Check again** on the card | Keep playing | The note goes; closing the window while playing hides it again |
-
-## Track change notifications
-
-Off by default. Settings → Music & playback → **Desktop notifications** turns
-on a short notification when the song changes: the title, the catalog's
-"Artist • Album" subtitle, and the cover when there is a safe one to hand over.
-
-It is off by default because a desktop shell already draws a now-playing card
-from Linthra's MPRIS session. A toast per track is a useful addition for
-someone who wants it and an unasked-for interruption otherwise, so it is the
-listener's choice, and the switch turns it off completely rather than making it
-quieter.
-
-### What counts as a track change
-
-`TrackChangeNotifier` watches the same `PlaybackState` stream MPRIS and the
-recent-played recorder read, and is a pure observer of it: it never touches the
-queue, the controller or the audio engine. The stream carries a state several
-times a second, and almost none of them are news, so three rules reduce it to
-real transitions:
-
-* **Identity.** The track's logical identity has to differ from the last one
-  announced. Position ticks, a pause, a resume, a seek, a volume change, a
-  mid-stream reconnect and a queue rebuild that re-creates the same song all
-  say nothing, and neither does repeat-one starting the same song again,
-  because that is not a new song.
-* **Something is actually playing.** A queue restored paused at launch, a track
-  loaded but not started, and a load that errored are all "nothing is playing".
-  Announcing one would be a claim Linthra cannot back.
-* **At most one per five seconds.** Holding *next* down through an album must
-  not put a notification per track on the bus. A burst is coalesced rather than
-  dropped: the newest track replaces whatever was waiting, one timer covers the
-  whole burst, and the track the listener actually landed on is the one
-  announced. Ordinary listening never meets this limit at all.
-
-  A waiting announcement is only made if it is still true when the window
-  closes. Skip to a track and back inside those five seconds, or pause inside
-  them, and it is dropped rather than naming a track the listener has left.
-  The window is measured on a monotonic clock, so a time correction (NTP, a
-  manual change) cannot make the gap since the last notification negative and
-  silence the next one for the length of the correction.
-
-Turning the preference off is read live, so it silences the next track change
-immediately, including one already waiting out that window.
-
-### What it says, and what it never says
-
-`nowPlayingNotification` is the whole of what Linthra is willing to tell a
-notification daemon, and it is a pure function so that the rule is in one
-readable place rather than inside a D-Bus call. It sends the title and the
-artist/album subtitle. It never sends:
-
-* the track's URI: for a remote track that is an authenticated stream URL, for
-  a local one the listener's own file path;
-* the track or album id, or anything naming the server it came from;
-* a cover *reference*, or any URL at all.
-
-Artwork follows the same rule MPRIS publishes `mpris:artUrl` under, narrowed
-for a consumer that opens files rather than fetching URLs:
-
-* a `file:` cover passes through. Every `file:` cover in the catalog is a copy
-  Linthra wrote into its own artwork cache, under the application cache
-  directory, which is the same path inside the Flatpak and outside it, so the
-  daemon can actually open it;
-* an app-internal reference (`subsonic-cover:<id>`, `plex-thumb:<path>`) is
-  published only as the local copy the media-artwork cache has *already*
-  fetched. Nothing is fetched on the track change itself;
-* an `http(s)` cover is dropped: a daemon does not fetch a URL for an image,
-  and a cover URL is the shape a credentialed one would arrive in;
-* a `content:` cover is dropped: that is Android's FileProvider form, and
-  nothing on a Linux desktop can open it.
-
-A track with no title at all reads as "Unknown track", never as its path.
-
-One escaping detail, because the metadata comes from a server the listener
-configured rather than from Linthra: the freedesktop spec's `body` is
-markup-capable, so the subtitle is escaped for that route. Without it an
-ordinary `&` in a name is invalid markup a daemon may drop, and a server could
-put formatting or a link in an artist name and have the desktop render it. The
-portal's `body` is literal text by contract (markup lives behind a separate
-key it is never sent), so it takes the text as it is.
-
-### How it reaches the desktop
-
-A desktop notification is a D-Bus method call, and that is what Linthra makes,
-through the same `dbus` package MPRIS already uses, so there is no new
-dependency, no native code, and **no subprocess**. Shelling out to
-`notify-send` would mean a music player spawning a binary off `PATH` with
-strings built from track metadata, and it does not exist inside the Flatpak
-anyway.
-
-`DBusDesktopNotifier` tries two routes and remembers which one answered:
-
-1. **`org.freedesktop.portal.Notification`** on the desktop portal. First,
-   because it is the only route a sandboxed Linthra has: the Flatpak asks for
-   no `--talk-name` at all (`scripts/check_flatpak_permissions.py` refuses
-   every spelling of one), and the portal is available to every Flatpak with no
-   finish-arg. See [docs/audits/flatpak-permissions.md](../audits/flatpak-permissions.md).
-2. **`org.freedesktop.Notifications`**, the spec interface every notification
-   daemon implements, for a host that has no portal running: a bare window
-   manager with `dunst`, say.
-
-Both keep one notification rather than a pile: the portal route reuses a fixed
-id, which is how the portal replaces a notification, and the spec route passes
-the previous notification's id as `replaces_id`. The spec route also asks for
-low urgency and marks the notification transient, so a track change belongs on
-screen for a moment rather than in the shell's history for the evening.
-
-Artwork goes out in whichever form the route can take safely: an `image-path`
-hint on the spec route, and on the portal route a serialized `bytes` icon,
-only when the running portal reports interface version 2 or newer, which is
-where that icon form was added, and bounded to 512 KiB so a cover cannot
-become a large transfer on every track change.
-
-Failure is silent and total: a missing daemon, a refused call, a bus that went
-away, a cover evicted between being cached and being sent. Every delivery is
-guarded and never awaited by playback, so the worst case is a notification that
-did not appear. Each call is also given a five-second deadline, because nothing
-awaits it. A deadline alone is not enough there: Dart's `Future.timeout` ends
-the wait, not the D-Bus call underneath it, so a timeout also drops the
-connection, which is what abandons the outstanding call and stops it landing a
-stale notification later. The next track change opens a fresh one.
-
-Automated coverage:
-`test/core/services/notifications/track_change_notifier_test.dart`,
-`test/core/services/notifications/now_playing_notification_test.dart`,
-`test/core/services/notifications/dbus_desktop_notifier_test.dart`,
-`test/core/services/notifications/platform_desktop_notifier_test.dart`,
-`test/features/settings/desktop/desktop_notifications_section_test.dart`, and
-`test/data/repositories/shared_preferences_desktop_notification_preferences_test.dart`.
-What only a real desktop can answer, to re-check before a Linux milestone
-release:
-
-| Scenario | Expect |
-| --- | --- |
-| Turn the switch on, then let a track end into the next one | One notification, with title, artist and cover |
-| Pause, resume, seek, change the volume | No notification |
-| Hold *next* through several tracks | One notification, for the track you land on |
-| Turn the switch off, then change track | Nothing at all |
-| Play a local file with embedded art, and a server track whose cover is cached | Cover shown in both |
-| Play a server track whose cover has not been fetched yet | Notification without a cover, never a placeholder or a URL |
-| Same, in the Flatpak | Identical behaviour; `flatpak info --show-permissions` unchanged |
-| Kill the notification daemon, then change track | Playback unaffected, no error anywhere in the app |
 
 ## Crash-safe playback restore
 

@@ -523,6 +523,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get settingsAudio => 'Audio';
+
+  @override
   String get settingsAudioOutput => 'Sortie audio';
 
   @override
@@ -697,20 +700,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingsQuitNowHint =>
       'Arrête la lecture et ferme l’app, y compris la lecture en arrière-plan.';
-
-  @override
-  String get settingsDesktopNotifications => 'Notifications du bureau';
-
-  @override
-  String get settingsDesktopNotificationsIntro =>
-      'Affiche une courte notification quand le titre change, avec son titre, son artiste et sa pochette. Rien n’est affiché pour une pause, une reprise ou un déplacement dans le titre, et passer rapidement des titres n’annonce que celui sur lequel vous arrivez.';
-
-  @override
-  String get settingsNotifyOnChange => 'Me notifier quand le titre change';
-
-  @override
-  String get settingsNotifyOnChangeHint =>
-      'Désactivé par défaut. Votre bureau affiche déjà ce qui est lu grâce aux commandes multimédias de Linthra.';
 
   @override
   String get settingsLocalNetwork => 'Accès au réseau local';

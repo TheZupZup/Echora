@@ -7,8 +7,8 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `repeat`, `route_out`, `route`, `state`, `track`, `utf16`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`, `from`
+// These functions are ignored because they are not marked as `pub`: `repeat`, `state`, `track`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `from`
 
 /// What `iface.name(signature)` is. A panic reads as an unknown method,
 /// which does nothing.
@@ -34,25 +34,6 @@ List<String> mprisBusNames(
         {required PlatformInt64 processId, required List<int> random}) =>
     LinthraBridge.instance.api
         .crateApiMprisMprisBusNames(processId: processId, random: random);
-
-/// The "now playing" notification's text for a track.
-NowPlayingContent nowPlayingContent(
-        {required List<int> title, Uint16List? artist, Uint16List? album}) =>
-    LinthraBridge.instance.api.crateApiMprisNowPlayingContent(
-        title: title, artist: artist, album: album);
-
-/// What may become a notification's image, by its URI's scheme. A panic
-/// refuses it.
-NotificationImage notificationImage({required String scheme}) =>
-    LinthraBridge.instance.api.crateApiMprisNotificationImage(scheme: scheme);
-
-/// The daemon's body with markup escaped, as UTF-16 code units.
-Uint16List notificationBodyMarkup({required List<int> body}) =>
-    LinthraBridge.instance.api.crateApiMprisNotificationBodyMarkup(body: body);
-
-/// Whether a cover of `size` bytes is sent inline.
-bool notificationImageFits({required PlatformInt64 size}) =>
-    LinthraBridge.instance.api.crateApiMprisNotificationImageFits(size: size);
 
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<MprisPlayer>>
 abstract class MprisPlayer implements RustOpaqueInterface {
@@ -82,61 +63,6 @@ abstract class MprisPlayer implements RustOpaqueInterface {
   /// The position to announce as `Seeked` after this state, if any. A
   /// panic announces nothing.
   PlatformInt64? syncSeek({required MprisState state});
-}
-
-// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NotificationDelivery>>
-abstract class NotificationDelivery implements RustOpaqueInterface {
-  /// How one attempt went; whether to try the next route.
-  bool attempted(
-      {required NotificationRoute route, required NotificationOutcome outcome});
-
-  void exhausted();
-
-  factory NotificationDelivery() =>
-      LinthraBridge.instance.api.crateApiMprisNotificationDeliveryNew();
-
-  void notified({int? id});
-
-  /// Whether the portal of `version` takes a notification, and an icon.
-  static PortalTakes portalTakes({required int version}) =>
-      LinthraBridge.instance.api
-          .crateApiMprisNotificationDeliveryPortalTakes(version: version);
-
-  int? portalVersion();
-
-  /// The version the portal answered (None: no version), and what it
-  /// comes to.
-  int readPortalVersion({int? version});
-
-  int replacesId();
-
-  /// The routes to try, in order. A panic tries both, the portal first.
-  List<NotificationRoute> routes();
-
-  NotificationRoute? transport();
-}
-
-// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<NotificationPacer>>
-abstract class NotificationPacer implements RustOpaqueInterface {
-  @override
-  PacerStep dispose();
-
-  /// No two notifications closer than `min_interval_us`.
-  factory NotificationPacer({required PlatformInt64 minIntervalUs}) =>
-      LinthraBridge.instance.api
-          .crateApiMprisNotificationPacerNew(minIntervalUs: minIntervalUs);
-
-  /// A playback state. `token` names `track` for Dart. A panic sends
-  /// nothing.
-  PacerStep onState(
-      {required bool supported,
-      MprisTrack? track,
-      required PlatformInt64 token,
-      required bool playing,
-      required bool enabled,
-      required PlatformInt64 nowUs});
-
-  PacerStep onTimer({required bool enabled, required PlatformInt64 nowUs});
 }
 
 /// A method call from the bus (see `mpris::call`).
@@ -382,93 +308,4 @@ class MprisTrack {
           album == other.album &&
           durationSecs == other.durationSecs &&
           trackNumber == other.trackNumber;
-}
-
-enum NotificationImage {
-  use,
-  refuse,
-  cached,
-  ;
-}
-
-enum NotificationOutcome {
-  delivered,
-  refused,
-  timedOut,
-  ;
-}
-
-enum NotificationRoute {
-  portal,
-  freedesktop,
-  ;
-}
-
-/// A notification's title and body, as UTF-16 code units.
-class NowPlayingContent {
-  final Uint16List title;
-  final Uint16List body;
-
-  const NowPlayingContent({
-    required this.title,
-    required this.body,
-  });
-
-  @override
-  int get hashCode => title.hashCode ^ body.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is NowPlayingContent &&
-          runtimeType == other.runtimeType &&
-          title == other.title &&
-          body == other.body;
-}
-
-/// What to do after a state or a timer (see `desktop_notify::Step`).
-class PacerStep {
-  final PlatformInt64? announce;
-  final bool cancelTimer;
-  final PlatformInt64? armTimerUs;
-
-  const PacerStep({
-    this.announce,
-    required this.cancelTimer,
-    this.armTimerUs,
-  });
-
-  @override
-  int get hashCode =>
-      announce.hashCode ^ cancelTimer.hashCode ^ armTimerUs.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PacerStep &&
-          runtimeType == other.runtimeType &&
-          announce == other.announce &&
-          cancelTimer == other.cancelTimer &&
-          armTimerUs == other.armTimerUs;
-}
-
-class PortalTakes {
-  final bool notification;
-  final bool icon;
-
-  const PortalTakes({
-    required this.notification,
-    required this.icon,
-  });
-
-  @override
-  int get hashCode => notification.hashCode ^ icon.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is PortalTakes &&
-          runtimeType == other.runtimeType &&
-          notification == other.notification &&
-          icon == other.icon;
 }

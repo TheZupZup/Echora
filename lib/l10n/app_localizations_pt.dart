@@ -513,6 +513,9 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get settingsAudio => 'Audio';
+
+  @override
   String get settingsAudioOutput => 'Audio output';
 
   @override
@@ -686,20 +689,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsQuitNowHint =>
       'Stops playback and closes the app, background playback included.';
-
-  @override
-  String get settingsDesktopNotifications => 'Desktop notifications';
-
-  @override
-  String get settingsDesktopNotificationsIntro =>
-      'Show a short notification when the song changes, with its title, artist and cover. Nothing is shown for pausing, resuming or moving through a track, and skipping quickly only announces the song you land on.';
-
-  @override
-  String get settingsNotifyOnChange => 'Notify me when the track changes';
-
-  @override
-  String get settingsNotifyOnChangeHint =>
-      'Off by default. Your desktop already shows what is playing through Linthra’s media controls.';
 
   @override
   String get settingsLocalNetwork => 'Local network access';

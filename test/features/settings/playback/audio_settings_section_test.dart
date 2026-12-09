@@ -8,7 +8,7 @@ import 'package:linthra/core/services/audio_output_device_service.dart';
 import 'package:linthra/data/repositories/audio_output_device_service_provider.dart';
 import 'package:linthra/data/repositories/in_memory_playback_preferences.dart';
 import 'package:linthra/data/repositories/playback_preferences_provider.dart';
-import 'package:linthra/features/settings/playback/audio_output_settings_section.dart';
+import 'package:linthra/features/settings/playback/audio_settings_section.dart';
 
 class _FakeService implements AudioOutputDeviceService {
   _FakeService({this.isSupported = true, List<AudioOutputDevice>? devices})
@@ -21,8 +21,13 @@ class _FakeService implements AudioOutputDeviceService {
   final List<AudioOutputDevice> routed = <AudioOutputDevice>[];
   bool routingSucceeds = true;
 
+  int listings = 0;
+
   @override
-  Future<List<AudioOutputDevice>> devices() async => available;
+  Future<List<AudioOutputDevice>> devices() async {
+    listings++;
+    return available;
+  }
 
   @override
   Future<bool> select(AudioOutputDevice device) async {
@@ -52,9 +57,12 @@ void main() {
     WidgetTester tester,
     _FakeService service, {
     String? savedDeviceId,
+    bool normalizeVolume = false,
   }) async {
-    final InMemoryPlaybackPreferences preferences =
-        InMemoryPlaybackPreferences(audioOutputDeviceId: savedDeviceId);
+    final InMemoryPlaybackPreferences preferences = InMemoryPlaybackPreferences(
+      audioOutputDeviceId: savedDeviceId,
+      normalizeVolume: normalizeVolume,
+    );
     final ProviderContainer container = ProviderContainer(
       overrides: <Override>[
         audioOutputDeviceServiceProvider.overrideWithValue(service),
@@ -66,7 +74,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: const MaterialApp(
-          home: Scaffold(body: AudioOutputSettingsSection()),
+          home: Scaffold(body: AudioSettingsSection()),
         ),
       ),
     );
@@ -74,12 +82,60 @@ void main() {
     return preferences;
   }
 
-  testWidgets('renders nothing where the system owns output routing',
+  testWidgets('offers only normalize where the system owns output routing',
       (WidgetTester tester) async {
-    await pump(tester, _FakeService(isSupported: false));
+    final _FakeService service = _FakeService(isSupported: false);
+    await pump(tester, service);
 
+    expect(service.listings, 0);
+    expect(find.text('Audio'), findsOneWidget);
+    expect(find.text('Normalize volume'), findsOneWidget);
     expect(find.text('Audio output'), findsNothing);
-    expect(find.byType(Card), findsNothing);
+    expect(find.byType(DropdownButton<String>), findsNothing);
+  });
+
+  group('Normalize volume', () {
+    testWidgets('defaults off', (WidgetTester tester) async {
+      await pump(tester, _FakeService(isSupported: false));
+      final SwitchListTile tile = tester.widget(
+        find.widgetWithText(SwitchListTile, 'Normalize volume'),
+      );
+      expect(tile.value, isFalse);
+      expect(find.textContaining('ReplayGain'), findsWidgets);
+    });
+
+    testWidgets('toggling persists the choice both ways',
+        (WidgetTester tester) async {
+      final InMemoryPlaybackPreferences preferences =
+          await pump(tester, _FakeService(isSupported: false));
+
+      await tester.tap(find.text('Normalize volume'));
+      await tester.pumpAndSettle();
+      expect(await preferences.normalizeVolume(), isTrue);
+
+      await tester.tap(find.text('Normalize volume'));
+      await tester.pumpAndSettle();
+      expect(await preferences.normalizeVolume(), isFalse);
+    });
+
+    testWidgets('shows a saved choice next to the output picker',
+        (WidgetTester tester) async {
+      await pump(
+        tester,
+        _FakeService(
+          devices: <AudioOutputDevice>[
+            AudioOutputDevice.systemDefault,
+            headset
+          ],
+        ),
+        normalizeVolume: true,
+      );
+      final SwitchListTile tile = tester.widget(
+        find.widgetWithText(SwitchListTile, 'Normalize volume'),
+      );
+      expect(tile.value, isTrue);
+      expect(find.text('Audio output'), findsOneWidget);
+    });
   });
 
   testWidgets('lists the host outputs once the page is opened',
