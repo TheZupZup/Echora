@@ -7,171 +7,90 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import '../frb_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `failed`, `query`, `to_answer`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`, `from`
-
-/// The requests for `track` at `base_url`, or none when the track has too
-/// little to look up by (no title, artist or length).
-LrclibRequests? lrclibRequests(
-        {required LrclibTrack track,
-        required String baseUrl,
-        required String appVersion}) =>
-    LinthraBridge.instance.api.crateApiLrclibLrclibRequests(
-        track: track, baseUrl: baseUrl, appVersion: appVersion);
+// These functions are ignored because they are not marked as `pub`: `lines_of`, `lyrics_of`, `none`, `query`
 
 /// The address lookups go to.
 String lrclibBaseUrl() =>
     LinthraBridge.instance.api.crateApiLrclibLrclibBaseUrl();
 
-/// The answer to `/api/get` (`search` false) or `/api/search` (true) for
-/// `track`. `retry_after` is the `Retry-After` header when one came.
-LrclibAnswer readLrclibAnswer(
+/// Looks `track` up: the cache in `cache_dir` first, then LRCLIB at
+/// `base_url`, and sends the one answer into `sink`.
+///
+/// On a thread of its own, as `http_fetch` is: a slow LRCLIB holds that
+/// thread and none the bridge's other calls need. If no thread can be had
+/// the stream closes with no answer, which Dart reads as the core breaking.
+Stream<LrclibLyrics> lrclibLyrics(
         {required LrclibTrack track,
-        required bool search,
-        required PlatformInt64 status,
-        required List<int> body,
-        String? retryAfter}) =>
-    LinthraBridge.instance.api.crateApiLrclibReadLrclibAnswer(
+        required String baseUrl,
+        required String appVersion,
+        required String cacheDir,
+        required PlatformInt64 nowMs}) =>
+    LinthraBridge.instance.api.crateApiLrclibLrclibLyrics(
         track: track,
-        search: search,
-        status: status,
-        body: body,
-        retryAfter: retryAfter);
+        baseUrl: baseUrl,
+        appVersion: appVersion,
+        cacheDir: cacheDir,
+        nowMs: nowMs);
 
-/// What the cache in `dir` holds for `key` at `now_ms`. Absent when it
-/// can't be read.
-Future<LrclibCached> readLrclibCache(
-        {required String dir,
-        required String key,
-        required PlatformInt64 nowMs}) =>
+/// Turns down LRCLIB's lyrics for `track`: not shown or asked for again
+/// until the cache is cleared. False when it couldn't be kept.
+Future<bool> dismissLrclibLyrics(
+        {required LrclibTrack track, required String cacheDir}) =>
     LinthraBridge.instance.api
-        .crateApiLrclibReadLrclibCache(dir: dir, key: key, nowMs: nowMs);
+        .crateApiLrclibDismissLrclibLyrics(track: track, cacheDir: cacheDir);
 
-/// Keeps `answer` for `key` when it is lyrics or a miss; anything else is
-/// not kept. False when the write failed.
-Future<bool> writeLrclibCache(
-        {required String dir,
-        required String key,
-        required LrclibAnswer answer,
-        required PlatformInt64 nowMs}) =>
-    LinthraBridge.instance.api.crateApiLrclibWriteLrclibCache(
-        dir: dir, key: key, answer: answer, nowMs: nowMs);
-
-/// Marks `key` as lyrics the user turned down.
-Future<bool> dismissLrclibLyrics({required String dir, required String key}) =>
-    LinthraBridge.instance.api
-        .crateApiLrclibDismissLrclibLyrics(dir: dir, key: key);
-
-/// Empties the cache in `dir`. How many entries went, or -1 when it
+/// Empties the cache in `cache_dir`. How many entries went, or -1 when it
 /// couldn't be read.
-Future<PlatformInt64> clearLrclibCache({required String dir}) =>
-    LinthraBridge.instance.api.crateApiLrclibClearLrclibCache(dir: dir);
+Future<PlatformInt64> clearLrclibCache({required String cacheDir}) =>
+    LinthraBridge.instance.api
+        .crateApiLrclibClearLrclibCache(cacheDir: cacheDir);
 
-class LrclibAnswer {
-  final LrclibAnswerKind kind;
+/// A line of lyrics, with when it starts for a synced one.
+class LrclibLine {
   final String text;
-  final PlatformInt64 retryAfterMs;
+  final PlatformInt64? startMs;
 
-  const LrclibAnswer({
-    required this.kind,
+  const LrclibLine({
     required this.text,
-    required this.retryAfterMs,
+    this.startMs,
   });
 
   @override
-  int get hashCode => kind.hashCode ^ text.hashCode ^ retryAfterMs.hashCode;
+  int get hashCode => text.hashCode ^ startMs.hashCode;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is LrclibAnswer &&
+      other is LrclibLine &&
           runtimeType == other.runtimeType &&
-          kind == other.kind &&
           text == other.text &&
-          retryAfterMs == other.retryAfterMs;
+          startMs == other.startMs;
 }
 
-enum LrclibAnswerKind {
-  /// `text` is `.lrc` with timed lines.
-  synced,
+/// What a lookup came to. `broken` when the core itself failed (a panic),
+/// which Dart's rail switches on; otherwise `lines`, empty for no lyrics.
+class LrclibLyrics {
+  final bool broken;
+  final bool synced;
+  final List<LrclibLine> lines;
 
-  /// `text` is plain lyrics.
-  plain,
-
-  /// Nothing for this song; keep the miss.
-  missing,
-
-  /// Ask `/api/search` next.
-  search,
-
-  /// Ask nothing for `retry_after_ms`.
-  retryAfter,
-
-  /// Not an answer; don't keep it.
-  failed,
-  ;
-}
-
-class LrclibCached {
-  final LrclibCachedKind kind;
-  final String text;
-
-  const LrclibCached({
-    required this.kind,
-    required this.text,
+  const LrclibLyrics({
+    required this.broken,
+    required this.synced,
+    required this.lines,
   });
 
   @override
-  int get hashCode => kind.hashCode ^ text.hashCode;
+  int get hashCode => broken.hashCode ^ synced.hashCode ^ lines.hashCode;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is LrclibCached &&
+      other is LrclibLyrics &&
           runtimeType == other.runtimeType &&
-          kind == other.kind &&
-          text == other.text;
-}
-
-enum LrclibCachedKind {
-  absent,
-  synced,
-  plain,
-  missing,
-  dismissed,
-  ;
-}
-
-/// What to send for a song, and the name its answer is kept under.
-class LrclibRequests {
-  final String getUrl;
-  final String searchUrl;
-  final String userAgent;
-  final String cacheKey;
-
-  const LrclibRequests({
-    required this.getUrl,
-    required this.searchUrl,
-    required this.userAgent,
-    required this.cacheKey,
-  });
-
-  @override
-  int get hashCode =>
-      getUrl.hashCode ^
-      searchUrl.hashCode ^
-      userAgent.hashCode ^
-      cacheKey.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is LrclibRequests &&
-          runtimeType == other.runtimeType &&
-          getUrl == other.getUrl &&
-          searchUrl == other.searchUrl &&
-          userAgent == other.userAgent &&
-          cacheKey == other.cacheKey;
+          broken == other.broken &&
+          synced == other.synced &&
+          lines == other.lines;
 }
 
 /// The song a lookup is for, as the track carries it.
