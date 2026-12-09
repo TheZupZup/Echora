@@ -4,7 +4,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/dimens.dart';
 import '../../../core/sources/music_provider.dart';
 import '../../../l10n/l10n_context.dart';
+import '../../library/selected_folder_controller.dart';
 import '../../library/source_preference_controller.dart';
+import '../jellyfin/jellyfin_settings_controller.dart';
+import '../plex/plex_settings_controller.dart';
+import '../subsonic/subsonic_settings_controller.dart';
+
+/// The sources the user has set up right now: signed-in servers and, when a
+/// folder is chosen, local music.
+final connectedMusicSourceIdsProvider = Provider<Set<String>>((ref) {
+  final List<String> folders =
+      ref.watch(selectedFolderControllerProvider).valueOrNull ??
+          const <String>[];
+  return <String>{
+    if (ref.watch(jellyfinSettingsControllerProvider).isConnected)
+      MusicProviders.jellyfin.sourceId,
+    if (ref.watch(subsonicSettingsControllerProvider).isConnected)
+      MusicProviders.subsonic.sourceId,
+    if (ref.watch(plexSettingsControllerProvider).isConnected)
+      MusicProviders.plex.sourceId,
+    if (folders.isNotEmpty) MusicProviders.local.sourceId,
+  };
+});
 
 /// One choice in the "Default source" card.
 typedef _SourceOption = ({String? id, String title, String? subtitle});
@@ -20,14 +41,24 @@ typedef _SourceOption = ({String? id, String title, String? subtitle});
 ///
 /// "Automatic" (the default) keeps Linthra's behaviour of preferring the server
 /// the user most recently signed into.
+///
+/// With fewer than two sources set up there is nothing to choose between, so
+/// the card takes no space. It lists only the sources that are set up, plus a
+/// saved choice whose source is gone, so that choice stays visible.
 class DefaultProviderSettingsSection extends ConsumerWidget {
   const DefaultProviderSettingsSection({super.key});
+
+  /// Whether the card has anything to offer.
+  static bool isOffered(WidgetRef ref) =>
+      ref.watch(connectedMusicSourceIdsProvider).length >= 2;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final ThemeData theme = Theme.of(context);
     final Color muted = theme.colorScheme.onSurface.withValues(alpha: 0.6);
+    if (!isOffered(ref)) return const SizedBox.shrink();
     final String? selected = ref.watch(defaultProviderControllerProvider);
+    final Set<String> connected = ref.watch(connectedMusicSourceIdsProvider);
 
     final List<_SourceOption> options = <_SourceOption>[
       (
@@ -95,14 +126,17 @@ class DefaultProviderSettingsSection extends ConsumerWidget {
               child: Column(
                 children: [
                   for (final _SourceOption option in options)
-                    RadioListTile<String?>(
-                      contentPadding: EdgeInsets.zero,
-                      value: option.id,
-                      title: Text(option.title),
-                      subtitle: option.subtitle == null
-                          ? null
-                          : Text(option.subtitle!),
-                    ),
+                    if (option.id == null ||
+                        option.id == selected ||
+                        connected.contains(option.id))
+                      RadioListTile<String?>(
+                        contentPadding: EdgeInsets.zero,
+                        value: option.id,
+                        title: Text(option.title),
+                        subtitle: option.subtitle == null
+                            ? null
+                            : Text(option.subtitle!),
+                      ),
                 ],
               ),
             ),

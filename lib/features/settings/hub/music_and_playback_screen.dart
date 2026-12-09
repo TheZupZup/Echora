@@ -44,8 +44,10 @@ class MusicAndPlaybackScreen extends ConsumerWidget {
     return SettingsDetailScaffold(
       title: context.l10n.settingsMusicPlaybackTitle,
       children: <Widget>[
-        const DefaultProviderSettingsSection(),
-        const SizedBox(height: AppSpacing.md),
+        if (DefaultProviderSettingsSection.isOffered(ref)) ...<Widget>[
+          const DefaultProviderSettingsSection(),
+          const SizedBox(height: AppSpacing.md),
+        ],
         const PlaybackSourceStrategySettingsSection(),
         const SizedBox(height: AppSpacing.md),
         const PlaybackSettingsSection(),

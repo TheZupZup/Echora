@@ -13,11 +13,18 @@ void main() {
     Future<ProviderContainer> pump(
       WidgetTester tester, {
       String? initial,
+      Set<String> connected = const <String>{
+        'jellyfin',
+        'subsonic',
+        'plex',
+        'local',
+      },
     }) async {
       store = InMemoryDefaultProviderStore(initial);
       final container = ProviderContainer(
         overrides: <Override>[
           defaultProviderStoreProvider.overrideWithValue(store),
+          connectedMusicSourceIdsProvider.overrideWithValue(connected),
         ],
       );
       addTearDown(container.dispose);
@@ -42,6 +49,34 @@ void main() {
       expect(find.text('Navidrome / Subsonic'), findsOneWidget);
       expect(find.text('Plex'), findsOneWidget);
       expect(find.text('Local music'), findsOneWidget);
+    });
+
+    testWidgets('takes no space with only one source set up', (tester) async {
+      await pump(tester, connected: const <String>{'jellyfin'});
+
+      expect(find.text('Default source'), findsNothing);
+      expect(find.byType(Card), findsNothing);
+    });
+
+    testWidgets('lists only the sources that are set up', (tester) async {
+      await pump(tester, connected: const <String>{'jellyfin', 'local'});
+
+      expect(find.text('Automatic'), findsOneWidget);
+      expect(find.text('Jellyfin'), findsOneWidget);
+      expect(find.text('Local music'), findsOneWidget);
+      expect(find.text('Plex'), findsNothing);
+      expect(find.text('Navidrome / Subsonic'), findsNothing);
+    });
+
+    testWidgets('keeps a saved choice whose source is gone visible',
+        (tester) async {
+      await pump(
+        tester,
+        initial: 'plex',
+        connected: const <String>{'jellyfin', 'local'},
+      );
+
+      expect(find.text('Plex'), findsOneWidget);
     });
 
     testWidgets('defaults to Automatic', (tester) async {
