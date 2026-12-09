@@ -371,36 +371,13 @@
   "settingsPrecacheKeep": "To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.",
   "settingsPrecacheToggle": "Pre-cache upcoming tracks",
   "settingsPrecacheToggleHint": "Follows your mobile-data setting and cache limit",
-  "settingsPrecacheCount": "Songs to pre-cache",
-  "settingsPrecacheUpcoming": "{count, plural, =1{1 upcoming track} other{{count} upcoming tracks}}",
-  "@settingsPrecacheUpcoming": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settingsChange": "Change",
-  "settingsCustom": "Custom",
-  "settingsSongsField": "Songs",
-  "settingsPrecacheRange": "Between {min} and {max}",
-  "@settingsPrecacheRange": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "settingsSave": "Save",
   "settingsCacheTitle": "Offline downloads & cache",
   "settingsCacheIntro": "Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)",
   "settingsCacheChangeLimit": "Change limit",
   "settingsCacheFreeUp": "Free up storage",
   "settingsCacheMax": "Maximum cache size",
-  "settingsCacheSize": "Size",
   "settingsCacheClear": "Clear cache",
   "settingsCacheClearHint": "Free cached tracks and downloads, except songs set to \"Keep offline\".",
   "settingsCacheClearAll": "Clear offline downloads",
@@ -411,7 +388,6 @@
   "settingsCheckAgain": "Check again",
   "settingsQuitNow": "Quit Linthra now",
   "settingsQuitNowHint": "Stops playback and closes the app, background playback included.",
-  "settingsDensity": "Density",
   "settingsLocalNetwork": "Local network access",
   "settingsLocalNetworkOff": "One of your servers is on your local network, and Android has local network access turned off for Linthra. Turn it on under Permissions > Nearby devices to reach that server again. Music on this device keeps playing either way.",
   "settingsLocalNetworkAsk": "One of your servers is on your local network. Android needs your OK before Linthra can reach it. Linthra only uses this to talk to the servers you set up. Music on this device keeps playing either way.",
@@ -420,7 +396,6 @@
   "settingsKeyboardShortcuts": "Keyboard shortcuts",
   "settingsClose": "Close",
   "settingsMediaKeysNote": "Media keys are handled by your desktop, so they are not listed here.",
-  "settingsShortcutsChangeNote": "Shortcuts can be changed in Settings → Music & playback.",
   "appearanceTitle": "App icon & branding",
   "appearanceIconUpdated": "Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.",
   "appearanceIdea": "Have an idea for another color theme? I'm open to suggestions.",
@@ -1185,70 +1160,9 @@
   "shortcutGroupNavigation": "Navigation",
   "shortcutGroupLibrary": "Library",
   "shortcutGroupHelp": "Help",
-  "shortcutProblemModifierOnly": "Add a key to the modifier, such as Ctrl and K.",
-  "shortcutProblemNeedsModifier": "Add Ctrl, Alt or Super, so the key still works when you type.",
-  "shortcutProblemReserved": "Linthra uses this key to move around and close things.",
-  "shortcutProblemMedia": "Media keys already reach Linthra through your desktop.",
-  "shortcutProblemControl": "A focused row already uses this to reorder or to open its menu.",
-  "shortcutProblemDesktop": "Your desktop uses this to close the window.",
-  "shortcutAlreadyUsed": "Already used by {other}.",
-  "@shortcutAlreadyUsed": {
-    "placeholders": {
-      "other": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutResetNotSavedAll": "Reset for now, but it could not be written. Your old shortcuts will come back when you restart.",
-  "shortcutResetNotSaved": "Reset {name} for now, but it could not be written. Your old shortcut will come back when you restart.",
-  "@shortcutResetNotSaved": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutResetFailed": "Could not reset {name}. {reason}",
-  "@shortcutResetFailed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "shortcutsTitle": "Keyboard shortcuts",
   "shortcutsMediaKeys": "Media keys are handled by your desktop, so they are not listed here.",
-  "shortcutsResetAll": "Reset all to defaults",
   "shortcutsShowAll": "Show all shortcuts",
-  "shortcutChange": "Change the {name} shortcut",
-  "@shortcutChange": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutResetOne": "Reset {name} to its default",
-  "@shortcutResetOne": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutSaveFailed": "Could not save this. It will work until you restart.",
-  "shortcutPressKeys": "Press the keys you want to use",
-  "shortcutRecorded": "Recorded {keys}",
-  "@shortcutRecorded": {
-    "placeholders": {
-      "keys": {
-        "type": "String"
-      }
-    }
-  },
   "meteredTitleDesktop": "Metered connections",
   "meteredTitleMobile": "Wi-Fi & mobile data",
   "meteredIntroDesktop": "Choose how Linthra uses connections your system marks as metered, such as a phone hotspot. Offline and unknown connections remain protected.",
@@ -1279,10 +1193,6 @@
   "themeModeSystem": "System",
   "themeModeLight": "Light",
   "themeModeDark": "Dark",
-  "densityCompact": "Compact",
-  "densityComfortable": "Comfortable",
-  "densityCompactHint": "Tighter rows and grids, so more of your library fits on screen.",
-  "densityComfortableHint": "Roomier rows and grids, easier to read and to aim at.",
   "iconClassic": "Classic",
   "iconClassicHint": "Linthra's signature violet-to-orange equalizer.",
   "iconNeon": "Neon",
@@ -2583,5 +2493,23 @@
   "playbackMsgPlexWebPage": "Your server returned a web page instead of audio. Check your reverse proxy / server address.",
   "playbackMsgPlexUnavailable": "This track isn't available from your Plex server right now.",
   "playbackMsgPlexUnsupported": "Your Plex server returned a response Linthra could not use. It may be running an unsupported version.",
-  "playbackMsgPlexUnreachable": "Couldn't reach your Plex server."
+  "playbackMsgPlexUnreachable": "Couldn't reach your Plex server.",
+  "settingsLyricsTitle": "Lyrics",
+  "settingsOnlineLyrics": "Find synced lyrics online",
+  "@settingsOnlineLyrics": {
+    "description": "Switch that lets Linthra ask LRCLIB (lrclib.net) for lyrics a song doesn't have. Off by default."
+  },
+  "settingsOnlineLyricsHint": "When a song has no lyrics, Linthra asks LRCLIB (lrclib.net) for them. It sends the song's title, artist, album and length, plus your IP address like any web request. Nothing else is sent. LRCLIB is a free community service not run by Linthra and has no published privacy policy.",
+  "settingsOnlineLyricsClear": "Clear saved lyrics",
+  "settingsOnlineLyricsClearHint": "Forgets lyrics found on LRCLIB, including the ones you marked as wrong.",
+  "settingsOnlineLyricsCleared": "Saved lyrics cleared",
+  "settingsOnlineLyricsClearFailed": "Couldn't clear saved lyrics",
+  "settingsOnlineLyricsCredit": "About LRCLIB",
+  "settingsOnlineLyricsCreditHint": "Lyrics are shared by the LRCLIB community. Wrong or missing lyrics can be fixed on lrclib.net.",
+  "lyricsFromLrclib": "Lyrics from LRCLIB",
+  "lyricsWrongMatch": "Wrong lyrics?",
+  "@lyricsWrongMatch": {
+    "description": "Button under lyrics found on LRCLIB that hides them for this song."
+  },
+  "lyricsWrongMatchHidden": "Hidden. Linthra won't look these up again for this song."
 }

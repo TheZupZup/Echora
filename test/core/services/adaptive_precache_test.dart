@@ -239,10 +239,8 @@ void main() {
     final SmartPrecacheService service = SmartPrecacheService(
       playbackStates: states.stream,
       prefetcher: repo,
-      preferences: InMemoryDownloadPreferences(
-        precacheCount: count,
-        preloadEnabled: enabled,
-      ),
+      preferences: InMemoryDownloadPreferences(preloadEnabled: enabled),
+      aheadCount: count,
       networkChanges: connectivity.statusStream,
       sessionScopeOf: (Track _) => account,
     );

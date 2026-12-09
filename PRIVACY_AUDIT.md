@@ -22,7 +22,7 @@ Attribution / install-tracking SDKs:                none
 Automatic third-party crash reporting:              none
 Telemetry, session-replay and APM SDKs:             none
 Fixed hosts contacted with no user action:          none
-Fixed hosts contacted after a one-time opt-in:      api.github.com (builds with GitHub sign-in only)
+Fixed hosts contacted after a one-time opt-in:      api.github.com (builds with GitHub sign-in only), lrclib.net (lyrics, off by default)
 Android merged-manifest surface check:              not automated yet
 Privacy report for the release APK:                 not automated yet
 Runtime outbound-network smoke test:                not automated yet

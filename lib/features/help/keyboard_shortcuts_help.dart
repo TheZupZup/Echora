@@ -4,11 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/dimens.dart';
-import '../../app/shortcuts/keyboard_shortcuts_controller.dart';
 import '../../app/shortcuts/shortcut_action.dart';
 import '../../app/shortcuts/shortcut_binding.dart';
 import '../../app/shortcuts/shortcut_labels.dart';
-import '../../data/repositories/host_platform_provider.dart';
 import '../../l10n/l10n_context.dart';
 import '../../shared/widgets/settings_section_header.dart';
 
@@ -126,11 +124,6 @@ class _KeyboardShortcutsHelpListState
     final Color muted = theme.colorScheme.onSurface.withValues(alpha: 0.6);
     final Map<ShortcutAction, ShortcutBinding> bindings =
         ref.watch(activeShortcutBindingsProvider);
-    // The remapping card is desktop-only, so the pointer to it is too. The
-    // window itself is not: a tablet with a keyboard case sends the chord like
-    // any other keyboard, and sending that user to a settings page they do not
-    // have would be worse than saying nothing.
-    final bool canRemap = ref.watch(hostPlatformProvider).isDesktop;
 
     return Scrollbar(
       controller: _scroll,
@@ -156,19 +149,13 @@ class _KeyboardShortcutsHelpListState
                     in listing.actions)
                   _ShortcutHelpRow(
                     definition: definition,
-                    // The registry's own default while storage is still being
-                    // read, which is what the app is answering at that moment
-                    // too.
                     binding: bindings[definition.action] ??
                         definition.defaultBinding,
                   ),
               ],
               const SizedBox(height: AppSpacing.md),
               Text(
-                <String>[
-                  context.l10n.settingsMediaKeysNote,
-                  if (canRemap) context.l10n.settingsShortcutsChangeNote,
-                ].join(' '),
+                context.l10n.settingsMediaKeysNote,
                 style: theme.textTheme.bodySmall?.copyWith(color: muted),
               ),
             ],

@@ -71,8 +71,8 @@ without that portal reads as unknown.
 
 ## Cache size limit always applies
 
-A configurable **size limit** (4 GB by default; presets up to 16 GB, or a
-custom value) keeps the cache from filling your phone. Allowing mobile data
+A configurable **size limit** (4 GB by default, presets from 1 GB to 128 GB)
+keeps the cache from filling your phone. Allowing mobile data
 **never** raises or bypasses this limit. When the cache is full, Linthra evicts,
 in order:
 
@@ -138,9 +138,9 @@ retried per row, as always.
 
 ## Smart pre-cache follows the same policy
 
-Smart pre-cache warms a small number of **upcoming** queued tracks (1, 3, 5, 10,
-20, or 50 — or a custom value up to 200 — configurable in **Settings → Smart
-pre-cache**, default 3) so the next songs start instantly and play offline. It
+Smart pre-cache warms the next **three** queued tracks (it can be turned off
+in **Settings → Smart pre-cache**) so the next songs start instantly and play
+offline. It
 is deliberately modest and **never downloads the whole library**. It follows the
 **same mobile-data policy** as manual downloads: on Wi-Fi always, on mobile data
 only when you've allowed it, and never offline. Pre-cache is best-effort — when the connection isn't allowed

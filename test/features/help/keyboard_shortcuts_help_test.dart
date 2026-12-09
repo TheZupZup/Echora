@@ -2,13 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:linthra/app/shortcuts/keyboard_shortcuts_controller.dart';
 import 'package:linthra/app/shortcuts/shortcut_action.dart';
 import 'package:linthra/app/shortcuts/shortcut_binding.dart';
-import 'package:linthra/core/platform/host_platform.dart';
-import 'package:linthra/data/repositories/host_platform_provider.dart';
-import 'package:linthra/data/repositories/in_memory_keyboard_shortcut_preferences.dart';
-import 'package:linthra/data/repositories/keyboard_shortcut_preferences_provider.dart';
 import 'package:linthra/features/help/keyboard_shortcuts_help.dart';
 import 'package:linthra/shared/widgets/settings_section_header.dart';
 
@@ -24,8 +19,8 @@ import 'package:linthra/shared/widgets/settings_section_header.dart';
 /// button's focus node so focus restoration can be checked.
 Future<FocusNode> _openHelp(
   WidgetTester tester, {
-  Map<String, String> stored = const <String, String>{},
-  HostPlatform host = HostPlatform.linux,
+  Map<ShortcutAction, ShortcutBinding> bindings =
+      const <ShortcutAction, ShortcutBinding>{},
 }) async {
   final FocusNode opener = FocusNode(debugLabel: 'opener');
   addTearDown(opener.dispose);
@@ -33,10 +28,9 @@ Future<FocusNode> _openHelp(
   await tester.pumpWidget(
     ProviderScope(
       overrides: <Override>[
-        keyboardShortcutPreferencesProvider.overrideWithValue(
-          InMemoryKeyboardShortcutPreferences(initialOverrides: stored),
+        activeShortcutBindingsProvider.overrideWithValue(
+          ShortcutActions.defaults..addAll(bindings),
         ),
-        hostPlatformProvider.overrideWithValue(host),
       ],
       child: MaterialApp(
         home: Scaffold(
@@ -133,30 +127,13 @@ void main() {
       expect(find.text('or Ctrl + F'), findsOneWidget);
     });
 
-    testWidgets('and says where media keys went, and where to remap',
-        (tester) async {
+    testWidgets('and says where media keys went', (tester) async {
       await _openHelp(tester);
 
       expect(
         find.textContaining('Media keys are handled by your desktop'),
         findsOneWidget,
       );
-      expect(
-          find.textContaining('Settings → Music & playback'), findsOneWidget);
-    });
-
-    testWidgets('but does not point a phone at a card it does not have',
-        (tester) async {
-      // The window is not gated on the platform (a tablet with a keyboard
-      // case sends the chord like any other keyboard), but the remapping card
-      // is desktop-only, so the pointer to it has to be too.
-      await _openHelp(tester, host: HostPlatform.android);
-
-      expect(
-        find.textContaining('Media keys are handled by your desktop'),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Settings → Music & playback'), findsNothing);
     });
   });
 
@@ -236,17 +213,17 @@ void main() {
     });
   });
 
-  group('remapped bindings', () {
-    testWidgets('a stored override is shown instead of the default',
+  group('bindings other than the defaults', () {
+    testWidgets('a binding other than the default is shown instead of it',
         (tester) async {
       await _openHelp(
         tester,
-        stored: <String, String>{
-          'library': const ShortcutBinding(
+        bindings: <ShortcutAction, ShortcutBinding>{
+          ShortcutAction.library: const ShortcutBinding(
             LogicalKeyboardKey.keyB,
             control: true,
             shift: true,
-          ).storageValue,
+          ),
         },
       );
 
@@ -254,81 +231,8 @@ void main() {
       expect(
         find.text('Ctrl + L'),
         findsNothing,
-        reason: 'the default it was remapped off is gone from the window',
+        reason: 'the default it was moved off is gone from the window',
       );
-    });
-
-    testWidgets('a remap made while the window is open updates it live',
-        (tester) async {
-      await _openHelp(tester);
-      expect(_shownBinding(tester, ShortcutAction.queue), 'Ctrl + U');
-
-      final ProviderContainer container = ProviderScope.containerOf(
-        tester.element(find.byType(MaterialApp)),
-      );
-      await container
-          .read(keyboardShortcutsControllerProvider.notifier)
-          .setBinding(
-            ShortcutAction.queue,
-            const ShortcutBinding(LogicalKeyboardKey.f7),
-          );
-      await tester.pumpAndSettle();
-
-      expect(_shownBinding(tester, ShortcutAction.queue), 'F7');
-    });
-
-    testWidgets('resetting one action puts its default back in the window',
-        (tester) async {
-      await _openHelp(
-        tester,
-        stored: <String, String>{
-          'now_playing':
-              const ShortcutBinding(LogicalKeyboardKey.f8).storageValue,
-        },
-      );
-      expect(_shownBinding(tester, ShortcutAction.nowPlaying), 'F8');
-
-      final ProviderContainer container = ProviderScope.containerOf(
-        tester.element(find.byType(MaterialApp)),
-      );
-      await container
-          .read(keyboardShortcutsControllerProvider.notifier)
-          .resetToDefault(ShortcutAction.nowPlaying);
-      await tester.pumpAndSettle();
-
-      expect(_shownBinding(tester, ShortcutAction.nowPlaying), 'Ctrl + P');
-    });
-
-    testWidgets('and reset-all puts every default back', (tester) async {
-      await _openHelp(
-        tester,
-        stored: <String, String>{
-          'search': const ShortcutBinding(LogicalKeyboardKey.f9).storageValue,
-          'queue': const ShortcutBinding(
-            LogicalKeyboardKey.keyJ,
-            control: true,
-          ).storageValue,
-        },
-      );
-      expect(_shownBinding(tester, ShortcutAction.search), 'F9');
-      expect(_shownBinding(tester, ShortcutAction.queue), 'Ctrl + J');
-
-      final ProviderContainer container = ProviderScope.containerOf(
-        tester.element(find.byType(MaterialApp)),
-      );
-      await container
-          .read(keyboardShortcutsControllerProvider.notifier)
-          .resetAll();
-      await tester.pumpAndSettle();
-
-      for (final ShortcutActionDefinition definition
-          in ShortcutActions.definitions) {
-        expect(
-          _shownBinding(tester, definition.action),
-          definition.defaultBinding.label,
-          reason: definition.label,
-        );
-      }
     });
   });
 
@@ -339,15 +243,15 @@ void main() {
       // says, down to a chord nothing ships with, is what the window draws.
       await _openHelp(
         tester,
-        stored: <String, String>{
-          'play_pause': const ShortcutBinding(
+        bindings: <ShortcutAction, ShortcutBinding>{
+          ShortcutAction.playPause: const ShortcutBinding(
             LogicalKeyboardKey.f5,
             alt: true,
-          ).storageValue,
-          'previous': const ShortcutBinding(
+          ),
+          ShortcutAction.previous: const ShortcutBinding(
             LogicalKeyboardKey.pageUp,
             meta: true,
-          ).storageValue,
+          ),
         },
       );
 
@@ -482,13 +386,8 @@ void main() {
       // context it was attached to even then, so the window has to ask whether
       // that context is still mounted rather than whether it exists.
       await tester.pumpWidget(
-        ProviderScope(
-          overrides: <Override>[
-            keyboardShortcutPreferencesProvider.overrideWithValue(
-              InMemoryKeyboardShortcutPreferences(),
-            ),
-          ],
-          child: const MaterialApp(home: _DisappearingOpener()),
+        const ProviderScope(
+          child: MaterialApp(home: _DisappearingOpener()),
         ),
       );
 
@@ -524,11 +423,6 @@ void main() {
 
       await tester.pumpWidget(
         ProviderScope(
-          overrides: <Override>[
-            keyboardShortcutPreferencesProvider.overrideWithValue(
-              InMemoryKeyboardShortcutPreferences(),
-            ),
-          ],
           child: MaterialApp(
             home: Scaffold(
               body: Focus(
@@ -582,14 +476,14 @@ void main() {
       // widest chord the rules allow.
       await _openHelp(
         tester,
-        stored: <String, String>{
-          'queue': const ShortcutBinding(
+        bindings: <ShortcutAction, ShortcutBinding>{
+          ShortcutAction.queue: const ShortcutBinding(
             LogicalKeyboardKey.pageDown,
             control: true,
             shift: true,
             alt: true,
             meta: true,
-          ).storageValue,
+          ),
         },
       );
 

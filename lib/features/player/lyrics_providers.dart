@@ -4,6 +4,7 @@ import '../../core/models/lyrics.dart';
 import '../../core/models/track.dart';
 import '../../core/services/jellyfin_lyrics_provider.dart';
 import '../../core/services/local_lyrics_provider.dart';
+import '../../core/services/lrclib_lyrics_client.dart';
 import '../../core/services/lyrics_provider.dart';
 import '../../core/services/lyrics_resolver.dart';
 import '../../core/services/lyrics_service.dart';
@@ -19,6 +20,7 @@ import '../settings/plex/plex_settings_controller.dart';
 import '../settings/plex/plex_settings_providers.dart';
 import '../settings/subsonic/subsonic_settings_controller.dart';
 import '../settings/subsonic/subsonic_settings_providers.dart';
+import 'online_lyrics_providers.dart';
 import 'player_providers.dart';
 
 /// The lyrics backend the UI watches. Defaults to the empty [LyricsResolver]
@@ -44,7 +46,7 @@ final trackLyricsProvider =
 /// on every position tick — so lyrics aren't refetched every second. Falls back
 /// to the controller's latest state until the first stream event arrives, so
 /// opening lyrics mid-playback resolves immediately (mirroring the player UI).
-final _currentlyPlayingTrackProvider = Provider.autoDispose<Track?>((ref) {
+final lyricsTrackProvider = Provider.autoDispose<Track?>((ref) {
   final controller = ref.watch(playbackControllerProvider);
   final Track? streamed = ref.watch(
     playbackStateProvider.select((state) => state.valueOrNull?.currentTrack),
@@ -61,7 +63,7 @@ final _currentlyPlayingTrackProvider = Provider.autoDispose<Track?>((ref) {
 /// lyrics provider directly.
 final currentTrackLyricsProvider =
     Provider.autoDispose<AsyncValue<Lyrics?>>((ref) {
-  final Track? track = ref.watch(_currentlyPlayingTrackProvider);
+  final Track? track = ref.watch(lyricsTrackProvider);
   if (track == null) {
     return const AsyncData<Lyrics?>(null);
   }
@@ -85,10 +87,13 @@ final localLyricsReaderProvider = Provider<LocalLyricsReader>((ref) {
 /// Jellyfin, Subsonic/Navidrome, or Plex server, or the sidecar file next to a
 /// local track. The live clients + sessions are read lazily so signing in/out
 /// (connecting/disconnecting) is picked up without a rebuild; the local reader
-/// is platform-bound via [localLyricsReaderProvider]. Applied in `main`; tests
-/// keep the empty-resolver default.
+/// is platform-bound via [localLyricsReaderProvider]. LRCLIB comes after all
+/// of them, for any source, and only once the user turned it on (the client
+/// checks the switch at each lookup). Applied in `main`; tests keep the
+/// empty-resolver default.
 final lyricsServiceOverride = lyricsServiceProvider.overrideWith((ref) {
-  return LyricsResolver(<LyricsProvider>[
+  final LrclibLyricsClient lrclib = ref.watch(lrclibLyricsClientProvider);
+  final List<LyricsProvider> ownLyrics = <LyricsProvider>[
     JellyfinLyricsProvider(
       client: ref.read(jellyfinClientProvider),
       session: () =>
@@ -104,5 +109,6 @@ final lyricsServiceOverride = lyricsServiceProvider.overrideWith((ref) {
       session: () => ref.read(plexSettingsControllerProvider.notifier).session,
     ),
     LocalLyricsProvider(ref.read(localLyricsReaderProvider)),
-  ]);
+  ];
+  return LyricsResolver(ownLyrics, fallbacks: <LyricsProvider>[lrclib]);
 });

@@ -870,10 +870,10 @@ started on top of the first.
 | Volume control | Supported | A mute and a slider on Now Playing and the wide mini-player bar, plus MPRIS `Volume`, driven through `PlaybackController` and remembered across launches ([issue #394](https://github.com/TheZupZup/Linthra/issues/394)). See [Volume](#volume). |
 | Desktop layout | Supported | The shell swaps its bottom bar for a navigation rail at 900 px, and feature screens adapt on the width they are given, including a third pane for the Library grids and for Now Playing's queue. On a wide enough window the shell can also keep the queue as a column beside the page ([issue #416](https://github.com/TheZupZup/Linthra/issues/416)). See [How the desktop layout adapts](#how-the-desktop-layout-adapts). |
 | Window geometry | Supported | Size and maximized state survive a restart; position too, on X11. A saved position is re-checked against the monitors attached now. See [Window state](#window-state). |
-| Content density | Supported | Compact by default, switchable to Comfortable in Settings → Appearance and remembered across restarts ([issue #395](https://github.com/thezupzup/linthra/issues/395)). Both are Material `VisualDensity` values, so the choice reaches every list row, grid and control at once. Touch builds are unaffected. See [Density (Compact / Comfortable)](#density-compact--comfortable). |
+| Content density | Supported | Compact on desktop, Material's own `VisualDensity.adaptivePlatformDensity`, so every list row, grid and control follows it. Touch builds keep the standard density. |
 | Pointer affordances | Supported | Compact content density, visible hover feedback, right-click context menus with a keyboard equivalent, and Ctrl/Shift multi-select in track lists — all keyed on the input rather than the window width. See [Pointer, not width](#pointer-not-width). |
 | Keyboard navigation | Supported | The whole UI is reachable without a pointer: predictable Tab/Shift+Tab order, a strong accent focus ring distinct from hover and selection, Enter/Space activation, arrow keys through lists and grids with Home/End at their ends, and panes and dialogs that hand focus back when they close ([issue #390](https://github.com/TheZupZup/Linthra/issues/390)). Shared helpers in `lib/shared/focus/`, keyed on the input device rather than the platform, so touch is untouched. See [Keyboard navigation](#keyboard-navigation). |
-| Keyboard shortcuts | Supported | App-wide transport and navigation chords, remappable in **Settings → Music & playback → Keyboard shortcuts** ([issue #391](https://github.com/TheZupZup/Linthra/issues/391)): play/pause, next, previous, quick search (**Ctrl+K**, with **Ctrl+F** as a fixed alias, [issue #393](https://github.com/TheZupZup/Linthra/issues/393)), library, queue and Now Playing. **Ctrl+/** lists the lot, grouped, showing whatever each one is bound to right now ([issue #392](https://github.com/TheZupZup/Linthra/issues/392)), read off the same registry the app dispatches from, so it cannot drift. They stand down while a text field wants the key, and media keys stay with MPRIS rather than being bound a second time here. The volume control still takes the wheel and arrow keys only when focused; a global volume chord is not offered. See [Keyboard shortcuts](#keyboard-shortcuts), [The shortcuts help window](#the-shortcuts-help-window) and [Quick search](#quick-search-ctrlk). |
+| Keyboard shortcuts | Supported | App-wide transport and navigation chords, listed in **Settings → Music & playback → Keyboard shortcuts** ([issue #391](https://github.com/TheZupZup/Linthra/issues/391)): play/pause, next, previous, quick search (**Ctrl+K**, with **Ctrl+F** as a fixed alias, [issue #393](https://github.com/TheZupZup/Linthra/issues/393)), library, queue and Now Playing. **Ctrl+/** lists the lot, grouped, showing what each one is bound to ([issue #392](https://github.com/TheZupZup/Linthra/issues/392)), read off the same registry the app dispatches from, so it cannot drift. They stand down while a text field wants the key, and media keys stay with MPRIS rather than being bound a second time here. The volume control still takes the wheel and arrow keys only when focused; a global volume chord is not offered. See [Keyboard shortcuts](#keyboard-shortcuts), [The shortcuts help window](#the-shortcuts-help-window) and [Quick search](#quick-search-ctrlk). |
 
 Nothing in that table is faked. Each one is an explicit implementation behind an
 existing interface, so it is visible in the code and covered by tests — with
@@ -1045,44 +1045,6 @@ window and is still driven by a thumb.
   number follow it rather than ignoring it — the songs list's fixed row extent
   (which the A–Z index measures its scroll offsets in) and the artist grid's
   cell floor — and both only give back padding, never room the words need.
-  On desktop the value is also a **preference**: see
-  [Density (Compact / Comfortable)](#density-compact--comfortable).
-### Density (Compact / Comfortable)
-
-Settings → Appearance → **Density** offers two desktop densities
-([issue #395](https://github.com/thezupzup/linthra/issues/395)):
-
-| Mode | Material value | Effect |
-| --- | --- | --- |
-| **Compact** (default) | `VisualDensity.compact` | What a desktop build has always looked like. Fits the most of a library per screen. |
-| **Comfortable** | `VisualDensity.comfortable` | One step back towards the touch layout: roomier rows and grids, still denser than a phone. |
-
-The preference is *only* a choice between two of Material's own
-`VisualDensity` values — there is no second spacing scale. That is what makes
-it reach the whole app for free: every widget that already reads
-`Theme.of(context).visualDensity` (list rows, buttons, popup menus, the songs
-list's row extent, the artist grid's cell floor) follows it with no change of
-its own, and Material's minimum tap targets still apply on top, so neither
-setting can shrink a control below a real click target.
-
-| Piece | File |
-| --- | --- |
-| The preference | `lib/core/models/desktop_density.dart` |
-| Store seam | `lib/core/repositories/desktop_density_store.dart` |
-| Persistence | `lib/data/repositories/shared_preferences_desktop_density_store.dart` |
-| Controller + `VisualDensity` mapping | `lib/features/appearance/desktop_density_controller.dart` |
-| The card | `lib/features/appearance/desktop_density_card.dart` |
-
-Two rules keep touch out of it. The card renders nothing off desktop, and
-`LinthraApp` passes a density to `AppTheme` **only** on a desktop host — off
-desktop the parameter is null and the theme keeps
-`VisualDensity.adaptivePlatformDensity` exactly as before. An Android build can
-therefore never inherit a desktop density, which
-`test/features/appearance/desktop_density_widget_test.dart` pins.
-
-Like the theme mode, the stored value is read before `runApp` so the first
-frame already lays out at the chosen density; changing it afterwards rebuilds
-both themes and relayouts every screen at once, with no restart.
 
 * **Hover** — `hoverColor` carries enough weight to be seen on a black-first
   theme, and every ink surface picks it up at once: list rows, buttons, grid
@@ -1325,9 +1287,9 @@ right on one monitor fails.
 
 ### Keyboard shortcuts
 
-Eight actions are bound out of the box, and every one of them can be remapped
-in **Settings → Music & playback → Keyboard shortcuts**. `Ctrl+/` shows the
-same list inside the app, with whatever each one is bound to right now:
+Eight actions are bound out of the box. **Settings → Music & playback →
+Keyboard shortcuts** lists them, and `Ctrl+/` shows the same list anywhere in
+the app:
 
 | Group | Action | Default | What it does |
 | --- | --- | --- | --- |
@@ -1344,13 +1306,12 @@ The group is the heading the help window lists the action under, and it is a
 field on the action in the registry rather than a second table beside it.
 
 `Ctrl+F` is a fixed alias rather than a second binding: Linthra has always
-answered it, so remapping search does not take it away, and nothing else can be
-bound over it.
+answered it.
 
 **One registry.** `lib/app/shortcuts/shortcut_action.dart` holds the actions,
 their names, their descriptions, their groups and their defaults. The
-dispatcher installs it, the settings card edits it, storage keys off it, and
-the help window reads the same table, so a shortcut cannot be documented as
+dispatcher installs it, and the settings card and the help window read the
+same table, so a shortcut cannot be documented as
 one thing and bound as another.
 
 **No new playback logic.** Every action forwards to the `PlaybackController`,
@@ -1382,9 +1343,7 @@ switching to the Library branch with `goBranch` so the tab keeps its own stack �
 and declines everywhere else, including under a route pushed over it.
 
 **Media keys are not here.** `XF86AudioPlay` and friends reach Linthra through
-MPRIS (#398), which works while the window is not focused. Binding one here
-would be a second, worse path, so [`ShortcutBinding`](../../lib/app/shortcuts/shortcut_binding.dart)
-refuses a media key outright and says why.
+MPRIS (#398), which works while the window is not focused.
 
 **The typing guard is checked against the real thing.**
 `test/app/shortcuts/text_editing_chords_test.dart` presses every bindable chord
@@ -1406,40 +1365,12 @@ uses Alt on a printable key. That last one is AltGr: it is right Alt (and
 Ctrl+Alt on some layouts), and AltGr plus an ordinary key is how a great many
 layouts produce a character — `@` is AltGr+Q on a German keyboard. Flutter
 reports "alt" without saying which side, so such a chord cannot be told apart
-from somebody typing. It stands down inside a field rather than being refused
-outright: refusing would take a whole modifier's worth of combinations away
-from everyone to protect a case that only bites while typing. It is deliberately
+from somebody typing. It is deliberately
 not "no shortcuts while typing": `Ctrl+K` opens search from inside a search
 field, which is where people press it. The rule is one predicate,
 `conflictsWithTextEditing`, and the action is *disabled* rather than silently
 swallowing the key, so the keystroke carries on to the field and the character
 is typed.
-
-**What cannot be bound**, each with a sentence saying what to do instead:
-
-* a bare printable key, or Shift plus one — `Shift+K` is a capital K, and
-  binding it app-wide would eat typing;
-* `Escape` and `Tab`, which the app needs for closing things and moving around,
-  and bare arrows, Enter, Space, Home/End, Page Up/Down, Backspace and Delete;
-* a chord a focused control already answers: `Ctrl`/`Super` + `↑`/`↓` move a row
-  in a reorderable list and `Shift+F10` opens a row's menu (#390). Those sit in
-  a `Shortcuts` nearer the keyboard, so a global action bound to one would look
-  bound and then do nothing whenever such a row had focus. Refusing is the
-  better half of that trade: making the row controls stand aside instead would
-  take keyboard reordering away from whoever bound a shortcut next to it. The
-  refusal is for those chords *exactly* — `Ctrl+Shift+↑` and `Alt+↑` are free —
-  which is why `ContextMenuRegion` now matches its two chords exactly too,
-  instead of taking F10 with Shift and anything else held;
-* `Alt+F4`, which never reaches the app: GTK turns it into the close request
-  `linux/runner/window_lifecycle_channel.cc` answers by hiding or quitting.
-  Only that one is listed — the rest of a desktop's own bindings are the user's
-  to configure and vary by compositor, and a chord the desktop grabs simply
-  does not arrive, the same way a media key does not;
-* a media key, as above;
-* a combination another action already has, including a fixed alias — the
-  refusal names the action that has it.
-
-Function keys are allowed bare: no text field produces one.
 
 **Repeats fire once.** Every activator is built with `includeRepeats: false`, so
 holding `Ctrl+→` skips one track rather than the whole queue.
@@ -1465,43 +1396,15 @@ the buried one is invisible), stand aside otherwise. Registering it with the
 sheet rather than with the caller is what makes the chord able to close a sheet
 the *mini-player button* opened: one queue, however it was put there.
 
-**Reset is a rebinding.** "Reset to default" goes through the same
-`setBinding`, so it is refused with the same wording when the default is no
-longer free — remap Library off `Ctrl+L`, give `Ctrl+L` to Queue, and resetting
-Library would otherwise have put two actions on one chord with the activator
-map silently picking one. Reset-all needs no check: the shipped defaults are
-distinct, and a test holds them to it.
-
-**Persistence.** Only *overrides* are stored, one flat key per action in
-`shared_preferences` (`keyboard_shortcut.play_pause`). An action the user never
-touched has no row, so changing a default in a later release reaches everyone
-who never disagreed with it and nobody who did; typing the original combination
-back removes the override rather than pinning it. The duplicate check runs over
-the composed table rather than one override at a time, because a *swap* (each
-action moving onto the chord the other is leaving) is something the settings
-screen legitimately writes, and checking one at a time would have undone both
-halves of it on the next launch. Key ids from outside Flutter's
-registry are reconstructed when they are Unicode-plane characters, so a chord
-recorded on a non-US layout survives a restart; an id from a plane this build
-has no meaning for is not guessed at. Writes are chained, so a reset-all and a
-rebinding started on top of it reach storage one at a time in the order the
-user asked for. An override that no longer
-parses, that today's rules would refuse, or that would leave two actions on one
-chord is dropped on read and the action keeps its default — a preferences file from a newer build, or one edited by
-hand, degrades to stock behaviour rather than to a broken keyboard.
-
 **Ctrl, not Cmd.** The desktop target is Linux, so the defaults are Ctrl. The
-binding model carries a `meta` flag anyway, so a user can bind Super+key today
-and a macOS build could default to Command without the storage format changing
-under existing installs.
+binding model carries a `meta` flag anyway, so a macOS build could default to
+Command.
 
-Tests: `test/app/shortcuts/` covers the binding rules and storage round trip,
-the registry's own consistency, remapping/conflict/reset/persistence, and
-dispatch — including a held key firing once, a text field keeping `Ctrl+→`, and
-`Ctrl+K` still working inside one.
+Tests: `test/app/shortcuts/` covers the binding model, the registry's own
+consistency and dispatch, including a held key firing once, a text field
+keeping `Ctrl+→`, and `Ctrl+K` still working inside one.
 `test/features/settings/desktop/keyboard_shortcuts_section_test.dart` covers
-recording a chord, being refused one, and the recorder staying escapable with
-Tab and Escape.
+the settings card.
 `test/features/help/keyboard_shortcuts_help_test.dart` covers the help window.
 
 ### The shortcuts help window
@@ -1512,10 +1415,8 @@ answers *right now*
 ([`lib/features/help/keyboard_shortcuts_help.dart`](../../lib/features/help/keyboard_shortcuts_help.dart)).
 
 **It has no list of its own.** The rows come from `ShortcutActions.grouped` and
-the chords from `activeShortcutBindingsProvider`: the registry the dispatcher
-installs and the map the settings card edits. A remap appears in it without
-anything being kept in step by hand, live, while the window is open; so does a
-reset. A second hard-coded table is the failure this window exists to avoid,
+the chords from `activeShortcutBindingsProvider`, the same map the dispatcher
+installs and the settings card lists. A second hard-coded table is the failure this window exists to avoid,
 and a test holds every row to the live map rather than to a written-out list.
 
 **Grouping is deterministic.** Headings follow the `ShortcutGroup` enum's
@@ -1527,10 +1428,9 @@ iteration. A group nothing is filed under is not drawn as an empty heading.
 press the same shortcut and not a second shortcut to learn.
 
 **The chord goes through the registry like any other.** `Ctrl+/` is a
-`ShortcutAction`, which means it is listed, remappable, and cannot be bound
-over by accident. (`Shift+/`, the "?" people also reach for, is not offered:
-Shift plus a printable key is a capital letter, which `ShortcutBinding` refuses
-outright.) Pressing it again while the window is open does nothing rather than
+`ShortcutAction`, which means it is listed like the others. (`Shift+/`, the
+"?" people also reach for, is not offered: Shift plus a printable key is a
+capital letter.) Pressing it again while the window is open does nothing rather than
 stacking a second copy, the same promise quick search makes, and it is a
 promise worth making here because the window lists its own chord.
 

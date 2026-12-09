@@ -606,32 +606,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Follows your mobile-data setting and cache limit';
 
   @override
-  String get settingsPrecacheCount => 'Songs to pre-cache';
-
-  @override
-  String settingsPrecacheUpcoming(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count upcoming tracks',
-      one: '1 upcoming track',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get settingsChange => 'Change';
-
-  @override
-  String get settingsCustom => 'Custom';
-
-  @override
-  String get settingsSongsField => 'Songs';
-
-  @override
-  String settingsPrecacheRange(int min, int max) {
-    return 'Between $min and $max';
-  }
 
   @override
   String get settingsSave => 'Save';
@@ -651,9 +626,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCacheMax => 'Maximum cache size';
-
-  @override
-  String get settingsCacheSize => 'Size';
 
   @override
   String get settingsCacheClear => 'Clear cache';
@@ -691,9 +663,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Stops playback and closes the app, background playback included.';
 
   @override
-  String get settingsDensity => 'Density';
-
-  @override
   String get settingsLocalNetwork => 'Local network access';
 
   @override
@@ -719,10 +688,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsMediaKeysNote =>
       'Media keys are handled by your desktop, so they are not listed here.';
-
-  @override
-  String get settingsShortcutsChangeNote =>
-      'Shortcuts can be changed in Settings → Music & playback.';
 
   @override
   String get appearanceTitle => 'App icon & branding';
@@ -2265,49 +2230,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutGroupHelp => 'Help';
 
   @override
-  String get shortcutProblemModifierOnly =>
-      'Add a key to the modifier, such as Ctrl and K.';
-
-  @override
-  String get shortcutProblemNeedsModifier =>
-      'Add Ctrl, Alt or Super, so the key still works when you type.';
-
-  @override
-  String get shortcutProblemReserved =>
-      'Linthra uses this key to move around and close things.';
-
-  @override
-  String get shortcutProblemMedia =>
-      'Media keys already reach Linthra through your desktop.';
-
-  @override
-  String get shortcutProblemControl =>
-      'A focused row already uses this to reorder or to open its menu.';
-
-  @override
-  String get shortcutProblemDesktop =>
-      'Your desktop uses this to close the window.';
-
-  @override
-  String shortcutAlreadyUsed(String other) {
-    return 'Already used by $other.';
-  }
-
-  @override
-  String get shortcutResetNotSavedAll =>
-      'Reset for now, but it could not be written. Your old shortcuts will come back when you restart.';
-
-  @override
-  String shortcutResetNotSaved(String name) {
-    return 'Reset $name for now, but it could not be written. Your old shortcut will come back when you restart.';
-  }
-
-  @override
-  String shortcutResetFailed(String name, String reason) {
-    return 'Could not reset $name. $reason';
-  }
-
-  @override
   String get shortcutsTitle => 'Keyboard shortcuts';
 
   @override
@@ -2315,32 +2237,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Media keys are handled by your desktop, so they are not listed here.';
 
   @override
-  String get shortcutsResetAll => 'Reset all to defaults';
-
-  @override
   String get shortcutsShowAll => 'Show all shortcuts';
-
-  @override
-  String shortcutChange(String name) {
-    return 'Change the $name shortcut';
-  }
-
-  @override
-  String shortcutResetOne(String name) {
-    return 'Reset $name to its default';
-  }
-
-  @override
-  String get shortcutSaveFailed =>
-      'Could not save this. It will work until you restart.';
-
-  @override
-  String get shortcutPressKeys => 'Press the keys you want to use';
-
-  @override
-  String shortcutRecorded(String keys) {
-    return 'Recorded $keys';
-  }
 
   @override
   String get meteredTitleDesktop => 'Metered connections';
@@ -2439,20 +2336,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeModeDark => 'Dark';
-
-  @override
-  String get densityCompact => 'Compact';
-
-  @override
-  String get densityComfortable => 'Comfortable';
-
-  @override
-  String get densityCompactHint =>
-      'Tighter rows and grids, so more of your library fits on screen.';
-
-  @override
-  String get densityComfortableHint =>
-      'Roomier rows and grids, easier to read and to aim at.';
 
   @override
   String get iconClassic => 'Classic';
@@ -4484,4 +4367,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playbackMsgPlexUnreachable => 'Couldn\'t reach your Plex server.';
+
+  @override
+  String get settingsLyricsTitle => 'Lyrics';
+
+  @override
+  String get settingsOnlineLyrics => 'Find synced lyrics online';
+
+  @override
+  String get settingsOnlineLyricsHint =>
+      'When a song has no lyrics, Linthra asks LRCLIB (lrclib.net) for them. It sends the song\'s title, artist, album and length, plus your IP address like any web request. Nothing else is sent. LRCLIB is a free community service not run by Linthra and has no published privacy policy.';
+
+  @override
+  String get settingsOnlineLyricsClear => 'Clear saved lyrics';
+
+  @override
+  String get settingsOnlineLyricsClearHint =>
+      'Forgets lyrics found on LRCLIB, including the ones you marked as wrong.';
+
+  @override
+  String get settingsOnlineLyricsCleared => 'Saved lyrics cleared';
+
+  @override
+  String get settingsOnlineLyricsClearFailed => 'Couldn\'t clear saved lyrics';
+
+  @override
+  String get settingsOnlineLyricsCredit => 'About LRCLIB';
+
+  @override
+  String get settingsOnlineLyricsCreditHint =>
+      'Lyrics are shared by the LRCLIB community. Wrong or missing lyrics can be fixed on lrclib.net.';
+
+  @override
+  String get lyricsFromLrclib => 'Lyrics from LRCLIB';
+
+  @override
+  String get lyricsWrongMatch => 'Wrong lyrics?';
+
+  @override
+  String get lyricsWrongMatchHidden =>
+      'Hidden. Linthra won\'t look these up again for this song.';
 }

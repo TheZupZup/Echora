@@ -24,16 +24,26 @@ import 'lyrics_service.dart';
 /// can still tell "couldn't load" apart from "no lyrics"; the failure is
 /// logged by type only (never the message) through [LyricsDiagnostics].
 ///
+/// [fallbacks] are asked, in order, for any track its own source has no
+/// lyrics for, whatever source owns it: LRCLIB, when the user turned it on.
+/// They come last so a track's own lyrics (its `.lrc`, its server's) always
+/// win. A fallback also gets a turn when the source's provider failed; if it
+/// finds nothing either, the source's failure is what the UI sees.
+///
 /// Lookups happen on demand, off the playback path: a slow provider can delay
 /// the lyrics panel, never the audio.
 class LyricsResolver implements LyricsService {
-  const LyricsResolver(this._providers);
+  const LyricsResolver(
+    this._providers, {
+    List<LyricsProvider> fallbacks = const <LyricsProvider>[],
+  }) : _fallbacks = fallbacks;
 
   /// The honest empty resolver: no providers registered, every track resolves
   /// to "no lyrics". The default binding for tests and local-only use.
   static const LyricsResolver none = LyricsResolver(<LyricsProvider>[]);
 
   final List<LyricsProvider> _providers;
+  final List<LyricsProvider> _fallbacks;
 
   @override
   Future<Lyrics?> lyricsFor(Track track) async {
@@ -46,17 +56,43 @@ class LyricsResolver implements LyricsService {
       final Lyrics? lyrics;
       try {
         lyrics = await provider.lyricsFor(track);
-      } catch (error) {
+      } catch (error, stackTrace) {
         _log(sourceId, name, LyricsDiagnostics.failed(error), track);
-        rethrow;
+        final Lyrics? fallback = await _fallback(sourceId, track);
+        if (fallback != null) return fallback;
+        Error.throwWithStackTrace(error, stackTrace);
       }
       if (lyrics != null) {
         _log(sourceId, name, LyricsDiagnostics.found(lyrics.isSynced), track);
         return lyrics;
       }
     }
+    final Lyrics? fallback = await _fallback(sourceId, track);
+    if (fallback != null) return fallback;
     _log(sourceId, consulted ? 'declined' : 'unregistered',
         LyricsDiagnostics.none, track);
+    return null;
+  }
+
+  /// The first fallback with lyrics for [track]. A fallback that throws is
+  /// passed over: it is extra, and must never turn "no lyrics" into an
+  /// error.
+  Future<Lyrics?> _fallback(String sourceId, Track track) async {
+    for (final LyricsProvider fallback in _fallbacks) {
+      final Lyrics? lyrics;
+      try {
+        lyrics = await fallback.lyricsFor(track);
+      } catch (error) {
+        _log(sourceId, fallback.sourceId, LyricsDiagnostics.failed(error),
+            track);
+        continue;
+      }
+      if (lyrics != null) {
+        _log(sourceId, fallback.sourceId,
+            LyricsDiagnostics.found(lyrics.isSynced), track);
+        return lyrics;
+      }
+    }
     return null;
   }
 
