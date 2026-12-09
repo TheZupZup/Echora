@@ -743,10 +743,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
 
   @override
-  String get settingsShortcutsChangeNote =>
-      'Les raccourcis peuvent être modifiés dans Réglages → Musique et lecture.';
-
-  @override
   String get appearanceTitle => 'Icône et identité';
 
   @override
@@ -2318,49 +2314,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get shortcutGroupHelp => 'Aide';
 
   @override
-  String get shortcutProblemModifierOnly =>
-      'Ajoutez une touche au modificateur, par exemple Ctrl et K.';
-
-  @override
-  String get shortcutProblemNeedsModifier =>
-      'Ajoutez Ctrl, Alt ou Super, pour que la touche fonctionne encore quand vous écrivez.';
-
-  @override
-  String get shortcutProblemReserved =>
-      'Linthra utilise cette touche pour naviguer et fermer des éléments.';
-
-  @override
-  String get shortcutProblemMedia =>
-      'Les touches multimédias parviennent déjà à Linthra via votre bureau.';
-
-  @override
-  String get shortcutProblemControl =>
-      'Une ligne ayant le focus l’utilise déjà pour se réordonner ou ouvrir son menu.';
-
-  @override
-  String get shortcutProblemDesktop =>
-      'Votre bureau l’utilise pour fermer la fenêtre.';
-
-  @override
-  String shortcutAlreadyUsed(String other) {
-    return 'Déjà utilisé par $other.';
-  }
-
-  @override
-  String get shortcutResetNotSavedAll =>
-      'Réinitialisés pour l’instant, mais l’écriture a échoué. Vos anciens raccourcis reviendront au redémarrage.';
-
-  @override
-  String shortcutResetNotSaved(String name) {
-    return '$name réinitialisé pour l’instant, mais l’écriture a échoué. Votre ancien raccourci reviendra au redémarrage.';
-  }
-
-  @override
-  String shortcutResetFailed(String name, String reason) {
-    return 'Impossible de réinitialiser $name. $reason';
-  }
-
-  @override
   String get shortcutsTitle => 'Raccourcis clavier';
 
   @override
@@ -2368,32 +2321,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les touches multimédias sont gérées par votre bureau, elles ne sont donc pas listées ici.';
 
   @override
-  String get shortcutsResetAll => 'Tout remettre par défaut';
-
-  @override
   String get shortcutsShowAll => 'Afficher tous les raccourcis';
-
-  @override
-  String shortcutChange(String name) {
-    return 'Changer le raccourci $name';
-  }
-
-  @override
-  String shortcutResetOne(String name) {
-    return 'Remettre $name par défaut';
-  }
-
-  @override
-  String get shortcutSaveFailed =>
-      'Impossible d’enregistrer. Il fonctionnera jusqu’au redémarrage.';
-
-  @override
-  String get shortcutPressKeys => 'Appuyez sur les touches à utiliser';
-
-  @override
-  String shortcutRecorded(String keys) {
-    return '$keys enregistré';
-  }
 
   @override
   String get meteredTitleDesktop => 'Connexions limitées';

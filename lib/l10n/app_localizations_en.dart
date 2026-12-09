@@ -732,10 +732,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Media keys are handled by your desktop, so they are not listed here.';
 
   @override
-  String get settingsShortcutsChangeNote =>
-      'Shortcuts can be changed in Settings → Music & playback.';
-
-  @override
   String get appearanceTitle => 'App icon & branding';
 
   @override
@@ -2283,49 +2279,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcutGroupHelp => 'Help';
 
   @override
-  String get shortcutProblemModifierOnly =>
-      'Add a key to the modifier, such as Ctrl and K.';
-
-  @override
-  String get shortcutProblemNeedsModifier =>
-      'Add Ctrl, Alt or Super, so the key still works when you type.';
-
-  @override
-  String get shortcutProblemReserved =>
-      'Linthra uses this key to move around and close things.';
-
-  @override
-  String get shortcutProblemMedia =>
-      'Media keys already reach Linthra through your desktop.';
-
-  @override
-  String get shortcutProblemControl =>
-      'A focused row already uses this to reorder or to open its menu.';
-
-  @override
-  String get shortcutProblemDesktop =>
-      'Your desktop uses this to close the window.';
-
-  @override
-  String shortcutAlreadyUsed(String other) {
-    return 'Already used by $other.';
-  }
-
-  @override
-  String get shortcutResetNotSavedAll =>
-      'Reset for now, but it could not be written. Your old shortcuts will come back when you restart.';
-
-  @override
-  String shortcutResetNotSaved(String name) {
-    return 'Reset $name for now, but it could not be written. Your old shortcut will come back when you restart.';
-  }
-
-  @override
-  String shortcutResetFailed(String name, String reason) {
-    return 'Could not reset $name. $reason';
-  }
-
-  @override
   String get shortcutsTitle => 'Keyboard shortcuts';
 
   @override
@@ -2333,32 +2286,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Media keys are handled by your desktop, so they are not listed here.';
 
   @override
-  String get shortcutsResetAll => 'Reset all to defaults';
-
-  @override
   String get shortcutsShowAll => 'Show all shortcuts';
-
-  @override
-  String shortcutChange(String name) {
-    return 'Change the $name shortcut';
-  }
-
-  @override
-  String shortcutResetOne(String name) {
-    return 'Reset $name to its default';
-  }
-
-  @override
-  String get shortcutSaveFailed =>
-      'Could not save this. It will work until you restart.';
-
-  @override
-  String get shortcutPressKeys => 'Press the keys you want to use';
-
-  @override
-  String shortcutRecorded(String keys) {
-    return 'Recorded $keys';
-  }
 
   @override
   String get meteredTitleDesktop => 'Metered connections';

@@ -423,7 +423,6 @@
   "settingsKeyboardShortcuts": "Keyboard shortcuts",
   "settingsClose": "Close",
   "settingsMediaKeysNote": "Media keys are handled by your desktop, so they are not listed here.",
-  "settingsShortcutsChangeNote": "Shortcuts can be changed in Settings → Music & playback.",
   "appearanceTitle": "App icon & branding",
   "appearanceIconUpdated": "Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.",
   "appearanceIdea": "Have an idea for another color theme? I'm open to suggestions.",
@@ -1190,70 +1189,9 @@
   "shortcutGroupNavigation": "Navigation",
   "shortcutGroupLibrary": "Library",
   "shortcutGroupHelp": "Help",
-  "shortcutProblemModifierOnly": "Add a key to the modifier, such as Ctrl and K.",
-  "shortcutProblemNeedsModifier": "Add Ctrl, Alt or Super, so the key still works when you type.",
-  "shortcutProblemReserved": "Linthra uses this key to move around and close things.",
-  "shortcutProblemMedia": "Media keys already reach Linthra through your desktop.",
-  "shortcutProblemControl": "A focused row already uses this to reorder or to open its menu.",
-  "shortcutProblemDesktop": "Your desktop uses this to close the window.",
-  "shortcutAlreadyUsed": "Already used by {other}.",
-  "@shortcutAlreadyUsed": {
-    "placeholders": {
-      "other": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutResetNotSavedAll": "Reset for now, but it could not be written. Your old shortcuts will come back when you restart.",
-  "shortcutResetNotSaved": "Reset {name} for now, but it could not be written. Your old shortcut will come back when you restart.",
-  "@shortcutResetNotSaved": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutResetFailed": "Could not reset {name}. {reason}",
-  "@shortcutResetFailed": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "shortcutsTitle": "Keyboard shortcuts",
   "shortcutsMediaKeys": "Media keys are handled by your desktop, so they are not listed here.",
-  "shortcutsResetAll": "Reset all to defaults",
   "shortcutsShowAll": "Show all shortcuts",
-  "shortcutChange": "Change the {name} shortcut",
-  "@shortcutChange": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutResetOne": "Reset {name} to its default",
-  "@shortcutResetOne": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "shortcutSaveFailed": "Could not save this. It will work until you restart.",
-  "shortcutPressKeys": "Press the keys you want to use",
-  "shortcutRecorded": "Recorded {keys}",
-  "@shortcutRecorded": {
-    "placeholders": {
-      "keys": {
-        "type": "String"
-      }
-    }
-  },
   "meteredTitleDesktop": "Metered connections",
   "meteredTitleMobile": "Wi-Fi & mobile data",
   "meteredIntroDesktop": "Choose how Linthra uses connections your system marks as metered, such as a phone hotspot. Offline and unknown connections remain protected.",

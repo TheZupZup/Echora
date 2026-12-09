@@ -75,7 +75,7 @@ void main() {
       ShortcutBinding(key, control: true, shift: true),
       ShortcutBinding(key, alt: true),
     ],
-  ].where((ShortcutBinding b) => b.isValid).toList();
+  ];
 
   const String initial = 'hello world';
   const int caret = 5;

@@ -4,14 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:linthra/app/router.dart';
-import 'package:linthra/app/shortcuts/keyboard_shortcuts_controller.dart';
 import 'package:linthra/app/shortcuts/linthra_shortcuts.dart';
 import 'package:linthra/app/shortcuts/shortcut_action.dart';
 import 'package:linthra/app/shortcuts/shortcut_binding.dart';
 import 'package:linthra/core/models/playback_state.dart';
 import 'package:linthra/core/models/track.dart';
-import 'package:linthra/data/repositories/in_memory_keyboard_shortcut_preferences.dart';
-import 'package:linthra/data/repositories/keyboard_shortcut_preferences_provider.dart';
 import 'package:linthra/data/repositories/music_library_repository_provider.dart';
 import 'package:linthra/features/help/keyboard_shortcuts_help.dart';
 import 'package:linthra/features/onboarding/onboarding_controller.dart';
@@ -27,8 +24,8 @@ import '../../features/player/fake_playback_controller.dart';
 /// The rules that matter are the ones a user would notice going wrong. A
 /// shortcut has to run the *same* code the button beside it runs; it has to
 /// fire once however long the key is held; it has to stand down when the
-/// keyboard is inside a text field and the field wanted that key; and a remap
-/// has to take effect without a restart.
+/// keyboard is inside a text field and the field wanted that key; and it has
+/// to follow the bindings in force rather than a table of its own.
 
 const Track _current = Track(
   id: '1',
@@ -182,7 +179,8 @@ class _Harness {
 Future<_Harness> _pumpApp(
   WidgetTester tester, {
   PlaybackState playback = _playing,
-  Map<String, String> storedOverrides = const <String, String>{},
+  Map<ShortcutAction, ShortcutBinding> bindings =
+      const <ShortcutAction, ShortcutBinding>{},
   Size size = _wideDesktop,
   TargetPlatform platform = TargetPlatform.linux,
   bool onboardingCompleted = true,
@@ -210,10 +208,8 @@ Future<_Harness> _pumpApp(
         // every dispatch test has to say that it is.
         onboardingBootstrapProvider
             .overrideWith((ref) async => onboardingCompleted),
-        keyboardShortcutPreferencesProvider.overrideWithValue(
-          InMemoryKeyboardShortcutPreferences(
-            initialOverrides: storedOverrides,
-          ),
+        activeShortcutBindingsProvider.overrideWithValue(
+          ShortcutActions.defaults..addAll(bindings),
         ),
       ],
       // Mirrors how LinthraApp mounts the binding: above the router, on the
@@ -466,13 +462,12 @@ void main() {
       expect(find.byType(KeyboardShortcutsHelpDialog), findsNothing);
     });
 
-    testWidgets('and it opens on whatever the user remapped it to',
-        (tester) async {
+    testWidgets('and it opens on whatever it is bound to', (tester) async {
       await _pumpApp(
         tester,
-        storedOverrides: <String, String>{
-          'shortcuts_help':
-              const ShortcutBinding(LogicalKeyboardKey.f1).storageValue,
+        bindings: <ShortcutAction, ShortcutBinding>{
+          ShortcutAction.shortcutsHelp:
+              const ShortcutBinding(LogicalKeyboardKey.f1),
         },
       );
 
@@ -483,8 +478,8 @@ void main() {
       expect(
         find.text('F1'),
         findsOneWidget,
-        reason: 'the window reads the live map, so it shows the remap that '
-            'opened it rather than the shipped default',
+        reason: 'the window reads the live map, so it shows the binding '
+            'that opened it rather than the shipped default',
       );
     });
   });
@@ -702,9 +697,9 @@ void main() {
       // before the app-level command does, so it has to carry the same rule.
       await _pumpApp(
         tester,
-        storedOverrides: <String, String>{
-          'queue': const ShortcutBinding(LogicalKeyboardKey.keyA, control: true)
-              .storageValue,
+        bindings: <ShortcutAction, ShortcutBinding>{
+          ShortcutAction.queue:
+              const ShortcutBinding(LogicalKeyboardKey.keyA, control: true),
         },
       );
 
@@ -728,10 +723,9 @@ void main() {
       // no field wants it, so the alias must still answer from inside one.
       await _pumpApp(
         tester,
-        storedOverrides: <String, String>{
-          'search':
-              const ShortcutBinding(LogicalKeyboardKey.keyA, control: true)
-                  .storageValue,
+        bindings: <ShortcutAction, ShortcutBinding>{
+          ShortcutAction.search:
+              const ShortcutBinding(LogicalKeyboardKey.keyA, control: true),
         },
       );
 
@@ -786,14 +780,14 @@ void main() {
     });
   });
 
-  group('remapping', () {
-    testWidgets('a stored override dispatches instead of the default',
+  group('the bindings in force', () {
+    testWidgets('a binding other than the default dispatches instead of it',
         (tester) async {
       const ShortcutBinding ctrlJ =
           ShortcutBinding(LogicalKeyboardKey.keyJ, control: true);
       final _Harness app = await _pumpApp(
         tester,
-        storedOverrides: <String, String>{'next': ctrlJ.storageValue},
+        bindings: <ShortcutAction, ShortcutBinding>{ShortcutAction.next: ctrlJ},
       );
 
       await _pressCtrl(tester, LogicalKeyboardKey.keyJ);
@@ -801,50 +795,6 @@ void main() {
 
       // And the default it replaced no longer does anything.
       await _pressCtrl(tester, LogicalKeyboardKey.arrowRight);
-      expect(app.playback.skipCount, 1);
-    });
-
-    testWidgets('a remap takes effect while the app is running',
-        (tester) async {
-      final _Harness app = await _pumpApp(tester);
-      final ProviderContainer container = ProviderScope.containerOf(
-        tester.element(find.byType(MaterialApp)),
-      );
-      await container.read(keyboardShortcutsControllerProvider.future);
-
-      await container
-          .read(keyboardShortcutsControllerProvider.notifier)
-          .setBinding(
-            ShortcutAction.next,
-            const ShortcutBinding(LogicalKeyboardKey.keyJ, control: true),
-          );
-      await tester.pumpAndSettle();
-
-      await _pressCtrl(tester, LogicalKeyboardKey.keyJ);
-
-      expect(app.playback.skipCount, 1, reason: 'no restart should be needed');
-    });
-
-    testWidgets('resetting brings the default back', (tester) async {
-      final _Harness app = await _pumpApp(
-        tester,
-        storedOverrides: <String, String>{
-          'next': const ShortcutBinding(LogicalKeyboardKey.keyJ, control: true)
-              .storageValue,
-        },
-      );
-      final ProviderContainer container = ProviderScope.containerOf(
-        tester.element(find.byType(MaterialApp)),
-      );
-      await container.read(keyboardShortcutsControllerProvider.future);
-
-      await container
-          .read(keyboardShortcutsControllerProvider.notifier)
-          .resetAll();
-      await tester.pumpAndSettle();
-
-      await _pressCtrl(tester, LogicalKeyboardKey.arrowRight);
-
       expect(app.playback.skipCount, 1);
     });
   });
