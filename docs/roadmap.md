@@ -1,13 +1,23 @@
 # Product roadmap
 
-This is the **product direction** for Linthra after v0.1.6 — what we want to build
-next and, just as importantly, what we deliberately won't. It is a direction, not
-a set of dated promises: Linthra is early alpha, built by a small group, and the
-order below can shift as real-device testing tells us what actually matters.
+This is the **product direction** for Linthra: what we want to build next and,
+just as importantly, what we deliberately won't. It is a direction, not a set
+of dated promises. Android is stable, and the native Linux desktop app is stable
+and functional. Windows is a planned desktop target, not yet available; the
+order below can shift as development and testing evolve.
 
 For "where an extra pair of hands helps most right now," see the
-[contributor roadmap](development/contributor-roadmap.md) — that's the task-level companion
+[contributor roadmap](development/contributor-roadmap.md) - that's the task-level companion
 to this higher-level plan.
+
+## Current platform status
+
+- **Android:** stable and actively maintained as the primary mobile platform.
+- **Linux:** stable and functional native desktop app, available through GitHub
+  Releases.
+- **Windows:** planned, but not available yet. We welcome contributors who can
+  help bring up and validate the Windows desktop build. See the
+  [Windows contributor call](development/contributor-roadmap.md#windows-desktop-planned).
 
 ## North star
 
@@ -142,7 +152,11 @@ paper before any code.
 
 ## Phase 4 — Linthra Desktop / Windows MVP
 
-**Goal:** Linthra as a real Windows app — **not** a remote for the phone. Desktop
+**Status:** planned. A Windows build is not available yet; this phase is an
+open invitation for contributors interested in Flutter desktop, Windows
+integration, packaging and CI.
+
+**Goal:** Linthra as a real Windows app, **not** a remote for the phone. Desktop
 must not depend on a phone being present.
 
 **Normal flow:** install on Windows → add Jellyfin / Navidrome / Subsonic / Plex
