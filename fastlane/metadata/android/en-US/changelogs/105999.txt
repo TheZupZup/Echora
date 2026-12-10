@@ -1,4 +1,4 @@
-Linthra 0.1.5 — Playback stability hotfix.
+Linthra 0.1.5 - Playback stability hotfix.
 
 Fixed:
 - Fixed a playback stability issue where music could resume by itself

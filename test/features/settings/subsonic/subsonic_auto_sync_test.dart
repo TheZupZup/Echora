@@ -176,7 +176,7 @@ void main() {
         ..starredSongIds = <String>{'s2'};
 
       // Gateway-backed repos over the same fake client, reading the live
-      // session lazily — exactly how production wires them.
+      // session lazily - exactly how production wires them.
       late ProviderContainer container;
       SubsonicSession? session() =>
           container.read(subsonicSettingsControllerProvider.notifier).session;
@@ -259,7 +259,7 @@ void main() {
       expect(await _signIn(container), isTrue);
       await _drainAutoSync();
 
-      // Connected, but no unsolicited full re-sync — the manual button remains.
+      // Connected, but no unsolicited full re-sync - the manual button remains.
       expect(repo.upsertCount, 0);
       expect(
         container.read(subsonicSyncControllerProvider).status,
@@ -384,7 +384,7 @@ void main() {
         () async {
       final repo = _RecordingRepository();
       final store = InMemorySubsonicAutoSyncStore();
-      // Sign-in (ping) succeeds, but the library fetch fails — e.g. the server
+      // Sign-in (ping) succeeds, but the library fetch fails - e.g. the server
       // became unreachable right after connecting.
       final container = _container(
         client: FakeSubsonicClient(
@@ -408,7 +408,7 @@ void main() {
       expect(syncState.status, SubsonicSyncStatus.error);
       expect(syncState.message, isNot(contains('tok')));
       expect(repo.upsertCount, 0);
-      // The account is NOT recorded, so the next fresh connection retries —
+      // The account is NOT recorded, so the next fresh connection retries -
       // and the manual sync stays available meanwhile.
       expect(await store.read(), isNull);
     });

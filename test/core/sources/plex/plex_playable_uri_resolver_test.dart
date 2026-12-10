@@ -63,7 +63,7 @@ void main() {
       () async {
     // A plex: track never resolves to a stream URL without a connected
     // source: the scheme is recognized, but resolution is gated on a session,
-    // and the gate steers to the Settings connect flow (Plex has no sign-in —
+    // and the gate steers to the Settings connect flow (Plex has no sign-in -
     // a token is pasted there).
     final resolver = PlexPlayableUriResolver(() => null);
     await expectLater(
@@ -131,7 +131,7 @@ void main() {
   });
 
   test('maps an unusable metadata response to invalidStream', () async {
-    // The client reports a 2xx Plex envelope it couldn't use — e.g. a metadata
+    // The client reports a 2xx Plex envelope it couldn't use - e.g. a metadata
     // lookup whose MediaContainer carried no item ("missing metadata").
     final resolver = PlexPlayableUriResolver(
       () =>
@@ -145,7 +145,7 @@ void main() {
   });
 
   test('a track with no playable part says so precisely', () async {
-    // The source resolved the item, but it carried no Part to stream — a
+    // The source resolved the item, but it carried no Part to stream - a
     // data condition on the server, not a connection failure, so the message
     // must say that rather than a generic "couldn't stream".
     final resolver = PlexPlayableUriResolver(() => _FakeStreamSource());
@@ -161,8 +161,8 @@ void main() {
 
   test('every failure kind resolves to a token-free, URL-free message',
       () async {
-    // A Plex stream URL carries X-Plex-Token in its query, so no error path —
-    // whatever the failure kind — may echo a URL, a query fragment, or the
+    // A Plex stream URL carries X-Plex-Token in its query, so no error path -
+    // whatever the failure kind - may echo a URL, a query fragment, or the
     // token parameter. Sweep every typed kind the client can throw, on both
     // the verify and the resolve step, plus the no-part and not-signed-in
     // paths.

@@ -6,7 +6,7 @@ import 'package:path/path.dart' as p;
 import 'local_lyrics_reader.dart';
 
 /// A [LocalLyricsReader] that finds a sidecar lyrics file *on the filesystem*,
-/// next to a local track addressed by a file path or `file://` URI — the
+/// next to a local track addressed by a file path or `file://` URI - the
 /// desktop/Linux counterpart to the Android SAF reader.
 ///
 /// Given a track at `…/Album/Song.mp3` and extension `lrc`, it reads
@@ -16,7 +16,7 @@ import 'local_lyrics_reader.dart';
 ///
 /// Best-effort and total: a missing file, a permission error, or invalid bytes
 /// all resolve to `null`, so a sidecar that can't be read is simply "no lyrics"
-/// — never a thrown error. Text is decoded as UTF-8 with malformed bytes
+/// - never a thrown error. Text is decoded as UTF-8 with malformed bytes
 /// allowed, so one stray byte can't lose an otherwise-readable file.
 class IoLocalLyricsReader implements LocalLyricsReader {
   const IoLocalLyricsReader();

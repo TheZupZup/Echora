@@ -8,12 +8,12 @@ void main() {
       expect(caps.canStream, isTrue);
       expect(caps.canFavoriteTracks, isTrue);
       expect(caps.canReadFavoriteState, isTrue);
-      // On-device favourites stay local — there's no server to sync them to.
+      // On-device favourites stay local - there's no server to sync them to.
       expect(caps.canSyncFavorites, isFalse);
       expect(caps.canListPlaylists, isFalse);
       expect(caps.canCast, isFalse);
       expect(caps.canCache, isFalse);
-      // Sidecar .lrc/.txt lyrics (LocalLyricsProvider) — the docs/servers/overview.md
+      // Sidecar .lrc/.txt lyrics (LocalLyricsProvider) - the docs/servers/overview.md
       // matrix has said ✅ since they shipped.
       expect(caps.canLyrics, isTrue);
     });
@@ -60,11 +60,11 @@ void main() {
       expect(caps.canLyrics, isTrue);
       // Offline caching fetches the original Part file into the shared cache,
       // keyed by the stable plex:<ratingKey> identity and named only from the
-      // non-secret track id — so it caches ✅ and the copy can be removed ✅.
+      // non-secret track id - so it caches ✅ and the copy can be removed ✅.
       expect(caps.canCache, isTrue);
       expect(caps.canRemoveOfflineCopy, isTrue);
       // Everything else is declared unsupported so its actions stay hidden/
-      // disabled rather than failing — exactly how Subsonic deferred features.
+      // disabled rather than failing - exactly how Subsonic deferred features.
       expect(caps.canFavoriteTracks, isFalse);
       expect(caps.canReadFavoriteState, isFalse);
       expect(caps.canSyncFavorites, isFalse);

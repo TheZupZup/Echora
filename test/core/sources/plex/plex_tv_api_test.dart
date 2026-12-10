@@ -132,7 +132,7 @@ void main() {
         'clientIdentifier': 'id',
         'provides': 'server',
         'connections': <Object?>[
-          <String, dynamic>{'local': true}, // no uri — unusable
+          <String, dynamic>{'local': true}, // no uri - unusable
           'garbage',
           <String, dynamic>{'uri': 'http://10.0.0.2:32400'},
         ],

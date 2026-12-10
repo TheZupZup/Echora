@@ -44,8 +44,8 @@ submission time.
 | `SourceCode`      | `https://github.com/TheZupZup/Linthra` | Public repository. |
 | `IssueTracker`    | `https://github.com/TheZupZup/Linthra/issues` | GitHub issues. |
 | `Changelog`       | `https://github.com/TheZupZup/Linthra/releases` | Tagged GitHub Releases now exist, so this is set. |
-| `AutoUpdateMode`  | `Version` | **Enabled** — adds a build per new tag. See the note. |
-| `UpdateCheckMode` | `Tags` (with `UpdateCheckData`) | **Enabled** — scans `v*` tags, reading the version from `pubspec.yaml`. See the note. |
+| `AutoUpdateMode`  | `Version` | **Enabled** - adds a build per new tag. See the note. |
+| `UpdateCheckMode` | `Tags` (with `UpdateCheckData`) | **Enabled** - scans `v*` tags, reading the version from `pubspec.yaml`. See the note. |
 
 `AutoUpdateMode`/`UpdateCheckMode` are now **enabled**, because `pubspec.yaml`
 carries the release version (`version: <versionName>+<versionCode>`) in lockstep
@@ -65,8 +65,8 @@ At each tag F-Droid extracts the `versionCode` (digits after `+`) and the
 Version` adds a **plain-build** entry for it. (The earlier MR !39253 used
 `None`/`None` with manual `Builds` entries because `pubspec.yaml` then kept a
 fixed dev version that didn't track the tags; that no longer applies.) The exact
-fdroiddata changes — and the one-time transition for the pre-change
-`v0.1.0-alpha.30` tag — are in
+fdroiddata changes - and the one-time transition for the pre-change
+`v0.1.0-alpha.30` tag - are in
 [F-Droid submission package (draft) §2](submission.md#2-target-version-the-latest-working-alpha).
 
 ## 3. Build source expectations
@@ -75,9 +75,9 @@ Linthra is a Flutter (Dart) application targeting Android.
 
 | Item | Current state |
 | ---- | ------------- |
-| Flutter version (pinned in CI) | **Flutter 3.47.5**, `stable` channel — pinned once in [`.flutter-version`](../../../.flutter-version); every workflow installs that version through `.github/actions/setup-flutter`. The F-Droid recipe's `srclibs`/`sudo`-installed Flutter (or `flutter` build plugin) should target the same version. |
+| Flutter version (pinned in CI) | **Flutter 3.47.5**, `stable` channel - pinned once in [`.flutter-version`](../../../.flutter-version); every workflow installs that version through `.github/actions/setup-flutter`. The F-Droid recipe's `srclibs`/`sudo`-installed Flutter (or `flutter` build plugin) should target the same version. |
 | Dart SDK constraint | `>=3.6.0 <4.0.0` (`pubspec.yaml`), satisfied by Flutter 3.47.5 (Dart 3.13.4). |
-| Java / JDK | **JDK 17** (Temurin in CI) — pinned once in [`.java-version`](../../../.java-version); the Gradle wrapper and AGP below are built and tested against it. |
+| Java / JDK | **JDK 17** (Temurin in CI) - pinned once in [`.java-version`](../../../.java-version); the Gradle wrapper and AGP below are built and tested against it. |
 | Gradle | **9.3.1**, declared in `android/gradle/wrapper/gradle-wrapper.properties` (`gradle-9.3.1-all.zip`). |
 | Android Gradle Plugin | **9.1.1**, declared in `android/settings.gradle`, with the AGP 9 opt-outs `android.newDsl=false` and `android.builtInKotlin=false` in `android/gradle.properties` (the same ones Flutter's own template sets). |
 | Kotlin Gradle plugin | **2.4.21**, declared in `android/settings.gradle`. |
@@ -100,7 +100,7 @@ flutter build apk --release                   # GitHub-Release CI path: one univ
 The F-Droid recipe uses `--split-per-abi` so it can ship one APK per ABI. The
 GitHub-Release CI now runs **both** the universal `flutter build apk --release`
 and the `--split-per-abi` build on each tag, and attaches all four signed APKs
-(universal + three per-ABI) plus the AAB to the Release — the universal APK
+(universal + three per-ABI) plus the AAB to the Release - the universal APK
 keeps the existing sideload URL unchanged, and the per-ABI APKs are the upstream
 binaries F-Droid points at via per-Build `binary:` URLs in
 `metadata/io.github.thezupzup.linthra.yml`. `android/app/build.gradle` applies a
@@ -120,7 +120,7 @@ paths share one source of truth: the universal APK stays at the base
    deterministic for the F-Droid build; this is a policy change to make
    deliberately (it is out of scope for this documentation PR).
 2. **Dependency source review.** Every runtime dependency must be free software
-   and buildable from source on F-Droid's infrastructure — no Google Play
+   and buildable from source on F-Droid's infrastructure - no Google Play
    Services, Firebase, or proprietary blobs. The per-package licenses and the
    native/bundled-component review are in
    [Dependency & license audit](../../audits/dependency-licenses.md): all direct deps
@@ -155,14 +155,14 @@ process (and the GitHub-Release flow) is in
 1. **Source of truth:** `pubspec.yaml`'s `version: <versionName>+<versionCode>`
    drives the version and is bumped to match the tag each release (see
    [release-process.md §1](../release-process.md#1-versioning-model)). A plain
-   `flutter build apk --release` — the upstream CI build *and* the F-Droid build
-   alike — takes `versionName`/`versionCode` straight from `pubspec.yaml`, so the
+   `flutter build apk --release` - the upstream CI build *and* the F-Droid build
+   alike - takes `versionName`/`versionCode` straight from `pubspec.yaml`, so the
    two channels agree with **no** `--build-name`/`--build-number` flags. Because
    `pubspec.yaml` now tracks the tags, `AutoUpdateMode`/`UpdateCheckMode` are
-   enabled (§2) — F-Droid auto-detects new releases instead of needing a manual
+   enabled (§2) - F-Droid auto-detects new releases instead of needing a manual
    entry each time. (Transition: the pre-change `v0.1.0-alpha.30` tag still
    carries the old fixed `pubspec.yaml`, so its single entry passes explicit
-   flags as a one-time bridge; new tags don't — see
+   flags as a one-time bridge; new tags don't - see
    [F-Droid submission package (draft) §2](submission.md#2-target-version-the-latest-working-alpha).)
 2. **`versionCode` increases monotonically** by construction (the encoding can
    never go backwards); never reuse or decrease it.
@@ -215,7 +215,7 @@ pinned to the latest working alpha (`commit: v0.1.0-alpha.30`, versionName
 `pubspec.yaml`). That file is the canonical draft; edit it there rather than
 duplicating a snippet here.
 
-> **Still a draft — not submitted.** The recipe uses the `flutter` srclib
+> **Still a draft - not submitted.** The recipe uses the `flutter` srclib
 > method from `templates/build-flutter.yml` and ships **per-ABI APKs**
 > (armeabi-v7a / arm64-v8a / x86_64) via three `Builds` entries plus a
 > matching `VercodeOperation`, mirroring the `versionCodeOverride` in

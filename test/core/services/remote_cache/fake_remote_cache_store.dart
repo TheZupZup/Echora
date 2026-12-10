@@ -6,11 +6,11 @@ import 'package:linthra/core/services/remote_cache/remote_cache_store.dart';
 
 /// A credential-free record for [uri] (`jellyfin:` / `subsonic:` / `plex:`), for
 /// seeding the fake store in disconnect/sign-out tests. It is built from an entry
-/// whose stream URL carries a token — exactly the thing that must not survive
+/// whose stream URL carries a token - exactly the thing that must not survive
 /// into the persisted record.
 ///
 /// Defaults [recordedAt] to `DateTime.now()` (not a fixed date) so the 30-day
-/// retention leaves the record *fresh* against a real-clock index — otherwise a
+/// retention leaves the record *fresh* against a real-clock index - otherwise a
 /// controller test's index would prune the seed as stale before the disconnect
 /// even runs.
 RemoteCacheRecord fakeRemoteCacheRecord(String uri, {DateTime? recordedAt}) {
@@ -43,10 +43,10 @@ class FakeRemoteCacheStore implements RemoteCacheStore {
 
   List<RemoteCacheRecord> _records;
 
-  /// When true, [load] throws — to prove the index degrades to a cold cache.
+  /// When true, [load] throws - to prove the index degrades to a cold cache.
   bool failOnLoad;
 
-  /// When true, [save] throws — to prove a warm/sweep is still non-fatal.
+  /// When true, [save] throws - to prove a warm/sweep is still non-fatal.
   bool failOnSave;
 
   int loadCount = 0;

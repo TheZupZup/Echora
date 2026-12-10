@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for testing Cast! Linthra uses a pure-Dart Cast implementation (no
-        Google Play Services), and devices vary a lot — so real results are
+        Google Play Services), and devices vary a lot - so real results are
         really helpful.
 
         Watch specifically for **duplicate playback** (audio playing locally and

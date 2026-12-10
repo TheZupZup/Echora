@@ -78,7 +78,7 @@ void main() {
       states.add(_playing(_t('a'), <Track>[_t('b'), _t('c'), _t('d')]));
       await _settle();
 
-      // Current + exactly one ahead — never the whole queue.
+      // Current + exactly one ahead - never the whole queue.
       expect(inner.resolved, <String>['a', 'b']);
       await service.dispose();
     });
@@ -169,7 +169,7 @@ void main() {
       await _settle();
       expect(gated.started, <String>['a']); // blocked warming the current track
 
-      // Advance while 'a''s warm is still in flight — must not deadlock.
+      // Advance while 'a''s warm is still in flight - must not deadlock.
       states.add(_playing(_t('b'), <Track>[_t('c')]));
       await _settle();
       expect(gated.started, <String>['a']); // still one at a time, nothing hung

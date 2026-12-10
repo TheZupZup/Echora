@@ -707,7 +707,7 @@ void main() {
       await repository.refreshFromRemote();
       expect(await repository.getAllPlaylists(), hasLength(1));
 
-      // The server no longer reports it — it was deleted there.
+      // The server no longer reports it - it was deleted there.
       client.playlists = const <JellyfinPlaylistDto>[];
       await repository.refreshFromRemote();
       expect(await repository.getAllPlaylists(), isEmpty);

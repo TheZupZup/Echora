@@ -8,7 +8,7 @@ import 'remote_cache_store.dart';
 /// The in-memory [RemotePlaybackCache] forgets everything when the process ends
 /// (and holds the token-bearing stream URL only for its short TTL). This index
 /// is its on-disk complement: as the prebufferer warms a remote track it records
-/// the track's credential-free identity ([RemoteCacheRecord] — key + timestamps,
+/// the track's credential-free identity ([RemoteCacheRecord] - key + timestamps,
 /// never the URL) through a [RemoteCacheStore], so the cache's *knowledge*
 /// survives a restart even though the (expiring, tokenized) URL deliberately
 /// does not. This is the seam the future on-disk byte cache and its eviction
@@ -35,8 +35,8 @@ class RemoteCacheIndex {
   final RemoteCacheStore _store;
   final Duration _retention;
 
-  /// An upper bound on the number of records so the manifest — and every
-  /// rewrite — stays small no matter how many tracks are played over the
+  /// An upper bound on the number of records so the manifest - and every
+  /// rewrite - stays small no matter how many tracks are played over the
   /// retention window. The oldest-recorded entries are evicted first.
   final int _maxEntries;
 
@@ -57,7 +57,7 @@ class RemoteCacheIndex {
   /// Records [entry]'s credential-free identity into the index, trims it (so
   /// a record that expired during a long session goes too) and persists.
   /// Best-effort: a failure (a full disk, a denied write) is swallowed, so a
-  /// warm that can't be remembered simply isn't — playback is untouched.
+  /// warm that can't be remembered simply isn't - playback is untouched.
   Future<void> record(RemoteCacheEntry entry) async {
     try {
       await _ensureLoaded();
@@ -91,7 +91,7 @@ class RemoteCacheIndex {
     }
   }
 
-  /// Empties the index and the persisted store — the whole-index reset. Each
+  /// Empties the index and the persisted store - the whole-index reset. Each
   /// provider's disconnect/sign-out instead calls the provider-scoped
   /// [removeSource] (so one account signing out doesn't drop another provider's
   /// records); [clear] is the full-wipe lifecycle hook (a future "forget
@@ -109,7 +109,7 @@ class RemoteCacheIndex {
   /// Drops every record for [sourceId] (`jellyfin` / `subsonic` / `plex`) and
   /// persists the result. The provider-scoped half of [clear]: when a user
   /// disconnects one provider, its prepared-track records are removed while the
-  /// other providers' records stay — so a sign-out leaves no footprint of that
+  /// other providers' records stay - so a sign-out leaves no footprint of that
   /// account's library without discarding the whole index. Best-effort and
   /// non-fatal, like every path here; a sweep that removes nothing writes
   /// nothing.
@@ -126,7 +126,7 @@ class RemoteCacheIndex {
     }
   }
 
-  /// A snapshot of the indexed records — credential-free, for tests/diagnostics.
+  /// A snapshot of the indexed records - credential-free, for tests/diagnostics.
   List<RemoteCacheRecord> get records =>
       List<RemoteCacheRecord>.of(_records.values);
 

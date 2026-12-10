@@ -6,11 +6,11 @@ body:
     attributes:
       value: |
         Thanks for testing the Subsonic path! Linthra speaks the Subsonic API, so
-        it should work with Navidrome and other compatible servers — real reports
+        it should work with Navidrome and other compatible servers - real reports
         help confirm that.
 
         **Please don't paste tokens, passwords, or full private server URLs.**
-        Known follow-ups on this path are **favourites, lyrics, and cover art** —
+        Known follow-ups on this path are **favourites, lyrics, and cover art** -
         if those are missing, note it here rather than filing separate bugs.
   - type: input
     id: server

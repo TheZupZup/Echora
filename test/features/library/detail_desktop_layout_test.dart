@@ -84,7 +84,7 @@ Future<void> _pumpLibrary(
   await tester.pumpAndSettle();
 }
 
-/// Opens the detail *screen*, which is what these tests are about — on its own
+/// Opens the detail *screen*, which is what these tests are about - on its own
 /// route, the way Folders, search and a narrow window all reach it. A wide
 /// Library window opens the same screen as a pane beside the grid instead; that
 /// path has its own tests in `library_detail_pane_test.dart`.

@@ -16,8 +16,8 @@ import 'collection_menu.dart';
 
 /// One card in the Albums grid: square cover, title, artist.
 ///
-/// Same gestures as the list row it replaces — a tap opens the album, a
-/// long-press sends every album track through the shared bulk playlist flow —
+/// Same gestures as the list row it replaces - a tap opens the album, a
+/// long-press sends every album track through the shared bulk playlist flow -
 /// so muscle memory and the existing safeguards both carry over.
 ///
 /// The card expects a bounded height (the grid gives every cell a fixed

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# check_vendored_packages.sh — audit every package under third_party/.
+# check_vendored_packages.sh - audit every package under third_party/.
 #
 # Two independent checks per package, both of which CI runs on each PR (see
 # .github/workflows/ci.yml, job "flutter"):
@@ -8,8 +8,8 @@
 #   1. Provenance (offline, no downloads). The vendored tree must be exactly
 #      "upstream + the recorded patch": reverse-applying upstream.patch onto a
 #      copy of the tree has to reproduce files whose SHA-256 digests match
-#      upstream.sha256. Any local edit that is not described by the patch — or
-#      a patch that has drifted from the tree — fails here. The digests were
+#      upstream.sha256. Any local edit that is not described by the patch - or
+#      a patch that has drifted from the tree - fails here. The digests were
 #      recorded from the pub.dev archive named in the package's PATCHES.md, so
 #      nothing has to be fetched to re-check the claim.
 #
@@ -25,7 +25,7 @@
 #      to be would mean patching upstream for style), so `flutter analyze` at
 #      the repository root never looks at a vendored package. This analyzes it
 #      from its own directory instead, against its own analysis_options.yaml,
-#      with the repository's pinned Flutter toolchain — so a vendored package
+#      with the repository's pinned Flutter toolchain - so a vendored package
 #      that would not compile, or a patch that introduces an analyzer error,
 #      still fails CI.
 #
@@ -150,7 +150,7 @@ check_analysis() {
   local options="$package_dir/analysis_options.yaml"
 
   [ -f "$options" ] \
-    || fail "$name: no analysis_options.yaml — the root one excludes third_party/**, so the package would not be analyzed at all"
+    || fail "$name: no analysis_options.yaml - the root one excludes third_party/**, so the package would not be analyzed at all"
 
   held_options="$options"
   held_copy="$(mktemp)"

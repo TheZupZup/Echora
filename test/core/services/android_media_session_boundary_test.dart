@@ -19,13 +19,13 @@ import '../../features/player/fake_playback_controller.dart';
 /// Everything below crosses the *actual* platform channels `audio_service`'s
 /// Android plugin uses, in both directions:
 ///
-///  * **inbound** — `AudioService.MediaSessionCallback.onSkipToNext()` calls
+///  * **inbound** - `AudioService.MediaSessionCallback.onSkipToNext()` calls
 ///    `AudioServicePlugin.invokeMethod("skipToNext", mapOf())` on the
 ///    `com.ryanheise.audio_service.handler.methods` channel. That is precisely
 ///    the message delivered here, encoded with the same standard codec, so the
-///    decode + dispatch path a car's Next press takes is the one under test —
+///    decode + dispatch path a car's Next press takes is the one under test -
 ///    not a Dart stand-in for it.
-///  * **outbound** — what the plugin's `onMethodCall` would then receive
+///  * **outbound** - what the plugin's `onMethodCall` would then receive
 ///    (`setState`, `setMediaItem`, `setQueue`) is captured as the raw argument
 ///    maps, so the assertions are about the bytes the Android session is
 ///    actually built from (`PlaybackStateCompat`'s action bits, its active
@@ -46,7 +46,7 @@ void main() {
   const MethodChannel pathProviderChannel =
       MethodChannel('plugins.flutter.io/path_provider');
 
-  /// Every call the plugin would have received since the last reset — used to
+  /// Every call the plugin would have received since the last reset - used to
   /// count how many times the session was written to.
   final List<MethodCall> published = <MethodCall>[];
 
@@ -130,7 +130,7 @@ void main() {
     });
 
     controller = FakePlaybackController();
-    // The app's own attach path — the same call `bootstrapApplication` makes —
+    // The app's own attach path - the same call `bootstrapApplication` makes -
     // started *twice concurrently*, which is the shape a startup racing a
     // reconnect has. Both callers must land on the one handler the single
     // `AudioService.init` produced: attaching is asynchronous, so a second
@@ -215,7 +215,7 @@ void main() {
       // `AudioProcessingStateMessage.loading` is the one value
       // `AudioService.getPlaybackState()` turns into
       // PlaybackStateCompat.STATE_CONNECTING, and a session in that state has
-      // its transport suspended by Android Auto — which is how a Next press
+      // its transport suspended by Android Auto - which is how a Next press
       // could be acknowledged by the car and never arrive here at all.
       await startQueue();
 
@@ -335,7 +335,7 @@ void main() {
       await startQueue();
       await fromMediaSession('skipToNext');
 
-      // One press, one advance — not two handlers each taking the press.
+      // One press, one advance - not two handlers each taking the press.
       expect(controller.skipCount, 1);
       expect(controller.state.currentTrack?.id, 'b');
     });

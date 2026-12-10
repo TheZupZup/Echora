@@ -2,14 +2,14 @@ import 'remote_cache_record.dart';
 
 /// Durable storage for the remote playback cache's **credential-free** index.
 ///
-/// This is the persistence seam under [RemoteCacheIndex] — the on-disk half of
+/// This is the persistence seam under [RemoteCacheIndex] - the on-disk half of
 /// the cache the in-memory [RemotePlaybackCache] was built as a seam for. It
 /// knows nothing about prebuffering, freshness, or providers; it only loads and
 /// saves a flat list of [RemoteCacheRecord]s.
 ///
 /// Security contract: every record it round-trips is credential-free by
 /// construction (see [RemoteCacheRecord]). A store implementation must therefore
-/// never be handed — and can never obtain — a stream URL or a token; the only
+/// never be handed - and can never obtain - a stream URL or a token; the only
 /// thing it ever writes is the opaque key + timestamps. Splitting it behind an
 /// interface keeps [RemoteCacheIndex] pure and testable (an in-memory fake) and
 /// lets the backing store swap freely (a JSON manifest on disk in the app, a

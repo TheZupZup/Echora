@@ -2,29 +2,29 @@
 
 Linthra's Library is the home screen. It reads entirely from the local,
 offline-first catalog (the SQLite track table that scans and server syncs write
-into) — never from the network on the render path — so browsing stays instant
+into) - never from the network on the render path - so browsing stays instant
 and works fully offline.
 
 ## Tabs
 
 The Library is organised into three tabs:
 
-- **Songs** — every track in your catalog, with the A–Z fast-scroll rail
+- **Songs** - every track in your catalog, with the A–Z fast-scroll rail
   pinned to the right edge for large libraries. The sort button above the list
   orders it by title, artist, album (A to Z or Z to A) or date added (newest or
   oldest first); the choice is remembered. Long-press a row to multi-select
   (add to playlist, remove from Linthra, remove offline copies). Tapping a song
   plays it and queues the rest of the visible list, in the order shown.
-- **Albums** — tracks grouped into albums. Each row shows the album artwork (or
+- **Albums** - tracks grouped into albums. Each row shows the album artwork (or
   a placeholder), the album title, the album artist, and the track count.
   The sort button above the grid orders it by title, artist (A to Z or Z to A)
   or date added (newest or oldest first), remembered apart from the Songs
   order. Tapping an album opens its detail view.
-- **Artists** — tracks grouped by artist. Each row shows an avatar placeholder,
+- **Artists** - tracks grouped by artist. Each row shows an avatar placeholder,
   the artist name, and the album/track counts. Tapping an artist opens its
   detail view.
 
-The mini-player and bottom navigation stay put while you browse — switching
+The mini-player and bottom navigation stay put while you browse - switching
 tabs or searching never interrupts playback.
 
 ### Album detail
@@ -82,11 +82,11 @@ when a music server is disconnected.
 
 A single search box sits above the tabs and filters whatever tab is active:
 
-- **Songs** — matches title, artist, or album.
-- **Albums** — matches album title or album artist.
-- **Artists** — matches artist name.
+- **Songs** - matches title, artist, or album.
+- **Albums** - matches album title or album artist.
+- **Artists** - matches artist name.
 
-Search is **case-insensitive** and, where practical, **accent-insensitive** —
+Search is **case-insensitive** and, where practical, **accent-insensitive** -
 typing `beyonce` finds *Beyoncé*, and `motley` finds *Mötley*. (Folding uses a
 small built-in Latin diacritics table, so it adds no dependency and never
 touches the network.)
@@ -94,7 +94,7 @@ touches the network.)
 - An empty query shows the full tab.
 - A query with no matches shows a friendly **"No results found."** state.
 - A **clear** (×) button resets the search.
-- **Switching tabs clears the query** — a search meant for one tab never
+- **Switching tabs clears the query** - a search meant for one tab never
   silently hides another tab's contents.
 - Searching only filters what's shown; it **never changes playback**. Whatever
   is playing keeps playing, and the mini-player keeps working.
@@ -105,7 +105,7 @@ Above the Library's own box there is a second, app-wide way in: **Ctrl+K** (or
 **Ctrl+F**) opens a quick-search overlay from anywhere in the app frame, on any
 tab. It is a dialog over whatever is on screen, so the page underneath keeps its
 scroll position, its selection, and any query already typed into the Library box
-— close the overlay and you are exactly where you were.
+- close the overlay and you are exactly where you were.
 
 - It searches **songs, albums, artists and playlists at once**, grouped under
   headings, and shows the best five of each.
@@ -128,12 +128,12 @@ scroll position, its selection, and any query already typed into the Library box
   before you type, "Searching…" while the debounce is pending, "Loading your
   library…" while the catalog or your playlists are still loading, and "Some of
   your library could not be loaded" when one of them failed. "No results for …"
-  is only ever shown when everything loaded and nothing matched — an outage
+  is only ever shown when everything loaded and nothing matched - an outage
   never gets reported as an empty library. Whatever *did* load is still
   searchable meanwhile, so an unreachable server does not hide your local songs.
 
-It reads the same providers the tabs browse — the unified (de-duplicated)
-catalog, the albums and artists derived from it, and your playlists — so there is
+It reads the same providers the tabs browse - the unified (de-duplicated)
+catalog, the albums and artists derived from it, and your playlists - so there is
 no second catalog to keep in sync, and quick search can never disagree with what
 the Library shows. Nothing is gated on the platform: the shortcut only fires when
 a real keyboard sends it, so a phone is unaffected and a tablet with a keyboard
@@ -141,7 +141,7 @@ gets it for free.
 
 The binding sits **above the router**, wrapping everything the app shows, rather
 than inside the navigation shell. Key events travel up from whatever holds focus,
-so a binding under the shell would be invisible to routes pushed over it — Now
+so a binding under the shell would be invisible to routes pushed over it - Now
 Playing above all, which is exactly where opening a song from quick search leaves
 you.
 
@@ -180,12 +180,12 @@ Albums and artists are **derived from the track catalog** rather than stored as
 separate rows. Artists group by their folded name. Albums use the most specific
 signal each track carries, in order:
 
-1. **the source's own album ID**, when it reports one — stored
+1. **the source's own album ID**, when it reports one - stored
    provider-namespaced (`jellyfin:al-1`, `plex:201`, `subsonic:al-27`) so two
    servers' identically-named album IDs can never collide;
 2. **album title + album artist**, when there is no ID but the source
    distinguishes the album artist from the track artist;
-3. **album title + track artist** — the original fallback.
+3. **album title + track artist** - the original fallback.
 
 Keys are folded for case and accents at every tier, so:
 
@@ -204,7 +204,7 @@ local files, each simply falling to the most specific tier it has data for.
 Tracks synced from a Jellyfin or Subsonic/Navidrome server carry real album and
 artist names and a token-free cover-art URL, so they group into proper albums
 and artists with artwork. No authenticated URL or token is ever stored on a
-track or surfaced in the Library — a Jellyfin track's stored reference is an
+track or surfaced in the Library - a Jellyfin track's stored reference is an
 opaque `jellyfin:<id>`, and stream URLs (which carry the access token) are minted
 only at play time.
 
@@ -230,16 +230,16 @@ The glyph answers two questions, in this order:
 | On-device file | *(nothing)* | There is no server to be away from. |
 | Server-backed, server answering, no copy | *(nothing)* | The ordinary case. |
 | Explicitly downloaded | Download done | A copy the user asked for, and the server is answering. |
-| Pre-cached only | Outlined pin | A copy the app prefetched ahead of play ([offline-cache.md](offline-cache.md)). Cached, but **evictable** — deliberately not shown as "Downloaded", which would promise more than it can keep. |
+| Pre-cached only | Outlined pin | A copy the app prefetched ahead of play ([offline-cache.md](offline-cache.md)). Cached, but **evictable** - deliberately not shown as "Downloaded", which would promise more than it can keep. |
 | Saved copy, server away | Filled pin | The copy is no longer a convenience: it is the only reason the row still plays. |
 | Server unreachable, no copy | Cloud-off | This row will not play right now. |
-| Session rejected, no copy | Lock | The server *answered* — sign in again, rather than checking the network. |
+| Session rejected, no copy | Lock | The server *answered* - sign in again, rather than checking the network. |
 | Probe in flight | Cloud-sync | We do not know yet. Never shown as a failure. |
 
 A saved copy outranks the server's state on purpose: once a row plays anyway,
 whether the server is up has stopped being the interesting fact.
 
-**It is derived, never probed.** Every input already exists — the per-source
+**It is derived, never probed.** Every input already exists - the per-source
 availability the probe controller publishes
 (`core/sources/source_availability.dart`) and the live offline-cache set the
 download repository maintains. No row performs a network check of its own, and
@@ -248,7 +248,7 @@ visible row with no restart, no reconnect and no rescan**. The glyph is scoped t
 its own row's source, so a probe of one server never rebuilds another's rows.
 
 **Nothing secret is reachable from it.** The only text the glyph announces is a
-fixed, human-readable server name — "Jellyfin", "Navidrome", "Plex" — taken from
+fixed, human-readable server name - "Jellyfin", "Navidrome", "Plex" - taken from
 `PlaybackSourceLabel`, the same safe vocabulary the now-playing "Playing from …"
 indicator uses. A server URL, host, username, token, or file path is never
 formatted into it.
@@ -256,8 +256,8 @@ formatted into it.
 Two things it deliberately does **not** do yet:
 
 - **Album and artist rows have no indicator.** An album mixes tracks, so
-  "available" would first have to mean something specific — every track, or the
-  primary copy — which is a design question rather than a wiring one.
+  "available" would first have to mean something specific - every track, or the
+  primary copy - which is a design question rather than a wiring one.
 - **Only Jellyfin reports a real probe.** Every other source is treated as
   reachable by construction, so its rows stay silent until it adopts the same
   probe. Nothing here is Jellyfin-specific: a source that starts publishing
@@ -270,7 +270,7 @@ Two things it deliberately does **not** do yet:
 - **Local files group from their tags or folders.** Linthra reads on-device
   audio tags (title/artist/album/track number/duration) during the scan and, when
   a tag is missing, falls back to the file name and the `…/Artist/Album/Track`
-  folder layout — so a tagged or well-organized local library groups normally. A
+  folder layout - so a tagged or well-organized local library groups normally. A
   file with neither tags nor folder context still folds into a single
   **Unknown Album** / **Unknown Artist**. A local file's **embedded** cover art
   is read during the scan and shown like any other cover (see
@@ -281,7 +281,7 @@ Two things it deliberately does **not** do yet:
 - **Album IDs need a re-sync, and artists still group by name.** A track picks
   up its source album ID on the next library sync, so albums grouped before
   upgrading keep using the name-based tiers until then. Artist grouping still
-  keys on the folded name only — persisting source *artist* IDs (for sharper
+  keys on the folded name only - persisting source *artist* IDs (for sharper
   disambiguation and richer artist art) is a follow-up.
 - **Subsonic reports no album artist.** The classic Subsonic API carries no
   per-song album-artist field, so Subsonic tracks rely on the album ID tier;

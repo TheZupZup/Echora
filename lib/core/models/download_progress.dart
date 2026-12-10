@@ -6,8 +6,8 @@ import 'package:flutter/foundation.dart';
 /// which case progress is indeterminate ([fraction]/[percent] are `null`) and
 /// the UI shows a spinner rather than a filling bar.
 ///
-/// Security note: this carries only the non-secret track id and byte counts —
-/// never a URL, token, or file path — so it is safe to surface in the UI.
+/// Security note: this carries only the non-secret track id and byte counts -
+/// never a URL, token, or file path - so it is safe to surface in the UI.
 @immutable
 class DownloadProgress {
   const DownloadProgress({

@@ -5,7 +5,7 @@ import '../../../app/dimens.dart';
 import '../../../app/routes.dart';
 import '../../../l10n/l10n_context.dart';
 
-/// The "Report a bug" card on the Settings screen — the entry point into the
+/// The "Report a bug" card on the Settings screen - the entry point into the
 /// [BugReportScreen] flow.
 ///
 /// It only opens the report builder; nothing is generated or sent from here, so

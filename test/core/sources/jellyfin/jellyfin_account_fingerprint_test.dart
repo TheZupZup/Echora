@@ -38,7 +38,7 @@ void main() {
     });
 
     test('a token change alone never changes the fingerprint', () {
-      // It identifies the *account*, not the session secret — so refreshing the
+      // It identifies the *account*, not the session secret - so refreshing the
       // token (a new sign-in to the same account) is still "the same account".
       final reauthed = _session.copyWith(accessToken: 'a-different-token');
       expect(

@@ -16,15 +16,15 @@ import android.view.Display
  *
  * ## Why this is needed
  * A Flutter UI renders at whatever refresh rate the platform runs the app's
- * window at. On a lot of high-refresh phones — Samsung and several others — that
+ * window at. On a lot of high-refresh phones - Samsung and several others - that
  * window defaults to 60 Hz unless the app explicitly asks for a higher
  * [Display.Mode]. Without this, scrolling the Songs/Albums/Queue lists and the
  * Now Playing animations are capped at 60 fps on panels that can do far better.
  *
  * ## What it does (and deliberately does not do)
  * - It picks the **highest refresh rate among the modes that match the current
- *   resolution**, so the only thing that changes is the refresh rate — a
- *   seamless switch — never the rendered resolution. It never downgrades
+ *   resolution**, so the only thing that changes is the refresh rate - a
+ *   seamless switch - never the rendered resolution. It never downgrades
  *   resolution to chase a higher rate.
  * - It targets whatever the device actually supports; it never hard-codes a
  *   rate. A 90 Hz panel gets 90, a 144 Hz panel gets 144, a 60 Hz panel is left
@@ -94,8 +94,8 @@ class DisplayRefreshRate(private val activity: Activity) {
     }
 
     /**
-     * Pin the window to the highest-refresh mode at the current resolution, or —
-     * under battery saver — release the pin so the system can manage the rate.
+     * Pin the window to the highest-refresh mode at the current resolution, or -
+     * under battery saver - release the pin so the system can manage the rate.
      * Idempotent: it only writes the window's `LayoutParams` when the preferred
      * mode id actually changes, so a repeat call (resume, broadcast) is a no-op
      * once the window is already where we want it.

@@ -4,11 +4,11 @@ import '../sources/source_availability.dart';
 /// What a library row can honestly say about whether this track plays right
 /// now, and what it would play *from*.
 ///
-/// The row already carries a download glyph — queued, downloading, a failed
-/// ring — but that describes an in-flight *task*. This is the other axis: the
+/// The row already carries a download glyph - queued, downloading, a failed
+/// ring - but that describes an in-flight *task*. This is the other axis: the
 /// settled answer, once nothing is being transferred. It exists because a row
-/// backed by a server raises a question a row backed by a file never does —
-/// "will this still play when the server is away?" — and the answer differs per
+/// backed by a server raises a question a row backed by a file never does -
+/// "will this still play when the server is away?" - and the answer differs per
 /// row: an explicitly downloaded copy, an auto-preloaded one, a server that is
 /// answering, a server that is not.
 ///
@@ -18,12 +18,12 @@ import '../sources/source_availability.dart';
 ///    every on-device track and every server-backed track whose server is
 ///    answering and which has no copy of its own. An indicator that is always
 ///    lit is an indicator nobody reads, and a library row is the busiest pixel
-///    in the app — so the interesting entries have to earn their place by being
+///    in the app - so the interesting entries have to earn their place by being
 ///    the exception.
 ///  * **It is derived, never probed.** Every input below already exists in the
 ///    app: the per-source availability the probe controller publishes and the
 ///    live offline-cache set. Nothing here reaches a network, and nothing here
-///    knows what a URL, a token, or a file path is — which is what keeps the
+///    knows what a URL, a token, or a file path is - which is what keeps the
 ///    indicator safe to render on a row that may be showing a locked-down
 ///    server's music.
 enum TrackAvailabilityStatus {
@@ -36,7 +36,7 @@ enum TrackAvailabilityStatus {
 
   /// A copy is on this device only because the app prefetched it ahead of play
   /// (see `CachedTrack.preloaded`), and its server is answering. Cached, but
-  /// evictable — which is exactly what separates it from [downloaded].
+  /// evictable - which is exactly what separates it from [downloaded].
   cached,
 
   /// A copy is on this device and its server is *away*. This is the good news
@@ -45,7 +45,7 @@ enum TrackAvailabilityStatus {
   offlineCopy,
 
   /// The owning server is configured and a probe is in flight, so we do not
-  /// know yet. Deliberately rendered as *checking*, not as a failure — matching
+  /// know yet. Deliberately rendered as *checking*, not as a failure - matching
   /// [SourceAvailability.checking], which hides nothing for the same reason.
   checking,
 
@@ -56,23 +56,23 @@ enum TrackAvailabilityStatus {
 
   /// The server was reached but rejected the saved session, and this device has
   /// no copy. Kept distinct from [unreachable] because the fix is signing in
-  /// again, not moving closer to the server — the same distinction
+  /// again, not moving closer to the server - the same distinction
   /// [SourceAvailability] draws for diagnostics.
   sessionRejected,
 }
 
 /// Resolves the settled availability of one row from state that already exists.
 ///
-/// Pure and total, so every combination — including the ones that are awkward to
-/// stage in a widget test — is pinned down in `track_availability_test.dart`
+/// Pure and total, so every combination - including the ones that are awkward to
+/// stage in a widget test - is pinned down in `track_availability_test.dart`
 /// rather than inferred from pixels.
 ///
 /// [isRemote] short-circuits first: on-device music has no server to be away
 /// from, so it can never have anything to report. Everything below is about a
 /// row that came off a server.
 ///
-/// A saved copy outranks the server's state on purpose. A copy that plays —
-/// [downloaded], [cached], [offlineCopy] — is a better answer than "the server
+/// A saved copy outranks the server's state on purpose. A copy that plays -
+/// [downloaded], [cached], [offlineCopy] - is a better answer than "the server
 /// is down", because the server's state has stopped being the interesting fact;
 /// whether the listener can hear the song has not. That is also why
 /// [offlineCopy] is reported even while a probe is still running.

@@ -48,7 +48,7 @@ void main() {
     return file.path;
   }
 
-  /// A real, decodable solid-colour PNG of [width]x[height] — enough for the
+  /// A real, decodable solid-colour PNG of [width]x[height] - enough for the
   /// cache's decode/bound step to see an actual image rather than opaque
   /// bytes, without committing a binary fixture to the repo.
   Future<Uint8List> solidPng(int width, int height) async {
@@ -66,7 +66,7 @@ void main() {
   }
 
   /// The pixel dimensions of a PNG produced by [solidPng] (or any other real
-  /// image), read back through the same decode seam the cache uses — so a test
+  /// image), read back through the same decode seam the cache uses - so a test
   /// asserting a resize actually asserts the file on disk got smaller.
   Future<ui.Size> decodedSize(File file) async {
     final ui.ImmutableBuffer buffer =
@@ -143,7 +143,7 @@ void main() {
       expect(metadata.artist, 'Massive Attack');
       expect(metadata.album, 'Mezzanine');
       expect(metadata.trackNumber, 2);
-      // Duration comes from STREAMINFO, not from the filename — the one thing a
+      // Duration comes from STREAMINFO, not from the filename - the one thing a
       // filename can never supply.
       expect(metadata.duration, const Duration(seconds: 5));
     });
@@ -226,7 +226,7 @@ void main() {
 
       final LocalAudioMetadata? metadata = await reader.readFromPath(path);
 
-      // A FLAC with no comments still has a duration, so this is not null — but
+      // A FLAC with no comments still has a duration, so this is not null - but
       // nothing that would override the filename.
       expect(metadata?.title, isNull);
       expect(metadata?.artist, isNull);

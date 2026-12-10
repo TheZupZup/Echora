@@ -6,15 +6,15 @@ import 'remote_cache_key.dart';
 
 /// The **persistable, credential-free** projection of a remote cache entry.
 ///
-/// Where a [RemoteCacheEntry] is the live, in-memory resolution — and so holds
-/// the token-bearing `streamUri` — a [RemoteCacheRecord] is what may safely
+/// Where a [RemoteCacheEntry] is the live, in-memory resolution - and so holds
+/// the token-bearing `streamUri` - a [RemoteCacheRecord] is what may safely
 /// outlive the process on disk: the entry's credential-free identity plus the
 /// timestamps the cleanup sweep needs. It is, deliberately, the entry with the
 /// secret cut away.
 ///
 /// Security boundary (the whole reason this type exists): a record is built
-/// only from a [RemoteCacheKey] — the track's opaque, credential-free `uri`
-/// (`jellyfin:<id>`, `subsonic:<id>`, `plex:<ratingKey>`) — and two timestamps.
+/// only from a [RemoteCacheKey] - the track's opaque, credential-free `uri`
+/// (`jellyfin:<id>`, `subsonic:<id>`, `plex:<ratingKey>`) - and two timestamps.
 /// There is no field that could carry a stream URL, an artwork URL, or a token,
 /// so the on-disk manifest physically cannot hold one. [fromEntry] takes the
 /// entry's [RemoteCacheEntry.key] and never reads its `streamUri`; [fromJson]
@@ -61,11 +61,11 @@ class RemoteCacheRecord {
   String get sourceId => key.sourceId;
 
   /// The filesystem-safe, secret-free name the future on-disk cache keys bytes
-  /// by — derived from the (already credential-free) [key].
+  /// by - derived from the (already credential-free) [key].
   String get fileSafeName => key.fileSafeName;
 
   /// The credential-free serialized form. Carries the opaque key and the two
-  /// timestamps only — never a URL or a token (there is no such field to emit).
+  /// timestamps only - never a URL or a token (there is no such field to emit).
   Map<String, dynamic> toJson() => <String, dynamic>{
         'key': key.value,
         'recordedAt': recordedAt.millisecondsSinceEpoch,

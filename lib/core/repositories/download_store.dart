@@ -10,7 +10,7 @@ import '../native/api/downloads.dart' as rust;
 ///
 /// Security invariant: this is *persisted* metadata, so it must never carry a
 /// secret. [trackId] is the non-secret catalog id, and [fileName] is derived
-/// from it — never from an access token or an authenticated URL. [sourceType]
+/// from it - never from an access token or an authenticated URL. [sourceType]
 /// is the track's non-secret URI scheme (e.g. `jellyfin`, `file`), never the
 /// full URL. Do not add the streaming/download URL, a Jellyfin token, or any
 /// credential to this record.
@@ -31,7 +31,7 @@ class CachedTrack {
   final String trackId;
 
   /// The cache file holding the downloaded bytes, relative to the offline
-  /// directory — or `null` for an on-device track that is already local and so
+  /// directory - or `null` for an on-device track that is already local and so
   /// has no managed copy of its own.
   final String? fileName;
 
@@ -47,7 +47,7 @@ class CachedTrack {
   /// When the bytes were first cached. `null` for legacy/on-device records.
   final DateTime? cachedAt;
 
-  /// When the track was last played from cache — the signal least-recently-used
+  /// When the track was last played from cache - the signal least-recently-used
   /// eviction sorts on. `null` means never accessed (treated as oldest).
   final DateTime? lastAccessedAt;
 
@@ -82,7 +82,7 @@ class CachedTrack {
   /// through, or never start.
   bool isWholeAt(int size) => size > 0 && size >= sizeBytes;
 
-  /// The provider-aware cache identity — the source scheme plus the catalog id —
+  /// The provider-aware cache identity - the source scheme plus the catalog id -
   /// so two providers that expose the same catalog id (a Plex ratingKey `101`
   /// and a Subsonic id `101`) never share a cache slot, file, or eviction
   /// decision. The shared cache and [CacheEvictionPolicy] key on this, never on
@@ -96,7 +96,7 @@ class CachedTrack {
   static String cacheKeyFor(String? sourceType, String trackId) =>
       '${sourceType ?? ''}${String.fromCharCode(_keySeparator)}$trackId';
 
-  /// The [cacheKey] a live catalog [track] maps to — the same `(sourceType,
+  /// The [cacheKey] a live catalog [track] maps to - the same `(sourceType,
   /// trackId)` identity a persisted entry keys itself by, so a caller can join a
   /// [Track] to its cache state (status, progress, the downloaded/offline sets)
   /// without the bare-id collision two providers' same-id copies (`jellyfin:101`
@@ -106,7 +106,7 @@ class CachedTrack {
       cacheKeyFor(schemeOf(track.uri), track.id);
 
   /// The non-secret URI scheme of [uri] (`jellyfin`, `file`, …), lowercased, or
-  /// `null` when it has none — the `sourceType` half of a [cacheKey].
+  /// `null` when it has none - the `sourceType` half of a [cacheKey].
   static String? schemeOf(String uri) {
     final int colon = uri.indexOf(':');
     if (colon <= 0) return null;
@@ -205,7 +205,7 @@ class CachedTrack {
 ///
 /// This is the *persistence seam* under [DownloadRepository]: it knows nothing
 /// about download policy, connectivity, or the transient queued/downloading
-/// states — only which tracks are cached and the metadata the cache manager
+/// states - only which tracks are cached and the metadata the cache manager
 /// cleans up by (file, size, timestamps, pinned). Splitting it out keeps the
 /// download lifecycle (policy) in one place while letting the backing store
 /// swap freely (in-memory for tests, key/value in the app, a SQLite

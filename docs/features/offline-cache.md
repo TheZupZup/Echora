@@ -1,6 +1,6 @@
 # Offline cache & downloads
 
-Linthra's offline model is **explicit and user-controlled** — Plexamp-style,
+Linthra's offline model is **explicit and user-controlled** - Plexamp-style,
 open-source, with no surprise downloads. This page covers the network policy
 (Wi-Fi vs. mobile data), the cache size limit, and smart pre-cache.
 
@@ -8,7 +8,7 @@ open-source, with no surprise downloads. This page covers the network policy
 
 Out of the box Linthra downloads and pre-caches **only on Wi-Fi**. If you start
 a download (or smart pre-cache wants to warm a track) while on mobile data, it
-**waits** instead of spending your data — the track is queued, and the UI shows
+**waits** instead of spending your data - the track is queued, and the UI shows
 a friendly reason rather than failing silently:
 
 > Downloads are limited to Wi-Fi. Turn on "Allow mobile data" in Settings to
@@ -20,7 +20,7 @@ returns:
 > You're offline. This download will start automatically when you're back
 > online.
 
-Local (on-device) tracks are never affected by the network policy — they're
+Local (on-device) tracks are never affected by the network policy - they're
 already on disk, so "Keep offline" records them immediately.
 
 ## Allowing mobile data
@@ -143,7 +143,7 @@ in **Settings → Smart pre-cache**) so the next songs start instantly and play
 offline. It
 is deliberately modest and **never downloads the whole library**. It follows the
 **same mobile-data policy** as manual downloads: on Wi-Fi always, on mobile data
-only when you've allowed it, and never offline. Pre-cache is best-effort — when the connection isn't allowed
+only when you've allowed it, and never offline. Pre-cache is best-effort - when the connection isn't allowed
 it simply skips (it doesn't queue), and pre-cached tracks are the first to be
 evicted under the cache limit.
 
@@ -173,7 +173,7 @@ A pre-cached track is **not** the same thing as a download, and the library rows
 say so: a copy the user asked for reads as **Downloaded**, while one the app
 prefetched ahead of play reads as **Cached for offline play**. The distinction is
 the one already recorded on the entry itself (`CachedTrack.preloaded`), and it
-matters because only the first is a promise — a pre-cached copy can be evicted
+matters because only the first is a promise - a pre-cached copy can be evicted
 under the cache limit at any time. When the server is away, either kind of copy
 reads as **Playing from offline copy**, because at that point the copy is the
 only reason the row still plays. See
@@ -183,10 +183,10 @@ only reason the row still plays. See
 
 - Track URIs and cache metadata carry only a non-secret track id, an id-derived
   file name, the source's URI scheme, a byte size, timestamps, and the pinned
-  flag — **never a Jellyfin token or an authenticated URL**.
+  flag - **never a Jellyfin token or an authenticated URL**.
 - The credential-bearing download URL is minted only at fetch time inside the
   source's downloader; the repository never sees, stores, or logs it.
-- Network-policy and "cache full" messages are friendly and **secret-free** —
+- Network-policy and "cache full" messages are friendly and **secret-free** -
   they never include a URL, token, or file path, so the UI shows them verbatim.
 
 ## Manual Android checklist

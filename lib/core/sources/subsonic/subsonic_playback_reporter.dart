@@ -12,20 +12,20 @@ import 'subsonic_exception.dart';
 import 'subsonic_track_mapper.dart';
 
 /// Reports playback of `subsonic:<id>` tracks back to the server through the
-/// Subsonic `scrobble` endpoint — the one playback-reporting concept the
-/// Subsonic API has — so Navidrome (and any Subsonic-compatible server) shows
+/// Subsonic `scrobble` endpoint - the one playback-reporting concept the
+/// Subsonic API has - so Navidrome (and any Subsonic-compatible server) shows
 /// Linthra under "now playing" and counts completed plays.
 ///
 /// The lifecycle is mapped onto what the protocol can express:
 ///  - **start / resume** → `scrobble(submission=false)`: registers the song as
 ///    now playing (resume re-announces, so the entry stays fresh after a long
 ///    pause). There is no pause or stop wire concept, so paused/stopped state
-///    is never sent — entries age out on the server.
+///    is never sent - entries age out on the server.
 ///  - **progress / pause** → no request; only the position is remembered, so a
 ///    later settle can judge how much actually played.
 ///  - **stop / track change** → `scrobble(submission=true)` when the play
 ///    *counts*: at least half the track, or at least four minutes of it,
-///    was played — the classic scrobbling rule, applied client-side because
+///    was played - the classic scrobbling rule, applied client-side because
 ///    the server records whatever a client submits. A skipped-early track
 ///    submits nothing.
 ///
@@ -34,14 +34,14 @@ import 'subsonic_track_mapper.dart';
 /// opaque track uri. The playback layer only ever sees the provider-neutral
 /// [ServerPlaybackReporter].
 ///
-/// The session and client are read through getters at event time — exactly
-/// like `SubsonicPlayableUriResolver` reads its source — so signing in/out is
+/// The session and client are read through getters at event time - exactly
+/// like `SubsonicPlayableUriResolver` reads its source - so signing in/out is
 /// always picked up live without rebuilding anything. With no session every
 /// event is a silent no-op.
 ///
-/// Best-effort by contract: every failure (typed or not — including a server
+/// Best-effort by contract: every failure (typed or not - including a server
 /// without scrobble support, which answers with an error envelope) is
-/// swallowed, so reporting can never disturb playback — at most it leaves a
+/// swallowed, so reporting can never disturb playback - at most it leaves a
 /// debug breadcrumb carrying only the error *kind* (an enum name). Credential
 /// safety follows the established Subsonic rules: the salt+token are woven
 /// into the request URL inside the client, on demand, and never reach this
@@ -178,7 +178,7 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
       scrobblePlayedEnough(position.inMicroseconds, duration.inMicroseconds);
 
   /// The song id from the opaque `subsonic:<id>` uri, or `''` when the track
-  /// isn't this provider's (or the uri is corrupt) — the caller's cue to
+  /// isn't this provider's (or the uri is corrupt) - the caller's cue to
   /// silently do nothing.
   String _songId(Track track) {
     if (!handles(track)) return '';
@@ -197,7 +197,7 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
   }
 
   /// Sends one scrobble call, best-effort. Signed out is a silent no-op; a
-  /// failed request is swallowed (with a kind-only debug breadcrumb) —
+  /// failed request is swallowed (with a kind-only debug breadcrumb) -
   /// playback never notices.
   Future<void> _scrobble(String songId, {required bool submission}) async {
     final SubsonicSession? session = _session();
@@ -209,7 +209,7 @@ class SubsonicPlaybackReporter implements ServerPlaybackReporter {
     try {
       await _client().scrobble(session, songId, submission: submission);
     } on SubsonicException catch (error) {
-      // Best-effort by contract. The breadcrumb carries only the error kind —
+      // Best-effort by contract. The breadcrumb carries only the error kind -
       // never the message, a URL, or the credential.
       _log('$what failed: ${error.kind.name}');
     } catch (_) {

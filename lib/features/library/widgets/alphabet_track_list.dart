@@ -24,7 +24,7 @@ import 'track_tile.dart';
 /// scrubber).
 ///
 /// Both the rows and the index work off the *same* sorted list, so a row's tap
-/// queues the rest of the library in the order the user sees — see [TrackTile].
+/// queues the rest of the library in the order the user sees - see [TrackTile].
 class AlphabetTrackList extends StatefulWidget {
   const AlphabetTrackList({
     required this.tracks,
@@ -86,7 +86,7 @@ class _AlphabetTrackListState extends State<AlphabetTrackList> {
   ///
   /// The row extent follows the theme's [VisualDensity] rather than being one
   /// number for everyone: a desktop theme is compact, and a list of song
-  /// rows is where that difference is worth the most — eight pixels a row is a
+  /// rows is where that difference is worth the most - eight pixels a row is a
   /// couple more songs per screen on every scroll. Touch keeps 64 exactly.
   static const double _baseTrackExtent = 64;
   static const double _headerExtent = 36;
@@ -117,7 +117,7 @@ class _AlphabetTrackListState extends State<AlphabetTrackList> {
   /// that moment would otherwise act on the song now drawn in that row.
   late Map<String, int> _entryIndexByUri;
 
-  /// The section the list is currently parked at — highlighted in the rail and
+  /// The section the list is currently parked at - highlighted in the rail and
   /// shown in the scrub bubble. Tracks both manual scrolling and rail drags.
   String? _activeLetter;
 
@@ -247,7 +247,7 @@ class _AlphabetTrackListState extends State<AlphabetTrackList> {
     }
   }
 
-  /// The last section whose header sits at or above [offset] — i.e. the section
+  /// The last section whose header sits at or above [offset] - i.e. the section
   /// currently scrolled to the top of the viewport.
   String? _letterForOffset(double offset) {
     String? result;

@@ -6,7 +6,7 @@
 #   1. Copy it to android/key.properties
 #        cp android/key.properties.example android/key.properties
 #   2. Fill in the four values below with your own release keystore details.
-#   3. NEVER commit android/key.properties or the keystore itself — both are
+#   3. NEVER commit android/key.properties or the keystore itself - both are
 #      git-ignored (see android/.gitignore: `key.properties`, `**/*.keystore`,
 #      `**/*.jks`). Do not paste real passwords into code, CI YAML, or a commit
 #      message.

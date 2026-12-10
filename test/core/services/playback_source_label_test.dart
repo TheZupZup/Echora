@@ -3,7 +3,7 @@ import 'package:linthra/core/models/playback_source.dart';
 import 'package:linthra/core/services/playback_source_label.dart';
 
 void main() {
-  group('PlaybackSourceLabel.of — the copy actually playing', () {
+  group('PlaybackSourceLabel.of - the copy actually playing', () {
     test('an on-device file reads as Local music', () {
       expect(
         PlaybackSourceLabel.of(
@@ -34,8 +34,8 @@ void main() {
       );
     });
 
-    test('a direct Plex stream names Plex — and only the fixed name', () {
-      // Like every label: a fixed, non-identifying string — never a server
+    test('a direct Plex stream names Plex - and only the fixed name', () {
+      // Like every label: a fixed, non-identifying string - never a server
       // URL, host, or token.
       expect(
         PlaybackSourceLabel.of(

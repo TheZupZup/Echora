@@ -3,12 +3,12 @@ import 'dart:collection';
 
 /// A small, fair concurrency gate for offline downloads.
 ///
-/// It lets several downloads fetch their bytes at once — which is dramatically
-/// faster than the old strictly-sequential path — while keeping a hard ceiling
+/// It lets several downloads fetch their bytes at once - which is dramatically
+/// faster than the old strictly-sequential path - while keeping a hard ceiling
 /// so the app never opens an unbounded number of network requests. Work handed
 /// to [schedule] runs immediately when a slot is free; otherwise it waits in a
 /// FIFO queue and starts as soon as an earlier task finishes (success *or*
-/// failure — a failed download must always free its slot).
+/// failure - a failed download must always free its slot).
 ///
 /// This is deliberately a tiny, dependency-free primitive: the download
 /// *policy* (status, dedup, cache limit, Wi-Fi) stays in the repository, and

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 /// The one scroll policy every surface in Linthra inherits.
 ///
 /// Installed once, on the app's `MaterialApp`, so it reaches every list, grid,
-/// sheet, pane and dialog at the same time — including the ones pushed as
+/// sheet, pane and dialog at the same time - including the ones pushed as
 /// routes, which sit inside the app's `ScrollConfiguration`. That is the whole
 /// point: the desktop rules below are written once here rather than as a
 /// platform check per scrolling widget, which is what "make it feel like a
@@ -59,8 +59,8 @@ class AppScrollBehavior extends MaterialScrollBehavior {
 
   /// Whether a platform is driven by a pointer rather than by a thumb.
   ///
-  /// Used only for decoration below. Layout never asks this question — it
-  /// adapts on the width a widget is given (`shared/layout`) — and neither do
+  /// Used only for decoration below. Layout never asks this question - it
+  /// adapts on the width a widget is given (`shared/layout`) - and neither do
   /// the scroll *input* widgets in this directory, which key on the signal.
   static bool isPointerFirst(TargetPlatform platform) => switch (platform) {
         TargetPlatform.linux ||

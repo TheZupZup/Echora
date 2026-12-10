@@ -33,7 +33,7 @@ DEFAULT_VOICE = {
     ),
     "bullet_lead": "I focused mostly on:",
     "empty_release_note": (
-        "I kept this one simple — the full details are in the GitHub release."
+        "I kept this one simple - the full details are in the GitHub release."
     ),
     "closing": (
         "Thanks to everyone testing Linthra and reporting the weird little bugs 😅"

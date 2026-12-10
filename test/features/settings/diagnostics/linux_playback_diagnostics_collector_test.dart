@@ -66,7 +66,7 @@ const AudioOutputDevice _usbDac = AudioOutputDevice(
 /// Builds a container for the collector.
 ///
 /// The playback controller is always overridden: reading the real one on a
-/// Linux host would construct `LinuxPlaybackController`, which loads libmpv —
+/// Linux host would construct `LinuxPlaybackController`, which loads libmpv -
 /// exactly the native dependency these tests exist to stay free of.
 ProviderContainer _containerFor({
   HostPlatform host = HostPlatform.linux,
@@ -160,7 +160,7 @@ void main() {
         () async {
       // A successful enumeration always carries the system default, so an
       // empty list means the backend did not answer (#402 reports it that
-      // way) — never "this machine has no outputs".
+      // way) - never "this machine has no outputs".
       final ProviderContainer container = _containerFor();
       await container.read(audioOutputControllerProvider.notifier).refresh();
 

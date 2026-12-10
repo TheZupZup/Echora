@@ -10,7 +10,7 @@ import 'cdrom_toc_source.dart';
 /// A disc needs an identity that is the *disc's*, not the drive's:
 /// `/dev/sr0` names the tray, and using it would make every disc anybody ever
 /// puts in that drive the same disc. The standard answer to that is the
-/// **MusicBrainz Disc ID** — a hash of the track offsets, which is to say of
+/// **MusicBrainz Disc ID** - a hash of the track offsets, which is to say of
 /// the disc's own geometry. It is computed here exactly as `libdiscid`
 /// computes it (`src/toc.c` and `src/disc.c`), so Linthra's value for a disc
 /// is the value every other tool produces for it.
@@ -44,7 +44,7 @@ import 'cdrom_toc_source.dart';
 ///    of the data session.
 ///
 /// The first track number, by contrast, is the disc's, not the first audio
-/// track's — a disc whose track 1 is data still starts at track 1. That is
+/// track's - a disc whose track 1 is data still starts at track 1. That is
 /// deliberate on MusicBrainz's side (a release is expected to start at track
 /// 1) and copying it is the whole point of using the standard.
 ///
@@ -52,7 +52,7 @@ import 'cdrom_toc_source.dart';
 /// backwards until the lead-out is past it, Linthra returns null. That loop
 /// exists for discs whose last entry is neither valid audio nor valid data,
 /// and inventing an identity for a disc whose TOC contradicts itself is worse
-/// than having none — the tracks are still read and still playable, they are
+/// than having none - the tracks are still read and still playable, they are
 /// simply not claimed to be a disc anybody else would recognise.
 ///
 /// Computed by the Rust core (native/linthra_core/src/optical.rs).

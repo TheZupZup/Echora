@@ -9,7 +9,7 @@ import '../services/reachability.dart';
 /// forever, even when the server lived on a LAN address the device had long
 /// since left. That made diagnostics lie ("Jellyfin: connected" next to a
 /// playback error), and left the user with no way to get a usable library short
-/// of signing out — which throws away the catalog, playlists, favourites and
+/// of signing out - which throws away the catalog, playlists, favourites and
 /// downloads they want back the moment they're home again.
 ///
 /// So configuration and availability are two separate facts. The session store
@@ -24,7 +24,7 @@ enum SourceAvailability {
 
   /// A server is configured and a probe is in flight; we do not know yet.
   ///
-  /// Deliberately *optimistic* — see [hidesTracks]. A momentary "we haven't
+  /// Deliberately *optimistic* - see [hidesTracks]. A momentary "we haven't
   /// checked yet" must never blank a library, so tracks stay visible until a
   /// probe actually comes back negative.
   checking,
@@ -35,13 +35,13 @@ enum SourceAvailability {
   /// A server is configured, but it could not be reached (no network, a LAN-only
   /// address from off the LAN, a down tunnel, a sleeping box, a 5xx, a timeout).
   /// Its tracks are *temporarily* excluded from the active library; every record
-  /// — catalog rows, playlists, favourites, downloads, and the saved session —
+  /// - catalog rows, playlists, favourites, downloads, and the saved session -
   /// is kept exactly as it was.
   unreachable,
 
   /// The server was reached but rejected the saved session. Its tracks are
   /// excluded the same way, but the fix is signing in again, not moving closer
-  /// to the server — kept distinct so diagnostics and the UI can say so.
+  /// to the server - kept distinct so diagnostics and the UI can say so.
   authenticationError,
 }
 
@@ -67,7 +67,7 @@ extension SourceAvailabilityStatus on SourceAvailability {
   ///
   /// Only a *proven* failure hides anything. [checking] and [notConfigured] both
   /// return false, so the library is never blanked by a state that merely means
-  /// "we don't know" — under-hiding (a track that turns out not to play) is a far
+  /// "we don't know" - under-hiding (a track that turns out not to play) is a far
   /// smaller harm than a library that empties itself on a slow probe.
   bool get hidesTracks => isUnavailable;
 }
@@ -75,8 +75,8 @@ extension SourceAvailabilityStatus on SourceAvailability {
 /// The current availability of one source, plus when it was last established.
 ///
 /// A value type so it can be compared in tests and so a Riverpod rebuild only
-/// fires on a real change. It carries no session, token, address, or error text —
-/// only the state and a timestamp — so it is safe to surface in diagnostics.
+/// fires on a real change. It carries no session, token, address, or error text -
+/// only the state and a timestamp - so it is safe to surface in diagnostics.
 @immutable
 class SourceAvailabilityState {
   const SourceAvailabilityState({
@@ -84,7 +84,7 @@ class SourceAvailabilityState {
     this.lastCheckedAt,
   });
 
-  /// No server configured — the starting point for an untouched source.
+  /// No server configured - the starting point for an untouched source.
   const SourceAvailabilityState.notConfigured()
       : status = SourceAvailability.notConfigured,
         lastCheckedAt = null;
@@ -122,7 +122,7 @@ class SourceAvailabilityState {
 /// **configured**, so a bug report says what the last probe actually found.
 ///
 /// Every non-available answer still says "configured", so nobody reads the line
-/// as "signed out" — the session, catalog, playlists and downloads are all still
+/// as "signed out" - the session, catalog, playlists and downloads are all still
 /// there. This is shared by the app-wide report and the per-source Jellyfin one
 /// so the two can never drift into telling a user different stories.
 String configuredSourceAvailabilityLabel(SourceAvailability availability) {
@@ -148,7 +148,7 @@ String configuredSourceAvailabilityLabel(SourceAvailability availability) {
 ///
 /// This is the *non-destructive* bridge between "a track failed to resolve" and
 /// "this server is down": the only thing it can ever do is change a visibility
-/// flag. It never removes a catalog row, a download, or a session — which is
+/// flag. It never removes a catalog row, a download, or a session - which is
 /// exactly the coupling that made the old behaviour dangerous.
 ///
 /// Returns `null` for a status that says nothing source-wide, so the caller

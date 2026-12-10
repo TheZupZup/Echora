@@ -6,7 +6,7 @@ import 'package:path/path.dart' as p;
 
 import '../../tool/version_from_tag.dart';
 
-/// Specifies `scripts/release_preflight.sh` — the pure-bash twin of
+/// Specifies `scripts/release_preflight.sh` - the pure-bash twin of
 /// `tool/version_from_tag.dart` that the GitHub release workflow runs against
 /// every pushed tag (see docs/distribution/release-process.md §3 step 9 and
 /// .github/workflows/android-release-build.yml).
@@ -26,7 +26,7 @@ void main() {
     }
   });
 
-  group('release_preflight.sh — encoding matches version_from_tag.dart', () {
+  group('release_preflight.sh - encoding matches version_from_tag.dart', () {
     // A representative slice of the corpus from version_from_tag_test.dart:
     // alpha (the user's two worked examples), beta, rc, and stable. If the
     // Dart encoding changes, this catches the drift immediately.
@@ -67,7 +67,7 @@ void main() {
     }
   });
 
-  group('release_preflight.sh — mismatch and malformed flows', () {
+  group('release_preflight.sh - mismatch and malformed flows', () {
     test('exits non-zero and shows the exact-fix wording on pubspec drift',
         () async {
       final Directory tmp =
@@ -137,7 +137,7 @@ void main() {
           await Directory.systemTemp.createTemp('preflight_appinfo_');
       addTearDown(() async => tmp.delete(recursive: true));
       _writePubspec(tmp, '0.1.0-alpha.36', 100036);
-      // app_info.dart says an older version — pubspec is fine, AppInfo drifted.
+      // app_info.dart says an older version - pubspec is fine, AppInfo drifted.
       _writeAppInfo(tmp, '0.1.0-alpha.35');
 
       final ProcessResult r = _runPreflight(
@@ -170,7 +170,7 @@ void main() {
     });
   });
 
-  group('release_preflight.sh — argument handling', () {
+  group('release_preflight.sh - argument handling', () {
     test('rejects missing tag with usage hint', () async {
       final ProcessResult r = Process.runSync(script, <String>[]);
       expect(r.exitCode, isNot(0));

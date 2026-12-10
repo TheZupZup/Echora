@@ -17,7 +17,7 @@ void main() {
     test('an unknown embedder falls into "other", never Android', () {
       // The important half: a platform nobody has thought about must not be
       // handed the Android bindings by accident. Every seam treats "other" the
-      // way it treats desktop — as "not Android".
+      // way it treats desktop - as "not Android".
       expect(
           HostPlatform.fromOperatingSystem('someFutureOs'), HostPlatform.other);
       expect(HostPlatform.fromOperatingSystem('').isAndroid, isFalse);

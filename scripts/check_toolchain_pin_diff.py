@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_toolchain_pin_diff.py — prove an automatic toolchain update changed
+"""check_toolchain_pin_diff.py - prove an automatic toolchain update changed
 one version number and nothing else.
 
 The content-aware half of the Android toolchain guard (issue #362, PR 5).
@@ -7,7 +7,7 @@ scripts/check_dependency_update_files.sh answers "which files moved"; this
 script answers the question a filename cannot:
 
     android/settings.gradle holds *two* pins. Did the AGP updater move the AGP
-    version — or did it also, quietly, move Kotlin's, or reword the comment
+    version - or did it also, quietly, move Kotlin's, or reword the comment
     above them?
 
 A filename allowlist says "settings.gradle changed" and is satisfied. That is
@@ -24,8 +24,8 @@ Not by reading the diff and hoping the interesting hunk was spotted. Instead:
     2. Take the *after* text and put the *before* version back into it.
     3. Require the result to equal the *before* text byte for byte.
 
-If anything else moved — the other plugin's version, a comment, whitespace, an
-unrelated property, a reordered line — step 3 fails, because putting the old
+If anything else moved - the other plugin's version, a comment, whitespace, an
+unrelated property, a reordered line - step 3 fails, because putting the old
 version back could not possibly reproduce the old file. There is no list of
 "things to watch out for" to keep up to date; everything outside that one
 capture group is protected by construction.
@@ -128,7 +128,7 @@ def check_content(kind: str, before: str, after: str, origin: str) -> str:
                 f"this is an automatic {t.label} update, but it also moves the "
                 f"{tool(other).label} pin in {origin} "
                 f"({other_before} -> {other_after}). The two updaters share "
-                "this file and must never write each other's version — that "
+                "this file and must never write each other's version - that "
                 "upgrade belongs in its own PR."
             )
 
@@ -140,7 +140,7 @@ def check_content(kind: str, before: str, after: str, origin: str) -> str:
             f"this is an automatic {t.label} update, but {origin} differs from "
             "its previous contents by more than "
             f"{t.describe}. An automatic update may rewrite that one version "
-            "string and nothing else — not comments, not whitespace, not any "
+            "string and nothing else - not comments, not whitespace, not any "
             "other setting in the same file."
         )
 

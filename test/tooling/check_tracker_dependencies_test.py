@@ -6,7 +6,7 @@
 The check's whole value is that people keep it switched on, which means two
 failure modes matter equally: missing a real tracking SDK, and crying wolf over
 a package that merely reads like one. Both are tested here, along with the
-policy loader — the reviewed data is the claim the check makes, so a file it
+policy loader - the reviewed data is the claim the check makes, so a file it
 would silently half-read is a failure of its own.
 
 The real repository is read, never written. Everything else is built in
@@ -228,7 +228,7 @@ def minimal_policy(**changes) -> dict:
 
 class PolicyDataTest(unittest.TestCase):
     """The reviewed data has to parse the same way every time, or it is not
-    reviewed data — it is a file somebody hopes says what they meant."""
+    reviewed data - it is a file somebody hopes says what they meant."""
 
     def test_the_real_policy_loads(self) -> None:
         policy = checker.load_policy(POLICY_PATH)
@@ -328,7 +328,7 @@ class PolicyDataTest(unittest.TestCase):
                 checker.load_policy(path)
 
     def test_the_shipped_policy_has_no_unexplained_exceptions(self) -> None:
-        # Not a rule the checker enforces — an exception is allowed to exist.
+        # Not a rule the checker enforces - an exception is allowed to exist.
         # It is the state PRIVACY.md and docs/audits/tracker-dependencies.md
         # describe, so a PR that adds one has to update them too, and this test
         # is where that gets noticed.

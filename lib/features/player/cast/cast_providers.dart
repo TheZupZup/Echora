@@ -39,7 +39,7 @@ final castStateProvider = StreamProvider<CastState>((ref) {
 /// instead of failing. Composed so multiple remote sources cast through one
 /// resolver.
 ///
-/// Unused by production while [CastContainment.isActive] — nothing resolves a
+/// Unused by production while [CastContainment.isActive] - nothing resolves a
 /// stream URL for a receiver when no session can be opened. It stays wired and
 /// tested because restoring Cast builds on it, rather than rebuilding it
 /// afterwards.

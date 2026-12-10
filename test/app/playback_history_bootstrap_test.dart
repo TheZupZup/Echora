@@ -22,7 +22,7 @@ import '../support/recording_media_session.dart';
 /// exact moment the listener opened it to read one.
 ///
 /// This walks the real `bootstrapApplication` graph rather than reading the
-/// provider by hand — reading it by hand would pass whether or not bootstrap
+/// provider by hand - reading it by hand would pass whether or not bootstrap
 /// wires it, which is precisely the bug.
 void main() {
   final TestWidgetsFlutterBinding binding =

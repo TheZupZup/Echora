@@ -192,7 +192,7 @@ void main() {
       final boot = await _boot(verifyError: JellyfinException.notReachable());
       final ProviderContainer c = boot.container;
 
-      // The saved server configuration is untouched — the user does not have to
+      // The saved server configuration is untouched - the user does not have to
       // remove the connection to get a usable library.
       final JellyfinSettingsState settings =
           c.read(jellyfinSettingsControllerProvider);
@@ -220,7 +220,7 @@ void main() {
         boot.container.read(jellyfinAvailabilityProvider).status,
         SourceAvailability.authenticationError,
       );
-      // Still excluded — the tracks can't be fetched either way — but the state
+      // Still excluded - the tracks can't be fetched either way - but the state
       // says the fix is signing in again, not moving closer to the server.
       expect(_uris(boot.container.read(libraryUnifiedTracksProvider)),
           _uris(_localTracks));
@@ -358,7 +358,7 @@ void main() {
       final ProviderContainer c = boot.container;
       expect(c.read(libraryUnifiedTracksProvider), hasLength(2));
 
-      // Back on the home network. Nothing but the probe result changes — no
+      // Back on the home network. Nothing but the probe result changes - no
       // sign-in, no upsertCatalog, no library refresh.
       boot.client.verifyError = null;
       await c.read(jellyfinAvailabilityProvider.notifier).refresh();

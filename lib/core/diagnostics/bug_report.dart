@@ -5,7 +5,7 @@
 /// secret-free diagnostics block (already rendered by `AppDiagnostics.report`),
 /// and the optional recent-events block, and gets back a single Markdown string
 /// to copy, save, or hand to the browser as a prefilled issue. Nothing here
-/// sends, uploads, or logs anything — assembling text and a URL is all it does.
+/// sends, uploads, or logs anything - assembling text and a URL is all it does.
 abstract final class BugReport {
   /// The public repository the "Open GitHub issue" action targets. The report
   /// carries no token; the prefilled issue opens in the user's own browser,

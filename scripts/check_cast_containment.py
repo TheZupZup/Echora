@@ -11,8 +11,8 @@ WHAT THIS IS NOT
 ----------------
 This is NOT proof that casting cannot be reached, and it must not be described
 as one. It is a set of regexes over four known files, so it catches the obvious
-regression — someone flips the constant, drops the override, reverts the
-provider, deletes a guard — and nothing subtler. It cannot see:
+regression - someone flips the constant, drops the override, reverts the
+provider, deletes a guard - and nothing subtler. It cannot see:
 
   * a bypass that keeps every marker in place, such as a new CastService
     implementation, a second override applied after this one, a live transport
@@ -38,7 +38,7 @@ script no longer recognises exits non-zero rather than reporting success. That
 is a property of this script's own inputs, not a guarantee about the app.
 
 When the reviewed restoration lands, this script is updated in the same pull
-request — that edit is one of the signals a reviewer looks for.
+request - that edit is one of the signals a reviewer looks for.
 """
 
 from __future__ import annotations
@@ -102,7 +102,7 @@ def main() -> int:
     for name, pattern in LIVE_BACKEND:
         if pattern.search(providers):
             failures.append(
-                f"{PROVIDERS}: constructs {name} — production must build no live "
+                f"{PROVIDERS}: constructs {name} - production must build no live "
                 "cast backend while contained."
             )
 

@@ -6,8 +6,8 @@ import '../now_playing_background.dart';
 /// The background treatment behind the lyrics surface.
 ///
 /// It deliberately paints **no artwork of its own.** Now Playing already renders
-/// [NowPlayingBackground] — one heavily blurred, dimmed copy of the current
-/// cover, held on its own retained compositing layer — directly behind this
+/// [NowPlayingBackground] - one heavily blurred, dimmed copy of the current
+/// cover, held on its own retained compositing layer - directly behind this
 /// panel. Decoding and blurring a second copy would double the most expensive
 /// paint on the screen to produce a picture the user is already looking at. So
 /// this lays a calm veil over that existing backdrop instead: the artwork still
@@ -77,7 +77,7 @@ class _EdgeFade extends StatelessWidget {
       left: 0,
       right: 0,
       height: LyricsBackdrop._fadeExtent,
-      // Decoration only — it must never swallow a tap meant for the line
+      // Decoration only - it must never swallow a tap meant for the line
       // sitting under it.
       child: IgnorePointer(
         child: DecoratedBox(

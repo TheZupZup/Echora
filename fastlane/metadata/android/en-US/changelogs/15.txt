@@ -1,4 +1,4 @@
-Linthra 0.1.0-alpha.15 — QA & stabilization pass after real-device testing.
+Linthra 0.1.0-alpha.15 - QA & stabilization pass after real-device testing.
 
 Fixed:
 - Settings/About version now matches the published release.
@@ -14,4 +14,4 @@ Fixed:
 
 Also: broader automated test coverage and a manual Android QA checklist.
 
-Still an alpha — expect rough edges. Not on F-Droid yet.
+Still an alpha - expect rough edges. Not on F-Droid yet.

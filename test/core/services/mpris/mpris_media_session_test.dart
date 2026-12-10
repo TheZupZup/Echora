@@ -23,7 +23,7 @@ class _Signal {
 /// A [DBusClient] that answers like a bus without being one.
 ///
 /// Subclassed rather than mocked because `DBusClient` is a concrete class, and
-/// its constructor is lazy — nothing connects until a method is called, and
+/// its constructor is lazy - nothing connects until a method is called, and
 /// every method a session touches is overridden here. So these tests exercise
 /// the real ownership code (claim, export, subscribe, release) with no session
 /// bus, no daemon, and no leftover name on a developer's desktop.
@@ -98,7 +98,7 @@ class _FakeBus extends DBusClient {
   }
 }
 
-/// A bus that cannot be reached at all — a headless machine, a container, or a
+/// A bus that cannot be reached at all - a headless machine, a container, or a
 /// Flatpak without the session-bus socket.
 DBusClient _noBus() => throw const SocketException('no session bus');
 
@@ -475,7 +475,7 @@ void main() {
     test('a position tick alone says nothing', () async {
       // The state stream fires several times a second while playing. One signal
       // per tick, per listening shell, is what makes a player unpleasant to
-      // have on a desktop — and the spec has shells extrapolate Position
+      // have on a desktop - and the spec has shells extrapolate Position
       // themselves precisely so it is not needed.
       controller.emit(PlaybackState(
         status: PlaybackStatus.playing,

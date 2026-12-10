@@ -15,7 +15,7 @@ import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
 
 /// A store whose stream fails, standing in for a playlist backend that cannot
-/// be read — the case where an empty playlist list is not a fact about the
+/// be read - the case where an empty playlist list is not a fact about the
 /// user's playlists.
 class _FailingPlaylistStore implements PlaylistStore {
   @override

@@ -2,16 +2,16 @@ name: CI
 
 # Quality, security, and release-hygiene checks on every PR and on pushes to
 # main. Independent jobs, run in parallel:
-#   * flutter             — format, analyze, test, lockfile-enforced pub get.
-#   * secret-scan         — offline scan for committed secrets / private data,
+#   * flutter             - format, analyze, test, lockfile-enforced pub get.
+#   * secret-scan         - offline scan for committed secrets / private data,
 #                           plus the tracker-dependency and fixed network
 #                           destination audits (#504).
-#   * cast-containment    — tripwire on the Cast containment's source markers.
-#   * release-bump-guard  — release/* PRs only: the bump must be version-only.
-#   * dependency-guard    — deps/* PRs only: the update must be lockfile-only.
-#   * toolchain-guard     — toolchain/flutter-sdk only: the bump must be
+#   * cast-containment    - tripwire on the Cast containment's source markers.
+#   * release-bump-guard  - release/* PRs only: the bump must be version-only.
+#   * dependency-guard    - deps/* PRs only: the update must be lockfile-only.
+#   * toolchain-guard     - toolchain/flutter-sdk only: the bump must be
 #                           pin-only.
-#   * android-toolchain-guard — the three automatic Gradle/AGP/Kotlin branches
+#   * android-toolchain-guard - the three automatic Gradle/AGP/Kotlin branches
 #                           only: the bump must be one version string.
 on:
   push:
@@ -40,8 +40,8 @@ jobs:
 
       # --enforce-lockfile makes `pub get` FAIL instead of silently rewriting
       # pubspec.lock when it has drifted from pubspec.yaml. This is the same
-      # resolution the reproducible F-Droid build depends on — the lockfile is
-      # committed for exactly this reason (docs/distribution/release-process.md §7) — so a PR
+      # resolution the reproducible F-Droid build depends on - the lockfile is
+      # committed for exactly this reason (docs/distribution/release-process.md §7) - so a PR
       # that changes a dependency without refreshing the lockfile is caught here
       # instead of at release time.
       - name: Install dependencies (lockfile-enforced)
@@ -56,7 +56,7 @@ jobs:
       # `flutter analyze` above never looks at third_party/** (analysis_options
       # excludes it, so upstream code is not held to Linthra's stricter lint
       # set). This analyzes each vendored package from its own directory with
-      # the same pinned toolchain, and — offline, no downloads — proves the
+      # the same pinned toolchain, and - offline, no downloads - proves the
       # vendored source is still exactly "upstream + the recorded patch" by
       # reverse-applying third_party/<pkg>/upstream.patch and checking the
       # result against upstream.sha256. Local twin: the same script.
@@ -95,15 +95,15 @@ jobs:
       # PRIVACY.md says Linthra carries no third-party advertising trackers and
       # reports nothing home. This is the part of that promise a stranger can
       # re-run (#504): it reads the committed dependency files Linthra ships
-      # from — pubspec.lock, the Flatpak pub sources, the Linux plugin
-      # registration, the Android Gradle files, the Rust lockfiles — and
+      # from - pubspec.lock, the Flatpak pub sources, the Linux plugin
+      # registration, the Android Gradle files, the Rust lockfiles - and
       # compares the identifiers against the reviewed policy in
       # scripts/tracker_policy.json.
       #
       # Matching is on exact package/artifact identifiers, never substrings: a
       # `grep -i amplitude` over a *music player's* dependency graph is a
       # machine for false alarms, and a check people switch off protects
-      # nothing. A match does not accuse anybody — it asks for a human decision,
+      # nothing. A match does not accuse anybody - it asks for a human decision,
       # and prints which file the dependency came in through and why the policy
       # line is there.
       #
@@ -152,7 +152,7 @@ jobs:
       # wiring, the transport's own refusals), because the change that quietly
       # restores casting is exactly the one nobody labels as such.
       #
-      # It is a tripwire, not proof — it matches source patterns in four known
+      # It is a tripwire, not proof - it matches source patterns in four known
       # files and cannot see a bypass that leaves those patterns intact. The
       # runtime evidence is in the Flutter checks job above
       # (test/app/production_cast_containment_test.dart and
@@ -189,7 +189,7 @@ jobs:
       # Its Flatpak twin (#618): the Linux release bundle's name, and what the
       # bundle has to contain before it is attached to a Release. The full
       # Flatpak build only runs on packaging changes, but these rules are read
-      # by the stable publication path, so they are checked on every PR here —
+      # by the stable publication path, so they are checked on every PR here -
       # offline, against a synthetic extracted bundle. Local twin:
       # `python3 test/tooling/flatpak_bundle_test.py`.
       - name: Test the Flatpak bundle tooling
@@ -288,8 +288,8 @@ jobs:
       # The updaters open the PRs that keep Linthra's pins current, and a
       # failing scheduled run opens none while looking exactly like a quiet
       # week (#362). scripts/check_update_automation_health.py is what tells
-      # those two apart, so its judgement is tested against fixtures — no
-      # network, no `gh`, no Actions API — and the tests also read
+      # those two apart, so its judgement is tested against fixtures - no
+      # network, no `gh`, no Actions API - and the tests also read
       # update-automation-health.yml to hold it to reporting only. Local twin:
       # `python3 test/tooling/update_automation_health_test.py`.
       - name: Test the update automation health check
@@ -326,7 +326,7 @@ jobs:
     # Only meaningful for the PRs the "Dart dependency updates" workflow opens
     # (it pushes the deps/dart-packages branch). The updater already refuses to
     # commit anything but pubspec.lock; re-checking here covers what happens to
-    # the branch afterwards — a well-meaning "just fix the test" commit pushed
+    # the branch afterwards - a well-meaning "just fix the test" commit pushed
     # onto the update PR is exactly the change that must not ride along.
     if: ${{ startsWith(github.head_ref, 'deps/') }}
     steps:
@@ -350,7 +350,7 @@ jobs:
     runs-on: ubuntu-latest
     # Only the one branch the "Flutter SDK updates" workflow pushes. The
     # updater already refuses to commit anything but .flutter-version;
-    # re-checking here covers what happens to the branch afterwards — an "I'll
+    # re-checking here covers what happens to the branch afterwards - an "I'll
     # just migrate the deprecated API while I'm here" commit pushed onto the
     # SDK PR is exactly the change that must not ride along, because that
     # migration is a human's separate PR. Matched exactly, not by prefix: a
@@ -364,7 +364,7 @@ jobs:
           fetch-depth: 0
 
       # Same script as the dependency guard, with the SDK updater's narrower
-      # allowlist: .flutter-version, and nothing else — not even pubspec.lock,
+      # allowlist: .flutter-version, and nothing else - not even pubspec.lock,
       # which only a human may re-resolve.
       - name: Check changed files
         env:
@@ -391,7 +391,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      # Two guards, the same two the updater ran before committing — but here
+      # Two guards, the same two the updater ran before committing - but here
       # against the real PR diff, so anything pushed onto the branch afterwards
       # is caught too.
       #

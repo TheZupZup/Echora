@@ -6,8 +6,8 @@ import '../../core/models/track.dart';
 import '../../core/repositories/download_repository.dart';
 import '../../core/repositories/download_store.dart';
 
-/// A track that is in flight or needs attention — queued, downloading, or
-/// failed — paired with its live status.
+/// A track that is in flight or needs attention - queued, downloading, or
+/// failed - paired with its live status.
 typedef ActiveDownload = ({Track track, DownloadStatus status});
 
 /// The download status map joined with the catalog tracks it is about: what

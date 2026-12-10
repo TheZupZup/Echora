@@ -75,7 +75,7 @@ void main() {
     test('reports no selection when the fallback chooser cannot run either',
         () async {
       // `file_picker` throws when it finds no zenity/qarma/kdialog to shell out
-      // to — the sandbox case. There is no chooser left to try, so this is
+      // to - the sandbox case. There is no chooser left to try, so this is
       // "nothing chosen" rather than a raw exception thrown into the UI.
       final native = _StubPicker.throws(
         const FolderPickerUnavailableException('no channel'),

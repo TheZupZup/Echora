@@ -74,7 +74,7 @@ import 'now_playing.dart';
 /// the write side ([remoteStreamPrebuffererProvider]) share the *same* cache:
 /// the prebuffer service warms upcoming remote URLs here and the controller's
 /// resolver consumes them on the next play. It only ever holds short-lived
-/// remote URLs in memory — never the offline cache, and never persisted.
+/// remote URLs in memory - never the offline cache, and never persisted.
 final remotePlaybackCacheProvider = Provider<RemotePlaybackCache>((ref) {
   return RemotePlaybackCache();
 });
@@ -104,9 +104,9 @@ final providerReachabilityProvider = Provider<ProviderReachability>((ref) {
 /// (a non-secret fingerprint), not just the provider name: a Jellyfin/Plex/
 /// Subsonic memory stays isolated from the other providers, *and* an outage
 /// recorded for one server never fast-fails a different server the user signs
-/// into — the key changes, so the new server is probed fresh rather than
+/// into - the key changes, so the new server is probed fresh rather than
 /// inheriting the old one's stale "offline". A signed-out provider has no key,
-/// so it's never cached. The on-device resolver is never wrapped — a local file
+/// so it's never cached. The on-device resolver is never wrapped - a local file
 /// doesn't go offline.
 final remoteSourceRouterProvider = Provider<RoutingPlayableUriResolver>((ref) {
   PlayableUriResolver reachabilityAware(
@@ -144,7 +144,7 @@ final remoteSourceRouterProvider = Provider<RoutingPlayableUriResolver>((ref) {
       // Let the library learn from what the player just found out: the first
       // track that can't reach the server flips Jellyfin to unreachable (and the
       // first that succeeds flips it back) without waiting for the background
-      // poll. Purely a visibility signal — see
+      // poll. Purely a visibility signal - see
       // [JellyfinAvailabilityController.noteReachability]; no catalog row,
       // download, playlist or session is touched by it.
       onReachabilityObserved: (ReachabilityStatus status) => ref
@@ -286,7 +286,7 @@ final playableUriResolverProvider = Provider<PlayableUriResolver>((ref) {
     fallback: ref.watch(remoteCacheResolverProvider),
     // On a cache hit, refresh the track's least-recently-used position so
     // eviction keeps what's actually listened to. Read lazily (no build-time
-    // dependency on the cache manager) and never awaited — a metadata write
+    // dependency on the cache manager) and never awaited - a metadata write
     // must not block or break playback.
     onCacheHit: (track) =>
         unawaited(ref.read(offlineCacheManagerProvider).notePlayed(track)),
@@ -299,7 +299,7 @@ final playableUriResolverProvider = Provider<PlayableUriResolver>((ref) {
 ///
 /// Lifecycle: pinned for the whole app session. It reads its resolver once with
 /// [Ref.read] rather than [Ref.watch], so a rebuild of the resolver, the
-/// offline-cache locator, or the download stores can never tear it down — which
+/// offline-cache locator, or the download stores can never tear it down - which
 /// would dispose the live `AudioPlayer` and cut the music. The resolver still
 /// reads the live signed-in Jellyfin source lazily at play time, so sign-in/out
 /// is picked up without rebuilding the engine.
@@ -330,8 +330,8 @@ final linuxSleepWatcherProvider = Provider<SystemSleepWatcher?>((ref) => null);
 final localPlaybackControllerProvider =
     Provider<LocalPlaybackController>((ref) {
   // Platforms without an on-device implementation get the explicit
-  // unsupported engine instead. This is the only branch: everything downstream —
-  // the routing controller, the queue UI, smart pre-cache, playback reporting —
+  // unsupported engine instead. This is the only branch: everything downstream -
+  // the routing controller, the queue UI, smart pre-cache, playback reporting -
   // keeps talking to a LocalPlaybackController and is unaware which one it got.
   //
   // Building the `just_audio` controller on such a platform is what has to be
@@ -364,7 +364,7 @@ final localPlaybackControllerProvider =
           // fresh catalog (and default-source change) without being rebuilt.
           candidates: ref.read(playbackCandidateSourceProvider),
           // When a track's offline-cache file won't open (corrupt, or reclaimed after
-          // the existence check), fall back to streaming the *same* track — this
+          // the existence check), fall back to streaming the *same* track - this
           // resolver resolves past the offline cache (the offline-first resolver's own
           // fallback), so even a single-source cached track recovers to its live
           // stream rather than erroring.
@@ -394,7 +394,7 @@ final playbackRecoveryPolicyProvider = Provider<PlaybackRecoveryPolicy?>(
 /// between the local engine and a cast receiver and exposing one unified
 /// [PlaybackState].
 ///
-/// The UI depends only on this — never on `just_audio` or the cast SDK — so when
+/// The UI depends only on this - never on `just_audio` or the cast SDK - so when
 /// casting is active the now-playing screen, mini-player, and lyrics follow the
 /// receiver (position, play-state, duration) while transport commands go to the
 /// device that is actually playing. It owns the local↔cast switch, suspending
@@ -453,9 +453,9 @@ final smartPrecacheServiceProvider = Provider<SmartPrecacheService>((ref) {
 
 /// Remote prebuffer: as playback advances, warms the **current** remote track
 /// and the **next** queue item's stream URL into the shared in-memory cache so a
-/// skip — or the natural roll into the next track — starts faster.
+/// skip - or the natural roll into the next track - starts faster.
 ///
-/// This is **not** the offline cache — it never writes bytes to disk, never
+/// This is **not** the offline cache - it never writes bytes to disk, never
 /// marks a track as downloaded, and never blocks the current track (best-effort,
 /// one pass at a time, calm under repeat-one). It complements smart pre-cache
 /// (which warms upcoming tracks to *disk*). Pinned for the session like the
@@ -474,12 +474,12 @@ final remotePrebufferServiceProvider = Provider<RemotePrebufferService>((ref) {
 /// The reporter playback lifecycle events route through: Plex for
 /// `plex:<ratingKey>` tracks (PMS timelines), Jellyfin for `jellyfin:<itemId>`
 /// tracks (play-session reports), Subsonic for `subsonic:<id>` tracks
-/// (now-playing + scrobble), and nothing for local files — a track only ever
+/// (now-playing + scrobble), and nothing for local files - a track only ever
 /// reaches the reporter that claims its uri, so one provider's playback can
 /// never trigger another provider's call.
 ///
-/// Each reporter reads its session and client through lazy getters — the
-/// same shape the source router above uses — so signing in/out, and the
+/// Each reporter reads its session and client through lazy getters - the
+/// same shape the source router above uses - so signing in/out, and the
 /// client/device identity persisted at sign-in (which the server keys the
 /// player session on), are picked up live without rebuilding the reporter or
 /// the session-pinned reporting service that holds it.
@@ -502,7 +502,7 @@ final serverPlaybackReporterProvider = Provider<ServerPlaybackReporter>((ref) {
 
 /// Playback reporting: mirrors live playback onto the server that owns the
 /// playing track (Plex, Jellyfin, or Subsonic/Navidrome), so the user's own
-/// dashboard shows Linthra as an active player — started/paused/resumed/
+/// dashboard shows Linthra as an active player - started/paused/resumed/
 /// stopped immediately, progress on a throttled heartbeat (each provider
 /// reporter maps those onto what its protocol supports).
 ///
@@ -521,7 +521,7 @@ final playbackReportingServiceProvider =
   return service;
 });
 
-/// The remote-control receiver — the inverse of the playback reporter. A
+/// The remote-control receiver - the inverse of the playback reporter. A
 /// Jellyfin control-socket receiver today; reads the live Jellyfin
 /// session/client lazily, so sign-in/out is picked up without rebuilding.
 /// Pinned for the session: its transport is opened/closed by
@@ -546,7 +546,7 @@ final remoteControlReceiverProvider = Provider<RemoteControlReceiver>((ref) {
 
 /// Applies remote commands to the active [PlaybackController], so a Jellyfin
 /// remote's play/pause/skip/seek drives playback exactly like an on-screen tap
-/// — flowing through cast routing, the media session, and reporting alike.
+/// - flowing through cast routing, the media session, and reporting alike.
 /// Side-effect-only; `main` instantiates it once after startup.
 final remoteControlServiceProvider = Provider<RemoteControlService>((ref) {
   final bool isAndroid = ref.read(hostPlatformProvider).isAndroid;
@@ -561,7 +561,7 @@ final remoteControlServiceProvider = Provider<RemoteControlService>((ref) {
   return service;
 });
 
-/// Whether [state] is a Jellyfin track actively playing or paused — the window
+/// Whether [state] is a Jellyfin track actively playing or paused - the window
 /// in which Linthra connects the control socket to accept remote commands.
 /// Keeping the socket to exactly this window (rather than the whole signed-in
 /// session) is what keeps remote control off the "no background keep-alives"
@@ -700,9 +700,9 @@ class _ServerCopyOrigins implements OfflineCopyOrigins {
 
 /// Production binding: drives the now-playing indicator on every track row from
 /// the live [PlaybackState]. Selected down to `(current track, isPlaying)` so it
-/// updates only on a track change or a play/pause flip — never on a position
-/// tick — keeping the indicator's rebuilds rare. Applied in `main`; tests keep
-/// the inert default ([nowPlayingProvider] — nothing playing) unless they
+/// updates only on a track change or a play/pause flip - never on a position
+/// tick - keeping the indicator's rebuilds rare. Applied in `main`; tests keep
+/// the inert default ([nowPlayingProvider] - nothing playing) unless they
 /// override it, so no row animates and no audio plugin is touched in a test.
 final nowPlayingOverride = nowPlayingProvider.overrideWith((ref) {
   final controller = ref.watch(playbackControllerProvider);

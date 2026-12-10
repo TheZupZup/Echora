@@ -2,13 +2,13 @@
 /// further authorized requests, kept in one immutable value so it can be
 /// persisted as a unit and passed to the source.
 ///
-/// Security — the token+salt model: Subsonic's modern auth sends, on every
+/// Security - the token+salt model: Subsonic's modern auth sends, on every
 /// request, `u=<user>&t=<token>&s=<salt>` where `token = md5(password + salt)`.
 /// Linthra computes a single random [salt] and its [token] once at sign-in and
 /// stores **only those**; the user's password is used to derive the token and
 /// is then discarded, never persisted. That mirrors how [JellyfinSession]
 /// stores a derived access token rather than the password. The (salt, token)
-/// pair is a credential — it is persisted only through the `SubsonicSessionStore`
+/// pair is a credential - it is persisted only through the `SubsonicSessionStore`
 /// (the production binding is encrypted on-device) and must never be logged or
 /// shown. [toString] redacts both so an accidental interpolation can't leak it.
 ///

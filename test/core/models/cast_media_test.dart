@@ -11,7 +11,7 @@ void main() {
         contentType: 'audio/mpeg',
         title: 'Song',
       );
-      // The receiver needs the real, authenticated URL — it is only ever held
+      // The receiver needs the real, authenticated URL - it is only ever held
       // here and handed straight to the cast session, never persisted.
       expect(media.url.queryParameters['api_key'], 'SECRET-TOKEN');
     });

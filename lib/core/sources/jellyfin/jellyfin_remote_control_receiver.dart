@@ -17,12 +17,12 @@ import 'jellyfin_remote_command.dart';
 /// server's `/socket`, registers its session capabilities (audio + media
 /// control), and the server then pushes `Playstate` commands down that socket
 /// when another Jellyfin app drives this player. Being outbound, it works
-/// behind NAT with no inbound server — unlike Plex's Companion protocol.
+/// behind NAT with no inbound server - unlike Plex's Companion protocol.
 ///
 /// Resilience & best-effort: [start] connects (and reconnects after a drop,
 /// with a fixed delay) while a session is signed in; the server's
 /// `ForceKeepAlive` is answered with periodic `KeepAlive`s. A transport failure
-/// only schedules a reconnect — it never throws out of [commands] or disturbs
+/// only schedules a reconnect - it never throws out of [commands] or disturbs
 /// playback. [stop] disconnects without ending the command stream (a later
 /// [start] resumes); [dispose] closes everything.
 ///
@@ -124,7 +124,7 @@ class JellyfinRemoteControlReceiver implements RemoteControlReceiver {
     try {
       await _client().registerRemoteControlCapabilities(session);
     } catch (_) {
-      // ignore — still try to receive commands.
+      // ignore - still try to receive commands.
     }
     if (superseded()) return;
 

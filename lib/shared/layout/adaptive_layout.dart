@@ -8,8 +8,8 @@ import 'desktop_presentation.dart';
 /// and a large foldable want the same layout, and a feature widget should not
 /// have to know which OS it is drawn on to make that call. The desktop shell
 /// (rail, dividers) already eats part of the window, so the classes are meant
-/// to be resolved from the constraints a widget is given — see
-/// [AdaptiveLayoutBuilder] — rather than from the raw window size.
+/// to be resolved from the constraints a widget is given - see
+/// [AdaptiveLayoutBuilder] - rather than from the raw window size.
 ///
 /// The thresholds follow Material's window size classes, with the compact and
 /// medium ones kept exactly where Android already behaves, so nothing about the

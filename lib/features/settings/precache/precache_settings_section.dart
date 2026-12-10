@@ -14,7 +14,7 @@ import '../../downloads/download_providers.dart';
 /// pre-cache is **automatic and evictable** (it may be removed automatically to
 /// stay under the cache limit), whereas **Keep offline** (a manual download) is
 /// **protected** and never removed automatically. The widget never caches or
-/// evicts anything itself — it only writes the user's choices back through the
+/// evicts anything itself - it only writes the user's choices back through the
 /// preference controllers; the `SmartPrecacheService` and cache policy do the
 /// rest, honouring the cache limit and the mobile data setting.
 class PrecacheSettingsSection extends ConsumerWidget {

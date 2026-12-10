@@ -5,7 +5,7 @@ import 'package:path/path.dart' as p;
 
 import '../../tool/version_from_tag.dart';
 
-/// Specifies `scripts/prepare_release_bump.py` — the Python helper the
+/// Specifies `scripts/prepare_release_bump.py` - the Python helper the
 /// `.github/workflows/prepare-release-bump.yml` workflow calls to update
 /// pubspec.yaml, lib/core/app_info.dart, the Fastlane changelog, the F-Droid
 /// metadata's `CurrentVersion`/`CurrentVersionCode`, and the AppStream
@@ -30,7 +30,7 @@ void main() {
     }
   });
 
-  group('prepare_release_bump.py — encoding matches version_from_tag.dart', () {
+  group('prepare_release_bump.py - encoding matches version_from_tag.dart', () {
     // Same representative slice as release_preflight_test.dart, plus the user's
     // worked example. If the Dart encoding ever changes, this catches the drift.
     const List<String> tags = <String>[
@@ -75,7 +75,7 @@ void main() {
     });
   });
 
-  group('prepare_release_bump.py — file edits', () {
+  group('prepare_release_bump.py - file edits', () {
     test('updates pubspec.yaml without collapsing surrounding blank lines',
         () async {
       final Directory tmp = await _fixtureRepo(
@@ -590,7 +590,7 @@ void main() {
     });
   });
 
-  group('prepare_release_bump.py — input validation', () {
+  group('prepare_release_bump.py - input validation', () {
     test('rejects a leading v', () async {
       final Directory tmp = await _fixtureRepo(
         pubspecVersion: '0.1.0-alpha.36',

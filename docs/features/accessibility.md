@@ -2,7 +2,7 @@
 
 Linthra's primary accessibility target is **Android with TalkBack**. Linux gets
 the same work for free wherever it comes from a shared widget, because Orca
-reads the same semantics tree Flutter builds — but Android is the platform the
+reads the same semantics tree Flutter builds - but Android is the platform the
 rules below are written against.
 
 This doc has the rules the widgets rely on (so a change does not undo them by
@@ -14,8 +14,8 @@ to be listened to.
 
 **Audit before adding.** Flutter already exposes most of what a screen reader
 needs. Wrapping a widget in `Semantics` that Flutter has already described is
-how a control comes to say its own name twice. Check the tree first —
-`tester.getSemantics(...)`, or `debugDumpSemanticsTree()` — and add only what is
+how a control comes to say its own name twice. Check the tree first -
+`tester.getSemantics(...)`, or `debugDumpSemanticsTree()` - and add only what is
 genuinely missing.
 
 **A tooltip is the accessible name of an icon-only button.** `IconButton`'s
@@ -32,7 +32,7 @@ disabled from `onPressed: null` for the same reason. The tooltip carries the
 favorites") so the two never disagree.
 
 **Say a thing once.** Where a widget supplies its own label *and* has children
-that repeat it, exclude the subtree — and re-declare the action, because
+that repeat it, exclude the subtree - and re-declare the action, because
 `excludeSemantics: true` drops the descendant `InkWell`'s tap along with its
 text, which leaves a button a screen reader can name and cannot press.
 
@@ -41,15 +41,15 @@ semantics node for a bare `CircularProgressIndicator`, so a blocking spinner
 announces nothing at all and a loading screen is indistinguishable from an empty
 one. Blocking, textless loads use
 [`LoadingIndicator`](../../lib/shared/widgets/loading_indicator.dart), which names
-what is loading. A spinner that already has a caption beside it — "Connecting to
-Living Room…", "Downloading… 40%" — stays silent on purpose, or the sentence is
+what is loading. A spinner that already has a caption beside it - "Connecting to
+Living Room…", "Downloading… 40%" - stays silent on purpose, or the sentence is
 read twice.
 
 **Never speak a secret.** Tokens, passwords, authenticated stream URLs and local
 file paths must not reach a label, value, hint or tooltip. Password fields are
 `obscureText`, which keeps the typed value out of the semantics value as well as
 off the screen. Server addresses and usernames *are* shown on connection forms
-on purpose — the user typed them and has to be able to check them — so the line
+on purpose - the user typed them and has to be able to check them - so the line
 is the credential, not the address.
 
 ## Real-device TalkBack smoke checklist
@@ -76,7 +76,7 @@ Roughly fifteen minutes end to end.
 
 ### Library
 
-- ☐ A track row reads as **one** item: title, artist, and any status — not as
+- ☐ A track row reads as **one** item: title, artist, and any status - not as
   three separate stops with the cover announced between them.
 - ☐ A row that is playing says so; a downloaded row says downloaded; a row whose
   server is away says the server is unavailable, and a row saved offline says it
@@ -154,7 +154,7 @@ tell you whether Orca reads those nodes in an order a person can follow,
 whether the window itself is named, or whether a Flatpak sandbox left AT-SPI
 silent. This is the pass that needs a real Linux session.
 
-**Setup.** Orca is the screen reader this pass uses — it is the one a GNOME
+**Setup.** Orca is the screen reader this pass uses - it is the one a GNOME
 install already has, and it runs on KDE Plasma too. Settings ▸ Accessibility ▸
 Screen Reader, or `orca`. Caps Lock is the Orca modifier on a laptop layout;
 Insert on a full keyboard.
@@ -165,7 +165,7 @@ explore-by-touch: if you cannot Tab to it, a keyboard user cannot reach it.
 
 Run this against a native `flutter run -d linux` build first. A Flatpak that
 is silent while the native window talks is a sandbox/AT-SPI issue, not a
-missing label — file that separately rather than wrapping the widget.
+missing label - file that separately rather than wrapping the widget.
 
 Roughly fifteen minutes end to end.
 
@@ -173,14 +173,14 @@ Roughly fifteen minutes end to end.
 
 - ☐ Focusing the window, Alt+Tab, and the overview / task switcher all say
   **Linthra**, not "Flutter" or an empty caption. The runner sets
-  `gtk_window_set_title` unconditionally — see
+  `gtk_window_set_title` unconditionally - see
   [Desktop identity](../linux/desktop.md#desktop-identity).
 - ☐ Shells that resolve an application id see `io.github.thezupzup.linthra`.
 
 ### Sidebar navigation
 
-- ☐ Each rail destination — Library, Folders, Playlists, Downloads,
-  Settings — announces its **name**, and the current one says **selected**.
+- ☐ Each rail destination - Library, Folders, Playlists, Downloads,
+  Settings - announces its **name**, and the current one says **selected**.
 - ☐ Tab walks the page first, then the whole rail in that order, not
   interleaved. Shift+Tab retraces. (Pinned by
   `home_shell_focus_order_test.dart`; this box is whether Orca says the
@@ -244,7 +244,7 @@ whether those stops are *understandable* with the screen reader on.
   by pointer, that is a fail of the keyboard pass, not of Orca.
 - GNOME and KDE both run Orca; they do not have to sound identical. What
   has to match is that every named control above is reachable and named.
-- Cast is contained on shipped builds — the sheet saying so must be named,
+- Cast is contained on shipped builds - the sheet saying so must be named,
   and must not start listing devices.
 - Tokens, passwords, authenticated stream URLs and local file paths must
   not be spoken. Server addresses and usernames on connection forms are
@@ -257,7 +257,7 @@ Same as TalkBack, plus:
 - A window that announces nothing when focused (empty caption).
 - A rail destination with no name, or one that does not say selected when
   it is current.
-- A Flatpak that is silent when the native build talks — file the sandbox,
+- A Flatpak that is silent when the native build talks - file the sandbox,
   do not "fix" it by adding duplicate `Semantics` labels.
 
 ## Where the tests are

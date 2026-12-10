@@ -1,6 +1,6 @@
 /// One audio output Linthra can send playback to.
 ///
-/// The [id] is the backend's own device name — on Linux that is libmpv's
+/// The [id] is the backend's own device name - on Linux that is libmpv's
 /// `audio-device` value, e.g. `pipewire/alsa_output.pci-0000_00_1f.3.analog-stereo`.
 /// It is what gets written back to the backend, so it is never localized,
 /// prettified or rebuilt from [label].
@@ -46,7 +46,7 @@ class AudioOutputDevice {
   ///    object id, handed out by the daemon and reused for a different sink
   ///    after it restarts.
   ///
-  /// Either one can still be *picked* — it just is not remembered, because the
+  /// Either one can still be *picked* - it just is not remembered, because the
   /// startup check can only ask whether the saved id still exists, and a reused
   /// number exists while meaning something else entirely. No real sink is named
   /// by a bare integer, so nothing stable is lost by this.
@@ -58,7 +58,7 @@ class AudioOutputDevice {
     return !_numericHandle.hasMatch(device);
   }
 
-  /// `hw:1`, `hw:1,0`, `plughw:2,0` — ALSA card/device *indexes* — and `42`,
+  /// `hw:1`, `hw:1,0`, `plughw:2,0` - ALSA card/device *indexes* - and `42`,
   /// a bare runtime object id.
   static final RegExp _numericHandle = RegExp(r'^((plug)?hw:)?\d+(,\d+)*$');
 
@@ -75,8 +75,8 @@ class AudioOutputDevice {
 
 /// Maps a backend's raw device list onto Linthra's model.
 ///
-/// Kept as a plain function over `(id, description)` records so the mapping —
-/// the part with actual rules in it — is unit-testable without libmpv on the
+/// Kept as a plain function over `(id, description)` records so the mapping -
+/// the part with actual rules in it - is unit-testable without libmpv on the
 /// machine running the tests.
 ///
 /// The rules:

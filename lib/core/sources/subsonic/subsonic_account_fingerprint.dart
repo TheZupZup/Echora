@@ -6,8 +6,8 @@ import '../../models/subsonic_session.dart';
 ///
 /// Mirrors `jellyfinAccountFingerprint`: it answers "is this the same
 /// server/account as before?" without carrying anything sensitive. The inputs
-/// are the (non-secret) base URL and username — never the salt or token, which
-/// are credentials and rotate per session — and they are SHA-256 hashed, so the
+/// are the (non-secret) base URL and username - never the salt or token, which
+/// are credentials and rotate per session - and they are SHA-256 hashed, so the
 /// value reveals neither the server address nor the username and is safe to put
 /// in an in-memory key or surface in diagnostics. A re-login to the same account
 /// (a fresh salt/token) keeps the same fingerprint; pointing at a different

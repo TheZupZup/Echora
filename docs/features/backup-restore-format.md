@@ -1,8 +1,8 @@
-# Linthra Backup / Restore — file format (V1)
+# Linthra Backup / Restore - file format (V1)
 
 This is the documented format for **Linthra Backup** and **Linthra Restore**
 (Phase 2 of the [product roadmap](../roadmap.md)). It lets a user move their
-Linthra **setup** — which servers they use and how they like the app — to a new
+Linthra **setup** - which servers they use and how they like the app - to a new
 phone, with **no Docker, no account, and no cloud**.
 
 The format is deliberately small, human-readable, and versioned, because it is the
@@ -10,7 +10,7 @@ shared contract between three things:
 
 - **Android** exports and imports it (Phase 2, V1).
 - **Linthra Desktop** (Phase 4) reads and writes the *same* document.
-- **Linthra Connect** (Phase 3) is just an *optional* transport for it — the
+- **Linthra Connect** (Phase 3) is just an *optional* transport for it - the
   pairing/QR flow moves this exact file between devices; nothing about the format
   depends on Connect existing.
 
@@ -22,18 +22,18 @@ shared contract between three things:
 ## Principles
 
 - **Settings, not secrets.** V1 backs up your *setup* (servers, preferences). It
-  **never** contains passwords or tokens — see [Security](#security).
+  **never** contains passwords or tokens - see [Security](#security).
 - **Settings, not your library.** Favorites, playlists, play history, and the
   offline cache are **data**, not setup. They are out of scope for V1 (see
   [Out of scope](#out-of-scope-for-v1)).
 - **One file, no infrastructure.** A backup is a single UTF-8 JSON file you can
-  move any way you like — Android share sheet, Downloads folder, USB, or (later)
+  move any way you like - Android share sheet, Downloads folder, USB, or (later)
   Linthra Connect. No server, no account, no internet required.
 - **Forward-compatible.** A newer Linthra can add fields and server types without
   breaking an older reader; an older reader skips what it doesn't understand. See
   [Versioning](#versioning--forward-compatibility).
 - **Same rules as the rest of the app.** Credentials stay encrypted on-device and
-  are never written to a plaintext sink — exactly as documented for each provider
+  are never written to a plaintext sink - exactly as documented for each provider
   in [docs/servers/overview.md](../servers/overview.md).
 
 ## Security
@@ -49,13 +49,13 @@ all.**
   pastes a token (Plex) once. This mirrors how Linthra already treats a password:
   used once to derive a token, then discarded.
 - **Not secret, but not public either.** The file *does* list your **server URLs
-  and usernames**. That reveals where your private server lives — so treat a
+  and usernames**. That reveals where your private server lives - so treat a
   backup like a list of bookmarks to a private service: fine to keep and move
   around, not something to post publicly. Because there are no passwords/tokens in
   it, V1 needs no encryption.
 - **Encrypted credential backup is a separate, later, opt-in design.** If we ever
   let users include credentials (so a restore needs no re-typing), that is its own
-  feature with its own threat model and explicit user consent — never the default,
+  feature with its own threat model and explicit user consent - never the default,
   and never in V1.
 
 ## File shape
@@ -64,7 +64,7 @@ all.**
 - **Suggested name:** `linthra-backup-YYYY-MM-DD.json`.
 - **Extension / MIME:** `.json`, `application/json`, for maximum
   interoperability (Desktop, text editors, inspection). A backup is identified by
-  its **content** — the `linthraBackup` envelope and `formatVersion` — not by its
+  its **content** - the `linthraBackup` envelope and `formatVersion` - not by its
   filename, so a renamed file still restores.
 
 ### Envelope
@@ -89,8 +89,8 @@ all.**
 | `kind` | string | yes | `"settings"` in V1. Reserved so a future `"settings+credentials"` or `"library"` kind can be distinguished. |
 | `generatedBy` | object | no | Diagnostics only: `app` (e.g. `"Linthra Android"` / `"Linthra Desktop"`) and `appVersion`. Readers must not depend on it. |
 | `createdAt` | string | no | ISO-8601 UTC timestamp the backup was written. Display only. |
-| `servers` | array | yes | The configured sources — see [Servers](#servers). May be empty. |
-| `preferences` | object | yes | App/playback/cache/source preferences — see [Preferences](#preferences). May be empty. |
+| `servers` | array | yes | The configured sources - see [Servers](#servers). May be empty. |
+| `preferences` | object | yes | App/playback/cache/source preferences - see [Preferences](#preferences). May be empty. |
 
 ### Servers
 
@@ -101,7 +101,7 @@ Each entry is tagged by `type`. Common fields:
 | `type` | string | `"jellyfin"`, `"subsonic"`, `"plex"`, or `"local"`. |
 | `displayName` | string | The human label Linthra shows for this source. Today it's derived from the server's reported name (falling back to the URL host); a future user-editable label uses the same field. |
 
-Per-type fields (**all non-secret** — credentials are excluded by design):
+Per-type fields (**all non-secret** - credentials are excluded by design):
 
 **`jellyfin`**
 
@@ -123,7 +123,7 @@ Per-type fields (**all non-secret** — credentials are excluded by design):
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `baseUrl` | string | Server base URL incl. port (e.g. `https://plex.example.com:32400`). |
-| `selectedSectionKeys` | string[] | The music-library section keys the user chose to include — a genuine user choice worth restoring. |
+| `selectedSectionKeys` | string[] | The music-library section keys the user chose to include - a genuine user choice worth restoring. |
 
 **`local`** (on-device folder)
 
@@ -159,7 +159,7 @@ All values below are non-secret user choices read from `shared_preferences`.
 | Field | Type | Meaning | Default |
 | --- | --- | --- | --- |
 | `defaultProvider` | string? | Explicit default source id (`jellyfin` / `subsonic` / `plex` / `local`), or omitted for Automatic. | Automatic |
-| `preferredSourceOrder` | string[] | Source ids, most-preferred first — picks which copy of a song shared across providers plays. | empty |
+| `preferredSourceOrder` | string[] | Source ids, most-preferred first - picks which copy of a song shared across providers plays. | empty |
 | `cache.maxBytes` | integer | Offline-cache size ceiling, in bytes (LRU eviction above it). | ~5 GiB |
 | `cache.allowMobileData` | boolean | Whether downloads / pre-cache may use metered data. | `false` |
 | `cache.smartPrecacheEnabled` | boolean | Whether upcoming queued tracks are warmed into the cache. | `true` |
@@ -173,7 +173,7 @@ ignored keys and applies nothing.
 
 A reader applies only the keys present and clamps/validates each to its own
 accepted range (e.g. `precacheCount`, `maxBytes`) exactly as the live setting
-does — a hand-edited or newer file can never push a setting out of bounds.
+does - a hand-edited or newer file can never push a setting out of bounds.
 
 ## Restore semantics
 
@@ -182,8 +182,8 @@ does — a hand-edited or newer file can never push a setting out of bounds.
    ("This backup was made by a newer version of Linthra"). See
    [Versioning](#versioning--forward-compatibility).
 2. **Merge, don't wipe.** Importing **adds** servers and **applies** preferences;
-   it does not delete anything already set up. A server already configured —
-   matched by (`type`, normalized `baseUrl`) — is left as-is rather than
+   it does not delete anything already set up. A server already configured -
+   matched by (`type`, normalized `baseUrl`) - is left as-is rather than
    duplicated.
 3. **Re-authenticate per server.** Restored servers land in a *needs-sign-in*
    state. The user signs in once each; nothing plays until they do.
@@ -197,7 +197,7 @@ does — a hand-edited or newer file can never push a setting out of bounds.
 - `formatVersion` is a single integer. V1 = `1`.
 - **Readers must ignore unknown object fields** and unknown `preferences` keys.
 - **Readers must reject a higher `formatVersion`** than they support, with a clear
-  message — never silently half-import.
+  message - never silently half-import.
 - **Within a major `formatVersion`, changes are additive only** (new optional
   fields, new server `type`s). A breaking change bumps `formatVersion`.
 - **New server types are forward-compatible:** an older reader (say, an older
@@ -261,7 +261,7 @@ Captured so the eventual exporter/importer is built safely; these are the
 non-obvious bits.
 
 - **Server config and its secret share one secure-storage blob.** Each provider's
-  whole session — non-secret `baseUrl` / `serverName` **and** the secret token —
+  whole session - non-secret `baseUrl` / `serverName` **and** the secret token -
   is serialized together into `flutter_secure_storage` under a single key
   (`jellyfin_session_v1`, `subsonic_session_v1`, `plex_session_v1`). So the
   exporter **cannot** simply read `shared_preferences`; it must read each session
@@ -276,19 +276,19 @@ non-obvious bits.
 - **Preferences come from `shared_preferences`.** `default_provider_source_id_v1`,
   `preferred_source_order_v1`, `selected_app_icon_variant_v1`, `playback_normalize_volume`, and the
   `downloads_*` keys (see the [appendix](#appendix-current-internal-storage-keys)).
-- **Export/import via the Storage Access Framework** — the same scoped, no-broad-
+- **Export/import via the Storage Access Framework** - the same scoped, no-broad-
   permission approach the local-folder picker already uses. No new storage
   permission.
 - **The local folder is the one thing that can't fully restore.** Carry
   `folderHint` for the user's reference, but a SAF permission grant is per-device
-  and can't be transferred — restore must prompt a re-pick.
+  and can't be transferred - restore must prompt a re-pick.
 
 ## Desktop interoperability (Phase 4)
 
 Linthra Desktop reads and writes the **same** envelope. Differences are handled by
 the forward-compatibility rules, not by a separate format:
 
-- Desktop **skips** `type: "local"` (and ignores `folderHint`) — an Android SAF
+- Desktop **skips** `type: "local"` (and ignores `folderHint`) - an Android SAF
   URI is meaningless on Windows; Desktop offers its own folder picker.
 - Desktop may **add** server types Android doesn't have yet; an older Android
   reader skips them.
@@ -297,7 +297,7 @@ the forward-compatibility rules, not by a separate format:
 
 This is what lets **Linthra Connect** (Phase 3) stay a thin, optional transport:
 it moves this document between devices over a temporary, user-approved local
-pairing — it does not define its own data model.
+pairing - it does not define its own data model.
 
 ## Out of scope for V1
 
@@ -315,7 +315,7 @@ Deliberately deferred, each its own later design:
 
 ## Appendix: current internal storage keys
 
-Implementation detail, for the importer/exporter — **not** part of the file
+Implementation detail, for the importer/exporter - **not** part of the file
 format, and free to change. The JSON field names above are the stable contract.
 
 | Backup field | Current storage | Key | Type |

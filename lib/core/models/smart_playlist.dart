@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 
 /// The kinds of automatic "smart mix" Linthra builds from on-device signals.
 ///
-/// Each kind is derived from data the app already has — library timestamps,
-/// playback history, favourites, the offline cache, or just the catalog — so a
+/// Each kind is derived from data the app already has - library timestamps,
+/// playback history, favourites, the offline cache, or just the catalog - so a
 /// mix needs no manual curation and works across local, Jellyfin, and
 /// Navidrome/Subsonic tracks wherever that data exists.
 enum SmartPlaylistKind {
@@ -30,7 +30,7 @@ enum SmartPlaylistKind {
 
 /// A single automatic mix: its [kind] plus the title/description the UI shows.
 ///
-/// Carries no tracks — those are resolved on demand by `SmartPlaylistResolver`
+/// Carries no tracks - those are resolved on demand by `SmartPlaylistResolver`
 /// from the live catalog and on-device signals, so a mix is always current and
 /// never persists track ids or any secret.
 @immutable

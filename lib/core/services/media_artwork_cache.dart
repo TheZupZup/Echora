@@ -20,7 +20,7 @@ import 'media_artwork_source.dart';
 /// Why a separate cache from the in-app render seam (`artworkImageProvider`):
 /// the in-app UI can hand Flutter a credential-bearing `getCoverArt`
 /// `NetworkImage` and load it itself, but the platform media session loads
-/// `MediaItem.artUri` in a place Linthra can't authenticate — so an authenticated
+/// `MediaItem.artUri` in a place Linthra can't authenticate - so an authenticated
 /// URL must never be put there. Instead Linthra fetches the cover *itself* (with
 /// the live session's salt+token, used once and discarded), writes the bytes to a
 /// private file, and hands the session a `content://` URI for it (see
@@ -29,13 +29,13 @@ import 'media_artwork_source.dart';
 /// read an app-private `file:` path.
 ///
 /// Privacy / security invariants:
-/// - the cache *key* — and therefore the file name and the `content://` path —
+/// - the cache *key* - and therefore the file name and the `content://` path -
 ///   is a hash of the credential-free reference, never the username, salt, token,
 ///   server URL, or the authenticated `getCoverArt` URL;
 /// - the authenticated URL exists only as a local inside [resolve], is used once
 ///   to fetch, and is never returned, persisted, or logged;
 /// - any failure (signed out, network error, a non-image body, a write error)
-///   yields `null` so the caller falls back to *no* artwork — it never throws and
+///   yields `null` so the caller falls back to *no* artwork - it never throws and
 ///   never blocks playback.
 class MediaArtworkCache implements MediaArtworkSource {
   MediaArtworkCache({
@@ -105,7 +105,7 @@ class MediaArtworkCache implements MediaArtworkSource {
   /// The safe `content://` URI for [reference] if it has already been fetched
   /// and cached this session, else `null`. Synchronous and side-effect-free, so
   /// the media handler can attach it while building a `MediaItem` without
-  /// awaiting — covers are warmed ahead of time by `MediaArtworkPrewarmService`.
+  /// awaiting - covers are warmed ahead of time by `MediaArtworkPrewarmService`.
   @override
   Uri? cached(Uri reference) {
     final String? key = _keyFor(reference);
@@ -123,7 +123,7 @@ class MediaArtworkCache implements MediaArtworkSource {
 
   /// Resolves [reference] to a safe `content://` artwork URI, fetching and
   /// caching the image on a miss. Returns `null` (never throws) when the artwork
-  /// can't be produced safely — the caller then shows no artwork.
+  /// can't be produced safely - the caller then shows no artwork.
   Future<Uri?> resolve(Uri reference) {
     final String? key = _keyFor(reference);
     if (key == null) return Future<Uri?>.value();
@@ -266,7 +266,7 @@ class MediaArtworkCache implements MediaArtworkSource {
   /// The default fetcher: a plain GET (over the reused [_httpClient]) that returns
   /// the body bytes only for a 2xx image response. Any transport error, non-2xx
   /// status, or non-image body (e.g. a Subsonic error envelope) yields `null`.
-  /// The URL — which carries the credential — is never logged, even on error.
+  /// The URL - which carries the credential - is never logged, even on error.
   Future<List<int>?> _defaultHttpFetch(Uri url) async {
     try {
       final http.Response response =

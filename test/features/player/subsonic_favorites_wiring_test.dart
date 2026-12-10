@@ -36,7 +36,7 @@ void main() {
     );
     addTearDown(container.dispose);
 
-    // Load the persisted Subsonic session so the controller reports connected —
+    // Load the persisted Subsonic session so the controller reports connected -
     // exactly what `main` awaits at startup.
     await container
         .read(subsonicSettingsControllerProvider.notifier)

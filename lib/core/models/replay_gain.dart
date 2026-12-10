@@ -15,7 +15,7 @@ enum ReplayGainMode { track, album }
 /// track/album's maximum sample amplitude as a **linear** value where `1.0` is
 /// full scale; a peak above `1.0` means the master already clips.
 ///
-/// This is a pure value type — it carries the numbers but does not itself touch
+/// This is a pure value type - it carries the numbers but does not itself touch
 /// the audio engine. [linearVolume] turns it into the safe multiplier the
 /// playback layer applies. Everything is nullable because real-world files often
 /// carry only some of the four fields (e.g. track gain but no peak).
@@ -27,7 +27,7 @@ class ReplayGain {
     this.albumPeak,
   });
 
-  /// No ReplayGain data — the safe default for a track whose source didn't
+  /// No ReplayGain data - the safe default for a track whose source didn't
   /// provide any. [linearVolume] returns `1.0` (no change) for this.
   static const ReplayGain none = ReplayGain();
 
@@ -80,7 +80,7 @@ class ReplayGain {
   ///  3. **Attenuate only.** The result is clamped to `maxVolume` (default
   ///     `1.0`). `just_audio` exposes volume as `0.0..1.0` and cannot amplify
   ///     past the source level, so a *positive* gain (quiet track) can't be
-  ///     fully applied — it simply plays at its original level. Loud tracks
+  ///     fully applied - it simply plays at its original level. Loud tracks
   ///     (negative gain) are turned down as intended. This is the documented
   ///     trade-off, not a bug; see docs/features/volume-normalization.md.
   double linearVolume({

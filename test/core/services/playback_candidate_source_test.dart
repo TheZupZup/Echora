@@ -47,7 +47,7 @@ void main() {
             'jellyfin:101': <Track>[jelly101],
             'subsonic:101': <Track>[sub101],
           });
-      // Each resolves to its own entry — not the other provider's same-id song.
+      // Each resolves to its own entry - not the other provider's same-id song.
       expect(source.candidatesFor(jelly101), <Track>[jelly101]);
       expect(source.candidatesFor(sub101), <Track>[sub101]);
     });

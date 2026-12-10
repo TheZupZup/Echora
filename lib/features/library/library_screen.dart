@@ -68,7 +68,7 @@ import 'widgets/song_sort_button.dart';
 /// before, and can be sorted by title, artist, album or date added; the
 /// order is remembered across launches. Switching tabs clears the query, so a
 /// search meant for one tab never silently hides another's contents. Search
-/// only filters what is shown — it never touches playback, so the mini-player
+/// only filters what is shown - it never touches playback, so the mini-player
 /// keeps playing while browsing.
 class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key});
@@ -93,7 +93,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
 
   /// What the Albums / Artists detail pane is showing on a window wide enough
   /// to have one. Held here rather than in the panes so it survives the pane
-  /// coming and going with the window width — and so a narrow window's pushed
+  /// coming and going with the window width - and so a narrow window's pushed
   /// route and a wide window's pane are the same screen, opened two ways.
   String? _paneAlbumId;
   String? _paneArtistId;
@@ -299,7 +299,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
     final AsyncValue<List<String>> selectedFolder =
         ref.watch(selectedFolderControllerProvider);
     // While a first library sync is running, an empty catalog should read as
-    // "filling up", not "nothing here" — so the library never looks broken
+    // "filling up", not "nothing here" - so the library never looks broken
     // during onboarding. Covers every server source, not just Jellyfin: Plex
     // exposes no folder hierarchy, so before this a scanning Plex library fell
     // through to the local-folder prompt.
@@ -433,7 +433,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
               : () => ref.read(libraryControllerProvider.notifier).refresh(),
         );
       case LibraryStatus.loaded:
-        // A first sync in flight — from any connected server — takes precedence
+        // A first sync in flight - from any connected server - takes precedence
         // over the folder-pick prompt: tell the user their library is on its way
         // rather than implying it's empty, or (for Plex, which has no folder
         // hierarchy to fall back on) asking them for a folder they don't want.
@@ -485,7 +485,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
       children: <Widget>[
         // Selection hides the search box, but the slot keeps exactly one child
         // either way: dropping it would move the Expanded below to index 0, and
-        // an unkeyed Column re-inflates a child whose index changed — which is
+        // an unkeyed Column re-inflates a child whose index changed - which is
         // the scroll position we are here to preserve.
         if (_selecting)
           const SizedBox.shrink()
@@ -853,7 +853,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
   }
 
   /// Shift-click: everything between the anchor and the clicked row, over the
-  /// list the A–Z view actually shows — so a search or a re-sort can never make
+  /// list the A–Z view actually shows - so a search or a re-sort can never make
   /// a range span rows that are not between its two ends on screen.
   void _extendSelection(List<Track> tracks, int index) {
     setState(() {
@@ -896,7 +896,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
 
   /// Open the system folder picker, persist the choice, then scan. A cancelled
   /// pick leaves everything untouched. The UI only talks to the two
-  /// controllers — never to a picker plugin or the file system directly.
+  /// controllers - never to a picker plugin or the file system directly.
   ///
   /// The folder is added to the ones already selected, on Android too (#998),
   /// except beside Android's device-wide library, which it replaces: that
@@ -926,7 +926,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
 /// The catalog-tab counterpart to [_LibrarySyncing], for the case where a
 /// folder-capable server is connected (so the tabs are already showing) but its
 /// first sync hasn't landed any tracks yet. Says the catalog is still filling
-/// rather than that it is empty, and still points at Folders — which *is*
+/// rather than that it is empty, and still points at Folders - which *is*
 /// browseable right now, ahead of the sync.
 class _CatalogFilling extends StatelessWidget {
   const _CatalogFilling({required this.headline});
@@ -982,7 +982,7 @@ class _NoResults extends StatelessWidget {
 /// here". Replaced automatically once the synced tracks land.
 ///
 /// [headline] names the syncing source when exactly one is running and stays
-/// general when several are — see `syncingHeadline`.
+/// general when several are - see `syncingHeadline`.
 class _LibrarySyncing extends StatelessWidget {
   const _LibrarySyncing({required this.headline});
 

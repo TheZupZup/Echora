@@ -17,13 +17,13 @@ device-level settings that can still get in its way.
   locks that keep audio (and streaming) alive with the screen off.
 - The app's lifecycle observer **never pauses, stops, or disposes** playback on a
   background transition. It only snapshots the playback state for diagnostics and
-  — while casting — re-syncs from the receiver on resume.
+  - while casting - re-syncs from the receiver on resume.
 
 ### The screen-off bug this fixed
 
 `audio_service` keeps the foreground service (and its wake locks) alive only
 while the session reports `playing: true`. It was previously reported as `true`
-**only** for the steady `playing` state — so during a mid-stream **re-buffer**
+**only** for the steady `playing` state - so during a mid-stream **re-buffer**
 (common when Wi-Fi enters power-save with the screen off) or a **track
 transition** the session briefly reported `playing: false`. That demoted the
 foreground service, the OS could then freeze the backgrounded process, and audio
@@ -31,8 +31,8 @@ went silent until the app was reopened (which un-froze the process and let
 playback continue).
 
 The fix: the media session is treated as **playing whenever the engine is
-working toward sound** — steadily playing, re-buffering, or loading the next
-track — and reports `playing: false` only on a real user pause, stop, idle,
+working toward sound** - steadily playing, re-buffering, or loading the next
+track - and reports `playing: false` only on a real user pause, stop, idle,
 completion, or error. The buffering/loading state still drives the notification
 spinner; the foreground service stays up.
 
@@ -40,16 +40,16 @@ spinner; the foreground service stays up.
 
 Keeping the session `playing` across buffering and `loading` closed most of the
 gap, but one transition could still demote the service. The `just_audio` engine
-pushes a fresh, default playback event — whose processing state is `idle` — at
+pushes a fresh, default playback event - whose processing state is `idle` - at
 the very *start* of every source load (`setUrl`), i.e. on **every track change
 and every mid-stream retry reload**, while it is still "playing". Forwarding
 that momentary `idle` made the session report `playing: false` for an instant
-exactly as the next track loaded — long enough, with the screen off, for the OS
+exactly as the next track loaded - long enough, with the screen off, for the OS
 to freeze the backgrounded process (so audio cut out a short time in, typically
 at the first track boundary, and only resumed when the app was reopened).
 
-The fix: the controller is the **sole authority on going idle** — it starts idle
-and emits its own idle from `stop()` — so it drops the engine's raw `idle` event
+The fix: the controller is the **sole authority on going idle** - it starts idle
+and emits its own idle from `stop()` - so it drops the engine's raw `idle` event
 entirely. A reload now moves `playing → loading → playing` with no
 `playing: false` gap, while a real stop still releases the service.
 
@@ -73,7 +73,7 @@ is self-explaining.
 Even with everything above correct, some Android OEMs aggressively kill or freeze
 background apps for battery. If music **still** stops when the screen is off after
 a few minutes, exempt Linthra from battery optimization. This is a
-troubleshooting step, not the primary fix — Linthra relies on the foreground
+troubleshooting step, not the primary fix - Linthra relies on the foreground
 media service first.
 
 - **Stock Android / Pixel:** Settings ▸ Apps ▸ Linthra ▸ App battery usage →
@@ -95,7 +95,7 @@ media service first.
 
 Settings ▸ Diagnostics and the on-device "Report a bug" flow include
 **secret-free** background-playback fields to make a "stopped when locked" report
-actionable — never a token, authenticated URL, track title, or path:
+actionable - never a token, authenticated URL, track title, or path:
 
 - **Notification permission:** `granted` / `denied` / `unknown`.
 - **Audio output:** `local` / `cast`.

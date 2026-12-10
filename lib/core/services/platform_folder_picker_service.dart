@@ -8,7 +8,7 @@ import 'method_channel_saf_folder_picker.dart';
 /// that returns a usable handle on each platform.
 ///
 /// On Android it uses [MethodChannelSafFolderPicker], which returns the picked
-/// `content://` tree URI with a persisted read grant — the scoped-storage-
+/// `content://` tree URI with a persisted read grant - the scoped-storage-
 /// correct selection. On Linux it uses [LinuxFolderPickerService], the runner's
 /// GTK chooser, which GTK routes through xdg-desktop-portal inside the Flatpak
 /// and draws in-process on a native build. Everywhere else (the other

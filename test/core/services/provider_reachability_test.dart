@@ -25,7 +25,7 @@ void main() {
       );
     });
 
-    test('a remembered status ages out after the TTL — so retry works', () {
+    test('a remembered status ages out after the TTL - so retry works', () {
       // This is what makes "retry after connectivity returns" automatic: once
       // the brief memory expires, the next attempt probes for a fresh answer
       // rather than staying stuck on the old failure.

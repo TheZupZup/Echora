@@ -31,7 +31,7 @@ const Track _local = Track(
 );
 
 /// The server's state, as the availability probe would publish it. Held as a
-/// provider so a test can move it while the glyph is on screen — the reconnect
+/// provider so a test can move it while the glyph is on screen - the reconnect
 /// case, which must not need an app restart.
 final StateProvider<SourceAvailability> _serverState =
     StateProvider<SourceAvailability>((ref) => SourceAvailability.available);
@@ -83,7 +83,7 @@ Future<ProviderContainer> _pump(
   return container;
 }
 
-/// Nothing rendered at all — the answer for the overwhelming majority of rows.
+/// Nothing rendered at all - the answer for the overwhelming majority of rows.
 void _expectSilent(WidgetTester tester) {
   expect(find.byType(Icon), findsNothing);
   expect(find.byType(CircularProgressIndicator), findsNothing);
@@ -169,7 +169,7 @@ void main() {
       expect(
         find.bySemanticsLabel('Jellyfin unavailable'),
         findsNothing,
-        reason: 'the server answered — telling the user to check their '
+        reason: 'the server answered - telling the user to check their '
             'connection would send them looking in the wrong place',
       );
       handle.dispose();
@@ -216,7 +216,7 @@ void main() {
       expect(find.bySemanticsLabel('Jellyfin unavailable'), findsOneWidget);
 
       // The probe comes back. Same widget tree, same screen, no re-pump of the
-      // app — exactly what walking back onto the home network does.
+      // app - exactly what walking back onto the home network does.
       container.read(_serverState.notifier).state =
           SourceAvailability.available;
       await tester.pump();

@@ -81,7 +81,7 @@ void main() {
         readFailures: 0,
       );
 
-      // An empty folder completed without error — not the same as a failure.
+      // An empty folder completed without error - not the same as a failure.
       expect(empty.hadError, isFalse);
     });
   });

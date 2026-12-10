@@ -10,7 +10,7 @@ import '../settings/subsonic/subsonic_sync_controller.dart';
 /// now, in a stable order (Jellyfin, Navidrome/Subsonic, Plex).
 ///
 /// The Library screen uses this to tell a filling-up catalog apart from an
-/// empty one, so a first sync never reads as "you have no music" — and, for
+/// empty one, so a first sync never reads as "you have no music" - and, for
 /// Plex, never as the local-folder prompt (Plex exposes no folder hierarchy, so
 /// before this the screen fell all the way through to "No music folder
 /// selected" while the library was actively scanning).
@@ -20,7 +20,7 @@ import '../settings/subsonic/subsonic_sync_controller.dart';
 /// sync's status *message* changing mid-run never rebuilds the Library.
 ///
 /// Scope note: every provider's state exposes "a sync is running", not "the
-/// *first* sync is running" — that distinction lives in the controllers' own
+/// *first* sync is running" - that distinction lives in the controllers' own
 /// auto-sync fingerprints and isn't reachable from a state object. The Library
 /// only consults this while its catalog is still empty, which makes the two
 /// equivalent in practice: a re-sync of a library that already has tracks never
@@ -32,8 +32,8 @@ final syncingSourceNamesProvider = Provider<List<String>>((ref) {
   final bool subsonic = ref.watch(
     subsonicSyncControllerProvider.select((state) => state.isSyncing),
   );
-  // Plex's `isSyncing` spans both of its phases — scanning the server and
-  // writing the results — which is exactly the window the catalog is empty in.
+  // Plex's `isSyncing` spans both of its phases - scanning the server and
+  // writing the results - which is exactly the window the catalog is empty in.
   final bool plex = ref.watch(
     plexSyncControllerProvider.select((state) => state.isSyncing),
   );

@@ -7,11 +7,11 @@ go in, and how to capture them from a real build.
 > **Status:** all three listing-asset types now exist. The real Linthra **app
 > icon and feature graphic** are generated deterministically from one source
 > design by [`tool/branding/generate_icons.py`](../../tool/branding/generate_icons.py)
-> (vector source: `tool/branding/linthra_icon.svg`) — the same mark the Android
+> (vector source: `tool/branding/linthra_icon.svg`) - the same mark the Android
 > launcher icons under `android/app/src/main/res/mipmap-*` use (adaptive +
 > legacy, no longer the default Flutter icon). A set of **eight real phone
 > screenshots**, captured from a running build rather than mocked, now lives
-> under `images/phoneScreenshots/` — described in full in §6. See also
+> under `images/phoneScreenshots/` - described in full in §6. See also
 > [docs/distribution/f-droid/readiness.md](f-droid/readiness.md).
 
 ## 1. Where assets live
@@ -27,7 +27,7 @@ fastlane/metadata/android/en-US/
 └── images/
     ├── icon.png                  (present, 512×512)
     ├── featureGraphic.png        (present, 1024×500)
-    ├── phoneScreenshots/         (present — 8 real captures, see §6)
+    ├── phoneScreenshots/         (present - 8 real captures, see §6)
     │   ├── 01-now-playing-carefree.png
     │   ├── 02-library-albums.png
     │   └── …                     (through 08-favorites.png)
@@ -57,13 +57,13 @@ All paths are relative to `fastlane/metadata/android/en-US/`.
 The eight shots under `images/phoneScreenshots/` are described in full in §6.
 Between them they cover Now Playing, the Library (Albums and Artists), Smart
 mixes, both provider setup screens, the diagnostics / bug-report screen, a
-library-syncing state, and Favorites — all captured from a running build, not
+library-syncing state, and Favorites - all captured from a running build, not
 mocked.
 
 A few things that were kept in mind while capturing, worth repeating for any
 re-captures or extra shots:
 
-- No personal server URL, username, password, or token on screen — the provider
+- No personal server URL, username, password, or token on screen - the provider
   screen is shown with empty fields, and the diagnostics screen shows only the
   buttons and the app version, never the report contents.
 - No private account data you wouldn't want public. (Library / Favorites show
@@ -78,26 +78,26 @@ re-captures or extra shots:
 | ---------------- | --------- | --------------------------------------------------------------- |
 | App icon         | PNG       | 512×512, square. Real Linthra icon, not the default Flutter logo. |
 | Feature graphic  | PNG/JPG   | 1024×500 exactly. No essential text near edges (gets cropped).  |
-| Screenshots      | PNG/JPG   | F-Droid sets **no** strict size or aspect-ratio limit — PNG or JPG at a sensible phone resolution. A full-height portrait capture is fine as-is. (Google Play is stricter; see the note below.) |
+| Screenshots      | PNG/JPG   | F-Droid sets **no** strict size or aspect-ratio limit - PNG or JPG at a sensible phone resolution. A full-height portrait capture is fine as-is. (Google Play is stricter; see the note below.) |
 
 Screenshot notes:
 
-- Use **real** captures from a running build — never mockups, stock UI, or
+- Use **real** captures from a running build - never mockups, stock UI, or
   upscaled placeholders.
 - 2–8 phone screenshots is the practical range; the committed set is eight (§6).
-- **Aspect ratio:** F-Droid itself imposes no aspect-ratio limit — a full-height
+- **Aspect ratio:** F-Droid itself imposes no aspect-ratio limit - a full-height
   portrait phone capture is accepted as-is. The committed shots are 1008×2244
   (≈9:20), which is fine for F-Droid and for GitHub embeds. **Google Play** is
   stricter (the longer side may be at most twice the shorter), so these
   full-height captures would need cropping before they could be reused for a Play
-  listing — see [docs/distribution/google-play/readiness.md](google-play/readiness.md).
+  listing - see [docs/distribution/google-play/readiness.md](google-play/readiness.md).
 - Filenames: F-Droid accepts any `.png` / `.jpg` / `.jpeg` name and orders the
   listing by the filename **string** sort. The committed shots use descriptive,
   zero-padded names (`01-now-playing-carefree.png` … `08-favorites.png`) so they
-  stay in the intended order — zero-padding matters because `10.png` would
+  stay in the intended order - zero-padding matters because `10.png` would
   otherwise sort before `2.png`.
 - Tablet screenshots are optional. Only add them if the layout is genuinely
-  worth showing on a larger screen — otherwise omit those folders entirely
+  worth showing on a larger screen - otherwise omit those folders entirely
   rather than padding them with stretched phone captures.
 
 See F-Droid's
@@ -158,7 +158,7 @@ Both are generated from one source design, so they never drift:
     foreground (`mipmap-*/ic_launcher_foreground.png`);
   - `images/icon.png` (512×512) and `images/featureGraphic.png` (1024×500);
   - the full-bleed Google Play app icon
-    `assets/brand/linthra-play-store-icon-512.png` (512×512) — Play masks its
+    `assets/brand/linthra-play-store-icon-512.png` (512×512) - Play masks its
     own corners, so this one drops the squircle; see
     [docs/distribution/google-play/readiness.md §6](google-play/readiness.md#6-required-assets).
   The adaptive background is the vector gradient
@@ -178,14 +178,14 @@ zero-padded prefixes set the order shown below.
 
 ### Main F-Droid screenshots
 
-These six lead the listing — the core of day-to-day use:
+These six lead the listing - the core of day-to-day use:
 
 | File | Shows |
 | ---- | ----- |
-| `01-now-playing-carefree.png` | Now Playing — artwork, transport controls, queue actions, and the "Streaming direct" badge. The track is Kevin MacLeod's *Carefree* (Creative Commons), so no private library content is on screen. |
+| `01-now-playing-carefree.png` | Now Playing - artwork, transport controls, queue actions, and the "Streaming direct" badge. The track is Kevin MacLeod's *Carefree* (Creative Commons), so no private library content is on screen. |
 | `02-library-albums.png`       | Library → **Albums**, with the search field. |
 | `03-library-artists.png`      | Library → **Artists**, with the search field. |
-| `04-smart-mixes.png`          | Smart mixes (Recently added / played, Most played, Favorites, Downloaded, Random, Never played) — counts only. |
+| `04-smart-mixes.png`          | Smart mixes (Recently added / played, Most played, Favorites, Downloaded, Random, Never played) - counts only. |
 | `05-settings-providers.png`   | Settings → providers: the Jellyfin and Navidrome / Subsonic setup cards, shown with **empty** Server URL / Username / Password fields. |
 | `06-settings-diagnostics.png` | Settings → diagnostics & bug report: the buttons and the app version, with the on-screen note that diagnostics never include passwords, tokens, or full server URLs. |
 
@@ -195,30 +195,30 @@ More supplementary, and they trail the listing:
 
 | File | Shows |
 | ---- | ----- |
-| `07-jellyfin-syncing.png` | The Library "Your Jellyfin library is syncing" state — just the spinner and copy. |
+| `07-jellyfin-syncing.png` | The Library "Your Jellyfin library is syncing" state - just the spinner and copy. |
 | `08-favorites.png`        | The Favorites list (ordinary track / artist names). |
 
 ### Privacy / redaction notes
 
 Every committed shot was reviewed to confirm it does **not** expose:
 
-- private server URLs, usernames, passwords, tokens, or authenticated links —
+- private server URLs, usernames, passwords, tokens, or authenticated links -
   the provider screen is shown with empty fields, and the diagnostics screen
   shows only buttons and the version;
 - local file paths or raw provider IDs (e.g. `jellyfin:…`);
-- any viewer / gallery / browser chrome around the app — all eight are clean,
+- any viewer / gallery / browser chrome around the app - all eight are clean,
   cropped, full-screen captures.
 
-Library and Favorites do show ordinary album, artist, and track names — that is
+Library and Favorites do show ordinary album, artist, and track names - that is
 the normal content of a music-player screenshot, not private account data. The
-Now Playing shot deliberately uses a Creative Commons track (Kevin MacLeod —
+Now Playing shot deliberately uses a Creative Commons track (Kevin MacLeod -
 *Carefree*) rather than anything from a personal library.
 
 ### Still optional, if anyone wants to add them
 
 Nice-to-have, not required:
 
-- Downloads / offline cache **with tracks actually downloaded** — the current
+- Downloads / offline cache **with tracks actually downloaded** - the current
   "Downloaded" count is 0, so a populated Downloads screen would show the
   feature off better.
 - Android Auto, captured on a head unit or the Desktop Head Unit.
@@ -231,8 +231,8 @@ and re-run the privacy check above.
 
 ## 7. Related docs
 
-- [docs/distribution/f-droid/readiness.md](f-droid/readiness.md) — full F-Droid submission
+- [docs/distribution/f-droid/readiness.md](f-droid/readiness.md) - full F-Droid submission
   checklist (identity, build, dependencies, anti-features, signing, tagging).
-- [docs/distribution/f-droid/submission.md](f-droid/submission.md) — the submission package
+- [docs/distribution/f-droid/submission.md](f-droid/submission.md) - the submission package
   and listing-asset status.
-- [README.md](../../README.md) — project overview and the Screenshots section.
+- [README.md](../../README.md) - project overview and the Screenshots section.

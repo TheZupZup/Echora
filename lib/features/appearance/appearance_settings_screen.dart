@@ -16,7 +16,7 @@ import 'linthra_logo_mark.dart';
 import 'show_audio_quality_card.dart';
 import 'theme_mode_card.dart';
 
-/// "App icon & branding" — reached from Settings → Appearance.
+/// "App icon & branding" - reached from Settings → Appearance.
 ///
 /// Every built-in icon theme remains free. The separate custom-palette card is
 /// unlocked by a verified GitHub sponsorship and never affects

@@ -140,7 +140,7 @@ void main() {
           modifier: LogicalKeyboardKey.controlLeft);
       expect(_controller(tester).state.currentTrack, isNull);
 
-      // Inside a selection a plain click still toggles, as it always has —
+      // Inside a selection a plain click still toggles, as it always has -
       // that is the mobile behaviour and it does not move.
       await _clickWith(tester, 'Song 02');
       expect(_selectedTitles(tester), <String>['Song 01', 'Song 02']);
@@ -170,8 +170,8 @@ void main() {
           modifier: LogicalKeyboardKey.shiftLeft);
       expect(find.text('3 selected'), findsOneWidget);
 
-      // A harmless rebuild — the kind a download finishing or a sync tick
-      // causes — must not drop what the user picked.
+      // A harmless rebuild - the kind a download finishing or a sync tick
+      // causes - must not drop what the user picked.
       await tester.pump();
       await tester.pumpAndSettle();
 

@@ -45,7 +45,7 @@ The specific combinations that need stating rather than assuming:
   §3.3 permits distributing MPL-covered code as part of a Larger Work under such
   a Secondary License **provided the covered software is not marked
   "Incompatible With Secondary Licenses"** (the Exhibit B notice, §1.5).
-  The one MPL-2.0 dependency in the tree, `dbus` (§3), is **not** so marked —
+  The one MPL-2.0 dependency in the tree, `dbus` (§3), is **not** so marked -
   verified by scanning every file in the published `dbus-0.7.12` archive: the
   phrase appears only inside the boilerplate Exhibit B *template* in its own
   `LICENSE`, and no source file carries the notice. The combination is therefore
@@ -59,8 +59,8 @@ The specific combinations that need stating rather than assuming:
 
 ## 2. How this audit was produced (and its limits)
 
-- **Scope:** the **committed** [`pubspec.lock`](../../pubspec.lock) — the exact
-  resolved set, not the `pubspec.yaml` constraints — plus the native components
+- **Scope:** the **committed** [`pubspec.lock`](../../pubspec.lock) - the exact
+  resolved set, not the `pubspec.yaml` constraints - plus the native components
   in the Android, Linux/Flatpak and Rust build paths (§5).
 - **Method (mechanical and reproducible).** For every package resolved from
   pub.dev, the audit downloads that package's **published archive at the exact
@@ -68,19 +68,19 @@ The specific combinations that need stating rather than assuming:
   reads the `LICENSE` / `LICENCE` / `COPYING` file inside it, and classifies the
   text. Licenses are taken from the shipped archive rather than from the pub.dev
   web page, because pub.dev renders "unknown" on version pages for
-  non-latest versions — an artifact of the site, not a real unknown license, and
+  non-latest versions - an artifact of the site, not a real unknown license, and
   a trap that a page-scraping audit falls into for ~1/3 of this tree.
 - **Ordering caveat that matters.** MPL-2.0's own text *names* the GPL, LGPL and
   AGPL in its §1.12 "Secondary License" definition. A naive text classifier that
   tests for "GNU Affero General Public License" before "Mozilla Public License"
   will mis-report every MPL-2.0 package as AGPL. Match MPL first.
-- **Result — 163 entries in `pubspec.lock`:**
+- **Result - 163 entries in `pubspec.lock`:**
 
   | Source | Count | Licenses |
   | --- | --- | --- |
   | pub.dev hosted | 157 | **101** BSD-3-Clause, **43** MIT, **6** Apache-2.0, **6** BSD-2-Clause, **1** MPL-2.0 |
   | Flutter SDK (`flutter`, `flutter_test`, `flutter_web_plugins`, `sky_engine`) | 4 | BSD-3-Clause (the SDK's own license) |
-  | Vendored path dependencies (`just_audio_media_kit`, `just_audio`) | 2 | Unlicense (public domain); MIT with ExoPlayer's Apache-2.0 notice — see §5.3 |
+  | Vendored path dependencies (`just_audio_media_kit`, `just_audio`) | 2 | Unlicense (public domain); MIT with ExoPlayer's Apache-2.0 notice - see §5.3 |
 
   **No GPL, no LGPL, no proprietary, and no unknown or unverifiable license** in
   the resolved Dart/Flutter set. The single MPL-2.0 package is `dbus 0.7.12`
@@ -93,7 +93,7 @@ The specific combinations that need stating rather than assuming:
   **Apache-2.0** `LICENSE`.
 - **Limits.** This is a repository/license engineering audit against the
   committed lockfile and committed build manifests. It is **not legal advice**,
-  and it describes the *declared* build inputs — a distribution that rebuilds
+  and it describes the *declared* build inputs - a distribution that rebuilds
   Linthra against different system libraries is responsible for its own
   compliance.
 - **To reproduce:**
@@ -126,17 +126,17 @@ published archive (§2).
 | `file_picker`            | `^8.1.4`     | (miguelpruivo)      | MIT            | Native folder chooser (SAF). |
 | `shared_preferences`     | `^2.3.3`     | flutter.dev         | BSD-3-Clause   | Persists the selected folder. |
 | `shared_preferences_platform_interface` | `^2.4.1` | flutter.dev | BSD-3-Clause | The store interface `LinuxSharedPreferencesStore` implements, so a save on Linux replaces the preferences file atomically. Already in the tree transitively (via `shared_preferences`); now declared directly. |
-| `http`                   | `^1.2.0`     | dart.dev            | BSD-3-Clause   | HTTP client for the optional self-hosted sources — Jellyfin and Navidrome/Subsonic (§7). |
+| `http`                   | `^1.2.0`     | dart.dev            | BSD-3-Clause   | HTTP client for the optional self-hosted sources - Jellyfin and Navidrome/Subsonic (§7). |
 | `flutter_secure_storage` | `^9.2.2`     | (juliansteenbakker) | BSD-3-Clause   | Encrypted store for the Jellyfin/Subsonic session token (§7). |
-| `cast`                   | `^2.1.0`     | (johnvuko)          | MIT            | Pure-Dart Google Cast v2 protocol for real Chromecast — **no** Google Play Services / proprietary Cast SDK. See §5 (Casting). |
+| `cast`                   | `^2.1.0`     | (johnvuko)          | MIT            | Pure-Dart Google Cast v2 protocol for real Chromecast - **no** Google Play Services / proprietary Cast SDK. See §5 (Casting). |
 | `bonsoir`                | `^5.1.11`    | (Skyost)            | MIT            | mDNS/Bonjour service discovery used by `cast`; Android side is AOSP `NsdManager`, not GMS. Pinned to 5.x for Dart 3.6 (6.x+ needs Dart ≥3.8). See §5 (Casting). |
 | `url_launcher`           | `^6.3.0`     | flutter.dev         | BSD-3-Clause   | Opens the browser for the "Report a bug" → "Open GitHub issue" action (a prefilled, **unsubmitted** issue the user reviews). AOSP `ACTION_VIEW` intent; **no** GMS. See note below and §7 (Reporting a bug). |
 | `permission_handler`     | `^11.3.1`    | baseflow.com        | MIT            | Runtime permission requests. |
 | `audio_metadata_reader`  | `^1.8.0`     | (ClementBeal)       | MIT            | Reads local audio tags on desktop/Linux (ID3, Vorbis comments, MP4 atoms, APEv2, RIFF INFO). Pure Dart, parses tag structures rather than loading whole files. |
 | `audio_session`          | `^0.1.25`    | ryanheise.com       | MIT            | Audio-focus / interruption handling. |
 | `media_kit_libs_linux`   | `^1.2.1`     | media-kit.dev       | MIT            | Linux native registration for media_kit; links the **system/Flatpak libmpv** built in §5. Ships no prebuilt binary. |
-| `dbus`                   | `^0.7.12`    | canonical.com       | **MPL-2.0**    | D-Bus client behind the Linux MPRIS media session, so desktop shells and media keys can control Linthra. Already in the tree transitively (via `bonsoir_linux`); now declared directly. Compatible with AGPL-3.0-or-later under MPL-2.0 §3.3 — see §1 and §3. |
-| `just_audio_media_kit`   | (vendored)   | — (see §5)          | Unlicense      | Vendored Linux `just_audio` backend. Third-party code — **not** relicensed (§5). |
+| `dbus`                   | `^0.7.12`    | canonical.com       | **MPL-2.0**    | D-Bus client behind the Linux MPRIS media session, so desktop shells and media keys can control Linthra. Already in the tree transitively (via `bonsoir_linux`); now declared directly. Compatible with AGPL-3.0-or-later under MPL-2.0 §3.3 - see §1 and §3. |
+| `just_audio_media_kit`   | (vendored)   | - (see §5)          | Unlicense      | Vendored Linux `just_audio` backend. Third-party code - **not** relicensed (§5). |
 | `media_kit`              | `^1.2.6`     | media-kit.dev       | MIT            | The libmpv binding the vendored Linux backend already runs on. Already in the tree transitively (via `just_audio_media_kit`); now declared directly, because Linthra calls its audio output device API for Linux output selection ([#402](https://github.com/thezupzup/linthra/issues/402)). |
 
 > `audio_metadata_reader` was added so a Linux local library shows real titles,
@@ -154,11 +154,11 @@ published archive (§2).
 > support (§5, Casting). All four are permissive (MIT / BSD-3-Clause) Dart/Flutter-
 > ecosystem packages. `cast` pulls in one transitive runtime package, `protobuf`
 > (`^3.1.0`, dart.dev, **BSD-3-Clause**), used only to frame cast-channel
-> messages — also free software, no GMS. `url_launcher` was added with the
+> messages - also free software, no GMS. `url_launcher` was added with the
 > "Report a bug" flow; it is the official Flutter-team plugin (**BSD-3-Clause**),
 > and on Android it fires a standard AOSP `ACTION_VIEW` intent (no Google Play
 > Services). It is wrapped behind the `ExternalLinkLauncher` interface and is
-> invoked only on an explicit user tap — the app never opens a link on its own.
+> invoked only on an explicit user tap - the app never opens a link on its own.
 > See §7.
 
 ### The one MPL-2.0 dependency (`dbus`)
@@ -173,10 +173,10 @@ linthra  ->  dbus 0.7.12                            (declared directly)
 
 It was transitive-only until the Linux MPRIS media session
 ([#397](https://github.com/thezupzup/linthra/issues/397)) started using it
-directly. Same package, same version, same license — what changed is that
+directly. Same package, same version, same license - what changed is that
 Linthra now depends on it deliberately rather than inheriting it. It remains a
 **Linux-desktop-only** dependency (mDNS/Cast discovery, and now MPRIS) and it
-*is* in the shipped Linux build path — not a dev-only package.
+*is* in the shipped Linux build path - not a dev-only package.
 
 It is compatible with AGPL-3.0-or-later under MPL-2.0 §3.3, because it is not
 marked "Incompatible With Secondary Licenses"; see §1 for the clause-by-clause
@@ -224,7 +224,7 @@ media binary is shipped.
 | **GnuTLS** | runtime-provided (`org.gnome.Sdk//51`, 3.8.x) | **LGPL-2.1-or-later** | TLS backend for FFmpeg's `https://`. Chosen over OpenSSL specifically to avoid OpenSSL's historical GPL-linking caveats. |
 | **jinja / markupsafe** | `3.1.6` / `3.0.3` | **BSD-3-Clause** | libplacebo build-time shader-template generation. |
 | **glad** | `v2.0.8` | **MIT** (generator; emits public-domain/MIT loader code) | libplacebo GL/Vulkan loader generation. |
-| **mimalloc** | `v2.1.2` | **MIT** | **Disabled in Linthra's build** — see below. |
+| **mimalloc** | `v2.1.2` | **MIT** | **Disabled in Linthra's build** - see below. |
 
 **The `-Dgpl=false` caveat, checked rather than assumed.** mpv's own guidance is
 that `-Dgpl=false` yields an LGPL-2.1-or-later libmpv *only if the GPL-only
@@ -320,7 +320,7 @@ cargo metadata --format-version 1 --locked --manifest-path native/linthra_core/C
 
 [`third_party/just_audio_media_kit`](../../third_party/just_audio_media_kit) is a
 vendored fork of the upstream package, carried with its upstream `LICENSE`
-(**the Unlicense** — public domain), plus `PATCHES.md`, `upstream.patch` and
+(**the Unlicense** - public domain), plus `PATCHES.md`, `upstream.patch` and
 `upstream.sha256` recording provenance.
 
 Three more trees were vendored for [#674](https://github.com/thezupzup/linthra/issues/674)
@@ -329,13 +329,13 @@ carries its upstream license file unmodified and a `PATCHES.md` +
 `upstream.sha256` provenance record, checked offline by
 `scripts/check_vendored_packages.sh`:
 
-- [`third_party/just_audio`](../../third_party/just_audio) — just_audio 0.9.46,
+- [`third_party/just_audio`](../../third_party/just_audio) - just_audio 0.9.46,
   **MIT** (its `LICENSE` also carries ExoPlayer's Apache-2.0 notice). Android
   patch only.
-- [`third_party/media3_decoder_flac`](../../third_party/media3_decoder_flac) —
+- [`third_party/media3_decoder_flac`](../../third_party/media3_decoder_flac) -
   AndroidX Media3 1.4.1's `decoder_flac` module, **Apache-2.0**. Not published
   to Maven by Google, so it is built from source.
-- [`third_party/libflac`](../../third_party/libflac) — the decoder half of libFLAC
+- [`third_party/libflac`](../../third_party/libflac) - the decoder half of libFLAC
   1.5.0, **BSD-3-Clause** (`COPYING.Xiph`), unmodified.
 
 Apache-2.0, MIT and BSD-3-Clause are all compatible with AGPL-3.0-or-later.
@@ -361,7 +361,7 @@ The same applies to every other third-party notice in the tree.
 - **AndroidX Media3 / ExoPlayer** (Maven AAR pulled by `just_audio`):
   `androidx.media3:media3-exoplayer:1.4.1` (+ the `-dash`, `-hls`,
   `-smoothstreaming` modules) is the playback engine for both local files and
-  streaming. **Media3 is part of AndroidX/Jetpack and is licensed Apache-2.0 —
+  streaming. **Media3 is part of AndroidX/Jetpack and is licensed Apache-2.0 -
   open source and buildable from source. It is _not_ Google Play Services / the
   proprietary Cast SDK.** `audio_service` and `audio_session` likewise use only
   `androidx.media:media:1.7.0` and `androidx.core:core` (AndroidX, Apache-2.0).
@@ -373,17 +373,17 @@ The same applies to every other third-party notice in the tree.
   proprietary Google library appears in the resolved dependency tree. The
   Android Auto declaration uses the standard `MediaBrowserService` /
   `media-session` APIs from `audio_service` (AOSP media APIs), not a proprietary
-  car SDK — the `com.google.android.gms.car.application` manifest entry is just
+  car SDK - the `com.google.android.gms.car.application` manifest entry is just
   the meta-data key name Android Auto reads to list a media app; it links no GMS
   library.
 
-### Casting (Chromecast) — real Cast without Google Play Services
+### Casting (Chromecast) - real Cast without Google Play Services
 
 Real Chromecast support is implemented **without** the official Google Cast
 SDK, which is the important F-Droid distinction:
 
 - **Why not the official SDK.** Google's Cast SDK for Android
-  (`com.google.android.gms.cast.*`) is part of **Google Play Services** —
+  (`com.google.android.gms.cast.*`) is part of **Google Play Services** -
   proprietary and not buildable from source. Depending on it would introduce a
   GMS requirement and almost certainly warrant the `NonFreeDep` anti-feature, so
   it was **rejected**.
@@ -391,13 +391,13 @@ SDK, which is the important F-Droid distinction:
   **v2 wire protocol** directly: mDNS discovery (via `bonsoir`), a TLS socket to
   the device, and `protobuf`-framed messages to the device's *Default Media
   Receiver*. No Google library is linked.
-  - `cast` — **MIT**, pure Dart.
-  - `bonsoir` (+ `bonsoir_android`, `bonsoir_platform_interface`, …) — **MIT**.
+  - `cast` - **MIT**, pure Dart.
+  - `bonsoir` (+ `bonsoir_android`, `bonsoir_platform_interface`, …) - **MIT**.
     The Android implementation uses **`android.net.nsd.NsdManager`**, an **AOSP**
     API, not GMS. Its `build.gradle` pulls in only Kotlin stdlib and test-only
     libraries (no `com.google.android.gms`/`play-services`). Pinned to `5.x`
     because `6.x`+ require Dart ≥3.8 while the project targets Dart 3.6.
-  - `protobuf` — **BSD-3-Clause** (dart.dev), transitive via `cast`, used only to
+  - `protobuf` - **BSD-3-Clause** (dart.dev), transitive via `cast`, used only to
     encode/decode cast-channel frames.
 - **New permission.** `bonsoir` adds **`CHANGE_WIFI_MULTICAST_STATE`** (declared
   explicitly in `AndroidManifest.xml` for auditability). It is an **AOSP**
@@ -423,14 +423,14 @@ Mapped to F-Droid's [anti-features](https://f-droid.org/docs/Anti-Features/):
 | -------------------------- | ------ | ----- |
 | Ads                        | None   | No advertising libraries or code. |
 | Tracking / analytics       | None   | No telemetry, analytics, or crash-reporting SDK is present. |
-| Proprietary dependencies   | **None** (transitive walk confirmed) | All 160 resolved lockfile entries are free software (MIT/BSD-2/BSD-3/Apache-2.0/MPL-2.0/Unlicense); no GMS/Firebase/proprietary package present (§2). The Linux media chain is LGPL-2.1-or-later, built from pinned source (§5.1). Native AARs are AndroidX Media3/`media`/`core` (Apache-2.0) and SQLite (public domain) — all open source (§5). Chromecast deliberately avoids the GMS Cast SDK (pure-Dart `cast` + AOSP `NsdManager` via `bonsoir`); see §5 (Casting). |
+| Proprietary dependencies   | **None** (transitive walk confirmed) | All 160 resolved lockfile entries are free software (MIT/BSD-2/BSD-3/Apache-2.0/MPL-2.0/Unlicense); no GMS/Firebase/proprietary package present (§2). The Linux media chain is LGPL-2.1-or-later, built from pinned source (§5.1). Native AARs are AndroidX Media3/`media`/`core` (Apache-2.0) and SQLite (public domain) - all open source (§5). Chromecast deliberately avoids the GMS Cast SDK (pure-Dart `cast` + AOSP `NsdManager` via `bonsoir`); see §5 (Casting). |
 | Non-free network services  | See §7 | Local-first core needs no network; the self-hosted Jellyfin/Navidrome/Subsonic sources are optional and user-configured. |
 
 ## 7. Network use & the optional self-hosted sources
 
 Linthra is **local-first**: the core (folder selection, scanning, the persisted
-catalog) works with **no network access at all**. Optional self-hosted sources —
-**Jellyfin** and **Navidrome / Subsonic** — let the user stream from a server
+catalog) works with **no network access at all**. Optional self-hosted sources -
+**Jellyfin** and **Navidrome / Subsonic** - let the user stream from a server
 they run themselves. These are the reason `http` and
 `flutter_secure_storage` are dependencies. The production
 `AndroidManifest.xml` now declares the `INTERNET` permission (so release builds
@@ -449,7 +449,7 @@ implications:
 - **Anti-feature judgement (`NonFreeNet`):** because every non-local source is
   optional, user-supplied, and points at free software the user hosts, it does
   **not** warrant the `NonFreeNet` anti-feature. This should still be **reviewed
-  at submission time** — if any future source defaults to or promotes a non-free
+  at submission time** - if any future source defaults to or promotes a non-free
   hosted service, it must be reassessed (the
   [readiness doc](../distribution/f-droid/readiness.md#5-anti-features-review) carries the same
   caveat).
@@ -475,7 +475,7 @@ The in-app "Report a bug" flow (Settings → Report a bug) is the reason
   and surfaced solely when the user opts in while building a report.
 - **Anti-feature judgement:** opening a user-chosen link in the browser is not an
   anti-feature and introduces no tracking. `url_launcher` is the official
-  Flutter-team plugin and pulls in only its own federated platform packages — no
+  Flutter-team plugin and pulls in only its own federated platform packages - no
   GMS (to be confirmed by the mechanical transitive walk in §9).
 
 ## 8. Summary
@@ -496,7 +496,7 @@ The in-app "Report a bug" flow (Settings → Report a bug) is the reason
   Secondary Licenses", so MPL-2.0 §3.3 permits the AGPL combination (§1, §3).
 - **Linux/Flatpak media stack:** FFmpeg `n9.0.1` (no `--enable-gpl`, no
   `--enable-nonfree`), mpv `v0.41.0` (`-Dgpl=false` **with** every GPL-only
-  component explicitly disabled), libplacebo LGPL-2.1-or-later, libass ISC —
+  component explicitly disabled), libplacebo LGPL-2.1-or-later, libass ISC -
   LGPL-2.1-or-later at worst, AGPL-compatible via the LGPLv3 upgrade path (§5.1).
 - **Rust core:** permissive crates only (MIT, Apache-2.0, ISC, BSD-3-Clause, Unlicense, Zlib, 0BSD, Unicode-3.0, and CDLA-Permissive-2.0 for a root list only built for WebAssembly), pinned in `Cargo.lock` (§5.2).
 - **Vendored code:** `third_party/just_audio_media_kit` stays under the
@@ -505,7 +505,7 @@ The in-app "Report a bug" flow (Settings → Report a bug) is the reason
   relicensed (§5.3).
 - **Android native bits:** SQLite (public domain, built from source), libFLAC
   (BSD-3-Clause, built from vendored source), AndroidX
-  Media3 / `media` / `core` (Apache-2.0 — the playback engine, not GMS), and
+  Media3 / `media` / `core` (Apache-2.0 - the playback engine, not GMS), and
   Android Keystore (AOSP). No Google Play Services / Firebase anywhere.
 - **Bottom line:** no `GPL-2.0-only`, non-free, or unknown-license component was
   found in the declared build path, and nothing in the dependency set blocks
@@ -516,7 +516,7 @@ The in-app "Report a bug" flow (Settings → Report a bug) is the reason
 1. ~~**Run the mechanical transitive audit.**~~ **Done** (§2): 160 lockfile
    entries audited from their published archives; no GPL/LGPL/proprietary/unknown
    license in the Dart set.
-2. ~~**Decide the `pubspec.lock` policy.**~~ **Done** — `pubspec.lock` is now
+2. ~~**Decide the `pubspec.lock` policy.**~~ **Done** - `pubspec.lock` is now
    committed, so the audited set is pinned at the tagged commit.
 3. **Re-run this audit whenever a dependency is added or bumped**, and update the
    tables above. This includes the Flatpak media pins: a bump to FFmpeg or mpv
@@ -527,11 +527,11 @@ The in-app "Report a bug" flow (Settings → Report a bug) is the reason
 
 ## 10. Related docs
 
-- [docs/distribution/f-droid/readiness.md](../distribution/f-droid/readiness.md) — overall F-Droid submission
+- [docs/distribution/f-droid/readiness.md](../distribution/f-droid/readiness.md) - overall F-Droid submission
   checklist and blockers.
-- [docs/distribution/f-droid/build-recipe.md](../distribution/f-droid/build-recipe.md) — build recipe and
+- [docs/distribution/f-droid/build-recipe.md](../distribution/f-droid/build-recipe.md) - build recipe and
   reproducible-build notes.
-- [docs/distribution/release-process.md](../distribution/release-process.md) — release/tagging and
+- [docs/distribution/release-process.md](../distribution/release-process.md) - release/tagging and
   GitHub-Release process.
-- [docs/distribution/release-signing.md](../distribution/release-signing.md) — how release builds are
+- [docs/distribution/release-signing.md](../distribution/release-signing.md) - how release builds are
   signed.

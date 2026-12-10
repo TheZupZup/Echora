@@ -7,14 +7,14 @@ import 'jellyfin_api.dart';
 
 /// Debug-only, secret-free breadcrumbs for Jellyfin library sync.
 ///
-/// Surfaces *why* a sync skipped, retried, or paged the way it did — counts and
-/// fixed labels only — so a partial or slow sync is diagnosable from a debug log
+/// Surfaces *why* a sync skipped, retried, or paged the way it did - counts and
+/// fixed labels only - so a partial or slow sync is diagnosable from a debug log
 /// and the "Report a bug" event trail, without anyone re-running it. It mirrors
 /// the plugin-free, static style of [LocalScanDiagnostics] /
 /// `PlaybackDiagnostics`.
 ///
 /// Secret-free by construction: there is no parameter for a token, password,
-/// authenticated URL, server address, or item title — only the item *kind*
+/// authenticated URL, server address, or item title - only the item *kind*
 /// (an enum name) and structural counts. So nothing sensitive can be recorded,
 /// in a debug log or the release-visible [SafeEventLog].
 abstract final class JellyfinSyncDiagnostics {
@@ -38,7 +38,7 @@ abstract final class JellyfinSyncDiagnostics {
   }
 
   /// Records that a paged read retried after a transient failure on [kind]
-  /// (attempt [attempt] of [maxAttempts]). A debug-only signal — it is not
+  /// (attempt [attempt] of [maxAttempts]). A debug-only signal - it is not
   /// mirrored into the release event log, to keep that trail to outcomes rather
   /// than every transient blip.
   static void retry({
@@ -59,7 +59,7 @@ abstract final class JellyfinSyncDiagnostics {
   /// reachability/auth probe found the server [reachable] and the session
   /// [authOk] (`null` when not probed). This is exactly the breakdown needed to
   /// tell "server unreachable" from "connected but sync failed" from "sign in
-  /// again" in a bug report — and is secret-free: category/action are fixed
+  /// again" in a bug report - and is secret-free: category/action are fixed
   /// labels, the status is a number, the probe results are booleans. No URL,
   /// token, title, or raw error rides along.
   static void failure({
@@ -80,7 +80,7 @@ abstract final class JellyfinSyncDiagnostics {
   }
 
   /// Records that paging [kind] hit the safety page cap and stopped early after
-  /// [pages] pages — a backstop that only fires for a server that ignores
+  /// [pages] pages - a backstop that only fires for a server that ignores
   /// `StartIndex` (a real one always advances or reports a total). Mirrored to
   /// the event log because it means the listing was *truncated*, which the
   /// "No silent caps" rule says must be visible rather than read as complete.

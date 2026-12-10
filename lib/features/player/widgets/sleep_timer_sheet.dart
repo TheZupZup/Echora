@@ -34,8 +34,8 @@ String formatSleepRemaining(Duration remaining) {
 ///
 /// Minimal by design: a header, then either the live countdown with a Cancel
 /// button (timer running) or the delay presets plus a Custom option (idle).
-/// Every action goes through the [SleepTimerController] — the single owner of
-/// the countdown — so the panel never touches playback directly.
+/// Every action goes through the [SleepTimerController] - the single owner of
+/// the countdown - so the panel never touches playback directly.
 class SleepTimerSheet extends ConsumerWidget {
   const SleepTimerSheet({super.key});
 

@@ -276,7 +276,7 @@ void main() {
 
       // The silenced local engine reports an error (e.g. a stale stream URL it
       // was never actually playing). It must not change the active output, and
-      // the merged state must keep following the receiver — no fall-back to
+      // the merged state must keep following the receiver - no fall-back to
       // duplicate local playback, no error surfaced over a healthy cast.
       local.emit(const PlaybackState(
         status: PlaybackStatus.error,
@@ -450,7 +450,7 @@ void main() {
       controller.onAppResumed();
 
       // Output is unchanged and the local engine was neither re-suspended nor
-      // resumed — backgrounding must not reset the active output.
+      // resumed - backgrounding must not reset the active output.
       expect(controller.activeOutput, ActivePlaybackOutput.cast);
       expect(local.suspendCount, suspendsBefore);
       expect(local.resumeCount, resumesBefore);

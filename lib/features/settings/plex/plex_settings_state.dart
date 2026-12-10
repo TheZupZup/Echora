@@ -14,11 +14,11 @@ enum PlexConnectionPhase {
   /// nothing is persisted yet.
   tested,
 
-  /// Connect (verify + persist) is running — for the manual flow right after
+  /// Connect (verify + persist) is running - for the manual flow right after
   /// the form submits, for the sign-in flow right after a server is picked.
   connecting,
 
-  /// Connected — a session exists.
+  /// Connected - a session exists.
   connected,
 
   /// "Connect with Plex" handed the sign-in page to the browser and the app
@@ -41,11 +41,11 @@ enum PlexConnectionPhase {
   loadingServers,
 
   /// The servers are known and the user is choosing one ([PlexSettingsState.
-  /// servers] holds the choices — possibly none, the empty state).
+  /// servers] holds the choices - possibly none, the empty state).
   pickingServer,
 }
 
-/// One Plex music library the user can include — the display-safe projection of
+/// One Plex music library the user can include - the display-safe projection of
 /// a `PlexDirectory` (its section `key` and `title`), so the settings UI never
 /// touches the wire DTOs. Neither field is a secret.
 @immutable
@@ -70,7 +70,7 @@ class PlexLibrarySection {
   String toString() => 'PlexLibrarySection(key: $key, title: $title)';
 }
 
-/// One Plex Media Server the user can pick after signing in — the
+/// One Plex Media Server the user can pick after signing in - the
 /// display-safe projection of a `PlexResource`, so the server picker UI (and
 /// this state) never touches the token-bearing wire DTO. **No field is a
 /// secret**: the per-server access token stays inside the controller's
@@ -115,7 +115,7 @@ class PlexServerChoice {
       'name: $name, productVersion: $productVersion, owned: $owned)';
 }
 
-/// One Plex Home user (profile) the user can pick after signing in — the
+/// One Plex Home user (profile) the user can pick after signing in - the
 /// display-safe projection of a `PlexHomeUser`, so the user picker UI (and this
 /// state) never touches the wire DTO. **No field is a secret**: the listing has
 /// no per-user token, and the one minted by switching into the profile stays in
@@ -167,7 +167,7 @@ class PlexUserChoice {
 /// Immutable snapshot the Plex settings UI renders from.
 ///
 /// The screen reads this and never reaches into HTTP, the authenticator, or the
-/// session store directly — the controller is the only thing that mutates it.
+/// session store directly - the controller is the only thing that mutates it.
 ///
 /// Security: this state intentionally holds NO secret. There is no token
 /// field; only display-safe values (server URL, server version, library
@@ -216,17 +216,17 @@ class PlexSettingsState {
   /// True once the music libraries have been fetched successfully at least
   /// once for the current connection. Lets the UI tell "this server has no
   /// music libraries" (loaded, [sections] empty) apart from "they couldn't be
-  /// loaded yet" (not loaded — offer a retry instead of a misleading empty
+  /// loaded yet" (not loaded - offer a retry instead of a misleading empty
   /// message). Reset on connect/restore/disconnect.
   final bool sectionsLoaded;
 
   /// `key`s of the music libraries the user selected. Empty means connected
-  /// but nothing chosen yet — the source then serves an empty library, never
+  /// but nothing chosen yet - the source then serves an empty library, never
   /// an error.
   final List<String> selectedSectionKeys;
 
   /// The signed-in account's Plex Media Servers, for the server picker
-  /// ([PlexConnectionPhase.pickingServer] — where an empty list is the "no
+  /// ([PlexConnectionPhase.pickingServer] - where an empty list is the "no
   /// servers on this account" empty state, not an error). Display-safe
   /// projections only; the token-bearing resources stay in the controller.
   final List<PlexServerChoice> servers;
@@ -260,7 +260,7 @@ class PlexSettingsState {
       phase == PlexConnectionPhase.loadingServers;
 
   /// True while the "Connect with Plex" sign-in flow owns the card (waiting
-  /// on the browser, loading users/servers, or picking one) — the phases a
+  /// on the browser, loading users/servers, or picking one) - the phases a
   /// Cancel returns from.
   bool get isLinkFlowActive =>
       phase == PlexConnectionPhase.linking ||

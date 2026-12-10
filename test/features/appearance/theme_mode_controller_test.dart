@@ -84,7 +84,7 @@ void main() {
 
     test('starts on the seeded preference, with no async load', () {
       // The seed is what main reads from storage before runApp. Reading the
-      // controller synchronously — without pumping — is the assertion that
+      // controller synchronously - without pumping - is the assertion that
       // matters: the first frame is already correct, so there is no flash.
       final ProviderContainer container =
           containerWith(seed: ThemeModePreference.light);

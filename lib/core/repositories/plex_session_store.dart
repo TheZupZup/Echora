@@ -9,7 +9,7 @@ import '../models/plex_session.dart';
 ///
 /// The production binding encrypts on-device; tests and dev use an in-memory
 /// implementation. No password is ever given to this store (phase 1 pastes a
-/// token directly) — only the session (token + server metadata) is.
+/// token directly) - only the session (token + server metadata) is.
 abstract interface class PlexSessionStore {
   /// The persisted session, or `null` if the user isn't signed in (or the
   /// stored record was missing/corrupt).

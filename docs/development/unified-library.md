@@ -1,12 +1,12 @@
 # Unified library & source model
 
-Linthra can play the same music from more than one place at once — a local
+Linthra can play the same music from more than one place at once - a local
 folder, a Jellyfin server, a Navidrome/Subsonic server. When two servers expose
 the **same** library (a very common self-hosting setup), the same song arrives
 through two providers. This note explains how Linthra shows that song **once**
 while keeping every playable copy, and how it decides which copy to play.
 
-> TL;DR — Linthra **stores** provider-specific *source tracks* but **displays**
+> TL;DR - Linthra **stores** provider-specific *source tracks* but **displays**
 > *logical tracks*. De-duplication is a pure, display-time transform; nothing is
 > deleted from the catalog, and a single-provider or local-only library behaves
 > exactly as it did before.
@@ -16,12 +16,12 @@ while keeping every playable copy, and how it decides which copy to play.
 | Concept | What it is | Where |
 | ------- | ---------- | ----- |
 | **Source track** | One physical/provider-specific copy of a song (a `Track` with its opaque `jellyfin:` / `subsonic:` / local-path URI). The repository stores these, one row per provider copy. | `core/models/track.dart` |
-| **`TrackSourceCandidate`** | A source track paired with the `sourceId` that owns it — a playable candidate for a logical track. | `core/catalog/logical_track.dart` |
+| **`TrackSourceCandidate`** | A source track paired with the `sourceId` that owns it - a playable candidate for a logical track. | `core/catalog/logical_track.dart` |
 | **`LogicalTrack`** | One displayed library item, wrapping one or more candidates ordered best-first. `primary` is the copy the row shows and plays; the rest are deterministic fallbacks. | `core/catalog/logical_track.dart` |
 
 The repository (`MusicLibraryRepository`) is unchanged: it still stores every
 per-provider row under its `sourceId`, and `getAllTracks()` still returns them
-all. **No schema change and no migration** were needed — de-duplication happens
+all. **No schema change and no migration** were needed - de-duplication happens
 above storage, at display time.
 
 ## How de-duplication works
@@ -32,7 +32,7 @@ flat catalog into `LogicalTrack`s. The browse UI reads the result through
 album/artist detail screens all render the de-duplicated primaries, so none of
 them shows a song twice.
 
-The matching is deliberately **conservative** — it would rather leave two rows
+The matching is deliberately **conservative** - it would rather leave two rows
 separate than merge songs that might be different. Because real Jellyfin and
 Navidrome servers rarely tag a song *identically*, matching is a **score with
 hard vetoes** (`core/catalog/track_identity.dart`), not one exact key:
@@ -46,13 +46,13 @@ hard vetoes** (`core/catalog/track_identity.dart`), not one exact key:
   and **artist** containment (so `NF` ⊆ `NF, Cordae`). Two **hard vetoes**
   force `0.0`: durations more than 2 seconds apart, or two conflicting track
   numbers. A pair merges only at or above `kTrackMatchScore` (0.9).
-- This tolerates the real-world drift the exact key missed — `CAREFUL` vs
+- This tolerates the real-world drift the exact key missed - `CAREFUL` vs
   `CAREFUL feat. Cordae`, artist `NF` vs `NF, Cordae`, album editions, and a
-  1-second rounding gap that straddled the old bucket edge — while still keeping
+  1-second rounding gap that straddled the old bucket edge - while still keeping
   `Hello`, `Hello (Live)`, and a same-title song on a *different* album as
   separate rows (their score stays below 0.9).
-- A track with too little metadata to match — **missing** title, artist, album,
-  **or** a zero/unknown duration — is **never** matchable and is **always** its
+- A track with too little metadata to match - **missing** title, artist, album,
+  **or** a zero/unknown duration - is **never** matchable and is **always** its
   own row. Untagged local files therefore never merge.
 - Two tracks merge **only** when they are a confident match **and** come from
   **two or more distinct providers**. A group that is entirely one provider's
@@ -72,9 +72,9 @@ next reload. (Re-syncing a server brings its copy back, exactly as before.)
 
 ### Artwork: prefer the displayed copy, fall back to the best available
 
-The displayed copy is the default/preferred provider's — but some copies carry
+The displayed copy is the default/preferred provider's - but some copies carry
 **no** `artworkUri` (Subsonic/Navidrome today, and a local file that has no
-embedded cover art — local files *with* embedded art now carry a `file://`
+embedded cover art - local files *with* embedded art now carry a `file://`
 cover). If
 the row simply showed the preferred copy's cover, unifying a song that the
 preferred provider lacks a cover for would *blank* a cover another copy still
@@ -96,7 +96,7 @@ When a logical track has several candidates, the order is decided by
    using Jellyfin, a song on both now prefers **Navidrome**.
 2. **Deterministic fallback tail.** Anything not in your preference falls back to
    a fixed order (`jellyfin`, `subsonic`, `local`), with local last so a server
-   copy — which can also cast and sync — is preferred over a device copy of the
+   copy - which can also cast and sync - is preferred over a device copy of the
    same song. Ties break on the track id, so the choice is always total and
    predictable.
 
@@ -113,7 +113,7 @@ Selection-time fallback (above) picks the best source that *has* the song.
 **Runtime fail-over** then handles the preferred copy *failing at play time*: if
 the preferred candidate can't resolve or start (server unreachable, session
 expired, a stream URL that won't open), playback tries the next candidate of the
-same logical track, in the same deterministic order — and the source indicator,
+same logical track, in the same deterministic order - and the source indicator,
 queue, and mini-player follow the copy that actually started.
 
 - Default Jellyfin, song on both, Jellyfin fails → plays from Navidrome; the
@@ -131,7 +131,7 @@ sibling copies are lost at that boundary):
 
 - `PlaybackCandidateSource` (`core/services/playback_candidate_source.dart`)
   returns a track's ordered candidates, or just `[track]` (no fallback) for a
-  single-source song or any non-library track — so single-source playback is
+  single-source song or any non-library track - so single-source playback is
   unchanged.
 - `playbackCandidatesProvider` (`features/library`) builds the map of display
   track id → ordered candidates (each carrying the row's best cover) from the
@@ -157,7 +157,7 @@ and the logical layer simply chooses *which* source is in play.
 ## Playback source indicator
 
 Because a logical track can resolve to different sources, the now-playing UI
-shows the copy **actually** playing — not the active/default provider.
+shows the copy **actually** playing - not the active/default provider.
 `PlaybackSourceLabel` (`core/services/playback_source_label.dart`) derives a safe
 name from the resolved track's URI and the `PlaybackSource` the resolver
 reported:
@@ -168,7 +168,7 @@ reported:
 - live Navidrome/Subsonic stream → **Navidrome**
 
 The Now Playing screen shows a "Playing from …" chip and the mini-player a faint
-tag beside the metadata. Only fixed display names are ever shown — never a server
+tag beside the metadata. Only fixed display names are ever shown - never a server
 URL, IP, username, token, or path.
 
 ## Scope / follow-ups

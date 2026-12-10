@@ -3,11 +3,11 @@ import 'package:flutter/foundation.dart';
 /// The outcome of pulling account-specific state (favourites or playlists) from
 /// a remote server during a sync.
 ///
-/// Distinguishes "there was nothing to sync" (no client / no signed-in session —
+/// Distinguishes "there was nothing to sync" (no client / no signed-in session -
 /// a local-only or signed-out setup) from a genuine failure, so the sync UI can
 /// stay quiet when there's no server yet report an honest "couldn't load" when a
-/// signed-in refresh fails. Carrying this — rather than a bare bool or a thrown
-/// error — keeps `refreshFromRemote` non-throwing while still letting the caller
+/// signed-in refresh fails. Carrying this - rather than a bare bool or a thrown
+/// error - keeps `refreshFromRemote` non-throwing while still letting the caller
 /// report "synced N playlists" or "favorites could not be synced".
 enum RemoteSyncOutcome {
   /// No remote is configured (no client or no signed-in session): nothing was

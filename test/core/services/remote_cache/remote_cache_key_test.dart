@@ -63,7 +63,7 @@ void main() {
         isNull,
       );
       // The PascalCase ApiKey (Jellyfin's canonical token query key) is caught
-      // too — the denylist is matched case-insensitively.
+      // too - the denylist is matched case-insensitively.
       expect(
         RemoteCacheKey.forUri('jellyfin:abc?ApiKey=SECRET'),
         isNull,
@@ -110,7 +110,7 @@ void main() {
 
   group('RemoteCacheKey identity', () {
     test('keys are equal iff their credential-free value matches', () {
-      // Identity is the uri, not the catalog id — two Track objects for the same
+      // Identity is the uri, not the catalog id - two Track objects for the same
       // remote item map to one cache slot.
       final RemoteCacheKey a =
           RemoteCacheKey.forTrack(_track('plex:101', id: 'x'))!;

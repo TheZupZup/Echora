@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# update_dart_dependencies.sh — re-resolve Linthra's Dart/Flutter packages with
+# update_dart_dependencies.sh - re-resolve Linthra's Dart/Flutter packages with
 # the pinned Flutter SDK and leave a validated pubspec.lock behind.
 #
 # This is the local twin of the "Dart dependency updates" workflow. Running it
@@ -22,11 +22,11 @@
 # also regenerates the plugin registrants when the set of plugins changes, which
 # the guard below refuses). That
 # is the whole "compatible updates, no constraint changes" behaviour by
-# construction — `^0.9.42` cannot resolve to 0.10.0, `^11.3.1` cannot resolve to
+# construction - `^0.9.42` cannot resolve to 0.10.0, `^11.3.1` cannot resolve to
 # 12.0.0. Note that `--major-versions=false` does NOT exist: `--major-versions`
 # is a non-negatable flag, and passing it a value fails with
 #   Flag option "--major-versions" should not be given a value.
-# (exit 64). The flag's actual job is the opposite of what we want here — it
+# (exit 64). The flag's actual job is the opposite of what we want here - it
 # rewrites the constraints in pubspec.yaml so majors can be pulled in. Plain
 # `pub upgrade` is the "no majors, no constraint edits" command.
 #
@@ -40,7 +40,7 @@
 # Exit codes:
 #
 #   0  pubspec.lock was updated and passed every guard
-#   3  already up to date — nothing changed, nothing to do
+#   3  already up to date - nothing changed, nothing to do
 #   1  a guard failed, or the run could not complete
 #
 # Options:
@@ -56,7 +56,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 VERSION_FILE="$REPO_ROOT/.flutter-version"
 LOCKFILE="pubspec.lock"
 
-# Packages worth calling out by name when they move. Not a resolution rule —
+# Packages worth calling out by name when they move. Not a resolution rule -
 # pub already resolves the graph as one consistent set, so nothing here needs
 # artificial grouping. These are the ones whose bump CI cannot fully judge:
 # native/plugin code that only a real Android build exercises.
@@ -114,7 +114,7 @@ actual="$(flutter --version 2>/dev/null | sed -n 's/^Flutter \([0-9][0-9.]*\).*/
 
 if [ "$actual" != "$required" ]; then
   die "Flutter on PATH is $actual but this repo is pinned to $required.
-       The committed lockfile has to be resolved with the pinned SDK — a
+       The committed lockfile has to be resolved with the pinned SDK - a
        different SDK resolves a different set and quietly breaks the
        reproducible F-Droid build. Run ./scripts/setup_flutter.sh."
 fi
@@ -123,14 +123,14 @@ info "Resolving with the pinned Flutter $actual"
 # --- 2. refuse to work on a dirty tree --------------------------------------
 
 # Every guard below asks "what did this script change?", and git is what answers
-# it — so a checkout is a hard requirement, not a nicety.
+# it - so a checkout is a hard requirement, not a nicety.
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 \
   || die "$REPO_ROOT is not a git working tree; the changed-file guard cannot run."
 
 # The honest answer only exists when nothing else was already changed.
 if [ -n "$(git status --porcelain --untracked-files=no)" ]; then
   git status --short --untracked-files=no >&2
-  die "the working tree has uncommitted changes. Commit or stash them first —
+  die "the working tree has uncommitted changes. Commit or stash them first -
        this script has to be able to attribute every changed file to itself."
 fi
 
@@ -217,7 +217,7 @@ if [ -n "$output_dir" ]; then
   {
     echo "### Resolved with Flutter $required"
     echo
-    echo "\`flutter pub upgrade\` — inside the existing \`pubspec.yaml\` constraints,"
+    echo "\`flutter pub upgrade\` - inside the existing \`pubspec.yaml\` constraints,"
     echo "so no constraint changed and no direct dependency crossed a major version."
     echo
     if [ "${#watched_hits[@]}" -gt 0 ]; then

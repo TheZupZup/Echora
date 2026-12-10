@@ -160,7 +160,7 @@ void main() {
     await _pump(tester);
 
     expect(find.text('Plex'), findsOneWidget);
-    // Plex is a supported provider now — no "Experimental" badge.
+    // Plex is a supported provider now - no "Experimental" badge.
     expect(find.text('Experimental'), findsNothing);
     expect(find.text('Connect with Plex'), findsOneWidget);
     expect(find.text('Manual setup (advanced)'), findsOneWidget);
@@ -229,7 +229,7 @@ void main() {
     expect(find.text('Music'), findsOneWidget);
     expect(find.text('Movies'), findsNothing);
     expect(find.text('Disconnect Plex'), findsOneWidget);
-    // Connected, nothing selected yet — the picker says so.
+    // Connected, nothing selected yet - the picker says so.
     expect(find.textContaining('No libraries selected yet'), findsOneWidget);
 
     // The session was persisted (token included, encrypted in production)…
@@ -291,7 +291,7 @@ void main() {
     // The manual form folds back behind Advanced…
     expect(find.text('Plex token'), findsNothing);
 
-    // …and comes back empty — nothing of the old session lingers.
+    // …and comes back empty - nothing of the old session lingers.
     await _openManualSetup(tester);
     for (final TextField field
         in tester.widgetList<TextField>(find.byType(TextField))) {
@@ -309,7 +309,7 @@ void main() {
       store: InMemoryPlexSessionStore(initialSession: _restoredSession),
     );
     // Let the restore land and the post-frame section load start (held at
-    // the gate) — explicit pumps, since the spinner animates forever.
+    // the gate) - explicit pumps, since the spinner animates forever.
     await tester.pump();
     await tester.pump();
 
@@ -431,7 +431,7 @@ void main() {
     await _pump(tester, tvClient: tvClient, launcher: launcher);
 
     await tester.tap(find.text('Connect with Plex'));
-    // Explicit pumps — the waiting spinner animates forever.
+    // Explicit pumps - the waiting spinner animates forever.
     await tester.pump();
     await tester.pump();
 
@@ -545,7 +545,7 @@ void main() {
     expect(find.text('Kids'), findsOneWidget);
     expect(find.textContaining('Account owner'), findsOneWidget);
     expect(find.textContaining('Managed profile'), findsOneWidget);
-    // Not connected yet — onboarding paused on the picker, no library sync.
+    // Not connected yet - onboarding paused on the picker, no library sync.
     expect(find.text('Music libraries'), findsNothing);
 
     await tester.tap(find.text('Kids'));
@@ -643,7 +643,7 @@ void main() {
 
     expect(find.textContaining('was not accepted'), findsOneWidget);
     expect(find.text('Reconnect with Plex'), findsOneWidget);
-    // Still connected behind the error — disconnecting stays possible too.
+    // Still connected behind the error - disconnecting stays possible too.
     expect(find.text('Disconnect Plex'), findsOneWidget);
   });
 }

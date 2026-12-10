@@ -4,9 +4,9 @@ import 'package:flutter/foundation.dart';
 
 /// Debug-only, secret-free diagnostics for playback resolution.
 ///
-/// Surfaces *why* a track resolved the way it did — its source, the resolver
+/// Surfaces *why* a track resolved the way it did - its source, the resolver
 /// that handled it, and (for remote streams) the HTTP status and content type
-/// observed when the stream URL was probed — so field failures are diagnosable
+/// observed when the stream URL was probed - so field failures are diagnosable
 /// from a debug log. It is silent in release builds and, by construction, can
 /// only emit non-secret metadata: the API has no parameter for a token,
 /// password, full authenticated URL, or `Authorization` header, and the item id
@@ -36,7 +36,7 @@ abstract final class PlaybackDiagnostics {
 
   /// Builds the one-line, secret-free description [resolved] logs. Pure and
   /// public so a test can assert it carries the diagnostic fields and leaks no
-  /// secret (it cannot — there is no parameter for one, and the id is redacted).
+  /// secret (it cannot - there is no parameter for one, and the id is redacted).
   static String describe({
     required String source,
     required String resolver,

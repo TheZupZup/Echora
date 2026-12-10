@@ -8,14 +8,14 @@ import 'shared_preferences_write.dart';
 /// A [DownloadStore] backed by `shared_preferences`.
 ///
 /// The durable part of the offline cache is a small set of track→file
-/// references, so a key/value store is the right weight here — the same
+/// references, so a key/value store is the right weight here - the same
 /// reasoning the selected music folder follows. The references are kept as a
 /// single JSON document (track id + cache file name); when downloads also need
 /// byte progress, this is the seam that graduates to a SQLite table
 /// without the policy in `CacheDownloadRepository` changing.
 ///
 /// Security: only the non-secret track id and a track-id-derived file name are
-/// persisted — never a token or an authenticated URL.
+/// persisted - never a token or an authenticated URL.
 ///
 /// A document that can't be read in full (a write cut short, a record from
 /// another version) still hands out every record it can, and the first save
@@ -34,7 +34,7 @@ class SharedPreferencesDownloadStore
 
   // The decoded set memoized against the exact persisted JSON string. The
   // playback read-path (`CachedTrackLocator`) calls [loadDownloads] on *every*
-  // resolve — each play, skip, pre-cache and stream-preload — and re-running
+  // resolve - each play, skip, pre-cache and stream-preload - and re-running
   // `jsonDecode` + rebuilding every `CachedTrack` on the UI isolate each time
   // adds up to real jank during rapid skips and pre-cache passes. Keying the
   // cache on the raw string makes a repeat read a cheap string compare + a

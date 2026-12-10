@@ -9,15 +9,15 @@ abstract final class AppInfo {
   ///
   /// `pubspec.yaml` is the single source of truth for the version and is kept in
   /// lockstep with the release tag (see docs/distribution/release-process.md §1), so this
-  /// constant must match its `versionName`. A plain `flutter build` — local, CI
-  /// release, and F-Droid alike — supplies the version from `pubspec.yaml`, so
+  /// constant must match its `versionName`. A plain `flutter build` - local, CI
+  /// release, and F-Droid alike - supplies the version from `pubspec.yaml`, so
   /// the in-app version always matches the released APK/AAB without any
   /// build-time injection. `test/core/app_info_version_test.dart` fails CI if
   /// this constant ever drifts from `pubspec.yaml`, so bump both together.
   static const String _devVersionName = '0.2.14';
 
   /// Optional build-time override for the in-app `versionName`, read from
-  /// `--dart-define=LINTHRA_VERSION_NAME=...`. Normally **empty** — `pubspec.yaml`
+  /// `--dart-define=LINTHRA_VERSION_NAME=...`. Normally **empty** - `pubspec.yaml`
   /// (mirrored by [_devVersionName]) is the source of truth and supplies the
   /// version for every standard build. Retained as an escape hatch so a one-off
   /// build can stamp a different in-app version without editing `pubspec.yaml`;
@@ -28,7 +28,7 @@ abstract final class AppInfo {
   /// The effective app `versionName` shown in Settings/About, embedded in the
   /// diagnostics / "Report a bug" output, and sent to Jellyfin as the client
   /// version. Uses the optional override when present, else the `pubspec.yaml`
-  /// value — the same value Android's build metadata carries.
+  /// value - the same value Android's build metadata carries.
   static String get version =>
       resolveVersion(_definedVersionName, _devVersionName);
 
@@ -44,8 +44,8 @@ abstract final class AppInfo {
   ///
   /// Composed from [name] and [version] rather than kept as a constant of its
   /// own, so there is nothing here that can drift: the packaged binary reports
-  /// the version it was actually built with — the same string Settings ▸ About
-  /// and the diagnostics report show — and the existing pubspec/tag guards in
+  /// the version it was actually built with - the same string Settings ▸ About
+  /// and the diagnostics report show - and the existing pubspec/tag guards in
   /// `test/core/app_info_version_test.dart` and `scripts/release_preflight.sh`
   /// already hold that value to the release.
   static String get versionLine => '$name $version';

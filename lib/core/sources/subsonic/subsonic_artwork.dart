@@ -8,12 +8,12 @@ import 'subsonic_endpoints.dart';
 ///
 /// Why a reference instead of a ready-to-load URL: Subsonic's `getCoverArt`
 /// requires the salt+token auth query on *every* request, so a loadable cover
-/// URL would embed the credential — and `Track.artworkUri` is persisted in the
+/// URL would embed the credential - and `Track.artworkUri` is persisted in the
 /// offline catalog. To keep the same "the credential never reaches the catalog"
 /// invariant the stream/download URLs follow, the mapper stores only an opaque
 /// `subsonic-cover:<coverArtId>` reference (no token, no salt, no server URL),
 /// and [resolve] weaves the live session's credential in on demand at render
-/// time — exactly how `SubsonicMusicSource.resolvePlayableUri` mints audio URLs.
+/// time - exactly how `SubsonicMusicSource.resolvePlayableUri` mints audio URLs.
 ///
 /// The reference is provider-scoped, not server-scoped: there is a single
 /// signed-in Subsonic session at a time, so resolution reads whichever session
@@ -28,7 +28,7 @@ abstract final class SubsonicArtwork {
   /// A persistable, credential-free reference to the server cover art
   /// [coverArtId] (e.g. `subsonic-cover:al-123`). The id rides as a single path
   /// segment so it round-trips exactly through [coverArtId] and through the
-  /// catalog's `Uri.toString()` / `Uri.parse` — even for the rare id that needs
+  /// catalog's `Uri.toString()` / `Uri.parse` - even for the rare id that needs
   /// percent-encoding (real Subsonic ids are alphanumeric + hyphen).
   static Uri reference(String coverArtId) =>
       Uri(scheme: referenceScheme, pathSegments: <String>[coverArtId]);
@@ -46,7 +46,7 @@ abstract final class SubsonicArtwork {
   /// Resolves a credential-free cover [reference] into a loadable, authenticated
   /// `getCoverArt` URL for [session], or `null` when [reference] isn't a
   /// Subsonic cover reference. The salt+token are woven in here, on demand, and
-  /// never persisted — the stored reference stays credential-free.
+  /// never persisted - the stored reference stays credential-free.
   ///
   /// [size] (px) is forwarded to `getCoverArt` to ask the server for a scaled
   /// cover: it is left unset for the in-app full-size render, and set for the

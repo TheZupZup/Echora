@@ -24,10 +24,10 @@ class TrackPlayStats {
 ///
 /// The data behind "Recently played", "Most played", and "Never played" smart
 /// mixes. Keyed by the provider-namespaced [Track.uri] (e.g. `jellyfin:101`, a
-/// local path), not the bare server-side id — so playing `jellyfin:101` never
+/// local path), not the bare server-side id - so playing `jellyfin:101` never
 /// makes `subsonic:101` look played. Stores only that non-secret uri mapped to
 /// [TrackPlayStats] (the same identity the catalog and "recently added" store
-/// persist) — never a token or authenticated stream URL — and stays on the
+/// persist) - never a token or authenticated stream URL - and stays on the
 /// device (no telemetry, no server upload).
 @immutable
 class PlayHistory {

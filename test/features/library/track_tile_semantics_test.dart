@@ -134,7 +134,7 @@ void main() {
       await _pump(tester, nowPlaying: const NowPlaying());
 
       expect(_row(tester).label, isNot(contains('Now playing')));
-      // The title and artist are still there — only the state is absent.
+      // The title and artist are still there - only the state is absent.
       expect(_row(tester).label, contains('Careful'));
       handle.dispose();
     });
@@ -147,7 +147,7 @@ void main() {
       handle.dispose();
     });
 
-    testWidgets('a downloading row says so — the ring used to be silent',
+    testWidgets('a downloading row says so - the ring used to be silent',
         (tester) async {
       final SemanticsHandle handle = tester.ensureSemantics();
       await _pump(tester, status: DownloadStatus.downloading);

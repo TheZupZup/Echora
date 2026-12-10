@@ -8,14 +8,14 @@
 | --- | --- |
 | Previous license | MPL-2.0 (through release **v0.2.4**) |
 | Current license | **AGPL-3.0-or-later** |
-| Active license text | [`LICENSE`](../../LICENSE) — unmodified GNU AGPLv3 |
+| Active license text | [`LICENSE`](../../LICENSE) - unmodified GNU AGPLv3 |
 | Preserved historical text | [`licenses/MPL-2.0.txt`](../licenses/MPL-2.0.txt) |
 | Public consent record | [issue #503](https://github.com/TheZupZup/Linthra/issues/503) |
 
 ### The three things this transition does and does not do
 
 1. **Old releases keep their old terms.** Every Linthra release and source tag
-   published before the relicensing commit — up to and including **v0.2.4** —
+   published before the relicensing commit - up to and including **v0.2.4** -
    was published under MPL-2.0 and **remains under MPL-2.0**. Relicensing going
    forward cannot retroactively change the terms a user already received. The
    MPL-2.0 text is preserved verbatim at
@@ -124,20 +124,20 @@ The transition was made in one reviewable change. The surfaces updated:
 
 **License texts**
 
-- `LICENSE` — replaced with the unmodified GNU AGPLv3 text.
-- `docs/licenses/MPL-2.0.txt` — the previous `LICENSE`, preserved byte-for-byte
+- `LICENSE` - replaced with the unmodified GNU AGPLv3 text.
+- `docs/licenses/MPL-2.0.txt` - the previous `LICENSE`, preserved byte-for-byte
   (SHA-256 `3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04`).
-- `docs/licenses/README.md` — explains the historical/current split.
+- `docs/licenses/README.md` - explains the historical/current split.
 
 **Project metadata and code**
 
-- `README.md` — badge and License section.
-- `CONTRIBUTING.md` — new contributions accepted under AGPL-3.0-or-later.
-- `native/linthra_core/Cargo.toml` — `license = "AGPL-3.0-or-later"`.
+- `README.md` - badge and License section.
+- `CONTRIBUTING.md` - new contributions accepted under AGPL-3.0-or-later.
+- `native/linthra_core/Cargo.toml` - `license = "AGPL-3.0-or-later"`.
 - `lib/features/settings/hub/about_screen.dart` and
-  `test/features/settings/hub/about_screen_test.dart` — the in-app License row.
-- `fastlane/metadata/android/en-US/full_description.txt` — the user-facing store text.
-- `metadata/io.github.thezupzup.linthra.yml` — `License: AGPL-3.0-or-later`
+  `test/features/settings/hub/about_screen_test.dart` - the in-app License row.
+- `fastlane/metadata/android/en-US/full_description.txt` - the user-facing store text.
+- `metadata/io.github.thezupzup.linthra.yml` - `License: AGPL-3.0-or-later`
   since the v0.2.5 release update, which advanced `CurrentVersion` to the first
   release cut from a post-transition source commit. Its `Builds` entries still
   name the pre-transition versions F-Droid actually built and are not
@@ -148,16 +148,16 @@ The transition was made in one reviewable change. The surfaces updated:
 - `docs/distribution/f-droid/build-recipe.md`, `docs/distribution/f-droid/readiness.md`, `docs/distribution/f-droid/submission.md`
 - `docs/distribution/google-play/listing.md`, `docs/distribution/google-play/readiness.md`
 - `docs/privacy-policy.md`, `docs/index.html`, `docs/privacy.html`
-- `docs/audits/dependency-licenses.md` — refreshed against the current inventory
+- `docs/audits/dependency-licenses.md` - refreshed against the current inventory
 - `docs/audits/license-transition.md` (this file), `docs/audits/relicensing-consent.md`
 
 **Deliberately left stating MPL-2.0**
 
-- `docs/release-notes/*` — these correctly describe releases actually published
+- `docs/release-notes/*` - these correctly describe releases actually published
   under MPL-2.0. Only their *links* were repointed from the top-level `LICENSE`
   (now AGPL) to the preserved `docs/licenses/MPL-2.0.txt`, so the stated fact and
   the text it links to agree.
-- `third_party/**` — third-party licenses and notices, untouched.
+- `third_party/**` - third-party licenses and notices, untouched.
 - Historical and compatibility discussion of MPL-2.0 in this file and in
   `docs/audits/dependency-licenses.md`.
 
@@ -176,7 +176,7 @@ Outcome, in brief:
 
 - The Dart/Flutter set (160 committed lockfile entries) is permissive throughout
   except one MPL-2.0 package, `dbus`, which is **not** marked "Incompatible With
-  Secondary Licenses" and is therefore combinable under MPL-2.0 §3.3 — the clause
+  Secondary Licenses" and is therefore combinable under MPL-2.0 §3.3 - the clause
   that names the AGPLv3 as a Secondary License.
 - The Linux/Flatpak media chain is **LGPL-2.1-or-later** at its most restrictive:
   FFmpeg `n9.0.1` built with neither `--enable-gpl` nor `--enable-nonfree`, and
@@ -193,7 +193,7 @@ The rules that governed the check, and still govern future dependency bumps:
 - `LGPL-2.1-only` needs care, whereas `LGPL-2.1-or-later` can be used via its upgrade
   path to LGPLv3;
 - the libmpv/FFmpeg chain's licensing depends on how it is *configured*, so it must be
-  re-confirmed whenever those pins move — not assumed from the previous build.
+  re-confirmed whenever those pins move - not assumed from the previous build.
 
 ## F-Droid
 
@@ -261,6 +261,6 @@ identity, the expected rule is simple: keep the source open as required by the a
 software license, and use a distinct name/branding so users do not mistake that build for
 one reviewed and published by the Linthra project.
 
-Independent distributions that build Linthra from source without materially changing it —
-F-Droid, Flathub, and Linux distribution packaging — are explicitly not asked to rebrand.
+Independent distributions that build Linthra from source without materially changing it -
+F-Droid, Flathub, and Linux distribution packaging - are explicitly not asked to rebrand.
 See [`TRADEMARKS.md`](../../TRADEMARKS.md) for the packaging carve-out.

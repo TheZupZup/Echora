@@ -6,13 +6,13 @@ import '../../l10n/l10n_context.dart';
 
 /// A small, subtle "now playing" marker for track rows.
 ///
-/// While playback is playing it animates as an equalizer — a few accent-coloured
+/// While playback is playing it animates as an equalizer - a few accent-coloured
 /// bars rising and falling; while paused it shows the same bars at rest, static.
 /// It uses Linthra's warm "live" accent so it reads natively as the active track.
 ///
 /// It stays cheap by design: a single [AnimationController] drives one
 /// [CustomPainter] (a single repaint boundary), and that controller only runs
-/// while [animating] — and never when the platform or user asks for reduced
+/// while [animating] - and never when the platform or user asks for reduced
 /// motion ([MediaQueryData.disableAnimations]). So a paused, off-screen, or
 /// reduce-motion indicator costs no frames and no battery.
 ///

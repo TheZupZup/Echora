@@ -15,7 +15,7 @@ final favoritesStoreProvider = Provider<FavoritesStore>((ref) {
 });
 
 /// The app's [FavoritesRepository]. The data-layer default is local-only (no
-/// remote gateways) — exactly what tests and offline use need; the composition
+/// remote gateways) - exactly what tests and offline use need; the composition
 /// root overrides it to sync with the signed-in servers (see
 /// `remoteFavoritesSyncOverride`). Disposed with the scope.
 final favoritesRepositoryProvider = Provider<FavoritesRepository>((ref) {

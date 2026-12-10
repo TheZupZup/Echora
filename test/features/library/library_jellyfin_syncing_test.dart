@@ -23,7 +23,7 @@ Future<void> _pumpLibrary(
   await tester.pumpWidget(
     ProviderScope(
       overrides: <Override>[
-        // An empty catalog — the case onboarding starts from.
+        // An empty catalog - the case onboarding starts from.
         musicLibraryRepositoryProvider
             .overrideWithValue(FakeMusicLibraryRepository()),
         jellyfinSyncControllerProvider

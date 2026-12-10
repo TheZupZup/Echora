@@ -6,20 +6,20 @@ enum JellyfinSyncStatus { idle, syncing, success, error }
 ///
 /// Branching on this (not on message text) lets the settings card show a
 /// reconnect prompt for an expired session, a "try again" for a server that's
-/// merely unreachable or briefly erroring, and a neutral fallback otherwise —
+/// merely unreachable or briefly erroring, and a neutral fallback otherwise -
 /// the user-facing states the sync is meant to surface.
 enum JellyfinSyncFailureReason {
-  /// The server couldn't be reached at all (offline, tunnel down) — confirmed by
+  /// The server couldn't be reached at all (offline, tunnel down) - confirmed by
   /// a follow-up reachability probe that *also* failed to reach it. Retrying
   /// later is the fix.
   serverUnreachable,
 
   /// The session/token was rejected (401/403). The fix is to sign in again, not
-  /// to retry the same sync — so the UI points at reconnect, not "Retry".
+  /// to retry the same sync - so the UI points at reconnect, not "Retry".
   signInRequired,
 
   /// The connection and session are fine (a reachability probe succeeded), but
-  /// the *library sync itself* didn't finish — a slow/large listing, a transient
+  /// the *library sync itself* didn't finish - a slow/large listing, a transient
   /// listing error, a partial response. The existing library is kept and the
   /// fix is simply to retry; crucially, this is NOT "server unreachable" and NOT
   /// "sign in again", so the UI stays calm and accurate.
@@ -38,7 +38,7 @@ enum JellyfinSyncFailureReason {
 ///
 /// Like every other state object in the app, this holds only display-safe
 /// values: a status, a friendly [message], how many tracks/playlists/favourites
-/// landed, how many items were skipped, and — on failure — a typed
+/// landed, how many items were skipped, and - on failure - a typed
 /// [failureReason]. It never carries a token, password, or streaming URL.
 class JellyfinSyncState {
   const JellyfinSyncState({
@@ -106,7 +106,7 @@ class JellyfinSyncState {
 
   /// How many items the last sync skipped because they were too malformed to
   /// map. A successful sync with a non-zero count is the "synced with skipped
-  /// items" outcome — usable music landed, a few entries were dropped.
+  /// items" outcome - usable music landed, a few entries were dropped.
   final int skippedCount;
 
   /// Whether the playlist part of the last sync failed (tracks may still have
@@ -116,14 +116,14 @@ class JellyfinSyncState {
   /// Whether the favourites part of the last sync failed.
   final bool favoritesFailed;
 
-  /// Why the last sync failed, when it did — so the UI can pick the right next
+  /// Why the last sync failed, when it did - so the UI can pick the right next
   /// step. Null unless [status] is [JellyfinSyncStatus.error].
   final JellyfinSyncFailureReason? failureReason;
 
   bool get isSyncing => status == JellyfinSyncStatus.syncing;
   bool get isError => status == JellyfinSyncStatus.error;
 
-  /// A success that nonetheless dropped some unparseable items — the calm
+  /// A success that nonetheless dropped some unparseable items - the calm
   /// "synced, but some items could not be synced" state.
   bool get syncedWithSkippedItems =>
       status == JellyfinSyncStatus.success && skippedCount > 0;
@@ -133,7 +133,7 @@ class JellyfinSyncState {
   bool get needsSignIn =>
       failureReason == JellyfinSyncFailureReason.signInRequired;
 
-  /// The connection/session checked out but the library sync failed — the calm
+  /// The connection/session checked out but the library sync failed - the calm
   /// "your music is still here, try again" state. Lets the UI reassure the user
   /// the server is fine and the existing library is intact.
   bool get connectionOkButSyncFailed =>

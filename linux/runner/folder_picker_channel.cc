@@ -24,7 +24,7 @@ static constexpr const char* kChooserUnavailableError = "chooser_unavailable";
 // A second pick while one is already open. Refused rather than stacking two
 // dialogs (or, under the portal, two host-side requests).
 static constexpr const char* kPickInProgressError = "pick_in_progress";
-// The user picked something that is not a local path — a network share or a
+// The user picked something that is not a local path - a network share or a
 // virtual location `dart:io` cannot walk or write.
 static constexpr const char* kUnsupportedLocationError = "unsupported_location";
 
@@ -160,7 +160,7 @@ static void folder_picker_method_call_cb(FlMethodChannel* channel,
     }
   }
   if (initial_directory != nullptr && initial_directory[0] != '\0') {
-    // Only ever a starting point — the user can navigate anywhere. Under the
+    // Only ever a starting point - the user can navigate anywhere. Under the
     // portal the host-side chooser resolves it, so a path that does not exist
     // in this sandbox is not an error, just an unused suggestion.
     gtk_file_chooser_set_current_folder(GTK_FILE_CHOOSER(chooser),

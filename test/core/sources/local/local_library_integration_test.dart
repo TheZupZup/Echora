@@ -10,7 +10,7 @@ import 'package:linthra/core/sources/local/saf_document_lister.dart';
 
 /// End-to-end checks that a *locally mapped* track (built by the real
 /// [LocalTrackMapper], not a hand-made [Track]) flows through the same grouping
-/// and unification the server sources use — so local music indexes like a real
+/// and unification the server sources use - so local music indexes like a real
 /// source rather than a flat file list.
 
 /// A Jellyfin-shaped catalog track: an opaque `jellyfin:<id>` uri and full tags.

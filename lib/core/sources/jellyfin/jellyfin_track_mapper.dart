@@ -21,7 +21,7 @@ import 'jellyfin_endpoints.dart';
 /// [Track.albumId] is namespaced the same way as [Track.uri] (`jellyfin:` +
 /// the server's `AlbumId`), so it can never collide with another provider's
 /// album id in `library_grouping.dart`. [Track.albumArtistName] is Jellyfin's
-/// own `AlbumArtist`, passed through as-is — both let a collaboration track
+/// own `AlbumArtist`, passed through as-is - both let a collaboration track
 /// (whose per-track [Track.artistName] differs from the rest of the album's)
 /// still group under the one album it belongs to.
 abstract final class JellyfinTrackMapper {

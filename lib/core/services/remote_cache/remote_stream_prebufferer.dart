@@ -14,7 +14,7 @@ import 'remote_playback_cache.dart';
 ///
 /// "Aggressive but safe" prebuffering:
 ///  - [prepare] warms the **current** remote track (so a resume/retry is ready)
-///    and the **next** queue item(s) before a transition — more eager than
+///    and the **next** queue item(s) before a transition - more eager than
 ///    warming only the immediate next, which is what reduces the cut when a user
 ///    skips quickly or a track rolls over on a flaky connection.
 ///  - [preload] (the [StreamPreloader] seam) warms a single track, so existing

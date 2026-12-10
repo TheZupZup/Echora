@@ -10,10 +10,10 @@ import 'package:path/path.dart' as p;
 /// The updater is allowed to do exactly one thing per tool: notice that a newer
 /// stable release exists *on the major line this repository already ships* and
 /// propose that one version number. Everything else about it is a safety
-/// boundary —
+/// boundary -
 ///
 ///   * it reads official, machine-readable, first-party release indexes, and
-///     only bare `MAJOR.MINOR.PATCH` releases from them — never a prerelease;
+///     only bare `MAJOR.MINOR.PATCH` releases from them - never a prerelease;
 ///   * it treats "newest on our major" and "newest overall" as two independent
 ///     answers, so a new major can never hide a later patch on the line we
 ///     ship, and a later patch can never smuggle in a major;
@@ -589,7 +589,7 @@ void main() {
     });
 
     test('an index that never mentions our own major line is rejected', () {
-      // Not "the tool dropped a line" — an index that has no 8.x at all is not
+      // Not "the tool dropped a line" - an index that has no 8.x at all is not
       // describing the tool we think it is, and acting on it would be acting
       // on data we cannot read.
       final _Run run = _runWithIndex(
@@ -695,7 +695,7 @@ void main() {
     };
 
     forbidden.forEach((String path, String why) {
-      test('$path is rejected for every automatic toolchain kind — $why', () {
+      test('$path is rejected for every automatic toolchain kind - $why', () {
         for (final String kind in _tools) {
           final ProcessResult r =
               _runFileGuard(fileGuard, kind, <String>[ownFile[kind]!, path]);
@@ -806,7 +806,7 @@ void main() {
       expect(r.exitCode, 2, reason: r.describe());
       expect(r.stderr, contains('Kotlin Gradle plugin'),
           reason: 'The failure must name what was moved that should not have '
-              'been — the two pins share android/settings.gradle, so this is '
+              'been - the two pins share android/settings.gradle, so this is '
               'the case a filename allowlist cannot catch.');
     });
 
@@ -1116,7 +1116,7 @@ void main() {
 
         expect(sandbox.fileGuard(fileGuard, 'agp').exitCode, 0,
             reason: 'Only settings.gradle changed, so the filename allowlist '
-                'is happy — which is exactly the blind spot.');
+                'is happy - which is exactly the blind spot.');
         final _Run content = sandbox.contentGuard(diffGuard, 'agp');
         expect(content.exitCode, isNot(0), reason: content.describe());
         expect(content.stderr, contains('Kotlin Gradle plugin'));
@@ -1207,7 +1207,7 @@ void main() {
           reason: 'The PR target must come from the current major line.');
       expect(job.contains(r'results)[matrix.tool].latest }}'), isFalse,
           reason: 'The overall newest release must never become the PR target '
-              '— that is how a major would sneak into a pin.');
+              '- that is how a major would sneak into a pin.');
     });
 
     test('it refuses a target that is not on the pinned major', () {
@@ -1285,7 +1285,7 @@ void main() {
           reason: 'Which files moved, checked before a commit exists.');
       expect(job,
           contains(r'check_toolchain_pin_diff.py --kind "$TOOL" --base HEAD'),
-          reason: 'What changed inside them, checked before a commit exists — '
+          reason: 'What changed inside them, checked before a commit exists - '
               'this is the half a filename cannot do.');
     });
 
@@ -1435,7 +1435,7 @@ void main() {
         () {
       expect(ci, contains(r'kind="${HEAD_REF#toolchain/}"'),
           reason: 'toolchain/agp must be checked as an AGP update and nothing '
-              'else — the branch name is what decides which pin may move.');
+              'else - the branch name is what decides which pin may move.');
     });
 
     test('the earlier guards still run on their own branches', () {
@@ -1462,7 +1462,7 @@ void main() {
         'toolchain/',
       ]) {
         expect(fixer, contains('"\$head_branch" == $prefix*'),
-            reason: 'A toolchain update that breaks CI must stay broken — the '
+            reason: 'A toolchain update that breaks CI must stay broken - the '
                 'red is the signal. Missing: $prefix');
       }
     });
@@ -1499,7 +1499,7 @@ void main() {
     test('it no longer claims the Android toolchain is unautomated', () {
       expect(
           docs.contains(
-              'The rest of the toolchain — Gradle, AGP, Kotlin and the JDK — is not automated'),
+              'The rest of the toolchain - Gradle, AGP, Kotlin and the JDK - is not automated'),
           isFalse,
           reason:
               'docs/development/dependency-updates.md still says Gradle, AGP and '
@@ -1712,7 +1712,7 @@ _Run _runDiffGuard(String script, String kind, String before, String after) {
 }
 
 // Pin readers and rewriters used to build fixtures out of the repository's real
-// files. They are deliberately independent of scripts/toolchain_pins.py — a
+// files. They are deliberately independent of scripts/toolchain_pins.py - a
 // test that reused the implementation could not catch the implementation being
 // wrong.
 final RegExp _agpRe =
@@ -1822,7 +1822,7 @@ class _GitSandbox extends _Sandbox {
         .split('\n')
         .where((String line) => line.trim().isNotEmpty)
         .toList();
-    // Untracked files never show up in `git diff`, so add them first — the
+    // Untracked files never show up in `git diff`, so add them first - the
     // updater's own pipeline runs against an index, not a bare working tree.
     final ProcessResult untracked =
         _git(<String>['ls-files', '--others', '--exclude-standard']);

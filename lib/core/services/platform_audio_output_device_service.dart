@@ -9,7 +9,7 @@ import 'noop_audio_output_device_service.dart';
 ///
 /// This is the one place that knows about the platform split, mirroring
 /// [PlatformShareService]. Linux gets [LinuxAudioOutputDeviceService], which
-/// drives libmpv's `audio-device`; every other platform — Android included —
+/// drives libmpv's `audio-device`; every other platform - Android included -
 /// gets [NoopAudioOutputDeviceService], so the system keeps owning output
 /// routing there and the Settings card is simply not shown.
 class PlatformAudioOutputDeviceService implements AudioOutputDeviceService {

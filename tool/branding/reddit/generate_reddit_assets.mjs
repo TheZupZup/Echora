@@ -1,4 +1,4 @@
-// Linthra — Reddit brand assets generator.
+// Linthra - Reddit brand assets generator.
 // Renders a community icon and a wide banner in three brand "skins"
 // (classic / mono / community) from one source of truth: the canonical
 // violet→orange four-bar equalizer mark and the app's exact palette.
@@ -30,7 +30,7 @@ const FONT_DIR = process.argv[3] || path.join(__dirname, 'fonts');
 mkdirSync(OUT, { recursive: true });
 
 // ---------------------------------------------------------------------------
-// Brand palette — mirrors lib/app/colors.dart and tool/branding/linthra_icon.svg
+// Brand palette - mirrors lib/app/colors.dart and tool/branding/linthra_icon.svg
 // ---------------------------------------------------------------------------
 const C = {
   bgTop: '#1C1730', bgBottom: '#100E18',     // squircle / banner backdrop
@@ -39,7 +39,7 @@ const C = {
   ink: '#F6F7FB', inkSoft: '#D8D5E8', inkMuted: '#9E9CB0',
 };
 
-// Canonical equalizer mark — four rounded bars in 512 user-space (verbatim from
+// Canonical equalizer mark - four rounded bars in 512 user-space (verbatim from
 // tool/branding/linthra_icon.svg). One violet→orange sweep across their shared
 // vertical span (y 75.8 → 391.2) so the mark reads as a single motion.
 const BARS = [
@@ -109,7 +109,7 @@ const SKINS = {
 };
 
 // ---------------------------------------------------------------------------
-// ICON — 512×512, designed for Reddit's circular community-icon crop
+// ICON - 512×512, designed for Reddit's circular community-icon crop
 // ---------------------------------------------------------------------------
 function icon(skinId) {
   const s = SKINS[skinId];
@@ -168,7 +168,7 @@ function icon(skinId) {
 }
 
 // ---------------------------------------------------------------------------
-// Banner — 1920×384 (Reddit community banner). Content centred for mobile crop.
+// Banner - 1920×384 (Reddit community banner). Content centred for mobile crop.
 // ---------------------------------------------------------------------------
 function spectrum(cx, baseline, totalW, opacity, color, seed) {
   // A faint full-width equalizer spectrum, fading at both edges.

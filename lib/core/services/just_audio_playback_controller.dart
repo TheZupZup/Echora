@@ -29,7 +29,7 @@ import 'stream_recovery_rules.dart';
 import 'track_end.dart';
 
 /// Notified when a track finishes playing (reaches its natural end), so play
-/// history can be recorded. Carries only the catalog [Track] — never a resolved
+/// history can be recorded. Carries only the catalog [Track] - never a resolved
 /// or authenticated stream URL.
 typedef TrackCompletionCallback = void Function(Track track);
 
@@ -81,7 +81,7 @@ enum AudioFocusAction {
   /// A permanent loss (another media app took focus): pause and stay paused.
   pausePermanent,
 
-  /// Focus regained — resume only if a transient loss had armed it. Always
+  /// Focus regained - resume only if a transient loss had armed it. Always
   /// restores the engine volume first, so a prior duck can never linger.
   resume,
 
@@ -139,13 +139,13 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   ///
   /// `handleInterruptions: false` deliberately turns *off* just_audio's built-in
   /// audio-focus handling. That handler pauses on a focus loss but then calls
-  /// `play()` again on focus *regain* — so after a transient interruption (a
+  /// `play()` again on focus *regain* - so after a transient interruption (a
   /// notification, another app briefly taking focus, or the focus churn some
   /// OEMs emit on screen on/off and around battery-saver/Doze) the engine
   /// resumes on its own, underneath the controller and media session. That is
   /// the "music starts/resumes by itself when the screen turns on / when I
   /// switch apps" regression. [_wireAudioFocus] takes over: it pauses on a real
-  /// focus loss and *never* auto-resumes — only an explicit user / media-session
+  /// focus loss and *never* auto-resumes - only an explicit user / media-session
   /// play resumes.
   static AudioPlayer _defaultPlayer() => AudioPlayer(
         audioLoadConfiguration: _streamBuffering,
@@ -155,7 +155,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// Buffering tuned for remote streams so a brief network hiccup is absorbed
   /// instead of stalling playback: a generous look-ahead (up to ~2 minutes), a
   /// healthy minimum to resume on after a stall, and a quick initial start.
-  /// Applied to the default engine only — an injected player (tests, or a future
+  /// Applied to the default engine only - an injected player (tests, or a future
   /// custom engine) is left untouched. just_audio exposes ExoPlayer's
   /// `LoadControl` here; there is no lower-level per-request buffer-size knob, so
   /// resilience also comes from the retry/recovery and preload paths.
@@ -237,8 +237,8 @@ class JustAudioPlaybackController implements LocalPlaybackController {
 
   /// An optional resolver used to retry a track via streaming when its
   /// offline-cache file fails to open (reclaimed after the existence check,
-  /// corrupt, or an unreadable codec). It resolves *past* the offline cache —
-  /// the same router the offline-first resolver falls through to on a miss — so
+  /// corrupt, or an unreadable codec). It resolves *past* the offline cache -
+  /// the same router the offline-first resolver falls through to on a miss - so
   /// a cached copy that won't play falls back to the live stream instead of
   /// erroring, even for a single-source track with no sibling copy. Null (the
   /// default, and in tests) keeps the original behavior: a failed load simply
@@ -396,8 +396,8 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// How long the foreground service may be held across a transient-focus pause
   /// before it is demoted anyway.
   ///
-  /// Long enough to cover what a transient loss actually is in the field — a
-  /// navigation prompt, an assistant, a notification read-out, a short call — so
+  /// Long enough to cover what a transient loss actually is in the field - a
+  /// navigation prompt, an assistant, a notification read-out, a short call - so
   /// those still recover in the background without reopening the app. Bounded so
   /// the "held while paused" wake lock the pre-#499 configuration kept
   /// indefinitely now has a worst case, including when the interrupting app dies
@@ -407,8 +407,8 @@ class JustAudioPlaybackController implements LocalPlaybackController {
 
   /// Whether another app currently holds a *duckable* transient focus
   /// (`AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK`), so the engine volume is attenuated
-  /// to [_duckVolumeFactor]. Set on the duck, and cleared — with the volume
-  /// restored — on the matching unduck and, as a safety net, on any focus
+  /// to [_duckVolumeFactor]. Set on the duck, and cleared - with the volume
+  /// restored - on the matching unduck and, as a safety net, on any focus
   /// regain or a pause. So a navigation prompt / assistant lowers the music
   /// briefly instead of either silencing it or leaving it stuck quiet once
   /// focus returns. Exposed read-only for tests via [isDuckedForTesting].
@@ -423,7 +423,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// A pending transient-loss pause awaiting [focusPauseDebounce]. A brief
   /// screen-off / Doze focus *blip* (a loss immediately followed by a regain,
   /// which some OEMs emit when the screen turns off) is cancelled here before it
-  /// ever pauses — so the foreground media service is never demoted and the OS
+  /// ever pauses - so the foreground media service is never demoted and the OS
   /// can't freeze background playback (which would only recover on reopening the
   /// app). Null when no transient loss is in flight.
   Timer? _pendingFocusPause;
@@ -444,8 +444,8 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   // half the time. Every focus-driven engine effect now runs through one chain
   // so they apply strictly in order (a pause fully settles before the following
   // resume). Transport actions also carry the [_focusEpoch] they were queued at:
-  // any newer focus decision bumps the epoch, so an older queued pause/play — or
-  // a debounce timer that fires late — is skipped instead of clobbering the
+  // any newer focus decision bumps the epoch, so an older queued pause/play - or
+  // a debounce timer that fires late - is skipped instead of clobbering the
   // newer intent. Net effect: the final engine state is a deterministic function
   // of the *last* focus decision, regardless of event ordering or timing.
   Future<void> _focusChain = Future<void>.value();
@@ -473,8 +473,8 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   // The listener's own volume and mute, owned here like shuffle and repeat: they
   // are session-wide modes, not properties of the loaded source, so they survive
   // track changes, a cast handoff, and a post-suspend reload. They are kept
-  // apart from the engine's level on purpose — normalization and ducking
-  // attenuate what is heard without ever moving the listener's slider — and are
+  // apart from the engine's level on purpose - normalization and ducking
+  // attenuate what is heard without ever moving the listener's slider - and are
   // folded together with those in [_engineVolume].
   double _volume = 1.0;
   bool _muted = false;
@@ -579,14 +579,14 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   bool _disposed = false;
 
   // Guards against overlapping playback transitions. Every action that changes
-  // what's playing — skip to next/previous, jump within the queue or history,
-  // load a new queue, restart, resume after a cast handoff, or seek — bumps this
+  // what's playing - skip to next/previous, jump within the queue or history,
+  // load a new queue, restart, resume after a cast handoff, or seek - bumps this
   // counter; the in-flight [_playCurrent] captures it at its start and abandons
   // its async result (resolve + engine load) the moment the counter moves on. So
   // when the user rapidly skips, only the latest action's track is ever loaded,
   // emitted, or played: a stale resolve that finishes late can't override the
   // track they actually landed on. The queue itself stays correct independently
-  // of this — its mutations are synchronous — so this only gates the async
+  // of this - its mutations are synchronous - so this only gates the async
   // load/playback, never the queue order.
   int _playbackGeneration = 0;
 
@@ -724,7 +724,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   // The latest engine position awaiting a coalesced flush, and the timer that
   // flushes it. The engine's positionStream can fire several times a second
   // (more in bursts during seeking/buffering); emitting a new state for every
-  // raw tick floods the unified stream — and the UI, media session, and
+  // raw tick floods the unified stream - and the UI, media session, and
   // pre-cache services hanging off it. These coalesce position onto a steady
   // cadence; status/duration/track changes still emit immediately.
   Duration? _pendingPosition;
@@ -780,7 +780,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// resume-after-any-loss behaviour.
   ///
   /// Best-effort and platform-gated: only the engine we created manages focus,
-  /// and only on a real Android/iOS device — a test host or desktop has no
+  /// and only on a real Android/iOS device - a test host or desktop has no
   /// audio_session platform, so it stays inert (and unit tests never touch the
   /// platform channel). The classification is the pure [audioFocusAction]; the
   /// loud-output guard is [_onBecomingNoisy].
@@ -795,7 +795,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
       final AudioSession session = await AudioSession.instance;
       // `androidWillPauseWhenDucked: true` stops the OS from *silently*
       // auto-ducking (and, on some devices, never restoring) our stream when
-      // any other app grabs `AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK` — the
+      // any other app grabs `AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK` - the
       // "another app takes focus and Linthra keeps playing but goes silent"
       // bug. With it set, the duck is delivered to our interruption handler
       // instead, so we own the volume change deterministically and always
@@ -815,18 +815,18 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   }
 
   /// Reacts to an audio-focus [event] for the on-device engine, following the
-  /// standard Android contract — *not* just_audio's resume-after-any-loss.
+  /// standard Android contract - *not* just_audio's resume-after-any-loss.
   ///
   /// The crucial distinction (encoded by audio_session in the event type):
   ///  - a **transient** loss (a call, a notification or lock sound briefly
-  ///    grabbing focus) pauses and, when focus returns, *resumes* — but only if
+  ///    grabbing focus) pauses and, when focus returns, *resumes* - but only if
   ///    we were actually playing. A momentary screen-off interruption to
   ///    background playback recovers instead of becoming a stuck pause.
   ///  - a **permanent** loss (another media app took focus for good) pauses and
   ///    **stays** paused; returning to Linthra must not auto-resume.
   ///  - a plain screen-on / app-return / exit-Doze emits *no* focus loss at all
   ///    (focus is independent of screen state), and a bare regain with nothing
-  ///    to resume is ignored — so the screen turning on never starts playback.
+  ///    to resume is ignored - so the screen turning on never starts playback.
   ///
   /// While suspended a cast receiver owns the audio and the engine is parked, so
   /// a local focus change is ignored. Each branch leaves a secret-free
@@ -907,7 +907,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// becomes the latest transport intent: any older pause/play still queued (or
   /// a debounce timer that fires late and enqueues a now-stale pause) is skipped
   /// instead of clobbering it. Crucially the epoch is bumped only when a *new*
-  /// transport is queued — a no-op recovery (e.g. an `ignored` regain) leaves a
+  /// transport is queued - a no-op recovery (e.g. an `ignored` regain) leaves a
   /// resume another path just queued intact, so two recovery paths racing still
   /// converge on playing.
   void _enqueueTransport(Future<void> Function() action) {
@@ -941,7 +941,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   ///
   /// `_player.play()`'s future completes only when playback *ends*, so awaiting
   /// it on the serialized chain would keep the chain occupied for the rest of
-  /// the track — every later focus action (a new pause, a duck, a volume
+  /// the track - every later focus action (a new pause, a duck, a volume
   /// restore) would be blocked until the song finished (e.g. a phone call after
   /// a recovered prompt would play through). Fire it without awaiting; the chain
   /// still guarantees the resume is *issued* only after any preceding pause has
@@ -968,7 +968,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// Queues the engine volume for the current duck state on the same serialized
   /// chain (so it never overlaps a pause/play). Not epoch-guarded, so a duck
   /// and its restore both apply in order and the last (full volume on recovery)
-  /// wins — Linthra can never be left stuck ducked.
+  /// wins - Linthra can never be left stuck ducked.
   ///
   /// The level is read when the step runs, not when it is queued: a volume
   /// change pushed to the engine in between (the listener's slider, in the
@@ -993,7 +993,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   void onAudioInterruption(AudioInterruptionEvent event) =>
       _onAudioInterruption(event);
 
-  /// Whether the engine volume is currently attenuated by an active duck — so a
+  /// Whether the engine volume is currently attenuated by an active duck - so a
   /// test can assert the duck/restore lifecycle.
   @visibleForTesting
   bool get isDuckedForTesting => _ducked;
@@ -1064,7 +1064,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
       StabilityDiagnostics.playbackError('suspend-resume-recovery');
       _reconnect.giveBack();
       // Re-resolve (fresh tokenized URL after a long sleep) and reload on the
-      // *same* engine — never a second player, so playback cannot duplicate.
+      // *same* engine - never a second player, so playback cannot duplicate.
       await _playCurrent(
         startAt: _state.position,
         autoplay: true,
@@ -1089,7 +1089,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// Note: because the session is configured with `androidWillPauseWhenDucked:
   /// true` (see [_attachAudioSession]), audio_session converts a real
   /// `AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK` into a `pause` event rather than a
-  /// `duck` — so on a live Android device a duckable transient is handled as a
+  /// `duck` - so on a live Android device a duckable transient is handled as a
   /// transient pause (and the matching regain resumes). The `duck`/`unduck`
   /// branches still exist for iOS and any caller that ducks explicitly, and keep
   /// the volume-restore contract honest there.
@@ -1133,18 +1133,18 @@ class JustAudioPlaybackController implements LocalPlaybackController {
         playerState.processingState == ProcessingState.loading) {
       _loadingReportedAttempt = _sourceAttempt;
     }
-    // just_audio pushes a fresh, default PlaybackEvent — whose processingState
-    // is `idle` — synchronously at the *start* of every setAudioSource/setUrl
+    // just_audio pushes a fresh, default PlaybackEvent - whose processingState
+    // is `idle` - synchronously at the *start* of every setAudioSource/setUrl
     // call, before the new source begins loading. That happens on every track
     // transition and every mid-stream retry reload, while `playing` is still
     // true. Forwarding that idle would make the media session report
     // `playing: false` + `idle` mid-transition, demoting audio_service's
     // foreground media service (and dropping the CPU/Wi-Fi wake locks it holds)
-    // at the exact moment a new track loads with the screen off — letting the
+    // at the exact moment a new track loads with the screen off - letting the
     // OS freeze the backgrounded process so audio only resumes when the app is
     // reopened (the screen-off cutout bug). The controller is the sole
     // authority on going idle: it starts idle and emits its own idle from
-    // stop(), so a raw engine idle is never needed here — drop it so a reload
+    // stop(), so a raw engine idle is never needed here - drop it so a reload
     // can never demote the service. Buffering/loading still flow through (they
     // map to a still-`playing` session) and a real pause/completion/error is
     // unaffected.
@@ -1281,7 +1281,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// position; when that is exhausted, sibling source candidates are tried once
   /// at the same position. An auth/format failure (or an exhausted fallback)
   /// shows a friendly, secret-free message. The raw [error] (which can carry a
-  /// tokenized URL) is never logged or surfaced — only its classification is
+  /// tokenized URL) is never logged or surfaced - only its classification is
   /// used.
   ///
   /// What an error means depends on what is playing: see [_interruptionFor].
@@ -1522,7 +1522,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   }
 
   /// Arms the buffering watchdog only when status is already mid-stream
-  /// buffering or reconnecting — never for initial [PlaybackStatus.loading].
+  /// buffering or reconnecting - never for initial [PlaybackStatus.loading].
   void _armBufferingWatchdogIfBuffering() {
     if (_state.status != PlaybackStatus.buffering &&
         _state.status != PlaybackStatus.reconnecting) {
@@ -1652,7 +1652,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// Maps the engine's (playing, processingState) pair to a [PlaybackStatus].
   ///
   /// The key distinction: `buffering` *while the engine wants to play* is a
-  /// mid-stream re-buffer ([PlaybackStatus.buffering] — a calm "Buffering…"
+  /// mid-stream re-buffer ([PlaybackStatus.buffering] - a calm "Buffering…"
   /// hint, not a frozen player), whereas `loading`, or buffering *before* the
   /// first play, is still the initial preparing state ([PlaybackStatus.loading]).
   @visibleForTesting
@@ -1701,7 +1701,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
         // can't show a skip that isn't pending or hide one that is.
         .withAutoSkip(_pendingAutoSkip);
     // [force] bypasses the equality guard for a state that differs only in a way
-    // PlaybackState == can't see — namely a same-bare-id provider swap, where
+    // PlaybackState == can't see - namely a same-bare-id provider swap, where
     // Track == compares only the bare id (jellyfin:101 == subsonic:101), so the
     // new state compares equal even though a different provider's copy is now
     // playing. Without it the update would be dropped and UI/reporting would keep
@@ -1834,7 +1834,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
     _queue = updated;
     _dropAutoSkipWithoutTarget();
     // Only the up-next list shrank; the current track and its audio are
-    // untouched — no reload, no restart.
+    // untouched - no reload, no restart.
     _emit(_state.copyWith(upNext: _queue.upNext));
   }
 
@@ -2052,7 +2052,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
     if (enabled == _shuffleEnabled) return;
     _shuffleEnabled = enabled;
     // Reorder in place: the current track keeps playing; only the up-next list
-    // (and whether a previous track now exists) changes — no reload.
+    // (and whether a previous track now exists) changes - no reload.
     _queue = enabled ? _queue.shuffled(_random) : _queue.unshuffled();
     _dropAutoSkipWithoutTarget();
     _emit(_state.copyWith(
@@ -2154,7 +2154,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
 
   /// The engine volume (0.0–1.0) to use for [track] given whether normalization
   /// is on. With it off, or no track loaded, returns 1.0 (full, untouched).
-  /// With it on, returns the track's safe ReplayGain multiplier — attenuation
+  /// With it on, returns the track's safe ReplayGain multiplier - attenuation
   /// only and clip-safe (see [ReplayGain.linearVolume]).
   @visibleForTesting
   static double volumeFor(Track? track, {required bool normalizeVolume}) {
@@ -2182,8 +2182,8 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// on), the listener's own level (zero while muted), and the duck factor while
   /// another app holds a duckable transient focus.
   ///
-  /// They multiply rather than override each other — halving the volume of an
-  /// already-normalized track means half of *that* — and every factor is at
+  /// They multiply rather than override each other - halving the volume of an
+  /// already-normalized track means half of *that* - and every factor is at
   /// most 1.0, so the result can never exceed full volume or amplify anything.
   @visibleForTesting
   static double engineVolumeFor(
@@ -2444,7 +2444,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
       rethrow;
     }
 
-    // Superseded while resolving/loading — a newer skip, play or stop bumped
+    // Superseded while resolving/loading - a newer skip, play or stop bumped
     // the generation (outcome is null when it raced before the engine load, or
     // the counter moved on after it returned). Drop this stale result without
     // touching the queue, the emitted state, or playback: the newer transition
@@ -2494,7 +2494,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
         hasPrevious: _queue.hasPrevious,
       ),
       // A same-bare-id provider swap leaves every field equal under
-      // PlaybackState == (Track == is by bare id), so force the emission —
+      // PlaybackState == (Track == is by bare id), so force the emission -
       // otherwise UI/reporting keep showing the failed provider's copy.
       force: swapped,
     );
@@ -2725,7 +2725,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
     if (start) unawaited(_player.play());
   }
 
-  /// Tries [candidates] in order — **at most once each** — resolving, loading
+  /// Tries [candidates] in order - **at most once each** - resolving, loading
   /// and starting ([start]) the first that works, returning it with its
   /// resolved source. A copy works once it has started: one that opens and
   /// then fails before it starts is moved on from like one that won't open.
@@ -2738,7 +2738,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// the generic "any available source" message. It makes a single pass and
   /// never retries, so it always terminates.
   ///
-  /// Returns null instead — without loading anything — when a newer playback
+  /// Returns null instead - without loading anything - when a newer playback
   /// transition supersedes [generation] (the captured [_playbackGeneration])
   /// before a resolved candidate reaches the engine, so a stale rapid-skip can't
   /// hand the engine a track the user has already moved past. Null is distinct
@@ -2820,7 +2820,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   /// Re-resolves [candidate] through the streaming fallback resolver and loads
   /// and starts it, for when its first resolution was an offline-cache file
   /// the engine wouldn't open or start (#832). This is the "a cache failure
-  /// falls back to streaming" guarantee — it works even for a single-source
+  /// falls back to streaming" guarantee - it works even for a single-source
   /// track with no sibling copy, because it re-resolves the *same* track past
   /// the cache.
   ///
@@ -2884,7 +2884,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
       // setUrl handles file://, content:// (Android), and https:// URIs alike,
       // so local files, SAF documents, and remote streams share one path. The
       // resolver guarantees this is never a bare `jellyfin:`/`subsonic:` scheme
-      // — that is turned into an authenticated stream URL before it gets here.
+      // - that is turned into an authenticated stream URL before it gets here.
       _engineSourceGeneration = generation;
       _engineUri = resolved.uri;
       _abandonedSourceGeneration = null;
@@ -3539,7 +3539,7 @@ class JustAudioPlaybackController implements LocalPlaybackController {
   }) async {
     if (tracks.isEmpty) return;
     // Crash restore must never surprise-start audio, even if a cast handoff
-    // left the engine suspended — clear that flag and load paused.
+    // left the engine suspended - clear that flag and load paused.
     _suspended = false;
     _failureStreak.clear();
     _shuffleEnabled = shuffleEnabled;

@@ -4,17 +4,17 @@ import '../../core/models/subsonic_session.dart';
 import 'backup_models.dart';
 
 /// Projects a live, secret-bearing session into the **non-secret** backup
-/// server model — the single place the "settings, not secrets" rule is enforced
+/// server model - the single place the "settings, not secrets" rule is enforced
 /// in code.
 ///
 /// Why this exists as a separate, deliberate projection (and not a reuse of each
 /// session's `toJson()`): a session's own `toJson()` *includes* its credential
-/// on purpose — its only caller is the encrypted on-device store. Routing that
+/// on purpose - its only caller is the encrypted on-device store. Routing that
 /// through a plaintext backup would leak the token. These mappers instead copy
 /// out only the fields the format documents and **structurally cannot** carry a
 /// secret, because [BackupServer] has no field for one. `backup_security_test.dart`
 /// feeds these mappers sessions full of sentinel secrets and asserts none of
-/// them — nor the device-/session-specific ids — ever reach the exported JSON,
+/// them - nor the device-/session-specific ids - ever reach the exported JSON,
 /// so a future field added to a session can't silently start leaking.
 ///
 /// This file is the only part of the backup feature that depends on the app's

@@ -31,7 +31,7 @@ import 'mpris_rust.dart';
 /// and for a local one it is the user's file path. Either way it would be
 /// readable by every process on the session bus, and no shell needs it to draw
 /// a now-playing card. `mpris:artUrl` is filtered the same way the Android media
-/// session filters `MediaItem.artUri` — a platform-loadable cover, or the
+/// session filters `MediaItem.artUri` - a platform-loadable cover, or the
 /// already-cached local copy, never an app-internal reference and never a
 /// credentialed URL.
 class MprisPlayerObject extends DBusObject {
@@ -46,7 +46,7 @@ class MprisPlayerObject extends DBusObject {
   static const String rootInterface = 'org.mpris.MediaPlayer2';
   static const String playerInterface = 'org.mpris.MediaPlayer2.Player';
 
-  /// The installed desktop entry, minus its `.desktop` suffix — how a shell
+  /// The installed desktop entry, minus its `.desktop` suffix - how a shell
   /// finds Linthra's icon and name. Must stay the app id
   /// `linux/packaging/<app id>.desktop` is installed under.
   static const String desktopEntry = 'io.github.thezupzup.linthra';

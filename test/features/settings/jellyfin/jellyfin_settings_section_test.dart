@@ -94,7 +94,7 @@ void main() {
       await _pumpConnected(tester,
           verifyError: JellyfinException.notReachable());
 
-      // The user is told the tracks are hidden, not lost — the whole point of
+      // The user is told the tracks are hidden, not lost - the whole point of
       // #536, where removing the connection was the only apparent way out.
       expect(find.textContaining("can't be reached right now"), findsOneWidget);
       expect(find.textContaining('Nothing was deleted'), findsOneWidget);

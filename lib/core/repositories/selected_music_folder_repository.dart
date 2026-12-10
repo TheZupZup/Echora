@@ -6,7 +6,7 @@
 /// app restarts without any layer reaching into another's concerns.
 ///
 /// The selection is an ordered list because a desktop library is often spread
-/// over several places — an internal music folder, an external drive, a NAS
+/// over several places - an internal music folder, an external drive, a NAS
 /// mount. Android keeps exactly one entry: a SAF tree grant or the device
 /// library sentinel, neither of which combines with anything else.
 abstract interface class SelectedMusicFolderRepository {

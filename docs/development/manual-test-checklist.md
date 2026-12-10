@@ -1,6 +1,6 @@
 # Manual Android QA checklist
 
-Linthra's automated suite (`flutter test`) covers the logic seams — controllers,
+Linthra's automated suite (`flutter test`) covers the logic seams - controllers,
 repositories, resolvers, the cache policy, the media-browser tree, cast routing.
 What it **can't** cover is the real device: the audio engine, the platform media
 session, Chromecast on a LAN, Android Auto in a car/head-unit, and the SAF file
@@ -30,10 +30,10 @@ Legend: ☑ = verified on a real device for the current alpha · ☐ = re-verify
 ## 1. Startup / lifecycle
 
 - ☐ Cold start lands on the Library with no crash and no flash of error.
-- ☐ Background the app during playback, return — playback continues, position is
+- ☐ Background the app during playback, return - playback continues, position is
   correct, the controller/engine were **not** recreated (audio doesn't restart).
-- ☐ Kill the app from recents and reopen — it relaunches cleanly. *(Known
-  limitation: the play queue/position is not restored across a kill — see
+- ☐ Kill the app from recents and reopen - it relaunches cleanly. *(Known
+  limitation: the play queue/position is not restored across a kill - see
   "Known limitations".)*
 - ☐ Returning to the foreground while casting re-syncs the shown position and
   never starts a second local stream.
@@ -52,7 +52,7 @@ Legend: ☑ = verified on a real device for the current alpha · ☐ = re-verify
 - ☐ Each Songs sort order reorders the list, tapping a song queues the list in
   that order, and the order survives a restart.
 - ☐ Row overflow menu (download / add to playlist / favorite / delete) works.
-- ☐ Long titles/artists/albums ellipsize — no layout overflow on a narrow phone.
+- ☐ Long titles/artists/albums ellipsize - no layout overflow on a narrow phone.
 - ☐ Empty library shows the friendly empty state (not a spinner forever).
 - ☐ A failed scan / sync shows a friendly, **token-free** error (no paths/SQL).
 
@@ -86,12 +86,12 @@ Legend: ☑ = verified on a real device for the current alpha · ☐ = re-verify
 ## 3a. Bluetooth, wired & LE audio
 
 Linthra drives all of this through the **standard Android `MediaSession` + audio
-focus** (`audio_service` + `just_audio`) — there is no custom Bluetooth code (see
-[Audit — Bluetooth, Bluetooth LE / modern-Android compatibility, and CPU efficiency](../audits/bluetooth-and-cpu.md)). CI can't exercise a
+focus** (`audio_service` + `just_audio`) - there is no custom Bluetooth code (see
+[Audit - Bluetooth, Bluetooth LE / modern-Android compatibility, and CPU efficiency](../audits/bluetooth-and-cpu.md)). CI can't exercise a
 real radio/headset/car, so verify on a device. Test what you have; mark the rest
 N/A.
 
-**Outputs — play/pause/next/previous/stop from the device's own buttons:**
+**Outputs - play/pause/next/previous/stop from the device's own buttons:**
 
 - ☐ **Wired / no Bluetooth** (phone speaker or wired headset): play, pause, next,
   previous, stop all work; the wired in-line remote (if any) drives playback.
@@ -105,7 +105,7 @@ N/A.
   shows title/artist/album (and artwork for Jellyfin tracks).
 - ☐ **LE Audio device** *(if available, Android 13+/14+)*: pairs and plays as a
   media output; transport controls work the same as classic Bluetooth. (No
-  LE-specific code — confirming standard routing is enough.)
+  LE-specific code - confirming standard routing is enough.)
 
 **Metadata:**
 
@@ -123,7 +123,7 @@ N/A.
 - ☐ **Reconnect while paused**: reconnecting does **not** auto-start playback; the
   queue/current track/position are unchanged; pressing play resumes the same track.
 - ☐ A phone call (or another media app) **pauses/ducks** Linthra and it resumes
-  afterwards only if it was playing — it never double-starts.
+  afterwards only if it was playing - it never double-starts.
 
 **Lock screen / notification / Android Auto:**
 
@@ -131,10 +131,10 @@ N/A.
   artwork show.
 - ☐ **Notification controls** work; the notification clears on stop; Previous is
   hidden with no history and Next is hidden with nothing queued (no dead buttons).
-- ☐ **Android Auto** *(if available)* — see §5 for the full pass; in particular
+- ☐ **Android Auto** *(if available)* - see §5 for the full pass; in particular
   confirm Bluetooth/steering-wheel Next/Previous reach the same session.
 
-**Long-idle CPU / wake-ups** (the battery-relevant part — pairs with the cast
+**Long-idle CPU / wake-ups** (the battery-relevant part - pairs with the cast
 check in §4 #14b):
 
 - ☐ **Screen-off playback ≥ 30 min** over Bluetooth (and again wired): music keeps
@@ -142,18 +142,18 @@ check in §4 #14b):
   `adb shell dumpsys batterystats`) shows CPU in line with audio decoding, with no
   excess background wake-ups.
 - ☐ **Paused ≥ 30 min** (Bluetooth connected, screen off): Linthra's background CPU
-  is **negligible** — confirming the position flush stopped on pause and nothing
+  is **negligible** - confirming the position flush stopped on pause and nothing
   polls while idle. This is the key "no unnecessary polling/wake-ups" check.
 - ☐ **Screen-off playback with a Jellyfin server configured**: on the server's
   own access log (or a proxy log), Linthra makes **no** availability probes
-  while the app is off screen — only the playback reports for a streamed track.
+  while the app is off screen - only the playback reports for a streamed track.
   Returning to the app probes once, immediately, and the library is intact
   either way. This is the visibility gate from issue #344.
 
 ## 3b. Server playback reporting (Now Playing on your server)
 
 While a remote track plays, Linthra reports its playback to the server that
-owns it — Plex timelines, Jellyfin play sessions, Subsonic/Navidrome
+owns it - Plex timelines, Jellyfin play sessions, Subsonic/Navidrome
 now-playing + scrobble. Reporting is best-effort: it must never affect
 playback.
 
@@ -172,7 +172,7 @@ playback.
   providers): each server only ever shows its own track, and the outgoing
   track's session closes on a cross-provider skip.
 - ☐ Reporting failure is invisible: play a remote track, then cut the server
-  off (stop the server or drop the tunnel) — playback of the already-started
+  off (stop the server or drop the tunnel) - playback of the already-started
   stream continues, pause/skip/stop still work, and no error surfaces. No log
   line contains a token (`adb logcat | grep -i linthra` spot-check).
 
@@ -191,7 +191,7 @@ Chromecast powered on and on the same Wi-Fi:
 4. ☐ Nothing can be tapped to connect; there is no retry or "search again".
 5. ☐ Local playback **keeps going untouched** the whole time: no pause, no
    restart, no jump in position.
-6. ☐ Close and reopen the sheet a few times, background and foreground the app —
+6. ☐ Close and reopen the sheet a few times, background and foreground the app -
    still no devices, still no interruption.
 7. ☐ The **queue, playback settings, and server sessions are unchanged** after
    all of the above.
@@ -202,7 +202,7 @@ The end-to-end pass below applies **only once casting is restored** by the
 reviewed change that authenticates receivers. Keep it here; do not run it against
 a contained build (it will fail at step 2 by design).
 
-Run it in this order (a streamed track is required — local files can't cast):
+Run it in this order (a streamed track is required - local files can't cast):
 
 1. ☐ Start a **Jellyfin** (or Subsonic) track playing on the phone.
 2. ☐ Open the cast sheet, discover, and **connect** to a real Chromecast.
@@ -211,11 +211,11 @@ Run it in this order (a streamed track is required — local files can't cast):
 5. ☐ The receiver (TV/display) shows **title, artist, and album** where the
    receiver renders them; the seek bar reflects the track **duration**.
 6. ☐ **Artwork** appears for Jellyfin tracks (its cover art is a token-free URL);
-   Subsonic tracks show no artwork by design (see the cast doc) — neither leaks a
+   Subsonic tracks show no artwork by design (see the cast doc) - neither leaks a
    token.
 7. ☐ Receiver **app branding**: with the *default* media receiver the device
    shows "Default Media Receiver" / the cast device name, **not** a Linthra
-   name/logo. This is expected — true app branding needs a custom receiver app
+   name/logo. This is expected - true app branding needs a custom receiver app
    (see [cast.md](../features/cast.md#receiver-app-name--logo-branding)). Do **not** fail the
    pass on this.
 8. ☐ **Skip to next** track.
@@ -227,13 +227,13 @@ Run it in this order (a streamed track is required — local files can't cast):
 12. ☐ **Reopen** the app.
 13. ☐ Now Playing/mini-player are **still in sync** with the receiver (position,
     track, casting indicator); no second local stream started.
-14. ☐ Adjust the **Cast volume** slider / mute — it drives the *device* volume and
+14. ☐ Adjust the **Cast volume** slider / mute - it drives the *device* volume and
     follows the receiver's reported level; a fixed-volume device shows an honest
     disabled state.
 14b.☐ **Cast-paused battery check**: start a track casting, then pause it. Turn
     the screen off for ≥ 5 minutes. Verify via *Settings → Battery → Linthra*
     (or `adb shell dumpsys batterystats`) that Linthra's background CPU use is
-    negligible — confirming the 1 Hz poll stopped when paused (it must not
+    negligible - confirming the 1 Hz poll stopped when paused (it must not
     wake the CPU every second while the session is idle).
 15. ☐ **Disconnect** cast.
 16. ☐ Local playback returns **paused** at the receiver's last position (never
@@ -250,7 +250,7 @@ Additional cast checks:
   limitation, leaving local playback untouched.
 - ☐ Cast failure (Wi-Fi off, receiver gone) shows a friendly, token-free error.
 - ☐ A dropped receiver (power it off mid-stream) returns the phone to a clear,
-  **paused** state — it never restarts unexpectedly.
+  **paused** state - it never restarts unexpectedly.
 - ☐ Reconnecting after a disconnect re-casts the current track once (no duplicate
   local + cast audio).
 
@@ -264,7 +264,7 @@ Additional cast checks:
 - ☐ Playlists / Favorites nodes appear only when the user has some, and play.
 - ☐ Play / pause / next / previous from the car controls work.
 - ☐ **No token leaks**: with `adb logcat | grep Linthra.AndroidAuto`, only
-  category labels + counts are logged — never a track id, URI, or token. Media
+  category labels + counts are logged - never a track id, URI, or token. Media
   ids/extras carry no token.
 - ☐ No duplicate local playback if a Cast session is active.
 
@@ -325,44 +325,44 @@ Additional cast checks:
 
 The remote playback cache warms the current + next remote stream URL into memory
 so skips start faster (see [remote-playback-cache.md](remote-playback-cache.md)).
-It is **not** the offline cache — no audio bytes and no stream URLs are written
+It is **not** the offline cache - no audio bytes and no stream URLs are written
 to disk. A durable, credential-free **index** (`remote_cache/index.json`) does
 persist *which* tracks were prepared (opaque key + timestamps only), so the
 cache's knowledge survives a restart; it never holds a URL or token.
 
-- ☐ Play a **Jellyfin** track; let it settle, then skip to the next — the next
+- ☐ Play a **Jellyfin** track; let it settle, then skip to the next - the next
   track starts quickly (no fresh buffering spinner before it begins).
-- ☐ **Skip Jellyfin tracks quickly** (several in a row) — no crash, no audible
+- ☐ **Skip Jellyfin tracks quickly** (several in a row) - no crash, no audible
   stall on the track that finally lands, no doubled playback.
-- ☐ Play a **Plex** track, then skip — same fast start (Plex benefits most: its
+- ☐ Play a **Plex** track, then skip - same fast start (Plex benefits most: its
   resolution is a two-step metadata lookup).
-- ☐ **Skip Plex tracks quickly** — stable.
-- ☐ Play a **Subsonic/Navidrome** track, then skip — fast start.
-- ☐ **Skip Subsonic/Navidrome tracks quickly** — stable.
-- ☐ Play a **local file** and skip between local tracks — unaffected; local
+- ☐ **Skip Plex tracks quickly** - stable.
+- ☐ Play a **Subsonic/Navidrome** track, then skip - fast start.
+- ☐ **Skip Subsonic/Navidrome tracks quickly** - stable.
+- ☐ Play a **local file** and skip between local tracks - unaffected; local
   playback never uses the remote cache.
-- ☐ Background / app-switch during remote playback, then return — playback
+- ☐ Background / app-switch during remote playback, then return - playback
   continues; the controller/engine were not recreated.
 - ☐ Lock-screen playback of a remote track behaves normally.
-- ☐ Let a track sit paused past the warm TTL (~2 min) then resume/skip — it
+- ☐ Let a track sit paused past the warm TTL (~2 min) then resume/skip - it
   resolves a **fresh** URL (no failure from a stale/expired stream URL).
-- ☐ Pull the network briefly during a skip — the skip may buffer, but playback
+- ☐ Pull the network briefly during a skip - the skip may buffer, but playback
   never **fails because of** prebuffering, and recovers when the network returns.
 - ☐ `adb logcat` during all of the above shows **no token / api_key / stream URL**
   from the prebuffer path (see §12).
-- ☐ Play a remote track, then fully **kill and relaunch** the app — playback
+- ☐ Play a remote track, then fully **kill and relaunch** the app - playback
   still works and the first remote play resolves a **fresh** URL (the index never
   replays a stored one, because it stores none).
 - ☐ Pull the on-device manifest and confirm it is credential-free:
   `adb exec-out run-as io.github.thezupzup.linthra cat files/remote_cache/index.json`
-  — it lists only opaque keys (`jellyfin:…` / `subsonic:…` / `plex:…`) and
+  - it lists only opaque keys (`jellyfin:…` / `subsonic:…` / `plex:…`) and
   timestamps; **no token, api_key, stream URL, or artwork URL**.
-- ☐ Play only **local** files across a restart — no `remote_cache/index.json` is
+- ☐ Play only **local** files across a restart - no `remote_cache/index.json` is
   created for them (local/`content://` tracks never touch the remote cache).
 - ☐ With two remote providers connected (e.g. Jellyfin + Plex), play a few
   tracks from each, then **disconnect one** (Settings → that provider →
   disconnect / sign out). The manifest keeps the *other* provider's keys and
-  drops the disconnected one's — `cat files/remote_cache/index.json` shows no
+  drops the disconnected one's - `cat files/remote_cache/index.json` shows no
   `jellyfin:`/`subsonic:`/`plex:` keys for the provider you just disconnected.
 - ☐ Disconnecting returns to the signed-out card immediately (the index cleanup
   never blocks or breaks sign-out).
@@ -454,13 +454,13 @@ cache's knowledge survives a restart; it never holds a URL or token.
 ### High refresh rate & scroll smoothness
 
 - ☐ On a 90/120/144 Hz phone, fling the Songs list in a large library (1000+
-  tracks) — scrolling is smooth and tracks the panel's refresh rate (not capped
+  tracks) - scrolling is smooth and tracks the panel's refresh rate (not capped
   at 60 fps). Albums and the Queue sheet scroll just as smoothly.
 - ☐ During playback, the Now Playing progress bar and the equalizer indicator
   update with no stutter in the artwork/background around them.
 - ☐ Enable battery saver: the system is free to drop the refresh rate (Linthra
   doesn't fight it); the app stays responsive and playback is unaffected.
-  Disable battery saver — high refresh resumes.
+  Disable battery saver - high refresh resumes.
 - ☐ (Optional) Confirm via *Developer options ▸ Show refresh rate* that the rate
   rises to the panel's max with Linthra in the foreground.
 
@@ -478,8 +478,8 @@ The short version, for a release pass:
 
 ### Linux Orca / screen reader
 
-The full pass — window title, rail destinations, library rows, Now Playing,
-dialogs, connection forms, and keyboard-only traversal — is in
+The full pass - window title, rail destinations, library rows, Now Playing,
+dialogs, connection forms, and keyboard-only traversal - is in
 [accessibility.md](../features/accessibility.md#linux-orca-smoke-checklist).
 Use Orca. Native `flutter run -d linux` first; a silent Flatpak is a
 sandbox issue, not a missing label.
@@ -534,7 +534,7 @@ it feels against a real mouse and a real touchpad. What each piece does is in
 
 - ☐ Wheel over the Songs list, the Albums and Artists grids, a playlist, the
   queue and Settings: each scrolls at a steady, predictable rate and stops dead
-  at its ends — no glow, no stretch, no bounce.
+  at its ends - no glow, no stretch, no bounce.
 - ☐ Two-finger trackpad scrolling on the same surfaces is smooth rather than
   stepped, including slow scrolling of a few pixels at a time.
 - ☐ Wheel over the volume slider and over the seek bar: the control moves by
@@ -555,7 +555,7 @@ it feels against a real mouse and a real touchpad. What each piece does is in
 ## Reporting a bug (for testers and users)
 
 When something goes wrong, attach a diagnostics snapshot so it can be triaged
-without a back-and-forth — and without you having to share anything sensitive.
+without a back-and-forth - and without you having to share anything sensitive.
 
 **How to copy diagnostics**
 
@@ -576,7 +576,7 @@ or a full authenticated URL, so it is safe to paste into a public issue.
 **What to include in a bug report**
 
 - The pasted **diagnostics** snapshot (above).
-- **What you did** — the exact steps to reproduce, in order.
+- **What you did** - the exact steps to reproduce, in order.
 - **What you expected** vs. **what happened**.
 - **How often** it happens (every time / sometimes / once).
 - Your **server type** (Jellyfin / Navidrome / Subsonic) if it's connection-,
@@ -584,18 +584,18 @@ or a full authenticated URL, so it is safe to paste into a public issue.
 - A screenshot or screen recording if it's a UI/layout issue.
 
 Please **do not** paste raw `logcat` output, your server URL with credentials,
-or any token — the diagnostics snapshot already has the safe details needed.
+or any token - the diagnostics snapshot already has the safe details needed.
 
 ---
 
 ## Known limitations (not bugs to fail the pass on)
 
-- **Playback state is not restored after the app is killed** — reopening starts
+- **Playback state is not restored after the app is killed** - reopening starts
   with an empty queue. (Background/return *is* preserved.)
 - **Playlist rename/reorder are local-only** for Jellyfin-synced playlists; a
   later server refresh re-adopts the server's name/order.
 - **A deleted Jellyfin-synced playlist can reappear** if the server delete failed
-  (offline) and the server still has it — see the follow-up issues in the PR.
+  (offline) and the server still has it - see the follow-up issues in the PR.
 - **Lowering the cache limit doesn't immediately reclaim space**; usage settles
   as new downloads arrive. The "used of max" header can read over 100% until then.
 

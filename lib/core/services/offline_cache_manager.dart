@@ -4,7 +4,7 @@ import '../repositories/download_store.dart';
 /// An immutable view of the offline cache for the UI: how much app-managed
 /// space is in use and the per-track metadata behind it.
 ///
-/// [usedBytes] counts only app-managed downloaded bytes — on-device tracks
+/// [usedBytes] counts only app-managed downloaded bytes - on-device tracks
 /// marked available offline hold no managed bytes and don't count. The maximum
 /// limit is *not* here: it lives in [DownloadPreferences] (the user can change
 /// it independently), and the UI composes the two to show "used of max".
@@ -31,7 +31,7 @@ class CacheSnapshot {
 /// download *lifecycle* ([DownloadRepository.requestDownload] / status).
 ///
 /// Everything that frees or pins app-managed files goes through here so the UI
-/// never deletes files or computes eviction itself — it just asks the manager,
+/// never deletes files or computes eviction itself - it just asks the manager,
 /// which owns the policy and the filesystem. The same instance backs the
 /// download repository, so a cleared/pinned track is reflected in download
 /// status too.

@@ -11,13 +11,13 @@ import 'package:linthra/features/shell/home_shell.dart';
 import '../player/fake_playback_controller.dart';
 
 /// Keyboard focus has to move through the frame the way it reads: everything in
-/// the active tab first — pane by pane, in visual order — and only then the
+/// the active tab first - pane by pane, in visual order - and only then the
 /// persistent bar under it, with Shift+Tab retracing exactly that path.
 ///
 /// That is what the shell's layout already gives (the tab fills the body, the
 /// mini-player and destinations sit below it, and nothing overlaps), so this
 /// pins it down against a future layout change that would quietly interleave
-/// the two — the failure a keyboard user notices immediately and a mouse user
+/// the two - the failure a keyboard user notices immediately and a mouse user
 /// never sees. The two-pane tab below stands in for the wide desktop window,
 /// where the order matters most.
 ///
@@ -101,7 +101,7 @@ GoRouter _router(GlobalKey<NavigatorState> rootKey,
 }
 
 /// The label of whatever currently holds focus, or the navigation destination
-/// it sits in — enough to describe the traversal order in one list.
+/// it sits in - enough to describe the traversal order in one list.
 String? _focusedLabel(WidgetTester tester) {
   final BuildContext? context = FocusManager.instance.primaryFocus?.context;
   if (context == null) return null;
@@ -145,7 +145,7 @@ void main() {
     }
 
     // The tab's four controls first, in visual order, and only then the
-    // destinations under it — never a pane interleaved with the bar.
+    // destinations under it - never a pane interleaved with the bar.
     expect(
       order.take(4),
       <String>['left top', 'left bottom', 'right top', 'right bottom'],

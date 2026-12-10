@@ -13,7 +13,7 @@ import '../../downloads/download_providers.dart';
 ///
 /// Shows how much app-managed space is in use against the user's limit, and
 /// exposes the two controls: change the limit, and clear the cache. The widget
-/// never deletes files or computes eviction itself — every action is forwarded
+/// never deletes files or computes eviction itself - every action is forwarded
 /// to the [OfflineCacheManager] / preferences, which own that policy.
 class CacheSettingsSection extends ConsumerWidget {
   const CacheSettingsSection({super.key});

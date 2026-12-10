@@ -10,7 +10,7 @@ import 'remote_cache_key.dart';
 ///
 /// Kept free of I/O and app state so the rules are exhaustively unit-testable
 /// and shared verbatim by the read side ([RemoteCacheResolver]) and the write
-/// side ([RemoteStreamPrebufferer]) — the two can never drift on eligibility or
+/// side ([RemoteStreamPrebufferer]) - the two can never drift on eligibility or
 /// TTL.
 class RemoteCachePolicy {
   const RemoteCachePolicy({this.ttl = const Duration(minutes: 2)});
@@ -21,7 +21,7 @@ class RemoteCachePolicy {
   final Duration ttl;
 
   /// Whether [track] is a remote stream worth prebuffering. False for local
-  /// files, `content://` documents, and anything tokenized — those are never
+  /// files, `content://` documents, and anything tokenized - those are never
   /// touched by the cache.
   bool isPrebufferable(Track track) => RemoteCacheKey.isRemote(track);
 

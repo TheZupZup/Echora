@@ -8,7 +8,7 @@ no Actions API.
 
 What is worth pinning down, and why:
 
-  * a manual run must not mask a broken schedule — that is the exact way a
+  * a manual run must not mask a broken schedule - that is the exact way a
     maintainer "checking it still works" could hide a month of dead Mondays;
   * a cancelled run is not evidence, in either direction;
   * one bad week is tolerated and two are not, because the first is usually a
@@ -420,7 +420,7 @@ class WorkflowWiringTest(unittest.TestCase):
 
     def test_it_consumes_no_repository_secret(self) -> None:
         # An issue triggers no CI, so this needs none of the publication token's
-        # reach — the built-in GITHUB_TOKEN is sufficient, and a workflow that
+        # reach - the built-in GITHUB_TOKEN is sufficient, and a workflow that
         # handles no secret cannot leak one.
         #
         # Asserted on `secrets.` rather than on the token's name: the issue body

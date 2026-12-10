@@ -106,7 +106,7 @@ void main() {
       await store.delete('missing.mp3');
     });
 
-    test('an atomic write leaves only the final file — no .part temp behind',
+    test('an atomic write leaves only the final file - no .part temp behind',
         () async {
       final String fileName =
           await store.write('t1', const <int>[1, 2, 3], extension: 'mp3');

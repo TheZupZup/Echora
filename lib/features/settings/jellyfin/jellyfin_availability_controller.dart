@@ -20,8 +20,8 @@ import 'jellyfin_settings_providers.dart';
 ///
 /// Defaults to **no polling**, so a bare container (every widget and unit test)
 /// never carries a live timer and probes only when something asks. The running
-/// app applies [jellyfinAvailabilityPollOverride] — the same pattern the other
-/// production-only bindings use — to switch it on.
+/// app applies [jellyfinAvailabilityPollOverride] - the same pattern the other
+/// production-only bindings use - to switch it on.
 final jellyfinAvailabilityPollIntervalProvider =
     Provider<Duration?>((ref) => null);
 
@@ -36,7 +36,7 @@ final jellyfinAvailabilityPollIntervalProvider =
 ///
 /// The poll runs only while the UI is visible ([appVisibilityProvider]). With
 /// the screen off, `audio_service` keeps this isolate alive for playback, so
-/// this timer would otherwise keep firing for the whole session — a network
+/// this timer would otherwise keep firing for the whole session - a network
 /// round-trip (and on mobile data, a radio wake-up) every interval, refreshing
 /// a library nobody is looking at. Nothing is lost by standing down: coming
 /// back to the app re-probes immediately (see `LinthraApp`'s resume path), and
@@ -51,14 +51,14 @@ final jellyfinAvailabilityPollOverride =
 /// separately from whether one is configured at all.
 ///
 /// The settings controller answers "is a session saved?" and must keep saying
-/// yes while the user is away from the server — that saved session, the synced
+/// yes while the user is away from the server - that saved session, the synced
 /// catalog, the imported playlists, the favourites, and the downloads are
 /// exactly what the user wants back when they get home. This notifier answers
 /// the *other* question, "did the server answer just now?", and is the only
 /// thing the active library and the diagnostics report gate on.
 ///
-/// It probes with [JellyfinClient.verifySession] — the same cheap,
-/// already-authenticated call the playback path uses — so a probe distinguishes
+/// It probes with [JellyfinClient.verifySession] - the same cheap,
+/// already-authenticated call the playback path uses - so a probe distinguishes
 /// "can't be reached" from "session rejected" without fetching a library.
 ///
 /// Nothing it does is destructive. Its whole output is one enum; no catalog row,
@@ -124,7 +124,7 @@ class JellyfinAvailabilityController extends Notifier<SourceAvailabilityState> {
     });
     // Probe off the build so the notifier never writes state while building.
     // Until it lands the state is `checking`, which hides nothing (see
-    // [SourceAvailability.hidesTracks]) — a library must not blink out while we
+    // [SourceAvailability.hidesTracks]) - a library must not blink out while we
     // are still asking.
     scheduleMicrotask(() {
       if (!_disposed) unawaited(refresh());
@@ -178,7 +178,7 @@ class JellyfinAvailabilityController extends Notifier<SourceAvailabilityState> {
   /// Re-probes the configured server now. Safe to call from anywhere and at any
   /// rate: it never throws, and a stale answer can't overwrite a newer one.
   ///
-  /// Called on app resume, on a network change, and by the background poll — the
+  /// Called on app resume, on a network change, and by the background poll - the
   /// three moments a server realistically comes back.
   Future<void> refresh() async {
     final int generation = ++_generation;
@@ -196,7 +196,7 @@ class JellyfinAvailabilityController extends Notifier<SourceAvailabilityState> {
   /// library waiting out a poll interval.
   ///
   /// This is the deliberately narrow bridge between a resolution error and the
-  /// library: it can only ever move this enum. It cannot — and must not grow to —
+  /// library: it can only ever move this enum. It cannot - and must not grow to -
   /// delete a track, a download, or the session, which is the coupling that made
   /// the old "remove the connection to get a usable library" workaround the only
   /// option. Ignored while no server is configured.
@@ -216,7 +216,7 @@ class JellyfinAvailabilityController extends Notifier<SourceAvailabilityState> {
       return jellyfinAvailabilityFromError(error.kind);
     } catch (_) {
       // A transport fault the client didn't wrap. Treat it as "couldn't reach
-      // the server" rather than letting it escape into the UI — and never as
+      // the server" rather than letting it escape into the UI - and never as
       // available, which would leave unplayable tracks on screen.
       return SourceAvailability.unreachable;
     }

@@ -4,14 +4,14 @@ import '../../models/optical_media.dart';
 /// one of them.
 ///
 /// This is a *detection* seam and nothing else. It opens no disc, reads no
-/// table of contents, mounts nothing, writes nothing and plays nothing — those
+/// table of contents, mounts nothing, writes nothing and plays nothing - those
 /// are the later parts of #631 and they build on top of this rather than
 /// inside it. Keeping the boundary here is what lets the state machine above
 /// be tested with no drive, no disc and no D-Bus anywhere near the machine
 /// running the tests.
 ///
 /// Implementations must never throw into their caller. A host with no
-/// detection service, a refused connection, a drive that vanished mid-look —
+/// detection service, a refused connection, a drive that vanished mid-look -
 /// all of them come back as an [OpticalMediaSnapshot] value, because "Linthra
 /// could not tell" is an answer a UI can show and an exception is not.
 abstract interface class OpticalMediaService {
@@ -27,8 +27,8 @@ abstract interface class OpticalMediaService {
   /// Looks now, and reports what the host says.
   ///
   /// The one-shot read: what a "refresh" action calls, and what a caller uses
-  /// to get a first answer before [changes] has anything to report. Cheap —
-  /// one query to a service that already knows — and never a device scan.
+  /// to get a first answer before [changes] has anything to report. Cheap -
+  /// one query to a service that already knows - and never a device scan.
   Future<OpticalMediaSnapshot> inspect();
 
   /// Emits a new snapshot whenever the host's optical state changes: a disc
@@ -48,7 +48,7 @@ abstract interface class OpticalMediaService {
   /// watching is supported before listening.
   Stream<OpticalMediaSnapshot> get changes;
 
-  /// Releases whatever the implementation holds — a bus connection, a
+  /// Releases whatever the implementation holds - a bus connection, a
   /// subscription, a stream controller.
   ///
   /// Must be safe to call more than once, and safe to call while a look is in

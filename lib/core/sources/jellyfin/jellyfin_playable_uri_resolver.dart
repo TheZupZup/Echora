@@ -13,7 +13,7 @@ import 'jellyfin_track_mapper.dart';
 /// Alongside minting, this verifies the session is still valid and the server
 /// reachable, so the player can show a precise, friendly error (expired session
 /// vs. unreachable server) instead of an opaque audio-engine failure. The
-/// minted URL is returned to the controller and handed to the engine — it is
+/// minted URL is returned to the controller and handed to the engine - it is
 /// never logged, never placed in [Track], and never put into player state.
 ///
 /// The current signed-in source is read through a getter so signing in or out

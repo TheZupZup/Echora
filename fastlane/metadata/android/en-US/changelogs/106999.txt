@@ -1,4 +1,4 @@
-Linthra 0.1.6 — Plex offline caching.
+Linthra 0.1.6 - Plex offline caching.
 
 Added:
 - Plex tracks can now be downloaded for offline playback, like Jellyfin

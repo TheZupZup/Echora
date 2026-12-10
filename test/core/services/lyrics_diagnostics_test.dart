@@ -3,7 +3,7 @@ import 'package:linthra/core/services/lyrics_diagnostics.dart';
 import 'package:linthra/core/services/playback_diagnostics.dart';
 
 /// An error whose message carries exactly the secrets a lyrics log must never
-/// contain — so the type-only contract is provable, not assumed.
+/// contain - so the type-only contract is provable, not assumed.
 class _LeakyError implements Exception {
   @override
   String toString() =>
@@ -59,7 +59,7 @@ void main() {
     });
 
     test(
-        'a failure is recorded by type only — never its message, which can '
+        'a failure is recorded by type only - never its message, which can '
         'carry a URL with credentials', () {
       final outcome = LyricsDiagnostics.failed(_LeakyError());
 

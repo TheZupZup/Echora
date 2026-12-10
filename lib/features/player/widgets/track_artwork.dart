@@ -10,7 +10,7 @@ import 'album_artwork.dart';
 ///
 /// Centralizes the artwork-plus-overlay so every track-row surface (library,
 /// search, album/artist/mix detail, playlists, downloads) marks the playing song
-/// the same way — the indicator animates while playing and rests while paused,
+/// the same way - the indicator animates while playing and rests while paused,
 /// over a subtle scrim so the cover stays legible.
 class TrackArtwork extends StatelessWidget {
   const TrackArtwork({

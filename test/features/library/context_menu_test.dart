@@ -22,7 +22,7 @@ import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
 
 /// Right-click menus (#386). Same entries as the row's 3-dot button, same
-/// commands behind them, and a keyboard way in — a menu a mouse can reach and a
+/// commands behind them, and a keyboard way in - a menu a mouse can reach and a
 /// keyboard cannot is not an accessible menu.
 final List<Track> _tracks = <Track>[
   for (int i = 0; i < 3; i++)
@@ -124,7 +124,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Nothing was playing, so the shared command starts the queued track
-      // rather than leaving it queued behind silence — exactly what the 3-dot
+      // rather than leaving it queued behind silence - exactly what the 3-dot
       // button does with the same action.
       final FakePlaybackController controller = _container(tester)
           .read(playbackControllerProvider) as FakePlaybackController;
@@ -224,7 +224,7 @@ void main() {
       await openTab(tester, 'Albums');
 
       // Something has to be playing for "next" to have a "current" to sit
-      // after — the case where the insert order actually matters.
+      // after - the case where the insert order actually matters.
       final FakePlaybackController controller = _container(tester)
           .read(playbackControllerProvider) as FakePlaybackController;
       await controller.playTracks(<Track>[_tracks.first]);

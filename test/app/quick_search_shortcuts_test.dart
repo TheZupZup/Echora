@@ -15,7 +15,7 @@ import '../features/player/fake_playback_controller.dart';
 
 /// Quick search's own bindings, kept passing across the move to the
 /// configurable registry (#391). Ctrl+K and Ctrl+F must still reach the overlay
-/// from anywhere, including from inside a text field — that is where people
+/// from anywhere, including from inside a text field - that is where people
 /// press them.
 ///
 /// A branch screen with a text field, so the shortcut is exercised in the state

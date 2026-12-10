@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 ///
 /// "Active/default first": the user's preferred order (most-recently-signed-in
 /// server at the front) is consulted first; any source not named there falls
-/// back to a fixed default tail so the ordering is *total* and predictable —
+/// back to a fixed default tail so the ordering is *total* and predictable -
 /// the same catalog always resolves to the same preferred source. Local files
 /// sit last by default, so a server copy (which can also cast and sync) is
 /// preferred when the same song exists both on a server and on the device,
@@ -24,7 +24,7 @@ class SourcePriority {
     'local',
   ];
 
-  /// A priority with no explicit user preference — everything falls back to
+  /// A priority with no explicit user preference - everything falls back to
   /// [defaultOrder]. Used by surfaces that only need *a* deterministic choice
   /// (e.g. the Android Auto browse tree) rather than the user's live preference.
   static const SourcePriority fallback = SourcePriority(<String>[]);
@@ -33,7 +33,7 @@ class SourcePriority {
   /// only [defaultOrder] applies) and may omit sources (they fall back).
   final List<String> preferredOrder;
 
-  /// The rank of [sourceId] — lower is more preferred. A source named in
+  /// The rank of [sourceId] - lower is more preferred. A source named in
   /// [preferredOrder] always outranks one that is only in [defaultOrder], which
   /// in turn outranks a wholly unknown source; ties never occur for distinct
   /// known ids. Unknown ids share a single trailing rank and are then separated

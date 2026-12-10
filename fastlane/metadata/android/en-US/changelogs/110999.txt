@@ -1,4 +1,4 @@
-Linthra 0.1.10 — mobile data controls & playlist tools.
+Linthra 0.1.10 - mobile data controls & playlist tools.
 
 Mobile data:
 - Choose Wi-Fi only, Save data, or Unlimited for downloads and

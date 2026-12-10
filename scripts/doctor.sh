@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# doctor.sh — quick read-only report of the dev toolchain state.
+# doctor.sh - quick read-only report of the dev toolchain state.
 # Tells you what's pinned, which Flutter would be used, whether an Android SDK
 # is present, and which of the Rust, C++ and Python toolchains
 # scripts/verify_native.sh needs are installed. Makes no changes.

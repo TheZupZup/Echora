@@ -25,7 +25,7 @@ name: Flutter SDK updates
 # See docs/development/dependency-updates.md.
 on:
   schedule:
-    # Mondays, early UTC — the same weekly cadence as the other updaters, a few
+    # Mondays, early UTC - the same weekly cadence as the other updaters, a few
     # minutes after the Dart package run so the two never contend.
     - cron: "41 4 * * 1"
   workflow_dispatch:
@@ -38,7 +38,7 @@ concurrency:
 
 # Read-only by default. The publication job below keeps this and routes its
 # writes through the dedicated token instead, because a push or PR made with
-# GITHUB_TOKEN does not trigger the PR's normal CI — and an update PR that runs
+# GITHUB_TOKEN does not trigger the PR's normal CI - and an update PR that runs
 # no checks is a broken updater.
 permissions:
   contents: read
@@ -69,9 +69,9 @@ jobs:
 
       # Local twin: python3 scripts/check_flutter_sdk_update.py. Reads
       # .flutter-version, fetches the official stable release manifest and
-      # classifies. Exits non-zero on anything it cannot trust — a malformed
+      # classifies. Exits non-zero on anything it cannot trust - a malformed
       # pin, a manifest it cannot parse, or a "newest stable" that is behind
-      # the pin — rather than guessing a target.
+      # the pin - rather than guessing a target.
       - name: Classify the pinned SDK against stable
         id: check
         shell: bash
@@ -238,7 +238,7 @@ jobs:
 
           body="$RUNNER_TEMP/pr-body.md"
           {
-            echo "Automatic Flutter SDK update — **$STATUS** release on the stable channel."
+            echo "Automatic Flutter SDK update - **$STATUS** release on the stable channel."
             echo
             echo "| | |"
             echo "| --- | --- |"
@@ -246,7 +246,7 @@ jobs:
             echo "| Proposed | \`$LATEST\` |"
             echo "| Kind | $STATUS |"
             echo "| Released | ${RELEASE_DATE:-unknown} |"
-            echo "| Stable channel | confirmed — \`$LATEST\` is published on stable |"
+            echo "| Stable channel | confirmed - \`$LATEST\` is published on stable |"
             echo
             echo "Confirmed against the official release manifest:"
             echo
@@ -275,8 +275,8 @@ jobs:
             echo
             echo "A new SDK can deprecate an API Linthra uses, reformat with a newer Dart,"
             echo "or make the committed lockfile fail CI's lockfile-enforced dependency"
-            echo "install. Any of those turns this PR red. That is the finding — it says the"
-            echo "upgrade needs a migration — not a fault in the PR. **Do the migration in a"
+            echo "install. Any of those turns this PR red. That is the finding - it says the"
+            echo "upgrade needs a migration - not a fault in the PR. **Do the migration in a"
             echo "separate PR.** Do not push fixes onto this branch: the file guard rejects"
             echo "them, and the next scheduled run refuses to force-push over commits it did"
             echo "not write. The Flutter CI fixer is kept off \`toolchain/\` branches for the"
@@ -287,7 +287,7 @@ jobs:
             echo "- [ ] CI is green, or every failure is understood and handled elsewhere."
             echo "- [ ] The lockfile still resolves under the new SDK. \`pubspec.lock\` records"
             echo "      the SDK line it was resolved against, so a minor bump can need a"
-            echo "      lockfile refresh — which belongs in its own PR, not this one."
+            echo "      lockfile refresh - which belongs in its own PR, not this one."
             echo "- [ ] **F-Droid / reproducibility:** the F-Droid recipe and the build"
             echo "      environment read this same pin, so the new SDK has to be available"
             echo "      and reproducible there too. Re-read \`docs/distribution/f-droid/build-recipe.md\`"
@@ -348,7 +348,7 @@ jobs:
           set -euo pipefail
 
           major="${LATEST%%.*}"
-          title="Flutter ${major}.x is available — major SDK migration (manual)"
+          title="Flutter ${major}.x is available - major SDK migration (manual)"
 
           body="$RUNNER_TEMP/issue-body.md"
           {
@@ -374,7 +374,7 @@ jobs:
             echo "  in it, and this repo's automation never migrates application code."
             echo "- **The dependency graph.** The committed \`pubspec.lock\` is resolved"
             echo "  against the pinned SDK and records the SDK line it was resolved with, so"
-            echo "  a major bump usually forces a re-resolve — and possibly constraint"
+            echo "  a major bump usually forces a re-resolve - and possibly constraint"
             echo "  changes in \`pubspec.yaml\`, which no bot here may write."
             echo "- **F-Droid and reproducibility.** The F-Droid recipe and build"
             echo "  environment install this same pin. A major bump can change what the"

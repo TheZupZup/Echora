@@ -4,8 +4,8 @@
 Casting is withheld from shipped builds while a reported security issue is
 resolved (see lib/core/services/cast/cast_containment.dart and docs/features/cast.md).
 `scripts/check_cast_containment.py` looks at the *source tree*; this script looks
-at the *artifact a user installs* — an APK, an AAB, the Linux tarball, or the
-Linux `.flatpak` bundle — and asks whether the compiled Dart in it looks like a
+at the *artifact a user installs* - an APK, an AAB, the Linux tarball, or the
+Linux `.flatpak` bundle - and asks whether the compiled Dart in it looks like a
 contained build.
 
 It reads every Dart AOT payload in the artifact (`libapp.so`) and looks for
@@ -17,7 +17,7 @@ three things:
     when containment holds and folded away when it does not;
   * `UnavailableCastService`, the service the contained wiring binds; and
   * the absence of `DefaultCastService`, `ChromecastCastTransport`, and the Cast
-    protocol namespaces the live transport talks — none of which survive tree
+    protocol namespaces the live transport talks - none of which survive tree
     shaking when nothing constructs them.
 
 WHAT THIS IS NOT
@@ -28,7 +28,7 @@ one. It is a byte search over a compiled snapshot, so what it really reports is
 reachable, and carries none of the live-cast strings we know to look for". It
 cannot see:
 
-  * a bypass that keeps every string in place — a second cast implementation
+  * a bypass that keeps every string in place - a second cast implementation
     under a different name, a live path reached through code this script has no
     string for, or a receiver socket opened from platform code rather than Dart;
   * anything outside the Dart snapshot: platform channels, native libraries,
@@ -41,7 +41,7 @@ WHAT IS THE EVIDENCE
 The same evidence as ever: `test/app/production_cast_containment_test.dart` and
 `test/core/services/cast/cast_containment_test.dart` drive the real production
 wiring and the transport at runtime, at the commit the artifact is built from.
-This script adds one thing those cannot — it is run against the file that is
+This script adds one thing those cannot - it is run against the file that is
 actually distributed, so a release whose artifacts were built from some other
 tree does not pass quietly. Treat a green run as "the markers we know to look
 for are as expected in the shipped bytes", and a red one as a question to answer
@@ -222,7 +222,7 @@ def _flatpak_payloads(path: Path) -> dict[str, bytes]:
 
     A bundle is an OSTree static delta, not an archive Python can open, so this
     unpacks it with the same extractor scripts/flatpak_bundle.py uses for its
-    own packaging checks — one way of opening a bundle, shared by both. Nothing
+    own packaging checks - one way of opening a bundle, shared by both. Nothing
     is installed and no existing Flatpak installation is read or changed.
 
     A missing `flatpak`/`ostree` is an error, not a skip: the caller asked for

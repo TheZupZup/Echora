@@ -63,7 +63,7 @@ void main() {
 
     test('returns the cached path for a downloaded Plex track', () async {
       // A Plex track is keyed by its stable ratingKey id like any other
-      // provider — the locator is provider-agnostic.
+      // provider - the locator is provider-agnostic.
       final String fileName =
           await files.write('101', const <int>[4, 5, 6], extension: 'flac');
       await store.saveDownloads(<CachedTrack>[
@@ -125,7 +125,7 @@ void main() {
     test('a legacy untagged record is not served when the id is ambiguous',
         () async {
       // jellyfin:101 was cached pre-tagging (untagged). A Subsonic source now
-      // also exposes id 101, so the untagged bytes can't be attributed — the
+      // also exposes id 101, so the untagged bytes can't be attributed - the
       // locator must serve neither copy from them (it streams instead).
       final String fileName =
           await files.write('legacy101', const <int>[9], extension: 'mp3');

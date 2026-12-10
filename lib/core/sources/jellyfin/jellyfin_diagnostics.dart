@@ -10,7 +10,7 @@ import 'jellyfin_server_capabilities.dart';
 /// [hostOnly]) so even a tokenless query string can't ride along. The
 /// [lastErrorKind] is the stable enum *name*, never a raw error string. This
 /// mirrors the same "diagnostic, never secret" rule `PlaybackDiagnostics` holds
-/// for debug logs — here for a user-facing report.
+/// for debug logs - here for a user-facing report.
 abstract final class JellyfinDiagnostics {
   /// Assembles the multi-line report. Every field is optional except the app
   /// version and connection state, so the report is useful even before a

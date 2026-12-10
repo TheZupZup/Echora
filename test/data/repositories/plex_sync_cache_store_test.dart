@@ -85,7 +85,7 @@ void main() {
       );
     });
 
-    test('stores no secret — only the server id and signature it was given',
+    test('stores no secret - only the server id and signature it was given',
         () async {
       await const SharedPreferencesPlexSyncCacheStore()
           .writeSignature('machine-1', '5|2|123456');

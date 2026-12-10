@@ -121,11 +121,11 @@ void main() {
     });
   });
 
-  group('libraryUnifiedTracksProvider — artwork is not regressed', () {
+  group('libraryUnifiedTracksProvider - artwork is not regressed', () {
     test('a Subsonic-preferred row keeps the Jellyfin copy\'s cover', () async {
       // Subsonic is active/preferred, but Subsonic tracks carry no artwork. The
       // merged row must still show the Jellyfin copy's cover instead of going
-      // blank — the reported "covers disappeared after unification" bug.
+      // blank - the reported "covers disappeared after unification" bug.
       final container = await _seed(
         priority: const SourcePriority(<String>['subsonic', 'jellyfin']),
         jellyfin: <Track>[_jelly('j', title: 'Hello', artwork: _jellyArt)],

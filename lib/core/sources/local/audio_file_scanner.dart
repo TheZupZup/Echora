@@ -22,7 +22,7 @@ import 'saf_tree_uri_resolver.dart';
 abstract interface class AudioFileScanner {
   /// Returns the absolute paths of every regular file under [folder], searched
   /// recursively. Throws [FolderScanException] when the selected folder itself
-  /// cannot be opened — it is missing, or access to it was revoked — so a lost
+  /// cannot be opened - it is missing, or access to it was revoked - so a lost
   /// folder surfaces as a recoverable error instead of an empty result that
   /// would be persisted as "this folder has no music".
   ///
@@ -104,7 +104,7 @@ FolderScanException rootFaultException(String folder, LocalRootFault fault) {
 ///
 /// 1. The URI maps to no reachable path at all (cloud/document providers).
 /// 2. The URI resolves to a path that this app is not allowed to read on this
-///    device — the Android 11+ scoped-storage case, detected up front with a
+///    device - the Android 11+ scoped-storage case, detected up front with a
 ///    [DirectoryReadability] probe. Without the probe a `dart:io` walk of an
 ///    unreadable directory just returns nothing, which looks like "no music
 ///    found" rather than the permission problem it is.

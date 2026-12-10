@@ -217,8 +217,8 @@ class _WelcomePage extends StatelessWidget {
 
     // The welcome fills its box so the column can sit optically centred, but
     // it stays scrollable once the copy outgrows a short viewport. The height
-    // comes from the box we were actually handed — SafeArea has already taken
-    // the system insets off it — rather than from the raw screen size, and it
+    // comes from the box we were actually handed - SafeArea has already taken
+    // the system insets off it - rather than from the raw screen size, and it
     // is clamped at zero: subtracting the padding must never be able to hand
     // ConstrainedBox a negative (non-normalized) minimum.
     return LayoutBuilder(

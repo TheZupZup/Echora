@@ -64,7 +64,7 @@ abstract final class LauncherIconAliases {
   static const LauncherIconAlias defaultAlias = classic;
 
   /// Resolves a stored/selected variant [id] to its alias, falling back to the
-  /// [defaultAlias] (Classic) for a null, empty, or unrecognised value — the
+  /// [defaultAlias] (Classic) for a null, empty, or unrecognised value - the
   /// same "unknown → Classic" rule [AppIconVariants.byId] follows, so the
   /// launcher never lands on an icon that has no asset.
   static LauncherIconAlias byVariantId(String? id) {

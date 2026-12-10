@@ -12,7 +12,7 @@ import '../../../shared/widgets/wavy_progress_indicator.dart';
 ///
 /// The wave is the same shape in both; what changes is how loud it is drawn and
 /// how tall a target it offers. Grouping the five metrics behind one value keeps
-/// the call sites honest — a bar is either a screen's main control or a slim
+/// the call sites honest - a bar is either a screen's main control or a slim
 /// line on a bar, never an arbitrary mix of the two.
 enum WavySeekBarDensity {
   /// The now-playing screen's bar: a comfortable, WCAG-sized target with a
@@ -56,8 +56,8 @@ enum WavySeekBarDensity {
 
 /// A seekable playback position control drawn as a gentle wave.
 ///
-/// The API deliberately mirrors [Slider] — [value], [max], [onChanged],
-/// [onChangeEnd] — so a call site can swap between the two with one line and no
+/// The API deliberately mirrors [Slider] - [value], [max], [onChanged],
+/// [onChangeEnd] - so a call site can swap between the two with one line and no
 /// other changes. That is what makes falling back to the plain Material slider
 /// cheap if the wave ever misbehaves on a device (see `PlaybackProgressStyle`).
 ///
@@ -68,8 +68,8 @@ enum WavySeekBarDensity {
 /// [_minSemanticStep], so a long song doesn't take a hundred taps to cross).
 ///
 /// A real [Slider] is also keyboard-operable, which matters wherever there is a
-/// keyboard — a desktop window, but equally an Android tablet with a keyboard
-/// case — so that is replaced too: the bar takes Tab focus, draws a focus ring
+/// keyboard - a desktop window, but equally an Android tablet with a keyboard
+/// case - so that is replaced too: the bar takes Tab focus, draws a focus ring
 /// while it holds it, and seeks by the same step on the left/right arrow keys
 /// (mirrored under RTL, exactly as [Slider] does).
 class WavySeekBar extends StatelessWidget {
@@ -104,7 +104,7 @@ class WavySeekBar extends StatelessWidget {
   final String Function(double milliseconds) semanticFormatter;
 
   /// Called when a gesture that had already previewed a position ends without
-  /// seeking — the pointer was cancelled by the OS, or another recognizer (a
+  /// seeking - the pointer was cancelled by the OS, or another recognizer (a
   /// list scrolling under the bar) won the arena.
   ///
   /// Without it the preview set by [onChanged] is never taken back: the bar
@@ -280,7 +280,7 @@ class WavySeekBar extends StatelessWidget {
   }
 
   /// Declares the slider role a real [Slider] would have provided, with the
-  /// spoken value and — when seeking is possible — the two seek actions.
+  /// spoken value and - when seeking is possible - the two seek actions.
   Widget _seekSemantics(
     BuildContext context, {
     required FocusNode node,

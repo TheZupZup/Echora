@@ -19,14 +19,14 @@ class ResolvedPlayable {
 
 /// Why resolving a [Track] to a playable URI failed.
 ///
-/// Lets the player surface a specific, user-friendly message — and lets tests
-/// assert the *kind* of failure — without matching on message text.
+/// Lets the player surface a specific, user-friendly message - and lets tests
+/// assert the *kind* of failure - without matching on message text.
 enum PlaybackResolutionErrorKind {
   /// No signed-in account backs this track's source (e.g. a Jellyfin track but
   /// no Jellyfin session).
   notSignedIn,
 
-  /// The source rejected the session — the token is no longer valid.
+  /// The source rejected the session - the token is no longer valid.
   sessionExpired,
 
   /// The source could not be reached (offline, server down, bad address).
@@ -79,7 +79,7 @@ enum PlaybackResolutionErrorKind {
 /// audio engine can open.
 ///
 /// Security invariant: a [message] must NEVER contain an access token or the
-/// authenticated streaming URL. Construct it only with generic, safe text — the
+/// authenticated streaming URL. Construct it only with generic, safe text - the
 /// resolver that throws it supplies wording appropriate to its source.
 class PlaybackResolutionException implements Exception {
   const PlaybackResolutionException(
@@ -111,8 +111,8 @@ class PlaybackResolutionException implements Exception {
 /// This is the seam the playback controller uses instead of assuming every
 /// track is a local file path. Each implementation handles one family of tracks
 /// (local files, Jellyfin items, …); a routing resolver composes them. Keeping
-/// resolution out of the engine adapter means remote URL minting — and the
-/// secrets it weaves in — never lives in the audio layer.
+/// resolution out of the engine adapter means remote URL minting - and the
+/// secrets it weaves in - never lives in the audio layer.
 abstract interface class PlayableUriResolver {
   /// Whether this resolver can produce a URI for [track].
   bool handles(Track track);

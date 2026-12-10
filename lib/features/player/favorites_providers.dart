@@ -18,7 +18,7 @@ final favoriteIdsProvider = StreamProvider<Set<String>>((ref) {
   return ref.watch(favoritesRepositoryProvider).favoritesStream;
 });
 
-/// Whether a single track is currently a favourite — for the heart toggle. It
+/// Whether a single track is currently a favourite - for the heart toggle. It
 /// recomputes whenever the favourites set changes, so the icon stays live.
 /// Keyed by the provider-namespaced [Track.uri], not the bare id.
 final isFavoriteProvider = Provider.family<bool, String>((ref, trackUri) {

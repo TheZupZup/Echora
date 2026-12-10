@@ -12,7 +12,7 @@ import 'cast_providers.dart';
 /// Honest by design: with the shipped [UnavailableCastService] the button is
 /// visible but muted, so it never implies casting works today. When connected it
 /// switches to the filled cast-connected glyph. Tapping always opens the sheet,
-/// which states the real status — including that casting is temporarily
+/// which states the real status - including that casting is temporarily
 /// withheld while the security containment is in place.
 class CastButton extends ConsumerWidget {
   const CastButton({super.key});
@@ -44,7 +44,7 @@ class CastButton extends ConsumerWidget {
   }
 
   /// A carried message on an unavailable state means casting is off for its own
-  /// reason (the security containment), not merely unsupported here — the sheet
+  /// reason (the security containment), not merely unsupported here - the sheet
   /// spells it out, and the tooltip shouldn't promise it is coming.
   String _tooltip(BuildContext context, CastState state) {
     if (state.isAvailable) return context.l10n.castTitle;

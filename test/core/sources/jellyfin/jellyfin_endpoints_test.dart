@@ -77,7 +77,7 @@ void main() {
       );
       expect(uri.queryParameters['StartIndex'], '500');
       expect(uri.queryParameters['Limit'], '250');
-      // Paging is additive — the type/sort filters are still present.
+      // Paging is additive - the type/sort filters are still present.
       expect(uri.queryParameters['IncludeItemTypes'], 'Audio');
     });
 
@@ -186,7 +186,7 @@ void main() {
       // the legacy lowercase api_key is gated off by default on Jellyfin 12, so
       // it must not be the carrier.
       expect(uri.queryParameters.containsKey('api_key'), isFalse);
-      // The token is in the query only — never in the path the catalog/logs see.
+      // The token is in the query only - never in the path the catalog/logs see.
       expect(uri.path, isNot(contains(_token)));
     });
   });

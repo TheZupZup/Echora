@@ -34,7 +34,7 @@ import '../features/player/fake_playback_controller.dart';
 /// size and given one mouse-wheel notch, and the assertion is always the same
 /// shape: the surface under the pointer moved by exactly one notch, and
 /// nothing else on screen moved at all. The second half is the interesting
-/// one — a wheel that scrolls a list *and* the page behind it, or a detail
+/// one - a wheel that scrolls a list *and* the page behind it, or a detail
 /// pane *and* the grid beside it, is what makes an app feel like a phone
 /// stretched across a monitor.
 ///

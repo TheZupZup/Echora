@@ -17,7 +17,7 @@ import '../../core/sources/music_provider.dart';
 /// server sync layered on top, across any number of providers.
 ///
 /// Favourites live in a [FavoritesStore] split into device-local uris (local
-/// tracks) and remote uris (server-mirrored — Jellyfin, Subsonic/Navidrome, …),
+/// tracks) and remote uris (server-mirrored - Jellyfin, Subsonic/Navidrome, …),
 /// keyed by the provider-namespaced [Track.uri] so a heart on `jellyfin:101`
 /// can't collide with `subsonic:101`. A toggle is saved, then made current and
 /// emitted; for a remote track whose provider is connected it is then pushed to
@@ -25,7 +25,7 @@ import '../../core/sources/music_provider.dart';
 /// toggle the disk refuses changes nothing and throws (see [_write]).
 ///
 /// Reliability of the heart: a push that fails (offline, a transient server
-/// error, or the provider not connected yet) is **not** dropped — the intended
+/// error, or the provider not connected yet) is **not** dropped - the intended
 /// state is recorded as pending, saved with the favourites so it
 /// outlives a restart, and re-attempted on the next [refreshFromRemote], and
 /// until it lands the local heart is preserved even
@@ -471,8 +471,8 @@ class SyncedFavoritesRepository
     if (!_changes.isClosed) _changes.add(_all);
   }
 
-  /// Whether [trackUri] belongs to a remote provider (any known `scheme:` id) —
-  /// so it lives in the server-owned set — rather than an on-device track.
+  /// Whether [trackUri] belongs to a remote provider (any known `scheme:` id) -
+  /// so it lives in the server-owned set - rather than an on-device track.
   static bool _isRemoteUri(String trackUri) =>
       MusicProviders.bareRemoteIdForTrackUri(trackUri) != null;
 

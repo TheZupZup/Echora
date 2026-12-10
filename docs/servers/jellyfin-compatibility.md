@@ -14,17 +14,17 @@ this file in the same change.
 
 Linthra connects to a single self-hosted Jellyfin **music** server and supports:
 
-- **Test connection** — confirm an address is reachable and really is Jellyfin
+- **Test connection** - confirm an address is reachable and really is Jellyfin
   (reads the public server info; no credentials needed), and read its
   name/version/product.
-- **Sign in** — username + password are exchanged once for an access token; the
+- **Sign in** - username + password are exchanged once for an access token; the
   password is never stored.
-- **Library sync** — pull artists, albums, and tracks into the local catalog.
-- **Direct streaming** — play a synced track straight from the server (no
+- **Library sync** - pull artists, albums, and tracks into the local catalog.
+- **Direct streaming** - play a synced track straight from the server (no
   download required).
-- **Offline downloads** — cache a track's original file on device; playback then
+- **Offline downloads** - cache a track's original file on device; playback then
   prefers the local copy.
-- **Favourites** and **lyrics** — read/toggle server-side favourites and fetch
+- **Favourites** and **lyrics** - read/toggle server-side favourites and fetch
   time-synced or plain lyrics.
 
 It targets servers reached over **HTTPS**, including those published through a
@@ -34,9 +34,9 @@ trusted LAN is also accepted.
 ### Server version support
 
 Linthra is actively tested against the **Jellyfin 10.10.x and 10.11.x** line and
-treats **Jellyfin 12** — the next release after 10.11, as there is no 11 — as
+treats **Jellyfin 12** - the next release after 10.11, as there is no 11 - as
 *forward-tolerant*: allowed, never blocked, and never version-branched. The
-reported version is parsed only for a **diagnostic** classification — it never
+reported version is parsed only for a **diagnostic** classification - it never
 changes which endpoints or parameters Linthra sends. Deliberately avoiding
 version-sniffing keeps the integration robust against future server updates.
 
@@ -45,15 +45,15 @@ surfaced in the settings note and the diagnostics report:
 
 | Band | When | What the user sees |
 | --- | --- | --- |
-| **supported** | major ≤ `kMaximumTestedJellyfinMajor` (10) **and** ≥ `kMinimumTestedJellyfinVersion` (10.8.0) | nothing — the normal case |
-| **newer than tested** | major **above** the tested ceiling (Jellyfin 12+) | a calm "newer major version Linthra hasn't validated — streaming should still work; please report any issues" |
-| **untested (older)** | below the 10.8.0 floor | "older than Linthra is tested against — should still work, but untested" |
+| **supported** | major ≤ `kMaximumTestedJellyfinMajor` (10) **and** ≥ `kMinimumTestedJellyfinVersion` (10.8.0) | nothing - the normal case |
+| **newer than tested** | major **above** the tested ceiling (Jellyfin 12+) | a calm "newer major version Linthra hasn't validated - streaming should still work; please report any issues" |
+| **untested (older)** | below the 10.8.0 floor | "older than Linthra is tested against - should still work, but untested" |
 | **unknown** | version absent or unparseable | nothing actionable; still recorded in diagnostics |
 
 Both bounds are conservative *diagnostic* markers, never gates: a server outside
 the tested range is gently flagged, not refused. The version parser tolerates the
-usual shapes — `10.11.11`, `12.0`, `12.0.0`, `12.0.0-rc1`, a 4th segment, a
-`+build` suffix — and falls back to *unknown* (not a crash) for anything it can't
+usual shapes - `10.11.11`, `12.0`, `12.0.0`, `12.0.0-rc1`, a 4th segment, a
+`+build` suffix - and falls back to *unknown* (not a crash) for anything it can't
 read. Raise `kMaximumTestedJellyfinMajor` (or the floor) only once a newer
 baseline has actually been tested.
 
@@ -73,7 +73,7 @@ The address is normalized by `JellyfinServerUrl.normalize`:
 ## Cloudflare notes
 
 A Cloudflare-proxied server or a **Cloudflare Tunnel** (`cloudflared`) is just a
-normal HTTPS endpoint, so it works with no special configuration — point the URL
+normal HTTPS endpoint, so it works with no special configuration - point the URL
 at your public hostname. Two things to know:
 
 - If the domain returns a Cloudflare **error page** (HTML, or a 5xx like
@@ -93,8 +93,8 @@ stripped header would not.
 
 ## Endpoints Linthra relies on
 
-Every Jellyfin URL is built in **one place** — `JellyfinEndpoints`
-(`lib/core/sources/jellyfin/jellyfin_endpoints.dart`) — so paths never drift
+Every Jellyfin URL is built in **one place** - `JellyfinEndpoints`
+(`lib/core/sources/jellyfin/jellyfin_endpoints.dart`) - so paths never drift
 between call sites and the full surface is auditable here.
 
 | Purpose | Method & path | Notes |
@@ -117,7 +117,7 @@ between call sites and the full surface is auditable here.
 
 **Authentication.** Authenticated JSON calls send the standard Jellyfin
 `Authorization: MediaBrowser Client="Linthra", Device="Linthra", DeviceId="…",
-Version="…", Token="…"` header — the modern, non-legacy scheme — built once in
+Version="…", Token="…"` header - the modern, non-legacy scheme - built once in
 `JellyfinAuthHeader`. Media URLs the audio engine fetches directly (the stream,
 download, and control-socket URLs) can't carry a header, so they carry the token
 in the **`ApiKey`** query parameter instead.
@@ -126,10 +126,10 @@ Why `ApiKey` (PascalCase), not the older `api_key`? Jellyfin 12 disables *legacy
 authorization by default (the server's `EnableLegacyAuthorization` switch), which
 gates the lowercase `api_key` query parameter and the `X-Emby-*` headers. The
 PascalCase `ApiKey` is Jellyfin's canonical, non-legacy query key, read
-*unconditionally* on both the 10.x line and Jellyfin 12 — so using it everywhere
+*unconditionally* on both the 10.x line and Jellyfin 12 - so using it everywhere
 keeps media URLs authenticated on a stock Jellyfin 12 server while staying fully
 backward compatible with 10.8+. (A media URL sent with the legacy `api_key` would
-arrive unauthenticated — a 401 — on a default-config Jellyfin 12.)
+arrive unauthenticated - a 401 - on a default-config Jellyfin 12.)
 
 The token is woven into a header or the `ApiKey` query only at request time and
 is **never** stored on a track, written to the catalog, logged, shown in the UI,
@@ -143,9 +143,9 @@ error:
 
 | Observation | Error kind | User sees |
 | --- | --- | --- |
-| 2xx + audio/octet-stream/no type | *(plays)* | — |
+| 2xx + audio/octet-stream/no type | *(plays)* | - |
 | HTML body (Cloudflare/login/error page) | `webPage` | "returned a web page instead of audio" |
-| 401 / 403 | `unauthorized` | "session expired — sign in again" |
+| 401 / 403 | `unauthorized` | "session expired - sign in again" |
 | 404 | `streamUnavailable` | "this track isn't available right now" |
 | 5xx | `serverError` | "server reported an error" |
 | other non-2xx (400/429/…) | `unsupportedResponse` | "response Linthra couldn't use" |
@@ -155,17 +155,17 @@ error:
 ## Compatibility notes for future Jellyfin updates
 
 - **Endpoints are centralized.** If a future server version relocates a path,
-  change it in `JellyfinEndpoints` (and this table) — nowhere else.
+  change it in `JellyfinEndpoints` (and this table) - nowhere else.
 - **No version-gated request behavior.** The version is read for diagnostics
   only. Do not add `if (version >= x) useEndpointA else useEndpointB` branches;
   prefer endpoints stable across the 10.x line.
 - **Tolerant parsing.** Unknown JSON fields are ignored and a missing **or
   `null`** `Items` array reads as empty. Every mapped field is read through a
-  *coercing* helper, so an item that omits a field — or sends it with the
+  *coercing* helper, so an item that omits a field - or sends it with the
   **wrong type** (a number where a string is expected, a numeric string for
-  `RunTimeTicks`, a restructured `ImageTags`, …) — yields a safe fallback for
+  `RunTimeTicks`, a restructured `ImageTags`, …) - yields a safe fallback for
   that one field instead of throwing. The same coercions now cover **every** wire
-  DTO — server info, the auth result, and playlists/entries — not just library
+  DTO - server info, the auth result, and playlists/entries - not just library
   items, so a retyped `Version`, token, or playlist id fails *cleanly* (a clear
   "not a Jellyfin server" / sign-in error, or a skipped entry) rather than
   crashing with a `TypeError`. An entry too malformed to use at all (missing
@@ -194,7 +194,7 @@ verified future Jellyfin release changes one, this is the list to check, and the
 fix is centralized (usually one line in `JellyfinEndpoints`):
 
 - **Auth rejection is `401`/`403`.** Only these statuses mean "token rejected"
-  (and only from an auth-verifying call — `/Users/Me` or `AuthenticateByName`).
+  (and only from an auth-verifying call - `/Users/Me` or `AuthenticateByName`).
   A changed status would mis-message but **cannot** force a sign-out or wipe the
   catalog: sign-out is user-initiated only, and a failed/empty sync always keeps
   the existing library.
@@ -205,7 +205,7 @@ fix is centralized (usually one line in `JellyfinEndpoints`):
   "TotalRecordCount": n }`. A missing/`null` `Items` reads as empty; a
   missing/non-numeric `TotalRecordCount` falls back to short-page/empty-page
   termination (with a page-count backstop), so the worst case of a paging change
-  is bounded truncation — never an infinite loop or a wipe.
+  is bounded truncation - never an infinite loop or a wipe.
 - **Stable paths:** `/System/Info/Public`, `/Users/AuthenticateByName`,
   `/Users/Me`, `/Items`, `/Artists`, `/Playlists/{id}/Items`, the `/Sessions/*`
   reporting/capabilities endpoints, and the `/socket` control WebSocket.
@@ -233,7 +233,7 @@ fix is centralized (usually one line in `JellyfinEndpoints`):
 7. **Untested-version note** (older server) → streaming usually still works;
    upgrade the server if you hit issues.
 8. **"Newer than tested" note** (Jellyfin 12+) → Linthra hasn't validated this
-   major version yet; streaming should still work — please report any issues so
+   major version yet; streaming should still work - please report any issues so
    the tested ceiling can be raised.
 
 ## Reporting a Jellyfin issue without leaking secrets
@@ -254,7 +254,7 @@ Last error: none
 
 What it includes: app version, connection state, server name/version/product,
 the version-support classification (`supported` / `newer than tested` /
-`untested (older than recommended)` / `unknown` — enough to spot a Jellyfin 12
+`untested (older than recommended)` / `unknown` - enough to spot a Jellyfin 12
 server at a glance), the **host only** (never a full URL), and the **kind** of
 the last error.
 

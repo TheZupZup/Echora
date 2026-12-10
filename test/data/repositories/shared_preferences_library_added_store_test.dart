@@ -40,7 +40,7 @@ void main() {
       expect(await store.load(), isEmpty);
     });
 
-    test('stores only ids and timestamps — never a track uri', () async {
+    test('stores only ids and timestamps - never a track uri', () async {
       const SharedPreferencesLibraryAddedStore store =
           SharedPreferencesLibraryAddedStore();
       await store.save(<String, DateTime>{'track-1': DateTime(2024, 1, 1)});

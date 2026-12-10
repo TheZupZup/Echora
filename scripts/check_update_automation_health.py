@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_update_automation_health.py — are Linthra's update workflows still working?
+"""check_update_automation_health.py - are Linthra's update workflows still working?
 
 Linthra's dependency and toolchain updates are proposed by four mechanisms
 (issue #362, see docs/development/dependency-updates.md). Three of them are scheduled
@@ -10,7 +10,7 @@ workflows in this repository:
     .github/workflows/android-toolchain-updates.yml
 
 Each runs weekly, detects what can move, and opens a draft PR. None of them
-merges anything — a human decides what lands.
+merges anything - a human decides what lands.
 
 The gap this script closes
 --------------------------
@@ -22,7 +22,7 @@ the repository simply stops being told that updates exist, which reads exactly
 like "there is nothing to update".
 
 That is not hypothetical. It is how `.flutter-version` drifted while every
-weekly run reported a newer stable release and then died before publishing —
+weekly run reported a newer stable release and then died before publishing -
 the failure mode a contributor eventually reported from the other end, as a
 Flutter version mismatch on their own machine.
 
@@ -34,7 +34,7 @@ What it decides, and what it does not
 -------------------------------------
 
 It classifies, and stops there. It opens nothing, closes nothing, merges
-nothing and changes no file in the repository — the same division of labour as
+nothing and changes no file in the repository - the same division of labour as
 scripts/check_flutter_sdk_update.py, and for the same reason: the judgement can
 then be tested offline against fixtures
 (test/tooling/update_automation_health_test.py) instead of being buried in YAML.
@@ -62,7 +62,7 @@ Each conclusion then falls into one of three groups:
 
 A streak is counted from the newest completed scheduled run backwards. `healthy`
 ends it at zero, `broken` extends it, and `unknown` stops the count where it is
-rather than guessing in either direction — a cancelled run is genuinely no
+rather than guessing in either direction - a cancelled run is genuinely no
 evidence, and treating it as either a pass or a failure would be inventing one.
 
 The verdict
@@ -72,7 +72,7 @@ A workflow is reported as failing once its consecutive-failure streak reaches
 `--min-consecutive-failures` (default 2). One week of grace is deliberate: a
 single failed run is usually a runner or network blip and fixes itself on the
 next schedule, while two in a row is a standing fault that will not. Two weeks
-is also still far inside the window where a missed update matters — the drift
+is also still far inside the window where a missed update matters - the drift
 that prompted this ran for five.
 
 A workflow with no completed scheduled runs at all is reported as `unknown`, not
@@ -284,7 +284,7 @@ def render_report(result: Dict[str, Any]) -> str:
         lines.append(
             "One or more of Linthra's scheduled update workflows has failed "
             f"{result['min_consecutive_failures']} or more scheduled runs in a row. "
-            "While a run fails before it publishes, no update PR is opened — so the "
+            "While a run fails before it publishes, no update PR is opened - so the "
             "repository looks up to date when it is not."
         )
         lines.append("")

@@ -10,7 +10,7 @@ import 'package:linthra/core/services/linux_playback_controller.dart';
 import 'package:linthra/core/services/playable_uri_resolver.dart';
 
 /// A fake engine that records, in order, every source it was handed and every
-/// play/seek it was asked to perform — so a test can prove a stale rapid-skip
+/// play/seek it was asked to perform - so a test can prove a stale rapid-skip
 /// never reaches the engine. No platform channel is touched.
 class _RecordingPlayer extends Fake implements AudioPlayer {
   final List<String> setUrlCalls = <String>[];
@@ -158,8 +158,8 @@ class _BringUpEngine extends Fake implements AudioPlayer {
 
 /// A resolver whose per-track completion the test drives by hand: a uri in
 /// [immediate] resolves on the next microtask; any other uri parks on a
-/// [Completer] the test releases with [release], so resolution order — and thus
-/// the race — is fully deterministic.
+/// [Completer] the test releases with [release], so resolution order - and thus
+/// the race - is fully deterministic.
 class _GatedResolver implements PlayableUriResolver {
   _GatedResolver(this.immediate);
 
@@ -216,7 +216,7 @@ void main() {
       final c = _track('c');
       final player = _RecordingPlayer();
       // A and C resolve immediately; B is gated so its load can finish *after*
-      // the user has already skipped past it to C — the exact overlap that used
+      // the user has already skipped past it to C - the exact overlap that used
       // to leave the wrong track playing.
       final resolver = _GatedResolver(<String, ResolvedPlayable>{
         'jellyfin:a': _stream('a'),
@@ -242,7 +242,7 @@ void main() {
           <String>['a', 'b']);
       expect(controller.state.upNext, isEmpty);
 
-      // B's slow resolve finally lands — it must be ignored entirely.
+      // B's slow resolve finally lands - it must be ignored entirely.
       resolver.release('jellyfin:b', _stream('b'));
       await _settle();
       await Future.wait(<Future<void>>[toB, toC]);

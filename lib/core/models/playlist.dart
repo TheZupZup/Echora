@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 /// Which kind of backend a playlist belongs to.
 ///
 /// A playlist is either purely on-device ([local]) or mirrored to a server
-/// ([jellyfin] or [subsonic]). The enum — rather than a free string — keeps the
+/// ([jellyfin] or [subsonic]). The enum - rather than a free string - keeps the
 /// membership closed and the capability/sync logic exhaustive, while leaving
 /// room to add future providers (WebDAV, …) by extending it here.
 enum PlaylistSource {
@@ -17,7 +17,7 @@ enum PlaylistSource {
   String get providerId => name;
 
   /// A short, friendly server label for a synced playlist's subtle source tag,
-  /// or `null` for a local-only playlist. Subsonic shows "Navidrome" — the
+  /// or `null` for a local-only playlist. Subsonic shows "Navidrome" - the
   /// common product Linthra speaks the Subsonic API to.
   String? get serverLabel {
     switch (this) {
@@ -44,7 +44,7 @@ enum PlaylistSource {
 ///
 /// Local-only playlists are always [localOnly]. A playlist that should mirror a
 /// server moves through the `pending*` states while a change is queued, lands on
-/// [synced] when the server accepted it, and on [syncFailed] when it did not —
+/// [synced] when the server accepted it, and on [syncFailed] when it did not -
 /// so the UI can show an honest "couldn't sync" rather than pretend success.
 enum PlaylistSyncState {
   localOnly,
@@ -67,7 +67,7 @@ enum PlaylistSyncState {
 ///
 /// Stores provider-namespaced [Track.uri]s (`jellyfin:101`, `subsonic:101`, a
 /// local path) rather than full [Track] objects, so ordering and membership
-/// persist cheaply and survive a catalog re-scan — and so a member `jellyfin:101`
+/// persist cheaply and survive a catalog re-scan - and so a member `jellyfin:101`
 /// is never confused with `subsonic:101`. A Jellyfin-synced playlist holds only
 /// `jellyfin:` uris; the repository maps each to its bare item id at the server
 /// boundary, since the Jellyfin API speaks bare ids.

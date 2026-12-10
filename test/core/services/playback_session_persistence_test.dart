@@ -422,8 +422,8 @@ void main() {
 
     group('position saves are coalesced (battery)', () {
       // Every save re-encodes the whole logical queue and rewrites the store's
-      // single document. A run of position ticks — several a second while
-      // playing — must therefore cost exactly one write, and that write must
+      // single document. A run of position ticks - several a second while
+      // playing - must therefore cost exactly one write, and that write must
       // carry the position at the moment it happens rather than the older one
       // that armed the timer.
       test('a run of ticks costs one save, carrying the freshest position',

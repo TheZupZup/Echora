@@ -2,12 +2,12 @@
 /// composes the format building blocks into the two operations the
 /// (future) UI needs, while keeping every safety rule in one testable place.
 ///
-/// 1. **Export** — [BackupRestoreService.buildBackup] projects the live,
+/// 1. **Export** - [BackupRestoreService.buildBackup] projects the live,
 ///    secret-bearing app setup into a non-secret [LinthraBackup]. It is the
 ///    *only* place a backup document is assembled, and it routes every server
 ///    through the `backup_export_mapper` projection, so a credential structurally
 ///    cannot reach the file (the models have no field for one).
-/// 2. **Restore preview** — [BackupRestoreService.previewRestore] reads a file's
+/// 2. **Restore preview** - [BackupRestoreService.previewRestore] reads a file's
 ///    text and, for a valid backup, returns a [BackupImportPlan] describing what
 ///    a restore *would* do (servers to add, already-configured duplicates,
 ///    unknown types, skipped/malformed entries, and the clamped preferences).
@@ -71,7 +71,7 @@ class BackupRestoreService {
   /// omitted.
   ///
   /// The result structurally cannot contain a Jellyfin/Plex token, a Subsonic
-  /// salt/token, a password, or any device-/session-specific id — see
+  /// salt/token, a password, or any device-/session-specific id - see
   /// `backup_models.dart` and the security tests.
   LinthraBackup buildBackup({
     JellyfinSession? jellyfin,
@@ -108,7 +108,7 @@ class BackupRestoreService {
   /// [readBackup]; on a readable backup, returns a [BackupRestorePreviewReady]
   /// wrapping the [BackupImportPlan]. A non-JSON, non-Linthra, newer-version, or
   /// malformed file becomes a [BackupRestorePreviewUnreadable] carrying the
-  /// typed reason and message — never a throw, never a partial import.
+  /// typed reason and message - never a throw, never a partial import.
   ///
   /// [existingServers] is the user's current setup (one [BackupServerIdentity]
   /// per configured source); it drives duplicate detection. Pass none to preview
@@ -297,7 +297,7 @@ class BackupRestoreService {
   }
 
   /// Collects every preference key the file carried that this build does not
-  /// model — at the top level and within the structured `cache` / `playback` /
+  /// model - at the top level and within the structured `cache` / `playback` /
   /// `appearance` sub-objects (nested keys are prefixed, e.g. `cache.foo`). A
   /// secret-looking key (`password`, `token`, …) lands here, proving it was
   /// seen and dropped rather than applied.

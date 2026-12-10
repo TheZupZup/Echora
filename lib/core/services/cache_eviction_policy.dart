@@ -3,7 +3,7 @@ import '../native/native_cache_eviction.dart';
 import '../repositories/download_store.dart';
 
 /// What to evict (and whether the incoming download fits at all) for one
-/// download request — the output of [CacheEvictionPolicy].
+/// download request - the output of [CacheEvictionPolicy].
 class EvictionPlan {
   const EvictionPlan({required this.evict, required this.fits});
 
@@ -13,7 +13,7 @@ class EvictionPlan {
   final List<CachedTrack> evict;
 
   /// Whether the incoming bytes fit once [evict] is removed. `false` means
-  /// "Not enough cache space" — the caller should refuse and keep what's there.
+  /// "Not enough cache space" - the caller should refuse and keep what's there.
   final bool fits;
 
   static const EvictionPlan empty =
@@ -21,8 +21,8 @@ class EvictionPlan {
 }
 
 /// Decides, purely, what to evict so a new download stays under the cache
-/// limit. No I/O and no app state — it takes the current cache metadata and
-/// returns a plan — which keeps the rules exhaustively testable and the
+/// limit. No I/O and no app state - it takes the current cache metadata and
+/// returns a plan - which keeps the rules exhaustively testable and the
 /// repository free of branching policy logic.
 ///
 /// Provider-agnostic but provider-aware: it ranks and evicts cached tracks from

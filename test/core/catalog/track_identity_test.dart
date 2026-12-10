@@ -89,7 +89,7 @@ void main() {
     });
   });
 
-  group('the same song — the same song across providers', () {
+  group('the same song - the same song across providers', () {
     test('identical tags match', () {
       expect(_same(_jelly('j', title: 'Hello'), _sub('s', title: 'Hello')),
           isTrue);
@@ -128,7 +128,7 @@ void main() {
     });
   });
 
-  group('the same song — real Jellyfin/Navidrome metadata drift', () {
+  group('the same song - real Jellyfin/Navidrome metadata drift', () {
     test('a featured artist in the title is ignored (CAREFUL feat. Cordae)',
         () {
       expect(
@@ -192,7 +192,7 @@ void main() {
     });
   });
 
-  group('the same song — staying conservative', () {
+  group('the same song - staying conservative', () {
     test('a different album is not a match', () {
       expect(
         _same(

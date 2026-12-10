@@ -13,7 +13,7 @@ void main() {
 
       expect(uri.scheme, 'content');
       expect(uri.host, kMediaArtworkAuthority);
-      // <provider-name>/<filename> — the platform reads this through the session.
+      // <provider-name>/<filename> - the platform reads this through the session.
       expect(uri.pathSegments, <String>[kMediaArtworkPathName, 'abc123.img']);
       expect(
         uri.toString(),
@@ -22,7 +22,7 @@ void main() {
       );
     });
 
-    test('carries only the hashed filename — no directory, credential, or URL',
+    test('carries only the hashed filename - no directory, credential, or URL',
         () {
       // Even if the file lives under a path with sensitive-looking segments,
       // only the basename (a hash) reaches the URI.
@@ -50,7 +50,7 @@ void main() {
     });
 
     test('the authority is fixed (debug == release, matches the manifest)', () {
-      // A hard-coded authority — independent of applicationId/build flavor — so
+      // A hard-coded authority - independent of applicationId/build flavor - so
       // it always matches android:authorities in AndroidManifest.xml.
       expect(
           kMediaArtworkAuthority, 'io.github.thezupzup.linthra.mediaartwork');
@@ -61,7 +61,7 @@ void main() {
   // The Dart content:// URI is hand-built to match the native FileProvider, so
   // the manifest provider + the granting subclass must stay in lockstep with the
   // Dart constants. A drift would make audio_service / Android Auto unable to
-  // resolve or read the cover, silently breaking the feature — these guard it.
+  // resolve or read the cover, silently breaking the feature - these guard it.
   group('the native FileProvider + grant match the Dart side', () {
     late String manifest;
 
@@ -105,7 +105,7 @@ void main() {
       final String src = provider.readAsStringSync();
       expect(src, contains('package io.github.thezupzup.linthra'));
       expect(src, contains(': FileProvider()'));
-      // Read access only — never write — and only ever for these cover URIs.
+      // Read access only - never write - and only ever for these cover URIs.
       expect(src, contains('FLAG_GRANT_READ_URI_PERMISSION'));
       expect(src, isNot(contains('FLAG_GRANT_WRITE_URI_PERMISSION')));
     });

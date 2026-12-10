@@ -264,8 +264,8 @@ class LibraryController extends Notifier<LibraryState> {
   /// music folders behave like one library: overlapping folders import a file
   /// once, and a folder that is offline right now keeps the tracks it already
   /// contributed instead of having them deleted along with the refresh of the
-  /// folders that *are* readable. A scan that could read nothing at all — or
-  /// that could not read back what an offline folder had indexed — writes
+  /// folders that *are* readable. A scan that could read nothing at all - or
+  /// that could not read back what an offline folder had indexed - writes
   /// nothing, exactly as a failed single-folder scan always has.
   /// Pass [full] to re-parse every file regardless of whether it looks
   /// unchanged. This is the recovery path: an ordinary scan trusts each file's
@@ -480,7 +480,7 @@ class LibraryController extends Notifier<LibraryState> {
         // moved, or re-tagged. Swept here and nowhere else, for two reasons:
         // this is the only point where the set is both complete (a folder that
         // could not be read contributed its retained tracks, and a scan that
-        // lost even those never reaches here — see `scan.isWritable`) and
+        // lost even those never reaches here - see `scan.isWritable`) and
         // current (a superseded scan returned at the check above rather than
         // deleting covers a newer one had already written).
         //

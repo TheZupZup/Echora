@@ -9,8 +9,8 @@ import '../../tool/version_from_tag.dart';
 /// Guards the version strategy described in docs/distribution/release-process.md §1:
 ///
 /// * `pubspec.yaml`'s `version: <name>+<code>` is the single source of truth and
-///   is kept in lockstep with the release tag. A plain `flutter build` — local,
-///   CI release, and F-Droid alike — takes the version from there.
+///   is kept in lockstep with the release tag. A plain `flutter build` - local,
+///   CI release, and F-Droid alike - takes the version from there.
 /// * [AppInfo.version] mirrors `pubspec.yaml`'s `versionName` via a `const`
 ///   ([AppInfo] reads no override in tests, since `flutter test` passes no
 ///   dart-define), and the `+versionCode` must be the canonical encoding of that
@@ -21,7 +21,7 @@ import '../../tool/version_from_tag.dart';
 /// `alpha.1`; the drift tests keep the in-app version and the encoded
 /// versionCode honest against `pubspec.yaml`.
 void main() {
-  // `version: x.y.z(-suffix)(+buildNumber)` — capture the SemVer part only;
+  // `version: x.y.z(-suffix)(+buildNumber)` - capture the SemVer part only;
   // the `+versionCode` is Android-internal and intentionally not in AppInfo.
   final RegExp versionLine = RegExp(r'^version:\s*([^\s+]+)', multiLine: true);
 
@@ -45,7 +45,7 @@ void main() {
         AppInfo.version,
         pubspec.name,
         reason: 'AppInfo.version (${AppInfo.version}) drifted from '
-            'pubspec.yaml (${pubspec.name}). Bump both in the same commit — '
+            'pubspec.yaml (${pubspec.name}). Bump both in the same commit - '
             'see docs/distribution/release-process.md §1.',
       );
     });
@@ -66,7 +66,7 @@ void main() {
       // versionCode must be exactly what tool/version_from_tag.dart encodes for
       // the versionName. This keeps the tag, pubspec.yaml, and the F-Droid build
       // (which reads versionName/versionCode straight from pubspec.yaml) in
-      // agreement — see docs/distribution/release-process.md §1 & §3.
+      // agreement - see docs/distribution/release-process.md §1 & §3.
       final ({String name, int? code}) pubspec = readPubspecVersion();
       expect(
         pubspec.code,
@@ -102,7 +102,7 @@ void main() {
   });
 
   // `linthra --version` on Linux. The value is composed from AppInfo rather
-  // than stored, so these guard the composition and the flag rule — the string
+  // than stored, so these guard the composition and the flag rule - the string
   // itself is already held to pubspec.yaml by the drift tests above, which is
   // what makes it safe for scripts/flatpak_launch_smoke.sh to compare an
   // installed Flatpak against it.
@@ -154,7 +154,7 @@ void main() {
 
     test('the shipped 0.1.8 build resolves to a stable channel', () {
       // 0.1.8 is cut as a stable release, so Settings → About must read
-      // "Stable" — not the old hardcoded "Alpha". This is intentionally coupled
+      // "Stable" - not the old hardcoded "Alpha". This is intentionally coupled
       // to pubspec.yaml's version (like the drift tests above); cutting a
       // pre-release here would flip it to that tier.
       expect(AppInfo.releaseChannel, 'Stable');

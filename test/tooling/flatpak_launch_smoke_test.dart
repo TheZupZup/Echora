@@ -78,7 +78,7 @@ void main() {
   });
 
   // The gap every other check here leaves open. A stale or shadowed install
-  // launches, titles itself Linthra and carries the right icon — it is simply
+  // launches, titles itself Linthra and carries the right icon - it is simply
   // not the build under test. `--version` is answered by the Dart entrypoint
   // from the compiled AppInfo.version, so this is the one question whose answer
   // comes from the packaged bundle rather than from the metadata that described

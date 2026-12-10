@@ -54,8 +54,8 @@ class NowPlayingActions extends ConsumerWidget {
   /// the toggle it becomes. Meaningless without [onToggleQueue].
   final bool queueVisible;
 
-  /// Opens and closes a queue pane the host lays out itself. Null — the default
-  /// — keeps the queue a modal sheet, which is the right shape on every surface
+  /// Opens and closes a queue pane the host lays out itself. Null - the default
+  /// - keeps the queue a modal sheet, which is the right shape on every surface
   /// without the width for a pane.
   final VoidCallback? onToggleQueue;
 

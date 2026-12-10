@@ -5,19 +5,19 @@ import '../../core/repositories/download_preferences.dart';
 import 'backup_models.dart';
 
 /// Reading, version-gating, framing, and clamping for the Backup/Restore V1
-/// format — the safety layer that sits on top of the pure models in
+/// format - the safety layer that sits on top of the pure models in
 /// `backup_models.dart`.
 ///
 /// Two jobs:
 ///
 /// 1. **Read safely.** [readBackup] turns raw file text into a typed result that
 ///    distinguishes "not JSON", "not a Linthra backup", "made by a newer
-///    Linthra" (a too-new `formatVersion`, rejected with a clear message — never
+///    Linthra" (a too-new `formatVersion`, rejected with a clear message - never
 ///    a silent half-import), and "malformed". Only a clean, supported document
 ///    yields a [LinthraBackup].
 ///
-/// 2. **Clamp like the live settings.** A backup is just a file — it can be
-///    hand-edited or written by a newer build — so every numeric preference is
+/// 2. **Clamp like the live settings.** A backup is just a file - it can be
+///    hand-edited or written by a newer build - so every numeric preference is
 ///    clamped to *exactly* the same range the live setting enforces. These
 ///    helpers delegate to [CacheSize.clamp] and [sanitizePrecacheCount] so the
 ///    backup path can never drift from the app path: there is one definition of
@@ -93,7 +93,7 @@ enum BackupReadFailureReason {
   /// The text isn't valid JSON at all.
   notJson,
 
-  /// Valid JSON, but it has no [kBackupEnvelopeKey] object — not a Linthra
+  /// Valid JSON, but it has no [kBackupEnvelopeKey] object - not a Linthra
   /// backup.
   notLinthraBackup,
 
@@ -113,7 +113,7 @@ sealed class BackupReadResult {
 }
 
 /// A successfully read backup. The contained [backup] is parsed but **not**
-/// clamped — call [clampBackupPreferences] before applying its preferences.
+/// clamped - call [clampBackupPreferences] before applying its preferences.
 class BackupReadSuccess extends BackupReadResult {
   const BackupReadSuccess(this.backup);
 
@@ -130,7 +130,7 @@ class BackupReadFailure extends BackupReadResult {
 }
 
 /// Reads backup [text]: decodes the JSON, then validates the envelope via
-/// [readBackupRoot]. Never throws — invalid JSON becomes a
+/// [readBackupRoot]. Never throws - invalid JSON becomes a
 /// [BackupReadFailureReason.notJson] failure.
 BackupReadResult readBackup(String text) {
   final Object? decoded;

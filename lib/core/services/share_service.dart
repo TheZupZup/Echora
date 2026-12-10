@@ -7,7 +7,7 @@
 /// UI, and on a platform or device without a share sheet the no-op binding
 /// ([isSupported] == false) keeps the rest of the page working unchanged.
 ///
-/// It carries no recipient, no account, and no tracking — only the text the
+/// It carries no recipient, no account, and no tracking - only the text the
 /// caller passes. Every share is an explicit user tap; nothing is sent on its
 /// own.
 abstract interface class ShareService {

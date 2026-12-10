@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 ///
 /// A pointer drag carries the row under the pointer, so the framework keeps the
 /// gesture aimed at the right item by itself. A keyboard move is a jump
-/// instead — the list rebuilds with the moved row a slot away — so focus has to
+/// instead - the list rebuilds with the moved row a slot away - so focus has to
 /// be handed to the row it landed on, or a second Ctrl+Arrow would move
 /// whatever slid into the old position.
 ///
@@ -93,7 +93,7 @@ class ReorderFocusWalk {
     _walkLanded = to;
   }
 
-  /// The index of the handle that currently has focus, or -1 when none does —
+  /// The index of the handle that currently has focus, or -1 when none does -
   /// so a plain mouse drag never pulls focus into the list.
   int get focusedIndex => _nodes.indexWhere((FocusNode node) => node.hasFocus);
 

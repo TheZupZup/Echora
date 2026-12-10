@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate Linthra's launcher icons and store graphics from one source design.
 
-Linthra's mark is a small equalizer — four rounded bars carrying a single
+Linthra's mark is a small equalizer - four rounded bars carrying a single
 violet→orange gradient (the brand's two colours) on a dark, premium squircle,
 echoing a now-playing visualizer. This script is the single source of truth for
 that mark: it renders every raster asset the app and the F-Droid/Fastlane
@@ -21,7 +21,7 @@ Outputs (paths relative to the repo root):
   - assets/brand/linthra-play-store-icon-512.png             (512x512)
 
 Optional launcher-icon variants (one per Appearance branding variant; selected
-at runtime via <activity-alias> — see docs/features/app-icon-branding.md):
+at runtime via <activity-alias> - see docs/features/app-icon-branding.md):
   - android/app/src/main/res/mipmap-*/ic_launcher_<id>.png            (legacy)
   - android/app/src/main/res/mipmap-*/ic_launcher_<id>_foreground.png (adaptive)
   - android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_<id>.xml   (adaptive)
@@ -29,7 +29,7 @@ The default "classic" icon keeps its existing ic_launcher.* assets unchanged.
 
 The Play Store icon is a full-bleed 512x512 square (no transparent corners):
 Google Play applies its own corner mask and shadow at display time, so its
-high-res icon must be a perfect square with the artwork filling the frame —
+high-res icon must be a perfect square with the artwork filling the frame -
 unlike the F-Droid icon.png above, which carries its own squircle.
 
 The adaptive background is a vector gradient drawable (ic_launcher_background.xml)
@@ -61,7 +61,7 @@ BASELINE_FRACTION = 0.80
 
 # The optional launcher-icon variants (one <activity-alias> + mipmap set each).
 # Each entry mirrors a variant in lib/features/appearance/app_icon_variant.dart
-# — same id, gradient (top colour first), and bar pattern — so the home-screen
+# - same id, gradient (top colour first), and bar pattern - so the home-screen
 # icon a user picks carries the variant's colours and bar shape. Every variant
 # is rendered in the *same optical footprint as the default Classic launcher
 # icon* (see VARIANT_GROUP_FOOTPRINT and _variant_bars), so no variant looks
@@ -78,7 +78,7 @@ VARIANTS = (
 )
 
 # Every launcher-icon variant must share the *default Classic launcher icon's*
-# optical footprint — same padding/inset, same baseline, same bounding box — so
+# optical footprint - same padding/inset, same baseline, same bounding box - so
 # no variant looks larger, lower, or visually heavier than the default on the
 # home screen. (That is a deliberately different goal from matching the in-app
 # picker widget, LinthraLogoMark: the launcher variant is sized against the
@@ -123,7 +123,7 @@ BRAND_DIR = REPO_ROOT / "assets/brand"
 # checked by scripts/check_linux_runner.py). linthra_icon.svg is still what a
 # launcher resolves at any size it likes, but a *window* icon has to be pixels:
 # GTK builds _NET_WM_ICON by asking gdk-pixbuf to decode whatever the icon theme
-# hands it, and gdk-pixbuf no longer carries an SVG loader of its own — librsvg's
+# hands it, and gdk-pixbuf no longer carries an SVG loader of its own - librsvg's
 # pixbuf module is obsolete and its replacement (glycin) is not wired into the
 # GTK 3 icon-theme path in org.gnome.Platform. A scalable-only icon therefore
 # resolves to nothing there, GTK sets no icon list, and the window ships without
@@ -241,8 +241,8 @@ def _variant_bars(region_left: float, region_top: float, region_size: float, hei
     Lays the variant's bar pattern out with the classic footprint, gap-to-bar
     ratio and baseline (the same numbers [_bars] uses) inside the same [region]
     the classic icon uses, and normalises the heights so the tallest bar reaches
-    the classic tallest. The result is a bounding box — group width, baseline and
-    top extent — identical to the default Classic launcher icon for every variant
+    the classic tallest. The result is a bounding box - group width, baseline and
+    top extent - identical to the default Classic launcher icon for every variant
     and any bar count, so nothing looks oversized, lower, or heavier than
     Classic. A 4-bar variant reproduces Classic's bar width exactly; a 5-bar
     variant fits the same footprint with proportionally thinner bars.
@@ -280,7 +280,7 @@ def _grad_color(
     c_bottom,
 ) -> tuple[int, int, int]:
     """A vertical gradient from [c_top] at [top] to [c_bottom] at [bottom],
-    clamped outside the span — the variant twin of [_bar_color] (which is the
+    clamped outside the span - the variant twin of [_bar_color] (which is the
     same sweep wired to the brand's fixed bar colours). Mapping it across the
     bars' actual span, not the whole box, keeps a variant's sweep reading exactly
     like Classic's."""
@@ -310,7 +310,7 @@ def _render_variant(
     with this variant's gradient + bar pattern laid out in the *same optical box
     as the classic icon* (see _variant_bars).
 
-    The classic icon is intentionally NOT rendered here — it keeps its existing
+    The classic icon is intentionally NOT rendered here - it keeps its existing
     assets via [_render] so the default never changes byte-for-byte. This path
     matches that default's footprint exactly; only the colours and bar pattern
     differ.
@@ -373,7 +373,7 @@ def _write_adaptive_xml(
     path = RES_DIR / "mipmap-anydpi-v26" / f"ic_launcher_{variant_id}.xml"
     xml = (
         '<?xml version="1.0" encoding="utf-8"?>\n'
-        "<!-- Generated by tool/branding/generate_icons.py — do not edit by "
+        "<!-- Generated by tool/branding/generate_icons.py - do not edit by "
         "hand.\n"
         f'     Adaptive launcher icon for the "{variant_id}" branding variant:\n'
         "     the shared dark squircle background with this variant's equalizer\n"
@@ -552,7 +552,7 @@ def main() -> None:
     # Optional launcher-icon variants: a legacy tile + adaptive foreground per
     # density, plus the adaptive XML, named ic_launcher_<id>[_foreground]. Each
     # is selected at runtime by its <activity-alias>. (classic is omitted on
-    # purpose — it reuses the assets generated above so the default never drifts.)
+    # purpose - it reuses the assets generated above so the default never drifts.)
     for variant_id, gradient_top, gradient_bottom, heights in VARIANTS:
         bg_override = VARIANT_BACKGROUNDS.get(variant_id)
         tile_bg = bg_override[0] if bg_override else None

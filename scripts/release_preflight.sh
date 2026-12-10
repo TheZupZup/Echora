@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# release_preflight.sh — verify a release tag matches pubspec.yaml *before*
+# release_preflight.sh - verify a release tag matches pubspec.yaml *before*
 # pushing it. Pure bash; does not need Flutter or Dart.
 #
 # Usage:
@@ -27,7 +27,7 @@
 #   3. (Default) Reads `_devVersionName = '<name>'` from lib/core/app_info.dart.
 #   4. Compares them. On any mismatch (or malformed tag) it emits a multi-line
 #      ERROR that names the pushed tag, the expected pubspec version, the
-#      actual pubspec version, and the exact fix — then exits non-zero.
+#      actual pubspec version, and the exact fix - then exits non-zero.
 #   5. On success it prints LINTHRA_VERSION_NAME / LINTHRA_VERSION_CODE for
 #      CI capture, an `OK:` confirmation, and the next safe commands.
 #

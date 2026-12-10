@@ -9,7 +9,7 @@ import 'reachability.dart';
 import 'reachability_rules.dart';
 
 /// A [PlayableUriResolver] decorator that remembers, briefly, when a provider is
-/// unreachable — so a server that's offline doesn't stall every track behind its
+/// unreachable - so a server that's offline doesn't stall every track behind its
 /// own connect timeout before the player falls back.
 ///
 /// It wraps one provider's resolver (the Jellyfin/Plex/Subsonic resolver inside
@@ -33,7 +33,7 @@ import 'reachability_rules.dart';
 /// What it deliberately does **not** do:
 ///  - It never short-circuits an [ReachabilityStatus.authFailure]. The server is
 ///    reachable; the fix is re-authenticating, and a fresh sign-in must work
-///    immediately — so an auth failure is recorded (for diagnostics/UI) but
+///    immediately - so an auth failure is recorded (for diagnostics/UI) but
 ///    never used to suppress a later attempt.
 ///  - It never touches the offline cache or cross-provider fallback. Those live
 ///    *above* this in the chain (the offline-first resolver tries a downloaded
@@ -42,7 +42,7 @@ import 'reachability_rules.dart';
 ///
 /// The fast-fail it throws always carries
 /// [PlaybackResolutionErrorKind.serverUnreachable], so every downstream caller
-/// treats it exactly like a live "couldn't reach the server" — no new branch is
+/// treats it exactly like a live "couldn't reach the server" - no new branch is
 /// needed and the cross-provider fallback engages unchanged.
 class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
   ReachabilityAwarePlayableUriResolver({
@@ -75,7 +75,7 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
   final PlayableUriResolver _inner;
 
   /// The provider-namespaced cache key (e.g. `jellyfin`), or `null` when no
-  /// session is connected — in which case reachability is irrelevant and the
+  /// session is connected - in which case reachability is irrelevant and the
   /// inner resolver's own "not signed in" answer is what the user should see.
   final String? Function() _providerKey;
 
@@ -90,8 +90,8 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
   /// so the app's source-availability state can follow the truth the playback
   /// path already discovered instead of waiting out a background poll.
   ///
-  /// Deliberately narrow: it is handed a [ReachabilityStatus] and nothing else —
-  /// no track, no catalog handle — so an observer can update a visibility flag
+  /// Deliberately narrow: it is handed a [ReachabilityStatus] and nothing else -
+  /// no track, no catalog handle - so an observer can update a visibility flag
   /// and cannot be grown into something that removes library rows off the back
   /// of a per-track resolution error. Never fired for the remembered-outage
   /// fast-fail (step 2), which teaches nothing new. Failures are swallowed: an
@@ -158,7 +158,7 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
     if (key == null) return _inner.resolve(track);
     final int attempt = _attempts.start();
 
-    // 1. The whole device is offline — no server is reachable, so don't attempt
+    // 1. The whole device is offline - no server is reachable, so don't attempt
     //    a connection that can only time out. The offline-first resolver above
     //    has already tried (and missed) a downloaded copy by the time we get
     //    here, so this is the honest end of the line for a streamed track.
@@ -187,7 +187,7 @@ class ReachabilityAwarePlayableUriResolver implements PlayableUriResolver {
       );
     }
 
-    // 2. We have a network, but saw this server fail to respond very recently —
+    // 2. We have a network, but saw this server fail to respond very recently -
     //    skip the doomed probe and let the caller fall back immediately. Only a
     //    server-level outage gates this (never the device-offline state from
     //    step 1, which is already judged fresh), so a reconnected device probes

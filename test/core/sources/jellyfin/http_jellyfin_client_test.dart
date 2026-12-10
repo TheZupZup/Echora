@@ -365,7 +365,7 @@ void main() {
         listing.items.map((JellyfinItemDto i) => i.id).toList(),
         <String>['t1', 't2', 't3'],
       );
-      // Exactly two pages — it didn't loop past the total or stop early.
+      // Exactly two pages - it didn't loop past the total or stop early.
       expect(starts, <int>[0, 2]);
       // The page size rides in the request.
       expect(listing.skippedCount, 0);
@@ -403,7 +403,7 @@ void main() {
     test('a single full page with no total stops after one empty next page',
         () async {
       // Exactly pageSize items and no total: the client fetches one more page to
-      // be sure, gets an empty one, and stops — never an infinite loop.
+      // be sure, gets an empty one, and stops - never an infinite loop.
       int calls = 0;
       final client = _itemsClient(
         MockClient((http.Request request) async {
@@ -432,7 +432,7 @@ void main() {
         () async {
       // The headline durability guarantee: if page 1 succeeds but a later page
       // fails for good, fetchItems THROWS rather than returning the partial
-      // page-1 items — so the caller keeps the previous catalog instead of
+      // page-1 items - so the caller keeps the previous catalog instead of
       // committing a truncated library.
       final client = _itemsClient(
         MockClient((http.Request request) async {
@@ -627,7 +627,7 @@ void main() {
 
       await client.fetchItems(_session, kind: JellyfinItemKind.audio);
 
-      // The skip is recorded end-to-end (kind + counts only — no title/url).
+      // The skip is recorded end-to-end (kind + counts only - no title/url).
       expect(
         SafeEventLog.instance.lines,
         contains('jellyfin-sync: skip:audio dropped=1 kept=1'),
@@ -756,7 +756,7 @@ void main() {
       expect(calls, 2);
     });
 
-    test('does NOT retry a 404 — a non-retryable client status', () async {
+    test('does NOT retry a 404 - a non-retryable client status', () async {
       int calls = 0;
       final client = _itemsClient(
         MockClient((_) async {
@@ -822,7 +822,7 @@ void main() {
       expect(calls, 3);
     });
 
-    test('does NOT retry a 401 — auth is the server\'s settled answer',
+    test('does NOT retry a 401 - auth is the server\'s settled answer',
         () async {
       int calls = 0;
       final client = _itemsClient(

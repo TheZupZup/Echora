@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 #
-# regenerate_flatpak_sources.sh — regenerate flatpak/io.github.thezupzup.linthra.yml
+# regenerate_flatpak_sources.sh - regenerate flatpak/io.github.thezupzup.linthra.yml
 # and flatpak/generated/ from flatpak/flatpak-flutter.yml and the committed
 # pubspec.lock / .flutter-version, using flatpak-flutter
-# (https://github.com/TheAppgineer/flatpak-flutter — the tool referenced by
+# (https://github.com/TheAppgineer/flatpak-flutter - the tool referenced by
 # Flutter's own deployment docs and by flatpak/flatpak-builder-tools).
 #
 # Run this whenever .flutter-version or pubspec.lock changes. Network access
 # is required (it queries pub.dev and storage.googleapis.com to pin every
-# dependency by URL + sha256) — that's the same one-time, declared-source
+# dependency by URL + sha256) - that's the same one-time, declared-source
 # generation step as running `flutter pub get` to produce pubspec.lock itself,
 # not the sandboxed build flatpak-builder later runs offline. See
 # flatpak/README.md and docs/distribution/flatpak/source-pinning.md.
@@ -31,7 +31,7 @@ TOOL_REPO="https://github.com/TheAppgineer/flatpak-flutter.git"
 # Pinned to the exact commit tagged 0.15.0 upstream (verified:
 # `git rev-parse 0.15.0^{commit}` on that repo resolves to this SHA). Pinned
 # by commit rather than by tag name alone, since a tag can be moved or
-# deleted upstream but a commit SHA cannot — this generator must never
+# deleted upstream but a commit SHA cannot - this generator must never
 # silently track a moving main/HEAD. Bump deliberately, re-verifying the new
 # SHA against its tag, when picking up an upstream flatpak-flutter release.
 TOOL_COMMIT="e59a96fcb0fcf48fcd46e8134cae64c26fdc3290"
@@ -86,10 +86,10 @@ cd "$FLATPAK_DIR"
 
 # flatpak-flutter's pre-processing step only ever fetches a `git` source to
 # discover an app's pubspec.lock (a `dir` source, used for the eventual
-# flatpak-builder manifest, is intentionally skipped — see the comment in
+# flatpak-builder manifest, is intentionally skipped - see the comment in
 # flatpak-flutter.yml). Working from an unpushed local branch, the workaround
 # is to pre-stage the working-directory build slot flatpak-flutter is about
-# to create — its build id is `(existing "linthra-*" dirs) + 1`, so on a
+# to create - its build id is `(existing "linthra-*" dirs) + 1`, so on a
 # clean slate, staging only `linthra-2` makes it land there deterministically
 # instead of a stale directory from a previous run.
 info "Staging the local checkout for pubspec.lock discovery"

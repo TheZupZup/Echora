@@ -5,7 +5,7 @@ import 'remote_control_receiver.dart';
 
 /// Starts and stops a [RemoteControlReceiver] in step with playback, so a
 /// provider's remote-control transport (e.g. the Jellyfin control WebSocket) is
-/// connected only while it is actually useful — never as a persistent
+/// connected only while it is actually useful - never as a persistent
 /// background keep-alive.
 ///
 /// It watches the unified playback state and, whenever [isControllable] turns

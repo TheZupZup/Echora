@@ -7,7 +7,7 @@ import '../../tool/version_from_tag.dart';
 
 /// F-Droid release-compatibility guardrails.
 ///
-/// These tests do not exercise app behavior — they pin the *release plumbing*
+/// These tests do not exercise app behavior - they pin the *release plumbing*
 /// that F-Droid depends on, so an innocent-looking edit to a CI workflow, the
 /// Gradle config, `.gitignore`, or the F-Droid metadata can't silently break
 /// the F-Droid build or the binaries it references. Each `group` maps to one
@@ -75,7 +75,7 @@ void main() {
             'behind the last F-Droid release ($current → $currentBase). '
             'Android/F-Droid require a strictly non-decreasing versionCode, so '
             'a release built from this pubspec would be rejected. Bump '
-            'pubspec.yaml — see docs/distribution/release-process.md §1.',
+            'pubspec.yaml - see docs/distribution/release-process.md §1.',
       );
     });
 
@@ -334,7 +334,7 @@ void main() {
     test('every metadata commit: is a 40-hex-digit SHA, not a tag name', () {
       // docs/distribution/release-process.md: a manual fdroiddata Builds entry must pin the
       // full 40-character commit SHA behind the tag (git rev-list -n 1 <tag>),
-      // never the tag name. (Format only — we deliberately do NOT resolve the
+      // never the tag name. (Format only - we deliberately do NOT resolve the
       // SHA against git here, because CI uses shallow clones that won't contain
       // older release commits.)
       final List<String> commits =
@@ -411,7 +411,7 @@ List<_AbiBuild> _parseMetadataBuilds(
   expect(<int>{codes.length, outputs.length, binaries.length}, <int>{n},
       reason: 'metadata Builds are malformed: found $n versionName, '
           '${codes.length} versionCode, ${outputs.length} output, '
-          '${binaries.length} binary entries — they must align 1:1.');
+          '${binaries.length} binary entries - they must align 1:1.');
 
   final List<_AbiBuild> builds = <_AbiBuild>[];
   for (int i = 0; i < n; i++) {

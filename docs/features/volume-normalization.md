@@ -3,7 +3,7 @@
 Linthra can even out the loudness of tracks during playback so a quiet ballad
 and a loud single sit closer together, instead of you reaching for the volume
 between songs. It does this with **ReplayGain** metadata and is **off by
-default** — audio is never altered unless you turn it on in
+default** - audio is never altered unless you turn it on in
 **Settings → Music & playback → Audio → Normalize volume**.
 
 ## What it does
@@ -13,7 +13,7 @@ default** — audio is never altered unless you turn it on in
 - At play time the engine applies a **safe linear volume multiplier** derived
   from that gain (`ReplayGain.linearVolume`).
 - It is applied **per track** as each track loads, and re-applied immediately
-  when you flip the setting — no track change needed.
+  when you flip the setting - no track change needed.
 
 ## Safety guarantees
 
@@ -27,7 +27,7 @@ These are enforced in `ReplayGain.linearVolume` and covered by tests
    (see the limitation below), applying a gain can never push audio into
    clipping.
 3. **Safe default.** When a track carries no ReplayGain data, or the setting is
-   off, playback uses full volume (`1.0`) — i.e. the original, untouched audio.
+   off, playback uses full volume (`1.0`) - i.e. the original, untouched audio.
 
 ## just_audio limitation: attenuation only
 
@@ -36,7 +36,7 @@ range **`0.0`–`1.0`**. It can turn a track **down** but **cannot amplify above
 the source level**.
 
 ReplayGain gains are usually **negative** (most masters are louder than the
-reference level), so the common case — turning loud tracks **down** to match —
+reference level), so the common case - turning loud tracks **down** to match -
 works as intended. But a **positive** gain (a quiet track that ReplayGain wants
 to turn **up**) cannot be fully applied: it is clamped to full volume and plays
 at its original level rather than being boosted.
@@ -47,7 +47,7 @@ pre-amp/gain headroom (or an explicit pre-amp setting) could lift the ceiling;
 until then the ceiling is `1.0`.
 
 There is intentionally **no equalizer** and no album/track mode switch in the
-UI yet — the model supports both `ReplayGainMode.track` and `.album` (album
+UI yet - the model supports both `ReplayGainMode.track` and `.album` (album
 mode falls back to track gain and vice-versa), but the playback path uses track
 mode.
 
@@ -63,7 +63,7 @@ Normalization applies to whatever loudness metadata a `Track` carries in its
 | Navidrome / Subsonic  | Not yet               | Same as above. |
 
 Because the plumbing is source-agnostic, **enabling tag/metadata reading in any
-one source is all that's needed** for normalization to take effect there — no
+one source is all that's needed** for normalization to take effect there - no
 change to the settings, the engine, or the gain math. Until then the toggle is
 present and safe, and simply has nothing to act on (every track normalizes to
 full volume).
@@ -74,8 +74,8 @@ track.
 
 ## Local vs. remote playback
 
-The gain is applied the same way regardless of where audio comes from — local
-files, Android SAF documents, the offline cache, or a remote stream — because it
+The gain is applied the same way regardless of where audio comes from - local
+files, Android SAF documents, the offline cache, or a remote stream - because it
 acts on the single engine volume after the source URI is resolved. Casting is
 unaffected: while a cast receiver owns playback the local engine is suspended,
 so Linthra does not touch the receiver's volume.

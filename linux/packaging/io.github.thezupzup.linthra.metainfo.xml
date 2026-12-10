@@ -2,7 +2,7 @@
 <!--
   Linthra's AppStream metainfo (#435).
 
-  The filename is the application id — io.github.thezupzup.linthra.metainfo.xml —
+  The filename is the application id - io.github.thezupzup.linthra.metainfo.xml -
   because that is the component id software centres and Flathub key off, and
   because flatpak-builder only exports metainfo whose name starts with the app
   id. The same id is already APPLICATION_ID in linux/CMakeLists.txt, Android's

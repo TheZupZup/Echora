@@ -4,8 +4,8 @@ import '../../app/colors.dart';
 
 /// Which builds may offer an [AppIconVariant], and how.
 ///
-/// This is a *data* seam, not a gate. In this build — and always in the F-Droid
-/// build — every tier is fully available and selectable; the field exists only
+/// This is a *data* seam, not a gate. In this build - and always in the F-Droid
+/// build - every tier is fully available and selectable; the field exists only
 /// so a future, Play-only PR can present [supporter] styles as cosmetic
 /// supporter rewards behind the Play flavor. Even then it must stay purely
 /// cosmetic: it can never affect playback, offline cache, providers, Android
@@ -16,16 +16,16 @@ enum AppIconTier {
   free,
 
   /// A cosmetic style earmarked for a possible future Play-only supporter
-  /// edition. Offered and selectable here too — shown only with a neutral
-  /// "Preview" badge — because this PR adds no gating or billing of any kind.
+  /// edition. Offered and selectable here too - shown only with a neutral
+  /// "Preview" badge - because this PR adds no gating or billing of any kind.
   supporter,
 }
 
 /// One Linthra brand-mark variant: a recolour/restyle of the same equalizer
 /// mark, described as plain data.
 ///
-/// Every variant keeps Linthra's identity — rounded equalizer bars under a
-/// single vertical gradient — so the brand stays recognisable; a variant is
+/// Every variant keeps Linthra's identity - rounded equalizer bars under a
+/// single vertical gradient - so the brand stays recognisable; a variant is
 /// just a different [gradient] (top colour first) over a different [bars]
 /// pattern. Because variants are data (no images, no extra assets), the whole
 /// catalog is `const`, ships in every build, and is trivially unit-testable.
@@ -74,7 +74,7 @@ const Color _goldDeep = Color(0xFFE6A200);
 
 /// The built-in Linthra brand-mark variants and helpers to resolve them.
 abstract final class AppIconVariants {
-  /// The default identity — today's violet→orange equalizer mark. Also the
+  /// The default identity - today's violet→orange equalizer mark. Also the
   /// fallback for an unknown or absent stored choice (see [byId]).
   static const AppIconVariant classic = AppIconVariant(
     id: 'classic',
@@ -105,11 +105,11 @@ abstract final class AppIconVariants {
     bars: <double>[0.46, 0.70, 0.56, 0.34],
   );
 
-  /// Strictly black and white — no gray, no gradient. High-contrast minimalism.
+  /// Strictly black and white - no gray, no gradient. High-contrast minimalism.
   static const AppIconVariant blackWhite = AppIconVariant(
     id: 'blackwhite',
     label: 'Black & White',
-    description: 'Strictly black and white — pure, high-contrast, minimal.',
+    description: 'Strictly black and white - pure, high-contrast, minimal.',
     tier: AppIconTier.free,
     gradient: <Color>[Colors.white, Colors.white],
     bars: <double>[0.46, 0.70, 0.56, 0.34],

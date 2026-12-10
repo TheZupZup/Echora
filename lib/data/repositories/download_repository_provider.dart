@@ -42,8 +42,8 @@ final offlineFileStoreProvider = Provider<OfflineFileStore>((ref) {
 });
 
 /// Fetches bytes for remote (e.g. Jellyfin) tracks. The data layer's default
-/// handles no source — keeping it free of any source-specific or feature
-/// dependency — so the Jellyfin-backed downloader is wired in as an override at
+/// handles no source - keeping it free of any source-specific or feature
+/// dependency - so the Jellyfin-backed downloader is wired in as an override at
 /// the composition root (see `jellyfinRemoteTrackDownloaderOverride`). Tests
 /// override it with a fake that returns canned bytes.
 final remoteTrackDownloaderProvider = Provider<RemoteTrackDownloader>((ref) {
@@ -89,7 +89,7 @@ bool hostReportsNetworkChanges(HostPlatform host) =>
 
 /// Supplies the currently playing track so the cache policy never evicts it. A
 /// whole [Track] (not just an id) so the policy protects exactly that provider's
-/// copy by its provider-aware key — a same-id track from another provider stays
+/// copy by its provider-aware key - a same-id track from another provider stays
 /// evictable. The data layer defaults to "nothing playing" (keeping it free of
 /// any playback dependency); the app overrides this to read the live
 /// [PlaybackController] (see `currentlyPlayingTrackOverride`). The closure is
@@ -174,7 +174,7 @@ final cachedTrackLocatorProvider = Provider<CachedTrackLocator>((ref) {
     ref.watch(downloadStoreProvider),
     ref.watch(offlineFileStoreProvider),
     // A legacy untagged cache record is served by bare id only when the catalog
-    // shows that id maps to one provider — never another provider's same-id copy.
+    // shows that id maps to one provider - never another provider's same-id copy.
     // Read lazily so wiring it never rebuilds the locator.
     catalogForLegacyMatch: () =>
         ref.read(musicLibraryRepositoryProvider).getAllTracks(),

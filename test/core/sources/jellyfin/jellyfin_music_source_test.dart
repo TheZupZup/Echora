@@ -98,7 +98,7 @@ void main() {
         expect(library.skippedCount, 3);
       });
 
-      test('albums/artists are best-effort — a failure there keeps the tracks',
+      test('albums/artists are best-effort - a failure there keeps the tracks',
           () async {
         final client = FakeJellyfinClient(
           itemsByKind: <JellyfinItemKind, List<JellyfinItemDto>>{

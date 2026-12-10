@@ -21,7 +21,7 @@ import 'jellyfin_track_mapper.dart';
 /// on-device one. Discovery (listing items) is delegated to a [JellyfinClient]
 /// and mapping to [JellyfinTrackMapper], keeping this class a thin orchestrator.
 ///
-/// Like the local source, it does not persist anything itself — the
+/// Like the local source, it does not persist anything itself - the
 /// `MusicLibraryRepository` is what syncs these results into the offline cache
 /// the UI reads from. Streaming playback is wired through
 /// `JellyfinPlayableUriResolver`, which calls [verifyReachable] alongside
@@ -78,14 +78,14 @@ class JellyfinMusicSource
     ];
   }
 
-  /// Pulls the whole library for a sync in one call: [Track]s — the only slice
-  /// the catalog persists and the part a sync exists to deliver — plus albums
+  /// Pulls the whole library for a sync in one call: [Track]s - the only slice
+  /// the catalog persists and the part a sync exists to deliver - plus albums
   /// and artists as **best-effort** extras, and a count of track entries the
   /// server returned that were too malformed to map.
   ///
   /// Tracks are fetched first, so any *global* failure (an expired session, an
   /// unreachable server, a 5xx that outlived its retries) throws here and aborts
-  /// the sync — leaving the previous catalog untouched. Albums and artists are
+  /// the sync - leaving the previous catalog untouched. Albums and artists are
   /// then fetched independently and a [JellyfinException] in either is swallowed
   /// to an empty list: they are secondary (the Library derives them from tracks
   /// and the durable catalog doesn't store them), so a hiccup reading them must
@@ -106,7 +106,7 @@ class JellyfinMusicSource
   }
 
   /// Runs [fetch] and returns its result, or [fallback] if it raises a
-  /// [JellyfinException] — the best-effort wrapper for the secondary
+  /// [JellyfinException] - the best-effort wrapper for the secondary
   /// albums/artists reads. Only the typed Jellyfin failure is swallowed; an
   /// unexpected error still propagates so it isn't masked.
   Future<List<T>> _bestEffort<T>(
@@ -133,8 +133,8 @@ class JellyfinMusicSource
   /// The token is woven in here, at play time, rather than stored on the track,
   /// so it never reaches the persisted catalog. The URL targets the direct-play
   /// stream endpoint (`/Audio/<id>/stream` with `static=true`) so the server
-  /// returns the original file bytes — what `just_audio`/ExoPlayer can open
-  /// directly — rather than negotiating a transcode/HLS variant the engine may
+  /// returns the original file bytes - what `just_audio`/ExoPlayer can open
+  /// directly - rather than negotiating a transcode/HLS variant the engine may
   /// reject. Auth rides in the `ApiKey` query (not a header) because that is
   /// what the engine fetches with, and query auth survives the redirects a
   /// stripped header would not.
@@ -158,7 +158,7 @@ class JellyfinMusicSource
   /// The direct-play stream URL for [track], built by the single
   /// [JellyfinEndpoints.audioStream] helper so the streaming, download, and
   /// probe paths can never drift apart. `static=true` asks Jellyfin to serve the
-  /// original file as-is (no transcode) — the reliable "stream directly" path
+  /// original file as-is (no transcode) - the reliable "stream directly" path
   /// for an audio engine that already decodes the common containers.
   Uri _streamUri(Track track) => JellyfinEndpoints.audioStream(
         session.baseUrl,

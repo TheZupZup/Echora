@@ -1,9 +1,9 @@
 /// Where a Plex library sync is in its lifecycle.
 ///
 /// Split into two active phases so the UI can say which is happening:
-///  - [scanning] — reading the catalog from the Plex server (the network walk
+///  - [scanning] - reading the catalog from the Plex server (the network walk
 ///    plus the off-isolate decode);
-///  - [syncing] — writing the scanned tracks into the local database, batch by
+///  - [syncing] - writing the scanned tracks into the local database, batch by
 ///    batch, so the library fills progressively.
 ///
 /// [done] is the resting "finished successfully" state (a completed sync or a
@@ -14,7 +14,7 @@ enum PlexSyncStatus { idle, scanning, syncing, done, error }
 ///
 /// Like every other state object in the app, this holds only display-safe
 /// values: a status, a friendly [message], and how many tracks the library
-/// holds. It never carries the Plex token or a tokenized stream/art URL — every
+/// holds. It never carries the Plex token or a tokenized stream/art URL - every
 /// message is static or built from a token-free `PlexException`.
 class PlexSyncState {
   const PlexSyncState({
@@ -42,7 +42,7 @@ class PlexSyncState {
           message: message,
         );
 
-  /// Finished successfully — a completed sync or an up-to-date no-op.
+  /// Finished successfully - a completed sync or an up-to-date no-op.
   const PlexSyncState.done({
     required int trackCount,
     required String message,
@@ -69,7 +69,7 @@ class PlexSyncState {
   /// Writing to the local database.
   bool get isWriting => status == PlexSyncStatus.syncing;
 
-  /// Any active phase — scanning **or** writing. Kept named `isSyncing` because
+  /// Any active phase - scanning **or** writing. Kept named `isSyncing` because
   /// the UI uses it as the single "a sync is in progress" flag (spinner shown,
   /// actions disabled) across both phases.
   bool get isSyncing => isScanning || isWriting;

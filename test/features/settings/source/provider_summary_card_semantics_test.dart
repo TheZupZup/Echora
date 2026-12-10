@@ -3,7 +3,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/features/settings/source/provider_summary_cards.dart';
 
-/// A music-source card is a single choice — "manage this source" — described by
+/// A music-source card is a single choice - "manage this source" - described by
 /// the block of text inside it. It should therefore arrive as one announcement
 /// carrying the source, its connection state and its detail line, with its
 /// actions as separate buttons after it. And because these are the surfaces
@@ -34,7 +34,7 @@ Future<void> _pumpCard(
   await tester.pump();
 }
 
-/// The card's own node — the one a screen reader lands on for the card body.
+/// The card's own node - the one a screen reader lands on for the card body.
 SemanticsNode _card(WidgetTester tester) =>
     tester.getSemantics(find.text('Jellyfin'));
 

@@ -11,7 +11,7 @@ import 'package:linthra/core/services/local_playback_controller.dart';
 ///
 /// Records the calls it receives, maintains a real [PlaybackQueue] so queue
 /// flows behave like the production controller, and lets a test push arbitrary
-/// [PlaybackState]s — all without `just_audio` or any platform plugin. It also
+/// [PlaybackState]s - all without `just_audio` or any platform plugin. It also
 /// honours [suspend]/[resume] so it can stand in as the local engine behind an
 /// [ActivePlaybackController] in cast-routing tests: while suspended, queue
 /// changes update the current track without "playing" locally.
@@ -360,7 +360,7 @@ class FakePlaybackController implements LocalPlaybackController {
   /// Test seam mirroring the production controller's completion handling: drives
   /// what plays when the current track finishes, honouring the repeat mode.
   void completeCurrent() {
-    // The finished track is still current here, before any advance — matching
+    // The finished track is still current here, before any advance - matching
     // JustAudioPlaybackController._onCompleted.
     final Track? finished = _queue.current;
     if (finished != null) onTrackCompleted?.call(finished);

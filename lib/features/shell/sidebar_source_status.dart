@@ -8,8 +8,8 @@ import 'source_status_providers.dart';
 /// The desktop sidebar's source-status strip: one compact indicator per
 /// configured self-hosted source, under the navigation destinations.
 ///
-/// It answers the question the rail could not before — *is my music actually
-/// going to play?* — without the user opening Settings to find out. A healthy
+/// It answers the question the rail could not before - *is my music actually
+/// going to play?* - without the user opening Settings to find out. A healthy
 /// sidebar stays quiet: the glyphs sit in the same muted tone as the rest of
 /// the rail's chrome and say nothing louder than "still fine". A source that
 /// needs the user turns its own row, and only its own row, to the error colour.
@@ -28,7 +28,7 @@ class SidebarSourceStatusStrip extends ConsumerWidget {
   });
 
   /// Opens the existing connection-management surface. Injected rather than
-  /// navigated to from here so the strip stays pure presentation — and so a
+  /// navigated to from here so the strip stays pure presentation - and so a
   /// widget test can assert the routing without standing up a router.
   final VoidCallback onOpenConnections;
 
@@ -139,7 +139,7 @@ class SidebarSourceStatusTile extends StatelessWidget {
   }
 
   /// Tone to theme colour. Healthy and neutral both stay in the rail's muted
-  /// chrome tone — a working server is not news — and only [
+  /// chrome tone - a working server is not news - and only [
   /// SourceStatusTone.attention] takes the error colour, so the one row that
   /// needs the user is the only one that draws the eye.
   Color _toneColor(ThemeData theme, SourceStatusTone tone) {

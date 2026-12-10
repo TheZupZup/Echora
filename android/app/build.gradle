@@ -7,11 +7,11 @@ plugins {
 
 // Release signing material is NEVER committed (see android/.gitignore). It is
 // supplied at build time via either:
-//   * environment variables — used by CI, which decodes a keystore from the
+//   * environment variables - used by CI, which decodes a keystore from the
 //     LINTHRA_KEYSTORE_BASE64 secret and sets LINTHRA_KEYSTORE_PATH, or
-//   * a git-ignored android/key.properties file — for local release builds.
+//   * a git-ignored android/key.properties file - for local release builds.
 // Environment variables take precedence over key.properties. If no complete
-// signing config is found, the release build is left UNSIGNED — F-Droid
+// signing config is found, the release build is left UNSIGNED - F-Droid
 // expects an unsigned release APK so it can sign the artifact with its own
 // key. A build that is not release-signed must not be distributed as a real
 // release. See docs/distribution/release-signing.md.
@@ -66,7 +66,7 @@ android {
     // Maven dependency list (block id 0x504b4453, "Dependency metadata") so
     // Play Console can flag vulnerable libraries. The matching
     // android.dependenciesInfo.* flags in android/gradle.properties are NOT a
-    // documented AGP knob — AGP only reads this setting from the DSL block
+    // documented AGP knob - AGP only reads this setting from the DSL block
     // below, so the properties alone left the metadata in v0.1.0-alpha.38.
     // This DSL block is the supported off-switch and strips the block from
     // both APK and AAB outputs. Disabling has no runtime effect; it only
@@ -84,7 +84,7 @@ android {
         // From Flutter (pubspec.yaml's `version: <name>+<code>`), the single
         // source of truth for the release version, kept in lockstep with the
         // release tag (CI verifies the match before building). A plain
-        // `flutter build` — here and on F-Droid — reads both from pubspec.yaml;
+        // `flutter build` - here and on F-Droid - reads both from pubspec.yaml;
         // no build-time override. See docs/distribution/release-process.md §1.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
@@ -123,7 +123,7 @@ android {
 // can track each variant independently (and avoid the "APK has different libs
 // in different ABI" code-quality finding flagged on MR !39329). The override
 // leaves the base versionCode from `pubspec.yaml` untouched (so a plain
-// `flutter build apk --release` — what the GitHub release CI runs — still
+// `flutter build apk --release` - what the GitHub release CI runs - still
 // ships the universal APK at e.g. `100039`) and only fires for outputs that
 // have an ABI filter, encoding the ABI rank as
 //
@@ -142,7 +142,7 @@ android {
 //     output.versionCodeOverride = abiVersionCode * 1000 + variant.versionCode
 //
 // (with abiVersionCode = 1/2/4 for armeabi-v7a/arm64-v8a/x86_64) whenever
-// `-Psplit-per-abi=true` is set — which `flutter build --split-per-abi`
+// `-Psplit-per-abi=true` is set - which `flutter build --split-per-abi`
 // passes. For base versionCode 100039 that yields
 //
 //     armeabi-v7a -> 101039   arm64-v8a -> 102039   x86_64 -> 104039
@@ -150,7 +150,7 @@ android {
 // which is what alpha.39's F-Droid build hit: `Unexpected versionCode in
 // output; APK: '101039', Expected: '1000391'`.
 //
-// Registration / lifecycle ordering — why this is at script top-level and
+// Registration / lifecycle ordering - why this is at script top-level and
 // NOT inside an `afterEvaluate { }`:
 //
 //   * The Flutter plugin registers its own `applicationVariants.all { ... }`
@@ -163,14 +163,14 @@ android {
 //     "last writer wins" needs for `output.versionCodeOverride`.
 //   * `afterEvaluate { }` (what alpha.39 used) is too late: by the time the
 //     afterEvaluate queue drains, AGP has already locked the variant output
-//     DSL properties as part of finalizing the project — assigning
+//     DSL properties as part of finalizing the project - assigning
 //     `output.versionCodeOverride` then throws "The value for this property
 //     cannot be changed any further", which is the F-Droid build failure
 //     after PR #134.
-//   * Registering here — at script top-level, AFTER the `android { }` block
+//   * Registering here - at script top-level, AFTER the `android { }` block
 //     so `android.applicationVariants` is reachable, but BEFORE
 //     `flutter { source = "../.." }` and BEFORE project evaluation finishes
-//     — puts our callback in the same hook lane as Flutter's and after
+//     - puts our callback in the same hook lane as Flutter's and after
 //     Flutter's registration, but still inside the configuration phase, so
 //     AGP has not yet finalized the output properties when our action runs.
 def fdroidAbiCodes = ["armeabi-v7a": 1, "arm64-v8a": 2, "x86_64": 3]

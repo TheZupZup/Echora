@@ -30,7 +30,7 @@ enum QuickSearchAvailability {
 ///
 /// Both sources count: the catalog is the bulk of it, but a playlist-name query
 /// during startup would otherwise be answered "no results" from a playlist
-/// stream that simply had not emitted yet — and after a store failure it would
+/// stream that simply had not emitted yet - and after a store failure it would
 /// answer that forever.
 final quickSearchAvailabilityProvider =
     Provider<QuickSearchAvailability>((ref) {
@@ -50,9 +50,9 @@ final quickSearchAvailabilityProvider =
 
 /// Ranked quick-search results for one query.
 ///
-/// It reads the same providers the Library screen browses — the unified
+/// It reads the same providers the Library screen browses - the unified
 /// (de-duplicated) catalog, the albums and artists derived from it, and the
-/// user's playlists — so quick search can never disagree with what the Library
+/// user's playlists - so quick search can never disagree with what the Library
 /// shows, and no second catalog exists to keep in sync.
 ///
 /// Auto-disposing keeps one query's ranking alive only while the overlay is
@@ -61,7 +61,7 @@ final quickSearchAvailabilityProvider =
 /// the overlay closes.
 ///
 /// A source that failed or has not arrived contributes nothing here rather than
-/// blocking the ones that did load — a Jellyfin outage should not hide the local
+/// blocking the ones that did load - a Jellyfin outage should not hide the local
 /// songs. [quickSearchAvailabilityProvider] is what keeps that honest, by
 /// telling the overlay not to call the shortfall "no results".
 final quickSearchResultsProvider =

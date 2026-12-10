@@ -8,8 +8,8 @@ import '../../models/jellyfin_session.dart';
 /// account syncs once, while reconnecting an already-synced account doesn't
 /// re-pull the whole library on its own.
 ///
-/// Security: the inputs are the (non-secret) base URL and user id — never the
-/// access token — and they are SHA-256 hashed, so the stored value is a
+/// Security: the inputs are the (non-secret) base URL and user id - never the
+/// access token - and they are SHA-256 hashed, so the stored value is a
 /// one-way fingerprint that reveals neither the server address nor the user id.
 /// It is safe to persist in plaintext `shared_preferences` and to surface in
 /// diagnostics. The token is never part of the material.

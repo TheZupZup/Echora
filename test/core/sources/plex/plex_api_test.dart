@@ -59,7 +59,7 @@ void main() {
     });
   });
 
-  group('PlexMediaContainer — library sections (Directory)', () {
+  group('PlexMediaContainer - library sections (Directory)', () {
     test('parses sections and flags music libraries', () async {
       final PlexMediaContainer? container =
           await containerFromJson(<String, dynamic>{
@@ -110,7 +110,7 @@ void main() {
     });
   });
 
-  group('PlexMediaContainer — metadata items', () {
+  group('PlexMediaContainer - metadata items', () {
     test('parses an artist (type 8)', () async {
       final PlexMetadata artist = await _single(<String, dynamic>{
         'ratingKey': '50',
@@ -279,7 +279,7 @@ void main() {
     });
   });
 
-  group('PlexMediaContainer — pagination', () {
+  group('PlexMediaContainer - pagination', () {
     test('reads totalSize / size / offset for the paged walk', () async {
       final PlexMediaContainer container = await _container(<String, dynamic>{
         'size': 50,

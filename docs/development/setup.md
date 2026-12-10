@@ -1,15 +1,15 @@
 # Development
 
 Linthra is a standard Flutter app. The **Android** (`android/`) and **Linux**
-(`linux/`) platform scaffolds are committed and supported. The **Windows**
-(`windows/`) scaffold is not committed yet; Windows is a planned target, not
-an available build today. Contributors interested in bringing it up are
-welcome; see the [contributor roadmap](contributor-roadmap.md#windows-desktop-planned).
+(`linux/`) platform scaffolds are both committed, so no `flutter create` step is
+needed for either. Any other native platform folder (`windows/`, `macos/`, …)
+would be generated locally, and none is a target today.
 
 > Building for the Linux desktop? Start with
-> [Linux desktop](../linux/desktop.md) for required native packages, build and
-> run instructions, and desktop-specific behavior. Linux is a stable,
-> functional target alongside Android.
+> [Linux desktop](../linux/desktop.md) - required native packages, how to run
+> from source, and what is intentionally unsupported so far (playback, most of
+> all). Android is the platform Linthra ships on; Linux is not production-ready
+> yet.
 
 > New to the code itself? The [codebase tour](codebase-tour.md) maps where each
 > feature lives and how the pieces fit together.
@@ -31,8 +31,8 @@ of repeating the values, so a bump is a one-line edit:
 both install the Flutter version from `.flutter-version`; every workflow that
 runs Gradle hands `.java-version` to `actions/setup-java`.
 
-`test/tooling/toolchain_pins_test.dart` fails if a workflow, script or doc —
-including the table above — names a version that disagrees with those files.
+`test/tooling/toolchain_pins_test.dart` fails if a workflow, script or doc -
+including the table above - names a version that disagrees with those files.
 Bumping Flutter may also mean reformatting with the newer Dart and widening the
 SDK constraint in `pubspec.yaml`, so keep them in sync to avoid spurious
 `dart format` diffs.
@@ -53,7 +53,7 @@ Flutter would be used, and whether an Android SDK is present.
 ### What `setup_flutter.sh` does
 
 - Reads the pinned version from `.flutter-version`.
-- **Reuses an existing matching Flutter** — if a project-local SDK or a Flutter
+- **Reuses an existing matching Flutter** - if a project-local SDK or a Flutter
   already on your `PATH` matches the pinned version, nothing is downloaded.
 - Otherwise downloads the pinned Flutter into the git-ignored **`.tool/flutter`**
   directory (no `sudo`, no Android SDK required, safe to re-run).
@@ -75,10 +75,10 @@ Runs, in CI order, and exits non-zero if any real check fails:
 2. `dart format --set-exit-if-changed .`
 3. `flutter analyze`
 4. `flutter test`
-5. `flutter build apk --debug` — **only if an Android SDK is detected**
+5. `flutter build apk --debug` - **only if an Android SDK is detected**
 
 If no Android SDK is found (`ANDROID_HOME`/`ANDROID_SDK_ROOT` unset and no
-`adb`/`sdkmanager` on `PATH`), the APK build is **skipped with a warning** —
+`adb`/`sdkmanager` on `PATH`), the APK build is **skipped with a warning** -
 verification does **not** fail just because the Android SDK is missing. The
 analyze/format/test steps still run and still fail the script if they fail.
 
@@ -137,21 +137,21 @@ flutter run -d linux
 ```
 
 > Do **not** re-run `flutter create` to "refresh" a platform folder. It
-> regenerates template files — `lib/main.dart`, and for Linux the window
-> identity and the offline SQLite seam in `linux/` — over Linthra's own edits.
+> regenerates template files - `lib/main.dart`, and for Linux the window
+> identity and the offline SQLite seam in `linux/` - over Linthra's own edits.
 > `.metadata` lists those files as unmanaged and
 > `scripts/check_linux_runner.py` fails if they are ever reverted.
 
 ## What is intentionally not committed
 
 The repo holds source and the committed `android/` and `linux/` scaffolds only
-— the toolchain is installed per-environment:
+- the toolchain is installed per-environment:
 
-- **The Flutter SDK** — downloaded into the git-ignored `.tool/flutter`.
-- **The Android SDK** — provided by your machine/CI, never vendored here.
-- **Dart/Flutter caches and build output** — `.dart_tool/`, `build/`,
+- **The Flutter SDK** - downloaded into the git-ignored `.tool/flutter`.
+- **The Android SDK** - provided by your machine/CI, never vendored here.
+- **Dart/Flutter caches and build output** - `.dart_tool/`, `build/`,
   `linux/flutter/ephemeral/`, etc.
-- **The Linux native toolchain** (clang/cmake/ninja/GTK/libsecret) — installed
+- **The Linux native toolchain** (clang/cmake/ninja/GTK/libsecret) - installed
   from your distribution; see [Linux desktop](../linux/desktop.md).
 
 CI installs Flutter via the `subosito/flutter-action` GitHub Action rather than
@@ -164,32 +164,32 @@ do not.
 
 ## Troubleshooting
 
-- **`Flutter not found`** — run `./scripts/setup_flutter.sh`, then either re-run
+- **`Flutter not found`** - run `./scripts/setup_flutter.sh`, then either re-run
   `./scripts/verify_android.sh` (it auto-detects `.tool/flutter`) or
   `export PATH="$(pwd)/.tool/flutter/bin:$PATH"` to use `flutter`/`dart`
   directly.
-- **Android SDK missing** — expected on machines without the Android SDK; the
+- **Android SDK missing** - expected on machines without the Android SDK; the
   APK build is skipped and verification still passes if analyze/format/tests
   pass. Install the Android SDK and set `ANDROID_HOME` to enable
   `flutter build apk --debug`.
-- **Linux build/runtime dependencies missing** — `./scripts/verify_linux.sh`
+- **Linux build/runtime dependencies missing** - `./scripts/verify_linux.sh`
   names the packages (including the libmpv runtime) it could not find and
   skips only the audio smoke test and the build step;
   [Linux desktop](../linux/desktop.md) lists them per distribution.
-- **`dart format` mismatch** — run `dart format .` to apply the formatter, then
+- **`dart format` mismatch** - run `dart format .` to apply the formatter, then
   commit the result. CI uses `--set-exit-if-changed`, so unformatted code fails.
-  Make sure you're on the pinned Flutter — a newer Dart can reformat differently.
-- **Tests fail** — re-run a single suite with `flutter test path/to/test.dart`
+  Make sure you're on the pinned Flutter - a newer Dart can reformat differently.
+- **Tests fail** - re-run a single suite with `flutter test path/to/test.dart`
   to iterate; `verify_android.sh` runs the full `flutter test` and reports which
   steps failed at the end.
-- **Download/extract fails in `setup_flutter.sh`** — the script needs `curl` or
+- **Download/extract fails in `setup_flutter.sh`** - the script needs `curl` or
   `wget` plus `tar`/`unzip` and exits with a clear error if a step fails. Check
   network access, then re-run (it's safe to run repeatedly).
 
 ## Building a debug APK (Android)
 
 You need a working Android SDK (`ANDROID_HOME` / `ANDROID_SDK_ROOT` set) and a
-JDK that matches the bundled Gradle wrapper — use the pinned **JDK 17** from
+JDK that matches the bundled Gradle wrapper - use the pinned **JDK 17** from
 [`.java-version`](../../.java-version), the same one CI installs for the Gradle
 9.3.1 / Android Gradle Plugin 9.1.1 the project pins. Run `flutter doctor` to
 confirm your toolchain.
@@ -221,7 +221,7 @@ artifact (`linthra-debug-apk`, containing `app-debug.apk`).
   `app-debug.apk`), then copy it to a device and open it (allow "install from
   unknown sources"), or `adb install -r app-debug.apk`.
 
-This artifact is an **unsigned debug build for testing only** — not signed for
+This artifact is an **unsigned debug build for testing only** - not signed for
 release, not published to any store or F-Droid.
 
 ## Building release artifacts (Android)
@@ -251,7 +251,7 @@ manually. Full versioning/tagging flow is in
 Local `flutter build`/`flutter run` use the `pubspec.yaml` version, and so does
 the in-app **Settings ▸ About** version (`AppInfo.version`). A **tagged** release
 build instead derives the version from the tag and bakes it into both the
-APK/AAB metadata and the in-app display, so they always match — see
+APK/AAB metadata and the in-app display, so they always match - see
 [release-process.md §1](../distribution/release-process.md#1-versioning-model).
 
 Preview what a tag maps to, or reproduce a tag build locally:
@@ -311,7 +311,7 @@ python3 scripts/check_network_destinations.py     # fixed network destinations (
 
 The second one reads the dependency files Linthra ships from and compares them
 against the reviewed policy in `scripts/tracker_policy.json`. If it fails on your
-branch, a dependency you added — or something underneath it — matches a known
+branch, a dependency you added - or something underneath it - matches a known
 advertising, analytics, attribution, telemetry or crash-reporting SDK. The output
 names the dependency, the file it came in through and why it is on the list;
 [Tracker dependency audit](../audits/tracker-dependencies.md) covers what the
@@ -341,7 +341,7 @@ ruff check scripts tool tools              # lint
 ruff format --check scripts tool tools     # formatting (drop --check to apply)
 ```
 
-Pass those three paths — they are what CI passes, and they are what defines the
+Pass those three paths - they are what CI passes, and they are what defines the
 linted scope. `ruff.toml` at the repository root holds the rules and a few
 excludes, but it does not restrict Ruff to those trees, so a bare `ruff check .`
 is a *different* check: it would also report a Python file added elsewhere in the
@@ -396,5 +396,5 @@ After installing the debug APK on a physical device (most useful on **Android
 behave correctly on real hardware: first-launch notification prompt, folder
 pick & scan, local playback, background playback & lock-screen controls, Jellyfin
 connect/sync/stream, friendly playback errors, offline downloads, the mobile-data
-gate, Cast, and Android Auto — plus a security spot-check that no token ever
+gate, Cast, and Android Auto - plus a security spot-check that no token ever
 appears on screen.

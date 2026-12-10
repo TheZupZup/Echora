@@ -6,7 +6,7 @@
 G_BEGIN_DECLS
 
 // Remembers the window's size, maximized state and (where the session can) its
-// position across restarts — issue #383.
+// position across restarts - issue #383.
 //
 // The toolkit half only. Every rule about what a saved geometry means lives in
 // native/linthra_desktop (`linthra::desktop`), which is pure and unit-tested;
@@ -23,7 +23,7 @@ G_BEGIN_DECLS
 //
 //  * Position is X11-only. Wayland gives a client neither its own position nor
 //    a way to set one, so under Wayland the store saves a size and no position
-//    and lets the compositor place the window — which is the behaviour Wayland
+//    and lets the compositor place the window - which is the behaviour Wayland
 //    users expect, not a limitation to work around.
 typedef struct _WindowStateStore WindowStateStore;
 

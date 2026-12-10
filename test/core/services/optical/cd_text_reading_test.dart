@@ -274,7 +274,7 @@ void main() {
     test('a pack whose item byte contradicts the stream is refused', () {
       // The pack header and the NUL count each say which item the pack starts
       // inside. When they disagree, believing the count would put a real
-      // title on the wrong track — worse than showing `Track 02`.
+      // title on the wrong track - worse than showing `Track 02`.
       final List<Uint8List> packs = cdTextBlockOf(<List<Uint8List>>[
         cdTextPacksFor(
           type: cdTextTitlePackType,
@@ -495,7 +495,7 @@ void main() {
     });
 
     test('hashes the same however its maps were built', () {
-      // `mapEquals` ignores insertion order, so the hash has to as well —
+      // `mapEquals` ignores insertion order, so the hash has to as well -
       // otherwise two equal values land in different buckets and a HashSet
       // holds both of them.
       final CdTextMetadata forwards = CdTextMetadata(

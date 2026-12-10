@@ -15,22 +15,22 @@ never a second copy.
 
 From **Now Playing**, tap the **Queue** button (the up-next icon in the bottom
 action row). The queue opens as a bottom sheet that floats over Now Playing, so
-**opening or browsing the queue never touches playback** — the current track
+**opening or browsing the queue never touches playback** - the current track
 keeps playing while you reorder, remove, or look around.
 
 The sheet shows, top to bottom:
 
-- **Previously played** — the tracks already played (history), when any. Tap one
+- **Previously played** - the tracks already played (history), when any. Tap one
   to jump back to it.
-- **Now playing** — the current track, highlighted in the warm "live" accent. It
+- **Now playing** - the current track, highlighted in the warm "live" accent. It
   has no remove/drag controls on purpose (see *Removing* below).
-- **Up next** — the upcoming tracks. Each row can be played now (tap), removed
+- **Up next** - the upcoming tracks. Each row can be played now (tap), removed
   (the ✕), or dragged to a new position (the drag handle).
 
 Header actions: **Save queue as playlist** and **Clear**.
 
 On a wide **desktop** window the same manager opens as a pane beside Now
-Playing, and its history section is a different thing — see
+Playing, and its history section is a different thing - see
 [Recently played (desktop)](#recently-played-desktop).
 
 ## The desktop queue column
@@ -72,7 +72,7 @@ second one ([issue #419](https://github.com/thezupzup/linthra/issues/419)).
 | | **Previously played** (sheet) | **Recently played** (desktop pane) |
 | --- | --- | --- |
 | What it is | the already-played prefix of the **current queue** | what actually played this **session**, across queues |
-| Survives a new queue | no — it is part of the queue | yes |
+| Survives a new queue | no - it is part of the queue | yes |
 | Bound | the queue's own length | **50 tracks**, hard cap |
 | Order | queue order, above Now playing | newest first, below Up next |
 | Tapping a row | steps back inside the queue | replays the track (see below) |
@@ -91,14 +91,14 @@ recent-playback history does not run off desktop at all.
 A track lands in Recently played when it leaves the player, marked with how it
 left:
 
-- **Played to the end** — it reached (within two seconds of) its duration, or
+- **Played to the end** - it reached (within two seconds of) its duration, or
   the queue ran out on it.
-- **Skipped** — the listener moved on first: a skip, a jump elsewhere in the
+- **Skipped** - the listener moved on first: a skip, a jump elsewhere in the
   queue, or a whole new queue.
 
 A track that never actually started is not recorded: "recently played" has to
 mean played. That covers a load that failed, and a queue restored paused after
-a crash and never played — a paused state is not evidence that any audio came
+a crash and never played - a paused state is not evidence that any audio came
 out.
 
 Under **repeat one** each pass is its own play. The player publishes no
@@ -120,12 +120,12 @@ bound is that a long session cannot grow it, and the pane says so in a line
 under the list.
 
 It is also **memory only**. Nothing about the recent-playback history is
-written to disk, so it is empty again after a restart. That is deliberate — see
+written to disk, so it is empty again after a restart. That is deliberate - see
 *Security* below.
 
 Recording starts with the **app**, not with the pane. The player's state stream
 does not replay, so a recorder created when the pane is first opened would have
-missed everything played up to that moment — and the list you opened it to read
+missed everything played up to that moment - and the list you opened it to read
 would be empty. It is started during desktop startup instead, alongside the
 other background services.
 
@@ -155,7 +155,7 @@ Both are available from a track's overflow (⋮) menu in the **Songs** list,
 | **Add to queue** | **Appends** the track to the **end** of the queue. |
 
 **When nothing is playing**, both actions simply **start** the track (there's
-nothing to play "after", so this is the cleanest behaviour — the action is never
+nothing to play "after", so this is the cleanest behaviour - the action is never
 a silent no-op).
 
 ### A whole album at once
@@ -191,7 +191,7 @@ Three things the album versions guarantee:
 ## Reordering
 
 Drag an **upcoming** track by its handle to a new position. The current track is
-untouched and keeps playing — reordering only changes the order of what follows.
+untouched and keeps playing - reordering only changes the order of what follows.
 History and the current track are not draggable.
 
 On desktop the handle behaves the way a desktop control should: the pointer
@@ -211,7 +211,7 @@ so nothing behaves differently depending on how you reached it.
 
 - **Shuffle stays coherent.** While shuffle is on, you reorder the *shuffled*
   (effective) order. Turning shuffle **off** restores the original
-  pre-shuffle order, which drops a manual reorder — that's the defined meaning of
+  pre-shuffle order, which drops a manual reorder - that's the defined meaning of
   un-shuffling, not a bug.
 - **A song queued twice is two entries.** Turning shuffle off keeps the copy
   that is playing in its own place, and removing one copy (or a copy added with
@@ -226,7 +226,7 @@ The ✕ on an upcoming row removes **only that queue entry**. It does **not**:
 - delete the track from your library, or
 - remove its offline (downloaded) copy.
 
-The **currently playing** track cannot be removed from the Queue sheet — the
+The **currently playing** track cannot be removed from the Queue sheet - the
 manager never yanks the playing track out from under playback. To stop the
 current track, use the transport controls (pause/stop) or skip.
 
@@ -271,7 +271,7 @@ songs it holds, so a restart under another account leaves them out as well
 
 - It is **local-only** and **never auto-syncs to Jellyfin**. This is deliberate:
   a queue can mix local and remote tracks, and the Jellyfin playlist rules only
-  accept Jellyfin tracks — so auto-syncing could silently drop the local ones or
+  accept Jellyfin tracks - so auto-syncing could silently drop the local ones or
   push to a server unexpectedly. Saving locally avoids both. You can still sync
   it later from the playlist screen if it holds only Jellyfin tracks.
 - Duplicate track ids collapse to one entry (a playlist holds each track once).
@@ -285,7 +285,7 @@ output (local engine vs. a Cast receiver) is routed underneath it:
   reshape the up-next list; the receiver keeps playing the current track. They
   **never start a second, duplicate stream** on the phone (the local engine is
   suspended while casting). "Play this now" changes the current track, which the
-  Cast service mirrors onto the receiver via the normal track-change path — again
+  Cast service mirrors onto the receiver via the normal track-change path - again
   with no local audio.
 - **Android Auto** drives the same controller. Its media session reflects the
   current track and whether a next/previous exists; editing the queue in the app
@@ -296,13 +296,13 @@ the routing details.
 
 ## Security
 
-The queue state and UI carry **only catalog metadata** — track id, title,
+The queue state and UI carry **only catalog metadata** - track id, title,
 artist, album, artwork reference. They never hold a resolved/authenticated
 stream URL or a token.
 
 The desktop **Recently played** history holds the same catalog metadata and
 enforces it: `PlaybackHistory.record` refuses any track whose uri is not a
-*logical* identity (`isLogicalTrackUri` — the same guard the crash-safe session
+*logical* identity (`isLogicalTrackUri` - the same guard the crash-safe session
 store uses), so an `http(s)://` stream URL or a token-bearing uri is never
 recorded in the first place. And because it is memory-only, the "nothing
 authenticated is persisted" rule holds by there being no store at all rather
@@ -327,7 +327,7 @@ when you save the queue as a playlist (only stable track ids are saved).
 
 ## Manual Android checklist
 
-- [ ] Play an album, open **Queue** from Now Playing — current + up next render.
+- [ ] Play an album, open **Queue** from Now Playing - current + up next render.
 - [ ] **Play next** / **Add to queue** from a song's ⋮ menu (Songs, Album,
       Artist, Playlist, Search) land in the right spot; current track keeps
       playing (no restart).
@@ -335,7 +335,7 @@ when you save the queue as a playlist (only stable track ids are saved).
 - [ ] **Play next** / **Add to queue** on a whole album (page header ⋮, and the
       Albums tab's album menu) land the album in one piece, in album order.
 - [ ] Drag an up-next track to reorder; current track keeps playing.
-- [ ] Remove an up-next track (✕) — it leaves the library and offline copy intact.
+- [ ] Remove an up-next track (✕) - it leaves the library and offline copy intact.
 - [ ] **Clear** keeps the current track playing.
 - [ ] Tap an up-next track to play it now; tap a history track to step back.
 - [ ] The sheet still shows **Previously played** (not Recently played) at any
@@ -348,21 +348,21 @@ when you save the queue as a playlist (only stable track ids are saved).
 ## Manual Linux checklist
 
 - [ ] Widen Now Playing until the queue opens as a pane; play a few songs
-      through and skip one — both appear under **Recently played**, newest
+      through and skip one - both appear under **Recently played**, newest
       first, with the skipped one marked as skipped.
-- [ ] Start a completely new queue — the Recently played list keeps the songs
+- [ ] Start a completely new queue - the Recently played list keeps the songs
       from the old one.
-- [ ] Tap a Recently played row that is still in the queue — it steps back and
+- [ ] Tap a Recently played row that is still in the queue - it steps back and
       up-next is unchanged.
-- [ ] Tap a Recently played row from an earlier queue — it plays (a remote
+- [ ] Tap a Recently played row from an earlier queue - it plays (a remote
       track re-resolves; no stale URL is reused).
-- [ ] Press **Clear** — up next and Recently played both empty, the current
+- [ ] Press **Clear** - up next and Recently played both empty, the current
       track keeps playing.
-- [ ] Play a few songs **without opening the queue pane**, then open it —
+- [ ] Play a few songs **without opening the queue pane**, then open it -
       they are all listed.
 - [ ] With repeat one on, let a song finish, then skip it partway through the
-      next pass — the row reads as skipped.
-- [ ] Restart the app — Recently played is empty again (memory only).
+      next pass - the row reads as skipped.
+- [ ] Restart the app - Recently played is empty again (memory only).
 - [ ] On a wide window, press the queue button in the now-playing bar: the
       queue opens as a column beside the library, and the library still shows
       its detail pane.

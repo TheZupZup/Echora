@@ -11,8 +11,8 @@ import '../../l10n/l10n_context.dart';
 /// spinning ring; this is the same information for everyone else.
 ///
 /// Deliberately *not* used for every spinner in the app. Where a caption
-/// already says what is happening — "Connecting to Living Room…", "Searching
-/// for devices…", "Downloading… 40%" — the ring beside it must stay silent, or
+/// already says what is happening - "Connecting to Living Room…", "Searching
+/// for devices…", "Downloading… 40%" - the ring beside it must stay silent, or
 /// the same sentence is read twice. This is for the blocking, textless case
 /// only, which is exactly the one that used to announce nothing at all.
 ///

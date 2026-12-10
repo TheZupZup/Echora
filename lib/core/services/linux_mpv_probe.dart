@@ -24,8 +24,8 @@ typedef LinuxMpvProbeResult = ({
 ///    libmpv handle, and a diagnostics view that spins one up would be exactly
 ///    the kind of thing that then shows up as a bug. When nothing is playing
 ///    there is no live player, and the probe honestly answers "not probed".
-///  * **It never throws.** Every failure — no player, an uninitialised handle,
-///    a property libmpv does not know, a wedged backend — comes back as a
+///  * **It never throws.** Every failure - no player, an uninitialised handle,
+///    a property libmpv does not know, a wedged backend - comes back as a
 ///    value, never an exception. Missing optional information must not fail the
 ///    view. It does not come back as *silence* either: a player that exists and
 ///    will not answer is reported as [LibmpvAvailability.unavailable], because
@@ -65,7 +65,7 @@ class LinuxMpvProbe {
         version: value.isEmpty ? null : value,
       );
     } catch (_) {
-      // A player exists and libmpv would not answer it — a timeout, an
+      // A player exists and libmpv would not answer it - a timeout, an
       // uninitialised handle, a wedged backend. That is a failure of the
       // backend, and reporting it as "available" would hide precisely what
       // this report is for.

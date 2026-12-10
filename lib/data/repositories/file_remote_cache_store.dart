@@ -22,7 +22,7 @@ import '../../core/services/remote_cache/remote_cache_store.dart';
 /// app uses `path_provider`'s application-support directory by default.
 ///
 /// Security: the manifest can only ever contain a record's opaque key and its
-/// timestamps (see [RemoteCacheRecord.toJson]) — never a stream URL, an artwork
+/// timestamps (see [RemoteCacheRecord.toJson]) - never a stream URL, an artwork
 /// URL, or a token. A malformed or hand-edited manifest degrades to an empty
 /// index ([load] never throws), and any line whose key is not a safe
 /// credential-free remote id is dropped on the way in by

@@ -5,7 +5,7 @@ import '../../core/repositories/selected_music_folder_repository.dart';
 /// A [SelectedMusicFolderRepository] backed by `shared_preferences`.
 ///
 /// The selection is a handful of short strings, so a key/value store is the
-/// right weight here — no need to involve the SQLite catalog. The plugin is
+/// right weight here - no need to involve the SQLite catalog. The plugin is
 /// touched lazily on first call, so constructing this object is cheap and never
 /// blocks app start.
 ///

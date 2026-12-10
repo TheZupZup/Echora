@@ -78,7 +78,7 @@ jobs:
             cat reddit-preview/body.md
             if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
               echo
-              echo "> Preview only — manual runs cannot publish to Reddit."
+              echo "> Preview only - manual runs cannot publish to Reddit."
             fi
           } >> "${GITHUB_STEP_SUMMARY}"
 

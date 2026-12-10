@@ -44,8 +44,8 @@ class SafDocumentScanner(
      * Lists audio documents under [treeUri], reporting back through [result].
      *
      * The walk runs on [PlatformChannelWorker]'s background thread, and [result]
-     * is encoded and answered there too, so a real library — thousands of
-     * content-resolver queries plus a [MediaMetadataRetriever] open per file —
+     * is encoded and answered there too, so a real library - thousands of
+     * content-resolver queries plus a [MediaMetadataRetriever] open per file -
      * never blocks the UI (#346). This returns as soon as the work is queued.
      *
      * Starting a scan supersedes any earlier one: the older walk stops at its
@@ -113,7 +113,7 @@ class SafDocumentScanner(
     }
 
     /**
-     * Whether the app currently holds a persisted *read* grant for [treeUri] —
+     * Whether the app currently holds a persisted *read* grant for [treeUri] -
      * the diagnostic that tells "no music found" apart from a lost folder grant
      * (e.g. after a reboot, or a removable SD card that was remounted).
      */
@@ -126,7 +126,7 @@ class SafDocumentScanner(
 
     /**
      * Reads the text of a sidecar lyrics file sitting next to the audio document
-     * at [audioUri] — `Song.lrc` / `Song.txt` beside `Song.mp3` — and returns
+     * at [audioUri] - `Song.lrc` / `Song.txt` beside `Song.mp3` - and returns
      * it, or null when there's no such sibling or it can't be read.
      *
      * The audio URI is a tree-based document URI (built by the walk via
@@ -137,7 +137,7 @@ class SafDocumentScanner(
      *
      * Deliberately total: any failure (a non-tree URI, an opaque provider whose
      * ids aren't path-like, a missing file, an oversized or unreadable stream)
-     * returns null so the Dart side falls back to "no lyrics" — never an error,
+     * returns null so the Dart side falls back to "no lyrics" - never an error,
      * and never a leaked file name or path.
      */
     fun readSidecarText(audioUri: String, extension: String): String? {
@@ -161,7 +161,7 @@ class SafDocumentScanner(
      * id with [extension], e.g. `primary:Music/Song.mp3` -> `primary:Music/Song.lrc`.
      * A segment with no extension simply gains one. Returns null only for an
      * empty id. Opaque ids (cloud providers) yield a sibling id that won't
-     * resolve, which surfaces as "no lyrics" — acceptable for non-local sources.
+     * resolve, which surfaces as "no lyrics" - acceptable for non-local sources.
      */
     private fun swapExtension(documentId: String, extension: String): String? {
         if (documentId.isEmpty()) return null
@@ -224,7 +224,7 @@ class SafDocumentScanner(
         var foldersVisited = 0
         var readFailures = 0
         // The first entry is the selected root. A failure there is fatal (no
-        // access at all), not a skippable subtree — surfacing it keeps a dead
+        // access at all), not a skippable subtree - surfacing it keeps a dead
         // root from looking like a successful empty scan that wipes the catalog.
         var isRoot = true
         val queue = ArrayDeque<Pair<String, String>>()
@@ -255,7 +255,7 @@ class SafDocumentScanner(
                 )
                 if (cursor == null) {
                     if (isRoot) {
-                        // The selected folder itself can't be listed — a real
+                        // The selected folder itself can't be listed - a real
                         // failure, not an empty folder. Surface it.
                         throw IllegalStateException("root folder is not listable")
                     }
@@ -265,7 +265,7 @@ class SafDocumentScanner(
                     isRoot = false
                     continue
                 }
-                // A listable folder (the root or a subfolder) — count it.
+                // A listable folder (the root or a subfolder) - count it.
                 foldersVisited++
                 isRoot = false
                 cursor.use { c ->
@@ -355,12 +355,12 @@ class SafDocumentScanner(
                 throw e
             } catch (e: SecurityException) {
                 // A total access denial must surface as a clear error, not a
-                // silent empty — rethrow so listAudioDocuments reports it.
+                // silent empty - rethrow so listAudioDocuments reports it.
                 throw e
             } catch (e: Exception) {
                 if (isRoot) {
                     // A failure listing the selected root is fatal, not a
-                    // skippable subtree — surface it instead of returning empty.
+                    // skippable subtree - surface it instead of returning empty.
                     throw e
                 }
                 // One unreadable subtree shouldn't fail the whole scan.
@@ -386,7 +386,7 @@ class SafDocumentScanner(
 
     /**
      * Reads the audio tags for one document through [MediaMetadataRetriever],
-     * which works on a content:// URI under the existing tree grant — no extra
+     * which works on a content:// URI under the existing tree grant - no extra
      * permission, no broad storage access. Returns the raw tag strings (title,
      * artist, album artist, album, track, disc, duration in ms); the Dart side
      * parses the track ("3/12"), disc ("1/2") and duration values.
@@ -457,15 +457,15 @@ class SafDocumentScanner(
     /**
      * Extracts this document's embedded cover art (ID3 APIC, FLAC picture, MP4
      * cover, …) once into Linthra's private cache and returns a file:// URI to
-     * it, or null when the file has no embedded art — or it can't be read or
+     * it, or null when the file has no embedded art - or it can't be read or
      * written. getEmbeddedPicture() reads through the same content-resolver data
      * source the tags came from, under the folder's existing SAF grant, so it
      * needs no extra permission and never touches a raw /storage path.
      *
      * Cheap and idempotent across re-scans: the cache file is named by hashes of
      * the content URI and of the file's size and last-modified time
-     * ([SafArtworkCacheKey]) — a key that leaks neither the file's name nor its
-     * on-disk path — so a cover already extracted on an earlier scan is reused
+     * ([SafArtworkCacheKey]) - a key that leaks neither the file's name nor its
+     * on-disk path - so a cover already extracted on an earlier scan is reused
      * *without* pulling the (potentially large) image bytes out of the retriever
      * again, because the existence check runs before getEmbeddedPicture(), while
      * a file rewritten since (re-tagged, or another song saved over it) misses
@@ -475,7 +475,7 @@ class SafDocumentScanner(
      * decode forever.
      *
      * Deliberately total: any failure returns null so the track simply keeps the
-     * calm placeholder, and — crucially — never disturbs the audio tags read
+     * calm placeholder, and - crucially - never disturbs the audio tags read
      * alongside it. The cache lives under cacheDir, so the OS can reclaim it under
      * storage pressure; the next folder rescan transparently re-extracts.
      */

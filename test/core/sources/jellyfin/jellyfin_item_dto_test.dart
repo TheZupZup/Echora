@@ -5,9 +5,9 @@ import 'jellyfin_read.dart';
 
 /// Tolerant parsing of one Jellyfin item. The guarantee under test: a server
 /// that omits fields, or sends them with the *wrong type*, yields a safe DTO (or
-/// a clean skip) — never a thrown `TypeError` that would abort a whole sync.
+/// a clean skip) - never a thrown `TypeError` that would abort a whole sync.
 void main() {
-  group('JellyfinItemDto.fromJson — required fields', () {
+  group('JellyfinItemDto.fromJson - required fields', () {
     test('parses a full audio item', () async {
       final dto = (await jellyfinItemFrom(<String, dynamic>{
         'Id': 't1',
@@ -87,7 +87,7 @@ void main() {
     });
   });
 
-  group('JellyfinItemDto.fromJson — missing optional fields use fallbacks', () {
+  group('JellyfinItemDto.fromJson - missing optional fields use fallbacks', () {
     test('a minimal item (only Id + Name) parses with safe defaults', () async {
       final dto = (await jellyfinItemFrom(<String, dynamic>{
         'Id': 't1',
@@ -125,7 +125,7 @@ void main() {
 
     test('ImageTags as a list (not a map) means no primary image', () async {
       // JF12 shape drift: if ImageTags arrives as a list, hasPrimaryImage stays
-      // false and the track is still usable — only artwork degrades.
+      // false and the track is still usable - only artwork degrades.
       final dto = (await jellyfinItemFrom(<String, dynamic>{
         'Id': 't1',
         'Name': 'One',
@@ -147,7 +147,7 @@ void main() {
     });
   });
 
-  group('JellyfinItemDto.fromJson — wrong field types never throw', () {
+  group('JellyfinItemDto.fromJson - wrong field types never throw', () {
     test('a numeric Album is dropped, not crashed on', () async {
       final dto = (await jellyfinItemFrom(<String, dynamic>{
         'Id': 't1',

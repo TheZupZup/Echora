@@ -3,13 +3,13 @@
 /// without re-pulling the whole library every time the same account reconnects.
 ///
 /// It stores a single opaque [String] fingerprint (see
-/// `jellyfinAccountFingerprint`) — the account whose initial auto-sync has
-/// completed — or `null` when no account has been auto-synced yet. Kept behind
+/// `jellyfinAccountFingerprint`) - the account whose initial auto-sync has
+/// completed - or `null` when no account has been auto-synced yet. Kept behind
 /// this seam so the backing store swaps freely (in-memory for tests, key/value
 /// in the app), mirroring [LibraryAddedStore].
 ///
-/// Privacy: only the non-secret, one-way fingerprint is stored — never a token,
-/// server URL, user id, or authenticated URL — and it never leaves the device.
+/// Privacy: only the non-secret, one-way fingerprint is stored - never a token,
+/// server URL, user id, or authenticated URL - and it never leaves the device.
 abstract interface class JellyfinAutoSyncStore {
   /// The fingerprint of the account whose initial auto-sync has completed, or
   /// `null` if none has yet.

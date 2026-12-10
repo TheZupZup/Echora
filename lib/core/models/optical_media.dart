@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 /// Whether Linthra can answer the question "what optical drives does this
-/// machine have?" at all — as opposed to what the answer is.
+/// machine have?" at all - as opposed to what the answer is.
 ///
 /// The distinction is the same one [SourceAvailability] and
 /// [LocalRootAvailability] already draw elsewhere in Linthra, and it exists for
@@ -19,14 +19,14 @@ enum OpticalMediaAvailability {
   /// Nothing in this build can answer on this platform.
   ///
   /// Android (which has no optical media and must stay untouched), every
-  /// non-Linux desktop, and — today — the Flatpak, whose sandbox deliberately
+  /// non-Linux desktop, and - today - the Flatpak, whose sandbox deliberately
   /// grants no system-bus reach. See `docs/linux/optical-media.md`.
   unsupported,
 
   /// The host refused to answer: the detection service is there and said no.
   ///
-  /// Recoverable by the user in a way [error] is not — a polkit rule or a
-  /// group membership — so it is kept apart rather than folded into a generic
+  /// Recoverable by the user in a way [error] is not - a polkit rule or a
+  /// group membership - so it is kept apart rather than folded into a generic
   /// failure.
   permissionDenied,
 
@@ -38,8 +38,8 @@ enum OpticalMediaAvailability {
 /// What is in one optical drive right now.
 ///
 /// Deliberately *not* a filesystem state. An audio CD is not a mounted
-/// directory of files — it is a table of contents of CD-DA tracks with no
-/// filesystem on it at all — so nothing here is expressed in terms of mount
+/// directory of files - it is a table of contents of CD-DA tracks with no
+/// filesystem on it at all - so nothing here is expressed in terms of mount
 /// points, paths or readable directories. Conflating the two is exactly how a
 /// disc source ends up trying to list a folder that does not exist.
 ///
@@ -102,7 +102,7 @@ class OpticalDrive {
   ///
   /// Stable for as long as the drive stays attached. A USB drive that is
   /// unplugged and plugged back in may come back under a different node, and
-  /// that is honestly a different drive as far as anything here can prove —
+  /// that is honestly a different drive as far as anything here can prove -
   /// the same rule [LocalRootProbe] follows for a removable disk that returns
   /// at a new mount point.
   final String id;
@@ -134,7 +134,7 @@ class OpticalDrive {
 ///
 /// A value type, so a detection service can publish it on a stream and callers
 /// can compare two of them instead of reconstructing a diff from events they
-/// might have missed — the same shape
+/// might have missed - the same shape
 /// [AudioOutputDeviceService.deviceChanges] uses for output devices.
 @immutable
 class OpticalMediaSnapshot {
@@ -144,7 +144,7 @@ class OpticalMediaSnapshot {
   /// against the next one to decide whether anything changed, so a caller that
   /// still held the list it passed in could sort, clear or append through it
   /// afterwards and silently rewrite a value that has already been handed out
-  /// — moving its own [hashCode], and making a later *real* state compare
+  /// - moving its own [hashCode], and making a later *real* state compare
   /// equal to it and never be announced. Freezing it here is what makes
   /// [immutable] true rather than aspirational.
   ///

@@ -14,8 +14,8 @@ import 'jellyfin_track_mapper.dart';
 
 /// Reports playback of `jellyfin:<itemId>` tracks back to the Jellyfin
 /// server's play-session endpoints, so Linthra shows up as an active player on
-/// the server's dashboard — playing, paused, progressing, and cleared again
-/// when playback stops or moves on — and the item's play state stays in sync.
+/// the server's dashboard - playing, paused, progressing, and cleared again
+/// when playback stops or moves on - and the item's play state stays in sync.
 ///
 /// Every Jellyfin-specific reporting detail lives here: the lifecycle →
 /// [JellyfinPlaybackEvent] mapping and the `itemId` extraction from the opaque
@@ -23,14 +23,14 @@ import 'jellyfin_track_mapper.dart';
 /// [ServerPlaybackReporter]; how Jellyfin spells an event on the wire
 /// (endpoints, ticks, `IsPaused`) stays inside the [JellyfinClient].
 ///
-/// The session and client are read through getters at event time — exactly
-/// like `JellyfinPlayableUriResolver` reads its source — so signing in/out
+/// The session and client are read through getters at event time - exactly
+/// like `JellyfinPlayableUriResolver` reads its source - so signing in/out
 /// (and the device identity persisted at sign-in, which is what the server
 /// keys the player session on) is always the live one without rebuilding
 /// anything. With no session every event is a silent no-op.
 ///
 /// Best-effort by contract: every failure (typed or not) is swallowed, so a
-/// down server or rejected token can never disturb playback — at most it
+/// down server or rejected token can never disturb playback - at most it
 /// leaves a debug breadcrumb carrying only the error *kind* (an enum name).
 /// Token safety follows the established Jellyfin rules: the token is handed to
 /// the [JellyfinClient] (which sends it in the `Authorization` header) and
@@ -122,7 +122,7 @@ class JellyfinPlaybackReporter implements ServerPlaybackReporter {
 
   /// Sends one play-session report, best-effort. A non-Jellyfin track, a
   /// missing session, or a blank itemId is a silent no-op; a failed request is
-  /// swallowed (with a kind-only debug breadcrumb) — playback never notices.
+  /// swallowed (with a kind-only debug breadcrumb) - playback never notices.
   Future<void> _report(
     Track track,
     JellyfinPlaybackEvent event,
@@ -160,7 +160,7 @@ class JellyfinPlaybackReporter implements ServerPlaybackReporter {
       );
     } on JellyfinException catch (error) {
       // Best-effort by contract. The breadcrumb carries only the error kind
-      // and the reported event — never the message, a URL, or the token.
+      // and the reported event - never the message, a URL, or the token.
       _log('playback ${event.name} failed: ${error.kind.name}');
     } catch (_) {
       _log('playback ${event.name} failed: unexpected');

@@ -12,7 +12,7 @@ import 'package:linthra/features/player/player_screen.dart';
 
 import 'fake_playback_controller.dart';
 
-/// A lyrics backend returning canned, per-track lyrics — so a test can prove
+/// A lyrics backend returning canned, per-track lyrics - so a test can prove
 /// the lyrics view follows whatever is playing.
 class _FakeLyricsService implements LyricsService {
   _FakeLyricsService(this._byTrackId);

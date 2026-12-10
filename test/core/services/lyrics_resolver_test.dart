@@ -18,7 +18,7 @@ import '../sources/plex/fake_plex_client.dart';
 import '../sources/subsonic/fake_subsonic_client.dart';
 
 /// A [LyricsProvider] that returns canned lyrics (or throws), and records
-/// whether it was asked — so routing, order, and short-circuit behaviour can
+/// whether it was asked - so routing, order, and short-circuit behaviour can
 /// be asserted.
 class _StubLyricsProvider implements LyricsProvider {
   _StubLyricsProvider(this.sourceId, {this.lyrics, this.error});
@@ -156,7 +156,7 @@ void main() {
     test(
         'asks providers for the owning source in registration order and the '
         'first with lyrics wins', () async {
-      // Two providers for the same source — e.g. a sidecar reader ahead of a
+      // Two providers for the same source - e.g. a sidecar reader ahead of a
       // future embedded-tag reader.
       final first = _StubLyricsProvider('local'); // declines
       final second = _StubLyricsProvider('local', lyrics: _plain);

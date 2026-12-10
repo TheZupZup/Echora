@@ -12,7 +12,7 @@ import 'plex_tv_endpoints.dart';
 /// One started browser sign-in: the PIN to poll and the page the browser was
 /// (or can again be) handed.
 ///
-/// Holds no token — the PIN [code] inside [authUrl] is the public half of the
+/// Holds no token - the PIN [code] inside [authUrl] is the public half of the
 /// handshake (approving it requires the user's own plex.tv browser session),
 /// and the granted token only ever travels through
 /// [PlexPinAuth.waitForAuthToken]'s return value.
@@ -39,7 +39,7 @@ typedef PlexPinAuthWait = Future<void> Function(Duration duration);
 /// into a verified, persistable [PlexSession] ([connectToServer]).
 ///
 /// Every plex.tv-specific auth detail lives here, behind plain methods, so the
-/// settings controller only orchestrates UI state — mirroring how the manual
+/// settings controller only orchestrates UI state - mirroring how the manual
 /// flow keeps its details in [PlexAuthenticator] (which remains the advanced /
 /// fallback path).
 ///
@@ -47,8 +47,8 @@ typedef PlexPinAuthWait = Future<void> Function(Duration duration);
 /// handed straight back into [fetchServers]/[connectToServer]; it is never
 /// stored on this class, never logged, and never reaches an exception (every
 /// failure is a static, token-free [PlexException]). [connectToServer] prefers
-/// each server's **server-scoped** `accessToken` over the account token — the
-/// narrowest credential that works — and only the resulting session (whose
+/// each server's **server-scoped** `accessToken` over the account token - the
+/// narrowest credential that works - and only the resulting session (whose
 /// `toString` redacts its token) carries a secret out of this class. See
 /// docs/servers/plex.md → Token safety rules.
 class PlexPinAuth {
@@ -79,14 +79,14 @@ class PlexPinAuth {
 
   /// How many *consecutive* failed polls (plex.tv unreachable, 5xx, …) are
   /// tolerated before the flow gives up. Polling happens while the user is
-  /// away in the browser, where a connectivity blip is normal — a single
-  /// failed request must not kill the sign-in — but a plex.tv that hasn't
+  /// away in the browser, where a connectivity blip is normal - a single
+  /// failed request must not kill the sign-in - but a plex.tv that hasn't
   /// answered for ~30s isn't coming back within the user's patience.
   static const int maxConsecutivePollFailures = 15;
 
   /// Mints a PIN and builds the browser page for it. The `clientID` woven
   /// into the URL is the same `X-Plex-Client-Identifier` the client sends on
-  /// every request — plex.tv binds the PIN to it.
+  /// every request - plex.tv binds the PIN to it.
   Future<PlexPinLink> begin() async {
     final PlexPin pin = await _tvClient.createPin();
     return PlexPinLink(
@@ -100,13 +100,13 @@ class PlexPinAuth {
   }
 
   /// Polls the PIN until the user approves the sign-in in the browser,
-  /// returning the granted **account** token — or `null` when [isCancelled]
+  /// returning the granted **account** token - or `null` when [isCancelled]
   /// reports the caller no longer wants the result (the user cancelled, or a
   /// newer attempt superseded this one).
   ///
   /// Transient failures (plex.tv unreachable, a 5xx) are tolerated and the
-  /// poll continues — the app may be backgrounded behind the browser while
-  /// connectivity flaps — but [maxConsecutivePollFailures] in a row rethrows
+  /// poll continues - the app may be backgrounded behind the browser while
+  /// connectivity flaps - but [maxConsecutivePollFailures] in a row rethrows
   /// the last failure, and a PIN plex.tv no longer knows (404) or a poll that
   /// outlives [pollTimeout] throws [PlexException.signInExpired].
   Future<String?> waitForAuthToken(
@@ -161,7 +161,7 @@ class PlexPinAuth {
 
   /// Lists the account's Plex Home users (profiles) so the caller can offer a
   /// "whose library?" picker before any sync runs. A thin pass-through to the
-  /// tv client — the account [accountToken] rides in the header; the listing
+  /// tv client - the account [accountToken] rides in the header; the listing
   /// carries no per-user token. An account without Plex Home simply reports one
   /// user (the owner), which the caller treats as "nothing to pick".
   Future<List<PlexHomeUser>> fetchHomeUsers({
@@ -171,7 +171,7 @@ class PlexPinAuth {
   }
 
   /// Switches into the Plex Home user [uuid], returning that profile's own
-  /// account token — the credential the rest of the flow then uses, so the
+  /// account token - the credential the rest of the flow then uses, so the
   /// fetched servers and the persisted session are scoped to what the profile
   /// may see. [pin] is required for a protected profile.
   ///
@@ -194,18 +194,18 @@ class PlexPinAuth {
   ///
   /// Token choice: the server's own **server-scoped** `accessToken` when
   /// plex.tv provided one, falling back to the account token only when it
-  /// didn't — the narrowest blast radius that works (docs/servers/plex.md → Token
+  /// didn't - the narrowest blast radius that works (docs/servers/plex.md → Token
   /// scope). The session starts with no selected library sections; the
   /// existing library picker fills them.
   ///
   /// Connections are probed one at a time in plex.tv's order, except that
   /// relay addresses go last (they work from anywhere but are
-  /// bandwidth-capped — only worth it when nothing direct answers).
+  /// bandwidth-capped - only worth it when nothing direct answers).
   /// Unreachable or non-Plex answers move on to the next address. An address
   /// that answers as a **different** server (its `machineIdentifier` doesn't
   /// match the picked [server]'s `clientIdentifier`) is skipped too: a stale
-  /// or reused advertised address can reach another Plex server that — under
-  /// the account-token fallback — accepts the same account-wide token, and
+  /// or reused advertised address can reach another Plex server that - under
+  /// the account-token fallback - accepts the same account-wide token, and
   /// persisting it would silently bind the user to the wrong server.
   ///
   /// A rejected token (HTTP 401/403) on a single address does **not** abort
@@ -213,7 +213,7 @@ class PlexPinAuth {
   /// server that rejects this server-scoped token, while a later advertised
   /// address still reaches the picked one. Every address is tried; if none
   /// matches, a token rejection seen on any of them is reported in preference
-  /// to a generic unreachable error (it's the more actionable failure —
+  /// to a generic unreachable error (it's the more actionable failure -
   /// reconnect to re-grant the token), otherwise
   /// [PlexException.serverUnreachable].
   Future<PlexSession> connectToServer({
@@ -268,7 +268,7 @@ class PlexPinAuth {
       // PMS reports its `machineIdentifier` as the resource's
       // `clientIdentifier`, so a mismatch means a stale/reused address landed
       // on some other server (reachable here only because the account-token
-      // fallback is accepted account-wide) — skip it rather than persist the
+      // fallback is accepted account-wide) - skip it rather than persist the
       // wrong server under the picked one's name.
       if (identity.machineIdentifier != server.clientIdentifier) {
         continue;

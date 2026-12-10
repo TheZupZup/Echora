@@ -17,14 +17,14 @@ import '../../core/sources/subsonic/fake_subsonic_client.dart';
 import 'jellyfin/fake_jellyfin_authenticator.dart';
 
 /// Semantics is an easy place to leak a secret: a label built from a token is
-/// invisible on screen and read out loud (#90). The Plex section — the one with
-/// a bare access token — is already held to this next door; this covers the
+/// invisible on screen and read out loud (#90). The Plex section - the one with
+/// a bare access token - is already held to this next door; this covers the
 /// other two connection surfaces, where the token is a saved session the user
 /// never types.
 ///
 /// What is *not* asserted: the absence of the server URL and username. A
-/// connection form shows those on purpose — the user typed them and has to be
-/// able to check them — so a test forbidding them would be testing against the
+/// connection form shows those on purpose - the user typed them and has to be
+/// able to check them - so a test forbidding them would be testing against the
 /// product. The line is the credential.
 
 const String _accessToken = 'jf-secret-access-token';
@@ -56,7 +56,7 @@ List<String> _spoken(WidgetTester tester) {
 
 void _expectNothingLeaks(WidgetTester tester, List<String> secrets) {
   final List<String> spoken = _spoken(tester);
-  expect(spoken, isNotEmpty, reason: 'nothing was read at all — bad harness');
+  expect(spoken, isNotEmpty, reason: 'nothing was read at all - bad harness');
   for (final String text in spoken) {
     for (final String secret in secrets) {
       expect(

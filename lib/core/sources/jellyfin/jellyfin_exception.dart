@@ -40,7 +40,7 @@ enum JellyfinErrorKind {
   /// available" rather than "the server returned the wrong kind of data".
   streamUnavailable,
 
-  /// The server answered with something Linthra can't classify or use — an
+  /// The server answered with something Linthra can't classify or use - an
   /// unexpected non-2xx status on a stream, or a shape an older/newer server
   /// returned that this version doesn't understand.
   unsupportedResponse,
@@ -64,7 +64,7 @@ enum JellyfinFault {
 ///
 /// Security invariant: a message must NEVER contain the password or access
 /// token. Do not add the request body or the `Authorization` header to any
-/// message here — the factories below intentionally carry only a status code
+/// message here - the factories below intentionally carry only a status code
 /// and a generic, safe explanation.
 class JellyfinException implements Exception {
   const JellyfinException(
@@ -103,7 +103,7 @@ class JellyfinException implements Exception {
 
   factory JellyfinException.notJellyfin() => const JellyfinException(
         "That address responded, but it doesn't look like a Jellyfin server. "
-        'Double-check the URL — if you use Cloudflare, confirm the domain '
+        'Double-check the URL - if you use Cloudflare, confirm the domain '
         'points to your Jellyfin instance.',
         kind: JellyfinErrorKind.notJellyfin,
       );

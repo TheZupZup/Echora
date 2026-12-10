@@ -51,7 +51,7 @@ void main() {
 
     test('a trackpad adds up to the same notch a wheel jumps', () {
       // Ten small deltas are one physical gesture of the same size, so they
-      // are worth one step — not ten, which is what stepping per event did and
+      // are worth one step - not ten, which is what stepping per event did and
       // is why a two-finger flick used to slam the volume to silence.
       final WheelNotches notches = WheelNotches();
       int steps = 0;
@@ -97,7 +97,7 @@ void main() {
     test('a pause long enough to be a new gesture drops the remainder', () {
       // A trackpad has no "I let go" in a scroll event, so a swipe that
       // stopped part of the way into a notch would otherwise keep that part
-      // forever — and a separate small swipe later would complete it.
+      // forever - and a separate small swipe later would complete it.
       final WheelNotches notches = WheelNotches(notchExtent: 10);
       expect(notches.take(9, at: Duration.zero), 0);
       expect(

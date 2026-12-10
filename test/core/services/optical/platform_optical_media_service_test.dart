@@ -111,7 +111,7 @@ void main() {
       await service.dispose();
 
       // Nothing built a Linux service on this platform, so there is nothing
-      // of it to tear down — and disposal must not be what finally builds one.
+      // of it to tear down - and disposal must not be what finally builds one.
       expect(fallback.disposals, 1);
     });
   });

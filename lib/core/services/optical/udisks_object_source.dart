@@ -10,14 +10,14 @@ import 'udisks_drive_reading.dart';
 ///
 /// Deliberately the smallest surface that can answer #631's question, and
 /// deliberately *stateless*. It hands back whole tables rather than deltas,
-/// and its change stream carries no payload at all — it only says "ask again".
+/// and its change stream carries no payload at all - it only says "ask again".
 ///
 /// That shape is the point. A delta protocol would mean keeping a mirror of
 /// UDisks2's object tree in Linthra and merging `InterfacesAdded`,
 /// `InterfacesRemoved`, `PropertiesChanged` and invalidated-property
 /// notifications into it correctly, forever, including while a read is already
-/// in flight. Every hard case in this feature — a disc ejected mid-look, a USB
-/// drive pulled out between two signals, a burst of events for one insertion —
+/// in flight. Every hard case in this feature - a disc ejected mid-look, a USB
+/// drive pulled out between two signals, a burst of events for one insertion -
 /// is a cache-coherency bug waiting in that design and is simply not
 /// expressible in this one: the next read is the truth, and a drive that
 /// vanished is a drive that is not in it.
@@ -26,7 +26,7 @@ import 'udisks_drive_reading.dart';
 /// somebody physically touches the machine. At rest it costs nothing: no
 /// timer, no poll, no open device.
 ///
-/// Implementations may throw from [objects] — that is how a refusal is
+/// Implementations may throw from [objects] - that is how a refusal is
 /// reported, and [LinuxOpticalMediaService] is what classifies it.
 abstract interface class UDisksObjectSource {
   /// Reads every UDisks2 object now.
@@ -36,7 +36,7 @@ abstract interface class UDisksObjectSource {
   /// inserted or ejected, a drive appearing or going away, a property moving
   /// as a disc finishes being identified.
   ///
-  /// Carries nothing, on purpose — see the class docs. A broadcast stream, so
+  /// Carries nothing, on purpose - see the class docs. A broadcast stream, so
   /// several listeners are fine.
   Stream<void> get changes;
 
@@ -54,8 +54,8 @@ typedef DBusSystemClientFactory = DBusClient Function();
 ///
 /// Detecting an audio CD means answering "is there a CD-DA table of contents
 /// in that drive", and the only things that can answer it are the kernel and
-/// the drive. UDisks2 already asks them — it is the daemon GNOME Disks, GVfs
-/// and every file manager on the machine use for exactly this — and it
+/// the drive. UDisks2 already asks them - it is the daemon GNOME Disks, GVfs
+/// and every file manager on the machine use for exactly this - and it
 /// publishes the answer as typed D-Bus properties, including
 /// `OpticalNumAudioTracks`.
 ///
@@ -77,8 +77,8 @@ typedef DBusSystemClientFactory = DBusClient Function();
 ///
 /// ## What it is allowed to do
 ///
-/// Reads, and nothing else. It calls exactly one method —
-/// `GetManagedObjects` — and listens for signals. It never calls
+/// Reads, and nothing else. It calls exactly one method -
+/// `GetManagedObjects` - and listens for signals. It never calls
 /// `Drive.Eject`, `Filesystem.Mount`, `Block.Format` or anything else UDisks2
 /// offers, so there is no path through this class that can move, mount or
 /// erase anything on the user's machine. Nothing here needs root, and nothing

@@ -3,17 +3,17 @@
 How to build, install, run, debug and clean up Linthra's Flatpak on an
 immutable Fedora system (**Kinoite**, **Silverblue**, or any other rpm-ostree
 variant) without layering anything onto the host image. Everything here also
-works on Fedora Workstation and other distributions — see
+works on Fedora Workstation and other distributions - see
 [Other distributions](#other-distributions) for the one command that differs.
 
 Four docs, four jobs:
 
-* **This page** — the contributor workflow: host tools, build, install, run,
+* **This page** - the contributor workflow: host tools, build, install, run,
   rebuild, clean, debug.
-* [`flatpak/README.md`](../../../flatpak/README.md) — what the packaging *files* are,
+* [`flatpak/README.md`](../../../flatpak/README.md) - what the packaging *files* are,
   why the manifest looks the way it does, and what is deliberately not in it
   yet.
-* [Linux desktop](../../linux/desktop.md) — the **native** Flutter Linux
+* [Linux desktop](../../linux/desktop.md) - the **native** Flutter Linux
   build, which is a different thing with different dependencies. See
   [Native Linux vs Flatpak](#native-linux-vs-flatpak) before mixing the two.
 * [`flathub-update-process.md`](flathub-update-process.md): how a tagged
@@ -48,7 +48,7 @@ packages for one expecting them to help the other.
 | Run | `./build/linux/x64/release/bundle/linthra` | `flatpak run io.github.thezupzup.linthra` |
 | App data | `~/.local/share/` and `~/.config/` | `~/.var/app/io.github.thezupzup.linthra/` |
 | Credentials | host Secret Service (encrypted) | libsecret's portal-keyed encrypted store, no permission ([Secure credential storage](#secure-credential-storage)) |
-| Automated checks | `./scripts/verify_linux.sh` | manual today — see [Smoke testing](#smoke-testing) |
+| Automated checks | `./scripts/verify_linux.sh` | manual today - see [Smoke testing](#smoke-testing) |
 
 A libmpv-related failure in one says nothing about the other: the Flatpak
 carries its own ffmpeg/libplacebo/libass/mpv chain under `/app/lib`, so it runs
@@ -60,7 +60,7 @@ host library documented in
 
 `flatpak` itself is already part of the Fedora Atomic base image. The only
 other thing you need is `flatpak-builder`, and it is available **as a Flatpak**
-— so nothing gets layered onto the host image and no reboot is involved.
+- so nothing gets layered onto the host image and no reboot is involved.
 
 > Do **not** `rpm-ostree install flatpak-builder`. Layering costs a reboot,
 > slows every future system update, and buys nothing here: `org.flatpak.Builder`
@@ -115,9 +115,9 @@ alias flatpak-builder='flatpak run org.flatpak.Builder'
 
 | Task | Where |
 | --- | --- |
-| `flutter` / native Linux build / `./scripts/verify_linux.sh` | **toolbox** — that is what [Linux desktop](../../linux/desktop.md#required-packages) sets up |
-| Any `flatpak` or `flatpak-builder` command on this page | **host** — a toolbox has no access to the host's Flatpak installations |
-| `./scripts/regenerate_flatpak_sources.sh` | either — it needs `git`, `python3` and network, not Flatpak. Run it on the host, or in a toolbox if your image lacks them |
+| `flutter` / native Linux build / `./scripts/verify_linux.sh` | **toolbox** - that is what [Linux desktop](../../linux/desktop.md#required-packages) sets up |
+| Any `flatpak` or `flatpak-builder` command on this page | **host** - a toolbox has no access to the host's Flatpak installations |
+| `./scripts/regenerate_flatpak_sources.sh` | either - it needs `git`, `python3` and network, not Flatpak. Run it on the host, or in a toolbox if your image lacks them |
 
 If your terminal is *itself* inside a Flatpak (e.g. the VS Code Flatpak),
 prefix host commands with `flatpak-spawn --host`, e.g.
@@ -129,7 +129,7 @@ escape hatch for that specific situation, not the normal path.
 On Fedora Workstation, Debian/Ubuntu, Arch and friends, install
 `flatpak-builder` from the package manager (Fedora:
 `sudo dnf install flatpak flatpak-builder`) and drop the
-`flatpak run org.flatpak.Builder` prefix — run plain `flatpak-builder …`
+`flatpak run org.flatpak.Builder` prefix - run plain `flatpak-builder …`
 instead. Everything else on this page is identical.
 
 ## Build
@@ -140,7 +140,7 @@ flatpak run org.flatpak.Builder --user --force-clean --repo=repo \
   flatpak-builder-build io.github.thezupzup.linthra.yml
 ```
 
-* `io.github.thezupzup.linthra.yml` is **generated** — never hand-edit it. See
+* `io.github.thezupzup.linthra.yml` is **generated** - never hand-edit it. See
   [Regenerating the pinned sources](#regenerating-the-pinned-sources).
 * `flatpak-builder-build/` and `repo/` are the build tree and the local Flatpak
   repository. Both are git-ignored.
@@ -149,8 +149,8 @@ flatpak run org.flatpak.Builder --user --force-clean --repo=repo \
   not a clean build and is safe to keep in the loop.
 * The app module builds from your working tree (the manifest's
   `type: dir, path: ..`), so uncommitted changes are picked up.
-* The sandboxed build itself has no network. Every source — pub packages, the
-  Flutter SDK, the ffmpeg/mpv archives — is fetched from the pinned URLs
+* The sandboxed build itself has no network. Every source - pub packages, the
+  Flutter SDK, the ffmpeg/mpv archives - is fetched from the pinned URLs
   *before* the sandbox is entered, like any other Flatpak module.
 
 ## Install locally
@@ -172,7 +172,7 @@ local build repository, not a distribution channel.
 flatpak run io.github.thezupzup.linthra
 ```
 
-That is the packaged app, in its sandbox, with its bundled audio runtime — the
+That is the packaged app, in its sandbox, with its bundled audio runtime - the
 same command a user would run. It is **not** the same as launching the native
 bundle (`./build/linux/x64/release/bundle/linthra`), which uses your host's
 libraries and your host's data directories. When you are checking a packaging
@@ -193,7 +193,7 @@ flatpak --user update io.github.thezupzup.linthra
 ```
 
 Unchanged modules come straight from the cache, so ffmpeg, libplacebo, libass
-and mpv are not rebuilt — only the `linthra` module is. A full rebuild is only
+and mpv are not rebuilt - only the `linthra` module is. A full rebuild is only
 needed when the manifest's own modules change, and even then flatpak-builder
 decides that for you. **Do not delete `flatpak/.flatpak-builder/` to "get a
 clean build"** unless you are specifically debugging the cache: it throws away
@@ -207,7 +207,7 @@ flatpak --user install --reinstall -y linthra-dev io.github.thezupzup.linthra
 
 ## Regenerating the pinned sources
 
-Only needed when `.flutter-version` or `pubspec.lock` changes — not on a normal
+Only needed when `.flutter-version` or `pubspec.lock` changes - not on a normal
 source edit:
 
 ```bash
@@ -239,7 +239,7 @@ Ordered least to most destructive. Nothing here needs `sudo`.
 The audio/network testing in
 [`flatpak/README.md`](../../../flatpak/README.md#testing-audio-locally) leaves
 nothing to clean up: those permissions are passed to `flatpak run` and last
-only for that invocation. That is why it does not use `flatpak override` —
+only for that invocation. That is why it does not use `flatpak override` -
 override grants persist, `--nofilesystem=…`/`--unshare=network` add a
 *negative* override rather than deleting the grant, and `--reset` wipes
 *every* persistent override you have for the app, including unrelated ones you
@@ -289,7 +289,7 @@ flatpak info --show-permissions io.github.thezupzup.linthra
 flatpak info io.github.thezupzup.linthra
 flatpak info -m io.github.thezupzup.linthra
 
-# Persistent local overrides — what *you* have granted on top, not what's
+# Persistent local overrides - what *you* have granted on top, not what's
 # packaged. Empty if you have stuck to one-shot `flatpak run` permissions.
 flatpak override --user --show io.github.thezupzup.linthra
 ```
@@ -318,7 +318,7 @@ stored, and how to test it.
 
 The following are **expected**, not bugs, and not worth debugging:
 
-* Unrelated host files are invisible — there is no `--filesystem=` grant
+* Unrelated host files are invisible - there is no `--filesystem=` grant
   ([#439](https://github.com/TheZupZup/Linthra/issues/439) is the remaining
   permission audit). Picking a **music folder** does work, and needs no grant:
   the chooser goes through xdg-desktop-portal and the folder comes back through
@@ -348,7 +348,7 @@ The following are **expected**, not bugs, and not worth debugging:
     /app/share/icons/hicolor/scalable/apps
   ```
 
-  Both should show `io.github.thezupzup.linthra.svg` — the same name the
+  Both should show `io.github.thezupzup.linthra.svg` - the same name the
   desktop entry's `Icon=` looks up. A launcher that still draws the generic
   icon after that is usually caching: log out and back in, or run
   `gtk4-update-icon-cache -f ~/.local/share/flatpak/exports/share/icons/hicolor`.

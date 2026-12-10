@@ -45,14 +45,14 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(WavyProgressIndicator), findsOneWidget);
-      // A static bar must not animate perpetually — this is what keeps the
+      // A static bar must not animate perpetually - this is what keeps the
       // mini-player free on every screen.
       expect(tester.binding.hasScheduledFrame, isFalse);
       expect(tester.takeException(), isNull);
     });
 
     testWidgets('does not animate on first build', (tester) async {
-      // Opening a screen should not replay an entrance swell — the wave is
+      // Opening a screen should not replay an entrance swell - the wave is
       // already at the amplitude matching its initial state.
       await _pump(tester, value: 0.4);
       await tester.pump();

@@ -33,7 +33,7 @@ class SelectedFolderController extends AsyncNotifier<List<String>> {
 
   /// Opens the folder picker and adds the chosen folder to the selection,
   /// keeping the folders already there. Returns null when the user cancelled,
-  /// and the folder itself otherwise — including when it changed nothing
+  /// and the folder itself otherwise - including when it changed nothing
   /// because it is already covered, which the caller reports rather than
   /// leaving the user wondering.
   Future<String?> pickAndAdd() async {

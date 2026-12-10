@@ -245,7 +245,7 @@ void main() {
 
     testWidgets(
         'choosing Add to favorites likes the track and flips to a filled-heart '
-        'Remove — without starting playback or changing the queue',
+        'Remove - without starting playback or changing the queue',
         (tester) async {
       final FakePlaybackController controller = FakePlaybackController();
       await _pump(

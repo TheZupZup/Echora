@@ -59,7 +59,7 @@ void main() {
     test('Classic is a black + orange + purple palette built from AppColors',
         () {
       // Classic pairs a Linthra-purple identity (primary) with Linthra's warm
-      // orange energy accent — the two are deliberately different hues.
+      // orange energy accent - the two are deliberately different hues.
       expect(BrandPalettes.classic.primary, AppColors.brand);
       expect(BrandPalettes.classic.primaryBright, AppColors.brandBright);
       expect(BrandPalettes.classic.accent, AppColors.accent);
@@ -73,7 +73,7 @@ void main() {
 
     test('the neutral themes are a single accent (primary == accent)', () {
       // No second hue for Neon/Gold/Black & White: each variant's identity
-      // colour is its accent. Classic is excluded — it pairs purple + orange.
+      // colour is its accent. Classic is excluded - it pairs purple + orange.
       // Holds in both brightnesses, so the light palettes cannot quietly
       // introduce a second hue the dark ones do not have.
       final Iterable<BrandPalette> neutral = <BrandPalette>[
@@ -131,7 +131,7 @@ void main() {
           expect(
             _isPureBlackOrWhite(c),
             isTrue,
-            reason: '$c ($b) must be pure black or pure white — no gray',
+            reason: '$c ($b) must be pure black or pure white - no gray',
           );
         }
       }

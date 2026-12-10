@@ -1,6 +1,6 @@
 name: Set up pinned Flutter
 description: >-
-  Installs the Flutter SDK version pinned in .flutter-version — the repo's
+  Installs the Flutter SDK version pinned in .flutter-version - the repo's
   single source of truth for the Flutter toolchain.
 
 # Every workflow that needs Flutter uses this action instead of repeating the

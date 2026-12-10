@@ -119,8 +119,8 @@ class _RepeatButton extends StatelessWidget {
 /// shows a spinner while the next track resolves/buffers.
 ///
 /// Built by hand (rather than [IconButton.filled]) so it can carry the brand's
-/// orange gradient and a soft accent glow — the one intentionally bold, "this is
-/// the music" moment on the screen — while keeping an ink ripple on tap.
+/// orange gradient and a soft accent glow - the one intentionally bold, "this is
+/// the music" moment on the screen - while keeping an ink ripple on tap.
 class _PlayPauseButton extends StatelessWidget {
   const _PlayPauseButton({required this.state, required this.controller});
 
@@ -144,7 +144,7 @@ class _PlayPauseButton extends StatelessWidget {
     final Color onAccent = colorScheme.onSecondary;
 
     // Only the initial prepare shows the spinner-and-disabled state. A mid-stream
-    // re-buffer keeps the (active) pause button so the user stays in control —
+    // re-buffer keeps the (active) pause button so the user stays in control -
     // the calm "Buffering…" hint on Now Playing signals the wait instead.
     final bool loading = state.status == PlaybackStatus.loading;
     final bool playing = state.isPlayingOrStalled;

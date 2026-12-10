@@ -2,7 +2,7 @@
 // are read in the Rust core (native/linthra_core/src/audiobookshelf/), see
 // `audiobookshelf_reply.dart`.
 
-/// The response shape of `GET /status` — confirms an address is a reachable
+/// The response shape of `GET /status` - confirms an address is a reachable
 /// Audiobookshelf server before any credentials are sent.
 class AudiobookshelfServerStatus {
   const AudiobookshelfServerStatus({this.serverVersion, this.isInitialized});
@@ -16,7 +16,7 @@ class AudiobookshelfServerStatus {
   final bool? isInitialized;
 }
 
-/// The response shape of `POST /login` — the subset Linthra needs to build an
+/// The response shape of `POST /login` - the subset Linthra needs to build an
 /// [AudiobookshelfSession]. The server returns considerably more (media
 /// progress, bookmarks, server settings, …); later PRs read those as that
 /// data becomes relevant, this one only needs enough to authenticate.
@@ -32,7 +32,7 @@ class AudiobookshelfAuthResult {
   final String userId;
   final String accessToken;
 
-  /// Present only when the request sent `x-return-tokens: true` — otherwise
+  /// Present only when the request sent `x-return-tokens: true` - otherwise
   /// the server sets it as an httpOnly cookie instead, which this client
   /// intentionally never relies on (a cookie jar is a browser assumption,
   /// not something to build into a mobile HTTP client's request flow).
@@ -41,7 +41,7 @@ class AudiobookshelfAuthResult {
   final String? defaultLibraryId;
 }
 
-/// One entry from `GET /api/libraries` — enough to let a user pick which
+/// One entry from `GET /api/libraries` - enough to let a user pick which
 /// library to browse. The items inside one are fetched separately, as
 /// [AudiobookshelfLibraryItemDto]s.
 class AudiobookshelfLibraryDto {

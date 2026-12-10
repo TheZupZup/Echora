@@ -12,7 +12,7 @@ import 'pointer_scroll_policy.dart';
 ///   signal does not *consume* it: the ancestor [Scrollable] registers with
 ///   the [PointerSignalResolver] and scrolls the page as well. So a notch over
 ///   the volume slider used to change the volume *and* scroll the library out
-///   from under the pointer. Registering first is what claims it — pointer
+///   from under the pointer. Registering first is what claims it - pointer
 ///   signals are dispatched from the innermost hit target outwards, and the
 ///   first registration wins, so a control that asks for the signal takes it
 ///   off the page. That is also what a real desktop toolkit does: a GTK scale
@@ -27,8 +27,8 @@ import 'pointer_scroll_policy.dart';
 ///   Both halves of that condition are deliberate. Swallowing the app's wheel
 ///   is the most destructive thing this widget can do, so it is not left to a
 ///   control remembering to say when it is finished: the pointer's own up or
-///   cancel always arrives — Flutter guarantees one or the other for a pointer
-///   that went down — and that is what takes the shield away. A control whose
+///   cancel always arrives - Flutter guarantees one or the other for a pointer
+///   that went down - and that is what takes the shield away. A control whose
 ///   drag state got stuck can then still be wrong about itself, but it cannot
 ///   stop the rest of the app scrolling.
 ///
@@ -37,7 +37,7 @@ import 'pointer_scroll_policy.dart';
 /// rate a wheel does instead of slamming it end to end.
 ///
 /// Nothing here is gated on a platform. A touch drag on the control is
-/// untouched — it never produced a scroll signal to begin with — so Android
+/// untouched - it never produced a scroll signal to begin with - so Android
 /// behaves exactly as it did, and a tablet with a mouse gets the desktop
 /// behaviour for free.
 class PointerScrollAdjust extends StatefulWidget {
@@ -49,7 +49,7 @@ class PointerScrollAdjust extends StatefulWidget {
     super.key,
   });
 
-  /// Called with whole notches, positive when the scroll asked for *more* —
+  /// Called with whole notches, positive when the scroll asked for *more* -
   /// wheel up, or a trackpad pushed away from the user.
   ///
   /// Call sites decide what a notch is worth. The rule Linthra follows is that
@@ -62,7 +62,7 @@ class PointerScrollAdjust extends StatefulWidget {
   /// widget.
   final bool enabled;
 
-  /// Whether the control is being held right now — a drag in progress.
+  /// Whether the control is being held right now - a drag in progress.
   ///
   /// Only ever *narrowed* by this widget: it shields nothing unless a pointer
   /// is genuinely down on the control as well, so a keyboard or assistive
@@ -145,7 +145,7 @@ class _PointerScrollAdjustState extends State<PointerScrollAdjust> {
 /// shield is an overlay entry, so it is in front of the whole app and its
 /// [Listener] is the first thing a scroll signal reaches, which is what lets
 /// it register with the [PointerSignalResolver] before any [Scrollable] can.
-/// It is translucent, so it is invisible to every other kind of event — the
+/// It is translucent, so it is invisible to every other kind of event - the
 /// drag it exists to protect carries on through it untouched.
 class _ScrollSignalShield extends StatefulWidget {
   const _ScrollSignalShield({required this.active, required this.child});

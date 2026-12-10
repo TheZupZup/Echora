@@ -4,7 +4,7 @@ import 'package:linthra/core/services/routing_server_playback_reporter.dart';
 import 'package:linthra/core/services/server_playback_reporter.dart';
 
 /// Records every call routed to it, claiming only tracks whose uri starts
-/// with [scheme] — the shape of a real provider reporter (Plex claims `plex:`).
+/// with [scheme] - the shape of a real provider reporter (Plex claims `plex:`).
 class _SchemeReporter implements ServerPlaybackReporter {
   _SchemeReporter(this.scheme);
 
@@ -61,7 +61,7 @@ Track _local(String id) =>
 
 /// An Android SAF-picked local document: its [Track.uri] is the raw
 /// `content://` document URI (LocalTrackMapper.fromSafDocument), which names no
-/// provider scheme — so, like a `file://` local track, it must reach no server
+/// provider scheme - so, like a `file://` local track, it must reach no server
 /// reporter (a private on-device file is never announced to any server).
 Track _localDocument(String id) => Track(
       id: id,
@@ -256,7 +256,7 @@ void main() {
       expect(noOp.handles(_plex('a')), isTrue);
       expect(noOp.handles(_local('l')), isTrue);
       // The methods complete without effect (nothing observable to assert
-      // beyond completion — that is the point).
+      // beyond completion - that is the point).
       expect(
         noOp.onPlaybackStarted(_local('l'), Duration.zero, Duration.zero),
         completes,

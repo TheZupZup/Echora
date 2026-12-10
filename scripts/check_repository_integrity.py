@@ -144,8 +144,8 @@ def _u32(data: bytes, offset: int) -> int:
 
 # A magic prefix alone is worthless here: `wOF2` followed by JavaScript is still
 # four valid bytes. Each validator below checks a self-describing structural
-# field — a declared length that must equal the real file size, or a redundant
-# field derived from another — so appended or substituted script breaks it.
+# field - a declared length that must equal the real file size, or a redundant
+# field derived from another - so appended or substituted script breaks it.
 
 
 def _valid_woff(data: bytes, signature: bytes, header_size: int) -> bool:
@@ -274,7 +274,7 @@ def _walk_webp_chunks(data: bytes, pos: int, end: int) -> tuple[bool, bool]:
     """Walk the chunk chain in [pos, end).
 
     Returns (structure_is_sound, a_real_frame_was_seen). The two are separate
-    because `VP8X` is only the extended-file header — it announces features and
+    because `VP8X` is only the extended-file header - it announces features and
     carries no image data, so a file holding nothing but `VP8X` is not an image
     however well-formed its chunk lengths are.
     """
@@ -312,7 +312,7 @@ def _walk_webp_chunks(data: bytes, pos: int, end: int) -> tuple[bool, bool]:
 
 def _valid_webp(data: bytes) -> bool:
     """Declared RIFF length, a chunk chain landing exactly on the end, and at
-    least one real VP8/VP8L frame — nested inside ANMF for animations."""
+    least one real VP8/VP8L frame - nested inside ANMF for animations."""
     if len(data) < 16 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
         return False
     if int.from_bytes(data[4:8], "little") != len(data) - 8:
@@ -322,7 +322,7 @@ def _valid_webp(data: bytes) -> bool:
 
 
 def _valid_pdf(data: bytes) -> bool:
-    """A deliberately shallow check — see the note below.
+    """A deliberately shallow check - see the note below.
 
     Structural PDF validation cannot rule out a shell polyglot. A shell reads a
     file line by line and carries on past errors, so only the opening lines
@@ -334,7 +334,7 @@ def _valid_pdf(data: bytes) -> bool:
     What actually defends a disguised PDF is denying it an execution path: the
     executable-bit check in `check_asset_modes`, and the text scan that catches
     anything in the repository invoking it. This function is the cheap sanity
-    layer — it rejects a bare script with no PDF header at all — and the limit
+    layer - it rejects a bare script with no PDF header at all - and the limit
     is documented rather than papered over.
     """
     if len(data) < 32 or not data.startswith(b"%PDF-"):
@@ -363,8 +363,8 @@ def _valid_ico(data: bytes) -> bool:
     return True
 
 
-# PDF is deliberately absent: a standards-compliant PDF can be entirely ASCII —
-# objects, xref table, trailer and %%EOF — so the binary backstop would reject
+# PDF is deliberately absent: a standards-compliant PDF can be entirely ASCII -
+# objects, xref table, trailer and %%EOF - so the binary backstop would reject
 # legitimate documents. Its structural validator carries the weight instead.
 BINARY_ASSET_SUFFIXES = frozenset(
     {
@@ -564,8 +564,8 @@ def _ignore_rules(text: str) -> list[str]:
 def _negation_reenables(pattern: str, name: str) -> bool:
     """Whether a `!` rule re-enables `name`, using Git's matching semantics.
 
-    Python's fnmatch has no notion of `**/`, so `!**/.vscode/` — which Git
-    applies at every depth including the root — would otherwise slip through.
+    Python's fnmatch has no notion of `**/`, so `!**/.vscode/` - which Git
+    applies at every depth including the root - would otherwise slip through.
     """
     pattern = pattern.strip().strip("/")
     if not pattern:
@@ -971,7 +971,7 @@ def write_report(path: Path, findings: list[Finding]) -> None:
         out.write("### Blocked findings\n\n")
         for finding in findings:
             out.write(
-                f"- commit `{finding.commit}` — `{finding.path}` — {finding.reason}\n"
+                f"- commit `{finding.commit}` - `{finding.path}` - {finding.reason}\n"
             )
         out.write(
             "\nThese checks fail closed. Repository-control changes must be "

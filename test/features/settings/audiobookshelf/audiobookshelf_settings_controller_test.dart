@@ -240,7 +240,7 @@ void main() {
       final saved = await store.read();
       expect(saved, isNotNull);
       expect(saved!.accessToken, 'tok-1');
-      // Only the session is stored — never the password.
+      // Only the session is stored - never the password.
       expect(saved.toJson().values.contains('hunter2'), isFalse);
       // And nothing secret rides in the state the UI renders.
       expect(state.statusMessage, isNot(contains('tok-1')));

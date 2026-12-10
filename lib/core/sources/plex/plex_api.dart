@@ -4,7 +4,7 @@
 /// JSON (`Accept: application/json`) and live behind the future `PlexClient`;
 /// nothing outside the Plex source should touch them. Mapping them to Linthra's
 /// [Track]/[Album]/[Artist] is the future `PlexTrackMapper`'s job, keeping HTTP
-/// parsing and domain mapping separate — exactly as `JellyfinApi` /
+/// parsing and domain mapping separate - exactly as `JellyfinApi` /
 /// `SubsonicApi` do.
 ///
 /// **JSON-only (phase 1, intentional).** PMS defaults to XML and only returns
@@ -16,7 +16,7 @@
 ///
 /// **No credentials here.** None of these DTOs carry, parse, or hold an
 /// `X-Plex-Token`. A Plex item's stable identity is its per-server `ratingKey`,
-/// and a track's playable bytes live behind a [PlexPart.key] *path* — neither is
+/// and a track's playable bytes live behind a [PlexPart.key] *path* - neither is
 /// a credential, and the token is woven into a URL only at play/render time by
 /// the URL builders in `plex_endpoints.dart`, never stored on a DTO. See
 /// docs/servers/plex.md → Token safety rules.
@@ -63,7 +63,7 @@ enum PlexMetadataType {
 /// expects. PMS keys its Now Playing sessions off these reports: `playing` /
 /// `paused` show (and update) the session, `stopped` clears it, and
 /// `buffering` is accepted for an engine stall. (PMS also accepts `error`,
-/// which Linthra deliberately never sends — a playback failure ends the
+/// which Linthra deliberately never sends - a playback failure ends the
 /// session, so it reports `stopped`.)
 enum PlexTimelineState {
   playing('playing'),
@@ -77,7 +77,7 @@ enum PlexTimelineState {
   final String value;
 }
 
-/// Server identity from `GET /identity` — enough to confirm the address is a
+/// Server identity from `GET /identity` - enough to confirm the address is a
 /// Plex Media Server and to record its version for display and diagnostics.
 ///
 /// Mirrors `JellyfinServerInfo` / `SubsonicServerInfo`: a successful parse means
@@ -91,7 +91,7 @@ class PlexServerIdentity {
   /// recognise the same server again; not a secret.
   final String machineIdentifier;
 
-  /// The PMS version string, when reported (display/diagnostics only — never
+  /// The PMS version string, when reported (display/diagnostics only - never
   /// used to branch request behavior).
   final String? version;
 }
@@ -138,8 +138,8 @@ class PlexMediaContainer {
 
 /// A library section (`Directory`) from `GET /library/sections`.
 ///
-/// Linthra keeps the music sections — those whose `type` is `"artist"` (PMS
-/// labels a music library by its top-level item type) — and lets the user pick
+/// Linthra keeps the music sections - those whose `type` is `"artist"` (PMS
+/// labels a music library by its top-level item type) - and lets the user pick
 /// which to include. The [key] is the section id used in the listing path
 /// (`/library/sections/{key}/all`); it is **not** a credential.
 class PlexDirectory {
@@ -177,7 +177,7 @@ class PlexDirectory {
 ///    [grandparentRatingKey] → its artist.
 ///
 /// The stable per-server [ratingKey] is the item's identity (and the basis for
-/// the opaque `plex:<ratingKey>` track URI a later PR mints) — it is **not** the
+/// the opaque `plex:<ratingKey>` track URI a later PR mints) - it is **not** the
 /// playable [PlexPart.key] and carries no credential.
 class PlexMetadata {
   const PlexMetadata({
@@ -198,7 +198,7 @@ class PlexMetadata {
     this.media = const <PlexMedia>[],
   });
 
-  /// The stable per-server id PMS assigns this item. Identity only — never a
+  /// The stable per-server id PMS assigns this item. Identity only - never a
   /// file path and never a credential.
   final String ratingKey;
 
@@ -215,15 +215,15 @@ class PlexMetadata {
   final String? grandparentRatingKey;
 
   /// The parent's title (an album's artist name, a track's album name), when
-  /// reported — a free fallback so the mapper needn't refetch the parent.
+  /// reported - a free fallback so the mapper needn't refetch the parent.
   final String? parentTitle;
 
-  /// The grandparent's title (a track's **album-artist** name — the artist node
+  /// The grandparent's title (a track's **album-artist** name - the artist node
   /// the album hangs under), when reported.
   final String? grandparentTitle;
 
   /// A track's own credited artist (PMS `originalTitle`), when it differs from
-  /// the album artist — Plex sets this on compilation / "various artists" and
+  /// the album artist - Plex sets this on compilation / "various artists" and
   /// featured-artist tracks. The mapper uses it only as a **fallback** for a
   /// track whose [grandparentTitle] (album artist) PMS didn't denormalise, so a
   /// real performer name is preferred over folding into "Unknown Artist".
@@ -238,10 +238,10 @@ class PlexMetadata {
   final String? thumb;
 
   /// The **parent's** cover-art path (a track's album cover, an album's artist
-  /// image — PMS `parentThumb`), when reported. The mapper uses it only as a
+  /// image - PMS `parentThumb`), when reported. The mapper uses it only as a
   /// **fallback** for a track that carries no [thumb] of its own, so a Plex
   /// track still shows its album cover the way a Subsonic track (whose
-  /// `coverArt` is the album's) always does. A path, not a URL — same
+  /// `coverArt` is the album's) always does. A path, not a URL - same
   /// credential-free, render-time-only treatment as [thumb].
   final String? parentThumb;
 
@@ -259,7 +259,7 @@ class PlexMetadata {
   /// An album's release **year** (PMS `year`), when reported; `null` otherwise.
   final int? year;
 
-  /// An album's **track count** (PMS `leafCount` — the number of tracks under
+  /// An album's **track count** (PMS `leafCount` - the number of tracks under
   /// it), when reported; `null` otherwise.
   final int? leafCount;
 
@@ -276,7 +276,7 @@ class PlexMetadata {
   /// carries no media (e.g. an album/artist listing entry).
   ///
   /// This is the `Media[0].Part[0].key` the documented two-step play resolution
-  /// reads after a `GET /library/metadata/{ratingKey}` — a *path*, fed to
+  /// reads after a `GET /library/metadata/{ratingKey}` - a *path*, fed to
   /// [PlexEndpoints.streamUrl] with the token at play time, never persisted.
   String? get firstPartKey {
     for (final PlexMedia m in media) {
@@ -288,7 +288,7 @@ class PlexMetadata {
   }
 }
 
-/// A `Media` entry on a track — a single playable rendition, holding the
+/// A `Media` entry on a track - a single playable rendition, holding the
 /// [PlexPart]s that carry the actual file paths.
 ///
 /// Phase 1 is direct-play only, so Linthra reads the first part's path and hands
@@ -303,7 +303,7 @@ class PlexMedia {
   final List<PlexPart> parts;
 }
 
-/// A `Part` of a [PlexMedia] — one physical file, whose [key] is the path the
+/// A `Part` of a [PlexMedia] - one physical file, whose [key] is the path the
 /// stream URL is built from.
 ///
 /// The Part [key] (e.g. `/library/parts/12345/…/file.flac`) is **not** the

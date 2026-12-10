@@ -4,7 +4,7 @@ Linthra aims to be as battery-friendly as a self-hosted music player can be
 **without ever lowering audio quality or weakening playback.** Audio fidelity,
 gapless behaviour, background playback, and Android Auto are non-negotiable; the
 battery work is about avoiding *unnecessary* CPU, network, wake-ups, rebuilds,
-scans, and cache work around that fixed audio path — never about doing less for
+scans, and cache work around that fixed audio path - never about doing less for
 the sound itself.
 
 This document is the user-and-contributor-facing summary. The read-only
@@ -35,31 +35,31 @@ cache/pre-cache behaviour in [docs/features/offline-cache.md](offline-cache.md).
   `JustAudioPlaybackController.focusHoldTimeout`.
 - **A mid-stream re-buffer or a track transition never drops the service.**
   The session is reported as `playing` while the engine is actively working
-  toward sound — steadily playing, re-buffering, or loading the next track — so
+  toward sound - steadily playing, re-buffering, or loading the next track - so
   the OS can't freeze the process with the screen off (which would silence
   streaming until the app is reopened). It only reports `false` on a genuine
   pause/stop/idle/completion/error. See `LinthraAudioHandler._isSessionPlaying`.
 - **No custom Bluetooth, audio-focus, or routing code.** Pause-on-disconnect,
   ducking, and media routing are handled by the standard Android
-  `MediaSession` + `just_audio`/`audio_service` path — there is no extra polling
+  `MediaSession` + `just_audio`/`audio_service` path - there is no extra polling
   or background machinery layered on top.
 
 ### Timers & wake-ups are gated to "only when needed"
 
 The only periodic timers in the app are tightly scoped and self-cancelling:
 
-- **Position flush (~4 Hz)** — the engine's raw position stream is coalesced onto
+- **Position flush (~4 Hz)** - the engine's raw position stream is coalesced onto
   a steady ~250 ms cadence so a bursty tick rate can't flood the UI, media
   session, and pre-cache services. The flush timer **stops itself when nothing
   new arrives** (paused/stopped) and restarts on the next position event. See
   `JustAudioPlaybackController._flushPosition`.
-- **Media-session pushes (~1 Hz)** — the platform session is updated only when
+- **Media-session pushes (~1 Hz)** - the platform session is updated only when
   something it renders changes (controls, play-state, mode) or when the reported
   position drifts past ~1 s; `audio_service` interpolates the displayed position
   from the wall clock, so steady playback produces ~1 correction a second instead
   of ~5 pushes. Queue and now-playing metadata are de-duplicated and pushed only
   when they actually change. See `LinthraAudioHandler._shouldPushPlayback`.
-- **Cast status poll & position ticker** — both run **only while casting and the
+- **Cast status poll & position ticker** - both run **only while casting and the
   receiver is actually playing**, and stop the moment it pauses. See
   `chromecast_cast_transport.dart` and `ActivePlaybackController._syncTicker`.
 
@@ -72,8 +72,8 @@ nothing:
 
 - **The media-session bridge** re-publishes the now-playing item and the car's
   "Up Next" window only when the track, the queue, or the duration changes. A
-  position tick is recognised by object identity — the state stream hands the
-  same queue objects through — so a tick never rebuilds the published window,
+  position tick is recognised by object identity - the state stream hands the
+  same queue objects through - so a tick never rebuilds the published window,
   whatever the queue's size. See `LinthraAudioHandler._broadcast`.
 - **Smart pre-cache, the remote stream prebuffer, and the media-session artwork
   prewarm** share one allocation-free test for "is this the same look-ahead
@@ -81,8 +81,8 @@ nothing:
   and only the head of up-next that each service can actually warm. See
   `lib/core/services/playback_lookahead.dart`.
 - **The Linux crash-safe session** (Android has no equivalent) rewrites its
-  document on every real change — a track change, a queue edit, pause, stop, and
-  a clean shutdown — and coalesces the position in between, so a session that is
+  document on every real change - a track change, a queue edit, pause, stop, and
+  a clean shutdown - and coalesces the position in between, so a session that is
   simply playing costs a handful of writes a minute rather than hundreds.
 
 ### UI rebuilds follow real changes, not the clock
@@ -93,31 +93,31 @@ tick:
 
 - **Now-playing indicator** (the little equalizer on the playing row) uses a
   single animation controller and painter, **stops animating when paused**, and
-  **honours the OS reduced-motion setting** (`MediaQuery.disableAnimations`) — a
+  **honours the OS reduced-motion setting** (`MediaQuery.disableAnimations`) - a
   paused, off-screen, or reduce-motion indicator schedules no frames. See
   `lib/shared/widgets/now_playing_indicator.dart`.
 - **The wavy progress bar** (Now Playing and the mini-player's top edge) has
   **no perpetual animation**: a wave that drifted forever would repaint the full
   width of the bar every frame on the app's most-used screen. Its only motion is
-  a one-shot ~420 ms swell when playback starts or pauses — skipped entirely
-  under reduced motion — after which it schedules no frames and costs a single
+  a one-shot ~420 ms swell when playback starts or pauses - skipped entirely
+  under reduced motion - after which it schedules no frames and costs a single
   polyline repaint per position tick, on its own `RepaintBoundary`. The
   mini-player's copy never even swells. See
   `lib/shared/widgets/wavy_progress_indicator.dart`.
 - **Track rows** watch a position-*independent* now-playing snapshot
   (`current track + isPlaying`), so they rebuild only on a track change or a
-  play/pause flip — never on a position tick. See `lib/features/player/now_playing.dart`.
+  play/pause flip - never on a position tick. See `lib/features/player/now_playing.dart`.
 - **Mini-player & now-playing screen** select just the fields they show; only the
   thin progress line and the controls follow the position, not the artwork and
   text around them. See `lib/features/player/mini_player.dart`.
 - **Synced lyrics** select the *active line index* (not the raw position), so a
   position tick that stays inside the current line costs one cheap scan and no
-  rebuild at all — a handful of real changes per song rather than four times a
+  rebuild at all - a handful of real changes per song rather than four times a
   second for the whole track. The sync still moves exactly on each line
   boundary. The viewport then **listens** to that index rather than watching it,
   publishing it on a `ValueNotifier` that each row subscribes to, so a genuine
-  line change repaints only the rows whose emphasis actually moved — the old and
-  new active lines and their neighbours — and never rebuilds the list itself.
+  line change repaints only the rows whose emphasis actually moved - the old and
+  new active lines and their neighbours - and never rebuilds the list itself.
   The only motion is a one-shot scroll to the new line plus the per-row style
   transition, both skipped under reduced motion; nothing animates continuously.
   See `lib/features/player/widgets/lyrics/lyrics_viewport.dart` and
@@ -136,7 +136,7 @@ tick:
   the equalizer indicator painting above it never re-rasterize that expensive
   blur. See `lib/features/player/widgets/now_playing_background.dart`.
 
-### Display refresh rate follows the panel — and yields under battery saver
+### Display refresh rate follows the panel - and yields under battery saver
 
 Linthra opts its window into the display's *native* refresh rate (90 / 120 /
 144 Hz where the panel supports it) so scrolling and the Now Playing animations
@@ -145,7 +145,7 @@ default. This is the one place the app touches refresh rate, and it is
 deliberately conservative about power:
 
 - **It never hard-codes a rate.** It picks the highest refresh mode that keeps
-  the *current resolution* — a seamless switch — and leaves a 60 Hz panel
+  the *current resolution* - a seamless switch - and leaves a 60 Hz panel
   untouched. It never lowers resolution to chase a higher rate.
 - **Battery saver is the system's call, not the app's.** When the OS is in
   power-save mode the refresh-rate preference is *released* so Android is free to
@@ -165,7 +165,7 @@ driven from `MainActivity`'s resume/pause.
   once a minute so walking back onto the home network restores the library on
   its own, with no reconnect and no rescan. That probe is gated on app
   visibility: the moment the screen goes off (or the app is backgrounded) the
-  timer is cancelled, and it comes back — with an immediate probe — when you
+  timer is cancelled, and it comes back - with an immediate probe - when you
   return to the app. This matters because playback deliberately keeps the
   process alive: an ungated once-a-minute probe would keep waking the CPU and
   the radio for a whole listening session, refreshing a library nobody is
@@ -173,9 +173,9 @@ driven from `MainActivity`'s resume/pause.
   (`lib/core/lifecycle/app_visibility.dart`).
 - **Library sync runs on an explicit "Sync library" action**, with a one-time
   auto-sync on first connecting an account. There is no recurring sync loop.
-- **Connectivity is observed, not polled** — Linthra reacts to OS connectivity
+- **Connectivity is observed, not polled** - Linthra reacts to OS connectivity
   events rather than waking up to test the network.
-- **During playback there are no network calls per position tick** — lyrics are
+- **During playback there are no network calls per position tick** - lyrics are
   fetched once per track (keyed by id, auto-disposed when no longer current), and
   artwork URLs are stable. What a *streamed* track does send is the standard
   playback report your server needs to show Linthra as an active player
@@ -190,7 +190,7 @@ driven from `MainActivity`'s resume/pause.
 
 ### Scans, cache, and artwork: once, on demand
 
-- **Local music is scanned only when you ask** — picking or rescanning a folder,
+- **Local music is scanned only when you ask** - picking or rescanning a folder,
   retrying after an error, or as a side effect of removing a local file. Opening
   the Library screen reads the already-persisted catalog from the on-device
   database; it does **not** re-walk the filesystem. There is no scan on a timer,
@@ -198,7 +198,7 @@ driven from `MainActivity`'s resume/pause.
 - **Embedded cover art is extracted once during the scan** and cached to a
   private `file://` URI; displaying a row loads that cached image and never
   re-extracts tags. See `lib/core/sources/local/`.
-- **Cache eviction is event-driven** — it runs when a download/pre-cache commits,
+- **Cache eviction is event-driven** - it runs when a download/pre-cache commits,
   not on a timer, and the cache snapshot is recomputed only when the cache
   actually changes (and only surfaced while a cache/downloads screen is open).
 
@@ -209,7 +209,7 @@ song starts instantly. It is deliberately modest (see
 `lib/core/services/smart_precache_service.dart`):
 
 - It reacts only to changes in **what** to cache (the playing track, up-next,
-  shuffle, repeat) — **not** to position ticks.
+  shuffle, repeat) - **not** to position ticks.
 - It **honours the mobile-data policy**: Wi-Fi always, mobile data only when you
   allow it, never while offline.
 - It **stays quiet under repeat-one** (the up-next won't play soon, so caching it
@@ -227,12 +227,12 @@ song starts instantly. It is deliberately modest (see
 All stability/playback diagnostics are gated behind `kDebugMode`, so a release
 build does **zero** diagnostics work during playback. Nothing logs per position
 tick; the secret-free breadcrumbs that do exist fire only on events (errors,
-track changes, output switches) into a small in-memory ring buffer — never to
+track changes, output switches) into a small in-memory ring buffer - never to
 disk during playback. See `lib/core/diagnostics/` and `*_diagnostics.dart`.
 
 ## What Linthra intentionally does **not** do
 
-These are deliberate non-goals — doing them would "save battery" by degrading the
+These are deliberate non-goals - doing them would "save battery" by degrading the
 experience, so Linthra does not:
 
 - **Lower audio quality or downsample music.** Bitrate, sample rate, and format
@@ -259,7 +259,7 @@ experience, so Linthra does not:
 - **Tune or turn off smart pre-cache.** Lowering the pre-cache count (or turning
   it off) reduces speculative background fetching if you rarely skip ahead.
 - **Enable the system's reduced-motion setting** if you want the now-playing
-  equalizer to stay static — Linthra honours it automatically.
+  equalizer to stay static - Linthra honours it automatically.
 - **Pick a nearby/efficient server connection.** A flaky link makes the engine
   re-buffer (and stream) more; a stable connection (or offline copies) keeps the
   radio idle.
@@ -300,7 +300,7 @@ avoid risky changes:
 - **Incremental local scan.** Today a rescan re-reads every file's tags and
   artwork. Skipping unchanged files (by modification time, where the platform
   exposes it) would make large-library rescans cheaper. It's user-triggered
-  today, so it isn't a background drain — just a one-off cost worth trimming.
+  today, so it isn't a background drain - just a one-off cost worth trimming.
 - **Charging-/power-save-aware pre-cache.** Smart pre-cache already respects
   Wi-Fi vs mobile data; a future option could also pause speculative pre-caching
   under the OS battery-saver or when unplugged below a threshold. This needs a

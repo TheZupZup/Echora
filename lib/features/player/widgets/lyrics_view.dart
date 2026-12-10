@@ -24,7 +24,7 @@ import 'lyrics/lyrics_viewport.dart';
 ///  - timed lyrics → [SyncedLyricsViewport], which holds the active line near
 ///    the middle of the view and fades the lines around it.
 ///
-/// Critically, it only *reads* playback state — opening it never starts or
+/// Critically, it only *reads* playback state - opening it never starts or
 /// restarts playback. Because it follows the unified [playbackStateProvider]
 /// position, it tracks whichever output is active: the local engine, or a cast
 /// receiver when casting.
@@ -116,7 +116,7 @@ class _LrclibCredit extends ConsumerWidget {
 /// The "nothing to show" states, centred in the lyrics panel.
 ///
 /// Scrollable rather than fixed: the panel is a fraction of Now Playing rather
-/// than a full sheet, and at a large text scale — or on a short screen — the
+/// than a full sheet, and at a large text scale - or on a short screen - the
 /// placeholder can be taller than the space it is given. Letting it scroll keeps
 /// it fully readable instead of clipping the message off the bottom, while the
 /// minimum height keeps it optically centred whenever it does fit.
@@ -131,9 +131,9 @@ class _LyricsPlaceholder extends StatelessWidget {
     return LayoutBuilder(
       builder: (BuildContext context, BoxConstraints constraints) {
         // Room left once the scroll view's own padding is taken out. Floored at
-        // zero: a stage squeezed below that padding — a short landscape window,
+        // zero: a stage squeezed below that padding - a short landscape window,
         // or Now Playing's fixed controls eating the height at a large text
-        // scale — would otherwise ask for a negative minimum, which is not a
+        // scale - would otherwise ask for a negative minimum, which is not a
         // valid BoxConstraints and throws during layout.
         final double available = constraints.maxHeight.isFinite
             ? constraints.maxHeight - AppSpacing.md

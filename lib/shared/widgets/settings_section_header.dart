@@ -5,7 +5,7 @@ import '../../app/dimens.dart';
 /// A small, quiet group heading used to organise the Settings screen into
 /// labelled sections (e.g. "Music sources", "Storage & offline").
 ///
-/// It carries no behaviour — it only gives a run of setting cards a clear,
+/// It carries no behaviour - it only gives a run of setting cards a clear,
 /// scannable title so related options read as a group and unrelated ones (like
 /// music sources vs. storage) stop blurring together.
 class SettingsSectionHeader extends StatelessWidget {

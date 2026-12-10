@@ -17,7 +17,7 @@ import 'subsonic_artwork.dart';
 ///    catalog.
 ///  - [Track.artworkUri] is a credential-free `subsonic-cover:<coverArtId>`
 ///    reference, never a ready-to-load URL. Subsonic cover art (`getCoverArt`)
-///    requires the auth query, so a loadable URL would embed the credential —
+///    requires the auth query, so a loadable URL would embed the credential -
 ///    and `artworkUri` is persisted in the catalog. The credential is woven in
 ///    on demand at render time instead (see [SubsonicArtwork]).
 ///
@@ -28,7 +28,7 @@ import 'subsonic_artwork.dart';
 /// `null`: the classic (non-ID3) Subsonic response this mapper reads has no
 /// per-song album-artist field distinct from the song's own `artist`, and
 /// guessing one (e.g. reusing `artist`) would be no more reliable than the
-/// pre-existing name-only fallback — the [Track.albumId] tier already covers
+/// pre-existing name-only fallback - the [Track.albumId] tier already covers
 /// the servers that expose it.
 abstract final class SubsonicTrackMapper {
   /// Prefix marking a [Track.uri] as a Subsonic item rather than a file path or
@@ -86,7 +86,7 @@ abstract final class SubsonicTrackMapper {
   }
 
   /// A credential-free [SubsonicArtwork.reference] for a non-empty [coverArtId],
-  /// or `null` when the server reported none — so a track/album/artist without
+  /// or `null` when the server reported none - so a track/album/artist without
   /// cover art keeps a null `artworkUri` and the UI shows its placeholder.
   static Uri? _artworkReference(String? coverArtId) {
     if (coverArtId == null || coverArtId.isEmpty) return null;

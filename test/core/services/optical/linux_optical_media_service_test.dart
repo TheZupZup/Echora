@@ -11,9 +11,9 @@ import 'udisks_fixtures.dart';
 
 /// A [UDisksObjectSource] that answers like UDisks2 without being it.
 ///
-/// The whole point of the seam: every case below — an empty machine, a disc
+/// The whole point of the seam: every case below - an empty machine, a disc
 /// going in and coming out, a refusal, a wedged daemon, a drive that vanishes
-/// mid-read — is a scripted answer here, so none of them needs a bus, a drive
+/// mid-read - is a scripted answer here, so none of them needs a bus, a drive
 /// or a disc, and CI never depends on `/dev/sr0` existing.
 class _FakeUDisks implements UDisksObjectSource {
   _FakeUDisks({UDisksObjectTable? objects})
@@ -60,7 +60,7 @@ class _FakeUDisks implements UDisksObjectSource {
     return answer;
   }
 
-  /// Announces a change, unless the source is already closed — which is what
+  /// Announces a change, unless the source is already closed - which is what
   /// the host doing something right after Linthra shut down looks like.
   void emit() {
     if (!events.isClosed) events.add(null);

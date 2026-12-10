@@ -44,7 +44,7 @@ void main() {
 
     test('on Android, delegates to the SAF picker', () async {
       // Asserted with an injected host rather than the real one, so the Android
-      // half of the split is covered from any machine — including the Linux CI
+      // half of the split is covered from any machine - including the Linux CI
       // runner, where it would otherwise be untestable.
       final android = _RecordingPicker('content://tree/primary%3AMusic');
       final linux = _RecordingPicker('/should/not/be/used');

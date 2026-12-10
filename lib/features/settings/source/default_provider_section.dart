@@ -35,7 +35,7 @@ typedef _SourceOption = ({String? id, String title, String? subtitle});
 /// Lets the user choose which provider to prefer when the same song is available
 /// from more than one place (a common self-hosting setup where Jellyfin and
 /// Navidrome expose the same library). The choice only changes *which* copy of a
-/// duplicated song plays — never whether a song is de-duplicated, and never the
+/// duplicated song plays - never whether a song is de-duplicated, and never the
 /// audio engine. When the chosen source doesn't have a given song, Linthra falls
 /// back to the next available copy.
 ///

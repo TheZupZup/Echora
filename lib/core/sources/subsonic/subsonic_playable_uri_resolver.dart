@@ -14,7 +14,7 @@ import 'subsonic_track_mapper.dart';
 /// Alongside minting, this verifies the session is still valid and the server
 /// reachable, so the player can show a precise, friendly error instead of an
 /// opaque audio-engine failure. The minted URL is returned to the controller
-/// and handed to the engine — never logged, never placed in [Track].
+/// and handed to the engine - never logged, never placed in [Track].
 ///
 /// The current signed-in source is read through a getter so signing in or out
 /// is reflected without rebuilding the controller; the resolver depends only on

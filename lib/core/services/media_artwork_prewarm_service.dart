@@ -8,7 +8,7 @@ import 'playback_lookahead.dart';
 
 /// Secret-free diagnostic tag for the media-session artwork warm path. View with
 /// `adb logcat | grep Linthra.MediaArtwork`. Logs only structural outcomes
-/// (a warm produced a local cover, or didn't) — never a URL, credential, or id.
+/// (a warm produced a local cover, or didn't) - never a URL, credential, or id.
 const String _logName = 'Linthra.MediaArtwork';
 
 /// Warms the now-playing track's and the next few up-next tracks' media-session
@@ -19,7 +19,7 @@ const String _logName = 'Linthra.MediaArtwork';
 /// itself, and many car head units snapshot the now-playing art at the track
 /// change and don't refresh it. A credential-free cover *reference* (e.g.
 /// Subsonic's `subsonic-cover:<id>`) must be fetched to a local file first, which
-/// is too slow to do at the moment the track flips — so a cover fetched only
+/// is too slow to do at the moment the track flips - so a cover fetched only
 /// then arrives after the snapshot and never shows. Warming the look-ahead means
 /// the handler can attach the already-cached `content://` cover synchronously
 /// when the track becomes current, beating the snapshot. Platform-loadable
@@ -73,13 +73,13 @@ class MediaArtworkPrewarmService {
   PlaybackState? _lastInputs;
 
   void _onState(PlaybackState state) {
-    // Only react when the now-playing + look-ahead set changes — not on every
+    // Only react when the now-playing + look-ahead set changes - not on every
     // position tick, which changes neither. The check allocates nothing and
     // short-circuits on an unchanged queue (see [samePlaybackLookahead]).
     if (samePlaybackLookahead(state, _lastInputs, ahead: _lookahead)) return;
     _lastInputs = state;
     // Prioritise the now-playing cover (front of the queue) so it warms before
-    // the look-ahead — its delay is the one visible on the now-playing card.
+    // the look-ahead - its delay is the one visible on the now-playing card.
     _enqueue(state.currentTrack?.artworkUri, front: true);
     for (final Track track in state.upNext.take(_lookahead)) {
       _enqueue(track.artworkUri, front: false);
@@ -122,7 +122,7 @@ class MediaArtworkPrewarmService {
         }
         // Sequential + best-effort: the cache fetches a server-downscaled cover,
         // caches it, and returns null on any failure. The try/catch is purely
-        // defensive — a warm must never surface as an uncaught async error or
+        // defensive - a warm must never surface as an uncaught async error or
         // break the drain (and so can never touch playback).
         try {
           final Uri? local = await _warm(reference);

@@ -8,7 +8,7 @@ import 'package:path/path.dart' as p;
 ///
 /// The updater is allowed to do exactly one thing: re-resolve the dependency
 /// graph with the pinned Flutter SDK and rewrite `pubspec.lock`. Everything
-/// else about it is a safety boundary —
+/// else about it is a safety boundary -
 ///
 ///   * it resolves with the SDK from `.flutter-version`, because the
 ///     reproducible F-Droid build resolves from the committed lockfile;
@@ -70,7 +70,7 @@ void main() {
     };
 
     forbidden.forEach((String path, String why) {
-      test('$path is rejected — $why', () {
+      test('$path is rejected - $why', () {
         final ProcessResult r =
             _runGuard(guardScript, <String>['pubspec.lock', path]);
         expect(r.exitCode, isNot(0),
@@ -111,7 +111,7 @@ void main() {
           reason: 'The updater must read the pinned Flutter version.');
       expect(updater, contains(r'if [ "$actual" != "$required" ]; then'),
           reason: 'The updater must compare the Flutter on PATH against '
-              '.flutter-version and stop when they differ — a lockfile '
+              '.flutter-version and stop when they differ - a lockfile '
               'resolved with a different SDK breaks the F-Droid build.');
     });
 
@@ -245,7 +245,7 @@ void main() {
         expect(
           fixer,
           contains('"\$head_branch" == $prefix*'),
-          reason: 'A dependency update that breaks CI must stay broken — the '
+          reason: 'A dependency update that breaks CI must stay broken - the '
               'red is the signal. The skip has to happen while resolving the '
               'run, before any repair is generated. Missing: $prefix',
         );

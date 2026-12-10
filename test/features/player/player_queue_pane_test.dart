@@ -21,7 +21,7 @@ import 'package:linthra/features/player/widgets/queue_sheet.dart';
 import 'fake_playback_controller.dart';
 
 /// A window wide enough for a third column shows the queue beside the cover
-/// instead of over it — the point of the width being that lyrics and up-next
+/// instead of over it - the point of the width being that lyrics and up-next
 /// are readable at the same time. Narrower windows keep the sheet, so the queue
 /// is reachable at every size, and the pane never squeezes the cover and the
 /// transport to make room for itself.
@@ -169,7 +169,7 @@ void main() {
     testWidgets('the queue chord toggles the pane, not a sheet over it',
         (tester) async {
       // This screen already has somewhere to put the queue, so the chord has
-      // to follow the same pane-versus-sheet decision the button does (#391) —
+      // to follow the same pane-versus-sheet decision the button does (#391) -
       // otherwise it stacked a modal sheet on top of a visible pane.
       await _pumpPlayer(tester, size: _paneWindow, withShortcuts: true);
       expect(find.byType(QueueSheet), findsNothing);
@@ -271,7 +271,7 @@ void main() {
 
     /// As a sheet the queue is a route and outlives its own dialogs. As a pane
     /// it is just a widget in the layout, and narrowing the window takes it off
-    /// screen mid-action — with the name prompt still up on top.
+    /// screen mid-action - with the name prompt still up on top.
     testWidgets('saving survives the pane closing under the dialog',
         (tester) async {
       final InMemoryPlaylistStore store = InMemoryPlaylistStore();

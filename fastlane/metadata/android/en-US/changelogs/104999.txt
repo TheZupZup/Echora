@@ -1,4 +1,4 @@
-Linthra 0.1.4 — Navidrome/Subsonic cover art hotfix.
+Linthra 0.1.4 - Navidrome/Subsonic cover art hotfix.
 
 Fixed:
 - Navidrome/Subsonic cover art now displays across the app.

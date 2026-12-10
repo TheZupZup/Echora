@@ -28,7 +28,7 @@ void main() {
   // Requirement: Android Auto controls must not start duplicate *local*
   // playback when a Cast session is active. The handler delegates to the single
   // PlaybackController, which (the ActivePlaybackController) has suspended the
-  // local engine for the duration of the cast session — so selecting a track
+  // local engine for the duration of the cast session - so selecting a track
   // from the car updates the queue and mirrors onto the receiver without the
   // phone making a second sound.
   test('with Cast active, an Android Auto selection starts no local playback',
@@ -64,7 +64,7 @@ void main() {
     await _settle();
 
     // The queue advanced (so the receiver can be told what to play), but the
-    // local engine played nothing new — no duplicate audio on the phone.
+    // local engine played nothing new - no duplicate audio on the phone.
     expect(local.playedTracks.length, playedBefore);
     expect(controller.state.currentTrack?.id, 'b');
   });
@@ -74,7 +74,7 @@ void main() {
       () async {
     // Requirement: a media-session skip (car / steering-wheel Next) while
     // casting must route through the single PlaybackController and advance the
-    // queue, but must NOT start a second, duplicate stream on the phone — the
+    // queue, but must NOT start a second, duplicate stream on the phone - the
     // local engine is suspended for the cast session's duration.
     final library = <Track>[_track('a'), _track('b'), _track('c')];
     final local = FakePlaybackController();
@@ -106,7 +106,7 @@ void main() {
     await _settle();
 
     // The queue advanced so the receiver can be told what to play, but the
-    // local engine started no new track — no duplicate audio on the phone.
+    // local engine started no new track - no duplicate audio on the phone.
     expect(controller.state.currentTrack?.id, 'b');
     expect(local.playedTracks.length, playedBefore);
   });

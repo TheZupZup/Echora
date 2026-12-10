@@ -50,7 +50,7 @@ void main() {
       expect(controller.state.duration, Duration.zero);
     });
 
-    test('keeps no queue — the failure is not dressed up as playback',
+    test('keeps no queue - the failure is not dressed up as playback',
         () async {
       await controller.playTracks(
         <Track>[_track('a'), _track('b'), _track('c')],
@@ -155,7 +155,7 @@ void main() {
       await controller.dispose();
       await controller.dispose();
 
-      // Post-dispose calls must not throw on a closed stream controller — app
+      // Post-dispose calls must not throw on a closed stream controller - app
       // shutdown can race a last UI callback.
       await controller.playTrack(_track('a'));
       expect(controller.state.status, PlaybackStatus.idle);

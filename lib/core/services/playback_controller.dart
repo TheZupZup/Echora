@@ -51,7 +51,7 @@ abstract interface class PlaybackController {
 
   /// Removes the upcoming track at [upNextIndex] (0-based into
   /// [PlaybackState.upNext]). The current track keeps playing; the track is
-  /// only dropped from the queue — never deleted from the library or its
+  /// only dropped from the queue - never deleted from the library or its
   /// offline copy. Out-of-range indices are a no-op.
   void removeFromQueue(int upNextIndex);
 
@@ -154,7 +154,7 @@ abstract interface class PlaybackController {
   /// obviously means. The new level is reflected in [PlaybackState.volume].
   ///
   /// This is the *user's* level, applied on top of whatever the engine is doing
-  /// automatically (ReplayGain normalization, an audio-focus duck) — so those
+  /// automatically (ReplayGain normalization, an audio-focus duck) - so those
   /// never move the slider, and this never undoes them.
   void setVolume(double volume);
 

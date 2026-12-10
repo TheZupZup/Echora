@@ -5,7 +5,7 @@ import 'package:linthra/core/services/local_lyrics_provider.dart';
 import 'package:linthra/core/sources/local/local_lyrics_reader.dart';
 
 /// A [LocalLyricsReader] that serves canned sidecar text by extension and
-/// records what it was asked for — so order, short-circuit, and "never asked"
+/// records what it was asked for - so order, short-circuit, and "never asked"
 /// behaviour can be asserted. Can be made to throw to model a read failure.
 class _FakeLocalLyricsReader implements LocalLyricsReader {
   _FakeLocalLyricsReader(
@@ -99,7 +99,7 @@ void main() {
       final reader = _FakeLocalLyricsReader(error: Exception('I/O error'));
       final provider = LocalLyricsProvider(reader);
 
-      // No throw escapes — a read failure is just "no lyrics".
+      // No throw escapes - a read failure is just "no lyrics".
       expect(await provider.lyricsFor(_local()), isNull);
     });
 

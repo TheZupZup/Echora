@@ -17,7 +17,7 @@ G_BEGIN_DECLS
 // Why the runner and not a plugin: `file_picker` on Linux shells out to
 // `zenity`/`qarma`/`kdialog`, none of which exist inside the Flatpak sandbox,
 // so folder selection there fails before a dialog ever appears. GTK's
-// `GtkFileChooserNative` is the supported path for both builds at once — it
+// `GtkFileChooserNative` is the supported path for both builds at once - it
 // opens the normal GTK dialog on a native build, and inside a sandbox GTK
 // routes it to the xdg-desktop-portal FileChooser, which runs the picker on
 // the host and hands back a document-portal path the sandbox may read (or, for

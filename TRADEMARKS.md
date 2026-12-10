@@ -19,8 +19,8 @@ Official project channels currently include the Linthra GitHub repository and re
 
 Different distribution channels may build and sign packages differently, and a
 package's signing identity is a property of the channel that published it. For the
-signing details of a specific channel — including which key signs the packages it
-distributes — see the project's release and distribution documentation rather than
+signing details of a specific channel - including which key signs the packages it
+distributes - see the project's release and distribution documentation rather than
 assuming that packages carrying the same name are interchangeable between channels.
 
 ## Referring to Linthra
@@ -58,8 +58,8 @@ An independent distribution should:
 ## Packaging and platform-integration changes
 
 Changes limited to packaging, build configuration, dependency handling, platform
-integration, or distribution metadata — the kind of patch a distribution applies so
-that Linthra builds and runs correctly on its platform — do not by themselves
+integration, or distribution metadata - the kind of patch a distribution applies so
+that Linthra builds and runs correctly on its platform - do not by themselves
 materially change Linthra's user-facing identity or behaviour, and therefore do not by
 themselves require a different application name, icon, or application identifier.
 
@@ -73,8 +73,8 @@ app does, how it handles user data, or where it connects to, does.
 You are welcome to fork, study, modify, and redistribute Linthra under the terms of its
 software license.
 
-If you distribute a build that goes beyond the packaging changes described above — one
-that materially changes Linthra's behaviour or user-facing identity — you should make it
+If you distribute a build that goes beyond the packaging changes described above - one
+that materially changes Linthra's behaviour or user-facing identity - you should make it
 clear that the build is not an official Linthra release. In particular, such a
 distribution should:
 
@@ -105,7 +105,7 @@ The Linthra project is responsible only for builds and source code it actually p
 or explicitly endorses. Third-party distributors and fork maintainers are responsible
 for their own modifications, packaging, signing, claims, and support. This is a
 statement about responsibility, not a suggestion that independent distributions are
-untrustworthy — a distribution that builds Linthra from source and says so plainly is
+untrustworthy - a distribution that builds Linthra from source and says so plainly is
 exactly what this policy is meant to protect.
 
 Users should prefer a trusted distribution channel and should not assume that two APKs

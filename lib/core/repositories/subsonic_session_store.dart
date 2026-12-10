@@ -8,7 +8,7 @@ import '../models/subsonic_session.dart';
 /// persistence path that can be made secure in isolation.
 ///
 /// The production binding encrypts on-device; tests and dev use an in-memory
-/// implementation. The user's password is never given to this store — only the
+/// implementation. The user's password is never given to this store - only the
 /// session (derived salt + token + server + user) is. The exception is a
 /// session the user opted into legacy sign-in for, which carries the password
 /// itself, and so may only ever be stored here.

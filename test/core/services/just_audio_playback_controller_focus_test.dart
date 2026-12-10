@@ -31,7 +31,7 @@ class _RecordingPlayer extends Fake implements AudioPlayer {
   Stream<PlaybackEvent> get playbackEventStream =>
       const Stream<PlaybackEvent>.empty();
 
-  /// When true, `play()` returns a future that never completes — simulating
+  /// When true, `play()` returns a future that never completes - simulating
   /// just_audio, whose `play()` future only completes when playback *ends*. Lets
   /// a test prove the focus chain isn't blocked for the rest of the track.
   bool playNeverCompletes = false;
@@ -76,7 +76,7 @@ void main() {
   // transient focus left Linthra silent and never recovering.
   // These exercise the controller's focus handling end to end via a
   // recording fake engine: a duck lowers (but never silences) the volume, and
-  // any regain/unduck always restores it — so Linthra can never be left
+  // any regain/unduck always restores it - so Linthra can never be left
   // muted/ducked once focus returns.
   group('audio focus duck/restore lifecycle', () {
     _RecordingPlayer player() => _RecordingPlayer();
@@ -154,7 +154,7 @@ void main() {
 
     test('a brief transient loss blip is absorbed (never pauses)', () async {
       // The screen-off / Doze churn case: a transient loss immediately followed
-      // by a regain must NOT pause — pausing would demote the foreground media
+      // by a regain must NOT pause - pausing would demote the foreground media
       // service and risk the OS freezing background playback with the screen off.
       final p = _RecordingPlayer();
       final controller = JustAudioPlaybackController(player: p);
@@ -185,7 +185,7 @@ void main() {
       controller.onAudioInterruption(_end(AudioInterruptionType.unknown));
       await _settle();
       expect(p.playCalls, 0,
-          reason: 'a permanent loss must stay paused on return — no resume');
+          reason: 'a permanent loss must stay paused on return - no resume');
     });
 
     test('a bare regain with nothing armed does not start playback', () async {
@@ -222,7 +222,7 @@ void main() {
   group('voice session: repeated transient losses still resume on regain', () {
     // The remaining field bug: a single voice/mic session in another app emits
     // *several* transient losses back to back (may-duck focus on open, then
-    // exclusive mic/voice focus — both surface as transient pauses with the
+    // exclusive mic/voice focus - both surface as transient pauses with the
     // session set to pause-when-ducked). The 2nd loss must not disarm the resume
     // by observing the already-paused state, or the regain at the end never
     // restores sound.
@@ -240,7 +240,7 @@ void main() {
       await _pastDebounce();
       controller.handleEngineState(PlayerState(false, ProcessingState.ready));
 
-      // Second loss arrives while already paused — must keep the resume armed.
+      // Second loss arrives while already paused - must keep the resume armed.
       controller.onAudioInterruption(_begin(AudioInterruptionType.pause));
       await _pastDebounce();
 
@@ -428,7 +428,7 @@ void main() {
       controller.handleEngineState(PlayerState(false, ProcessingState.ready));
 
       // Unlock both foregrounds the app (volume-only safety net) and delivers
-      // the gain that owns the resume — the result must converge on playing.
+      // the gain that owns the resume - the result must converge on playing.
       controller.onAppForegrounded();
       controller.onAudioInterruption(_end(AudioInterruptionType.pause));
       await _settle();
@@ -439,7 +439,7 @@ void main() {
 
     test('a later focus loss still pauses after a recovered resume', () async {
       // just_audio's play() future only completes when the track ends, so the
-      // resume's play() must NOT be awaited on the serialized chain — otherwise
+      // resume's play() must NOT be awaited on the serialized chain - otherwise
       // a new interruption (a call after a recovered prompt) would be queued
       // behind the still-running play and never pause until the song finished.
       final p = _RecordingPlayer()..playNeverCompletes = true;
@@ -464,7 +464,7 @@ void main() {
 
       expect(p.transport.last, 'pause',
           reason: 'a later focus loss must pause even though the resume play() '
-              'future has not completed — the chain must not block on it');
+              'future has not completed - the chain must not block on it');
     });
 
     test('volume restore is idempotent across repeated recoveries', () async {
@@ -502,7 +502,7 @@ void main() {
     });
   });
 
-  // #499 — battery-optimal audio-focus mode. The foreground media service (and
+  // #499 - battery-optimal audio-focus mode. The foreground media service (and
   // the CPU wake lock audio_service holds with it) is kept alive *only* while a
   // transient-focus pause is outstanding, instead of across every pause as #244
   // left it. The controller publishes that as
@@ -517,7 +517,7 @@ void main() {
       controller.focusPauseDebounce = _testDebounce;
       controller.handleEngineState(PlayerState(true, ProcessingState.ready));
       expect(controller.state.interruptedByTransientFocus, isFalse,
-          reason: 'normal playback needs no hold — it is already foreground');
+          reason: 'normal playback needs no hold - it is already foreground');
 
       controller.onAudioInterruption(_begin(AudioInterruptionType.pause));
       await _pastDebounce();
@@ -672,7 +672,7 @@ void main() {
     test('a user pause during a transient hold demotes the service', () async {
       // The battery case the #244 configuration could not express: the user
       // pauses while another app still holds focus, so there is no longer
-      // anything to resume — the wake lock must be dropped straight away.
+      // anything to resume - the wake lock must be dropped straight away.
       final p = _RecordingPlayer();
       final controller = JustAudioPlaybackController(player: p);
       addTearDown(controller.dispose);
@@ -713,7 +713,7 @@ void main() {
     test('the hold is bounded when the focus gain never arrives', () async {
       // An app that grabbed focus and died never sends AUDIOFOCUS_GAIN. Without
       // a bound that would hold the wake lock for as long as the track stays
-      // paused — the very cost #499 is about.
+      // paused - the very cost #499 is about.
       final p = _RecordingPlayer();
       final controller = JustAudioPlaybackController(player: p);
       addTearDown(controller.dispose);

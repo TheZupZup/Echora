@@ -28,7 +28,7 @@ abstract interface class OfflineFileStore {
   Future<String?> pathFor(String fileName);
 
   /// The size in bytes of [fileName] on disk, or `null` when it no longer
-  /// exists — used to total cache usage and to detect (and prune) metadata
+  /// exists - used to total cache usage and to detect (and prune) metadata
   /// pointing at a file the OS reclaimed.
   Future<int?> sizeFor(String fileName);
 

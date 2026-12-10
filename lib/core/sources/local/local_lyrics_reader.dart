@@ -1,16 +1,16 @@
-/// Reads the raw text of a *sidecar* lyrics file sitting next to a local track —
+/// Reads the raw text of a *sidecar* lyrics file sitting next to a local track -
 /// `Song.lrc` (synced) or `Song.txt` (plain) beside `Song.mp3`.
 ///
 /// This is a seam, deliberately mirroring [LocalMetadataReader] and
 /// [SafDocumentLister]: [LocalLyricsProvider] depends on this interface, never
 /// on a concrete reader, so *how* a sidecar is located stays platform-specific
-/// and swappable — the Android binding finds the sibling SAF document through the
+/// and swappable - the Android binding finds the sibling SAF document through the
 /// content resolver under the folder's existing grant (no broad storage
 /// permission, no raw `/storage/...` path), while the desktop binding reads the
 /// neighbouring file from the filesystem.
 ///
 /// Contract: [readSidecar] returns the file's text, or `null` when there is no
-/// such sidecar (the common case) or it can't be read. It must **never throw** —
+/// such sidecar (the common case) or it can't be read. It must **never throw** -
 /// a missing or unreadable sidecar is just "no lyrics", never a failed lookup,
 /// so the lyrics screen, the scan, and playback are never blocked by it.
 abstract interface class LocalLyricsReader {

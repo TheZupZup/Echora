@@ -8,8 +8,8 @@ import '../../core/repositories/subsonic_auto_sync_store.dart';
 /// connection to a new server/account auto-syncs once and a reconnect of an
 /// already-synced account does not re-pull the whole library on its own.
 ///
-/// Privacy: the stored value is the non-secret, one-way fingerprint only —
-/// never a token, salt, server URL, username, or authenticated URL — and it
+/// Privacy: the stored value is the non-secret, one-way fingerprint only -
+/// never a token, salt, server URL, username, or authenticated URL - and it
 /// stays on the device. Plain `shared_preferences` (not encrypted storage) is
 /// fine precisely because there is no secret here.
 class SharedPreferencesSubsonicAutoSyncStore implements SubsonicAutoSyncStore {

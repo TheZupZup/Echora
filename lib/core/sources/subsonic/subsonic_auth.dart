@@ -8,7 +8,7 @@ import '../../native/api/subsonic.dart' as rust;
 /// Subsonic's modern auth (API 1.13.0+) sends `t=<token>&s=<salt>` where
 /// `token = md5(password + salt)`, so the plaintext password never travels and
 /// never needs to be stored. Linthra computes one pair at sign-in and keeps
-/// only it — see [SubsonicSession].
+/// only it - see [SubsonicSession].
 class SubsonicCredentials {
   const SubsonicCredentials({
     required this.salt,

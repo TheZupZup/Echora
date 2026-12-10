@@ -1,5 +1,5 @@
-/// Parses the Linux XDG "user dirs" config format — `user-dirs.dirs`, as
-/// written by `xdg-user-dirs-update` — to resolve `XDG_MUSIC_DIR`, without
+/// Parses the Linux XDG "user dirs" config format - `user-dirs.dirs`, as
+/// written by `xdg-user-dirs-update` - to resolve `XDG_MUSIC_DIR`, without
 /// ever invoking a shell.
 ///
 /// The format `xdg-user-dirs-update` itself writes is a small set of
@@ -11,12 +11,12 @@
 /// ```
 ///
 /// This class only understands those two literal forms (see [_expand]), so it
-/// can resolve `$HOME` with a plain string substitution instead of a shell —
+/// can resolve `$HOME` with a plain string substitution instead of a shell -
 /// a value like `XDG_MUSIC_DIR="$(rm -rf ~)"` is just unmatched text, never
 /// executed. Anything outside those two forms (an unquoted value, `~`
 /// shorthand, a missing key, a truncated line, ...) is treated as unusable and
 /// yields `null`; this class has no opinion on what "unusable" should fall
-/// back to — that's the resolver built on top of it (`LinuxMusicDirectory`).
+/// back to - that's the resolver built on top of it (`LinuxMusicDirectory`).
 class XdgUserDirs {
   const XdgUserDirs._();
 
@@ -45,7 +45,7 @@ class XdgUserDirs {
   }
 
   /// Expands the two value forms `xdg-user-dirs` writes with plain string
-  /// operations: `$HOME` alone (the "disabled" form — see
+  /// operations: `$HOME` alone (the "disabled" form - see
   /// [LinuxMusicDirectory]), `$HOME/...`, and an absolute `/...` path. Any
   /// other shape is rejected rather than guessed at.
   static String? _expand(String rawValue, {required String home}) {

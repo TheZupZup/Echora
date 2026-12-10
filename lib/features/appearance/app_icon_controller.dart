@@ -11,7 +11,7 @@ import 'app_icon_variant.dart';
 /// The choice is loaded from the [appIconVariantStoreProvider] store at startup
 /// and persisted on every change, so it survives a restart. Until the async
 /// load lands the controller serves Classic, and an unknown or absent stored id
-/// resolves to Classic too (via [AppIconVariants.byId]) — so the mark always has
+/// resolves to Classic too (via [AppIconVariants.byId]) - so the mark always has
 /// a valid look and a storage hiccup can never break the UI.
 class AppIconController extends Notifier<AppIconVariant> {
   bool _loadStarted = false;
@@ -38,8 +38,8 @@ class AppIconController extends Notifier<AppIconVariant> {
     }
     // Re-assert the launcher icon for the restored choice on every cold start,
     // so it survives a restart (and an OS that reset the alias). The native
-    // side only flips aliases whose state differs, so this is a no-op — and
-    // causes no launcher refresh — when the icon is already correct.
+    // side only flips aliases whose state differs, so this is a no-op - and
+    // causes no launcher refresh - when the icon is already correct.
     await _applyLauncherIcon(resolved.id);
   }
 
@@ -62,7 +62,7 @@ class AppIconController extends Notifier<AppIconVariant> {
   ///
   /// Launcher switching is Android-only and best-effort: a failure, or a
   /// platform/device without runtime switching, must never break the in-app
-  /// selection — which has already been applied and persisted above.
+  /// selection - which has already been applied and persisted above.
   Future<void> _applyLauncherIcon(String variantId) async {
     try {
       await ref.read(launcherIconServiceProvider).applyVariant(variantId);
@@ -86,7 +86,7 @@ final appIconControllerProvider =
 /// F-Droid included, so this returns the full catalog unchanged. The
 /// [AppIconVariant.tier] field together with [distribution] is the seam a
 /// future, Play-only PR uses to present supporter-tier styles as cosmetic
-/// rewards — purely cosmetic, never gating playback, cache, providers, Android
+/// rewards - purely cosmetic, never gating playback, cache, providers, Android
 /// Auto, or any core feature, and F-Droid always keeps every variant available.
 List<AppIconVariant> appIconVariantsFor(SupportDistribution distribution) {
   return AppIconVariants.all;

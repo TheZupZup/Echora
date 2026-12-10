@@ -348,7 +348,7 @@ class _GatedWriteFileStore implements OfflineFileStore {
 }
 
 /// A streaming fallback that records the track it was asked to resolve and
-/// returns a canned "streaming direct" result — stands in for the real
+/// returns a canned "streaming direct" result - stands in for the real
 /// Jellyfin/Subsonic/Plex resolvers so [OfflineFirstPlayableUriResolver] can be
 /// exercised without a server (issue #356: streaming must still work when
 /// nothing is cached).
@@ -524,7 +524,7 @@ void main() {
     test('no token is stored in the track uri or the cache metadata', () async {
       const String token = 'super-secret-token';
       // Even if a downloader's source minted a tokenized URL, the repository
-      // only ever sees bytes — the persisted file name is derived from the id.
+      // only ever sees bytes - the persisted file name is derived from the id.
       final track = _jellyfin('item-42');
       final repository = build();
 
@@ -551,7 +551,7 @@ void main() {
         () async {
       // Two providers expose the same bare id 101; only the Subsonic copy is
       // downloaded. The public projection (downloaded keys + status snapshot)
-      // must mark that copy alone — never the Jellyfin copy sharing the id.
+      // must mark that copy alone - never the Jellyfin copy sharing the id.
       final repository = build();
       await repository.requestDownload(_subsonic('101'));
 
@@ -603,7 +603,7 @@ void main() {
       store = InMemoryDownloadStore(initialDownloads: <CachedTrack>[
         CachedTrack(trackId: '101', fileName: fileName, sizeBytes: 4),
       ]);
-      // Two providers now expose id 101 — the legacy download can't be safely
+      // Two providers now expose id 101 - the legacy download can't be safely
       // attributed, so it must be left as-is rather than mis-keyed.
       final repository = CacheDownloadRepository(
         store: store,
@@ -1131,7 +1131,7 @@ void main() {
         );
         expect(statuses.where((s) => s == DownloadStatus.queued).length, 1);
 
-        // Releasing the gate lets all three finish — still never more than two
+        // Releasing the gate lets all three finish - still never more than two
         // fetching at any instant.
         gate.complete();
         await Future.wait(futures);
@@ -1432,7 +1432,7 @@ void main() {
           'respects the cache limit: a pre-cache that cannot fit is skipped, '
           'never throws, and evicts nothing protected', () async {
         // Room for exactly one 4-byte track, already taken by a pinned
-        // ("Keep offline") download — nothing safe to evict.
+        // ("Keep offline") download - nothing safe to evict.
         preferences = InMemoryDownloadPreferences(maxCacheBytes: 4);
         final repository = CacheDownloadRepository(
           store: store,
@@ -1496,7 +1496,7 @@ void main() {
         expect((await store.loadDownloads()).single.trackId, 'now');
 
         // The only cached entry is the playing track (protected), so a new
-        // pre-cache is skipped — the playing track is never evicted.
+        // pre-cache is skipped - the playing track is never evicted.
         await repository.prefetch(_jellyfin('next'));
 
         expect(
@@ -1601,7 +1601,7 @@ void main() {
         // Wait until the bytes are actually being fetched, then cancel.
         await _pumpUntil(() => downloader.fetchCount >= 1);
         await repository.removeDownload(_jellyfin('j1'));
-        // The in-flight fetch now completes — it must commit nothing.
+        // The in-flight fetch now completes - it must commit nothing.
         gate.complete();
         await request;
         await _settle();
@@ -2448,7 +2448,7 @@ void main() {
     });
   });
 
-  group('CacheDownloadRepository — Plex tracks (provider-aware caching)', () {
+  group('CacheDownloadRepository - Plex tracks (provider-aware caching)', () {
     late InMemoryDownloadStore store;
     late InMemoryOfflineFileStore files;
     late InMemoryDownloadPreferences preferences;
@@ -2488,7 +2488,7 @@ void main() {
       expect(saved, hasLength(1));
       expect(saved.single.trackId, '101');
       expect(saved.single.fileName, 'plex_101.mp3');
-      // The source type marks it as Plex — how the cache stays provider-aware.
+      // The source type marks it as Plex - how the cache stays provider-aware.
       expect(saved.single.sourceType, 'plex');
     });
 
@@ -2533,11 +2533,11 @@ void main() {
       expect(await store.loadDownloads(), isEmpty);
     });
 
-    test('Plex and Jellyfin copies cache independently — no cross-conflict',
+    test('Plex and Jellyfin copies cache independently - no cross-conflict',
         () async {
       // One downloader that claims both providers, so both tracks cache through
       // the same repository. They must persist as two distinct, correctly-tagged
-      // entries — a Plex cache can never shadow or evict a Jellyfin one.
+      // entries - a Plex cache can never shadow or evict a Jellyfin one.
       final both = _FakeRemoteDownloader(
         schemes: const <String>['plex:', 'jellyfin:'],
       );
@@ -2564,8 +2564,8 @@ void main() {
         () async {
       // The hard case the catalog's id-uniqueness can't guarantee on its own:
       // two providers expose the SAME local id ("101"). The cache must keep them
-      // fully independent — distinct files, distinct metadata, correct
-      // resolution, and isolated removal — so a Plex cache can never shadow,
+      // fully independent - distinct files, distinct metadata, correct
+      // resolution, and isolated removal - so a Plex cache can never shadow,
       // overwrite, or remove another provider's copy.
       final both = _FakeRemoteDownloader(
         schemes: const <String>['plex:', 'jellyfin:'],
@@ -2600,7 +2600,7 @@ void main() {
       expect(jellyEntry.fileName, 'jellyfin_101.mp3');
       expect(plexEntry.fileName, isNot(jellyEntry.fileName));
 
-      // Each resolves to its OWN cached file — no shadowing across providers.
+      // Each resolves to its OWN cached file - no shadowing across providers.
       final plexPath = await locator.cachedFilePath(plex101);
       final jellyPath = await locator.cachedFilePath(jelly101);
       expect(plexPath, isNotNull);
@@ -2913,10 +2913,10 @@ void main() {
 
   // Smart cleanup is one shared, provider-agnostic policy: every offline-capable
   // remote provider (Plex, Jellyfin, Subsonic/Navidrome) caches through the same
-  // repository and is evicted by the same LRU rules — keyed by the provider-aware
+  // repository and is evicted by the same LRU rules - keyed by the provider-aware
   // (sourceType, trackId) identity so same-id tracks never shadow or evict each
   // other. These tests drive one repository whose downloader claims all three.
-  group('CacheDownloadRepository — provider-agnostic smart cleanup', () {
+  group('CacheDownloadRepository - provider-agnostic smart cleanup', () {
     late InMemoryDownloadStore store;
     late InMemoryOfflineFileStore files;
     late InMemoryDownloadPreferences preferences;
@@ -3009,7 +3009,7 @@ void main() {
         () async {
       // The exact same-id collision: subsonic:101 is cached and is the only
       // evictable track; downloading plex:101 (same catalog id, different
-      // provider) must EVICT it to fit — never treat it as the incoming track's
+      // provider) must EVICT it to fit - never treat it as the incoming track's
       // own old copy and silently overshoot the limit.
       final repo = buildLimited(maxBytes: 4, now: incrementingClock());
 
@@ -3031,7 +3031,7 @@ void main() {
     test('the playing track is protected per-provider, not by bare id',
         () async {
       // plex:101 is playing; a jellyfin:101 with the SAME id is a different
-      // track and must stay evictable — only the playing provider's copy is safe.
+      // track and must stay evictable - only the playing provider's copy is safe.
       final repo = buildLimited(
         maxBytes: 8,
         currentlyPlaying: () => _plex('101'),
@@ -3054,7 +3054,7 @@ void main() {
     test('pre-cache continues after cleanup frees cross-provider space',
         () async {
       // A Jellyfin pre-cache fills the cache; a Plex pre-cache then evicts it
-      // (pre-cached entries are sacrificed first) and caches itself — pre-cache
+      // (pre-cached entries are sacrificed first) and caches itself - pre-cache
       // resumes after cleanup, and the limit holds.
       final repo = buildLimited(maxBytes: 4, now: incrementingClock());
 
@@ -3074,7 +3074,7 @@ void main() {
     test('pre-cache is skipped safely when cleanup cannot free enough',
         () async {
       // The cache is full of a pinned download (never evictable). A pre-cache
-      // must skip rather than break — no fetch, no throw, nothing cached.
+      // must skip rather than break - no fetch, no throw, nothing cached.
       final repo = buildLimited(maxBytes: 4, now: incrementingClock());
       await repo.requestDownload(_jellyfin('pinned'));
       await repo.setPinned(_jellyfin('pinned'), true);
@@ -3091,7 +3091,7 @@ void main() {
   });
 
   // Issue #356: "disable song cache". Automatic song caching has exactly one
-  // gate — DownloadPreferences.preloadEnabled — surfaced in Settings as
+  // gate - DownloadPreferences.preloadEnabled - surfaced in Settings as
   // "Pre-cache upcoming tracks" and consulted only by SmartPrecacheService
   // (see its own tests for that unit-level guarantee). These tests close the
   // loop end-to-end against a *real* repository: turning it off truly writes
@@ -3168,7 +3168,7 @@ void main() {
     test(
         'streaming still resolves via the fallback when nothing is cached '
         '(song caching disabled)', () async {
-      // Nothing was ever downloaded or preloaded — store/files stay empty for
+      // Nothing was ever downloaded or preloaded - store/files stay empty for
       // this test, exactly what an all-session-long preloadEnabled:false user
       // sees for a track they never explicitly downloaded.
       final StoreCachedTrackLocator locator =

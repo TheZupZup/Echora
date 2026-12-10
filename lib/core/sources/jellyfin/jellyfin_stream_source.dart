@@ -5,8 +5,8 @@ import '../../models/track.dart';
 ///
 /// [JellyfinMusicSource] implements it; keeping it tiny lets the resolver
 /// depend on just this (not the whole source or any HTTP), and lets tests fake
-/// the source directly to drive every outcome — expired session, unreachable
-/// server, and an unavailable stream — without a real server.
+/// the source directly to drive every outcome - expired session, unreachable
+/// server, and an unavailable stream - without a real server.
 abstract interface class JellyfinStreamSource {
   /// Confirms the session is still valid and the server reachable. Throws a
   /// `JellyfinException` (unauthorized / not reachable / …) when it is not.

@@ -4,10 +4,10 @@
 /// The historical enum names are kept to avoid churn, but policy is based on
 /// Android's metering signal rather than a guessed transport name:
 ///
-///  - [offline]: no active connection — downloads wait.
-///  - [wifi]: the active connection is **unmetered** — downloads are allowed.
+///  - [offline]: no active connection - downloads wait.
+///  - [wifi]: the active connection is **unmetered** - downloads are allowed.
 ///    This is normally Wi-Fi or Ethernet, but can also be unmetered cellular.
-///  - [mobile]: the active connection is **metered** — downloads are allowed only
+///  - [mobile]: the active connection is **metered** - downloads are allowed only
 ///    when the user has turned on "Allow mobile data". Metered Wi-Fi also lands
 ///    here, which avoids treating a paid hotspot as free data.
 ///  - [unknown]: metering couldn't be determined. Treated conservatively like

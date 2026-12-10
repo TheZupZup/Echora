@@ -14,8 +14,8 @@ import 'cast_transport.dart';
 /// picked.
 ///
 /// It is a decorator, not a transport: it opens no socket and speaks no
-/// protocol. That is deliberate. The rule — *no verified identity, no session,
-/// no media* — is policy, and policy that lives inside an I/O adapter can only
+/// protocol. That is deliberate. The rule - *no verified identity, no session,
+/// no media* - is policy, and policy that lives inside an I/O adapter can only
 /// be tested on a device. Here it is a few dozen lines of orchestration over a
 /// [CastTransport] and a [CastReceiverAuthenticator], so every failure the
 /// boundary must survive (a refusal, a device answering for another device, a
@@ -31,8 +31,8 @@ import 'cast_transport.dart';
 ///
 /// It also owns what the user is told. A refusal keeps its
 /// [CastTrustFailureKind] and nothing else: the message the sheet shows is
-/// written here, so no message an authenticator produces — which may have been
-/// built from something the receiver said — can reach the UI.
+/// written here, so no message an authenticator produces - which may have been
+/// built from something the receiver said - can reach the UI.
 ///
 /// **This does not restore casting.** Nothing in production builds a live
 /// transport while the security containment holds, and the shipped
@@ -83,13 +83,13 @@ class TrustGatedCastTransport implements CastTransport {
 
   /// How long the refused session gets to close before the refusal is returned
   /// anyway. Closing is cleanup on a path that has already failed, so an
-  /// unresponsive receiver must not be able to hold the refusal back — the
+  /// unresponsive receiver must not be able to hold the refusal back - the
   /// caller would sit in "connecting" forever on the strength of a socket that
   /// failed its check.
   final Duration _cleanupTimeout;
 
-  /// Discovery is not a trust boundary — finding a name on the LAN says nothing
-  /// about who owns it — so it passes straight through, containment guards and
+  /// Discovery is not a trust boundary - finding a name on the LAN says nothing
+  /// about who owns it - so it passes straight through, containment guards and
   /// all. Trust is established per connection, on the connection.
   @override
   Future<List<CastDevice>> discover(Duration timeout) =>
@@ -151,8 +151,8 @@ class TrustGatedCastTransport implements CastTransport {
 
     // The session dying underneath the handshake is an unfinished check, not a
     // pass: whatever the receiver had said so far, it never finished saying it.
-    // A `false` before the session has ever been ready is just "not yet" — the
-    // receiver's media app is still launching — but a `false` after a `true` is
+    // A `false` before the session has ever been ready is just "not yet" - the
+    // receiver's media app is still launching - but a `false` after a `true` is
     // the session ending, exactly as DefaultCastService reads it.
     bool wasReady = false;
     final StreamSubscription<bool> ended = session.readyStream.listen(
@@ -182,7 +182,7 @@ class TrustGatedCastTransport implements CastTransport {
     try {
       // Future.sync, inside the try: an implementation is free to throw before
       // it ever returns a future, and that must land on the same refusal and
-      // the same cleanup as any other failed check — not escape past the timer
+      // the same cleanup as any other failed check - not escape past the timer
       // and the subscription that are already running.
       unawaited(
         Future<CastReceiverIdentity>.sync(
@@ -193,8 +193,8 @@ class TrustGatedCastTransport implements CastTransport {
           },
           onError: (Object error, StackTrace stack) {
             if (race.isCompleted) return;
-            // Every failure becomes a refusal — "the check threw" is never
-            // "the check passed" — and every refusal gets *this class's* copy.
+            // Every failure becomes a refusal - "the check threw" is never
+            // "the check passed" - and every refusal gets *this class's* copy.
             // A typed failure keeps only its kind: an implementation that wrote
             // a fingerprint or a challenge into its message would otherwise
             // have it published in CastState.message, and one natural
@@ -219,7 +219,7 @@ class TrustGatedCastTransport implements CastTransport {
       expiry.cancel();
       // Bounded for the same reason closing is: cancelling a subscription can
       // wait on the stream's own teardown, and a delegate that stalls there
-      // would hold the refusal — and the session's close with it — forever.
+      // would hold the refusal - and the session's close with it - forever.
       await settleWithin(ended.cancel, _cleanupTimeout);
     }
   }
@@ -337,7 +337,7 @@ class TrustGatedCastTransport implements CastTransport {
 
   Future<void> _close(CastSessionHandle session) =>
       // Bounded and swallowed: the refusal above is what the caller needs, and
-      // a receiver that will not close — or will not answer at all — must not
+      // a receiver that will not close - or will not answer at all - must not
       // be able to turn a refusal into a hang or an unhandled error.
       settleWithin(session.close, _cleanupTimeout);
 }
@@ -359,7 +359,7 @@ Future<void> settleWithin(Future<void> Function() work, Duration limit) async {
 }
 
 /// A session whose receiver has been authenticated, wrapped so it can be told
-/// apart from one that has not — and so the media handoff has its own refusal
+/// apart from one that has not - and so the media handoff has its own refusal
 /// rather than relying on nobody ever holding on to a session that has ended.
 class _TrustedCastSession implements CastSessionHandle {
   _TrustedCastSession(
@@ -370,7 +370,7 @@ class _TrustedCastSession implements CastSessionHandle {
   })  : _wasReady = wasReady,
         _cleanupTimeout = cleanupTimeout {
     // Trust belongs to the connection the proof was made over, so it ends when
-    // that connection does — not when someone gets around to calling [close].
+    // that connection does - not when someone gets around to calling [close].
     // Without this, a track resolution that started before the receiver dropped
     // could still hand a credential-bearing URL to a dead session while the
     // service is still tearing it down.
@@ -398,13 +398,13 @@ class _TrustedCastSession implements CastSessionHandle {
 
   StreamSubscription<bool>? _lifetime;
 
-  /// Whether this session has been ready — seeded with what the handshake saw,
+  /// Whether this session has been ready - seeded with what the handshake saw,
   /// so a drop in the gap between the two subscriptions is not read as "not
   /// ready yet".
   bool _wasReady;
 
   /// Trust does not survive the session. Once the connection it was proved over
-  /// has ended — dropped by the receiver, or closed from here — this handle
+  /// has ended - dropped by the receiver, or closed from here - this handle
   /// refuses media even though it authenticated a moment ago: a reconnection is
   /// a new receiver to prove.
   bool _trusted = true;
@@ -434,7 +434,7 @@ class _TrustedCastSession implements CastSessionHandle {
   ///
   /// Every outbound operation goes through this, not just the media handoff: a
   /// command sent after trust ended is a command to a receiver nobody has
-  /// authenticated — the same connection may have been re-established
+  /// authenticated - the same connection may have been re-established
   /// underneath, and this session's proof says nothing about that one. Inbound
   /// streams are untouched; they carry no authority, and the app still needs to
   /// see the session end.
@@ -495,8 +495,8 @@ class _TrustedCastSession implements CastSessionHandle {
   /// Teardown is never gated: closing an untrusted session is exactly what the
   /// caller should still be able to do.
   ///
-  /// Both halves are bounded. A receiver that stalls while closing — its socket
-  /// subscriptions winding down, say — would otherwise hold the service's own
+  /// Both halves are bounded. A receiver that stalls while closing - its socket
+  /// subscriptions winding down, say - would otherwise hold the service's own
   /// teardown open, so a disconnect would never reach the idle state and the
   /// next connection would never start. The delegate is free to finish closing
   /// in its own time; nothing here waits on it.

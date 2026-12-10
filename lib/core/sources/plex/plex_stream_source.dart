@@ -5,8 +5,8 @@ import '../../models/track.dart';
 ///
 /// [PlexMusicSource] implements it; keeping it tiny lets the future resolver
 /// depend on just this (not the whole source or any HTTP), and lets tests fake
-/// the source directly to drive every outcome — expired token, unreachable
-/// server, a vanished item — without a real server. Mirrors
+/// the source directly to drive every outcome - expired token, unreachable
+/// server, a vanished item - without a real server. Mirrors
 /// `JellyfinStreamSource`; phase 1 is stream-only (no offline cache), so unlike
 /// `SubsonicStreamSource` there is no download seam to expose.
 ///

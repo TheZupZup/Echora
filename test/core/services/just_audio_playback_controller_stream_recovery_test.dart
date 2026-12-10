@@ -218,7 +218,7 @@ void main() {
       controller.midStreamBufferingTimeout = const Duration(hours: 1);
 
       await controller.playTracks(<Track>[jelly, next]);
-      // Drive status through the controller only — avoid a parallel player-state
+      // Drive status through the controller only - avoid a parallel player-state
       // stream event that can arrive after recovery and refill the retry budget.
       controller.handleEngineState(PlayerState(true, ProcessingState.ready));
       expect(resolver.calls, <String>['jellyfin:j']);
@@ -290,7 +290,7 @@ void main() {
       expect(s.upNext.map((Track t) => t.uri).toList(), <String>['jellyfin:n']);
       expect(s.errorMessage, isNot(contains('SECRET')));
       expect(s.errorMessage, isNot(contains('http')));
-      // Bounded: each candidate is probed at most a handful of times — never loops.
+      // Bounded: each candidate is probed at most a handful of times - never loops.
       expect(resolver.calls.length, lessThanOrEqualTo(6));
       expect(
         resolver.calls.where((String u) => u == 'subsonic:s').length,
@@ -562,7 +562,7 @@ void main() {
         expect(controller.state.currentTrack?.uri, remote.uri);
         expect(resolver.calls, <String>[remote.uri, remote.uri]);
         expect(player.setUrlCalls, hasLength(2));
-        // Fresh authenticated URL — never replay the first tokenized stream.
+        // Fresh authenticated URL - never replay the first tokenized stream.
         expect(player.setUrlCalls.last, isNot(firstUrl));
         expect(player.setUrlCalls.last, contains('?n=2'));
         expect(player.seekCalls, contains(preserved));
@@ -612,7 +612,7 @@ void main() {
 
       final Future<void> recovery =
           controller.handleStreamFailureForTestingAsync(networkDrop);
-      // Immediately after kickoff — still in reconnecting, resolve not yet.
+      // Immediately after kickoff - still in reconnecting, resolve not yet.
       await Future<void>.delayed(Duration.zero);
       expect(controller.state.status, PlaybackStatus.reconnecting);
       expect(resolver.calls, <String>['jellyfin:j']);

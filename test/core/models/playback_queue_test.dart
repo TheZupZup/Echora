@@ -276,8 +276,8 @@ void main() {
     test('repeated reorderUpNext() calls keep the queue whole', () {
       // A drag-and-drop session is many small moves, each one landing on the
       // queue the previous one produced. Walking a track down the list and
-      // back up again must return the same set of tracks in a sane order —
-      // never a lost, duplicated, or half-moved entry — with the playing track
+      // back up again must return the same set of tracks in a sane order -
+      // never a lost, duplicated, or half-moved entry - with the playing track
       // where it started.
       PlaybackQueue queue = PlaybackQueue.of(
         [_track('a'), _track('b'), _track('c'), _track('d'), _track('e')],
@@ -560,7 +560,7 @@ void main() {
 
     test('swaps to another provider copy that shares the bare id (fallback)',
         () {
-      // jellyfin:101 falling back to subsonic:101 — same bare id, different uri.
+      // jellyfin:101 falling back to subsonic:101 - same bare id, different uri.
       // The swap must take effect (it previously no-op'd via Track == on id), so
       // `current` reflects the copy that actually started.
       const jelly = Track(id: '101', title: 'Hello', uri: 'jellyfin:101');
@@ -612,7 +612,7 @@ void main() {
 
     test('removeUpNextAt drops the right copy from originalOrder by uri', () {
       // current = jelly, upNext = [sub], same originalOrder. Removing the upNext
-      // entry must drop the subsonic copy — not the jellyfin one that shares its
+      // entry must drop the subsonic copy - not the jellyfin one that shares its
       // bare id (which `List.remove` via Track == would have hit first).
       const q = PlaybackQueue(
         tracks: <Track>[jelly, sub],

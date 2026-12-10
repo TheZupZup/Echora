@@ -129,7 +129,7 @@ void main() {
           await pump(tester, launcherThrows: true);
 
       // Even though every launcher call throws, selection still updates and
-      // persists — launcher switching is strictly best-effort.
+      // persists - launcher switching is strictly best-effort.
       await container
           .read(appIconControllerProvider.notifier)
           .select(AppIconVariants.gold);
@@ -141,7 +141,7 @@ void main() {
   });
 
   group('appIconVariantsFor', () {
-    test('offers every variant on every channel — F-Droid included', () {
+    test('offers every variant on every channel - F-Droid included', () {
       for (final SupportDistribution distribution
           in SupportDistribution.values) {
         expect(

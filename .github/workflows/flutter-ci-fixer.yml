@@ -103,7 +103,7 @@ jobs:
           fi
 
           # A dependency update that breaks CI has to stay broken. The red is
-          # the whole signal — it says this bump needs a human — and a repair
+          # the whole signal - it says this bump needs a human - and a repair
           # commit would paper over which update broke what. This runs before
           # the credential check and both Codex attempts, so no repair is ever
           # generated for these branches, let alone published.
@@ -111,7 +111,7 @@ jobs:
           # dependabot/* covers GitHub Actions and Cargo (.github/dependabot.yml);
           # deps/* covers the Dart/Flutter package updater
           # (.github/workflows/dart-dependency-updates.yml), whose PRs must stay
-          # lockfile-only — a repair commit would put application code into a PR
+          # lockfile-only - a repair commit would put application code into a PR
           # that is guarded to contain nothing but pubspec.lock.
           #
           # toolchain/* covers the Flutter SDK updater
@@ -120,7 +120,7 @@ jobs:
           # It matters most there:
           # a new SDK goes red precisely when it deprecates an API Linthra uses,
           # and "repair the application code until the checks pass" is the
-          # migration itself — a human decision, in a human's PR. Those PRs are
+          # migration itself - a human decision, in a human's PR. Those PRs are
           # guarded to contain nothing but .flutter-version, so a repair commit
           # could not land on them anyway.
           if [[ "$head_branch" == dependabot/* || "$head_branch" == deps/* \

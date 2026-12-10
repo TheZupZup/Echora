@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 class LyricLine {
   const LyricLine({required this.text, this.start});
 
-  /// The line's text. May be empty — a deliberate blank line between stanzas.
+  /// The line's text. May be empty - a deliberate blank line between stanzas.
   final String text;
 
   /// When this line begins, for time-synced lyrics; `null` for plain lyrics.
@@ -49,7 +49,7 @@ class Lyrics {
 
   /// The index of the line active at [position]: the last timed line whose
   /// [LyricLine.start] is at or before [position]. Returns -1 before the first
-  /// timed line begins, and always -1 for plain (untimed) lyrics — which are
+  /// timed line begins, and always -1 for plain (untimed) lyrics - which are
   /// shown without highlighting. Assumes lines are in ascending time order, as
   /// Jellyfin returns them.
   int activeLineIndex(Duration position) {

@@ -17,7 +17,7 @@ abstract interface class MusicLibraryRepository {
   Future<List<Artist>> getAllArtists();
 
   /// Looks up a single track by its provider-namespaced [Track.uri] (e.g.
-  /// `jellyfin:101`, `plex:101`, or a local path) — the catalog's canonical,
+  /// `jellyfin:101`, `plex:101`, or a local path) - the catalog's canonical,
   /// collision-free identity. The bare server-side `id` is *not* used as a key
   /// because two providers can share one (`plex:101` vs `subsonic:101`).
   Future<Track?> getTrackByUri(String uri);
@@ -34,7 +34,7 @@ abstract interface class MusicLibraryRepository {
   /// ([trackUris]) from the local catalog/index only.
   ///
   /// This is the "Remove from Linthra library" primitive: it deletes nothing on
-  /// disk and nothing on a server — it only forgets the rows in Linthra's own
+  /// disk and nothing on a server - it only forgets the rows in Linthra's own
   /// index. The original local file or remote server item is untouched, so a
   /// later re-scan / re-sync of that source can bring the track back. A safe,
   /// reversible default, deliberately distinct from deleting a file or a server

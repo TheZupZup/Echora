@@ -35,8 +35,8 @@ the Linthra project or to any third party operated by us.
 
 ### Server connection details (only if you connect a server)
 
-If you choose to connect Linthra to a self-hosted music server —
-[Jellyfin](https://jellyfin.org/) or Navidrome / Subsonic — the app stores what
+If you choose to connect Linthra to a self-hosted music server -
+[Jellyfin](https://jellyfin.org/) or Navidrome / Subsonic - the app stores what
 it needs to keep you signed in:
 
 - the **server URL** you entered;
@@ -83,7 +83,7 @@ data stays on the device.
 
 Tracks you explicitly download, and tracks the app pre-caches to play smoothly,
 are stored as files in Linthra's **local storage on your device**, within a
-size limit you control. Downloads are always **user-initiated** — Linthra does
+size limit you control. Downloads are always **user-initiated** - Linthra does
 not silently download your library. Downloads and pre-caching use **Wi-Fi only
 by default**; an optional "Allow mobile data" setting lets them use mobile data
 once you opt in.
@@ -122,14 +122,14 @@ your terms:
 
 - The report is **generated on your device** and shown to you to review first.
 - It is **secret-free by construction**: it never includes your password, a
-  session token, or a full server URL — only app/OS versions, connection state,
+  session token, or a full server URL - only app/OS versions, connection state,
   the server **host**, counts, feature flags, and (if you opt in) a few
   structural app events such as lifecycle transitions and playback-error kinds.
 - **Nothing is sent automatically.** There is no backend and no upload to any
   third party or AI service (including Claude/OpenAI/Anthropic). You choose
   whether to copy it, save it, or open a prefilled GitHub issue.
-- **"Open GitHub issue"** simply opens your browser at a prefilled — but
-  **unsubmitted** — issue on the project's GitHub. Linthra uses **no GitHub
+- **"Open GitHub issue"** simply opens your browser at a prefilled - but
+  **unsubmitted** - issue on the project's GitHub. Linthra uses **no GitHub
   token** and posts nothing on your behalf; you review and submit it yourself.
 
 Please still review a report before sharing, and don't paste secrets into the
@@ -139,18 +139,18 @@ free-text fields.
 
 Linthra requests a minimal set of Android permissions, each tied to a feature:
 
-- **Internet** — to reach the Jellyfin server you configure and to run a Cast
+- **Internet** - to reach the Jellyfin server you configure and to run a Cast
   session. Without a configured server, the app does not need to use the
   network for its local-first features.
-- **Foreground service / media playback** — to keep audio playing in the
+- **Foreground service / media playback** - to keep audio playing in the
   background and show media controls in the notification and on the lock screen.
-- **Notifications** (Android 13+) — to show the media-playback notification and
+- **Notifications** (Android 13+) - to show the media-playback notification and
   its controls. If you deny it, playback still works without the notification.
 - **Local network access** (Android 17+, shown under "Nearby devices"): to
   reach a music server you set up on your own network. Linthra asks only when
   you connect to or play from such a server, and uses it for nothing else.
   Denying it leaves your local music and servers on the internet working.
-- **Local-network multicast** — to discover Cast/Chromecast devices on your
+- **Local-network multicast** - to discover Cast/Chromecast devices on your
   local network when you choose to cast.
 
 Linthra does **not** request broad storage ("all files") access. Access to your

@@ -11,7 +11,7 @@ import '../../core/repositories/playback_session_store.dart';
 /// reasoning playlists and play history follow). A corrupt, wrong-version, or
 /// secret-bearing record reads as "no session" rather than crashing startup.
 ///
-/// Security: only logical track identity, modes, and position are written —
+/// Security: only logical track identity, modes, and position are written -
 /// never a token or authenticated stream URL. [PersistedPlaybackSession.fromJson]
 /// re-validates on read as a second line of defense.
 class SharedPreferencesPlaybackSessionStore implements PlaybackSessionStore {

@@ -16,7 +16,7 @@ import '../local_network/local_network_providers.dart';
 ///
 /// Used only until a session exists: the identifier announced at sign-in is
 /// persisted **with** the session (see `PlexSession.clientIdentifier`), so
-/// every later launch presents the same client identity to the server —
+/// every later launch presents the same client identity to the server -
 /// mirroring how `JellyfinAuthenticator` mints a `deviceId` per sign-in and
 /// `JellyfinSession` keeps it. Same generator shape as Jellyfin's: 16 secure
 /// random bytes as hex. Not a secret; it never grants access on its own.
@@ -54,8 +54,8 @@ final plexPersistedClientIdentifierProvider =
 ///
 /// Plex expects each client install to identify itself alongside the auth
 /// token (see `PlexClientIdentity`). The identifier prefers the one persisted
-/// with the current session — stable across restarts for the life of the
-/// connection — and falls back to a fresh per-launch value before the first
+/// with the current session - stable across restarts for the life of the
+/// connection - and falls back to a fresh per-launch value before the first
 /// sign-in. The remaining fields are static app metadata. None of this is
 /// secret.
 final plexClientIdentityProvider = Provider<PlexClientIdentity>((ref) {
@@ -93,7 +93,7 @@ String _platformName() {
 /// Defaults to the real [HttpPlexClient]; tests override it with a
 /// `FakePlexClient` that returns canned responses, so the whole settings/auth
 /// flow can be exercised without a server. This is the single place production
-/// wires the concrete client — `main` needs no override because the default is
+/// wires the concrete client - `main` needs no override because the default is
 /// already the real one.
 final plexClientProvider = Provider<PlexClient>((ref) {
   return HttpPlexClient(

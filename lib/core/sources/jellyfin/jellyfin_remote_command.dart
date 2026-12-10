@@ -9,9 +9,9 @@ import '../../services/remote_command.dart';
 /// Jellyfin pushes remote-control intents over the session WebSocket as JSON
 /// envelopes `{ "MessageType": "...", "Data": {...} }`. The transport commands
 /// arrive as `MessageType: "Playstate"` with a `Data.Command` naming the action
-/// (and, for a seek, `Data.SeekPositionTicks`). Everything else — other message
+/// (and, for a seek, `Data.SeekPositionTicks`). Everything else - other message
 /// types, the volume/`GeneralCommand`s Linthra has no transport for, unknown or
-/// unsupported commands — maps to `null` and is ignored, so the socket can
+/// unsupported commands - maps to `null` and is ignored, so the socket can
 /// carry anything without surprising playback.
 ///
 /// Pure and side-effect-free: it only translates, so it is exhaustively

@@ -244,7 +244,7 @@ void main() {
 
       // The bar is the frame's floor, not a footer inside the content column:
       // it starts at the window's left edge, where the rail is, and runs the
-      // whole width — the shape a desktop music player has.
+      // whole width - the shape a desktop music player has.
       expect(find.byType(NavigationRail), findsOneWidget);
       final Rect bar = tester.getRect(find.byType(MiniPlayer));
       expect(bar.left, 0);

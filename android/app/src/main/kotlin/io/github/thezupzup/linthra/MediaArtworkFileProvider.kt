@@ -13,15 +13,15 @@ import java.io.FileNotFoundException
  * Why this exists: the platform media session loads `MediaItem.artUri` in the
  * consumer's *own* process (Android Auto's, SystemUI's for the lock screen,
  * Bluetooth AVRCP), not Linthra's. The provider is `exported="false"`, so those
- * processes get a permission denial and the cover never shows — even though
+ * processes get a permission denial and the cover never shows - even though
  * `audio_service` already decoded the same URI in *Linthra's* process to embed
  * the bitmap. So when Linthra opens a cover here (which `audio_service` does at
- * metadata-publish time, just before the metadata — carrying the very same URI —
+ * metadata-publish time, just before the metadata - carrying the very same URI -
  * is delivered to those consumers), we grant each consumer read access to that
  * exact URI. By the time the consumer reads it, the grant is already in place.
  *
  * Privacy/security: the grant is **read-only** and only ever for these cover
- * URIs, which are credential-free album art with SHA-256 filenames — no
+ * URIs, which are credential-free album art with SHA-256 filenames - no
  * username, password, token, salt, server URL, or auth query is ever exposed.
  * The provider stays `exported="false"`; nothing is world-readable. Granting is
  * best-effort and never touches playback. It runs *only* when a cover from this

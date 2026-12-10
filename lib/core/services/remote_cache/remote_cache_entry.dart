@@ -4,7 +4,7 @@ import 'remote_cache_key.dart';
 /// One prebuffered remote resolution held in the [RemotePlaybackCache].
 ///
 /// Security split, deliberate and load-bearing:
-///  - [key], [source], and the timestamps are **credential-free metadata** —
+///  - [key], [source], and the timestamps are **credential-free metadata** -
 ///    safe to log, persist, and (via [RemoteCacheKey.fileSafeName]) name a file.
 ///  - [streamUri] is the freshly-minted, **token-bearing** stream URL. It lives
 ///    here in memory only. It is never serialized, never logged, never put in a
@@ -27,7 +27,7 @@ class RemoteCacheEntry {
   /// The credential-free identity of the cached track.
   final RemoteCacheKey key;
 
-  /// The minted, authenticated stream URL. **In-memory only** — must never be
+  /// The minted, authenticated stream URL. **In-memory only** - must never be
   /// persisted, logged, or exposed.
   final Uri streamUri;
 

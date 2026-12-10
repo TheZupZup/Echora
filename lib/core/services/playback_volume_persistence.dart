@@ -13,7 +13,7 @@ import 'playback_controller.dart';
 ///
 /// Restore is deliberately one-way and sanitized. [PlaybackPreferences] hands
 /// back a level clamped to 0.0–1.0, and this applies it once at startup before
-/// anything can play — so a corrupt or out-of-range stored value can never
+/// anything can play - so a corrupt or out-of-range stored value can never
 /// reach the audio engine, and a level restored from disk never surprises the
 /// listener mid-track.
 ///
@@ -89,7 +89,7 @@ class PlaybackVolumePersistence {
   }
 
   /// Stops listening, flushes a pending save, and waits for any write already
-  /// in flight — so a level changed just before shutdown is on disk by the time
+  /// in flight - so a level changed just before shutdown is on disk by the time
   /// the app is allowed to exit, whether its debounce had fired yet or not.
   Future<void> dispose() async {
     if (_disposed) return;

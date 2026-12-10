@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# check_dependency_update_files.sh — assert an automatic update only touches
+# check_dependency_update_files.sh - assert an automatic update only touches
 # the files that kind of update is allowed to touch.
 #
 # Linthra runs several automatic updaters (issue #362), and each one writes
@@ -20,13 +20,13 @@
 #
 # The kinds are deliberately separate allowlists rather than one union. A
 # lockfile refresh has no business editing the toolchain pin, and an SDK bump
-# has no business re-resolving the lockfile — that second resolution is a
+# has no business re-resolving the lockfile - that second resolution is a
 # human's call, because the committed pubspec.lock is what the reproducible
 # F-Droid build resolves from (docs/distribution/release-process.md §7). Sharing one list
 # would silently give each updater the other's reach.
 #
 # Note the last two kinds: the AGP and Kotlin pins live in the *same file*, so
-# for those two a filename is not a boundary at all — this guard can only say
+# for those two a filename is not a boundary at all - this guard can only say
 # "settings.gradle changed", not "the AGP updater left Kotlin alone". That
 # second question is answered by scripts/check_toolchain_pin_diff.py, which
 # compares the file's real before/after text and rejects any change outside the
@@ -36,7 +36,7 @@
 # Nothing else is allowed in either kind. In particular an automatic update
 # must never rewrite the constraints in pubspec.yaml, never touch application
 # or test code to make a new version compile, and never go near the release
-# surface — F-Droid metadata, Fastlane, release notes, signing material,
+# surface - F-Droid metadata, Fastlane, release notes, signing material,
 # licenses or the app version. Those are the changes a human decides on, in a
 # PR they wrote.
 #
@@ -50,7 +50,7 @@
 #
 #   1. In the updater itself, before a commit is created at all.
 #   2. In CI, on every `deps/` and `toolchain/` PR, so the boundary is
-#      re-checked against the real PR diff — including anything pushed onto the
+#      re-checked against the real PR diff - including anything pushed onto the
 #      branch afterwards.
 #
 # Usage:
@@ -107,7 +107,7 @@ case "$kind" in
     allowed=("android/gradle/wrapper/gradle-wrapper.properties")
     what="Gradle update" ;;
   agp)
-    # Same file as kotlin below, on purpose — and exactly why this guard is not
+    # Same file as kotlin below, on purpose - and exactly why this guard is not
     # the whole story for these two. See scripts/check_toolchain_pin_diff.py.
     allowed=("android/settings.gradle")
     what="Android Gradle Plugin update" ;;
@@ -164,8 +164,8 @@ fi
   echo
   echo "It must not change dependency constraints (pubspec.yaml), application"
   echo "or test code, the app version, F-Droid metadata, Fastlane files,"
-  echo "release notes, signing files or licenses — nor the file the *other*"
+  echo "release notes, signing files or licenses - nor the file the *other*"
   echo "updater owns. If this update genuinely needs one of those, it is not an"
-  echo "automatic update — a human should open that PR and explain the change."
+  echo "automatic update - a human should open that PR and explain the change."
 } >&2
 exit 1

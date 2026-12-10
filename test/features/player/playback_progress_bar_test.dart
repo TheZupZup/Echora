@@ -14,7 +14,7 @@ const Duration _total = Duration(minutes: 4);
 
 /// Pumps the bar, returning the list every seek lands in.
 ///
-/// Passing [seeks] back in re-pumps the *same* bar with a new [position] — the
+/// Passing [seeks] back in re-pumps the *same* bar with a new [position] - the
 /// widget type and location are unchanged, so the element and its state survive
 /// and the bar sees the update exactly as it would from a position tick.
 Future<List<Duration>> _pumpBar(
@@ -42,7 +42,7 @@ Future<List<Duration>> _pumpBar(
               density: density,
               onSeek: seekable ? seeks.add : null,
               // Keyed so a re-pump with a new position updates this bar rather
-              // than replacing it — the state under test has to survive.
+              // than replacing it - the state under test has to survive.
               key: const Key('progress-bar'),
             ),
           ),
@@ -161,7 +161,7 @@ void main() {
     testWidgets('never animates perpetually, playing or paused',
         (tester) async {
       // The bar lives on the screen users leave open longest, so it must settle
-      // in both states — pumpAndSettle returning is the whole assertion.
+      // in both states - pumpAndSettle returning is the whole assertion.
       await _pumpBar(tester, playing: true);
       await tester.pumpAndSettle();
       expect(tester.binding.hasScheduledFrame, isFalse);
@@ -192,7 +192,7 @@ void main() {
       expect(find.text('1:00'), findsOneWidget);
       expect(find.text('0:00'), findsNothing);
 
-      // The next ticks still carry the pre-seek position — the seek has not
+      // The next ticks still carry the pre-seek position - the seek has not
       // reached playbackStateProvider yet. The bar must not show it.
       for (final Duration stale in <Duration>[
         const Duration(milliseconds: 250),
@@ -506,7 +506,7 @@ void main() {
         (tester) async {
       // A press previews where it landed. If the OS cancels the pointer, or a
       // list under the bar wins the gesture, nothing else takes that preview
-      // back — the bar would read a position playback never went to for as
+      // back - the bar would read a position playback never went to for as
       // long as it lives.
       final seeks =
           await _pumpBar(tester, position: const Duration(minutes: 1));

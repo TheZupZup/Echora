@@ -170,8 +170,8 @@ class _HomeShellState extends ConsumerState<HomeShell> {
   ///
   /// Claimed whatever is drawn over the frame, unlike the queue. A queue
   /// column the user cannot see is no answer, but a tab switch is: it just has
-  /// to be one they can see. So anything on top — Now Playing, a queue sheet,
-  /// a dialog — is cleared first, as the app-level `go` would by replacing the
+  /// to be one they can see. So anything on top - Now Playing, a queue sheet,
+  /// a dialog - is cleared first, as the app-level `go` would by replacing the
   /// route stack, and then the branch is switched so the tab keeps its own
   /// history.
   bool _handleLibraryShortcut() {
@@ -430,7 +430,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           //
           // The mini-player sits below the whole frame rather than inside the
           // content column, so on a desktop window the now-playing bar runs the
-          // full width under the rail — the shape every desktop music player
+          // full width under the rail - the shape every desktop music player
           // has. On phones there is no rail, so nothing about it moves.
           return QueueSidePanelScope(
             available: queuePanelAvailable,

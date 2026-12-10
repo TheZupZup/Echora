@@ -14,8 +14,8 @@ import 'shared_preferences_write.dart';
 /// stored as `{ "<trackId>": <epochMs>, ... }`. The same key/value weight
 /// favourites and the offline-download set use.
 ///
-/// Privacy: only ids and timestamps are written — never a uri, token, or
-/// authenticated URL — and it stays on the device.
+/// Privacy: only ids and timestamps are written - never a uri, token, or
+/// authenticated URL - and it stays on the device.
 class SharedPreferencesLibraryAddedStore implements LibraryAddedStore {
   const SharedPreferencesLibraryAddedStore();
 

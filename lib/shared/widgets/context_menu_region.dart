@@ -4,14 +4,14 @@ import 'package:flutter/services.dart';
 /// Opens a menu on right-click, and on the keyboard's menu key.
 ///
 /// The desktop half of the per-item actions Linthra already has. Every
-/// menu here is the *same* menu the row's 3-dot button opens — same entries,
-/// same state, same commands — so a right-click can never offer something a tap
+/// menu here is the *same* menu the row's 3-dot button opens - same entries,
+/// same state, same commands - so a right-click can never offer something a tap
 /// cannot, or run it differently.
 ///
 /// Keyboard parity comes with it rather than as an afterthought: with the row
 /// focused, the context-menu key (or Shift+F10, which keyboards without one
 /// send) opens the same menu, centred on the row. Key events bubble from the
-/// focused descendant, so a row only has to be focusable — which every tappable
+/// focused descendant, so a row only has to be focusable - which every tappable
 /// row already is.
 ///
 /// Touch is untouched: a long-press is still whatever the child made it, and
@@ -26,7 +26,7 @@ class ContextMenuRegion<T> extends StatelessWidget {
   });
 
   /// Built fresh every time the menu opens, so it reflects the state as it is
-  /// at that moment — downloaded, favorited, what the queue holds.
+  /// at that moment - downloaded, favorited, what the queue holds.
   final List<PopupMenuEntry<T>> Function(BuildContext context) itemBuilder;
 
   final void Function(T value) onSelected;
@@ -50,7 +50,7 @@ class ContextMenuRegion<T> extends StatelessWidget {
         if (event is! KeyDownEvent) return KeyEventResult.ignored;
         // Exact chords only, the way a `SingleActivator` matches. Reading
         // "F10 with Shift somewhere in the mix" also swallowed Ctrl+Shift+F10,
-        // and "the menu key whatever else is held" swallowed Ctrl+Menu —
+        // and "the menu key whatever else is held" swallowed Ctrl+Menu -
         // neither of which anybody presses to open a row menu, and both of
         // which a user can bind as a shortcut. A local handler that
         // eats a chord it was not given is a binding that looks set and never
@@ -95,7 +95,7 @@ class ContextMenuRegion<T> extends StatelessWidget {
     if (overlay is! RenderBox) return;
 
     // showMenu reads its position in the *overlay's* coordinate space, not in
-    // screen coordinates — and the nearest overlay is rarely at the screen
+    // screen coordinates - and the nearest overlay is rarely at the screen
     // origin. Inside the desktop shell it belongs to the branch navigator,
     // which starts after the navigation rail, so handing it a raw global
     // position would slide every menu across by the rail's width and clamp it
@@ -112,8 +112,8 @@ class ContextMenuRegion<T> extends StatelessWidget {
     );
     // The menu is a route and outlives the surface it came from: a resize that
     // crosses a pane threshold takes this region away while the popup is still
-    // up. Whatever the action would reach for — the row's ref, an ancestor to
-    // hang a dialog on — is gone with it, so a pick that lands after that is
+    // up. Whatever the action would reach for - the row's ref, an ancestor to
+    // hang a dialog on - is gone with it, so a pick that lands after that is
     // dropped rather than dispatched into a dead tree.
     if (value != null && context.mounted) onSelected(value);
   }

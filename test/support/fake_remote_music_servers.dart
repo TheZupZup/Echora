@@ -28,7 +28,7 @@ abstract class FakeProviderServer {
 
   /// Every request the server received, in order. This is the *server's own*
   /// side of the boundary, so it deliberately keeps the credential it was sent
-  /// — that is what makes "the engine really fetched with a fresh token"
+  /// - that is what makes "the engine really fetched with a fresh token"
   /// assertable. Nothing here is logged by the app.
   final List<FakeServerRequest> requests = <FakeServerRequest>[];
 
@@ -45,7 +45,7 @@ abstract class FakeProviderServer {
   /// The status a failing stream request answers with.
   int streamFailureStatus = 503;
 
-  /// When true, every request has its socket destroyed instead of answered —
+  /// When true, every request has its socket destroyed instead of answered -
   /// what a sleeping NAS looks like to an HTTP client: a transport failure,
   /// never a status.
   bool refuseConnections = false;
@@ -75,7 +75,7 @@ abstract class FakeProviderServer {
   /// own error text, which quotes the URL it was fetching, and
   /// `classifyEngineError` reads that text for `401` / `403` to tell an expired
   /// session from a dropped connection. Land on port 40123 and a transient drop
-  /// is classified as an expired session, so the bounded retry never runs — a
+  /// is classified as an expired session, so the bounded retry never runs - a
   /// flake with nothing to do with the code under test. One in a few hundred
   /// binds, which is exactly often enough to be miserable, so it is ruled out
   /// here instead.
@@ -375,8 +375,8 @@ const String syntheticPlexToken = 'synthetic-plex-token-0003';
 
 /// A Plex Media Server that answers the three calls playback makes: the session
 /// check (`GET /identity`), the two-step Part lookup
-/// (`GET /library/metadata/<ratingKey>`) — both with the token in the
-/// `X-Plex-Token` *header* — and the Part fetch itself, where the token rides
+/// (`GET /library/metadata/<ratingKey>`) - both with the token in the
+/// `X-Plex-Token` *header* - and the Part fetch itself, where the token rides
 /// in the *query* because the engine cannot set headers.
 class FakePlexServer extends FakeProviderServer {
   FakePlexServer({
@@ -392,7 +392,7 @@ class FakePlexServer extends FakeProviderServer {
   /// Rating keys that exist; empty means "every key exists".
   final Set<String> knownRatingKeys;
 
-  /// Rating keys whose item carries no playable Part — the "nothing to
+  /// Rating keys whose item carries no playable Part - the "nothing to
   /// direct-play" outcome, distinct from a vanished item.
   final Set<String> itemsWithoutPart;
 

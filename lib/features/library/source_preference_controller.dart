@@ -15,7 +15,7 @@ import '../../data/repositories/preferred_source_store_provider.dart';
 /// signed-in behaviour. The choice is loaded from the [DefaultProviderStore] at
 /// startup and persisted on every change, so it survives a restart. Until the
 /// async load lands the controller serves `null` (Automatic), which only affects
-/// *which* duplicate is preferred — never whether a row is de-duplicated — so a
+/// *which* duplicate is preferred - never whether a row is de-duplicated - so a
 /// brief default is harmless.
 class DefaultProviderController extends Notifier<String?> {
   bool _loadStarted = false;
@@ -68,18 +68,18 @@ final defaultProviderControllerProvider =
 ///
 /// Two inputs feed the result:
 ///
-///  * **Automatic order** — the server the user most recently signed into is
+///  * **Automatic order** - the server the user most recently signed into is
 ///    promoted to the front ([markPreferred], called on a successful Jellyfin /
 ///    Subsonic sign-in) and persisted across restarts ([PreferredSourceStore]).
 ///    This is the behaviour Linthra has always had.
-///  * **Explicit default** — when the user picks a default provider in Settings
+///  * **Explicit default** - when the user picks a default provider in Settings
 ///    ([DefaultProviderController]), that source is *pinned to the head* of the
 ///    preference. A later sign-in still updates the automatic order underneath
 ///    (so switching back to Automatic restores it), but it never displaces an
 ///    explicit pin.
 ///
 /// Either way the result is a *total*, deterministic order, so the same catalog
-/// always resolves to the same preferred source — and when the preferred source
+/// always resolves to the same preferred source - and when the preferred source
 /// does not have a given song, [unifyTracks] simply orders that song's real
 /// candidates by the rest of the preference, falling back to the next available
 /// copy.
@@ -90,7 +90,7 @@ class SourcePreferenceController extends Notifier<SourcePriority> {
 
   /// The latest explicit default, cached from [build] so async callbacks
   /// (`_loadAutomaticOrder`, `markPreferred`) can fold it in without re-reading
-  /// the watched provider — illegal while a dependency change is pending a
+  /// the watched provider - illegal while a dependency change is pending a
   /// rebuild. [build] re-runs (and refreshes this) whenever the choice changes.
   String? _explicit;
 
@@ -177,7 +177,7 @@ class SourcePreferenceController extends Notifier<SourcePriority> {
 }
 
 /// The user's live source preference. The unified-library providers watch this
-/// so a freshly-preferred server — or a freshly-chosen default — is reflected
+/// so a freshly-preferred server - or a freshly-chosen default - is reflected
 /// without a manual refresh.
 final librarySourcePriorityProvider =
     NotifierProvider<SourcePreferenceController, SourcePriority>(

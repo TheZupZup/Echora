@@ -6,7 +6,7 @@ import '../models/track.dart';
 ///
 /// A whole-library `upsertCatalog` of a big remote library (≈1000+ tracks)
 /// serializes every row to the database isolate in one burst and only becomes
-/// visible once the entire payload lands — so nothing appears until the very
+/// visible once the entire payload lands - so nothing appears until the very
 /// end. Writing in chunks instead lets the library be read (and shown) as it
 /// fills, and keeps each main-isolate serialization step small enough to stay
 /// responsive.

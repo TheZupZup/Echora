@@ -15,7 +15,7 @@ import 'cast_transport.dart';
 /// The real [CastService]: it owns cast *state*, the playback *handoff*, and the
 /// receiver's reported playback status, delegating only the network-touching
 /// plumbing (discovery, the cast session, transport commands) to a
-/// [CastTransport]. That split is deliberate — every decision this class makes
+/// [CastTransport]. That split is deliberate - every decision this class makes
 /// is unit-tested with a fake transport, while the one untestable adapter
 /// ([ChromecastCastTransport]) stays thin.
 ///
@@ -34,7 +34,7 @@ import 'cast_transport.dart';
 ///
 /// It no longer pauses or resumes the local engine itself: that decision belongs
 /// to the [ActivePlaybackController], which reacts to [CastState.isCasting]. In
-/// particular it never auto-starts local playback when a session ends — the
+/// particular it never auto-starts local playback when a session ends - the
 /// device returns to a paused, in-sync state instead of surprise-playing.
 ///
 /// Security: the resolved URL, which carries the server credential, never
@@ -65,7 +65,7 @@ class DefaultCastService implements CastService {
 
   static const String localFileLimitation =
       'This track is a local file. Casting plays streamed (Jellyfin/Subsonic) '
-      "tracks only — a receiver can't reach files on this device.";
+      "tracks only - a receiver can't reach files on this device.";
 
   static const String volumeCommandFailed =
       "Couldn't change the cast volume. Playback is unaffected.";
@@ -121,7 +121,7 @@ class DefaultCastService implements CastService {
 
   /// The provider-namespaced [Track.uri] of the track currently loaded on the
   /// receiver, so a re-emission of the *same* track (a duplicate stream event, a
-  /// metadata refresh) is a no-op instead of a needless re-resolve + reload —
+  /// metadata refresh) is a no-op instead of a needless re-resolve + reload -
   /// which would restart playback on the receiver and re-mint a stream URL. Keyed
   /// by uri (not the bare id) so switching to another provider's copy that shares
   /// a server-side id (`jellyfin:101` → `subsonic:101`) still reloads the
@@ -345,7 +345,7 @@ class DefaultCastService implements CastService {
     }
 
     // Already streaming this exact track on the receiver: a duplicate emission
-    // (or a metadata-only change carrying the same track) must not reload — that
+    // (or a metadata-only change carrying the same track) must not reload - that
     // would restart receiver playback and re-resolve the stream URL for nothing.
     // Compare by uri so a different provider's same-id copy still reloads.
     if (_state.isCasting && _castingTrackUri == track.uri) return;
@@ -432,8 +432,8 @@ class DefaultCastService implements CastService {
     // loading status (position and duration reset to zero) for the just-loaded
     // media: the receiver starts every LOAD at the beginning, so carrying the
     // previous track's position/duration forward would make the phone briefly
-    // show the new track at the old track's progress — a visible desync on
-    // next/previous and on repeat-advance while casting — until the receiver's
+    // show the new track at the old track's progress - a visible desync on
+    // next/previous and on repeat-advance while casting - until the receiver's
     // first MEDIA_STATUS for the new media arrives.
     _emitPlayback(const CastPlaybackStatus(status: PlaybackStatus.loading));
     _emit(_connected(device, isCasting: true));
@@ -483,7 +483,7 @@ class DefaultCastService implements CastService {
       // The receiver confirms with a status push that updates [_volume]; no
       // optimistic write is needed.
     } catch (_) {
-      // A failed volume command must never break playback — surface a calm
+      // A failed volume command must never break playback - surface a calm
       // notice and leave the session/handoff untouched.
       _emitVolumeError();
     }

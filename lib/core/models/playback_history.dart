@@ -5,7 +5,7 @@ import 'track.dart';
 
 /// Why a track left the player.
 ///
-/// Both count as "recently played" — the distinction is for the listener, not
+/// Both count as "recently played" - the distinction is for the listener, not
 /// for the model: "I skipped that, let me hear it properly" and "that was good,
 /// play it again" are different intents, and the row says which one it was.
 enum PlaybackHistoryOutcome {
@@ -19,7 +19,7 @@ enum PlaybackHistoryOutcome {
 
 /// One entry in the recent-playback history.
 ///
-/// Carries a catalog [Track] — the same logical identity the queue and the
+/// Carries a catalog [Track] - the same logical identity the queue and the
 /// crash-safe session store hold (provider-namespaced uri, title, artist,
 /// album, artwork reference). Never a resolved or authenticated stream URL:
 /// [PlaybackHistory.record] refuses anything that is not a logical identity, so
@@ -62,7 +62,7 @@ class PlaybackHistoryEntry {
 /// This is **not** the queue. `PlaybackQueue.history` is the already-played
 /// *prefix of the current queue*: it is how you step back inside the queue you
 /// are in, and it disappears the moment a new queue replaces it. This is the
-/// other thing — what actually played recently, across queues — which is what
+/// other thing - what actually played recently, across queues - which is what
 /// "recently completed/skipped tracks" means and what a desktop queue pane has
 /// the room to show.
 ///
@@ -76,7 +76,7 @@ class PlaybackHistoryEntry {
 ///    authenticated URL persisted" rule is satisfied by there being no store at
 ///    all rather than by sanitising one.
 ///  * **Logical identity only.** [record] rejects a track whose uri is not a
-///    logical one ([isLogicalTrackUri] — the same guard the crash-safe session
+///    logical one ([isLogicalTrackUri] - the same guard the crash-safe session
 ///    store uses), so an `http(s)://` stream URL or a token-bearing uri can
 ///    never become an entry. Replaying an entry therefore *has* to go back
 ///    through the normal resolver, because the history has nothing playable in
@@ -92,7 +92,7 @@ class PlaybackHistory {
 
   /// The retention bound: how many recently played tracks are kept.
   ///
-  /// 50 is deliberately a couple of albums' worth — enough to answer "what was
+  /// 50 is deliberately a couple of albums' worth - enough to answer "what was
   /// that song twenty minutes ago", small enough that the list stays scannable
   /// and its memory cost stays a rounding error next to the catalog itself. It
   /// is a hard cap, not a hint: [record] trims on every write.

@@ -20,8 +20,8 @@ abstract final class UDisks {
   /// Per-drive properties: what media the drive takes, and what is in it.
   static const String driveInterface = 'org.freedesktop.UDisks2.Drive';
 
-  /// Per-block-device properties. Read for exactly two of them — the kernel
-  /// device node and which drive it belongs to — so a drive can be given a
+  /// Per-block-device properties. Read for exactly two of them - the kernel
+  /// device node and which drive it belongs to - so a drive can be given a
   /// handle a later PR can open.
   static const String blockInterface = 'org.freedesktop.UDisks2.Block';
 
@@ -78,7 +78,7 @@ typedef UDisksObjectTable = Map<String, Map<String, Map<String, DBusValue>>>;
 ///
 /// A record rather than a class because it is a decoded row and nothing more:
 /// it has no identity, no behaviour, and it never leaves this file's
-/// neighbourhood — [udisksOpticalDiscState] turns it into an
+/// neighbourhood - [udisksOpticalDiscState] turns it into an
 /// [OpticalDiscState] and the model takes over from there.
 typedef UDisksDriveProperties = ({
   List<String> mediaCompatibility,
@@ -97,8 +97,8 @@ typedef UDisksDriveProperties = ({
 /// carries only the properties that moved, and a distribution may be running a
 /// version older or newer than the one this was written against. A missing
 /// property is therefore normal traffic, not corruption. Every absent or
-/// wrongly-typed value falls back to the reading that claims the least —
-/// no media, not optical, no tracks — so an incomplete map can only ever make
+/// wrongly-typed value falls back to the reading that claims the least -
+/// no media, not optical, no tracks - so an incomplete map can only ever make
 /// Linthra say "nothing here", never invent a disc.
 UDisksDriveProperties udisksDrivePropertiesFrom(
   Map<String, DBusValue> properties,
@@ -118,7 +118,7 @@ UDisksDriveProperties udisksDrivePropertiesFrom(
 /// Three independent signals, because no single one holds for every drive:
 ///
 ///  * `MediaCompatibility` lists what the drive *accepts*, so it identifies an
-///    empty drive — the common case, and the one a "you have a CD drive"
+///    empty drive - the common case, and the one a "you have a CD drive"
 ///    message depends on.
 ///  * `Media` names what is in the drive right now, which covers a drive whose
 ///    enclosure reports no compatibility list at all (cheap USB caddies do
@@ -146,7 +146,7 @@ bool isUDisksOpticalDrive(UDisksDriveProperties properties) {
 /// [OpticalDiscState.otherMedia] no matter what is inside that filesystem.
 /// Nothing in this path looks at a mount point, a directory listing or a file
 /// extension, so a mounted disc of MP3s can never be mistaken for CD-DA and a
-/// CD-DA disc — which has no filesystem to mount — is never missed for want of
+/// CD-DA disc - which has no filesystem to mount - is never missed for want of
 /// one.
 ///
 /// The ordering of the checks is the whole rule:
@@ -257,7 +257,7 @@ int _unsigned(DBusValue? value) {
 /// A block that is a partition is skipped, so a drive is identified by
 /// `/dev/sr0` rather than by a partition of whatever disc happens to be in it
 /// today. When a drive still has several candidate blocks, the lexicographi-
-/// cally smallest node wins — an arbitrary rule, chosen only so that two reads
+/// cally smallest node wins - an arbitrary rule, chosen only so that two reads
 /// of an unchanged machine produce equal snapshots instead of flapping.
 ///
 /// The result is sorted by [OpticalDrive.id] for the same reason: object-map

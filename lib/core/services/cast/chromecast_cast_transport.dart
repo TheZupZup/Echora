@@ -13,7 +13,7 @@ import 'cast_transport.dart';
 
 /// The one place the `cast` package is touched. It implements [CastTransport]
 /// over the package's pure-Dart Google Cast v2 protocol (mDNS discovery via
-/// `bonsoir`, a TLS socket, protobuf framing) — no Google Play Services and no
+/// `bonsoir`, a TLS socket, protobuf framing) - no Google Play Services and no
 /// proprietary Cast SDK, which is what keeps casting F-Droid/open-source
 /// compatible.
 ///
@@ -31,7 +31,7 @@ import 'cast_transport.dart';
 /// [UnavailableCastService]); reaching one means the wiring regressed, which is
 /// why it is an [Error] and not a state the UI renders. See [CastContainment].
 class ChromecastCastTransport implements CastTransport {
-  /// The published "Default Media Receiver" app id — a generic player that
+  /// The published "Default Media Receiver" app id - a generic player that
   /// streams a media URL with no custom receiver app to host.
   static const String _defaultMediaReceiverAppId = 'CC1AD845';
 
@@ -145,7 +145,7 @@ class _ChromecastSessionHandle implements CastSessionHandle {
     // fresh mediaSessionId and reports the new track's own duration. Forget the
     // previous track's session id and duration so a poll between this LOAD and
     // the first MEDIA_STATUS can't address the old media (or report its stale
-    // duration/`FINISHED`) — which would desync the phone or trigger a spurious
+    // duration/`FINISHED`) - which would desync the phone or trigger a spurious
     // skip on track change while casting.
     _mediaSessionId = null;
     _lastDuration = Duration.zero;
@@ -222,7 +222,7 @@ class _ChromecastSessionHandle implements CastSessionHandle {
   ///
   /// `CastSession.sendMessage` targets the media app's transport id once the
   /// app has launched, but volume/receiver-status commands must reach the
-  /// platform receiver — so this goes through the socket with an explicit
+  /// platform receiver - so this goes through the socket with an explicit
   /// `receiver-0` destination (the virtual connection to it was opened when the
   /// session connected).
   void _sendToReceiver(Map<String, dynamic> payload) {

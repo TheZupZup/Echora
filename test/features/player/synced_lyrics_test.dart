@@ -125,7 +125,7 @@ void main() {
         (tester) async {
       // The highlight is throttled to line changes (it follows the active-line
       // index, not the raw position), so several ticks within one line must
-      // leave the same line highlighted — correctness is preserved while the
+      // leave the same line highlighted - correctness is preserved while the
       // synced list avoids rebuilding on every ~4 Hz tick.
       final controller = FakePlaybackController(
           initial: _playingAt(const Duration(seconds: 11)));

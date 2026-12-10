@@ -578,15 +578,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrecacheIntro =>
-      'Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.';
+      'Linthra quietly caches the next few tracks in your queue so they play instantly - even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.';
 
   @override
   String get settingsPrecacheOff =>
-      'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.';
+      'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own - streaming still works, and any song you explicitly download stays available offline.';
 
   @override
   String get settingsPrecacheKeep =>
-      'To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.';
+      'To keep a song for good, use \"Keep offline\" on a download - pinned tracks are protected and never removed automatically.';
 
   @override
   String get settingsPrecacheToggle => 'Pre-cache upcoming tracks';
@@ -606,7 +606,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCacheIntro =>
-      'Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)';
+      'Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first - your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)';
 
   @override
   String get settingsCacheChangeLimit => 'Change limit';
@@ -684,7 +684,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceIconUpdated =>
-      'Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.';
+      'Launcher icon updated. Some launchers take a few seconds - or a refresh - to show the new icon.';
 
   @override
   String get appearanceIdea =>
@@ -695,7 +695,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceIntroCustom =>
-      'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only — never how Linthra plays, syncs, or stores your music.';
+      'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only - never how Linthra plays, syncs, or stores your music.';
 
   @override
   String get appearanceIntro =>
@@ -721,7 +721,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportOptional =>
-      'Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking — support simply helps the project keep going.';
+      'Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking - support simply helps the project keep going.';
 
   @override
   String get supportNoAds => 'No ads. No tracking. No locked core features.';
@@ -750,7 +750,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportAllFree =>
-      'All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette — never change how the app plays, syncs, caches, or connects to your music.';
+      'All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette - never change how the app plays, syncs, caches, or connects to your music.';
 
   @override
   String get supportSponsorAccount => 'GitHub Sponsor account';
@@ -1015,11 +1015,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerJellyfinUnreachable =>
-      'Your Jellyfin server can\'t be reached right now, so its tracks are hidden from your library. Nothing was deleted — they come back automatically when the server is reachable again. Downloaded tracks stay playable.';
+      'Your Jellyfin server can\'t be reached right now, so its tracks are hidden from your library. Nothing was deleted - they come back automatically when the server is reachable again. Downloaded tracks stay playable.';
 
   @override
   String get providerJellyfinRejected =>
-      'Your Jellyfin server rejected this sign-in, so its tracks are hidden from your library. Nothing was deleted — sign in again to restore them. Downloaded tracks stay playable.';
+      'Your Jellyfin server rejected this sign-in, so its tracks are hidden from your library. Nothing was deleted - sign in again to restore them. Downloaded tracks stay playable.';
 
   @override
   String get providerJellyfinName => 'Jellyfin';
@@ -1069,7 +1069,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerJellyfinNew =>
-      'This is a newer major version of Jellyfin than Linthra has been tested against. Streaming should still work — please report any issues.';
+      'This is a newer major version of Jellyfin than Linthra has been tested against. Streaming should still work - please report any issues.';
 
   @override
   String get providerSyncing => 'Syncing…';
@@ -1083,7 +1083,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerSyncUnfinishedKept =>
-      'Connected — the library sync didn\'t finish, but your existing music is still available.';
+      'Connected - the library sync didn\'t finish, but your existing music is still available.';
 
   @override
   String get providerSyncUnfinished =>
@@ -1106,7 +1106,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerSubsonicTokenNote =>
-      'Your password is never stored — only a derived token is kept.';
+      'Your password is never stored - only a derived token is kept.';
 
   @override
   String get providerSubsonicName => 'Navidrome / Subsonic';
@@ -1171,14 +1171,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerPlexBrowserHint =>
-      'Sign in with your Plex account in the browser — no token needed. Linthra never sees your password and stores only the access token Plex grants, encrypted on this device.';
+      'Sign in with your Plex account in the browser - no token needed. Linthra never sees your password and stores only the access token Plex grants, encrypted on this device.';
 
   @override
   String get providerPlexManual => 'Manual setup (advanced)';
 
   @override
   String get providerPlexManualHint =>
-      'Already have an X-Plex-Token? Paste the server address and the token — it is stored encrypted on this device and never shown again.';
+      'Already have an X-Plex-Token? Paste the server address and the token - it is stored encrypted on this device and never shown again.';
 
   @override
   String get providerPlexToken => 'Plex token';
@@ -1210,7 +1210,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerPlexChooseUserHint =>
-      'Pick the profile to use on this device — only its library is synced, so onboarding stays fast.';
+      'Pick the profile to use on this device - only its library is synced, so onboarding stays fast.';
 
   @override
   String get providerPlexOwner => 'Account owner';
@@ -1225,7 +1225,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerPlexPinHint =>
-      'This Plex profile is protected — enter its PIN to switch into it.';
+      'This Plex profile is protected - enter its PIN to switch into it.';
 
   @override
   String get providerPlexPin => 'Profile PIN';
@@ -1248,7 +1248,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerPlexChooseServerHint =>
-      'Your account can reach more than one server — pick the one with your music.';
+      'Your account can reach more than one server - pick the one with your music.';
 
   @override
   String providerPlexServerVersion(String version) {
@@ -1290,7 +1290,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerPlexNoneSelected =>
-      'No libraries selected yet — select at least one to play its music.';
+      'No libraries selected yet - select at least one to play its music.';
 
   @override
   String get providerScanning => 'Scanning…';
@@ -1309,7 +1309,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get providerAbsIntro =>
-      'Connect your self-hosted Audiobookshelf server to browse your audiobooks. Your password is never stored — only the sign-in token the server returns is kept, in encrypted storage. This connection is separate from your music sources.';
+      'Connect your self-hosted Audiobookshelf server to browse your audiobooks. Your password is never stored - only the sign-in token the server returns is kept, in encrypted storage. This connection is separate from your music sources.';
 
   @override
   String get providerAbsUrlHint => 'https://audiobooks.example.com';
@@ -1681,7 +1681,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$down of $total folders couldn\'t be read.',
       one: '1 of $total folders couldn\'t be read.',
     );
-    return '$_temp0 Their music stays in your library — reconnect the drive or select the folder again, then rescan.';
+    return '$_temp0 Their music stays in your library - reconnect the drive or select the folder again, then rescan.';
   }
 
   @override
@@ -1715,7 +1715,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get localHintSdCards => ' — common with SD cards';
+  String get localHintSdCards => ' - common with SD cards';
 
   @override
   String localHintNoAudio(String chooser) {
@@ -1737,7 +1737,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localBlurbDesktop =>
-      'Play music from folders on this computer or on external drives. Add as many as you like — they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.';
+      'Play music from folders on this computer or on external drives. Add as many as you like - they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.';
 
   @override
   String get localPrivacy => 'Privacy & permissions';
@@ -1797,22 +1797,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bugIntro =>
-      'Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device — review it before sharing, then copy it or open a prefilled GitHub issue.';
+      'Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device - review it before sharing, then copy it or open a prefilled GitHub issue.';
 
   @override
   String get bugCopiedReview => 'Bug report copied. Review it before sharing.';
 
   @override
   String get bugCopiedPaste =>
-      'Bug report copied — paste it into an email, chat, or issue.';
+      'Bug report copied - paste it into an email, chat, or issue.';
 
   @override
   String get bugOpeningIssue =>
-      'Opening a prefilled issue — review and submit it yourself.';
+      'Opening a prefilled issue - review and submit it yourself.';
 
   @override
   String get bugBrowserFailed =>
-      'Couldn\'t open the browser — issue link copied instead.';
+      'Couldn\'t open the browser - issue link copied instead.';
 
   @override
   String get bugSaveDialog => 'Save bug report';
@@ -1871,7 +1871,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bugOnDevice =>
-      'The report is generated on your device. Review it before sharing — nothing is sent anywhere automatically.';
+      'The report is generated on your device. Review it before sharing - nothing is sent anywhere automatically.';
 
   @override
   String get bugIncludePlayback => 'Include playback state';
@@ -1919,7 +1919,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get diagIntro =>
-      'Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs — just versions, connection state, server host, counts, and feature status.';
+      'Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs - just versions, connection state, server host, counts, and feature status.';
 
   @override
   String get diagCopy => 'Copy diagnostics';
@@ -1937,7 +1937,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linuxDiagIntro =>
-      'What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names — only the audio subsystem and the kind of output.';
+      'What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names - only the audio subsystem and the kind of output.';
 
   @override
   String get linuxDiagCopy => 'Copy playback report';
@@ -2351,11 +2351,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get iconBlackWhiteHint =>
-      'Strictly black and white — pure, high-contrast, minimal.';
+      'Strictly black and white - pure, high-contrast, minimal.';
 
   @override
   String get customThemeIntro =>
-      'Choose separate colors for Linthra’s identity and playback accent. This changes appearance only — never music features.';
+      'Choose separate colors for Linthra’s identity and playback accent. This changes appearance only - never music features.';
 
   @override
   String get customThemeUse => 'Use custom palette';
@@ -3095,7 +3095,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ctrlJellyfinNotJellyfin =>
-      'That address responded, but it doesn\'t look like a Jellyfin server. Double-check the URL — if you use Cloudflare, confirm the domain points to your Jellyfin instance.';
+      'That address responded, but it doesn\'t look like a Jellyfin server. Double-check the URL - if you use Cloudflare, confirm the domain points to your Jellyfin instance.';
 
   @override
   String ctrlJellyfinServerError(int status) {
@@ -3141,7 +3141,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ctrlJellyfinSyncEmpty =>
-      'Your Jellyfin library looks empty — nothing to sync yet.';
+      'Your Jellyfin library looks empty - nothing to sync yet.';
 
   @override
   String ctrlJellyfinSynced(String parts) {
@@ -3162,7 +3162,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ctrlJellyfinSyncPartial =>
-      'Your server is connected, but the library could not be fully synced just now. Your existing music is still here — try again in a moment.';
+      'Your server is connected, but the library could not be fully synced just now. Your existing music is still here - try again in a moment.';
 
   @override
   String get ctrlJellyfinSyncRetry =>
@@ -3239,7 +3239,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ctrlSubsonicNotSubsonic =>
-      'That address responded, but it doesn\'t look like a Subsonic-compatible server (such as Navidrome). Double-check the URL — point it at the server root, not a sub-page.';
+      'That address responded, but it doesn\'t look like a Subsonic-compatible server (such as Navidrome). Double-check the URL - point it at the server root, not a sub-page.';
 
   @override
   String get ctrlSubsonicServerError =>
@@ -3307,7 +3307,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ctrlSubsonicSyncEmpty =>
-      'Your library looks empty — nothing to sync yet.';
+      'Your library looks empty - nothing to sync yet.';
 
   @override
   String get ctrlSubsonicSyncedLibrary => 'Synced your library.';
@@ -3450,7 +3450,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ctrlPlexNotPlex =>
-      'That address responded, but it doesn\'t look like a Plex Media Server. Double-check the URL — point it at the server root (Plex normally listens on port 32400).';
+      'That address responded, but it doesn\'t look like a Plex Media Server. Double-check the URL - point it at the server root (Plex normally listens on port 32400).';
 
   @override
   String ctrlPlexServerError(int status) {
@@ -3522,11 +3522,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ctrlPlexSyncNoLibraries =>
-      'No music libraries are selected — choose at least one above to sync its music.';
+      'No music libraries are selected - choose at least one above to sync its music.';
 
   @override
   String get ctrlPlexSyncNoTracks =>
-      'Your selected libraries have no tracks yet — nothing to sync.';
+      'Your selected libraries have no tracks yet - nothing to sync.';
 
   @override
   String ctrlPlexSyncUpToDate(String tracks) {
@@ -4016,7 +4016,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localMusicNoneMaybeBlocked =>
-      'No music found. Linthra may not have access to that folder — try selecting it again.';
+      'No music found. Linthra may not have access to that folder - try selecting it again.';
 
   @override
   String get localMusicNoneInFolders =>
@@ -4126,7 +4126,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportActionSponsorsHint =>
-      'Sponsor Linthra on GitHub — one-off or monthly.';
+      'Sponsor Linthra on GitHub - one-off or monthly.';
 
   @override
   String get supportActionModelTitle => 'Funding & supporter model';
@@ -4140,7 +4140,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supportActionSourceHint =>
-      'Linthra is open source — read, build, and contribute.';
+      'Linthra is open source - read, build, and contribute.';
 
   @override
   String get supportActionPlayTitle => 'Become a supporter';

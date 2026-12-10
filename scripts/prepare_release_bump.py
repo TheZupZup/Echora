@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""prepare_release_bump.py — prepare a Linthra release version bump.
+"""prepare_release_bump.py - prepare a Linthra release version bump.
 
 Updates every file that must agree on the release version:
 
@@ -9,7 +9,7 @@ Updates every file that must agree on the release version:
   * metadata/io.github.thezupzup.linthra.yml                (F-Droid CurrentVersion/Code)
   * linux/packaging/<app-id>.metainfo.xml                   (AppStream <release>)
 
-Then prints the next safe command — the release preflight — so a contributor
+Then prints the next safe command - the release preflight - so a contributor
 running the script locally sees the same workflow the GitHub Action runs.
 
 This script does NOT create a git tag, push anything, build the APK/AAB, or
@@ -20,7 +20,7 @@ Usage:
 
     python3 scripts/prepare_release_bump.py 0.1.0-alpha.37
     python3 scripts/prepare_release_bump.py 0.1.0-alpha.37 \
-        --changelog "Linthra 0.1.0-alpha.37 — fixed X."
+        --changelog "Linthra 0.1.0-alpha.37 - fixed X."
     python3 scripts/prepare_release_bump.py 0.1.0-alpha.37 --force-changelog
     python3 scripts/prepare_release_bump.py 0.1.0-alpha.37 --keep-changelog
     python3 scripts/prepare_release_bump.py 0.1.0-alpha.37 --release-date 2026-09-09
@@ -40,7 +40,7 @@ import re
 import sys
 from pathlib import Path
 
-# Encoding rules — must match tool/version_from_tag.dart and the bash twin
+# Encoding rules - must match tool/version_from_tag.dart and the bash twin
 # scripts/release_preflight.sh. Drift is caught by
 # test/tooling/prepare_release_bump_test.dart against the same corpus.
 _MAJOR_WEIGHT = 10_000_000
@@ -150,7 +150,7 @@ def update_app_info(path, version_name):
     if not matches:
         raise VersionError(
             "Could not find `_devVersionName = '...'` in {}. Refusing to "
-            "guess — fix the file by hand and re-run.".format(path)
+            "guess - fix the file by hand and re-run.".format(path)
         )
     if len(matches) != 1:
         raise VersionError(
@@ -167,12 +167,12 @@ def update_app_info(path, version_name):
 def default_changelog(version_name):
     """The safe placeholder Fastlane changelog used when the input is empty."""
     return (
-        "Linthra {name} — maintenance update.\n"
+        "Linthra {name} - maintenance update.\n"
         "\n"
         "No app feature, permission, or behavior change in this build. See the\n"
         "GitHub release notes for any build/packaging details.\n"
         "\n"
-        "Still an alpha — expect rough edges. Not on F-Droid yet.\n"
+        "Still an alpha - expect rough edges. Not on F-Droid yet.\n"
     ).format(name=version_name)
 
 
@@ -180,7 +180,7 @@ def create_changelog(path, version_name, body, allow_overwrite, keep_existing):
     """Write the Fastlane changelog at `path`.
 
     Returns True if the file was created or changed. Raises if the file already
-    exists with different content and `allow_overwrite` is False — the workflow
+    exists with different content and `allow_overwrite` is False - the workflow
     must opt into clobbering an existing changelog.
 
     `keep_existing` leaves a changelog that is already there exactly as it is.
@@ -284,7 +284,7 @@ def update_fdroid_metadata(path, version_name, version_code):
     Without VercodeOperation the canonical base versionCode is used unchanged.
 
     Returns True if the file changed. If the file does not exist, returns False
-    silently — the repo may not carry the draft F-Droid entry. The Builds block
+    silently - the repo may not carry the draft F-Droid entry. The Builds block
     is intentionally left untouched.
     """
     if not path.exists():

@@ -11,7 +11,7 @@ import 'favorites_controller.dart';
 /// The Favorites library view: every track the user has liked, local or
 /// Jellyfin. Reads entirely from [favoriteTracksProvider] and reuses the same
 /// [AlphabetTrackList]/`TrackTile` rows as the main library, so tapping a
-/// favourite plays it and queues the rest behind it — unchanged from the
+/// favourite plays it and queues the rest behind it - unchanged from the
 /// library. Shows an honest empty state when nothing is favourited yet.
 class FavoritesScreen extends ConsumerWidget {
   const FavoritesScreen({super.key});

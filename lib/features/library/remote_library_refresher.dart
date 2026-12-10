@@ -10,7 +10,7 @@ import '../../data/repositories/playlist_repository_provider.dart';
 /// It is deliberately lightweight and battery-friendly: it only reconciles the
 /// cheap account state (playlists + starred/favourite tracks), **never** a full
 /// library re-scan, and it is throttled so the natural UI triggers that call it
-/// — app resume, opening the Playlists screen, opening a provider's settings —
+/// - app resume, opening the Playlists screen, opening a provider's settings -
 /// can fire freely without hammering the server. There is no background work and
 /// no polling timer: a refresh only happens in response to something the user
 /// did. Both underlying refreshes are non-throwing and offline-tolerant, so a

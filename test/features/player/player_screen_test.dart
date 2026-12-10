@@ -193,7 +193,7 @@ void main() {
     testWidgets('a track change drops a seek the previous track was holding',
         (tester) async {
       // The two songs are as alike as the playback state can make them: exactly
-      // the same length, and the same *bare* id — which is legal, because ids
+      // the same length, and the same *bare* id - which is legal, because ids
       // are only unique within a provider (see `Track.==`). Nothing but the
       // provider-namespaced uri separates them, so nothing but the uri can tell
       // the bar it is looking at a different song.

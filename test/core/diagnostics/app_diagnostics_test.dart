@@ -245,7 +245,7 @@ void main() {
 
       expect(report, contains('Playback output: local'));
       expect(report, contains('Playback state: playing'));
-      // A hash tag — never a raw id, title, or URI.
+      // A hash tag - never a raw id, title, or URI.
       expect(report, contains('Current track: id#1a2b3c'));
     });
 
@@ -502,7 +502,7 @@ void main() {
       expect(report, isNot(contains('Local folder access:')));
     });
 
-    test('reports a not-persisted SAF grant — the removable-SD signal', () {
+    test('reports a not-persisted SAF grant - the removable-SD signal', () {
       final String report = AppDiagnostics.report(
         const AppDiagnosticsData(
           appVersion: '0.1.0',

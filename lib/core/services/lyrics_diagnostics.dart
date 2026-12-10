@@ -11,7 +11,7 @@ import 'playback_diagnostics.dart';
 /// report like "no lyrics on Navidrome" is diagnosable from a debug log. It is
 /// silent in release builds and, by construction, can only emit non-secret
 /// metadata: the API has no parameter for a token, credential, URL, or error
-/// *message* (a raw transport error can embed a host or query string) — a
+/// *message* (a raw transport error can embed a host or query string) - a
 /// failure is recorded as the error's runtime type only, and the track id is
 /// hashed before it is ever included.
 abstract final class LyricsDiagnostics {
@@ -49,7 +49,7 @@ abstract final class LyricsDiagnostics {
 
   /// Builds the one-line, secret-free description [lookedUp] logs. Pure and
   /// public so a test can assert it carries the diagnostic fields and leaks no
-  /// secret (it cannot — there is no parameter for one, and the id is
+  /// secret (it cannot - there is no parameter for one, and the id is
   /// redacted).
   static String describe({
     required String source,

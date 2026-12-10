@@ -30,7 +30,7 @@ class FakePlaylistRepository implements PlaylistRepository {
   Stream<List<Playlist>> get playlistsStream =>
       Stream<List<Playlist>>.value(playlists);
 
-  // Editing/sync surface — not exercised by the media browser, so it throws to
+  // Editing/sync surface - not exercised by the media browser, so it throws to
   // fail loudly if a test ever depends on it.
   @override
   Future<Playlist> createPlaylist(
@@ -148,7 +148,7 @@ class FakeDownloadRepository implements DownloadRepository {
   @override
   Future<List<String>> downloadedTrackKeys() async => _keys.toList();
 
-  // Download lifecycle surface — not exercised by the media browser, so it
+  // Download lifecycle surface - not exercised by the media browser, so it
   // throws to fail loudly if a test ever depends on it.
   @override
   Stream<Map<String, DownloadStatus>> get statusStream =>

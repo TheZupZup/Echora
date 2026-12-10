@@ -11,7 +11,7 @@ enum PlaybackSource {
   localFile,
 
   /// A remote (Jellyfin/NAS) track streaming live from the authenticated
-  /// session — no download required.
+  /// session - no download required.
   streamingDirect,
 
   /// A remote track playing from its downloaded, on-disk copy.

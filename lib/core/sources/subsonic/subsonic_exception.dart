@@ -19,7 +19,7 @@ enum SubsonicErrorKind {
   /// "check the address".
   cleartextBlocked,
 
-  /// The TLS handshake failed — typically a self-signed or otherwise untrusted
+  /// The TLS handshake failed - typically a self-signed or otherwise untrusted
   /// certificate. Distinct from [notReachable] so the user knows the server was
   /// found but its certificate couldn't be verified.
   insecureConnection,
@@ -73,7 +73,7 @@ enum SubsonicFault {
 ///
 /// Security invariant: a message must NEVER contain the password, the salt, or
 /// the token. Do not add the request URL (which carries `t=`/`s=`) or any auth
-/// query parameter to a message — the factories below intentionally carry only
+/// query parameter to a message - the factories below intentionally carry only
 /// a safe, generic explanation.
 class SubsonicException implements Exception {
   const SubsonicException(
@@ -148,7 +148,7 @@ class SubsonicException implements Exception {
 
   factory SubsonicException.notSubsonic() => const SubsonicException(
         "That address responded, but it doesn't look like a Subsonic-compatible "
-        'server (such as Navidrome). Double-check the URL — point it at the '
+        'server (such as Navidrome). Double-check the URL - point it at the '
         'server root, not a sub-page.',
         kind: SubsonicErrorKind.notSubsonic,
       );

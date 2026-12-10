@@ -200,7 +200,7 @@ void main() {
       expect(find.widgetWithText(TextButton, 'Cancel'), findsOneWidget);
       expect(find.widgetWithText(FilledButton, 'Remove'), findsOneWidget);
 
-      // Confirming removes only from the index (the fake records the uris — the
+      // Confirming removes only from the index (the fake records the uris - the
       // catalog's provider-namespaced identity, not the bare id).
       await tester.tap(find.widgetWithText(FilledButton, 'Remove'));
       await tester.pumpAndSettle();

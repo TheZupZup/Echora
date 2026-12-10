@@ -28,7 +28,7 @@ class RecordingRemoteControlReceiver implements RemoteControlReceiver {
   /// Set only once [dispose] has run to completion.
   bool disposeFinished = false;
 
-  /// Whether the command stream has been closed — the observable proof that
+  /// Whether the command stream has been closed - the observable proof that
   /// the transport is really gone rather than merely asked to go.
   bool get commandsClosed => _commands.isClosed;
 

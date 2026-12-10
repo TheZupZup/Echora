@@ -19,7 +19,7 @@ import '../../core/sources/music_provider.dart';
 /// rank by.
 ///
 /// It wraps the real repository and, on every [upsertCatalog] (the single point
-/// every source — local, Jellyfin, Subsonic, Plex — funnels a scan/sync
+/// every source - local, Jellyfin, Subsonic, Plex - funnels a scan/sync
 /// through), records `now` for any track not seen before, preserving the original
 /// timestamp for tracks that already had one. That means a routine re-sync never
 /// resets "recently added": only genuinely new tracks bubble to the top.
@@ -28,10 +28,10 @@ import '../../core/sources/music_provider.dart';
 ///
 /// The map is keyed by the provider-namespaced [Track.uri] (e.g. `jellyfin:101`,
 /// `plex:101`, or a local path), not the bare `id`, so the same server-side id
-/// from two providers can't share — or clobber — one timestamp. A store written
+/// from two providers can't share - or clobber - one timestamp. A store written
 /// by a pre-v2 build (keyed by the bare id) is migrated to uri keys once, before
 /// the first catalog write, against the catalog's current owner of each id (see
-/// [_migrateLegacyAddedKeysOnce]) — so the original time lands on the row that
+/// [_migrateLegacyAddedKeysOnce]) - so the original time lands on the row that
 /// owned it and a later same-id row from a newly-added provider can't steal it.
 ///
 /// Reads (`getAllTracks`, etc.) pass straight through. The stored map holds only
@@ -284,7 +284,7 @@ class RecordingMusicLibraryRepository
   /// Entries are keyed by [Track.uri]. Legacy bare-`id`-keyed timestamps are
   /// re-keyed to the owning uri by [_migrateLegacyAddedKeysOnce] (which runs
   /// before any catalog write), so by the time a track is stamped here a missing
-  /// uri key always means genuinely new — never a legacy entry to adopt.
+  /// uri key always means genuinely new - never a legacy entry to adopt.
   Future<void> _stampFirstSeen(List<Track> tracks) async {
     if (tracks.isEmpty || !_migratedLegacyAddedKeys) return;
     final _Loaded loaded = await _load();
@@ -377,7 +377,7 @@ class RecordingMusicLibraryRepository
   /// Each legacy id is resolved against the catalog's *current* owner of that id.
   /// Running before the first write is what makes this safe: the catalog is still
   /// the upgraded-in-place, 1:1 bare-id→provider state, so the timestamp lands on
-  /// the row that actually owned it — a later same-id row from a newly-added
+  /// the row that actually owned it - a later same-id row from a newly-added
   /// provider (synced after this) can't adopt it. A bare id the catalog already
   /// exposes under more than one provider is left untouched (ambiguous → not
   /// mis-attributed; the read-time fallback still surfaces it).
@@ -396,7 +396,7 @@ class RecordingMusicLibraryRepository
         _legacyOwners ??= await _ownersByBareId();
     bool changed = loaded.changed;
     ownerByBareId.forEach((String bareId, String? ownerUri) {
-      // Ambiguous bare id — leave it for the read-time fallback, don't guess.
+      // Ambiguous bare id - leave it for the read-time fallback, don't guess.
       if (ownerUri == null) return;
       final DateTime? legacy = addedAt[bareId];
       if (legacy == null) return;

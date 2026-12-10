@@ -11,7 +11,7 @@ import 'subsonic_server_url.dart';
 /// `SubsonicSessionStore`) and from library fetching (the
 /// `SubsonicMusicSource`): it validates the URL, derives the salt+token from
 /// the password, and asks the [SubsonicClient] to ping. It does not persist
-/// anything — the controller decides whether/where to store the session — so
+/// anything - the controller decides whether/where to store the session - so
 /// this stays a pure coordinator that's trivial to test with a fake client.
 ///
 /// By default the password is used only to compute the token (via

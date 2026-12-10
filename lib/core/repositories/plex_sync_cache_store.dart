@@ -1,6 +1,6 @@
 /// Remembers the content signature of the **last successful Plex sync**, so a
-/// re-sync of an *unchanged* Plex library — after an app restart, a manual
-/// "Sync" tap, or a same-server reconnect — can skip rebuilding the on-device
+/// re-sync of an *unchanged* Plex library - after an app restart, a manual
+/// "Sync" tap, or a same-server reconnect - can skip rebuilding the on-device
 /// catalog and reloading the Library screen.
 ///
 /// The signature is the same credential-free fingerprint `PlexSyncController`
@@ -14,11 +14,11 @@
 /// Scoped by the server's `machineIdentifier`: [readSignature] only returns a
 /// signature stored for the **same** server, so reconnecting to a *different*
 /// Plex server never matches a stale fingerprint (the catalog is rebuilt, as it
-/// must be — another server's `ratingKey`s are different items). Kept behind
+/// must be - another server's `ratingKey`s are different items). Kept behind
 /// this seam so the backing store swaps freely (in-memory for tests, key/value
 /// in the app), mirroring [JellyfinAutoSyncStore].
 ///
-/// Privacy: the stored value is non-secret by construction — section keys, a
+/// Privacy: the stored value is non-secret by construction - section keys, a
 /// track count, and a one-way content hash, plus the (non-secret)
 /// `machineIdentifier`. It carries no token, server URL, authenticated URL,
 /// track title, or file path, so plain (unencrypted) key/value storage is the

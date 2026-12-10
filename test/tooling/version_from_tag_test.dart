@@ -2,11 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../tool/version_from_tag.dart';
 
-/// Specifies tool/version_from_tag.dart — the single source of truth that turns
+/// Specifies tool/version_from_tag.dart - the single source of truth that turns
 /// a `v*` release tag into the `versionName`/`versionCode` baked into a build.
 /// See docs/distribution/release-process.md §1.
 void main() {
-  group('versionFromTag — supported tags', () {
+  group('versionFromTag - supported tags', () {
     test('v0.1.0-alpha.16 → 0.1.0-alpha.16 / 100016', () {
       final TagVersion v = versionFromTag('v0.1.0-alpha.16');
       expect(v.name, '0.1.0-alpha.16');
@@ -53,7 +53,7 @@ void main() {
     });
   });
 
-  group('versionFromTag — versionCode is strictly monotonic', () {
+  group('versionFromTag - versionCode is strictly monotonic', () {
     test('orders the tiers below the stable release of the same x.y.z', () {
       final int alpha = versionFromTag('v0.1.0-alpha.16').code;
       final int beta = versionFromTag('v0.1.0-beta.1').code;
@@ -105,7 +105,7 @@ void main() {
     });
   });
 
-  group('versionFromTag — malformed tags fail clearly', () {
+  group('versionFromTag - malformed tags fail clearly', () {
     test('rejects a two-part version', () {
       expect(() => versionFromTag('v1.2'), throwsFormatException);
     });

@@ -87,7 +87,7 @@ const String _safFolder =
 const String _deviceLibrary = FolderLocation.androidMediaStoreAudio;
 
 /// Every rendered string on the card, so a test can assert what the whole
-/// surface does — and does not — say.
+/// surface does - and does not - say.
 Iterable<String> _renderedText(WidgetTester tester) => tester
     .widgetList<Text>(find.byType(Text))
     .map((Text text) => text.data ?? '');
@@ -104,7 +104,7 @@ Future<void> _pump(
   AudioFileScanner? scanner,
 }) async {
   // The card reads the last scan reactively from localScanReportProvider, which
-  // seeds itself from LocalScanDiagnostics.last — so recording here is how a
+  // seeds itself from LocalScanDiagnostics.last - so recording here is how a
   // test stages "the last scan looked like this".
   if (report != null) {
     LocalScanDiagnostics.record(report);
@@ -409,8 +409,8 @@ void main() {
       tester,
     ) async {
       // The Android copy ("Android's folder access") is wrong on a desktop,
-      // where the same promise — only the folder you chose, no broad
-      // permission — is kept by the system file chooser (the portal, in a
+      // where the same promise - only the folder you chose, no broad
+      // permission - is kept by the system file chooser (the portal, in a
       // Flatpak).
       await _pump(tester, host: HostPlatform.linux);
 
@@ -527,7 +527,7 @@ void main() {
       await _pump(
         tester,
         // A SAF folder is an Android selection, and the hint names Android's
-        // chooser — asserted with an injected host so it holds on any machine.
+        // chooser - asserted with an injected host so it holds on any machine.
         host: HostPlatform.android,
         initialFolder: _safFolder,
         report: const LocalScanReport(
@@ -543,7 +543,7 @@ void main() {
       );
 
       expect(find.textContaining('no tracks found'), findsOneWidget);
-      // Helpful, actionable guidance — both requested suggestions.
+      // Helpful, actionable guidance - both requested suggestions.
       expect(find.textContaining('supported audio files'), findsOneWidget);
       expect(find.textContaining("Android's folder chooser"), findsOneWidget);
     });
@@ -678,7 +678,7 @@ void main() {
 
     // The device-wide MediaStore mode has no folder behind it. Any outcome that
     // falls back to folder wording sends the user to Android's folder chooser
-    // for a library that is not a folder — the two states below (nothing found,
+    // for a library that is not a folder - the two states below (nothing found,
     // and a provider failure) are exactly where that used to happen.
     testWidgets('device-wide mode with no music says so without folder wording',
         (tester) async {
@@ -714,7 +714,7 @@ void main() {
     testWidgets('a MediaStore provider failure keeps device-library wording',
         (tester) async {
       // `media_store_failed` (a null cursor, a provider fault) is classified as
-      // `unexpected`, not `mediaPermission` — permission may well still be
+      // `unexpected`, not `mediaPermission` - permission may well still be
       // granted. It must not be described as an unreadable folder.
       await _pump(
         tester,
@@ -841,7 +841,7 @@ void main() {
         readability: const _MissingFolders(<String>{'/media/usb'}),
       );
 
-      // One recovery panel, attached to the folder it is about — the rest of
+      // One recovery panel, attached to the folder it is about - the rest of
       // the library is fine, and its row keeps the plain remove affordance.
       expect(find.text('Folder not found'), findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);

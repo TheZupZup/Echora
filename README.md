@@ -1,9 +1,8 @@
 # Linthra
 
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-brightgreen.svg)](./LICENSE)
-[![Platform: Android stable](https://img.shields.io/badge/platform-Android%20stable-3ddc84.svg)](#install)
-[![Platform: Linux stable](https://img.shields.io/badge/platform-Linux%20stable-FCC624.svg)](#install)
-[![Platform: Windows planned](https://img.shields.io/badge/platform-Windows%20planned-8a8a8a.svg)](docs/roadmap.md#phase-4--linthra-desktop--windows-mvp)
+[![Platform: Android](https://img.shields.io/badge/platform-Android-3ddc84.svg)](#install)
+[![Platform: Linux](https://img.shields.io/badge/platform-Linux-FCC624.svg)](#install)
 [![Built with Flutter](https://img.shields.io/badge/built%20with-Flutter-02569B.svg)](https://flutter.dev)
 [![Latest release](https://img.shields.io/github/v/release/TheZupZup/Linthra?label=release&color=7C5CFF)](https://github.com/TheZupZup/Linthra/releases/latest)
 [![Releases](https://img.shields.io/badge/download-releases-blue.svg)](https://github.com/thezupzup/linthra/releases)
@@ -16,9 +15,8 @@
 ### Your music, your server.
 
 **Linthra is an open-source music player for people who keep their music on
-their own devices or self-hosted servers.** Android is stable, and the native
-Linux desktop app is stable and functional. Windows is a planned desktop target;
-contributors interested in bringing Linthra to Windows are welcome. Linthra
+their own devices or self-hosted servers.** Android is the mature mobile target,
+and native Linux desktop support is now available for early testing. Linthra
 plays local files and streams from your own Jellyfin, Navidrome / Subsonic, or
 Plex server. No ads, no tracking, no account.
 
@@ -187,16 +185,15 @@ See the [artwork and copyright policy](docs/features/library.md#album-artwork-an
 Testing against your own server, screenshots, and doc fixes are useful
 contributions, not just code. [CONTRIBUTING.md](./CONTRIBUTING.md) covers
 setup. The [contributor roadmap](docs/development/contributor-roadmap.md) lists where
-help is needed, including the planned Windows desktop target. To support
-development, see [docs/SUPPORT.md](./docs/SUPPORT.md).
+help is needed. To support development, see
+[docs/SUPPORT.md](./docs/SUPPORT.md).
 
 ## Roadmap
 
-See [docs/roadmap.md](./docs/roadmap.md). In short: keep Android and Linux
-stable, continue backup/restore and optional Linthra Connect work, and explore
-a native Windows desktop app. Windows is planned, not available yet; contributors
-with Flutter desktop, Windows, packaging or CI experience are welcome. Linthra
-always works on its own: no Docker, no account, no required pairing.
+See [docs/roadmap.md](./docs/roadmap.md). In short: keep Android stable, deepen
+the native Linux desktop experience, and finish Flatpak/Flathub packaging while
+continuing backup/restore and optional Linthra Connect work. Linthra always
+works on its own: no Docker, no account, no required pairing.
 
 ## Documentation
 
@@ -208,7 +205,7 @@ architecture, and a page per feature.
 [AGPL-3.0-or-later](./LICENSE)
 
 Linthra moved from MPL-2.0 to AGPL-3.0-or-later. Releases published before that
-change — up to and including **v0.2.4** — remain under the MPL-2.0 terms they
+change - up to and including **v0.2.4** - remain under the MPL-2.0 terms they
 were published under; that text is preserved at
 [docs/licenses/MPL-2.0.txt](./docs/licenses/MPL-2.0.txt). See
 [docs/audits/license-transition.md](docs/audits/license-transition.md).

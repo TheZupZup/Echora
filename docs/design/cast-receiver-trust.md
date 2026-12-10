@@ -25,7 +25,7 @@ the other:
 2. **What does the receiver get?** Whatever URL is handed over carries some
    authority on the user's music server. Narrowing that is
    [#576](https://github.com/TheZupZup/Linthra/issues/576) and
-   [cast-media-access.md](cast-media-access.md) — an additional layer, never a
+   [cast-media-access.md](cast-media-access.md) - an additional layer, never a
    substitute for this one. A scoped URL handed to an unauthenticated device is
    still a handoff to an unknown device.
 
@@ -46,7 +46,7 @@ the implementation choice, so that reviewing the eventual transport is about the
 protocol rather than about the app's plumbing:
 
 - **`CastReceiverAuthenticator`** (`lib/core/services/cast/cast_receiver_trust.dart`)
-  — the contract. It is handed the session to check, and returns a
+  - the contract. It is handed the session to check, and returns a
   `CastReceiverIdentity` naming both the device and that connection, or throws.
   The connection half matters: Cast's device authentication is a challenge
   answered on a connection, so a proof gathered anywhere else describes a
@@ -56,7 +56,7 @@ protocol rather than about the app's plumbing:
   `UnverifiedCastReceiverAuthenticator`, which refuses every receiver, because
   nothing here can yet prove one.
 - **`CastReceiverPinStore`** (`lib/core/services/cast/cast_receiver_pinning.dart`)
-  — the layer authentication does not cover. A Cast handshake proves the peer is
+  - the layer authentication does not cover. A Cast handshake proves the peer is
   *a* genuine receiver, never that it is the one the user meant: discovery is a
   friendly name on a LAN, so another real Cast device can answer to it and pass
   the handshake honestly. So the fingerprint a device first proved itself with is
@@ -70,24 +70,24 @@ protocol rather than about the app's plumbing:
   gets, chosen so a missing store shortens the memory rather than removing the
   check.
 - **`TrustGatedCastTransport`** (`lib/core/services/cast/trust_gated_cast_transport.dart`)
-  — the readiness boundary. It wraps a `CastTransport`: a session is only handed
+  - the readiness boundary. It wraps a `CastTransport`: a session is only handed
   out after the receiver authenticated *and* the identity matches both the
   device the user picked and the session it will use; any failure closes the
   session (with a bounded cleanup, so an unresponsive receiver cannot hold the
-  refusal back); every outbound operation — the media handoff and the transport
-  controls alike — refuses again on its own; and trust ends with the connection
+  refusal back); every outbound operation - the media handoff and the transport
+  controls alike - refuses again on its own; and trust ends with the connection
   it was proved over, whether that is a close from here or the receiver
   dropping. Only teardown stays ungated. The gate also owns the wording: a
   refusal keeps its `CastTrustFailureKind` and nothing else, so nothing an
-  authenticator wrote into a message — possibly built from what the receiver
-  said — can reach the sheet. `DefaultCastService` surfaces that message rather
+  authenticator wrote into a message - possibly built from what the receiver
+  said - can reach the sheet. `DefaultCastService` surfaces that message rather
   than a generic "couldn't connect", so a security refusal does not read as a
   flaky network.
 
 Neither is wired into production, and neither restores casting. Containment
 still comes first in every path: the gate authenticates over a connection the
 delegate opened, so a contained transport refuses before trust is even asked
-about — there is a test for exactly that, so the gate cannot become a second way
+about - there is a test for exactly that, so the gate cannot become a second way
 to reach a device.
 
 `test/core/services/cast/trust_gated_cast_transport_test.dart` covers the
@@ -96,7 +96,7 @@ device, a proof made over another connection, an authentication that never
 finishes, a session that drops or dies mid-handshake, a session that drops in
 the gap between the check and the handoff, and a receiver that will not close
 cleanly, will not close at all, or throws on the way. An authenticator that
-throws counts either way — before or after it returns its future — and a
+throws counts either way - before or after it returns its future - and a
 readiness error becomes a clean "not ready" rather than an unhandled error
 escaping into the service. Each case ends with the session closed and nothing
 loaded, and no refusal message carries anything from the handshake.
@@ -120,7 +120,7 @@ from, and what the design still does not fix. The options it weighs, in summary:
 Whichever is chosen, the review has to cover: the trust anchors used to validate
 a receiver certificate and how they are updated; protocol compatibility with
 supported devices; the dependency's provenance (publisher, pinning in
-`pubspec.lock`, and — if vendored — placement under `third_party/` with the
+`pubspec.lock`, and - if vendored - placement under `third_party/` with the
 license audit in [Dependency & license audit](../audits/dependency-licenses.md));
 and which platforms it actually supports.
 
@@ -169,7 +169,7 @@ Restoring casting is one reviewed change, not a revert. It has to:
       [The in-repo Cast client (design)](cast-client.md#binding-to-the-receiver-and-the-session));
 - [ ] flip `CastContainment.isActive` and update the production wiring, the
       transport guards, `scripts/check_cast_containment.py` and
-      `scripts/verify_release_containment.py` together — the containment
+      `scripts/verify_release_containment.py` together - the containment
       markers describe a contained build, so after restoration they describe
       nothing;
 - [ ] pass the negative tests above in CI and the device matrix by hand;

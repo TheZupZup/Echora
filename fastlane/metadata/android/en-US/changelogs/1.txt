@@ -1,4 +1,4 @@
-Linthra 0.1.0-alpha.1 — first manually testable alpha.
+Linthra 0.1.0-alpha.1 - first manually testable alpha.
 
 Working in this build:
 - Pick a local folder, scan it (Storage Access Framework on Android), and

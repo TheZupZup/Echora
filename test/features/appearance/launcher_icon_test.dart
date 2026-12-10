@@ -5,7 +5,7 @@ import 'package:linthra/features/appearance/launcher_icon.dart';
 void main() {
   group('LauncherIconAliases', () {
     test('maps every branding variant 1:1 to a launcher alias', () {
-      // Same count and same ids, in the same order — so a new AppIconVariant
+      // Same count and same ids, in the same order - so a new AppIconVariant
       // can never silently ship without a launcher icon (and vice versa).
       expect(
         LauncherIconAliases.all.length,

@@ -49,7 +49,7 @@ const _synced = Lyrics(lines: <LyricLine>[
   LyricLine(text: 'line seven', start: Duration(seconds: 60)),
 ]);
 
-/// A timed set with an interior *timestamped blank* line — what
+/// A timed set with an interior *timestamped blank* line - what
 /// `LyricsTextParser` produces for a bare `[00:10.00]` tag in an `.lrc`, kept
 /// for stanza rhythm.
 const _syncedWithGap = Lyrics(lines: <LyricLine>[
@@ -114,7 +114,7 @@ Finder _tileOf(String text) => find.ancestor(
       matching: find.byType(LyricLineTile),
     );
 
-/// How visible that row's accent marker is — the non-colour, non-typographic
+/// How visible that row's accent marker is - the non-colour, non-typographic
 /// cue for the active line.
 double _markerOpacityOf(WidgetTester tester, String text) {
   return tester
@@ -244,7 +244,7 @@ void main() {
 
       expect(active.fontWeight, FontWeight.w700);
       expect(neighbour.fontWeight, FontWeight.w500);
-      // Heavier, fully opaque, and a different colour — dominance is carried by
+      // Heavier, fully opaque, and a different colour - dominance is carried by
       // weight too, never by colour alone.
       expect(active.color!.a, 1.0);
       expect(active.color, isNot(neighbour.color));
@@ -408,7 +408,7 @@ void main() {
       );
 
       // Walk the song and check the active line never drifts out toward an
-      // edge — the whole point of the auto-follow.
+      // edge - the whole point of the auto-follow.
       for (final ({int seconds, String text}) step
           in <({int seconds, String text})>[
         (seconds: 20, text: 'line three'),
@@ -451,7 +451,7 @@ void main() {
       controller.emit(_playingAt(const Duration(seconds: 52)));
       await tester.pumpAndSettle();
 
-      // Built, on screen, and actually near the active position — not merely
+      // Built, on screen, and actually near the active position - not merely
       // scrolled somewhere in its general direction.
       final Finder line = find.textContaining(target);
       expect(line, findsOneWidget);
@@ -495,7 +495,7 @@ void main() {
       await tester.tap(find.text('line three'));
       await tester.pumpAndSettle();
 
-      // Routed through the controller — never straight at the audio engine —
+      // Routed through the controller - never straight at the audio engine -
       // so it seeks whichever output is live.
       expect(controller.seeks, <Duration>[const Duration(seconds: 20)]);
     });
@@ -662,7 +662,7 @@ void main() {
       );
       await _openLyrics(tester);
 
-      // Each lyric line's own style wrapper — not Material's internal ones,
+      // Each lyric line's own style wrapper - not Material's internal ones,
       // which carry their own theme-change duration and aren't ours to assert.
       for (final String text in <String>[
         'line one',
@@ -708,7 +708,7 @@ void main() {
 
       // Emphasis must not be colour-only: the active line is announced as
       // selected, and every timed line as something you can act on. Every timed
-      // line carries selected *state* — the set behaves like a tab bar, so a
+      // line carries selected *state* - the set behaves like a tab bar, so a
       // screen reader can tell "not the current line" from "not selectable".
       expect(
         tester.getSemantics(find.text('line two')),
@@ -767,7 +767,7 @@ void main() {
     testWidgets('the empty state survives a stage squeezed to almost nothing',
         (tester) async {
       // Now Playing's fixed controls can leave the stage shorter than the
-      // placeholder's own padding — a short landscape window, or a large text
+      // placeholder's own padding - a short landscape window, or a large text
       // scale. Asking for a negative minimum height is not valid
       // BoxConstraints and throws during layout, so the floor has to hold.
       await tester.pumpWidget(
@@ -793,7 +793,7 @@ void main() {
     testWidgets('the empty state scrolls rather than clipping at a huge scale',
         (tester) async {
       // Now Playing's fixed chrome (metadata, transport, actions) does not
-      // itself fit an 800x600 window at 3x — that is true of the artwork mode
+      // itself fit an 800x600 window at 3x - that is true of the artwork mode
       // too and is out of scope here. The window is sized so the panel, not the
       // chrome, is what this test measures.
       _useTallWindow(tester);
@@ -834,7 +834,7 @@ void main() {
         // The dominant line is the scheme's own foreground at full strength,
         // so it reads over any cover in either brightness.
         expect(active.color, colors.onSurface);
-        // And the receding lines are that same foreground, just quieter — no
+        // And the receding lines are that same foreground, just quieter - no
         // hard-coded greys.
         final Color faded = _styleOf(tester, 'line one').color!;
         expect(faded.a, lessThan(1.0));

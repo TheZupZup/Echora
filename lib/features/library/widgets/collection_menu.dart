@@ -14,7 +14,7 @@ import '../../playlists/widgets/add_to_playlist_sheet.dart';
 /// an artist, a playlist.
 ///
 /// Deliberately only what the domain layer already does. Every entry maps onto
-/// a command the detail screens have used since before this menu existed —
+/// a command the detail screens have used since before this menu existed -
 /// [PlaybackController.playTracks], `playNextAll`, `addAllToQueue`, and the
 /// shared add-to-playlist sheet with its duplicate and source safeguards, so
 /// the menu carries no logic of its own to drift.

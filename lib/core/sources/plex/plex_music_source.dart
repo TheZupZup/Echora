@@ -18,7 +18,7 @@ import 'plex_track_mapper.dart';
 /// implements the same contract, so the rest of the app treats a Plex library
 /// identically to any other. Discovery (listing items) is delegated to a
 /// [PlexClient] and mapping to [PlexTrackMapper], keeping this class a thin
-/// orchestrator. Like the other sources, it persists nothing itself — the
+/// orchestrator. Like the other sources, it persists nothing itself - the
 /// `MusicLibraryRepository` syncs these results into the offline cache the UI
 /// reads from.
 ///
@@ -26,8 +26,8 @@ import 'plex_track_mapper.dart';
 /// listing to the music sections the user **selected**
 /// ([PlexSession.selectedSectionKeys]): each fetch lists one Plex metadata
 /// type (artist 8 / album 9 / track 10) per selected section and concatenates
-/// the results. No selection yet — the state every sign-in starts in until the
-/// library picker in Settings fills it — simply yields empty lists, never an
+/// the results. No selection yet - the state every sign-in starts in until the
+/// library picker in Settings fills it - simply yields empty lists, never an
 /// error.
 ///
 /// Playback is two-step by design (see docs/servers/plex.md → MusicSource mapping): a
@@ -37,7 +37,7 @@ import 'plex_track_mapper.dart';
 /// auth check Jellyfin and Subsonic get from probing their stream URL: an
 /// expired token, an offline server, or a vanished item surfaces as a typed,
 /// token-free `PlexException` before the audio engine ever touches a URL. Only
-/// then is the tokenized stream URL minted — the token never reaches a
+/// then is the tokenized stream URL minted - the token never reaches a
 /// [Track], the catalog, or an error message.
 class PlexMusicSource
     implements MusicSource, PlexStreamSource, PlexDownloadSource {
@@ -119,7 +119,7 @@ class PlexMusicSource
 
   /// Resolves a `plex:<ratingKey>` track to its direct-play stream URL on
   /// demand: look up its first `Part` key (see [_resolvePartKey]) and mint
-  /// `{baseUrl}{partKey}?X-Plex-Token=…` — the only moment the token is woven
+  /// `{baseUrl}{partKey}?X-Plex-Token=…` - the only moment the token is woven
   /// into a stream URL, which is handed to the audio engine and never persisted.
   /// Returns `null` when the item carries no playable part.
   @override
@@ -130,7 +130,7 @@ class PlexMusicSource
   }
 
   /// Resolves a `plex:<ratingKey>` track to its original file's *download* URL
-  /// on demand — the bytes the offline cache stores. The mirror of
+  /// on demand - the bytes the offline cache stores. The mirror of
   /// [resolvePlayableUri]: the same `Part` lookup ([_resolvePartKey]), but mints
   /// a `download=1` Part URL ([PlexEndpoints.downloadUrl]) so PMS serves the
   /// original media (not a transcode) and doesn't count the fetch as a play. The
@@ -151,7 +151,7 @@ class PlexMusicSource
   /// same Part the same way and surface the same typed failures.
   ///
   /// Throws a token-free `PlexException` when the lookup fails (item gone, token
-  /// rejected, server unreachable) — and *only* `PlexException`: a track whose
+  /// rejected, server unreachable) - and *only* `PlexException`: a track whose
   /// uri carries no ratingKey at all (a corrupt catalog row) fails as
   /// [PlexErrorKind.notFound] without issuing a junk request.
   Future<String?> _resolvePartKey(Track track) async {
@@ -159,7 +159,7 @@ class PlexMusicSource
     if (ratingKey.trim().isEmpty) {
       // No ratingKey can name no item; `GET /library/metadata/` (no id) is a
       // junk request, so fail as the same typed "not available" a vanished
-      // item gets — friendly in the player, never a raw HTTP error.
+      // item gets - friendly in the player, never a raw HTTP error.
       throw PlexException.notFound();
     }
     final PlexMetadata item = await _client.fetchMetadata(
@@ -185,13 +185,13 @@ class PlexMusicSource
     return item.firstPartKey;
   }
 
-  /// Mints the tokenized direct-play URL for [partKey] — the only call site of
+  /// Mints the tokenized direct-play URL for [partKey] - the only call site of
   /// [PlexEndpoints.streamUrl].
   ///
   /// A real Part key is always a server-absolute path (`/library/parts/…`); a
   /// relative one would splice into the base URL's authority (corrupting the
-  /// port, or pointing at a different host), so it is refused — and a key the
-  /// URL parser rejects outright is refused the same way — as the typed
+  /// port, or pointing at a different host), so it is refused - and a key the
+  /// URL parser rejects outright is refused the same way - as the typed
   /// "response Linthra could not use", keeping the "only `PlexException`
   /// escapes" contract instead of handing the player an untyped failure.
   Uri _mintStreamUrl(String partKey) {
@@ -209,7 +209,7 @@ class PlexMusicSource
     }
   }
 
-  /// Mints the tokenized download URL for [partKey] — the only call site of
+  /// Mints the tokenized download URL for [partKey] - the only call site of
   /// [PlexEndpoints.downloadUrl]. Applies the same server-absolute-path guard as
   /// [_mintStreamUrl], so an unusable Part key fails as the typed "response
   /// Linthra could not use" rather than a corrupt URL or an untyped

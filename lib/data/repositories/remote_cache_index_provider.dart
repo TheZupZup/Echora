@@ -6,7 +6,7 @@ import 'file_remote_cache_store.dart';
 
 /// The durable, credential-free remote-cache index's on-disk store: a JSON
 /// manifest under the app-support `remote_cache/` directory. It only ever holds
-/// each warmed track's opaque key + timestamps — never a stream URL or token.
+/// each warmed track's opaque key + timestamps - never a stream URL or token.
 final remoteCacheStoreProvider = Provider<RemoteCacheStore>((ref) {
   return FileRemoteCacheStore();
 });

@@ -29,7 +29,7 @@ enum JellyfinPlaybackEvent { started, progress, paused, resumed, stopped }
 /// The playback source probes the stream URL before handing it to the audio
 /// engine so a Cloudflare page, an expired token, or a non-audio response
 /// becomes a precise, friendly error instead of an opaque engine failure. Only
-/// the (non-secret) HTTP status and content type are carried — never the URL or
+/// the (non-secret) HTTP status and content type are carried - never the URL or
 /// the token woven into it. The classification getters keep the "is this
 /// playable audio?" rules in one pure, testable place.
 class JellyfinStreamProbe {
@@ -45,8 +45,8 @@ class JellyfinStreamProbe {
   /// A 2xx response (covers `206 Partial Content` from the ranged probe).
   bool get isSuccess => statusCode >= 200 && statusCode < 300;
 
-  /// The server answered with an HTML page — a Cloudflare challenge/block, a
-  /// login page, or a reverse-proxy error page — where audio was expected.
+  /// The server answered with an HTML page - a Cloudflare challenge/block, a
+  /// login page, or a reverse-proxy error page - where audio was expected.
   bool get isHtml {
     final String? type = _mimeType;
     return type != null && type.startsWith('text/html');
@@ -71,7 +71,7 @@ class JellyfinStreamProbe {
   }
 }
 
-/// Public server info from `GET /System/Info/Public` — enough to confirm the
+/// Public server info from `GET /System/Info/Public` - enough to confirm the
 /// address is a Jellyfin server, to show the user which one they reached, and to
 /// record the server's version/product for compatibility and diagnostics.
 ///
@@ -104,7 +104,7 @@ class JellyfinServerInfo {
       JellyfinServerVersion.tryParse(version);
 
   /// How well Linthra expects to work with this server's version. Diagnostic
-  /// only — see [jellyfinServerSupportFor].
+  /// only - see [jellyfinServerSupportFor].
   JellyfinServerSupport get support => jellyfinServerSupportFor(version);
 }
 
@@ -182,8 +182,8 @@ class JellyfinItemDto {
 /// that parsed cleanly, plus how many wire entries were **skipped** because
 /// they were too malformed to use (missing id/name, or not an object).
 ///
-/// Carrying [skippedCount] alongside the items lets a sync stay tolerant —
-/// drop the bad entries rather than fail — while still telling the user, calmly,
+/// Carrying [skippedCount] alongside the items lets a sync stay tolerant -
+/// drop the bad entries rather than fail - while still telling the user, calmly,
 /// that "some items could not be synced". It is a plain count, never the raw
 /// entries, so nothing sensitive rides along.
 class JellyfinItemListing {
@@ -192,7 +192,7 @@ class JellyfinItemListing {
     this.skippedCount = 0,
   });
 
-  /// An empty listing (nothing fetched, nothing skipped) — the "valid but empty
+  /// An empty listing (nothing fetched, nothing skipped) - the "valid but empty
   /// library" outcome a missing `Items` array maps to.
   static const JellyfinItemListing empty =
       JellyfinItemListing(items: <JellyfinItemDto>[]);
@@ -219,7 +219,7 @@ class JellyfinPlaylistDto {
 ///
 /// Carries both the underlying media [itemId] (what Linthra stores as a track
 /// reference) and the playlist-scoped [playlistItemId] (the *entry* id Jellyfin
-/// requires to remove that entry — distinct from the media id). The entry id is
+/// requires to remove that entry - distinct from the media id). The entry id is
 /// optional because some server versions omit it; removal falls back to a
 /// no-entry-id outcome the caller can treat as "couldn't remove on server".
 class JellyfinPlaylistEntry {

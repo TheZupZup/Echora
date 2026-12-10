@@ -209,7 +209,7 @@ void window_state_store_free(WindowStateStore* self) {
     //
     // The destroy handler goes with the other two rather than being left
     // behind. Freeing the store while its window is still alive is the unusual
-    // order — a disposal, or a startup unwound before GTK destroys anything —
+    // order - a disposal, or a startup unwound before GTK destroys anything -
     // and leaving that one handler registered would hand OnDestroy this freed
     // struct the moment the window did go away.
     if (self->window != nullptr) {

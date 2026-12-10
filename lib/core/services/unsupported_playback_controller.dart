@@ -9,9 +9,9 @@ import 'local_playback_controller.dart';
 /// The on-device engine for a platform that does not have one yet.
 ///
 /// Linthra's audio engine is `just_audio`, and `just_audio` ships no Linux
-/// implementation. Rather than let the app reach a plugin that isn't there —
+/// implementation. Rather than let the app reach a plugin that isn't there -
 /// where a tap on a song produces a `MissingPluginException` from somewhere deep
-/// in the engine, or worse, silence with no explanation — the desktop build gets
+/// in the engine, or worse, silence with no explanation - the desktop build gets
 /// this: a controller that satisfies the whole [LocalPlaybackController]
 /// contract and answers every playback request with one clear, deliberate error.
 ///
@@ -22,7 +22,7 @@ import 'local_playback_controller.dart';
 /// only ever knew [PlaybackController].
 ///
 /// What it deliberately does *not* do is pretend. It keeps no queue, reports no
-/// position, and never claims [PlaybackStatus.playing] — a fake queue that never
+/// position, and never claims [PlaybackStatus.playing] - a fake queue that never
 /// plays is harder to reason about than an honest failure, and it would let a
 /// broken desktop build look healthy in a screenshot.
 class UnsupportedPlaybackController implements LocalPlaybackController {

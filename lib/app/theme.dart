@@ -107,7 +107,7 @@ abstract final class AppTheme {
       // is as wide as a desktop window and still driven by a thumb.
       visualDensity: VisualDensity.adaptivePlatformDensity,
       // Hover feedback. Material's default is a 4% white/black veil,
-      // which on a black-first theme is close to invisible — so a mouse user
+      // which on a black-first theme is close to invisible - so a mouse user
       // could not tell a row apart from the page it sits on.
       //
       // Deliberately neutral rather than brand-tinted: the violet tint is what
@@ -312,7 +312,7 @@ abstract final class AppTheme {
         shape: smallShape,
       ),
       dividerTheme: DividerThemeData(
-        // Separators, not control edges — they take the softer variant. In dark
+        // Separators, not control edges - they take the softer variant. In dark
         // mode this is the same colour as [outline], so nothing changes there.
         color: outlineVariant,
         thickness: 0.5,

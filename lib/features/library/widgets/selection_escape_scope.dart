@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 /// A selection is a mode, and a mode with no keyboard focus has nowhere for a
 /// key to land: clicking a row does not move focus by itself, so without this
 /// the only way out of a selection started with Ctrl or Shift is the mouse
-/// again — the app bar's close button. On a phone the system Back gesture is
+/// again - the app bar's close button. On a phone the system Back gesture is
 /// that way out, which is what the hosts' `PopScope` already answers; Escape is
 /// the desktop's Back.
 ///
@@ -49,8 +49,8 @@ class _SelectionEscapeScopeState extends State<SelectionEscapeScope> {
   void didUpdateWidget(SelectionEscapeScope oldWidget) {
     super.didUpdateWidget(oldWidget);
     // Only on the rising edge: re-requesting on every selection change would
-    // pull focus back from anything the user had since moved it to — a search
-    // field, the app bar's own buttons — for no reason.
+    // pull focus back from anything the user had since moved it to - a search
+    // field, the app bar's own buttons - for no reason.
     if (widget.selecting && !oldWidget.selecting) _claimFocus();
   }
 

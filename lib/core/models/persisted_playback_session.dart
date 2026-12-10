@@ -11,7 +11,7 @@ import 'track.dart';
 /// restart.
 ///
 /// Carries only **logical** track identity (provider-namespaced uris like
-/// `jellyfin:101`, local paths), queue order/modes, and a seek position — never
+/// `jellyfin:101`, local paths), queue order/modes, and a seek position - never
 /// an authenticated stream URL, provider token, or raw resolver output. Remote
 /// playback always re-resolves through the normal provider/session path after
 /// restore.
@@ -224,7 +224,7 @@ class PersistedPlaybackSession {
 bool isLogicalTrackUri(String uri) => rust.sessionUriIsLogical(uri: uri);
 
 /// JSON shape for one logical [Track]. Deliberately omits ReplayGain (optional
-/// loudness metadata) — restore never needs it to re-resolve playback.
+/// loudness metadata) - restore never needs it to re-resolve playback.
 Map<String, dynamic> logicalTrackToJson(Track track) {
   return <String, dynamic>{
     'id': track.id,

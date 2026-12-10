@@ -4,7 +4,7 @@ import 'subsonic_auth.dart';
 /// Every Subsonic REST path and URL Linthra builds, in one place.
 ///
 /// Centralizing the endpoints means the HTTP client, the source, and the mapper
-/// never embed raw path strings, and — crucially — the token-bearing URLs are
+/// never embed raw path strings, and - crucially - the token-bearing URLs are
 /// built by the same pure helpers, so the "weave the salt+token into the query,
 /// on demand, never store it" rule lives in a single, auditable spot.
 ///
@@ -15,7 +15,7 @@ import 'subsonic_auth.dart';
 ///
 /// Auth: Subsonic carries credentials in the query string of *every* request
 /// (`u`, `t`, `s`, `v`, `c`, `f`), including the binary stream/download URLs the
-/// audio engine and the offline downloader fetch — which is exactly why those
+/// audio engine and the offline downloader fetch - which is exactly why those
 /// URLs must be minted on demand here and never persisted on a [Track].
 abstract final class SubsonicEndpoints {
   // The credential and format keys (`u`, `t`, `s`, `p`, `v`, `c`, `f`) are
@@ -28,7 +28,7 @@ abstract final class SubsonicEndpoints {
   static const String songIdToAddParam = 'songIdToAdd';
   static const String songIndexToRemoveParam = 'songIndexToRemove';
 
-  /// `GET /rest/ping.view` — confirms the address is a reachable
+  /// `GET /rest/ping.view` - confirms the address is a reachable
   /// Subsonic-compatible server and that the credentials are accepted.
   static Uri ping(
     String baseUrl, {
@@ -69,7 +69,7 @@ abstract final class SubsonicEndpoints {
         body: request.query,
       );
 
-  /// `GET /rest/getArtists.view` — the ID3 artist index.
+  /// `GET /rest/getArtists.view` - the ID3 artist index.
   static Uri getArtists(
     String baseUrl, {
     required String username,
@@ -77,7 +77,7 @@ abstract final class SubsonicEndpoints {
   }) =>
       _build(baseUrl, 'getArtists', username, credentials);
 
-  /// `GET /rest/getAlbumList2.view` — one page of the ID3 album list, sorted
+  /// `GET /rest/getAlbumList2.view` - one page of the ID3 album list, sorted
   /// alphabetically. Paginated by [size]/[offset] so the source can walk the
   /// whole library.
   static Uri getAlbumList2(
@@ -93,7 +93,7 @@ abstract final class SubsonicEndpoints {
         ('offset', '$offset'),
       ]);
 
-  /// `GET /rest/getAlbum.view?id=` — one album with its child songs.
+  /// `GET /rest/getAlbum.view?id=` - one album with its child songs.
   static Uri getAlbum(
     String baseUrl, {
     required String username,
@@ -103,7 +103,7 @@ abstract final class SubsonicEndpoints {
       _build(baseUrl, 'getAlbum', username, credentials,
           <_Param>[(idParam, albumId)]);
 
-  /// `GET /rest/getLyricsBySongId.view?id=` — the OpenSubsonic `songLyrics`
+  /// `GET /rest/getLyricsBySongId.view?id=` - the OpenSubsonic `songLyrics`
   /// extension: a song's synced or plain lyrics, keyed by its id (which Linthra
   /// already holds in the track URI). Navidrome and other OpenSubsonic servers
   /// expose tagged/sidecar lyrics here, so this is the primary lyrics lookup. A
@@ -118,7 +118,7 @@ abstract final class SubsonicEndpoints {
       _build(baseUrl, 'getLyricsBySongId', username, credentials,
           <_Param>[(idParam, songId)]);
 
-  /// `GET /rest/getLyrics.view?artist=&title=` — the legacy Subsonic lyrics
+  /// `GET /rest/getLyrics.view?artist=&title=` - the legacy Subsonic lyrics
   /// lookup (plain text only, matched by artist + title). Used as a fallback for
   /// servers that don't implement the OpenSubsonic `getLyricsBySongId`
   /// extension.
@@ -132,7 +132,7 @@ abstract final class SubsonicEndpoints {
       _build(baseUrl, 'getLyrics', username, credentials,
           <_Param>[('artist', artist), ('title', title)]);
 
-  /// `GET /rest/scrobble.view?id=…&submission=…` — registers playback of a
+  /// `GET /rest/scrobble.view?id=…&submission=…` - registers playback of a
   /// song. With `submission=false` the server marks it as "now playing"
   /// (Navidrome's activity panel and `getNowPlaying`); with `submission=true`
   /// it records a completed play (play count, last played, and any scrobble
@@ -152,7 +152,7 @@ abstract final class SubsonicEndpoints {
         ('submission', '$submission'),
       ]);
 
-  /// `GET /rest/getStarred2.view` — the ID3 list of the signed-in user's
+  /// `GET /rest/getStarred2.view` - the ID3 list of the signed-in user's
   /// starred (favourited) songs, albums, and artists. Linthra reads the `song`
   /// list to mirror server hearts onto tracks. In the Subsonic API since 1.8.0,
   /// so Navidrome and generic servers answer it; the credential rides in the
@@ -164,7 +164,7 @@ abstract final class SubsonicEndpoints {
   }) =>
       _build(baseUrl, 'getStarred2', username, credentials);
 
-  /// `GET /rest/star.view?id=…` — stars (favourites) the song [id] for the
+  /// `GET /rest/star.view?id=…` - stars (favourites) the song [id] for the
   /// signed-in user. The same endpoint stars albums/artists by id; Linthra only
   /// stars songs, so [id] is always a song id.
   static Uri star(
@@ -175,7 +175,7 @@ abstract final class SubsonicEndpoints {
   }) =>
       _build(baseUrl, 'star', username, credentials, <_Param>[(idParam, id)]);
 
-  /// `GET /rest/unstar.view?id=…` — removes the star (favourite) from the song
+  /// `GET /rest/unstar.view?id=…` - removes the star (favourite) from the song
   /// [id] for the signed-in user.
   static Uri unstar(
     String baseUrl, {
@@ -185,7 +185,7 @@ abstract final class SubsonicEndpoints {
   }) =>
       _build(baseUrl, 'unstar', username, credentials, <_Param>[(idParam, id)]);
 
-  /// `GET /rest/getPlaylists.view` — the signed-in user's playlists (id + name,
+  /// `GET /rest/getPlaylists.view` - the signed-in user's playlists (id + name,
   /// no entries). Contents are fetched per-playlist with [getPlaylist].
   static Uri getPlaylists(
     String baseUrl, {
@@ -194,7 +194,7 @@ abstract final class SubsonicEndpoints {
   }) =>
       _build(baseUrl, 'getPlaylists', username, credentials);
 
-  /// `GET /rest/getPlaylist.view?id=…` — one playlist with its ordered
+  /// `GET /rest/getPlaylist.view?id=…` - one playlist with its ordered
   /// `entry` songs, so Linthra can import membership in server order.
   static Uri getPlaylist(
     String baseUrl, {
@@ -205,7 +205,7 @@ abstract final class SubsonicEndpoints {
       _build(baseUrl, 'getPlaylist', username, credentials,
           <_Param>[(idParam, playlistId)]);
 
-  /// `GET /rest/createPlaylist.view` — creates a new playlist (when [name] is
+  /// `GET /rest/createPlaylist.view` - creates a new playlist (when [name] is
   /// given) or **replaces the song list** of an existing one (when [playlistId]
   /// is given), seeding it with [songIds] in order.
   ///
@@ -227,7 +227,7 @@ abstract final class SubsonicEndpoints {
         for (final String id in songIds) (songIdParam, id),
       ]);
 
-  /// `GET /rest/updatePlaylist.view` — updates an existing playlist's [name]
+  /// `GET /rest/updatePlaylist.view` - updates an existing playlist's [name]
   /// and/or applies incremental membership changes ([songIdsToAdd] appended,
   /// [songIndexesToRemove] removed by position). Linthra uses it for the rename
   /// push; membership changes go through [createPlaylist]'s replace form.
@@ -248,7 +248,7 @@ abstract final class SubsonicEndpoints {
           (songIndexToRemoveParam, index),
       ]);
 
-  /// `GET /rest/deletePlaylist.view?id=…` — deletes the playlist [playlistId]
+  /// `GET /rest/deletePlaylist.view?id=…` - deletes the playlist [playlistId]
   /// from the server. Only ever called behind an explicit user confirmation.
   static Uri deletePlaylist(
     String baseUrl, {
@@ -291,7 +291,7 @@ abstract final class SubsonicEndpoints {
   /// [coverArtId] is the opaque handle a song/album/artist reports as its
   /// `coverArt` (e.g. `al-123`). Like [stream] and [download], `getCoverArt`
   /// requires the salt+token on every request, so this URL carries the
-  /// credential in its query — it is therefore woven in here, on demand at
+  /// credential in its query - it is therefore woven in here, on demand at
   /// render time, and never persisted on a track or in the catalog (the catalog
   /// stores only a credential-free `subsonic-cover:` reference; see
   /// `SubsonicArtwork`).

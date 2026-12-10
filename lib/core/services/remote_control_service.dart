@@ -6,7 +6,7 @@ import 'remote_command.dart';
 import 'remote_control_receiver.dart';
 
 /// Applies [RemoteCommand]s from a [RemoteControlReceiver] to the app's
-/// [PlaybackController] — the bridge that lets a Plex or Jellyfin remote
+/// [PlaybackController] - the bridge that lets a Plex or Jellyfin remote
 /// actually drive playback.
 ///
 /// It listens to the receiver's neutral command stream and calls the *same*

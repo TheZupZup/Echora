@@ -8,7 +8,7 @@ import '../models/audio_output_device.dart';
 ///
 /// Android is deliberately not implemented here. Output routing there belongs to
 /// the platform (the system output picker, Bluetooth, Android Auto), and the app
-/// must not fight it — so Android gets [NoopAudioOutputDeviceService] and the
+/// must not fight it - so Android gets [NoopAudioOutputDeviceService] and the
 /// Settings card is simply not shown, exactly like "Share Linthra" off Android.
 ///
 /// Implementations must never throw into the UI. A backend that is not ready,
@@ -31,14 +31,14 @@ abstract interface class AudioOutputDeviceService {
   /// re-applied by the caller. Passing [AudioOutputDevice.systemDefault] hands
   /// the decision back to the system.
   ///
-  /// Returns `false` when the backend refused — a device that disappeared
+  /// Returns `false` when the backend refused - a device that disappeared
   /// between the list and the tap, say. Callers must not treat a refused switch
   /// as done: it is the difference between remembering an output that is
   /// playing and remembering one that never started.
   Future<bool> select(AudioOutputDevice device);
 
   /// Emits the host's output list whenever the backend reports that it changed
-  /// — a headset plugged in or pulled out, a Bluetooth speaker connecting or
+  /// - a headset plugged in or pulled out, a Bluetooth speaker connecting or
   /// dropping, an HDMI sink appearing when a monitor wakes, the system default
   /// moving.
   ///
@@ -48,7 +48,7 @@ abstract interface class AudioOutputDeviceService {
   ///
   /// This is *observation only*: it starts, stops and re-routes nothing. What
   /// to do about a device that vanished is policy, and it lives in
-  /// `AudioOutputController` — the same place that already owns which output
+  /// `AudioOutputController` - the same place that already owns which output
   /// is chosen and whether it is remembered.
   ///
   /// A broadcast stream: several listeners are fine and none of them changes

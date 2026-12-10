@@ -10,8 +10,8 @@ import 'cd_toc_fixtures.dart';
 void main() {
   group('musicBrainzDiscId', () {
     // These are not values Linthra produced and then wrote down. They were
-    // computed independently from the published algorithm — SHA-1 over the
-    // 804-character offset string, base64 with `+/=` replaced by `._-` — for
+    // computed independently from the published algorithm - SHA-1 over the
+    // 804-character offset string, base64 with `+/=` replaced by `._-` - for
     // the same tables of contents the fixtures describe. If the implementation
     // drifts, these stop matching.
     const String sevenTrackId = 'BPnh1KU.hea1C.KMYWLGZkHJr0w-';

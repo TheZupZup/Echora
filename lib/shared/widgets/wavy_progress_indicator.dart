@@ -8,26 +8,26 @@ import 'package:flutter/material.dart';
 /// The elapsed part of the track is a soft serpentine line in [activeColor];
 /// the remainder is a calm straight line in [inactiveColor], with an optional
 /// round marker riding the boundary between them. The wave's amplitude eases to
-/// zero at both ends of the elapsed segment, so it grows out of — and settles
-/// back into — the flat line rather than looking cut off.
+/// zero at both ends of the elapsed segment, so it grows out of - and settles
+/// back into - the flat line rather than looking cut off.
 ///
 /// This widget is purely presentational: it knows about a [value] in `0..1` and
 /// nothing about playback, seeking, or `Duration`. That keeps it reusable for
 /// any "progress along a line" surface (the now-playing bar, the mini-player's
-/// top edge) and keeps the interaction and semantics with the caller — see
+/// top edge) and keeps the interaction and semantics with the caller - see
 /// `WavySeekBar` for the seekable, screen-reader-friendly wrapper.
 ///
 /// **There is deliberately no perpetual animation here.** A wave that drifts
 /// forever would repaint the full width of the bar on every frame, on the
-/// screen users leave open the longest — the opposite of what a low-end phone
+/// screen users leave open the longest - the opposite of what a low-end phone
 /// wants, and something `docs/features/battery.md` rules out for the rest of the UI. The
 /// only motion is a one-shot ease when [active] flips: the wave swells to full
 /// [amplitude] while progress is advancing and settles back to a calmer,
 /// shallower wave at rest. That transition takes [transitionDuration], then the
 /// widget stops scheduling frames entirely, and it is skipped outright when the
 /// platform or user asks for reduced motion
-/// ([MediaQueryData.disableAnimations]). A bar whose [active] never changes —
-/// the mini-player's — costs exactly one paint per position tick.
+/// ([MediaQueryData.disableAnimations]). A bar whose [active] never changes -
+/// the mini-player's - costs exactly one paint per position tick.
 class WavyProgressIndicator extends StatefulWidget {
   const WavyProgressIndicator({
     required this.value,
@@ -61,7 +61,7 @@ class WavyProgressIndicator extends StatefulWidget {
   /// [thumbRadius] is greater than zero.
   final Color? thumbColor;
 
-  /// Peak vertical deflection of the wave, in logical pixels. Small on purpose —
+  /// Peak vertical deflection of the wave, in logical pixels. Small on purpose -
   /// this is a texture, not a waveform.
   final double amplitude;
 
@@ -76,7 +76,7 @@ class WavyProgressIndicator extends StatefulWidget {
   final double thumbRadius;
 
   /// Whether the wave sits at its full [amplitude]. Callers pass whether the
-  /// progress is actually advancing — for playback, whether it is playing.
+  /// progress is actually advancing - for playback, whether it is playing.
   ///
   /// At rest the wave eases down to a shallower version of itself rather than
   /// going flat, so the bar keeps its identity while still reading, at a glance,
@@ -110,7 +110,7 @@ class _WavyProgressIndicatorState extends State<WavyProgressIndicator>
 
   /// Drives the swell between [_restingScale] and 1. It starts *at* the value
   /// matching the initial [active], so opening a screen never plays a
-  /// gratuitous entrance animation — only a genuine flip animates.
+  /// gratuitous entrance animation - only a genuine flip animates.
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: widget.transitionDuration,
@@ -163,7 +163,7 @@ class _WavyProgressIndicatorState extends State<WavyProgressIndicator>
   @override
   Widget build(BuildContext context) {
     // Its own layer, so a swelling wave never re-rasterizes what it is drawn
-    // over — on Now Playing that is the expensive blurred artwork backdrop.
+    // over - on Now Playing that is the expensive blurred artwork backdrop.
     return RepaintBoundary(
       child: CustomPaint(
         size: Size.infinite,
@@ -216,7 +216,7 @@ class _WavyProgressPainter extends CustomPainter {
 
   /// How far apart the polyline's points are, in logical pixels. Sampling a
   /// straight polyline is far cheaper than fitting curves and, at this step
-  /// against a 3px stroke, is visually indistinguishable from a true sine —
+  /// against a 3px stroke, is visually indistinguishable from a true sine -
   /// which is what keeps this affordable on a low-end phone at 60 Hz.
   static const double _sampleStep = 2.5;
 

@@ -7,7 +7,7 @@ import 'source_priority.dart';
 import 'track_identity.dart';
 
 /// Collapses a flat list of source [Track]s (the per-provider catalog rows the
-/// repository stores) into [LogicalTrack]s — one displayed item per song, with
+/// repository stores) into [LogicalTrack]s - one displayed item per song, with
 /// every provider copy retained as an ordered playback candidate.
 ///
 /// Runs in the Rust core (native/linthra_core/src/track_unifier.rs). The
@@ -43,7 +43,7 @@ import 'track_identity.dart';
 ///  2. **Anchor-group within a block.** The block's tracks are sorted by a stable
 ///     `(priority rank, id)` order, then each is attached to the first existing
 ///     group whose *anchor* it confidently matches and whose provider it does not
-///     already duplicate — otherwise it starts a new group. Comparing against a
+///     already duplicate - otherwise it starts a new group. Comparing against a
 ///     single anchor (rather than chaining transitively) keeps grouping
 ///     conservative and independent of the input order.
 ///

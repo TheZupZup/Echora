@@ -36,7 +36,7 @@ const PlaybackProgressStyle defaultPlaybackProgressStyle =
 /// reporting the pre-seek position for a moment after the seek is issued;
 /// showing it again the instant the finger lifts snaps the marker back to where
 /// the drag started and only then jumps forward. The bar stays optimistic
-/// across that gap instead — bounded by [seekAckTimeout], so a seek that never
+/// across that gap instead - bounded by [seekAckTimeout], so a seek that never
 /// lands can't pin the marker somewhere playback isn't.
 ///
 /// The drag preview lives here rather than in either renderer, so both the wave
@@ -88,8 +88,8 @@ class PlaybackProgressBar extends StatefulWidget {
   /// hands the display back to it.
   ///
   /// The position stream is coalesced to ~250 ms, so the first tick that
-  /// reflects a seek can already sit a flush — plus whatever the engine rounds
-  /// to — past the target. This is that budget with headroom, and still far
+  /// reflects a seek can already sit a flush - plus whatever the engine rounds
+  /// to - past the target. This is that budget with headroom, and still far
   /// below a difference the eye would read as a jump.
   static const Duration seekAckTolerance = Duration(milliseconds: 750);
 
@@ -111,7 +111,7 @@ class _PlaybackProgressBarState extends State<PlaybackProgressBar> {
   /// Null once acknowledged, superseded, or timed out.
   double? _pendingSeekMs;
 
-  /// Fires if that acknowledgement never comes — the bound on the optimism.
+  /// Fires if that acknowledgement never comes - the bound on the optimism.
   Timer? _pendingSeekExpiry;
 
   @override
@@ -166,7 +166,7 @@ class _PlaybackProgressBarState extends State<PlaybackProgressBar> {
   /// That is what a pointer expects from a control on a desktop: a GTK scale
   /// answers the wheel, and the window under it stays where it was. Before
   /// this, a notch aimed at the now-playing bar's seek line did nothing to the
-  /// track and scrolled the library instead — see [PointerScrollAdjust], which
+  /// track and scrolled the library instead - see [PointerScrollAdjust], which
   /// claims the signal and counts a trackpad's small deltas into whole
   /// notches.
   void _onNotch(int notches) {
@@ -191,7 +191,7 @@ class _PlaybackProgressBarState extends State<PlaybackProgressBar> {
   /// A gesture that previewed a position and then went away without seeking.
   ///
   /// The preview has to be taken back, or the bar reads a position playback
-  /// never went to for as long as the widget lives — and, since an in-progress
+  /// never went to for as long as the widget lives - and, since an in-progress
   /// drag is what holds the scroll shield open, the wheel would stop working
   /// everywhere else too.
   void _onCancel() {
@@ -243,7 +243,7 @@ class _PlaybackProgressBarState extends State<PlaybackProgressBar> {
       children: [
         PointerScrollAdjust(
           enabled: canSeek,
-          // Held mid-drag, so a notch — or a trackpad still coasting — cannot
+          // Held mid-drag, so a notch - or a trackpad still coasting - cannot
           // scroll the page out from under a seek in progress.
           adjusting: _dragMs != null,
           onNotch: _onNotch,

@@ -4,13 +4,13 @@
 /// reconnects.
 ///
 /// It stores a single opaque [String] fingerprint (see
-/// `subsonicAccountFingerprint`) — the account whose initial auto-sync has
-/// completed — or `null` when no account has been auto-synced yet. Kept behind
+/// `subsonicAccountFingerprint`) - the account whose initial auto-sync has
+/// completed - or `null` when no account has been auto-synced yet. Kept behind
 /// this seam so the backing store swaps freely (in-memory for tests, key/value
 /// in the app), mirroring `JellyfinAutoSyncStore`.
 ///
-/// Privacy: only the non-secret, one-way fingerprint is stored — never a token,
-/// salt, server URL, username, or authenticated URL — and it never leaves the
+/// Privacy: only the non-secret, one-way fingerprint is stored - never a token,
+/// salt, server URL, username, or authenticated URL - and it never leaves the
 /// device.
 abstract interface class SubsonicAutoSyncStore {
   /// The fingerprint of the account whose initial auto-sync has completed, or

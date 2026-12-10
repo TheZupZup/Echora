@@ -35,7 +35,7 @@ void main() {
     });
 
     test('a credential change alone never changes the fingerprint', () {
-      // It identifies the *account*, not the session secret — so a fresh
+      // It identifies the *account*, not the session secret - so a fresh
       // salt/token (a re-login to the same account) is still "the same account".
       final reauthed = _session.copyWith(salt: 'new-salt', token: 'new-token');
       expect(

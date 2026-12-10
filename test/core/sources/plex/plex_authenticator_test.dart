@@ -69,7 +69,7 @@ void main() {
       expect(session.serverVersion, '1.40.1');
       expect(client.lastToken, 'tok-123');
       // The manual flow has no friendly name (/identity doesn't report one)
-      // and no libraries picked yet — the picker PR fills the selection.
+      // and no libraries picked yet - the picker PR fills the selection.
       expect(session.serverName, isNull);
       expect(session.selectedSectionKeys, isEmpty);
     });

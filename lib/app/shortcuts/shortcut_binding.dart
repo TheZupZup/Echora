@@ -168,7 +168,7 @@ class ShortcutBinding {
   /// How this reads in the settings screen and in a tooltip: "Ctrl + Shift + K".
   ///
   /// Modifiers always in the same order, so two bindings that differ only in
-  /// the order they were typed still look identical — which is what makes a
+  /// the order they were typed still look identical - which is what makes a
   /// conflict obvious on screen as well as in code.
   String get label {
     final List<String> parts = <String>[

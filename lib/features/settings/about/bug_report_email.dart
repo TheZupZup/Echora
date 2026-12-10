@@ -1,12 +1,12 @@
 /// Builds the prefilled `mailto:` link behind the Support card's "Report a bug"
-/// action — the low-friction path for Google Play closed testers to send a
+/// action - the low-friction path for Google Play closed testers to send a
 /// useful report.
 ///
 /// Pure and plugin-free: it only assembles a [Uri], so it is trivial to unit
 /// test and does no I/O. The Support card hands the link to the shared external
 /// link launcher, which opens the user's own mail app at a draft addressed to
 /// support, with the subject and a fill-in body already in place. Nothing is
-/// sent — the tester reviews the draft and sends it themselves.
+/// sent - the tester reviews the draft and sends it themselves.
 abstract final class BugReportEmail {
   /// Where tester bug reports go (the support inbox documented in PRIVACY.md
   /// and shown by the Support card's "Email support" row).
@@ -43,9 +43,9 @@ abstract final class BugReportEmail {
   ///
   /// [subject] and [body] are percent-encoded with [Uri.encodeComponent]
   /// (spaces become `%20`, newlines `%0A`) and assembled into the query by
-  /// hand, then parsed back into a [Uri]. Encoding the values ourselves — rather
+  /// hand, then parsed back into a [Uri]. Encoding the values ourselves - rather
   /// than via `Uri(queryParameters: …)`, which uses `+` for spaces that some
-  /// mail apps render literally — keeps the draft reading exactly as written.
+  /// mail apps render literally - keeps the draft reading exactly as written.
   static Uri mailtoUri() {
     final String query = 'subject=${Uri.encodeComponent(subject)}'
         '&body=${Uri.encodeComponent(body)}';

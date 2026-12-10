@@ -15,7 +15,7 @@ enum SourceProviderType {
 
   const SourceProviderType(this.displayName);
 
-  /// A fixed, non-identifying display name — never a URL, host, or path.
+  /// A fixed, non-identifying display name - never a URL, host, or path.
   final String displayName;
 }
 
@@ -57,7 +57,7 @@ enum SourceDelivery {
 ///
 /// Only a non-identifying [sourceId] (`jellyfin` / `subsonic` / `plex` /
 /// `local`) plus enums and plain numbers are stored. The track's URI, file
-/// path, server host, username, and tokens are **never** held or printed —
+/// path, server host, username, and tokens are **never** held or printed -
 /// [toString] is safe to log.
 class PlaybackSourceCapability {
   const PlaybackSourceCapability({
@@ -73,7 +73,7 @@ class PlaybackSourceCapability {
   });
 
   /// The owning provider's id (`jellyfin` / `subsonic` / `local`, or another
-  /// known scheme). A stable, non-sensitive identifier — never a URL or path.
+  /// known scheme). A stable, non-sensitive identifier - never a URL or path.
   final String sourceId;
 
   /// The owning provider type (see [SourceProviderType]).
@@ -84,7 +84,7 @@ class PlaybackSourceCapability {
 
   /// Whether the source is *likely* on the local network rather than the public
   /// internet, when that is safely knowable without inspecting a URL/IP. `null`
-  /// (unknown) by default — Linthra does not guess this from an address.
+  /// (unknown) by default - Linthra does not guess this from an address.
   final bool? isLikelyLan;
 
   /// Audio codec/container (e.g. `flac`, `mp3`) when already known; else `null`.
@@ -152,7 +152,7 @@ class PlaybackSourceCapability {
   }
 
   /// Refines a candidate's profile with the delivery the resolver actually chose
-  /// ([PlaybackSource]) — the safe way to learn a copy is being served from
+  /// ([PlaybackSource]) - the safe way to learn a copy is being served from
   /// [SourceDelivery.cache]. The owning provider and duration are kept from
   /// [PlaybackSourceCapability.fromTrack]; nothing else is invented.
   factory PlaybackSourceCapability.fromResolvedSource(
@@ -215,7 +215,7 @@ class PlaybackSourceCapability {
   }
 
   /// A safe, debug-friendly description. Contains only the provider id, enums,
-  /// and known/unknown values — never a URL, path, host, username, or token.
+  /// and known/unknown values - never a URL, path, host, username, or token.
   @override
   String toString() {
     return 'PlaybackSourceCapability('

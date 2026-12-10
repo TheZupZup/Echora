@@ -43,7 +43,7 @@ class SleepTimerState {
 /// reaches zero, so the listener can fall asleep to music and have it stop on
 /// its own.
 ///
-/// It drives playback only through the unified [PlaybackController] — pausing
+/// It drives playback only through the unified [PlaybackController] - pausing
 /// (never stopping) on expiry, so the queue and position survive and playback
 /// can be resumed where it left off. It never touches a music source, the
 /// offline cache, casting, or the sync logic. The countdown is exposed as plain

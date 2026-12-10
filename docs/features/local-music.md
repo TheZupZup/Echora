@@ -1,7 +1,7 @@
 # Local music (on-device folders)
 
-Linthra can play music that already lives on the phone — internal storage, a
-removable SD card, or any folder you point it at — alongside (or instead of) a
+Linthra can play music that already lives on the phone - internal storage, a
+removable SD card, or any folder you point it at - alongside (or instead of) a
 Jellyfin or Navidrome / Subsonic server.
 
 ## How to set it up
@@ -11,17 +11,17 @@ There are three equivalent entry points; they all end up at the same place:
 - **Folders ▸ Add folder**: the folder-shaped one, and where the folders you
   already configured are listed. The **+** in the header opens the picker; with
   nothing configured yet, the empty state offers the same **Add folder**.
-- **Settings ▸ Connections ▸ Local music** — the primary home, grouped with the
+- **Settings ▸ Connections ▸ Local music** - the primary home, grouped with the
   other music sources (Jellyfin, Navidrome / Subsonic). Choose a folder, **Rescan** it after
   you add files, **Add a folder** (desktop) or **Change** it (Android), remove a
   single folder with the ✕ beside it, or **Forget** the whole local source.
-- **Library ▸ (empty state) ▸ Select / Change folder** — the same pick-and-scan
+- **Library ▸ (empty state) ▸ Select / Change folder** - the same pick-and-scan
   flow, offered where you first notice an empty library.
 
 Library itself has no folder action: it is for browsing and searching your
 music, and adding a music folder lives with the folders on Folders.
 
-When you pick a folder, the system's own folder chooser opens — Android's on a
+When you pick a folder, the system's own folder chooser opens - Android's on a
 phone, the desktop's on Linux. Linthra keeps **only** the access you grant for
 that one folder; it never asks for a broad "all files" or media permission, and
 on Linux it needs no host filesystem permission at all (see
@@ -34,8 +34,8 @@ covers more than audio) and only asks once you choose it.
 
 ## Several folders (desktop)
 
-On Linux a library is often spread around — an internal music folder, an
-external drive, a NAS mount — so **Settings ▸ Connections ▸ Local music** takes
+On Linux a library is often spread around - an internal music folder, an
+external drive, a NAS mount - so **Settings ▸ Connections ▸ Local music** takes
 as many folders as you like and scans them as one library. Android keeps a single selection: its
 local access is one Storage Access Framework grant (or the device-wide MediaStore
 mode) at a time.
@@ -50,13 +50,13 @@ What that means in practice:
   when you rescan, the folders Linthra *can* read are refreshed and the offline
   one keeps the tracks it already contributed. The card says how many folders
   couldn't be read, and the library is not silently shortened. If **no** folder
-  can be read, nothing is written at all — the catalog stays exactly as it was.
+  can be read, nothing is written at all - the catalog stays exactly as it was.
 - **Removing a folder removes only its music.** The ✕ beside a folder drops it
   and rescans the rest, so the other folders' tracks stay indexed. Removing the
   last folder is the same as Forget: the local index is emptied, and nothing on
   disk is touched.
 - **The selection survives restarts**, and an existing single-folder library is
-  carried over untouched — it simply becomes the first folder in the list.
+  carried over untouched - it simply becomes the first folder in the list.
 
 ## Music on a removable drive (desktop)
 
@@ -157,7 +157,7 @@ your files are never touched on disk.
 - Internal phone storage and **removable / external SD cards**.
 - Any folder chosen through Android's file picker (Storage Access Framework).
 - Files **directly inside** the chosen folder *and* **nested** artist/album
-  subfolders — the scan is recursive.
+  subfolders - the scan is recursive.
 - Audio formats: **mp3, m4a, aac, flac, ogg, opus, wav**. A file is treated as
   audio if it has one of those extensions **or** the system reports an `audio/*`
   content type, so an oddly-named file the platform still recognises as audio is
@@ -177,11 +177,11 @@ your files are never touched on disk.
 
 Local tracks index like a real source, not a flat file list:
 
-- **Audio tags are read** during the scan — title, artist, album, album artist,
-  track number, and duration — so a tagged file shows and groups exactly like a
+- **Audio tags are read** during the scan - title, artist, album, album artist,
+  track number, and duration - so a tagged file shows and groups exactly like a
   Jellyfin / Navidrome track. On Android the picked folder is read through the
   content resolver, and each file's tags are read there too (no extra
-  permission — the same folder grant covers it).
+  permission - the same folder grant covers it).
 - **Clean fallback when tags are missing.** A file with no (or partial) tags
   never shows an ugly path: the title and any leading track number come from the
   file name (`01 - Holocene.flac` → track 1, "Holocene"), and the artist/album
@@ -199,7 +199,7 @@ Local tracks index like a real source, not a flat file list:
   Windows-style path separators and unquoted titles and performers are accepted.
 - **Embedded cover art is shown.** During the scan, a file's embedded album art
   (ID3 `APIC`, FLAC picture, MP4 cover, …) is read through the same content
-  resolver and the same SAF grant as the tags — no extra permission — and cached
+  resolver and the same SAF grant as the tags - no extra permission - and cached
   once inside Linthra's own private storage. The track then carries a `file://`
   `artworkUri` into that cache, so the cover appears in library rows, the
   album/artist views, and the queue / now-playing / mini-player. A file with no
@@ -207,7 +207,7 @@ Local tracks index like a real source, not a flat file list:
   file's content URI (never its name or path), so a cover is extracted **once**
   and reused on later launches and re-scans rather than re-read every time; if
   the OS reclaims the cache, the next rescan simply re-extracts. (A server copy's
-  cover is still used when the same song is also on a server — see
+  cover is still used when the same song is also on a server - see
   [unified-library.md](../development/unified-library.md).)
 
 ## How it works (and why it's reliable)
@@ -243,7 +243,7 @@ read a user-chosen folder is the **Storage Access Framework (SAF)**:
    compiles and still passes every test.
 
 This is why a raw path like `/storage/emulated/0/Music/...` is the wrong thing to
-store — it looks fine but can't be read under scoped storage. If you selected a
+store - it looks fine but can't be read under scoped storage. If you selected a
 folder in a much older build and see "no music found", just **choose the folder
 again**: the new selection grants and persists proper access.
 
@@ -258,10 +258,10 @@ is an ordinary `dart:io` walk. What differs is where the path comes from:
    **xdg-desktop-portal**, which runs it on the host. Only the folder you picked
    is handed back to the sandbox, exported through the document portal, and it
    stays readable after a restart. Nothing else on the host becomes visible, and
-   Linthra ships no `--filesystem=host` or `--filesystem=home` permission — see
+   Linthra ships no `--filesystem=host` or `--filesystem=home` permission - see
    [`flatpak/README.md`](../../flatpak/README.md#local-music-folders).
-3. If a folder later stops resolving — an unplugged drive, a folder you moved
-   or deleted, or a portal grant you revoked — Linthra says so, on that folder's
+3. If a folder later stops resolving - an unplugged drive, a folder you moved
+   or deleted, or a portal grant you revoked - Linthra says so, on that folder's
    own row, and asks you to select it again. It does **not** treat that as "this
    folder is empty now", so its music stays indexed until you choose, and the
    other folders keep scanning normally.
@@ -270,7 +270,7 @@ is an ordinary `dart:io` walk. What differs is where the path comes from:
    (MP3), Vorbis comments (FLAC, OGG, Opus), MP4 atoms (M4A), APEv2 and RIFF
    INFO (WAV). Only the tag structures are parsed, so a 60 MB FLAC is not read
    into memory to find its title. A file with no tags, or one that cannot be
-   parsed, still appears in the library with its filename-derived name — a
+   parsed, still appears in the library with its filename-derived name - a
    track is never dropped for having bad tags. A FLAC whose tags trip the
    parser on one odd field (a vinyl `A1` track number, an empty `TRACKTOTAL`)
    still keeps its other comments and its length, read from the file
@@ -467,24 +467,24 @@ These three are easy to confuse but are distinct:
 | --- | --- | --- |
 | **Local music** | Music files that already live on the device, SD card or computer, played in place from a folder you chose in the system chooser (SAF on Android, the desktop/portal chooser on Linux). Linthra never moves or copies them. | Settings ▸ Connections ▸ Local music |
 | **Offline downloads** | Copies Linthra makes of **server** tracks (Jellyfin / Subsonic) so they play without a network. You choose what to download. | The download action / Settings ▸ Offline |
-| **Cache** | Linthra-managed **temporary** storage (e.g. streamed/pre-cached audio), bounded by a size limit and reclaimable at any time. | Settings ▸ Cache — see [offline-cache.md](offline-cache.md) |
+| **Cache** | Linthra-managed **temporary** storage (e.g. streamed/pre-cached audio), bounded by a size limit and reclaimable at any time. | Settings ▸ Cache - see [offline-cache.md](offline-cache.md) |
 
-"Forget folder" only removes Linthra's index of the local source — it **deletes
+"Forget folder" only removes Linthra's index of the local source - it **deletes
 nothing on disk**. Your files stay exactly where they are, and re-selecting the
 folder brings them back.
 
 ## Troubleshooting "no music found"
 
 Settings ▸ Diagnostics (and the "Report a bug" flow) include **secret-free** scan
-counters — counts only, never a path, file name, or URI:
+counters - counts only, never a path, file name, or URI:
 
 - **Local folder**: selected / not selected (how many folders is reported by the
   scan line below, never which ones)
-- **Local folder access**: persisted / not persisted (on Android the SAF grant —
+- **Local folder access**: persisted / not persisted (on Android the SAF grant -
   the removable-SD-card-after-reboot signal; on Linux whether the chosen folder
   can still be listed at all)
 - **Local scan**: files visited, folders visited, audio candidates, imported,
-  skipped (unsupported), read failures, and — for a multi-folder library — how
+  skipped (unsupported), read failures, and - for a multi-folder library - how
   many selected folders were scanned and how many were unreachable
 - **Local scan recursive**: yes / no
 - **Local supported types**: the extensions Linthra accepts
@@ -492,13 +492,13 @@ counters — counts only, never a path, file name, or URI:
 
 Reading them:
 
-- `folders 0` with a selected folder usually means the root couldn't be read —
+- `folders 0` with a selected folder usually means the root couldn't be read -
   pick the folder again to refresh access.
 - `read failures > 0` points at a permission / removable-storage problem rather
   than an empty folder.
 - `audio 0, skipped N` means files were found but none matched a supported audio
   type.
-- `access: not persisted` after a reboot means the SD-card grant was lost —
+- `access: not persisted` after a reboot means the SD-card grant was lost -
   re-select the folder. On Linux the same line means the folder no longer
   resolves (drive not connected, folder moved, portal access revoked); the
   library you already indexed is kept, so re-selecting restores it.

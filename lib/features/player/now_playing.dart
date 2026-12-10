@@ -6,12 +6,12 @@ import '../../core/models/track.dart';
 
 /// How a track row should mark itself relative to the current playback track.
 enum NowPlayingRowState {
-  /// The row is the current track and playback is actively playing — the
+  /// The row is the current track and playback is actively playing - the
   /// indicator animates.
   playing,
 
   /// The row is the current track but playback is paused (or otherwise not
-  /// actively playing) — the indicator is shown, but static.
+  /// actively playing) - the indicator is shown, but static.
   paused,
 }
 
@@ -19,8 +19,8 @@ enum NowPlayingRowState {
 /// track-row surface so the now-playing matching logic lives in exactly one
 /// place rather than being re-derived per screen.
 ///
-/// It carries only the current [Track] and whether playback [isPlaying] — never
-/// the position — and has value equality, so it (and the rows watching it) only
+/// It carries only the current [Track] and whether playback [isPlaying] - never
+/// the position - and has value equality, so it (and the rows watching it) only
 /// change on a track change or a play/pause flip, not on every position tick.
 @immutable
 class NowPlaying {
@@ -30,7 +30,7 @@ class NowPlaying {
   /// a fallback source copy of what the user tapped (see [stateForRow]).
   final Track? currentTrack;
 
-  /// Whether playback is actively playing — drives whether the indicator
+  /// Whether playback is actively playing - drives whether the indicator
   /// animates. False while paused, buffering, idle, errored, or stopped.
   final bool isPlaying;
 
@@ -58,7 +58,7 @@ class NowPlaying {
 
 /// What is currently playing, for the now-playing indicator on track rows.
 ///
-/// The default is deliberately inert — nothing playing — and has **no**
+/// The default is deliberately inert - nothing playing - and has **no**
 /// dependency on the playback engine, so any surface that shows track rows can
 /// watch it without pulling in `just_audio`/cast (and tests render rows without a
 /// perpetually-animating indicator or a real audio plugin). Production wires it

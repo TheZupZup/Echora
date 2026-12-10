@@ -8,8 +8,8 @@ import '../../core/services/offline_copy_origins.dart';
 /// reading the durable download metadata ([DownloadStore]) and confirming the
 /// bytes are still on disk ([OfflineFileStore]).
 ///
-/// Reading the stores directly — rather than the download repository's
-/// in-memory state — keeps the playback read-path decoupled from download
+/// Reading the stores directly - rather than the download repository's
+/// in-memory state - keeps the playback read-path decoupled from download
 /// *policy*: it sees exactly what has been persisted. A track with no cache
 /// file (including any already-local on-device track) resolves to `null`, so
 /// playback falls back to its normal source.
@@ -32,7 +32,7 @@ class StoreCachedTrackLocator implements CachedTrackLocator {
   final OfflineCopyOrigins? _origins;
 
   /// Resolves the current catalog so a legacy (untagged, pre-v0.1.6) cache record
-  /// is matched by bare id only when that id maps to a single provider — never
+  /// is matched by bare id only when that id maps to a single provider - never
   /// serving one provider's bytes for another provider's same-id track. Null
   /// keeps the plain id-only back-compat (tests/dev without provider collisions);
   /// the app wires it to the music library.
@@ -80,7 +80,7 @@ class StoreCachedTrackLocator implements CachedTrackLocator {
   /// Whether a legacy untagged cache file for [track]'s bare id can be safely
   /// attributed to [track]: true only when the catalog exposes that id under
   /// exactly one provider and it is [track]'s own, so the untagged bytes are this
-  /// copy's — not a same-id sibling's, and not a different provider's when
+  /// copy's - not a same-id sibling's, and not a different provider's when
   /// [track] itself is no longer in the catalog. True when no catalog oracle is
   /// wired, or on any error, so playback never blocks (plain id-only back-compat).
   Future<bool> _legacyOwnerMatches(Track track) async {
@@ -101,7 +101,7 @@ class StoreCachedTrackLocator implements CachedTrackLocator {
   }
 
   /// The non-secret URI scheme of [uri] (`jellyfin`, `subsonic`, `plex`, `file`,
-  /// …), or `null` for a bare path — derived exactly as the repository records
+  /// …), or `null` for a bare path - derived exactly as the repository records
   /// [CachedTrack.sourceType], so the two always agree.
   static String? _schemeOf(String uri) {
     final int colon = uri.indexOf(':');

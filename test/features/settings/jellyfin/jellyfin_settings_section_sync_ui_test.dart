@@ -127,12 +127,12 @@ void main() {
         tester,
         const JellyfinSyncState.error(
           'Your server is connected, but the library could not be fully synced '
-          'just now. Your existing music is still here — try again in a moment.',
+          'just now. Your existing music is still here - try again in a moment.',
           reason: JellyfinSyncFailureReason.librarySyncFailed,
         ),
       );
 
-      // Reassuring framing — the library is intact — and a Retry, with no
+      // Reassuring framing - the library is intact - and a Retry, with no
       // misleading "couldn't reach server" anywhere.
       expect(find.textContaining('still available'), findsOneWidget);
       expect(find.textContaining('still here'), findsOneWidget);

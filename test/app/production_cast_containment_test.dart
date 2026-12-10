@@ -83,7 +83,7 @@ void main() {
             productionContainer(host).read(castServiceProvider);
 
         // Straight at the service, the way application code would if the UI
-        // were bypassed entirely — the containment is not a UI decision.
+        // were bypassed entirely - the containment is not a UI decision.
         await service.startDiscovery();
         await service.connect(const CastDevice(id: 'r1', name: 'Living room'));
         await service.play();

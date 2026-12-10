@@ -12,14 +12,14 @@ const int cdFramesPerSecond = 75;
 ///
 /// The 2-second pre-gap Red Book puts in front of track 1. Kernel TOC reads
 /// report positions as LBAs, which are relative to logical block 0; absolute
-/// positions — the ones a disc identifier is computed from — are LBA + this.
+/// positions - the ones a disc identifier is computed from - are LBA + this.
 const int cdLeadInFrames = 150;
 
 /// The title Linthra shows for a disc whose CD-Text does not name it.
 const String fallbackAudioCdTitle = 'Audio CD';
 
 /// The title Linthra shows for a track whose CD-Text does not name it:
-/// `Track 01`, `Track 02`, … — two digits, so a track list sorts and aligns.
+/// `Track 01`, `Track 02`, … - two digits, so a track list sorts and aligns.
 String fallbackAudioCdTrackTitle(int trackNumber) =>
     'Track ${trackNumber.toString().padLeft(2, '0')}';
 
@@ -27,7 +27,7 @@ String fallbackAudioCdTrackTitle(int trackNumber) =>
 ///
 /// One frame is 40 000/3 µs, so only multiples of three frames land exactly on
 /// a microsecond. The rounding is done once, here, on the way *out* of the
-/// model — never in the middle of a calculation — so a track list's durations
+/// model - never in the middle of a calculation - so a track list's durations
 /// can never drift from the frame counts they came from.
 Duration framesToDuration(int frames) =>
     Duration(microseconds: (frames * 40000 + 1) ~/ 3);
@@ -38,7 +38,7 @@ Duration framesToDuration(int frames) =>
 /// no album, no year, no artwork, no file path and no identifier that would
 /// survive the disc being taken out of the drive, because none of those are
 /// things an audio CD carries. What a CD carries is a number, a position, a
-/// length and — if the disc was mastered with CD-Text — a couple of strings.
+/// length and - if the disc was mastered with CD-Text - a couple of strings.
 @immutable
 class AudioCdTrack {
   const AudioCdTrack({
@@ -113,7 +113,7 @@ class AudioCdTrack {
 ///
 /// Platform-neutral and disposable: it describes the disc that was in the
 /// drive when it was read, and it stops being true the moment somebody presses
-/// eject. Nothing here is persisted, and deliberately so — a CD's tracks are
+/// eject. Nothing here is persisted, and deliberately so - a CD's tracks are
 /// not library rows and giving them stable catalog identities is a decision
 /// for the PR that adds a disc source, not this one.
 ///
@@ -136,7 +136,7 @@ class AudioCdDisc {
     this.artist,
   }) : tracks = List<AudioCdTrack>.unmodifiable(tracks);
 
-  /// The drive this disc was read from — an [OpticalDrive.id], opaque above
+  /// The drive this disc was read from - an [OpticalDrive.id], opaque above
   /// the platform layer.
   ///
   /// Identifies the *drive*, never the disc. [discId] is the disc's own
@@ -164,7 +164,7 @@ class AudioCdDisc {
   ///
   /// **Audio only.** A mixed-mode disc's data track is not here: it is not
   /// playable audio, and a list that included it would put a burst of noise in
-  /// somebody's queue. Never empty — a disc with no playable audio track is
+  /// somebody's queue. Never empty - a disc with no playable audio track is
   /// not an [AudioCdDisc] at all.
   final List<AudioCdTrack> tracks;
 
@@ -220,7 +220,7 @@ enum AudioCdInspectionStatus {
   /// Blu-ray, a blank.
   notAudioCd,
 
-  /// The disc changed — or left — while it was being read.
+  /// The disc changed - or left - while it was being read.
   ///
   /// Its own outcome rather than a generic failure, because the one thing that
   /// must never happen is answering with the tracks of a disc that is no
@@ -234,8 +234,8 @@ enum AudioCdInspectionStatus {
   /// a disc it cannot identify as an empty drive (see `docs/linux/optical-media.md`);
   /// actually trying to read it is what tells the two apart.
   ///
-  /// It is also where a medium with no CD table of contents at all lands — a
-  /// Blu-ray, a blank disc, and some DVDs — rather than in [notAudioCd]. A
+  /// It is also where a medium with no CD table of contents at all lands - a
+  /// Blu-ray, a blank disc, and some DVDs - rather than in [notAudioCd]. A
   /// data CD reaches [notAudioCd] correctly, because it really does have a
   /// table of contents with one data track in it; the others have nothing for
   /// this layer to read, and telling "no CD TOC" from "a damaged CD" needs the
@@ -247,8 +247,8 @@ enum AudioCdInspectionStatus {
   /// names an optical drive.
   driveUnavailable,
 
-  /// The host refused. Recoverable by the user — a group membership, a udev
-  /// rule — in a way [unreadable] is not.
+  /// The host refused. Recoverable by the user - a group membership, a udev
+  /// rule - in a way [unreadable] is not.
   permissionDenied,
 
   /// Nothing in this build can read a table of contents: every non-Linux

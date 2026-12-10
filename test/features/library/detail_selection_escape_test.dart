@@ -19,7 +19,7 @@ import 'fake_music_library_repository.dart';
 
 /// Escape leaves a selection wherever one can be started (#387). Album and
 /// artist detail take the same Ctrl and Shift clicks the songs list does, so a
-/// keyboard user has to be able to get back out of them the same way — without
+/// keyboard user has to be able to get back out of them the same way - without
 /// reaching for the app bar's close button with the mouse.
 final List<Track> _tracks = <Track>[
   for (int i = 0; i < 4; i++)

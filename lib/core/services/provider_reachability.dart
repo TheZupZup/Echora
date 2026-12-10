@@ -8,11 +8,11 @@ import 'reachability_rules.dart';
 ///
 /// Why this exists: playing an album from a server that's gone offline would,
 /// without a memory, re-run the full session-check + connect timeout for *every*
-/// track — a 10–20 s stall before each fallback. Recording the first failure
+/// track - a 10–20 s stall before each fallback. Recording the first failure
 /// lets the next few tracks skip the doomed probe entirely. The memory is
 /// deliberately **brief** (a handful of seconds): long enough to cover a burst
 /// of tracks, short enough that a server coming back is retried almost
-/// immediately — so "retry after connectivity returns" needs no manual reset.
+/// immediately - so "retry after connectivity returns" needs no manual reset.
 ///
 /// Keys are caller-defined and are expected to be *provider-namespaced* (e.g.
 /// `jellyfin`, `subsonic`, `plex`), never a bare track id. That keeps two
@@ -30,7 +30,7 @@ abstract interface class ProviderReachability {
   /// again immediately rather than waiting out the previous failure's TTL.
   void record(String key, ReachabilityStatus status);
 
-  /// Forgets any remembered status for [key] — e.g. on sign-out or a server
+  /// Forgets any remembered status for [key] - e.g. on sign-out or a server
   /// change, where a stale outage must not carry over to a new session.
   void forget(String key);
 

@@ -5,7 +5,7 @@ import 'package:linthra/core/diagnostics/linux_playback_diagnostics.dart';
 ///
 /// The security claim these tests hold up is *safe by construction*: the
 /// snapshot has no field that can hold a secret, so the report has nothing to
-/// redact. What is asserted here is that the fields really are that narrow —
+/// redact. What is asserted here is that the fields really are that narrow -
 /// the enums classify without carrying the string they classified, the
 /// property allowlist is an allowlist, and the one free-form value left
 /// (a backend version) cannot smuggle a URL through.
@@ -101,8 +101,8 @@ void main() {
     });
 
     test('the audio-device value is withheld, only its presence is shown', () {
-      // libmpv device names embed hardware identity — a Bluetooth sink carries
-      // the adapter's MAC — so the value never reaches a report.
+      // libmpv device names embed hardware identity - a Bluetooth sink carries
+      // the adapter's MAC - so the value never reaches a report.
       final Map<String, String> filtered =
           LinuxPlaybackDiagnostics.filterMpvProperties(<String, String>{
         'audio-device': 'pulse/bluez_output.AC_12_2F_3D_4E_5F.1',
@@ -346,7 +346,7 @@ void main() {
       _expectNoSecrets(report);
     });
 
-    test('every line is one line — nothing can inject a fake field', () {
+    test('every line is one line - nothing can inject a fake field', () {
       final String report = LinuxPlaybackDiagnostics.report(
         LinuxPlaybackDiagnosticsData(
           backend: LinuxPlaybackBackend.mediaKitLibmpv,

@@ -8,7 +8,7 @@ import '../models/jellyfin_session.dart';
 /// persistence path that can be made secure in isolation.
 ///
 /// The production binding encrypts on-device; tests and dev use an in-memory
-/// implementation. The user's password is never given to this store — only the
+/// implementation. The user's password is never given to this store - only the
 /// session (token + server + user) is.
 abstract interface class JellyfinSessionStore {
   /// The persisted session, or `null` if the user isn't signed in (or the

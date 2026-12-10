@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../../native/native_optical.dart';
 
-/// The CD-Text a disc actually carries — never more.
+/// The CD-Text a disc actually carries - never more.
 ///
 /// Every field is optional and an absent field stays absent: there is no
 /// "Unknown Artist" in here, and no track title invented from a number. The
@@ -15,7 +15,7 @@ class CdTextMetadata {
   /// they decide this value's equality *and* its [hashCode], so a caller that
   /// kept the map it passed in could move an already-published value while it
   /// sits in a hash set. That copy is also why this constructor is not
-  /// `const` — a `const` one cannot defend itself.
+  /// `const` - a `const` one cannot defend itself.
   CdTextMetadata({
     this.discTitle,
     this.discPerformer,
@@ -93,15 +93,15 @@ const int cdTextPackLength = 18;
 ///
 /// ## Nothing is guessed
 ///
-/// This returns [CdTextMetadata.empty] — which makes the whole disc fall back
-/// to `Audio CD` / `Track 01` — rather than a partial or repaired answer
+/// This returns [CdTextMetadata.empty] - which makes the whole disc fall back
+/// to `Audio CD` / `Track 01` - rather than a partial or repaired answer
 /// whenever it cannot be *sure*:
 ///
 ///  * a truncated header, or a byte count that is not a whole number of packs;
 ///  * a pack whose CRC does not match (a CRC of zero is treated as "the drive
 ///    did not fill it in", which many do, rather than as a mismatch);
 ///  * a gap in the block's sequence numbers, or a first pack numbered anything
-///    but zero, either of which means a pack went missing — and a missing pack
+///    but zero, either of which means a pack went missing - and a missing pack
 ///    silently joins the end of one title to the start of another, or hides a
 ///    run of tracks the disc did name;
 ///  * a pack whose item byte disagrees with the item the NUL count places it

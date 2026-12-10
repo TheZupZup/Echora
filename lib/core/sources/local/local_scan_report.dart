@@ -1,7 +1,7 @@
 import 'local_root_fault.dart';
 
 /// Why the most recent local-folder scan ended the way it did, recorded as a
-/// failure *kind* (an enum name) — never a raw error string that could carry a
+/// failure *kind* (an enum name) - never a raw error string that could carry a
 /// folder path, file name, or device detail.
 enum LocalScanError {
   /// The selected folder could not be traversed through Android's Storage
@@ -48,7 +48,7 @@ class LocalScanReport {
         );
 
   /// Builds a failure report (all counts zero) from what the caller knows about
-  /// the selection — used when the scan threw before producing any counts.
+  /// the selection - used when the scan threw before producing any counts.
   const LocalScanReport.failure({
     required this.folderSelected,
     required this.isContentUri,
@@ -151,7 +151,7 @@ class LocalScanReport {
   /// single-folder desktop library; zero when nothing is selected.
   final int rootsScanned;
 
-  /// How many of those folders could not be read — unmounted drive, revoked
+  /// How many of those folders could not be read - unmounted drive, revoked
   /// portal document, deleted directory. Their previously indexed tracks are
   /// kept, so this is a "some music may be missing right now" signal, not a
   /// failure, unless [error] is also set.

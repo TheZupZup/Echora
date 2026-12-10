@@ -15,7 +15,7 @@ class LocalScanReportController extends Notifier<LocalScanReport?> {
   @override
   LocalScanReport? build() => LocalScanDiagnostics.last;
 
-  /// Records [report] as the latest scan outcome — both reactively (this
+  /// Records [report] as the latest scan outcome - both reactively (this
   /// provider's state) and in the static diagnostics recorder/event log.
   void record(LocalScanReport report) {
     LocalScanDiagnostics.record(report);

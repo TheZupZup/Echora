@@ -5,8 +5,8 @@ import 'cue_track_uri.dart';
 import 'local_audio_metadata.dart';
 import 'saf_document_lister.dart';
 
-/// Builds a [Track] from an on-device source — a local file path or an Android
-/// SAF document — merging any audio tags the source read over a clean
+/// Builds a [Track] from an on-device source - a local file path or an Android
+/// SAF document - merging any audio tags the source read over a clean
 /// filename/folder fallback.
 ///
 /// The rules run in the Rust core (native/linthra_core/src/scan/mapper.rs).

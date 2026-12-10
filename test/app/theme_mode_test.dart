@@ -84,7 +84,7 @@ void main() {
     testWidgets('flips live when the device theme changes while open',
         (tester) async {
       // The "update immediately" requirement: no relaunch, no navigation, no
-      // listener of our own — just the OS setting changing under a running app.
+      // listener of our own - just the OS setting changing under a running app.
       setDeviceBrightness(tester, Brightness.light);
       await pumpApp(tester);
       expect(renderedBrightness(tester), Brightness.light);
@@ -140,7 +140,7 @@ void main() {
     //
     // What it DOES prove: ThemeModeController/LinthraApp never branch on
     // HostPlatform the way other platform seams do (see docs/linux/desktop.md
-    // "How platform selection works") — System/Light/Dark resolve through the
+    // "How platform selection works") - System/Light/Dark resolve through the
     // one shared path Android already used, regardless of what
     // hostPlatformProvider is overridden to. If a future change forked theme
     // resolution by platform, pinning HostPlatform.linux here and getting a
@@ -150,12 +150,12 @@ void main() {
     // portal brightness bridge. `platformBrightnessTestValue` above injects a
     // Brightness straight into Flutter's own test PlatformDispatcher; it never
     // touches the native embedder, and overriding hostPlatformProvider changes
-    // nothing about what gets rendered here — which is exactly the point of
+    // nothing about what gets rendered here - which is exactly the point of
     // this group, not a gap in it. Supplying the *real* platform brightness on
     // Linux is the Flutter engine's job (`fl_settings.cc`, via the desktop
     // portal or a GNOME GSettings fallback), not Linthra's, and reproducing
     // that deterministically in `flutter test` or headless CI would need a
-    // running portal daemon or GNOME schemas — exactly the DE-specific
+    // running portal daemon or GNOME schemas - exactly the DE-specific
     // machinery this app avoids adding. See docs/linux/desktop.md's
     // "Light/Dark/System theme" row for the full picture.
     testWidgets('pinning HostPlatform.linux changes nothing about the result',
@@ -180,7 +180,7 @@ void main() {
         (tester) async {
       // Seeded the way main does: read from storage before runApp. The
       // assertion is that the *first* pump already renders light on a dark
-      // device — no intermediate dark frame to flash through.
+      // device - no intermediate dark frame to flash through.
       setDeviceBrightness(tester, Brightness.dark);
       final ProviderContainer container = ProviderContainer(
         overrides: <Override>[

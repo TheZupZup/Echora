@@ -11,7 +11,7 @@ import '../../core/sources/subsonic/subsonic_track_mapper.dart';
 ///
 /// Membership changes are pushed as a single **full ordered replace** (the
 /// Subsonic `createPlaylist`-with-`playlistId` form), so add, remove, and
-/// reorder are one idempotent call — which is why this gateway also pushes
+/// reorder are one idempotent call - which is why this gateway also pushes
 /// rename ([updatePlaylist]) and reorder. A Subsonic playlist can only hold
 /// Subsonic songs, so non-`subsonic:` uris are dropped at the request boundary.
 /// The session (with its salt+token) is read lazily and never logged; failures

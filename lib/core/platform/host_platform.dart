@@ -6,7 +6,7 @@ import 'dart:io' show Platform;
 /// Linthra has always chosen its platform implementations with `Platform.isX`
 /// read straight from `dart:io`. That works in the app and is untestable off the
 /// host OS: a unit test running on Linux can assert that the desktop branch was
-/// taken, but it can never assert that Android still picks the Android one —
+/// taken, but it can never assert that Android still picks the Android one -
 /// exactly the regression that would go unnoticed once a second platform
 /// exists.
 ///
@@ -62,7 +62,7 @@ enum HostPlatform {
     }
   }
 
-  /// Whether this is Android — the platform that owns SAF, the media
+  /// Whether this is Android - the platform that owns SAF, the media
   /// notification, Android Auto, and the native MethodChannels.
   bool get isAndroid => this == HostPlatform.android;
 

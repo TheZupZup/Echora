@@ -140,7 +140,7 @@ void main() {
       );
     });
 
-    test('does not parse timestamps — text is literal', () {
+    test('does not parse timestamps - text is literal', () {
       final Lyrics lyrics = LyricsTextParser.parsePlain('[00:01.00]Hello')!;
 
       expect(lyrics.isSynced, isFalse);

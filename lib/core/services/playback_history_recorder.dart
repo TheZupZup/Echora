@@ -18,21 +18,21 @@ typedef PlaybackHistoryRecord = void Function(
 ///
 /// It is a pure observer: it never touches the queue, the controller, or the
 /// audio engine, and it emits nothing back into playback. That is what makes it
-/// safe to add — the queue is not redesigned, its semantics are not changed,
+/// safe to add - the queue is not redesigned, its semantics are not changed,
 /// and switching this off changes nothing except whether a list gets filled in.
 ///
 /// **Why the state stream and not a callback on the controller.**
 /// `JustAudioPlaybackController` already calls `onTrackCompleted` for play
 /// counts, but only on a *completed* track. History wants skips too, and a skip
-/// is not an event the controller raises — it is a track change. Reading the
+/// is not an event the controller raises - it is a track change. Reading the
 /// state stream sees both without the controller having to grow a second
 /// callback, and it works identically for every controller implementation
 /// (local, cast-routing, the unsupported stub) because they all publish the
 /// same [PlaybackState].
 ///
 /// **How completed and skipped are told apart.** A normal advance never
-/// publishes [PlaybackStatus.completed] — the controller goes straight to the
-/// next track — so the rule cannot be "wait for a completed status". Instead
+/// publishes [PlaybackStatus.completed] - the controller goes straight to the
+/// next track - so the rule cannot be "wait for a completed status". Instead
 /// the outgoing track is judged on how far it actually got:
 ///
 ///  * it reached its end (within two seconds, clamped for short tracks: the
@@ -49,8 +49,8 @@ typedef PlaybackHistoryRecord = void Function(
 /// halfway through it would be recorded as a completed play. the replay rule
 /// closes each pass at the restart instead.
 ///
-/// A track that never actually started — a load that errored, a queue restored
-/// paused and never played, a queue rebuilt before audio reached it — is not
+/// A track that never actually started - a load that errored, a queue restored
+/// paused and never played, a queue rebuilt before audio reached it - is not
 /// recorded at all: "recently played" has to mean played.
 class PlaybackHistoryRecorder {
   PlaybackHistoryRecorder({

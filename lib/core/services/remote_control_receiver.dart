@@ -6,7 +6,7 @@ import 'remote_command.dart';
 /// control WebSocket to a Jellyfin server, a local Companion HTTP server + GDM
 /// responder for Plex, …) and surfaces the neutral commands it receives on
 /// [commands]. The provider-specific protocol, auth, and connection lifecycle
-/// stay behind this seam — the mirror image of how `ServerPlaybackReporter`
+/// stay behind this seam - the mirror image of how `ServerPlaybackReporter`
 /// hides the *reporting* side.
 ///
 /// Contract for implementations:

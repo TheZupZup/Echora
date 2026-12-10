@@ -84,7 +84,7 @@ const PlexResource _atticResource = PlexResource(
 
 /// The same office server but with no server-scoped token, so
 /// `connectToServer` falls back to whatever account/profile token the flow
-/// carries — letting a test assert the *profile* token ends up in the session.
+/// carries - letting a test assert the *profile* token ends up in the session.
 const PlexResource _unscopedOfficeResource = PlexResource(
   name: 'Office Server',
   clientIdentifier: 'fake-machine-id',
@@ -271,7 +271,7 @@ class _FifoGatedStore implements PlexSessionStore {
 /// A [PlexSessionStore] whose read blocks until released, simulating a slow
 /// secure-storage read on a real device so user actions can race the startup
 /// restore. The read returns what was persisted when it *started* (a stale
-/// snapshot), exactly like a disk read would — or throws [readErrorAfterGate]
+/// snapshot), exactly like a disk read would - or throws [readErrorAfterGate]
 /// when set, to simulate a read that fails only after the race window opened.
 class _GatedReadStore implements PlexSessionStore {
   _GatedReadStore(this._session, {this.readErrorAfterGate});
@@ -505,7 +505,7 @@ void main() {
       expect(state.phase, PlexConnectionPhase.disconnected);
       // A user who *was* connected shouldn't wonder where the server went:
       // the failure to even read the saved session is said out loud
-      // (statically — no token, no raw storage error).
+      // (statically - no token, no raw storage error).
       expect(state.errorMessage, contains("Couldn't restore"));
       expect(container.read(plexMusicSourceProvider), isNull);
     });
@@ -545,7 +545,7 @@ void main() {
       );
       expect(ok, isTrue);
 
-      // The stale read lands afterwards — and is discarded.
+      // The stale read lands afterwards - and is discarded.
       store.readGate.complete();
       await _settle();
 
@@ -563,7 +563,7 @@ void main() {
 
       await notifier.disconnect();
 
-      // The pre-disconnect snapshot lands afterwards — and is discarded:
+      // The pre-disconnect snapshot lands afterwards - and is discarded:
       // signing out must stay signed out.
       store.readGate.complete();
       await _settle();
@@ -680,7 +680,7 @@ void main() {
         launchIdentifier,
       );
 
-      // The music libraries were fetched for the picker — music only.
+      // The music libraries were fetched for the picker - music only.
       expect(state.sections, const <PlexLibrarySection>[
         PlexLibrarySection(key: '5', title: 'Music'),
       ]);
@@ -707,7 +707,7 @@ void main() {
       expect(ok, isTrue);
       // The just-connected server is promoted to the front of the automatic
       // source preference, so a song that also lives on another server now
-      // prefers this Plex copy — mirroring Jellyfin/Subsonic sign-in.
+      // prefers this Plex copy - mirroring Jellyfin/Subsonic sign-in.
       expect(
         container.read(librarySourcePriorityProvider).preferredOrder.first,
         'plex',
@@ -835,7 +835,7 @@ void main() {
       await _settle();
 
       expect(ok, isTrue);
-      // The selection survived the reconnect — in state and at rest…
+      // The selection survived the reconnect - in state and at rest…
       expect(
         container.read(plexSettingsControllerProvider).selectedSectionKeys,
         <String>['5'],
@@ -1024,7 +1024,7 @@ void main() {
       expect(state.sectionsLoaded, isFalse);
       expect(state.errorMessage, isNotNull);
 
-      // Once a listing succeeds — even an empty one — the state says
+      // Once a listing succeeds - even an empty one - the state says
       // "loaded", so the UI can show "no music libraries" honestly.
       client.sectionsError = null;
       client.sections = const <PlexDirectory>[_movieSection];
@@ -1051,7 +1051,7 @@ void main() {
       await notifier.refreshSections();
 
       // The vanished key is dropped from the state, the live session, and
-      // the persisted record — it had no checkbox left to deselect it with.
+      // the persisted record - it had no checkbox left to deselect it with.
       expect(
         container.read(plexSettingsControllerProvider).selectedSectionKeys,
         <String>['5'],
@@ -1407,7 +1407,7 @@ void main() {
       expect(state.selectedSectionKeys, <String>['5']);
       expect((await store.read())!.selectedSectionKeys, <String>['5']);
 
-      // Deselecting persists too — back to "connected, nothing chosen".
+      // Deselecting persists too - back to "connected, nothing chosen".
       await notifier.toggleSection('5', included: false);
       state = container.read(plexSettingsControllerProvider);
       expect(state.selectedSectionKeys, isEmpty);
@@ -1608,7 +1608,7 @@ void main() {
       await notifier.disconnect();
 
       // Without a session (and with no offline cache in phase 1) the Plex
-      // rows are permanently unplayable — they're removed; Jellyfin stays.
+      // rows are permanently unplayable - they're removed; Jellyfin stays.
       final tracks = await repository.getAllTracks();
       expect(tracks.map((Track t) => t.uri), <String>['jellyfin:j1']);
       expect(
@@ -1634,7 +1634,7 @@ void main() {
       await notifier.disconnect();
 
       final state = container.read(plexSettingsControllerProvider);
-      // The part that matters for the token — the session — is gone…
+      // The part that matters for the token - the session - is gone…
       expect(state.phase, PlexConnectionPhase.disconnected);
       expect(notifier.session, isNull);
       // …and the message doesn't claim the rows were removed when they
@@ -1747,7 +1747,7 @@ void main() {
 
       final state = container.read(plexSettingsControllerProvider);
       expect(state.phase, PlexConnectionPhase.connected);
-      // The plex.tv flow knows the server's name — unlike the manual flow.
+      // The plex.tv flow knows the server's name - unlike the manual flow.
       expect(state.serverName, 'Office Server');
       expect(state.displayName, 'Plex · Office Server');
       expect(state.baseUrl, 'https://office.abc.plex.direct:32400');
@@ -1920,7 +1920,7 @@ void main() {
         isNull,
       );
 
-      // The poll answers afterwards — and its granted token is discarded.
+      // The poll answers afterwards - and its granted token is discarded.
       tvClient.gate.complete();
       await flow;
       expect(
@@ -2109,7 +2109,7 @@ void main() {
       expect(state.errorMessage, contains("Couldn't save your Plex session"));
       expect(state.baseUrl, _session.baseUrl);
       expect(state.selectedSectionKeys, <String>['5']);
-      // …and the old session is still live and consistent with the UI — the
+      // …and the old session is still live and consistent with the UI - the
       // music source keeps serving it rather than vanishing under a
       // "disconnected" card.
       expect(notifier.session, isNotNull);
@@ -2284,11 +2284,11 @@ void main() {
       await _settle();
       var state = container.read(plexSettingsControllerProvider);
       expect(state.phase, PlexConnectionPhase.connecting);
-      // A PIN-flow connecting (servers known) — not the manual form, which
+      // A PIN-flow connecting (servers known) - not the manual form, which
       // `isLinkFlowActive` alone couldn't tell apart.
       expect(state.servers, isNotEmpty);
 
-      // The slow restore completes mid-probe — it must not clobber the
+      // The slow restore completes mid-probe - it must not clobber the
       // in-progress sign-in with the old restored session.
       store.readGate.complete();
       await _settle();
@@ -2347,7 +2347,7 @@ void main() {
       expect(state.phase, PlexConnectionPhase.connecting);
       expect(state.servers, isNotEmpty);
 
-      // The slow startup restore finishes mid-probe — it must not overwrite
+      // The slow startup restore finishes mid-probe - it must not overwrite
       // the visible connecting state with the old restored session.
       store.readGate.complete();
       await _settle();
@@ -2393,7 +2393,7 @@ void main() {
       );
 
       // The slow restore completes mid-flow. It must NOT publish the restored
-      // client id — the in-flight PIN is bound to the launch id, so swapping
+      // client id - the in-flight PIN is bound to the launch id, so swapping
       // the X-Plex-Client-Identifier would break the approval.
       store.readGate.complete();
       await _settle();
@@ -2419,7 +2419,7 @@ void main() {
         'restored session identity', () async {
       // The slow restore brings back a session whose client id was deferred
       // (the flow owned the card); the flow then FAILS and falls back to that
-      // session — its persisted client id must be announced, not left on the
+      // session - its persisted client id must be announced, not left on the
       // temporary launch/PIN id.
       final store = _GatedReadStore(
         _session.copyWith(clientIdentifier: 'restored-install-id'),
@@ -2466,7 +2466,7 @@ void main() {
     });
 
     test(
-        'no token — account, server-scoped, or shared — ever reaches the '
+        'no token - account, server-scoped, or shared - ever reaches the '
         'state through the whole flow', () async {
       final container = _container(
         tvClient: FakePlexTvClient(
@@ -2536,14 +2536,14 @@ void main() {
         PlexUserChoice(uuid: 'uuid-owner', title: 'Dad', admin: true),
         PlexUserChoice(uuid: 'uuid-kid', title: 'Kids', restricted: true),
       ]);
-      // Nothing connected, synced, or even server-listed yet — the whole point
+      // Nothing connected, synced, or even server-listed yet - the whole point
       // is that onboarding pauses here instead of barrelling into a sync.
       expect(state.servers, isEmpty);
       expect(notifier.session, isNull);
       expect(container.read(plexMusicSourceProvider), isNull);
     });
 
-    test('picking the owner connects with the account token — no switch',
+    test('picking the owner connects with the account token - no switch',
         () async {
       final store = InMemoryPlexSessionStore();
       final tvClient = FakePlexTvClient(
@@ -2578,7 +2578,7 @@ void main() {
         checkPinScript: <Object?>[_accountToken],
         homeUsers: const <PlexHomeUser>[_ownerUser, _kidUser],
         switchTokens: <String, String>{'uuid-kid': _kidsToken},
-        // Unscoped, so the persisted token is the *profile* token — proof the
+        // Unscoped, so the persisted token is the *profile* token - proof the
         // session (and so every later sync) is scoped to the picked user.
         resources: const <PlexResource>[_unscopedOfficeResource],
       );
@@ -2672,7 +2672,7 @@ void main() {
 
       await notifier.connectWithPlex();
 
-      // Straight to connected, as the owner — no picker, no switch.
+      // Straight to connected, as the owner - no picker, no switch.
       expect(
         container.read(plexSettingsControllerProvider).phase,
         PlexConnectionPhase.connected,

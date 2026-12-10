@@ -11,7 +11,7 @@ import '../models/local_file_stamp.dart';
 /// Persists a local file's embedded cover art (ID3 `APIC`, a FLAC `PICTURE`
 /// block, an MP4 `covr` atom, …) into Linthra's private, OS-reclaimable cache
 /// and hands back a `file:` URI that [Track.artworkUri] can point at directly
-/// — [artworkImageProvider] already loads a `file:` URI straight off disk, so
+/// - [artworkImageProvider] already loads a `file:` URI straight off disk, so
 /// nothing downstream needs to know this cover came from a local file's own
 /// tags rather than a server.
 ///
@@ -24,7 +24,7 @@ import '../models/local_file_stamp.dart';
 /// or a dropped track.
 ///
 /// Distinct from [ArtworkDiskCache] (remote covers, keyed by URL, never
-/// resized — a server already serves a sane size) and [MediaArtworkCache] (a
+/// resized - a server already serves a sane size) and [MediaArtworkCache] (a
 /// bounded copy of *whichever* cover for the platform media session): this is
 /// the one path from a local file's own embedded picture to something
 /// Linthra's UI can render.
@@ -64,9 +64,9 @@ class LocalArtworkCache {
   /// Deliberately generous rather than tight: a genuine lossless cover scan
   /// stored as PNG runs into the low tens of megabytes, and rejecting one
   /// would show a placeholder for a file that really does have art, which is
-  /// the worse failure. What this rules out is the pathological end — a
+  /// the worse failure. What this rules out is the pathological end - a
   /// truncated or hostile frame whose declared length is nothing a cover could
-  /// legitimately be — before it reaches the decoder.
+  /// legitimately be - before it reaches the decoder.
   ///
   /// Peak cost for an accepted picture is therefore this plus one 1024 px
   /// bitmap (4 MB) plus its re-encode, once, for one file at a time; scans are
@@ -82,7 +82,7 @@ class LocalArtworkCache {
   static const String _tempSuffix = '.tmp';
 
   /// The already-cached cover for the file at [path] as it currently looks on
-  /// disk ([stamp]), or `null` on a miss — including a missing, empty, or
+  /// disk ([stamp]), or `null` on a miss - including a missing, empty, or
   /// otherwise unreadable cache entry, which is treated exactly like a miss so
   /// a later [store] regenerates it safely.
   ///
@@ -94,7 +94,7 @@ class LocalArtworkCache {
     try {
       if (await file.length() > 0) return file;
     } on FileSystemException {
-      // Missing, or an odd permissions error — either way, not a usable hit.
+      // Missing, or an odd permissions error - either way, not a usable hit.
     }
     return null;
   }
@@ -103,7 +103,7 @@ class LocalArtworkCache {
   /// private cache for the file at [path] as stamped by [stamp], returning a
   /// `file:` URI to it.
   ///
-  /// Returns `null` — and writes nothing — when [bytes] is empty, larger than
+  /// Returns `null` - and writes nothing - when [bytes] is empty, larger than
   /// [_maxSourceBytes], or can't be decoded at all (a corrupt or unsupported
   /// embedded picture). Never throws: the caller's track keeps its text tags
   /// and simply renders the normal placeholder.
@@ -141,7 +141,7 @@ class LocalArtworkCache {
   /// than followed to whatever it points at; and of what remains it deletes
   /// only plain files whose name ends in [_entrySuffix] or [_tempSuffix],
   /// neither of which is an audio extension. A source file is not reachable
-  /// from here even in principle, which is the property worth having — the
+  /// from here even in principle, which is the property worth having - the
   /// user's audio is read-only to all of Linthra, and a cache sweep is exactly
   /// where that would be easiest to get wrong.
   ///
@@ -226,7 +226,7 @@ class LocalArtworkCache {
   /// **Why the path.** Two unrelated files can easily share a size and an
   /// mtime (see [LocalFileStamp], which says so outright), so the stamp alone
   /// would hand one track's cover to another. Hashing keeps a user's real file
-  /// path (private — see CONTRIBUTING, Privacy) out of both the file name and
+  /// path (private - see CONTRIBUTING, Privacy) out of both the file name and
   /// the cache directory listing, mirroring the SHA-1-of-content-URI key the
   /// Android SAF walk uses for the same purpose.
   ///
@@ -254,7 +254,7 @@ class LocalArtworkCache {
 
   /// Downsamples [bytes] to at most [_maxDimension] on its long edge,
   /// preserving aspect ratio, or returns it unchanged when already within
-  /// bounds — a resize would only cost a decode/re-encode for no benefit.
+  /// bounds - a resize would only cost a decode/re-encode for no benefit.
   /// Returns `null` when the bytes can't be decoded as an image at all, so the
   /// caller never caches something nothing could ever render anyway.
   Future<Uint8List?> _bound(Uint8List bytes) async {

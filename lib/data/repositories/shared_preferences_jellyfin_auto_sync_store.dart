@@ -8,8 +8,8 @@ import '../../core/repositories/jellyfin_auto_sync_store.dart';
 /// connection to a new server/account auto-syncs once and a reconnect of an
 /// already-synced account does not re-pull the whole library on its own.
 ///
-/// Privacy: the stored value is the non-secret, one-way fingerprint only —
-/// never a token, server URL, user id, or authenticated URL — and it stays on
+/// Privacy: the stored value is the non-secret, one-way fingerprint only -
+/// never a token, server URL, user id, or authenticated URL - and it stays on
 /// the device. Plain `shared_preferences` (not encrypted storage) is fine
 /// precisely because there is no secret here.
 class SharedPreferencesJellyfinAutoSyncStore implements JellyfinAutoSyncStore {

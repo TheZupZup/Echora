@@ -11,7 +11,7 @@ import 'track_prefetcher.dart';
 
 /// Smart pre-cache: warms a small number of upcoming remote tracks into the
 /// offline cache as playback moves, so the next songs start instantly (and play
-/// offline) instead of buffering a fresh stream at each track change — the
+/// offline) instead of buffering a fresh stream at each track change - the
 /// Plex/Plexamp-style "the next track is already here" feel, kept deliberately
 /// modest so it never fills the phone or downloads the whole library.
 ///
@@ -40,7 +40,7 @@ import 'track_prefetcher.dart';
 ///
 /// What it does NOT do is just as important:
 ///  - **Repeat-one stays calm.** When the current track loops, the up-next
-///    won't play soon, so pre-caching it would be wasted data and storage — the
+///    won't play soon, so pre-caching it would be wasted data and storage - the
 ///    service caches nothing extra and lets those tracks stream if reached.
 ///  - **It only decides what/when.** Everything that *bounds* a pre-cache lives
 ///    downstream in the [TrackPrefetcher]: it pre-caches only remote tracks
@@ -195,7 +195,7 @@ class SmartPrecacheService {
     if (state.upNext.isEmpty && state.previous.isEmpty) return;
     if (!await _listenerAllowsPrecache()) return;
     // Repeat-one replays the current track indefinitely, so the up-next won't
-    // play soon. Don't aggressively pre-cache unrelated tracks — stay quiet.
+    // play soon. Don't aggressively pre-cache unrelated tracks - stay quiet.
     if (state.repeatMode == RepeatMode.one) {
       StabilityDiagnostics.precache('skip:repeat-one');
       return;

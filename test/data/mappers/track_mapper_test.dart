@@ -28,7 +28,7 @@ CatalogRow _stored(CatalogNewRow row) => CatalogRow(
     );
 
 /// The persisted `artworkUri` is what lets the UI reuse an extracted local cover
-/// on the next launch *without* re-extracting it — and what keeps a Jellyfin
+/// on the next launch *without* re-extracting it - and what keeps a Jellyfin
 /// cover URL stable in the catalog. These round-trips lock that in.
 void main() {
   group('track artworkUri persistence', () {

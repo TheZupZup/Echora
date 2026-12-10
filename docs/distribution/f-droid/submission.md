@@ -8,7 +8,7 @@ blockers, and the steps to actually submit.
 > **Status update: Linthra is now on F-Droid** (accepted `0.1.0-alpha.40+100040`).
 > The material below is the historical submission prep that got it there, kept for
 > reference; some lines still read as pre-submission. For the **current** release
-> process — and the next release, the stable `v0.1.1` (`0.1.1+101999`) — see
+> process - and the next release, the stable `v0.1.1` (`0.1.1+101999`) - see
 > [release-process.md](../release-process.md). This repo never pushes to fdroiddata
 > directly.
 
@@ -44,7 +44,7 @@ targets the latest one that launches cleanly:
 | versionCode     | `100030`                                |
 | Changelog file  | `fastlane/metadata/android/en-US/changelogs/100030.txt` |
 
-Don't target `v0.1.0-alpha.24`: its GitHub Release is marked "Broken release — do
+Don't target `v0.1.0-alpha.24`: its GitHub Release is marked "Broken release - do
 not install … startup regression," and alpha.25 was the hotfix that reverted it.
 
 ### Auto-update is enabled (versionName/versionCode come from `pubspec.yaml`)
@@ -66,7 +66,7 @@ CurrentVersionCode: 100030
 `UpdateCheckData` is **required** for a Flutter app: F-Droid's default `Tags`
 path reads only `AndroidManifest.xml`/`build.gradle`, which carry no literal
 version for Flutter, so it must be pointed at `pubspec.yaml`. It splits the
-`version:` line on `+` — group 1 of the first regex is the `versionCode` (after
+`version:` line on `+` - group 1 of the first regex is the `versionCode` (after
 `+`), group 1 of the second is the `versionName` (before `+`). F-Droid picks the
 highest `versionCode` across the tags, and `AutoUpdateMode: Version` adds a
 **plain-build** entry (`flutter build apk --release`, no
@@ -96,12 +96,12 @@ The draft recipe is in
 [`metadata/io.github.thezupzup.linthra.yml`](../../../metadata/io.github.thezupzup.linthra.yml).
 What makes it a good fit for building from source:
 
-- It builds with no signing keys — F-Droid signs its own builds. Linthra's
+- It builds with no signing keys - F-Droid signs its own builds. Linthra's
   optional release signing only applies to the GitHub channel and is injected at
   build time (see [release-signing.md](../release-signing.md)); no keystore or
   secret is committed.
 - The toolchain is pinned: Flutter `3.47.5` (stable), Dart `3.13.x`, JDK 17,
-  Gradle 9.3.1 — CI reads the same `.flutter-version` and `.java-version` files.
+  Gradle 9.3.1 - CI reads the same `.flutter-version` and `.java-version` files.
 - No codegen step: there's no `build_runner` to run.
 - Native code is built from source: the Rust core (SQLite compiled in, public
   domain) and `libflacJNI.so`. No prebuilt closed blobs, and no Google Play Services or
@@ -132,14 +132,14 @@ A few things still need checking against fdroiddata before submitting:
    agree. The GitHub-Release CI now publishes the per-ABI APKs alongside the
    universal APK and the AAB (the universal sideload URL is unchanged), and the
    metadata uses per-Build `binary:` URLs pointing at each per-ABI asset on the
-   matching GitHub Release — added in response to the F-Droid maintainer's
+   matching GitHub Release - added in response to the F-Droid maintainer's
    feedback on MR !39329 ("Please host per-abi apks in github release and add
    binary to every version"). Per-Build `binary:` overrides any top-level
    `Binaries:` in fdroidserver (`url := build.binary or app.Binaries`), and
    F-Droid metadata has no `%a` ABI placeholder, so the ABI slug is hardcoded
    per Build entry while `%v` expands to the versionName.
    `AllowedAPKSigningKeys` also stays as a sideload-source check.
-4. The `pubspec.lock` policy — still git-ignored. Decide whether to commit it at
+4. The `pubspec.lock` policy - still git-ignored. Decide whether to commit it at
    the tagged commit for a fully pinned dependency set
    ([F-Droid build recipe planning & reproducible-build notes §4](build-recipe.md#4-reproducibility-notes)).
 5. The Gradle wrapper jar isn't committed; F-Droid restores it, but confirm the
@@ -157,13 +157,13 @@ The short version: there's nothing to declare.
 | Tracking      | No  | No telemetry/analytics/crash SDK; on-device signals only; nothing is auto-sent. |
 | NonFreeAdd    | No  | It promotes or installs no non-free add-ons. |
 | NonFreeDep    | No  | All 160 resolved lockfile entries are free software (one MPL-2.0, rest permissive); playback is AndroidX Media3 (Apache-2.0); Cast is pure-Dart, not the GMS Cast SDK. |
-| NonFreeNet    | No  | The local-first core needs no network; Jellyfin/Navidrome/Subsonic are optional, user-supplied, free-software servers — none bundled, promoted, or required. |
+| NonFreeNet    | No  | The local-first core needs no network; Jellyfin/Navidrome/Subsonic are optional, user-supplied, free-software servers - none bundled, promoted, or required. |
 | UpstreamNonFree | No | The repo is entirely AGPL-3.0-or-later; the icons are generated from a committed SVG. |
 | KnownVuln     | No  | Nothing in the resolved tree was a known-vulnerable version at audit time; F-Droid's scanner re-checks. |
 | NoSourceSince | No  | The source is fully published and builds from source. |
 
 Worth revisiting if a future online provider ever defaults to or promotes a
-non-free hosted service — that would need a fresh `NonFreeNet` look.
+non-free hosted service - that would need a fresh `NonFreeNet` look.
 
 ## 5. Permissions
 
@@ -187,8 +187,8 @@ manifest before submitting.
 
 Tracked in [listing-assets.md](../listing-assets.md). The app icon (512×512) and
 feature graphic (1024×500) are committed, generated from
-`tool/branding/linthra_icon.svg`. Eight real phone screenshots — captured from a
-running build, not mocked — are now committed under
+`tool/branding/linthra_icon.svg`. Eight real phone screenshots - captured from a
+running build, not mocked - are now committed under
 `fastlane/metadata/android/en-US/images/phoneScreenshots/` (Now Playing, the
 Library Albums/Artists views, Smart mixes, both provider setup screens, the
 diagnostics / bug-report screen, a library-syncing state, and Favorites). What
@@ -201,12 +201,12 @@ tablet layouts) remain nice-to-haves, none of them a merge-request blocker.
 
 What ran in this prep pass, and what didn't. This environment has no Flutter,
 Dart, or Android SDK and no fdroidserver, so the app and build checks couldn't
-run here — they run in CI and need re-running on a proper machine before
+run here - they run in CI and need re-running on a proper machine before
 submitting.
 
 | Check | Status |
 | ----- | ------ |
-| Metadata YAML parses (PyYAML) | Done here — valid YAML, fields and types as expected (no inline Summary/Description; F-Droid pulls them from Fastlane; versionCode an integer, `100030`; `UpdateCheckData` regexes extract `100030` / `0.1.0-alpha.30` from the `pubspec.yaml` `version:` line). This only checks the YAML, not F-Droid's schema (see below). |
+| Metadata YAML parses (PyYAML) | Done here - valid YAML, fields and types as expected (no inline Summary/Description; F-Droid pulls them from Fastlane; versionCode an integer, `100030`; `UpdateCheckData` regexes extract `100030` / `0.1.0-alpha.30` from the `pubspec.yaml` `version:` line). This only checks the YAML, not F-Droid's schema (see below). |
 | `flutter pub get` | Not run here (no toolchain). Run locally / in CI. |
 | `dart format --set-exit-if-changed .` | Not run here. CI (`ci.yml`) runs it on every PR. |
 | `flutter analyze` | Not run here. CI runs it on every PR. |
@@ -222,7 +222,7 @@ checkout.
 Commands to run locally and in an fdroiddata checkout:
 
 ```sh
-# In the Linthra repo (pinned Flutter 3.47.5 — see scripts/setup_flutter.sh):
+# In the Linthra repo (pinned Flutter 3.47.5 - see scripts/setup_flutter.sh):
 flutter pub get
 dart format --set-exit-if-changed .
 flutter analyze
@@ -240,14 +240,14 @@ fdroid build -v -l io.github.thezupzup.linthra        # full from-source build t
 
 ## 8. Steps to submit to fdroiddata
 
-1. ✅ Screenshots committed (issue #77) — eight phone screenshots under
+1. ✅ Screenshots committed (issue #77) - eight phone screenshots under
    `images/phoneScreenshots/` (see [listing-assets.md §6](../listing-assets.md)).
 2. Re-confirm a clean `flutter build apk --release` from source on a machine with
    the Android SDK, and re-check the merged-manifest permission set.
 3. Fork https://gitlab.com/fdroid/fdroiddata and make a branch.
 4. Copy the non-comment content of `metadata/io.github.thezupzup.linthra.yml`
    into fdroiddata's `metadata/` directory. It deliberately has **no** inline
-   `Summary`/`Description` — F-Droid pulls them from the Fastlane files (the
+   `Summary`/`Description` - F-Droid pulls them from the Fastlane files (the
    fdroiddata maintainer's request on !39253). Then run `fdroid rewritemeta
    io.github.thezupzup.linthra` (it canonicalises the file and strips comments).
 5. Run `fdroid lint io.github.thezupzup.linthra` and `fdroid build -v -l
@@ -262,13 +262,13 @@ fdroid build -v -l io.github.thezupzup.linthra        # full from-source build t
 7. Don't describe Linthra as being on F-Droid until the merge request is merged
    and the build publishes.
 
-## 9. Merge-request description — use fdroiddata's "App inclusion" template
+## 9. Merge-request description - use fdroiddata's "App inclusion" template
 
-Edit the existing merge request (!39253 — do **not** open a new one) and select
+Edit the existing merge request (!39253 - do **not** open a new one) and select
 fdroiddata's **"App inclusion"** merge-request template, delete the instruction
 lines it tells you to remove, then check the boxes that apply. A short intro plus
 the filled checklist below works. The app's summary/description are **not**
-restated here — F-Droid takes them from the Fastlane files (§6), which is what
+restated here - F-Droid takes them from the Fastlane files (§6), which is what
 the maintainer asked for.
 
 > **License note.** Linthra's current source is AGPL-3.0-or-later, but this
@@ -287,7 +287,7 @@ the maintainer asked for.
 
 Adds Linthra, an open-source, local-first Android music player for local files
 and self-hosted servers (Jellyfin, Navidrome/Subsonic). Unofficial community
-client — not affiliated with Jellyfin, Navidrome, or Subsonic.
+client - not affiliated with Jellyfin, Navidrome, or Subsonic.
 MPL-2.0; no ads, tracking, analytics, crash-reporting SDK, or Google
 Play Services. Initial target: `v0.1.0-alpha.30` (versionCode `100030`); the
 broken `v0.1.0-alpha.24` is skipped. Early alpha, usable for testing.
@@ -295,21 +295,21 @@ broken `v0.1.0-alpha.24` is skipped. Early alpha, usable for testing.
 ### Required
 
 - [x] The app complies with the [inclusion criteria](https://f-droid.org/docs/Inclusion_Policy)
-- [x] The original app author has been notified (and does not oppose the inclusion) — I am the upstream author/maintainer.
-- [ ] All related fdroiddata and RFP issues have been referenced — there is no existing RFP or fdroiddata issue.
-- [ ] Builds with `fdroid build` and all pipelines pass — pending CI / `fdroid build -l`.
-- [x] There is an issue tracker and contact info of the author — https://github.com/TheZupZup/Linthra/issues
+- [x] The original app author has been notified (and does not oppose the inclusion) - I am the upstream author/maintainer.
+- [ ] All related fdroiddata and RFP issues have been referenced - there is no existing RFP or fdroiddata issue.
+- [ ] Builds with `fdroid build` and all pipelines pass - pending CI / `fdroid build -l`.
+- [x] There is an issue tracker and contact info of the author - https://github.com/TheZupZup/Linthra/issues
 
 ### Strongly Recommended
 
-- [x] The upstream repo contains the app metadata (summary/description/images/changelog) in a Fastlane structure — `fastlane/metadata/android/en-US/` (short_description, full_description, title, changelogs, icon, feature graphic, 8 screenshots). Summary/Description are intentionally **not** set in fdroiddata; F-Droid pulls them from Fastlane.
-- [x] Releases are tagged and auto update is enabled — releases are tagged (`v0.1.0-alpha.30`), and auto-update is **enabled**: `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`, and `UpdateCheckData` reading `versionName`/`versionCode` from `pubspec.yaml` (which now tracks the tags). The single seed `Builds` entry passes explicit `versionName`/`versionCode` only because the pre-change `v0.1.0-alpha.30` tag predates pubspec tracking; new tags build plainly (§2).
+- [x] The upstream repo contains the app metadata (summary/description/images/changelog) in a Fastlane structure - `fastlane/metadata/android/en-US/` (short_description, full_description, title, changelogs, icon, feature graphic, 8 screenshots). Summary/Description are intentionally **not** set in fdroiddata; F-Droid pulls them from Fastlane.
+- [x] Releases are tagged and auto update is enabled - releases are tagged (`v0.1.0-alpha.30`), and auto-update is **enabled**: `AutoUpdateMode: Version`, `UpdateCheckMode: Tags`, and `UpdateCheckData` reading `versionName`/`versionCode` from `pubspec.yaml` (which now tracks the tags). The single seed `Builds` entry passes explicit `versionName`/`versionCode` only because the pre-change `v0.1.0-alpha.30` tag predates pubspec tracking; new tags build plainly (§2).
 
 ### Suggested
 
-- [ ] External repos are added as git submodules instead of srclibs — this recipe uses the `flutter` srclib (per `templates/build-flutter.yml`); no Flutter submodule is added upstream.
-- [ ] Enable Reproducible Builds — not enabled yet (early alpha); the APK is signed with F-Droid's key.
-- [x] Multiple apks for native code — per-ABI APKs (armeabi-v7a / arm64-v8a / x86_64) via `flutter build apk --release --split-per-abi`, three `Builds` entries, and a `VercodeOperation` mirroring the `versionCodeOverride` in `android/app/build.gradle`. Added in response to maintainer feedback on MR !39329; the GitHub-Release CI keeps the universal APK for sideload.
+- [ ] External repos are added as git submodules instead of srclibs - this recipe uses the `flutter` srclib (per `templates/build-flutter.yml`); no Flutter submodule is added upstream.
+- [ ] Enable Reproducible Builds - not enabled yet (early alpha); the APK is signed with F-Droid's key.
+- [x] Multiple apks for native code - per-ABI APKs (armeabi-v7a / arm64-v8a / x86_64) via `flutter build apk --release --split-per-abi`, three `Builds` entries, and a `VercodeOperation` mirroring the `versionCodeOverride` in `android/app/build.gradle`. Added in response to maintainer feedback on MR !39329; the GitHub-Release CI keeps the universal APK for sideload.
 
 No RFP or fdroiddata issue to close.
 
@@ -317,10 +317,10 @@ No RFP or fdroiddata issue to close.
 
 ---
 
-## 10. GitHub issue draft — "Submit Linthra to F-Droid"
+## 10. GitHub issue draft - "Submit Linthra to F-Droid"
 
 This is a draft body for a tracking issue in this repo. It isn't created
-automatically — file it if/when it's useful. A readiness issue (#87) and a
+automatically - file it if/when it's useful. A readiness issue (#87) and a
 screenshots issue (#77) already exist; this one would track the submission
 itself. Suggested labels: `documentation`, `f-droid`.
 
@@ -332,16 +332,16 @@ itself. Suggested labels: `documentation`, `f-droid`.
 
 Tracks the actual submission of Linthra to
 [fdroiddata](https://gitlab.com/fdroid/fdroiddata). This isn't a claim that
-Linthra is on F-Droid — it's the submission work itself. The readiness
+Linthra is on F-Droid - it's the submission work itself. The readiness
 groundwork is done (#87); this covers cutting the merge request.
 
 The target is the latest alpha that launches, `v0.1.0-alpha.30` (versionCode
-`100030`). The withdrawn, broken `v0.1.0-alpha.24` is skipped — alpha.25 was its
+`100030`). The withdrawn, broken `v0.1.0-alpha.24` is skipped - alpha.25 was its
 hotfix, and the target has since moved on to alpha.30.
 
 ### Checklist
 
-- [x] Screenshots committed (#77) — eight phone screenshots under
+- [x] Screenshots committed (#77) - eight phone screenshots under
       `images/phoneScreenshots/`.
 - [ ] Re-confirm a clean from-source `flutter build apk --release` on a machine
       with the SDK; re-check the merged-manifest permissions.
@@ -356,7 +356,7 @@ hotfix, and the target has since moved on to alpha.30.
 ### Open questions
 
 - Whether F-Droid will track a pre-release `-alpha` CurrentVersion, or would
-  rather wait for a stable tag — one to raise with the maintainers.
+  rather wait for a stable tag - one to raise with the maintainers.
 - The exact Flutter-on-F-Droid build setup, to be confirmed in an fdroiddata
   checkout.
 

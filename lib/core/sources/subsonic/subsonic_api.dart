@@ -44,7 +44,7 @@ class SubsonicServerInfo {
 /// The source probes the stream URL before handing it to the audio engine so a
 /// reverse-proxy/Cloudflare page or a non-audio response becomes a precise,
 /// friendly error instead of an opaque engine failure. Only the (non-secret)
-/// HTTP status and content type are carried — never the URL or the token woven
+/// HTTP status and content type are carried - never the URL or the token woven
 /// into it. Mirrors `JellyfinStreamProbe`.
 class SubsonicStreamProbe {
   const SubsonicStreamProbe({required this.statusCode, this.contentType});
@@ -67,7 +67,7 @@ class SubsonicArtistDto {
   final int albumCount;
 
   /// The server's cover-art id for this artist, when present. An opaque handle
-  /// (e.g. `ar-123`) the `getCoverArt` endpoint resolves to an image — not a
+  /// (e.g. `ar-123`) the `getCoverArt` endpoint resolves to an image - not a
   /// URL and not a credential. Maps to the artist's artwork.
   final String? coverArt;
 }
@@ -107,7 +107,7 @@ class SubsonicAlbumDto {
   final DateTime? dateCreated;
 
   /// The server's cover-art id for this album, when present. An opaque handle
-  /// (e.g. `al-123`) the `getCoverArt` endpoint resolves to an image — not a
+  /// (e.g. `al-123`) the `getCoverArt` endpoint resolves to an image - not a
   /// URL and not a credential. Maps to the album's artwork.
   final String? coverArt;
 }
@@ -131,7 +131,7 @@ class SubsonicSongDto {
   final String? album;
 
   /// The server's stable id for this song's album (the classic API's
-  /// `albumId`, e.g. `al-27`), when present. Maps to the track's album id — no
+  /// `albumId`, e.g. `al-27`), when present. Maps to the track's album id - no
   /// per-song "album artist" field exists in the classic (non-ID3) response
   /// this DTO reads, so that stays unset; see `SubsonicTrackMapper`.
   final String? albumId;
@@ -150,12 +150,12 @@ class SubsonicSongDto {
 
   /// The server's cover-art id for this song, when present. An opaque handle
   /// (typically the album's, e.g. `al-123`, or the song's own `mf-123`) the
-  /// `getCoverArt` endpoint resolves to an image — not a URL and not a
+  /// `getCoverArt` endpoint resolves to an image - not a URL and not a
   /// credential. Maps to the track's artwork.
   final String? coverArt;
 }
 
-/// A playlist from `getPlaylists`/`getPlaylist`/`createPlaylist` — the server's
+/// A playlist from `getPlaylists`/`getPlaylist`/`createPlaylist` - the server's
 /// stable [id] and its display [name].
 ///
 /// Only the fields Linthra maps are kept. The ordered song entries of a playlist

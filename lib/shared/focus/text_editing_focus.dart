@@ -17,7 +17,7 @@ bool isEditingText(BuildContext context) =>
 
 /// Whether whatever holds the keyboard right now is a text field.
 ///
-/// The no-argument form, for a caller with no context of its own to ask from —
+/// The no-argument form, for a caller with no context of its own to ask from -
 /// the shortcut dispatcher sits above the router and only ever gets to ask
 /// about the *primary* focus.
 bool primaryFocusIsEditingText() {

@@ -59,7 +59,7 @@ class HttpAudiobookshelfClient implements AudiobookshelfClient {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
           // Without this header Audiobookshelf sets the refresh token as an
-          // httpOnly cookie instead of returning it in the body — a browser
+          // httpOnly cookie instead of returning it in the body - a browser
           // assumption this client (no cookie jar) can't rely on.
           'x-return-tokens': 'true',
         },

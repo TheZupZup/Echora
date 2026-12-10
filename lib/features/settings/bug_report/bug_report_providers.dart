@@ -14,7 +14,7 @@ export '../../../app/external_link_launcher_provider.dart'
 /// snapshot and the recent safe app events.
 ///
 /// Collected once when the screen opens, then composed locally as the user
-/// edits text and flips toggles — so the live preview never re-runs async work
+/// edits text and flips toggles - so the live preview never re-runs async work
 /// on a keystroke.
 class BugReportDiagnostics {
   const BugReportDiagnostics({

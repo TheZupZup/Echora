@@ -19,7 +19,7 @@ import 'saf_document_lister.dart';
 /// On any non-Android platform, or when the native handler isn't registered
 /// ([MissingPluginException]), it throws [SafUnsupportedException] so the
 /// caller falls back to filesystem path resolution. A real native failure
-/// becomes a [FolderScanException] with a friendly message — never a raw one.
+/// becomes a [FolderScanException] with a friendly message - never a raw one.
 class MethodChannelSafDocumentLister implements SafDocumentLister {
   const MethodChannelSafDocumentLister();
 
@@ -63,7 +63,7 @@ class MethodChannelSafDocumentLister implements SafDocumentLister {
 
   /// Parses the native `listAudioDocuments` reply into a [SafScanResult].
   ///
-  /// Pure and public so the parsing — the part with real logic — is unit-testable
+  /// Pure and public so the parsing - the part with real logic - is unit-testable
   /// without a device or platform channel. Deliberately tolerant: a null reply,
   /// a malformed entry, or a missing count never throws; counts fall back so an
   /// older native build that only returned documents still scans.
@@ -137,7 +137,7 @@ class MethodChannelSafDocumentLister implements SafDocumentLister {
   /// Builds the [LocalAudioMetadata] for one document [entry] from the optional
   /// tag fields the native walk attached (`title`, `artist`, `albumArtist`,
   /// `album`, `albumId`, `track`, `disc`, `durationMs`, `artworkUri`), or null
-  /// when none are present — an older native build, or a file the platform could
+  /// when none are present - an older native build, or a file the platform could
   /// not read tags from.
   ///
   /// Pure and tolerant so it is unit-testable and never throws on a malformed or
@@ -216,7 +216,7 @@ class MethodChannelSafDocumentLister implements SafDocumentLister {
   /// Anchored at the start deliberately, unlike [_trackNumber]: a disc tag that
   /// doesn't *begin* with a number (`"-1"`, `"/2"`, `"Disc"`) is malformed, and
   /// taking some digit from the middle of it would invent an ordering the file
-  /// never claimed. Zero, negative and unparseable values are null — a disc
+  /// never claimed. Zero, negative and unparseable values are null - a disc
   /// number is 1-based, and null simply means "no disc info", which is also what
   /// a single-disc album reports.
   static int? _discNumber(Object? value) {

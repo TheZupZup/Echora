@@ -77,7 +77,7 @@ void main() {
       final List<CachedTrack> first = await store.loadDownloads();
       final List<CachedTrack> second = await store.loadDownloads();
       expect(first, equals(second));
-      // Not the same instance — a caller can't reach into the memo.
+      // Not the same instance - a caller can't reach into the memo.
       expect(identical(first, second), isFalse);
 
       // Mutating a returned list must not corrupt the memoized set.

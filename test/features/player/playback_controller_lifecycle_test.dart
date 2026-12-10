@@ -25,7 +25,7 @@ void main() {
 
       final first = container.read(playbackControllerProvider);
 
-      // Invalidate the resolution chain the controller depends on — the kind of
+      // Invalidate the resolution chain the controller depends on - the kind of
       // churn navigation and settings changes can trigger. With read-once
       // wiring this must NOT rebuild the controller.
       container.invalidate(cachedTrackLocatorProvider);

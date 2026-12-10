@@ -1,4 +1,4 @@
-# Plex remote control (Companion) — design
+# Plex remote control (Companion) - design
 
 > **Status: design only (Plex half).** This page captures the investigation and
 > the agreed design for **receiving Plex remote-playback commands** (play /
@@ -22,7 +22,7 @@
 ## The symptom
 
 Linthra appears correctly in a Plex Media Server's **Now Playing dashboard**
-while a `plex:` track plays — it is listed as an active player, playing,
+while a `plex:` track plays - it is listed as an active player, playing,
 paused, and progressing. But when the user reaches for the **remote / speaker
 controls** in another Plex app (or the server's web dashboard) to pause, play,
 skip next, or skip previous *that* player, **Linthra does not react.** The
@@ -64,7 +64,7 @@ The crucial fact: **a controllable player runs an HTTP server and is
 discoverable.** Control commands are *delivered to the player*, not polled by
 it. Concretely, a player must do four things Linthra does none of today:
 
-### 1. Be discoverable — GDM (and/or a reachable registered connection)
+### 1. Be discoverable - GDM (and/or a reachable registered connection)
 
 Plex discovers players on the LAN with **GDM** ("Good Day Mate"), a small
 UDP datagram protocol:
@@ -80,18 +80,18 @@ with a small descriptor (its name, `Content-Type: plex/media-player`, the
 and player on different LANs) GDM does not apply; the player must instead be a
 plex.tv-registered device whose connection the controller (or the PMS, see
 [proxy-through-server](#4-be-reachable-directly-or-proxied-through-the-pms))
-can actually reach — which a phone behind carrier NAT usually is not.
+can actually reach - which a phone behind carrier NAT usually is not.
 
-### 2. Serve a capability descriptor — `GET /resources`
+### 2. Serve a capability descriptor - `GET /resources`
 
 The controller fetches `GET /resources` from the player and reads a
 `<MediaContainer><Player .../></MediaContainer>` carrying `machineIdentifier`,
 `product`, `protocolCapabilities`, etc. The **`protocolCapabilities`** attribute
-is a comma-separated list — `timeline,playback,navigation,playqueues,mirror` —
+is a comma-separated list - `timeline,playback,navigation,playqueues,mirror` -
 and **a client only receives the commands it declares.** Declaring `playback`
 is what makes play/pause/skip reach the player at all.
 
-### 3. Serve the command + timeline endpoints — `/player/…`
+### 3. Serve the command + timeline endpoints - `/player/…`
 
 The controller sends each transport command as an HTTP request **to the
 player's** HTTP server, under `/player/playback/…`:
@@ -110,25 +110,25 @@ player's** HTTP server, under `/player/playback/…`:
 
 Every command carries:
 
-- **`commandID`** — a monotonically increasing integer **per controller**. The
+- **`commandID`** - a monotonically increasing integer **per controller**. The
   player must track the highest seen per controller and echo it in the timeline
   it returns, so the controller can order and de-duplicate.
-- **`type`** — the media type (`music` for Linthra).
-- header **`X-Plex-Target-Client-Identifier`** — set to *this player's*
+- **`type`** - the media type (`music` for Linthra).
+- header **`X-Plex-Target-Client-Identifier`** - set to *this player's*
   identifier; the player should reject a command not addressed to it (a missing
   one is a known `500` on the server side).
-- header **`X-Plex-Client-Identifier`** — the *controller's* identifier.
+- header **`X-Plex-Client-Identifier`** - the *controller's* identifier.
 
 To keep the controller's UI in sync, the player also serves the **timeline
 subscription** pair:
 
-- `GET /player/timeline/subscribe?protocol=http&port=<n>&commandID=<n>` — the
+- `GET /player/timeline/subscribe?protocol=http&port=<n>&commandID=<n>` - the
   controller asks the player to **push** `POST /:/timeline` updates to it (at
   the given host:port) whenever state changes.
-- `GET /player/timeline/unsubscribe` — stop pushing.
-- `GET /player/timeline/poll?wait=1&commandID=<n>` — the **pull** alternative:
+- `GET /player/timeline/unsubscribe` - stop pushing.
+- `GET /player/timeline/poll?wait=1&commandID=<n>` - the **pull** alternative:
   a controller that can't accept pushes fetches one timeline snapshot from the
-  player. (Note: this `poll` is *served by the player* — it is **not** an
+  player. (Note: this `poll` is *served by the player* - it is **not** an
   outbound "poll the server for commands" call. There is no such call in the
   protocol.)
 
@@ -138,16 +138,16 @@ A controller can address the player **directly** (its discovered IP:port) or
 ask the **PMS to proxy** the command (`proxyThroughServer`: the controller does
 `server.query('/player/…')` with the `X-Plex-Target-Client-Identifier` header
 and the PMS forwards it to the registered player). Either path still requires
-the player to be **reachable by an HTTP listener** — directly on the LAN, or via
+the player to be **reachable by an HTTP listener** - directly on the LAN, or via
 a connection the PMS holds open. There is no path where a NAT'd, listener-less
 mobile app receives commands purely by making outbound requests.
 
-## Why "it shows up but won't react" — the two halves
+## Why "it shows up but won't react" - the two halves
 
 | Half of the protocol | Direction | Linthra today |
 | --- | --- | --- |
-| Timeline **report** (`GET /:/timeline`) | app → server (push) | ✅ shipped — this is why it appears in Now Playing |
-| Companion **command channel** (GDM + `/resources` + `/player/playback/*`) | controller → app (inbound) | ❌ absent — nothing listens, nothing is advertised |
+| Timeline **report** (`GET /:/timeline`) | app → server (push) | ✅ shipped - this is why it appears in Now Playing |
+| Companion **command channel** (GDM + `/resources` + `/player/playback/*`) | controller → app (inbound) | ❌ absent - nothing listens, nothing is advertised |
 
 The dashboard lists the session from the report; the remote control needs the
 second half, which does not exist. So the controls have **nowhere to send the
@@ -158,18 +158,18 @@ command**, and nothing happens.
 **No.** Receiving commands is not a tweak to the existing one-way reporter; it
 is a **new, always-on, inbound network surface on a mobile device**, with its
 own discovery, HTTP server, capability handshake, per-controller `commandID`
-bookkeeping, and subscription lifecycle — plus Android foreground-service,
+bookkeeping, and subscription lifecycle - plus Android foreground-service,
 battery, and security implications. Shipping any *partial* slice on its own
 would be worse than today:
 
 - Advertising `protocolCapabilities=…,playback` **before** commands are wired
-  would make the server offer controls that silently do nothing — i.e. it would
+  would make the server offer controls that silently do nothing - i.e. it would
   *deepen* the exact bug being reported.
 - A GDM responder or an HTTP server with no command handling advertises a player
   that can't be driven.
 
 So there is **no safe, independently-useful one-PR version**. This matches how
-the Plex provider itself was introduced — a design doc first (this file), then a
+the Plex provider itself was introduced - a design doc first (this file), then a
 sequence of small PRs (see [docs/servers/plex.md → Suggested PR steps](../servers/plex.md#suggested-pr-steps)).
 The breakdown below keeps each PR reviewable and never ships a misleading
 half-state.
@@ -185,22 +185,22 @@ it (`lib/core/services/server_playback_reporter.dart`,
 the symmetric shape:
 
 - **`RemoteControlReceiver`** (new, `core/services/remote_control_receiver.dart`)
-  — the neutral contract: `start()` / `stop()` a control channel and a stream of
+  - the neutral contract: `start()` / `stop()` a control channel and a stream of
   neutral **`RemoteCommand`**s (`play`, `pause`, `playPause`, `stop`, `next`,
   `previous`, `seekTo(position)`). A `NoOpRemoteControlReceiver` for providers
   without remote control (everything except Plex today). Commands are **neutral**
-  — no Plex types leak out — exactly like `ServerPlaybackReporter` hands
+  - no Plex types leak out - exactly like `ServerPlaybackReporter` hands
   reporters only a catalog `Track`.
-- **`RemoteControlService`** (new) — subscribes to the active receiver's command
+- **`RemoteControlService`** (new) - subscribes to the active receiver's command
   stream and applies each command to the existing **`PlaybackController`**
   (`play()`, `pause()`, `stop()`, `seek()`, `skipToNext()`, `skipToPrevious()`).
   That interface is already the single transport seam the UI and cast both use,
-  so commands flow through the *same* path as a user tap — no parallel control
+  so commands flow through the *same* path as a user tap - no parallel control
   logic. The service also feeds the receiver the live `PlaybackState` so the
   companion timeline it returns to controllers matches reality, reusing the
   `PlaybackReportingService`'s derived lifecycle rather than re-deriving it.
 - **`PlexCompanionServer`** (new, `core/sources/plex/plex_companion_server.dart`)
-  — all Plex-specific detail behind the neutral interface: the GDM responder,
+  - all Plex-specific detail behind the neutral interface: the GDM responder,
   the `dart:io` `HttpServer`, the `/resources` descriptor, parsing
   `/player/playback/*` → `RemoteCommand`, the per-controller `commandID` table,
   and the `/player/timeline/{subscribe,poll,unsubscribe}` lifecycle. It reads
@@ -211,7 +211,7 @@ the symmetric shape:
 
 ### What the commands are *allowed* to do (hard invariants)
 
-- **Library stays read-only.** `RemoteCommand` covers transport only — play,
+- **Library stays read-only.** `RemoteCommand` covers transport only - play,
   pause, stop, next, previous, seek (and optionally volume). It can **never**
   create/edit/delete a playlist, change favorites, rate, scrobble-write, or
   mutate any library item. The neutral enum simply has no such cases, so the
@@ -244,43 +244,43 @@ The reporting path's rules carry over, and an **inbound server** adds new ones:
 
 ## Battery & network risk (and how the design contains it)
 
-Linthra's battery stance is explicitly **"event-driven, never polled — no
+Linthra's battery stance is explicitly **"event-driven, never polled - no
 background polling, heartbeats, or keep-alives"** (see [docs/features/battery.md](../features/battery.md)).
 An always-listening companion server is the single biggest tension with that
 stance, so the design contains it deliberately:
 
-- **Risk — a persistent listening socket + GDM responder.** An idle bound
+- **Risk - a persistent listening socket + GDM responder.** An idle bound
   `HttpServer` is cheap (no busy loop), but holding it open implies the process
   stays alive and reachable. **Mitigation:** bind the server **only while a Plex
   track is the active session** (started ↔ stopped, reusing the reporter's
   lifecycle), not for the whole app lifetime. No Plex playback → no socket.
-- **Risk — GDM is multicast/broadcast UDP.** Responding to every discovery probe
+- **Risk - GDM is multicast/broadcast UDP.** Responding to every discovery probe
   on a busy network is wake-ups. **Mitigation:** only listen while controllable
   (as above); ignore malformed/non-Plex datagrams cheaply; never *initiate*
   periodic broadcasts (respond-only), so there is no timer.
-- **Risk — timeline *push* on subscribe could become a per-tick spam.**
+- **Risk - timeline *push* on subscribe could become a per-tick spam.**
   **Mitigation:** reuse the existing throttle (`PlaybackReportingService` already
   collapses ticks to lifecycle + one progress per 10s); push on **state change**,
   not on every position tick.
-- **Risk — Android background limits.** A bound socket while the screen is off
+- **Risk - Android background limits.** A bound socket while the screen is off
   needs the playback foreground service to already be up. **Mitigation:** the
   server only runs *during Plex playback*, when the `audio_service` foreground
-  service (and its wake locks) is already promoted — so remote control adds **no
+  service (and its wake locks) is already promoted - so remote control adds **no
   new** wake lock or foreground-service window beyond what playback already
   holds. It must **never** keep the process alive after playback ends.
-- **Risk — `poll?wait=N` long-poll holds a request open.** **Mitigation:** cap
+- **Risk - `poll?wait=N` long-poll holds a request open.** **Mitigation:** cap
   the wait, cap concurrent subscribers, and drop idle subscriptions.
 
 Net: with the "only while a Plex track is playing, respond-only, reuse the
 existing throttle" rules, remote control adds no new *timer* and no new
-foreground-service window — it rides the one playback already owns.
+foreground-service window - it rides the one playback already owns.
 
 ## Recommended PR breakdown
 
 Small, incremental, each independently reviewable, and **none ships a state
 where the server offers controls that don't work**:
 
-1. **Design doc** — this `docs/design/plex-remote-control.md`. **No code.** ← *this PR*
+1. **Design doc** - this `docs/design/plex-remote-control.md`. **No code.** ← *this PR*
 2. **Neutral command seam (no I/O, no advertisement).** `RemoteCommand` enum +
    `RemoteControlReceiver` / `NoOpRemoteControlReceiver` contract +
    `RemoteControlService` that maps commands → `PlaybackController`. Fully
@@ -288,10 +288,10 @@ where the server offers controls that don't work**:
    nothing is advertised**, so the app's behavior is unchanged.
 3. **Pure Companion protocol units.** A `/player/playback/*` request →
    `RemoteCommand` parser, a `/resources` descriptor builder, a per-controller
-   `commandID` tracker, and a GDM datagram parse/format helper — **pure
+   `commandID` tracker, and a GDM datagram parse/format helper - **pure
    functions, no sockets**, exhaustively unit-tested (incl. token-free output
    and rejecting commands not addressed to this client).
-4. **`PlexCompanionServer` — HTTP server, wired but feature-flagged off.** Bind
+4. **`PlexCompanionServer` - HTTP server, wired but feature-flagged off.** Bind
    a `dart:io` `HttpServer`, serve `/resources` + `/player/playback/*` +
    `/player/timeline/*`, emit neutral commands. Behind an **off-by-default**
    setting so it can be tested on a real device without changing default
@@ -307,7 +307,7 @@ where the server offers controls that don't work**:
    teardown on sign-out.
 7. **(Optional, later) Remote reachability.** Register a connection with plex.tv
    / proxy-through-server so control works across networks, *if* it proves
-   feasible and safe behind NAT — likely its own design note.
+   feasible and safe behind NAT - likely its own design note.
 
 Stop after step 1 (this PR) and confirm the design before building 2+. Steps
 2–3 are safe to land early (pure, untested-surface-free); the behavior change
@@ -317,22 +317,22 @@ only arrives at step 6.
 
 Mirrors the Jellyfin/Subsonic/Plex test layout; no mocking library.
 
-- `remote_command_test.dart` — neutral command mapping → `PlaybackController`
+- `remote_command_test.dart` - neutral command mapping → `PlaybackController`
   calls (play/pause/stop/next/previous/seek), with a `FakePlaybackController`.
-- `remote_control_service_test.dart` — a command stream drives exactly the right
+- `remote_control_service_test.dart` - a command stream drives exactly the right
   controller calls, in order; a no-op receiver causes nothing.
-- `plex_companion_endpoints_test.dart` — `/player/playback/*` → `RemoteCommand`
+- `plex_companion_endpoints_test.dart` - `/player/playback/*` → `RemoteCommand`
   parsing, `type`/`commandID` handling, rejecting a command whose
   `X-Plex-Target-Client-Identifier` isn't ours, and `seekTo` offset parsing.
-- `plex_resources_descriptor_test.dart` — the `/resources` document declares
+- `plex_resources_descriptor_test.dart` - the `/resources` document declares
   `playback` capability and is **token-free**.
-- `plex_command_id_test.dart` — per-controller monotonic tracking + echo.
-- `plex_gdm_test.dart` — discovery datagram parse/format, ignore non-Plex.
-- `plex_companion_server_test.dart` — drive a loopback `HttpServer` with a fake
+- `plex_command_id_test.dart` - per-controller monotonic tracking + echo.
+- `plex_gdm_test.dart` - discovery datagram parse/format, ignore non-Plex.
+- `plex_companion_server_test.dart` - drive a loopback `HttpServer` with a fake
   controller: a command turns into a `PlaybackController` call; a foreign target
   identifier is refused; no response body ever carries the token.
 - A **guard test** that with no Plex session (or a non-Plex-only setup) **no
-  socket is bound and nothing is advertised** — the no-behavior-change invariant.
+  socket is bound and nothing is advertised** - the no-behavior-change invariant.
 - A **library-read-only guard**: the `RemoteCommand` surface has no
   library-mutating case, and no command path calls any catalog/playlist/favorites
   write.
@@ -342,7 +342,7 @@ Mirrors the Jellyfin/Subsonic/Plex test layout; no mocking library.
 Decide these before/while building, ideally against a real PMS + Plexamp:
 
 - **Exact GDM ports & datagram shape**, and the precise `/resources` /
-  `Player` descriptor a current PMS/Plexamp expects — the protocol is
+  `Player` descriptor a current PMS/Plexamp expects - the protocol is
   reverse-engineered, so validate empirically.
 - **Direct-LAN only vs proxy-through-server**: is LAN control enough for phase 1
   (almost certainly yes), deferring cross-network control to a later note?
@@ -352,8 +352,8 @@ Decide these before/while building, ideally against a real PMS + Plexamp:
 - **Default on or behind a Settings toggle?** Given the inbound-socket surface,
   a default-off toggle (with a clear "let Plex apps control this player"
   explanation) is the conservative first ship.
-- **`stop` semantics**: map Companion `stop` to `PlaybackController.stop()` —
-  safe and already supported — vs treating it as pause. Stop is in scope and
+- **`stop` semantics**: map Companion `stop` to `PlaybackController.stop()` -
+  safe and already supported - vs treating it as pause. Stop is in scope and
   safe; confirm it shouldn't instead tear down the queue.
 
 ## Notes

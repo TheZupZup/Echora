@@ -24,14 +24,14 @@ import '../support/fake_audio_player.dart';
 
 /// What `main()` builds before the first frame, on a Linux host.
 ///
-/// `main()` itself cannot be called from a unit test — it runs the app — but the
+/// `main()` itself cannot be called from a unit test - it runs the app - but the
 /// thing that would break a Linux launch is not `runApp`, it is the provider
 /// graph constructed above it: one eagerly-built Android-only service is enough
 /// to take the process down before a window exists. So this walks that same
 /// graph with the host pinned to Linux and asserts every read succeeds.
 ///
-/// It is a smoke test on purpose. It does not assert behaviour of each service —
-/// their own suites do that — only that a Linux build can *construct* them.
+/// It is a smoke test on purpose. It does not assert behaviour of each service -
+/// their own suites do that - only that a Linux build can *construct* them.
 void main() {
   ProviderContainer linuxContainer() {
     final container = ProviderContainer(
@@ -119,7 +119,7 @@ void main() {
   test('startup asks for a media session and gets MPRIS, or nothing', () async {
     final ProviderContainer container = linuxContainer();
     // The MPRIS binding with a client factory that fails the way a machine
-    // with no session bus does — headless CI, a container, a Flatpak without
+    // with no session bus does - headless CI, a container, a Flatpak without
     // the socket. Startup must carry on without desktop controls, not fall
     // over, and it must never reach `audio_service` on the way.
     const PlatformMediaSessionBinding binding = PlatformMediaSessionBinding(

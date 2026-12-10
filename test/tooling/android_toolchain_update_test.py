@@ -10,7 +10,7 @@ documentation to their promises. This file pokes at the parts that are easiest
 to get subtly wrong and hardest to see from outside:
 
   * the pin patterns, including that rewriting one leaves every other byte of
-    the file alone — the property the whole AGP/Kotlin separation rests on;
+    the file alone - the property the whole AGP/Kotlin separation rests on;
   * the upstream parsers, including the prerelease and self-contradiction
     filters;
   * the classification, including that "newest on our major" and "newest

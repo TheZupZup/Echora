@@ -26,7 +26,7 @@ typedef LinuxAudioDeviceWatch = Stream<List<({String id, String description})>>
 /// libmpv already models exactly what this feature needs, so nothing here goes
 /// around the backend: the list is mpv's `audio-device-list` property and the
 /// choice is its `audio-device` property. What just_audio does not model is any
-/// of it — its platform interface has no notion of an output device — so the
+/// of it - its platform interface has no notion of an output device - so the
 /// live `Player` is reached through `JustAudioMediaKit.livePlayers`, the small
 /// registry Linthra's vendored copy of that plugin keeps
 /// (`third_party/just_audio_media_kit/PATCHES.md`).
@@ -40,7 +40,7 @@ typedef LinuxAudioDeviceWatch = Stream<List<({String id, String description})>>
 ///    down and building a new one (stop, suspend/resume, a source switch).
 ///
 /// Enumeration prefers a live player and only builds a throwaway one when
-/// nothing is playing — libmpv reports `audio-device-list` on a fresh handle
+/// nothing is playing - libmpv reports `audio-device-list` on a fresh handle
 /// without ever opening an output, so listing outputs from Settings never makes
 /// a sound or grabs a device.
 ///
@@ -54,11 +54,11 @@ typedef LinuxAudioDeviceWatch = Stream<List<({String id, String description})>>
 ///
 ///  * **One subscription per live player, ever.** The service keys them by the
 ///    just_audio player id, so re-attaching is idempotent and a device event
-///    can never be delivered twice — which is what would turn one hotplug into
+///    can never be delivered twice - which is what would turn one hotplug into
 ///    two recovery attempts, and one recovery into duplicate playback.
 ///  * **No player is created to watch.** Enumeration may build a throwaway
 ///    handle; watching never does. When nothing is playing there is no player,
-///    so there are no events — and nothing to recover either, because no audio
+///    so there are no events - and nothing to recover either, because no audio
 ///    is being interrupted.
 ///  * **It re-attaches on a signal, not on a timer.** The engine tears a player
 ///    down and builds a new one on a stop, on suspend/resume and on some source
@@ -106,7 +106,7 @@ class LinuxAudioOutputDeviceService implements AudioOutputDeviceService {
   /// first listen and detaches on the last, so a second listener costs nothing
   /// and a page nobody opened holds no subscription at all.
   ///
-  /// A list that could not be read is dropped rather than emitted as empty —
+  /// A list that could not be read is dropped rather than emitted as empty -
   /// "the backend did not answer" is not the same as "this machine has no
   /// outputs", and a policy that acted on the difference would route playback
   /// away from a device the listener is still using.
@@ -125,7 +125,7 @@ class LinuxAudioOutputDeviceService implements AudioOutputDeviceService {
       return true;
     } catch (_) {
       // A device that vanished between the list and the tap leaves playback
-      // where it is rather than throwing into Settings — but the caller is told
+      // where it is rather than throwing into Settings - but the caller is told
       // it did not happen, so it does not go on to remember an output that
       // never started.
       return false;

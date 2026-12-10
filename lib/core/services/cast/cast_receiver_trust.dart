@@ -3,8 +3,8 @@ import 'package:flutter/foundation.dart';
 import '../../models/cast_state.dart';
 import 'cast_transport.dart';
 
-/// Why a receiver was not trusted. Every value means the same thing to the app —
-/// no session, no media — and they exist so the reason can be told apart in
+/// Why a receiver was not trusted. Every value means the same thing to the app -
+/// no session, no media - and they exist so the reason can be told apart in
 /// tests and in a calm, secret-free note to the user.
 enum CastTrustFailureKind {
   /// Nothing here can vouch for this receiver: no verified transport is wired,
@@ -40,7 +40,7 @@ enum CastTrustFailureKind {
 ///
 /// Security invariant, identical to [CastMediaException]: [message] must NEVER
 /// carry a certificate, a challenge, a nonce, a token, or anything else from the
-/// handshake — only generic text the cast sheet can show. What actually went
+/// handshake - only generic text the cast sheet can show. What actually went
 /// wrong belongs in the private advisory and in test expectations, not on a
 /// user's screen or in a log.
 class CastReceiverTrustException implements Exception {
@@ -68,7 +68,7 @@ class CastReceiverTrustException implements Exception {
 /// itself on one connection says nothing about another, and Cast's own device
 /// authentication is a property of a connection, not of a name on the network.
 /// [fingerprint] is a stable, non-secret digest of the verified receiver
-/// certificate — enough to notice that a device answering to the same name is
+/// certificate - enough to notice that a device answering to the same name is
 /// not the same hardware, and useless to anyone who learns it.
 @immutable
 class CastReceiverIdentity {
@@ -90,7 +90,7 @@ class CastReceiverIdentity {
   final String fingerprint;
 
   /// What the receiver says it is (e.g. a model name), when the verified
-  /// material carries it. Informational only — never a trust input.
+  /// material carries it. Informational only - never a trust input.
   final String? model;
 
   /// Whether this identity is what the user's chosen [device] must present, on
@@ -124,7 +124,7 @@ class CastReceiverIdentity {
 /// is about: casting stays withheld until a receiver's identity is
 /// cryptographically authenticated and the whole handoff path has been reviewed.
 /// Splitting the *contract* from the eventual implementation means the boundary
-/// the app enforces — no trusted identity, no session, no media — is written
+/// the app enforces - no trusted identity, no session, no media - is written
 /// down, tested, and reviewable now, and the implementation choice (a maintained
 /// package, an auditable fork, or a narrowly scoped replacement) is reviewed on
 /// its own terms in the private advisory. See docs/design/cast-receiver-trust.md.
@@ -145,8 +145,8 @@ class CastReceiverIdentity {
 ///  * never return a partially verified identity, and never carry handshake
 ///    material out of this call.
 abstract interface class CastReceiverAuthenticator {
-  /// Authenticates the receiver reached over [session] — which the user picked
-  /// as [device] — and returns its verified identity, or throws a
+  /// Authenticates the receiver reached over [session] - which the user picked
+  /// as [device] - and returns its verified identity, or throws a
   /// [CastReceiverTrustException].
   Future<CastReceiverIdentity> authenticate(
     CastDevice device,
@@ -157,7 +157,7 @@ abstract interface class CastReceiverAuthenticator {
 /// The shipped authenticator: it trusts nothing, because nothing here can yet
 /// prove a receiver's identity.
 ///
-/// It is not a placeholder that "will do for now" — it is the fail-closed half
+/// It is not a placeholder that "will do for now" - it is the fail-closed half
 /// of the boundary. While casting is contained no transport is built at all, and
 /// when one is built again it must arrive with a real authenticator in the same
 /// reviewed change; until that lands, every receiver is refused here rather than

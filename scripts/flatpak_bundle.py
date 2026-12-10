@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""flatpak_bundle.py — name and inspect Linthra's standalone `.flatpak` (#618).
+"""flatpak_bundle.py - name and inspect Linthra's standalone `.flatpak` (#618).
 
 `flatpak-builder --repo=repo-ci` leaves an exported OSTree repository, which is
 what CI installs from. A GitHub Release cannot serve a repository, so the
@@ -7,9 +7,9 @@ release path turns that same export into a single-file bundle
 (`flatpak build-bundle`) that a user downloads and installs. This script is the
 part of that step which has rules worth testing:
 
-  * `name` — the artifact's file name, derived from the release tag and the
+  * `name` - the artifact's file name, derived from the release tag and the
     architecture, so the workflow never spells a version itself.
-  * `verify` — what the produced bundle has to contain before it is attached to
+  * `verify` - what the produced bundle has to contain before it is attached to
     a Release.
 
 WHAT `verify` CHECKS, AND WHERE THE EXPECTATIONS COME FROM
@@ -24,7 +24,7 @@ this script can never disagree with the manifest about what a bundle holds.
 On top of that it asserts the things the manifest cannot say:
 
   * the bundle carries exactly one ref, and it is `app/<app-id>/<arch>/<branch>`
-    — the identity a software centre and the launcher will use;
+    - the identity a software centre and the launcher will use;
   * `metadata` names that same application id, the manifest's runtime, and the
     manifest's command;
   * the Dart payload (`libapp.so`) is present, so the artifact is a real build
@@ -39,7 +39,7 @@ On top of that it asserts the things the manifest cannot say:
 WHAT IT IS NOT
 --------------
 It reads a bundle's contents. It does not run the application, and finding a
-`libmpv` in the bundle is not the same as proving playback uses it — that is
+`libmpv` in the bundle is not the same as proving playback uses it - that is
 what the packaged-sandbox audio smoke (#446, docs/distribution/flatpak/audio-smoke.md) and
 the manual checklist in docs/linux/desktop.md are for. It also says nothing
 about the Cast containment; `scripts/verify_release_containment.py` reads the
@@ -147,7 +147,7 @@ def manifest_expectations(manifest: Path) -> dict[str, object]:
     runtime_version = _manifest_scalar(text, "runtime-version", manifest)
     command = _manifest_scalar(text, "command", manifest)
 
-    # `install -Dm644 <source> /app/<destination>` — the desktop entry, the
+    # `install -Dm644 <source> /app/<destination>` - the desktop entry, the
     # AppStream metainfo and every icon size. `install -d` (directory creation)
     # does not match: the flag is lowercase and this pattern is case-sensitive.
     installed = re.findall(r"install\s+-D\S*\s+\S+\s+(/app/\S+)", text)

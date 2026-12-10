@@ -17,9 +17,9 @@ import 'unified_library_providers.dart';
 /// guard, and the success/failure summaries stay identical everywhere.
 ///
 /// The two enabled actions are the safe, reversible ones the spec prefers:
-///  - "Remove from Linthra library" — forgets the catalog rows only; the
+///  - "Remove from Linthra library" - forgets the catalog rows only; the
 ///    original file / server item is untouched (a re-scan can bring it back).
-///  - "Remove offline copy" — deletes only Linthra's app-managed cached file;
+///  - "Remove offline copy" - deletes only Linthra's app-managed cached file;
 ///    the source remains streamable.
 ///
 /// Deleting the real device file or the server item is intentionally not wired

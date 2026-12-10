@@ -17,7 +17,7 @@ import 'jellyfin_api.dart';
 /// return a [Uri]. Nothing here performs I/O, logs, or holds state.
 ///
 /// Compatibility: these paths are stable across the Jellyfin 10.x line. If a
-/// future server version relocates one, change it here — and only here — and
+/// future server version relocates one, change it here - and only here - and
 /// note it in the compatibility doc.
 abstract final class JellyfinEndpoints {
   // --- Path templates: the only place these strings are written. ---
@@ -54,8 +54,8 @@ abstract final class JellyfinEndpoints {
 
   // --- Query-parameter keys, named once so a typo can't split a request. ---
 
-  /// The query-parameter name that carries the access token in a media URL —
-  /// the stream, download, and control-socket URLs — instead of an
+  /// The query-parameter name that carries the access token in a media URL -
+  /// the stream, download, and control-socket URLs - instead of an
   /// `Authorization` header, because that is what the Android audio engine
   /// (`just_audio`/ExoPlayer) fetches with, and query auth survives the
   /// redirects a stripped header would not.
@@ -64,7 +64,7 @@ abstract final class JellyfinEndpoints {
   /// key, read unconditionally across the 10.x line *and* Jellyfin 12. The
   /// lowercase `api_key` (and the `X-Emby-*` headers) is a legacy form Jellyfin
   /// 12 only honours when the server opts back in with `EnableLegacyAuthorization`
-  /// — off by default — so an `api_key` media URL would arrive unauthenticated
+  /// - off by default - so an `api_key` media URL would arrive unauthenticated
   /// (401) on a stock Jellyfin 12 server while `ApiKey` keeps working. `ApiKey`
   /// has been accepted since well before 10.8, so this is also fully backward
   /// compatible. See docs/servers/jellyfin-compatibility.md.
@@ -75,16 +75,16 @@ abstract final class JellyfinEndpoints {
   static const String userIdParam = 'UserId';
   static const String deviceIdParam = 'DeviceId';
 
-  /// `GET /System/Info/Public` — public server info. No credentials required;
+  /// `GET /System/Info/Public` - public server info. No credentials required;
   /// backs "Test connection" and the version/capability read.
   static Uri serverInfo(String baseUrl) => _url(baseUrl, _serverInfoPath);
 
-  /// `POST /Users/AuthenticateByName` — exchange a username + password for an
+  /// `POST /Users/AuthenticateByName` - exchange a username + password for an
   /// access token.
   static Uri authenticateByName(String baseUrl) =>
       _url(baseUrl, _authenticateByNamePath);
 
-  /// `GET /Users/Me` — the tiny authenticated call used to verify a session is
+  /// `GET /Users/Me` - the tiny authenticated call used to verify a session is
   /// still accepted (a 401 means the token expired).
   static Uri currentUser(String baseUrl) => _url(baseUrl, _currentUserPath);
 
@@ -140,7 +140,7 @@ abstract final class JellyfinEndpoints {
     }
   }
 
-  /// `GET /Items?…&Filters=IsFavorite` — the favourite audio item ids for
+  /// `GET /Items?…&Filters=IsFavorite` - the favourite audio item ids for
   /// [userId]. Images are disabled to keep the payload small.
   static Uri favoriteAudioItems(String baseUrl, {required String userId}) =>
       _url(baseUrl, _itemsPath, <_Param>[
@@ -151,7 +151,7 @@ abstract final class JellyfinEndpoints {
         ('EnableImages', 'false'),
       ]);
 
-  /// `/Users/<userId>/FavoriteItems/<itemId>` — `POST` to mark, `DELETE` to
+  /// `/Users/<userId>/FavoriteItems/<itemId>` - `POST` to mark, `DELETE` to
   /// clear a favourite.
   static Uri favoriteItem(
     String baseUrl, {
@@ -160,7 +160,7 @@ abstract final class JellyfinEndpoints {
   }) =>
       _url(baseUrl, <String>['Users', userId, 'FavoriteItems', itemId]);
 
-  /// `GET /Items?…&IncludeItemTypes=Playlist` — the user's playlists. Images are
+  /// `GET /Items?…&IncludeItemTypes=Playlist` - the user's playlists. Images are
   /// disabled to keep the payload small; only id + name are mapped.
   static Uri playlists(String baseUrl, {required String userId}) =>
       _url(baseUrl, _itemsPath, <_Param>[
@@ -172,7 +172,7 @@ abstract final class JellyfinEndpoints {
         ('EnableImages', 'false'),
       ]);
 
-  /// `GET /Playlists/<playlistId>/Items` — the ordered entries of one playlist.
+  /// `GET /Playlists/<playlistId>/Items` - the ordered entries of one playlist.
   /// Each entry carries both the media `Id` and the playlist-scoped
   /// `PlaylistItemId` (the entry id needed to remove it).
   static Uri playlistItems(
@@ -189,7 +189,7 @@ abstract final class JellyfinEndpoints {
         ('Fields', 'ItemCounts'),
       ]);
 
-  /// `POST /Playlists?Name=…&Ids=…&UserId=…` — create a playlist (optionally
+  /// `POST /Playlists?Name=…&Ids=…&UserId=…` - create a playlist (optionally
   /// seeded with audio item [itemIds]). Returns `{ "Id": "<playlistId>" }`.
   static Uri createPlaylist(
     String baseUrl, {
@@ -205,7 +205,7 @@ abstract final class JellyfinEndpoints {
     ]);
   }
 
-  /// `POST /Playlists/<playlistId>/Items?Ids=…&UserId=…` — append audio
+  /// `POST /Playlists/<playlistId>/Items?Ids=…&UserId=…` - append audio
   /// [itemIds] to an existing playlist.
   static Uri addPlaylistItems(
     String baseUrl, {
@@ -222,7 +222,7 @@ abstract final class JellyfinEndpoints {
         (userIdParam, userId),
       ]);
 
-  /// `DELETE /Playlists/<playlistId>/Items?EntryIds=…` — remove entries by their
+  /// `DELETE /Playlists/<playlistId>/Items?EntryIds=…` - remove entries by their
   /// playlist-scoped entry ids (the `PlaylistItemId`s, not the media ids).
   static Uri removePlaylistEntries(
     String baseUrl, {
@@ -237,29 +237,29 @@ abstract final class JellyfinEndpoints {
         ('EntryIds', entryIds.join(',')),
       ]);
 
-  /// `DELETE /Items/<itemId>` — delete a library item. Used to delete a playlist
+  /// `DELETE /Items/<itemId>` - delete a library item. Used to delete a playlist
   /// (a playlist is an item); requires the user to have delete permission, so a
   /// 401/403 is mapped to a friendly "couldn't delete" rather than retried.
   static Uri deleteItem(String baseUrl, {required String itemId}) =>
       _url(baseUrl, <String>[..._itemsPath, itemId]);
 
-  /// `POST /Sessions/Playing` — report that playback of an item started. The
+  /// `POST /Sessions/Playing` - report that playback of an item started. The
   /// item and position ride in the JSON body; the session this player shows up
   /// as on the server's dashboard is keyed off the `Authorization` header's
   /// client/device identity, so the URL itself carries nothing.
   static Uri playbackStarted(String baseUrl) => _url(baseUrl, _playingPath);
 
-  /// `POST /Sessions/Playing/Progress` — report position (and the
+  /// `POST /Sessions/Playing/Progress` - report position (and the
   /// paused/playing flag) for the item already reported via [playbackStarted].
   static Uri playbackProgress(String baseUrl) =>
       _url(baseUrl, _playingProgressPath);
 
-  /// `POST /Sessions/Playing/Stopped` — report that playback of an item ended,
+  /// `POST /Sessions/Playing/Stopped` - report that playback of an item ended,
   /// settling the server's session and play state for it.
   static Uri playbackStopped(String baseUrl) =>
       _url(baseUrl, _playingStoppedPath);
 
-  /// `POST /Sessions/Capabilities/Full` — declares this client's session
+  /// `POST /Sessions/Capabilities/Full` - declares this client's session
   /// capabilities, so other Jellyfin apps list it as a controllable player.
   /// Linthra posts `SupportsMediaControl: true` here to receive the transport
   /// (Playstate) commands over the control socket; the token rides in the
@@ -272,7 +272,7 @@ abstract final class JellyfinEndpoints {
   /// Built from [baseUrl] by switching the scheme to `ws`/`wss`. The server
   /// pushes remote-control (Playstate/GeneralCommand) messages down this socket
   /// once the session is registered. Auth rides in the [accessToken] `ApiKey`
-  /// query — exactly like the audio stream URL ([audioStream]) — so the receiver
+  /// query - exactly like the audio stream URL ([audioStream]) - so the receiver
   /// must treat this Uri as a secret and never log it.
   static Uri controlSocket(
     String baseUrl, {
@@ -287,12 +287,12 @@ abstract final class JellyfinEndpoints {
     );
   }
 
-  /// `GET /Audio/<itemId>/Lyrics` — time-synced or plain lyrics (a 404 just
+  /// `GET /Audio/<itemId>/Lyrics` - time-synced or plain lyrics (a 404 just
   /// means the server has none).
   static Uri lyrics(String baseUrl, {required String itemId}) =>
       _url(baseUrl, <String>['Audio', itemId, 'Lyrics']);
 
-  /// `GET /Items/<itemId>/Images/Primary` — the token-free cover-art URL. Needs
+  /// `GET /Items/<itemId>/Images/Primary` - the token-free cover-art URL. Needs
   /// no auth, so it is safe to persist on a track and cache.
   ///
   /// [tag] is the image's current tag: a cover replaced on the server gets a

@@ -1,7 +1,7 @@
 import '../models/track.dart';
 
 /// Warms an upcoming **remote** track's stream URL into memory so a skip to it
-/// starts faster — it skips the play-time session check + URL probe round-trips
+/// starts faster - it skips the play-time session check + URL probe round-trips
 /// that otherwise run at each track change.
 ///
 /// This is **not** the offline cache. Preloading:

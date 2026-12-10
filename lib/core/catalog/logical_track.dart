@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/track.dart';
 
-/// One playable copy of a song from a single provider — a "source track".
+/// One playable copy of a song from a single provider - a "source track".
 ///
 /// It pairs the catalog [Track] (which already carries the opaque
 /// `jellyfin:` / `subsonic:` / local-path URI, never a credential) with the
@@ -15,7 +15,7 @@ class TrackSourceCandidate {
   /// The source-specific catalog track (its own id, URI, and metadata).
   final Track track;
 
-  /// The provider that owns [track] — `local`, `jellyfin`, or `subsonic`.
+  /// The provider that owns [track] - `local`, `jellyfin`, or `subsonic`.
   final String sourceId;
 
   @override
@@ -34,13 +34,13 @@ class TrackSourceCandidate {
 ///
 /// The candidates are ordered best-first by source preference, so [primary] is
 /// the copy playback should use and the rest are deterministic fallbacks. A
-/// logical track with a single candidate is the common case — a track that
-/// exists on only one provider — and behaves exactly like that provider's track
+/// logical track with a single candidate is the common case - a track that
+/// exists on only one provider - and behaves exactly like that provider's track
 /// did before unification.
 @immutable
 class LogicalTrack {
   /// Wraps the ordered [candidates] of a song. Callers must pass a non-empty,
-  /// preference-ordered list — `unifyTracks` and [LogicalTrack.single] are the
+  /// preference-ordered list - `unifyTracks` and [LogicalTrack.single] are the
   /// only constructors used in practice and both uphold that.
   const LogicalTrack(this.candidates, {this.albumId});
 
@@ -57,7 +57,7 @@ class LogicalTrack {
   /// one album in the Library. Null to show the primary's own.
   final String? albumId;
 
-  /// The preferred copy — what the row displays and what playback resolves to.
+  /// The preferred copy - what the row displays and what playback resolves to.
   TrackSourceCandidate get primary => candidates.first;
 
   /// The preferred copy's catalog track (the playable, displayable [Track]).
@@ -65,12 +65,12 @@ class LogicalTrack {
 
   /// The artwork to show for this row, chosen deterministically: the displayed
   /// (preferred) copy's own cover wins; if it has none, the first fallback
-  /// candidate — in the same preference order — that *does* carry artwork is
+  /// candidate - in the same preference order - that *does* carry artwork is
   /// used. So unifying never blanks a cover the song actually has on another
   /// provider (e.g. a preferred Subsonic copy the server reports no `coverArt`
   /// for shadowing a Jellyfin copy that has one). Each candidate's artwork is
-  /// whatever its mapper stored — a Jellyfin http URL, a local `file:` cover, or
-  /// a credential-free `subsonic-cover:` reference — and is compared/forwarded
+  /// whatever its mapper stored - a Jellyfin http URL, a local `file:` cover, or
+  /// a credential-free `subsonic-cover:` reference - and is compared/forwarded
   /// opaquely here; resolution happens later, at render time. `null` only when
   /// no candidate has any artwork at all.
   Uri? get displayArtworkUri {
@@ -85,7 +85,7 @@ class LogicalTrack {
   /// carrying the best available artwork ([displayArtworkUri]) so a primary that
   /// lacks a cover does not hide one a fallback copy has. Its [Track.id] and
   /// [Track.uri] are the primary's, so playback resolution, the "Playing from …"
-  /// source indicator, and removal are all unchanged — only the cover is filled,
+  /// source indicator, and removal are all unchanged - only the cover is filled,
   /// and the album id is [albumId] when the album is shared.
   Track get displayTrack {
     final Uri? art = displayArtworkUri;
@@ -98,7 +98,7 @@ class LogicalTrack {
 
   /// A stable id for the logical row: the preferred copy's provider-namespaced
   /// [Track.uri]. Stable for a given catalog + preference, which is all the UI
-  /// (keys, selection) needs — and collision-free across providers, unlike the
+  /// (keys, selection) needs - and collision-free across providers, unlike the
   /// bare track id.
   String get id => primaryTrack.uri;
 
@@ -108,7 +108,7 @@ class LogicalTrack {
 
   /// Every source copy's provider-namespaced [Track.uri]. Removing a logical
   /// track from the library forgets *all* of these (the catalog is keyed by uri),
-  /// so a hidden duplicate can't resurrect the row — and no other provider's
+  /// so a hidden duplicate can't resurrect the row - and no other provider's
   /// same-id copy is taken down with it.
   List<String> get allTrackUris =>
       <String>[for (final TrackSourceCandidate c in candidates) c.track.uri];

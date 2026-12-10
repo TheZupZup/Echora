@@ -33,8 +33,8 @@ import 'routes.dart';
 /// The root navigator's key.
 ///
 /// Owned by a provider rather than created inside [appRouterProvider] so that
-/// app-level chrome sitting *above* the router — the keyboard shortcuts, which
-/// have to reach routes pushed over the shell — can address the same navigator
+/// app-level chrome sitting *above* the router - the keyboard shortcuts, which
+/// have to reach routes pushed over the shell - can address the same navigator
 /// the router builds on.
 final rootNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>((ref) {
   return GlobalKey<NavigatorState>(debugLabel: 'root');

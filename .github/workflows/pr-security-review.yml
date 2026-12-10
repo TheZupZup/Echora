@@ -46,7 +46,7 @@ jobs:
         | .state // ""
 
     steps:
-      # NOTE ON SCOPE — read before relying on this as the only gate.
+      # NOTE ON SCOPE - read before relying on this as the only gate.
       #
       # For `pull_request` events GitHub evaluates the workflow definition from
       # the PR's merge ref, so a PR can edit this file. A contributor can keep

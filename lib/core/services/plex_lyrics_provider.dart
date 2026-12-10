@@ -17,8 +17,8 @@ import 'lyrics_provider.dart';
 /// rebuild, mirroring [JellyfinLyricsProvider] / [SubsonicLyricsProvider] and
 /// the streaming path.
 ///
-/// Fetching is two steps off the playback path — locate the track's lyric
-/// stream, then fetch and parse it — owned by the [PlexClient] along with the
+/// Fetching is two steps off the playback path - locate the track's lyric
+/// stream, then fetch and parse it - owned by the [PlexClient] along with the
 /// token-safety rules: it returns `null` for "no lyrics" and throws a token-free
 /// `PlexException` only for a real transport/auth failure, which the resolver
 /// surfaces as the calm "couldn't load" state.

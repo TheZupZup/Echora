@@ -15,8 +15,8 @@ import 'artwork_fetch.dart';
 /// argument), so a cover fetched once survives an app restart.
 ///
 /// Why this exists: Flutter's built-in `ImageCache` is in-memory only and is
-/// dropped the moment the process ends, so every remote cover — Jellyfin's
-/// token-free image URL, or a resolved Subsonic/Plex reference — was otherwise
+/// dropped the moment the process ends, so every remote cover - Jellyfin's
+/// token-free image URL, or a resolved Subsonic/Plex reference - was otherwise
 /// re-fetched on *every* app launch. This cache sits in front of
 /// the network fetch inside `artworkImageProvider`: a hit is read straight from
 /// disk (no network at all); a miss still loads exactly as it did before this
@@ -25,14 +25,14 @@ import 'artwork_fetch.dart';
 ///
 /// Distinct from `MediaArtworkCache` (which caches a small platform-loadable
 /// `content://` copy for the lock screen / Android Auto, in the OS-reclaimable
-/// temp directory): this cache backs the in-app UI — `artworkImageProvider`,
+/// temp directory): this cache backs the in-app UI - `artworkImageProvider`,
 /// the one seam every track row, album/artist tile, header, and mini-player
-/// loads art through — lives in the app-support directory (durable, not
+/// loads art through - lives in the app-support directory (durable, not
 /// reclaimed under memory pressure), and is a plain, safe-to-delete folder of
 /// image files with no manifest to go stale.
 ///
 /// Security / privacy:
-///  - The cache **key** — and therefore the on-disk file name — is a SHA-256
+///  - The cache **key** - and therefore the on-disk file name - is a SHA-256
 ///    hash of the *credential-free* artwork identity: a Jellyfin cover URL is
 ///    already token-free by construction, and Subsonic/Plex covers are keyed by
 ///    their opaque reference (`subsonic-cover:<id>`, `plex-thumb:<path>`)
@@ -43,7 +43,7 @@ import 'artwork_fetch.dart';
 ///    produces exists only as a local inside [_warmNow], used once to fetch the
 ///    bytes, and is never written to disk or logged.
 ///  - A missing or corrupt (0-byte / unreadable) cache entry is always treated
-///    as a miss, never surfaced as an error — the caller falls back to a fresh
+///    as a miss, never surfaced as an error - the caller falls back to a fresh
 ///    fetch and, ultimately, its placeholder.
 ///
 /// Per server, fresh and bounded:
@@ -90,7 +90,7 @@ class ArtworkDiskCache {
   /// See [defaultRefreshAfter].
   final Duration refreshAfter;
 
-  /// The app's persistent artwork-cache directory. Nothing is created yet —
+  /// The app's persistent artwork-cache directory. Nothing is created yet -
   /// [_warmNow] creates it lazily on first write. Call once at startup and pass
   /// the result to the constructor; tests inject their own temp directory.
   static Future<Directory> defaultDirectory() async {
@@ -147,7 +147,7 @@ class ArtworkDiskCache {
 
   /// In-flight warms, keyed by the cache key's hash, so a burst of rebuilds for
   /// the same reference (e.g. a scrolling list) share one fetch instead of
-  /// racing to write the same file — and so a caller (tests) can await the same
+  /// racing to write the same file - and so a caller (tests) can await the same
   /// result rather than firing a second one.
   final Map<String, Future<void>> _warming = <String, Future<void>>{};
 
@@ -221,7 +221,7 @@ class ArtworkDiskCache {
   /// *next* [cachedFile] call is a hit. Safe to call on every render: it
   /// de-duplicates concurrent warms for the same key (returning the same
   /// in-flight future) and re-checks the disk before fetching, so a real cache
-  /// hit never spends the network twice. Never throws — every failure (an
+  /// hit never spends the network twice. Never throws - every failure (an
   /// unresolvable reference, a network error, a non-image response, a write
   /// failure) just leaves the entry to warm again on a later call.
   ///
@@ -270,7 +270,7 @@ class ArtworkDiskCache {
       if (_hashFor(key) != hash) return;
       if (!url.isScheme('http') && !url.isScheme('https')) {
         // An unresolved reference (e.g. signed out) resolves to itself, which
-        // is never fetchable — nothing to warm; a later render (signed back
+        // is never fetchable - nothing to warm; a later render (signed back
         // in) retries.
         return;
       }
@@ -389,8 +389,8 @@ class ArtworkDiskCache {
 
   /// The default fetcher: a plain GET (over the reused [_httpClient]) that
   /// returns the body bytes only for a 2xx image response. Any transport error,
-  /// non-2xx status, or non-image body yields `null`. The URL — which may carry
-  /// a credential — is never logged, even on error.
+  /// non-2xx status, or non-image body yields `null`. The URL - which may carry
+  /// a credential - is never logged, even on error.
   Future<List<int>?> _defaultFetch(Uri url) async {
     try {
       final http.Response response =
@@ -406,7 +406,7 @@ class ArtworkDiskCache {
     }
   }
 
-  /// Releases the shared HTTP client. The on-disk cache is left intact — it is
+  /// Releases the shared HTTP client. The on-disk cache is left intact - it is
   /// durable and persists across restarts by design; call when the owning
   /// container is torn down.
   void dispose() => _httpClient.close();

@@ -8,8 +8,8 @@ import 'plex_exception.dart';
 /// `X-Plex-*` headers alongside the auth token: a stable per-install
 /// [clientIdentifier] (a UUID) plus human-readable [product] / [version] /
 /// [platform] / [device] strings. This is analogous to Jellyfin's device id +
-/// `Authorization` client header. None of these are secret — they carry **no**
-/// token and are safe to log — but they are required for a PMS to accept the
+/// `Authorization` client header. None of these are secret - they carry **no**
+/// token and are safe to log - but they are required for a PMS to accept the
 /// request, so they live in one typed place the client merges into its headers.
 class PlexClientIdentity {
   const PlexClientIdentity({
@@ -27,7 +27,7 @@ class PlexClientIdentity {
   static const String platformHeader = 'X-Plex-Platform';
   static const String deviceHeader = 'X-Plex-Device';
 
-  /// The friendly player name a PMS displays for this client — most visibly
+  /// The friendly player name a PMS displays for this client - most visibly
   /// as the player title in the Now Playing dashboard once Linthra reports a
   /// playback timeline. Sent with the same value as [device] (Linthra has no
   /// separate per-device nickname), so the dashboard names the player
@@ -66,15 +66,15 @@ class PlexClientIdentity {
 /// The single seam through which Linthra talks HTTP to a Plex Media Server.
 ///
 /// Every request to Plex goes through this interface, so the rest of the app
-/// (the future authenticator, source, settings) depends only on it — never on
+/// (the future authenticator, source, settings) depends only on it - never on
 /// `http`, URLs, headers, or JSON. That keeps networking swappable and, just as
 /// importantly, lets tests drive the whole feature with a fake client and canned
 /// responses (no real server).
 ///
 /// Each call takes the server [baseUrl] and the `X-Plex-Token` explicitly (a
 /// `PlexSession` that bundles them is a later PR). Implementations send the
-/// token as the `X-Plex-Token` **header** — never in these API URLs, which stay
-/// token-free and safe to log — alongside the [PlexClientIdentity] headers and
+/// token as the `X-Plex-Token` **header** - never in these API URLs, which stay
+/// token-free and safe to log - alongside the [PlexClientIdentity] headers and
 /// `Accept: application/json`.
 ///
 /// Implementations throw a [PlexException] (with a friendly message and a
@@ -116,7 +116,7 @@ abstract interface class PlexClient {
   });
 
   /// Fetches a single item from `GET /library/metadata/{ratingKey}`, including
-  /// its `Media`/`Part` entries — the play-time lookup that turns an opaque
+  /// its `Media`/`Part` entries - the play-time lookup that turns an opaque
   /// `plex:<ratingKey>` into a playable [PlexPart.key].
   ///
   /// Throws [PlexException] ([PlexErrorKind.notFound] when the `ratingKey` no
@@ -128,12 +128,12 @@ abstract interface class PlexClient {
   });
 
   /// Fetches the lyrics for the track identified by [ratingKey], or `null` when
-  /// the server has none — a normal outcome, never an error.
+  /// the server has none - a normal outcome, never an error.
   ///
   /// Two steps, on demand and off the playback path: a
   /// `GET /library/metadata/{ratingKey}` lookup locates the track's lyric
   /// `Stream` (Plex's `streamType=4`) and its `key`, then that key is fetched
-  /// and parsed into the shared [Lyrics] model — timed `.lrc`-style content
+  /// and parsed into the shared [Lyrics] model - timed `.lrc`-style content
   /// renders synced, plain content static. A track with no lyric stream (or one
   /// whose content has gone missing) resolves to `null`.
   ///
@@ -147,7 +147,7 @@ abstract interface class PlexClient {
   });
 
   /// Reports playback of one item to `GET /:/timeline`, which is what makes
-  /// this client appear in — and update or leave — the server's Now Playing
+  /// this client appear in - and update or leave - the server's Now Playing
   /// dashboard. [time] is the playback position; [duration] the item length
   /// (omitted when unknown); both are sent in milliseconds.
   ///

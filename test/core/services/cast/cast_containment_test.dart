@@ -6,11 +6,11 @@ import 'package:linthra/core/services/cast/chromecast_cast_transport.dart';
 /// The fail-closed half of the Cast security containment.
 ///
 /// Production binds an inert service, so these paths are unreachable in a
-/// shipped build — which is the point of testing them. They are the safety net
+/// shipped build - which is the point of testing them. They are the safety net
 /// under the wiring: if the provider is ever reverted, injected around, or
 /// restored early, the transport itself must still refuse to reach a device.
 ///
-/// **A known gap.** The third layer — the session handle's own refusal — has no
+/// **A known gap.** The third layer - the session handle's own refusal - has no
 /// test here: the handle is private and only [ChromecastCastTransport.connect]
 /// hands one out, so a test cannot obtain one while contained. That layer is
 /// therefore covered only by reading the code and by the marker check in
@@ -24,7 +24,7 @@ void main() {
         () {
       // A settable flag would be a second production path with none of the
       // review restoring casting requires. If this fails, casting was restored
-      // — which must happen in a reviewed change that also authenticates the
+      // - which must happen in a reviewed change that also authenticates the
       // receiver (see docs/features/cast.md), together with scripts/check_cast_containment.py.
       expect(CastContainment.isActive, isTrue);
     });

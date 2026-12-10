@@ -1,4 +1,4 @@
-Linthra 0.1.0-alpha.9 — cumulative alpha since alpha.1.
+Linthra 0.1.0-alpha.9 - cumulative alpha since alpha.1.
 
 New since the first alpha:
 - Working shuffle and repeat playback controls.
@@ -14,4 +14,4 @@ Fixed:
 - Settings/About now reports the correct version (it was stuck at alpha.1
   through earlier alpha builds).
 
-Still an alpha — expect rough edges. Not on F-Droid yet.
+Still an alpha - expect rough edges. Not on F-Droid yet.

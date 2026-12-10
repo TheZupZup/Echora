@@ -8,8 +8,8 @@
 // Remembering the Linux window's geometry across restarts (issue #383).
 //
 // Everything in this header is pure: no GTK, no GDK, no filesystem. That is the
-// point. The Linux runner has to do the toolkit half — read the config file,
-// ask GDK for the monitors, call gtk_window_move() — but every rule about what
+// point. The Linux runner has to do the toolkit half - read the config file,
+// ask GDK for the monitors, call gtk_window_move() - but every rule about what
 // a saved geometry *means* lives here, where it can be tested without a display
 // server, a window manager, or a second monitor to unplug.
 namespace linthra::desktop {
@@ -61,7 +61,7 @@ inline constexpr int kMinVisibleHeight = 60;
 // Deliberately forgiving: unknown keys, blank lines, comments and malformed
 // numbers are ignored rather than failing the whole file. A state file is a
 // convenience, and the worst it may ever do is cost the user their window size
-// — never a launch.
+// - never a launch.
 WindowGeometry ParseWindowState(std::string_view text);
 
 // Renders a geometry as the text the state file holds.

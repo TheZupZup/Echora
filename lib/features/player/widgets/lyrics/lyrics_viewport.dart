@@ -30,7 +30,7 @@ Widget _withReadableWidth(Widget child) {
 
 /// Plain, untimed lyrics: a calm reading surface.
 ///
-/// Deliberately inert — no highlighting, no auto-scroll, no invented timings,
+/// Deliberately inert - no highlighting, no auto-scroll, no invented timings,
 /// because there is nothing to sync to. What makes it feel considered instead of
 /// dumped is typography: generous leading, a capped measure, and room to breathe
 /// at both ends.
@@ -67,7 +67,7 @@ class PlainLyricsViewport extends StatelessWidget {
 ///    stream is reduced to a line index inside a `select`, exactly as before, so
 ///    a tick that stays within a line costs one scan and nothing else. But the
 ///    result is pushed into a [ValueNotifier] rather than rebuilding this
-///    widget, so even a real line change never rebuilds the list — only the
+///    widget, so even a real line change never rebuilds the list - only the
 ///    individual [SyncedLyricLine]s whose emphasis moved (see that class).
 ///  * The only motion is a one-shot scroll when the line changes, plus the
 ///    per-row style transition. Nothing animates continuously, and both are
@@ -82,7 +82,7 @@ class SyncedLyricsViewport extends ConsumerStatefulWidget {
   /// Short enough that the line is settled well before the next one starts, and
   /// paired with a curve that eases *in* as well as out: the follow no longer
   /// lurches off the mark the instant a line changes, which was the abrupt part.
-  /// It is one animation per line change and nothing in between — the view
+  /// It is one animation per line change and nothing in between - the view
   /// schedules no frames while a line is simply playing.
   static const Duration scrollDuration = Duration(milliseconds: 350);
 
@@ -204,8 +204,8 @@ class _SyncedLyricsViewportState extends ConsumerState<SyncedLyricsViewport> {
   /// Brings the line at [index] to [_activeLineAlignment].
   ///
   /// A row that is currently laid out can be measured directly. A row that
-  /// isn't — after a long seek, or a jump from a tapped line, the target can sit
-  /// far outside the built window — has no render object for `ensureVisible` to
+  /// isn't - after a long seek, or a jump from a tapped line, the target can sit
+  /// far outside the built window - has no render object for `ensureVisible` to
   /// measure, and that call would silently do nothing. So the scroll is walked
   /// toward it by estimate: each jump builds a new band of rows, which gives a
   /// better estimate for the next pass, until the target itself is laid out and
@@ -252,7 +252,7 @@ class _SyncedLyricsViewportState extends ConsumerState<SyncedLyricsViewport> {
   ///
   /// Prefers *measured* anchors. Whatever rows are laid out right now report
   /// their real reveal offsets, and the slope between the outermost two is a
-  /// per-row extent that already accounts for however those lines wrapped —
+  /// per-row extent that already accounts for however those lines wrapped -
   /// far better than assuming every row in the song is the same height.
   ///
   /// Only with nothing measurable does it fall back to dividing the content
@@ -306,7 +306,7 @@ class _SyncedLyricsViewportState extends ConsumerState<SyncedLyricsViewport> {
   }
 
   /// The scroll offset that would reveal [lineContext]'s row at the active
-  /// position — the same measurement `ensureVisible` makes, read directly so it
+  /// position - the same measurement `ensureVisible` makes, read directly so it
   /// can serve as an anchor.
   double? _revealOffsetOf(BuildContext lineContext) {
     final RenderObject? box = lineContext.findRenderObject();
@@ -324,8 +324,8 @@ class _SyncedLyricsViewportState extends ConsumerState<SyncedLyricsViewport> {
         ref.read(playbackControllerProvider).state.position;
 
     // Listen rather than watch. The select still collapses the ~4 Hz position
-    // stream down to a line index — the battery contract the throttle test
-    // pins — but the result lands in a notifier the rows read, so neither this
+    // stream down to a line index - the battery contract the throttle test
+    // pins - but the result lands in a notifier the rows read, so neither this
     // widget nor the list below it rebuilds when the line changes.
     ref.listen<int>(
       playbackStateProvider.select(
@@ -376,7 +376,7 @@ class _SyncedLyricsViewportState extends ConsumerState<SyncedLyricsViewport> {
                     index: index,
                     text: line.text,
                     // Tapping a timed line jumps there through the controller,
-                    // so it seeks whichever output is live — local or cast.
+                    // so it seeks whichever output is live - local or cast.
                     onSeek: start == null
                         ? null
                         : () =>

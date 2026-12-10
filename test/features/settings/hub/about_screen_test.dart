@@ -58,7 +58,7 @@ Future<_Fakes> _pump(
   final _FakeShareService share =
       _FakeShareService(isSupported: shareSupported, result: shareResult);
   // A tall surface so every card (brand, build info, support, community, and
-  // links) is laid out and hittable — a ListView only builds the rows it can
+  // links) is laid out and hittable - a ListView only builds the rows it can
   // show.
   tester.view.physicalSize = const Size(1000, 2400);
   tester.view.devicePixelRatio = 1.0;

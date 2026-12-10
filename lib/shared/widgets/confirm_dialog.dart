@@ -7,14 +7,14 @@ import '../../l10n/l10n_context.dart';
 ///
 /// Every destructive action in Linthra routes through this so the wording is
 /// consistent: an explicit `Cancel` and a clearly-labelled action button (e.g.
-/// "Remove", "Delete", "Delete from server") — never a vague "OK". When
+/// "Remove", "Delete", "Delete from server") - never a vague "OK". When
 /// [destructive] is true (the default) the action button is tinted with the
 /// error colour so it reads as a deliberate, irreversible-feeling choice.
 ///
 /// Keyboard users get the same care: the actions are laid out (and so traversed)
 /// Cancel then action, and the dialog opens with one of them already focused so
 /// Enter always has an obvious meaning. For a destructive dialog that is
-/// `Cancel` — the safe half of the choice — so a stray Enter or Space can never
+/// `Cancel` - the safe half of the choice - so a stray Enter or Space can never
 /// be the thing that deletes.
 Future<bool> showConfirmDialog(
   BuildContext context, {

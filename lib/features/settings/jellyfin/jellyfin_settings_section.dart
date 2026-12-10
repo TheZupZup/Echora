@@ -391,7 +391,7 @@ class _ConnectedView extends StatelessWidget {
         // The manual "Sync library" stays available at all times (disabled only
         // while a sync is running). After sign-in the first sync starts on its
         // own down the same path, so this button doubles as the on-demand
-        // refresh — and, after a failure, the retry below points back to it.
+        // refresh - and, after a failure, the retry below points back to it.
         FilledButton.tonalIcon(
           onPressed: onSync,
           icon: syncState.isSyncing

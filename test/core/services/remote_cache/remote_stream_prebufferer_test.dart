@@ -150,7 +150,7 @@ void main() {
 
     test('a non-stream resolution is never cached', () async {
       // If the inner reports a local/cache source for a "remote" track, the
-      // prebufferer must not retain it — only direct stream URLs are held.
+      // prebufferer must not retain it - only direct stream URLs are held.
       final FakeStreamResolver inner =
           FakeStreamResolver(source: PlaybackSource.localFile);
       final RemotePlaybackCache cache = RemotePlaybackCache();

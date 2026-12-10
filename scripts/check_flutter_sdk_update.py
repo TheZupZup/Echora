@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_flutter_sdk_update.py — is a newer Flutter stable SDK available?
+"""check_flutter_sdk_update.py - is a newer Flutter stable SDK available?
 
 This is the detection half of the Flutter SDK updater (issue #362). It answers
 one question and stops there:
@@ -43,13 +43,13 @@ Which release counts as "the newest stable"
 
 A release is a candidate only if all three hold:
 
-  1. `channel` is exactly "stable" — beta, dev and master are ignored, and so
+  1. `channel` is exactly "stable" - beta, dev and master are ignored, and so
      are the `-0.N.pre` pre-release builds that ride the beta channel;
-  2. `version` is a bare `MAJOR.MINOR.PATCH` — this drops the historical
+  2. `version` is a bare `MAJOR.MINOR.PATCH` - this drops the historical
      `v1.12.13+hotfix.9` / `v1.5.4-hotfix.2` style entries, which are the only
      stable rows that are not plain triples and are all far below any version
      this repo could be pinned to;
-  3. `archive` is a non-empty string under `stable/` — a row with no archive,
+  3. `archive` is a non-empty string under `stable/` - a row with no archive,
      or one pointing outside `stable/`, names nothing the pinned setup path
      could install, so it is not a version to propose.
 
@@ -114,7 +114,7 @@ DEFAULT_RELEASES_URL = (
 )
 
 # A stable Flutter version is a bare triple. Nothing else is accepted, from the
-# manifest or from .flutter-version — test/tooling/toolchain_pins_test.dart
+# manifest or from .flutter-version - test/tooling/toolchain_pins_test.dart
 # already enforces the same shape on the pin file.
 _VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 
@@ -130,7 +130,7 @@ STATUS_MAJOR = "major"
 
 
 class CheckError(Exception):
-    """Input that cannot be trusted. Always fatal — never worked around."""
+    """Input that cannot be trusted. Always fatal - never worked around."""
 
 
 Version = Tuple[int, int, int]
@@ -167,7 +167,7 @@ def classify(current: Version, latest: Version) -> str:
     if latest < current:
         raise CheckError(
             "the newest stable release ({}) is older than the pinned version "
-            "({}). Refusing to propose a downgrade — check "
+            "({}). Refusing to propose a downgrade - check "
             ".flutter-version and the release manifest.".format(
                 format_version(latest), format_version(current)
             )
@@ -199,7 +199,7 @@ def load_manifest(releases_file: Optional[str], releases_url: str) -> Dict[str, 
         if not releases_url.startswith("https://"):
             raise CheckError(
                 f"refusing to fetch the release manifest over {releases_url!r}"
-                " — https is required"
+                " - https is required"
             )
         try:
             with urllib.request.urlopen(
@@ -233,8 +233,8 @@ class StableSet:
         notes: List[str],
     ) -> None:
         self.candidates = candidates
-        # Entries correctly left out by the channel/shape filter. Routine —
-        # every manifest has some — so they are counted, not shouted about.
+        # Entries correctly left out by the channel/shape filter. Routine -
+        # every manifest has some - so they are counted, not shouted about.
         self.skipped = skipped
         # Things that were *not* expected and a human may want to look at.
         self.notes = notes
@@ -274,7 +274,7 @@ def stable_releases(manifest: Dict[str, Any]) -> StableSet:
             # A stable row must name the archive that `scripts/setup_flutter.sh`
             # would download, and it must live under stable/. Missing, null,
             # empty or pointing elsewhere all contradict the channel claim, so
-            # none of them is a candidate — a version we cannot confirm is
+            # none of them is a candidate - a version we cannot confirm is
             # installable is not one to propose. Worth surfacing.
             notes.append(
                 f"entry #{index} claims channel {_STABLE_CHANNEL} but its "
@@ -330,7 +330,7 @@ def newest_stable(
 
 
 def newest_in_major(stable: StableSet, major: int) -> str:
-    """Highest stable version sharing `major`, or "" — informational only."""
+    """Highest stable version sharing `major`, or "" - informational only."""
     same = [version for version, _ in stable.candidates if version[0] == major]
     return format_version(max(same)) if same else ""
 

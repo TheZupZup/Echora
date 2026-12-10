@@ -6,8 +6,8 @@ import '../../models/track.dart';
 ///
 /// [SubsonicMusicSource] implements it; keeping it tiny lets each consumer
 /// depend on just this (not the whole source or any HTTP) and lets tests fake
-/// the source directly to drive every outcome — expired session, unreachable
-/// server, unavailable stream — without a real server.
+/// the source directly to drive every outcome - expired session, unreachable
+/// server, unavailable stream - without a real server.
 ///
 /// Security: the URLs carry the salt+token in their query, so they are minted
 /// here on demand, at play/download time, and never stored on [track].

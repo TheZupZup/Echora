@@ -3,7 +3,7 @@ import '../../core/models/track.dart';
 /// Which tracks a list has selected, and where a Shift-click measures from.
 ///
 /// Held by the screen rather than by the rows, so it survives a rebuild of the
-/// list — a catalog refresh, a download finishing, a position tick — and so a
+/// list - a catalog refresh, a download finishing, a position tick - and so a
 /// row never has to know anything about its neighbours.
 ///
 /// Membership is keyed by the provider-namespaced uri, never the bare id: a
@@ -11,9 +11,9 @@ import '../../core/models/track.dart';
 /// different rows with different actions, and two providers' same-id copies
 /// must never end up selected together.
 ///
-/// Pure, so the awkward parts — an anchor for a row that has since been
+/// Pure, so the awkward parts - an anchor for a row that has since been
 /// filtered out, a range dragged backwards, a selection that outlives the
-/// tracks it named — are unit-testable without pumping a list.
+/// tracks it named - are unit-testable without pumping a list.
 class TrackSelection {
   final Set<String> _uris = <String>{};
 
@@ -33,7 +33,7 @@ class TrackSelection {
   /// The uri a Shift-click would extend from, or null when there is none.
   String? get anchorUri => _anchorUri;
 
-  /// Starts a fresh selection at [track] — a long-press, or a plain click on a
+  /// Starts a fresh selection at [track] - a long-press, or a plain click on a
   /// row while nothing is selected.
   void start(Track track) {
     _uris
@@ -57,8 +57,8 @@ class TrackSelection {
 
   /// Selects everything between the anchor and [index] of [tracks], inclusive.
   ///
-  /// [tracks] is the list the clicked row is actually in — already sorted and
-  /// filtered as the user sees it — so a range can never span rows that are not
+  /// [tracks] is the list the clicked row is actually in - already sorted and
+  /// filtered as the user sees it - so a range can never span rows that are not
   /// on screen between the two ends. With no anchor, or an anchor no longer in
   /// this list (it was filtered out, or removed), the click behaves as a plain
   /// [start]: extending from a row that is not there would select an arbitrary

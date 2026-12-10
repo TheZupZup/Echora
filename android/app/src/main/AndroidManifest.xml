@@ -72,7 +72,7 @@
          plugin (which uses Android's AOSP NsdManager, not Google Play
          Services) and merged from it; declared here explicitly so the
          permission set stays auditable in one place. It grants no internet or
-         storage access of its own — only local-network service discovery. The
+         storage access of its own - only local-network service discovery. The
          cast session itself connects over the already-declared INTERNET
          permission. No proprietary/GMS cast dependency is used; see
          docs/distribution/f-droid/readiness.md. -->
@@ -130,7 +130,7 @@
                   enabled. -->
         </activity>
 
-        <!-- Launcher-icon aliases — one per Appearance branding variant.
+        <!-- Launcher-icon aliases - one per Appearance branding variant.
              Exactly one is enabled at a time; the enabled alias supplies the
              home-screen / app-drawer icon. All target .MainActivity, so app
              launch, the audio_service media session, Android Auto, the media
@@ -145,7 +145,7 @@
              tool/branding/generate_icons.py as @mipmap/ic_launcher_<variant>;
              see docs/features/app-icon-branding.md. These android:name simple names
              mirror LauncherIconAliases (Dart) and LauncherIconChannel.ALIASES
-             (Kotlin) — keep all three in step. -->
+             (Kotlin) - keep all three in step. -->
         <activity-alias
             android:name=".IconClassic"
             android:enabled="true"
@@ -233,15 +233,15 @@
 
              The platform media session (lock screen / Android Auto) loads
              MediaItem.artUri in its OWN process, which can't read an app-private
-             file: path — so the cover Linthra fetched and cached is exposed to it
+             file: path - so the cover Linthra fetched and cached is exposed to it
              as a content:// URI served here instead. The MediaArtworkFileProvider
              subclass grants the media consumers (Android Auto / SystemUI /
              Bluetooth) read access to each cover URI when Linthra opens it, so
              those processes can actually read it; exported="false" +
-             grantUriPermissions keeps nothing world-readable — only those
+             grantUriPermissions keeps nothing world-readable - only those
              explicit per-URI read grants apply. It serves ONLY the private cover
              cache (res/xml/media_artwork_paths.xml), whose filenames are SHA-256
-             hashes of a credential-free reference — never a username, token,
+             hashes of a credential-free reference - never a username, token,
              salt, server URL, or auth query. The authority is fixed (matches
              kMediaArtworkAuthority in media_artwork_content_uri.dart). -->
         <provider
@@ -273,7 +273,7 @@
         <!-- Lets url_launcher resolve a browser for the "Report a bug" →
              "Open GitHub issue" action on Android 11+ (package visibility).
              Without it, launching the prefilled https issue URL can fail to
-             find a handler. This only declares intent visibility — it grants no
+             find a handler. This only declares intent visibility - it grants no
              new permission and opens nothing on its own. -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>

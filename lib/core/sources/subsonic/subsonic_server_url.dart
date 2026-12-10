@@ -18,7 +18,7 @@ import 'subsonic_exception.dart';
 ///  - A trailing slash, query, and fragment are stripped so the result is a
 ///    clean base to append to.
 ///  - A trailing `/rest` is stripped, so a user who pastes the API path
-///    (`http://host:4533/rest`) still gets a clean root — Linthra appends
+///    (`http://host:4533/rest`) still gets a clean root - Linthra appends
 ///    `/rest/<method>.view` itself, so a kept `/rest` would double it into
 ///    `/rest/rest/ping.view`.
 ///

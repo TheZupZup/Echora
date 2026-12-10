@@ -40,9 +40,9 @@ import '../subsonic/subsonic_sync_state.dart';
 /// Gathers the live, display-safe app state into an [AppDiagnosticsData] and
 /// renders it through [AppDiagnostics].
 ///
-/// It only ever reads already-secret-free values — the settings *states* (which
+/// It only ever reads already-secret-free values - the settings *states* (which
 /// hold no token/password by design), server addresses, counts, and feature
-/// flags — so nothing sensitive can be assembled here in the first place. The
+/// flags - so nothing sensitive can be assembled here in the first place. The
 /// rendering step ([AppDiagnostics.report]) is the second guard: it turns both
 /// server addresses into a fixed-word `describeServer` line, so the address
 /// itself never reaches the report.
@@ -69,7 +69,7 @@ class DiagnosticsCollector {
 
     // Local-folder scan diagnostics: whether a folder is selected, whether the
     // persisted SAF grants are still held (the removable-SD-card signal), and
-    // the counts from the last scan. All secret-free — never the path/URI.
+    // the counts from the last scan. All secret-free - never the path/URI.
     // Every Android folder is a grant of its own, so the answer is whether
     // all of them are still held. How many folders a library spans is carried
     // by the scan report's own counts, never as paths.
@@ -112,7 +112,7 @@ class DiagnosticsCollector {
       localScanReadFailures: scan?.readFailures,
       localScanUnopenableNames: scan?.unopenableNames,
       localScanRecursive: scan?.recursive,
-      // Static capability — always reportable, even before the first scan — so a
+      // Static capability - always reportable, even before the first scan - so a
       // "my format isn't recognized" report shows what Linthra accepts.
       localSupportedExtensions: _supportedExtensions(),
       localScanError: scan?.error?.name,
@@ -280,7 +280,7 @@ class DiagnosticsCollector {
 
   /// The selected music folder paths/URIs, read best-effort. Used only to
   /// derive the secret-free "selected / not selected" and persisted-permission
-  /// flags — the values themselves never reach the report.
+  /// flags - the values themselves never reach the report.
   Future<List<String>> _selectedFolders() async {
     try {
       return await _ref

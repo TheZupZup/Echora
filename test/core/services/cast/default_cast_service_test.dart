@@ -416,7 +416,7 @@ void main() {
     test('a refused receiver says why, not "couldn\'t connect"', () async {
       // The trust gate (#575) refuses a receiver that cannot prove who it is.
       // That is not a flaky network, and telling the user to try again would be
-      // wrong — its own secret-free message has to survive to the sheet.
+      // wrong - its own secret-free message has to survive to the sheet.
       transport.connectError = const CastReceiverTrustException(
         "Linthra can't verify this device yet, so it won't send your music to "
         'it.',
@@ -483,7 +483,7 @@ void main() {
       final int resolvesAfterConnect = resolver.resolved.length;
 
       // The same track is emitted again (a duplicate stream event / metadata
-      // refresh). It must not re-resolve or re-LOAD — that would restart the
+      // refresh). It must not re-resolve or re-LOAD - that would restart the
       // receiver and re-mint the stream URL for nothing.
       trackChanges.add(_jellyfinTrack);
       await Future<void>.delayed(const Duration(milliseconds: 20));
@@ -530,7 +530,7 @@ void main() {
       await service.disconnect();
 
       // A brand-new session for the (unchanged) current track must load it
-      // again — the previous session's loaded-track memory is cleared on
+      // again - the previous session's loaded-track memory is cleared on
       // teardown, so a reconnect is never mistaken for a duplicate.
       final secondHandle = _FakeHandle();
       transport.handle = secondHandle;

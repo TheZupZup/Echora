@@ -72,14 +72,14 @@ For the other areas:
 
 - `native/linthra_core/` uses Cargo.
 - `native/linthra_audio/` and `native/linthra_desktop/` use CMake.
-- `linux/` is the native Linux desktop runner (C++/GTK/CMake). Its setup —
+- `linux/` is the native Linux desktop runner (C++/GTK/CMake). Its setup -
   required distribution packages, how to run Linthra on Linux from source, and
-  what is still unsupported there — is in
+  what is still unsupported there - is in
   [docs/linux/desktop.md](docs/linux/desktop.md); `./scripts/verify_linux.sh`
   is the desktop twin of `verify_android.sh`.
 - `flatpak/` packages that Linux build as a Flatpak. Building, installing and
-  debugging it locally — on Fedora Atomic (Kinoite/Silverblue) or anywhere
-  else — is [docs/distribution/flatpak/development.md](docs/distribution/flatpak/development.md).
+  debugging it locally - on Fedora Atomic (Kinoite/Silverblue) or anywhere
+  else - is [docs/distribution/flatpak/development.md](docs/distribution/flatpak/development.md).
 - `tools/large_library/` contains the Python and SQLite large-library tooling.
 - Linthra's no-tracking posture is enforced in CI: every PR audits the shipped
   dependency files against a reviewed list of advertising, analytics,
@@ -89,7 +89,7 @@ For the other areas:
   explains how to review the finding.
 - Python tooling (`scripts/`, `tool/`, `tools/`) is checked with
   [Ruff](https://docs.astral.sh/ruff/). Before pushing a Python change, run
-  `ruff check scripts tool tools` and `ruff format --check scripts tool tools` —
+  `ruff check scripts tool tools` and `ruff format --check scripts tool tools` -
   the same two commands, with the same paths, that CI runs.
   `verify_native.sh` runs both of them for you. Details are in
   [docs/development/setup.md](docs/development/setup.md#python-tooling-checks-ruff).

@@ -33,7 +33,7 @@ void main() {
       expect(SafeEventLog.instance.isEmpty, isTrue);
     });
 
-    test('carries only the kind name and counts — never free text', () {
+    test('carries only the kind name and counts - never free text', () {
       // The API has no parameter for a title, URL, or token; this guards that
       // the recorded detail is structural only.
       JellyfinSyncDiagnostics.skipped(

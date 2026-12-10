@@ -32,9 +32,9 @@ import 'jellyfin_sync_controller.dart';
 /// Drives the Jellyfin settings screen: loads any saved session, tests a
 /// connection, signs in, and clears settings.
 ///
-/// It is the single coordinator between the three separated concerns — the
+/// It is the single coordinator between the three separated concerns - the
 /// authenticator (auth), the session store (persistence), and the source
-/// (library access) — so the UI only ever talks to this controller and its
+/// (library access) - so the UI only ever talks to this controller and its
 /// [JellyfinSettingsState], never to HTTP or storage.
 ///
 /// The live [session] (with its token) is kept privately for building the
@@ -61,7 +61,7 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
   ///
   /// `main` awaits this at startup so the signed-in source is ready *before* the
   /// user can tap play. Without it, the first Jellyfin stream after launch could
-  /// race the background load, see no session, and fail with "not signed in" —
+  /// race the background load, see no session, and fail with "not signed in" -
   /// which made streaming look like it required a prior download. Idempotent:
   /// repeated calls return the same in-flight/completed load.
   Future<void> ensureLoaded() => _initialLoad;
@@ -206,8 +206,8 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
       );
       // Onboarding: start the first library sync for this connection so the
       // library fills in on its own, without the user hunting for "Sync
-      // library". Fire-and-forget — sign-in returns now and the UI reflects the
-      // sync's progress/result through JellyfinSyncState — and it only actually
+      // library". Fire-and-forget - sign-in returns now and the UI reflects the
+      // sync's progress/result through JellyfinSyncState - and it only actually
       // syncs the first time for a given server/account (see autoSyncIfNeeded),
       // so reconnecting the same account won't trigger an unsolicited resync.
       unawaited(
@@ -242,7 +242,7 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
 
   /// Clears the saved session and resets to the disconnected state.
   ///
-  /// Also tears down this account's *derived* state so nothing lingers — or
+  /// Also tears down this account's *derived* state so nothing lingers - or
   /// crosses over to a different account on the next sign-in: the server-synced
   /// favourites and imported Jellyfin playlists are dropped (on-device
   /// favourites and local-only playlists are kept), and the now-stale
@@ -341,14 +341,14 @@ class JellyfinSettingsController extends Notifier<JellyfinSettingsState> {
   }
 
   /// A secret-free diagnostics report for the "Copy Jellyfin diagnostics"
-  /// action, assembled from display-safe state only — never the token,
+  /// action, assembled from display-safe state only - never the token,
   /// password, or a full authenticated URL (the address is reduced to its host).
   ///
   /// [availability] is the live result of the last reachability probe, passed in
   /// by the caller (the settings section) rather than read here, so this
   /// controller keeps no dependency on the availability notifier that watches
   /// it. When it is supplied, a configured connection reports what the server
-  /// actually answered instead of a flat "connected" — the whole point of
+  /// actually answered instead of a flat "connected" - the whole point of
   /// separating *configured* from *reachable*.
   String diagnosticsReport({SourceAvailability? availability}) {
     final String? version = state.serverVersion;

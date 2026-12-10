@@ -93,7 +93,7 @@ def ico_blob() -> bytes:
 
 
 def vp8x_only_webp_blob() -> bytes:
-    """Extended header with no image frame — well-formed, but not an image."""
+    """Extended header with no image frame - well-formed, but not an image."""
     payload = b"*/" + bytes(8) + b'console.log("EXEC")/*' + b"A" * 21 + b"*/"
     body = b"WEBP" + b"VP8X" + len(payload).to_bytes(4, "little") + payload
     return b"RIFF" + len(body).to_bytes(4, "little") + body

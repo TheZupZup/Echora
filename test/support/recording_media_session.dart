@@ -10,7 +10,7 @@ import 'package:linthra/core/services/playback_controller.dart';
 /// A [MediaSessionBinding] test double that attaches without a platform.
 ///
 /// `bootstrapApplication`'s default binding reads the real host, so on a Linux
-/// machine — every CI runner included — a bootstrap test would open a real
+/// machine - every CI runner included - a bootstrap test would open a real
 /// session-bus connection through MPRIS. Nothing in these suites is about the
 /// bus, and the connection attempt is as fast or as slow as the machine it runs
 /// on, which is enough to change what a test sees mid-bootstrap. Pass one of

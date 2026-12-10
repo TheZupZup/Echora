@@ -53,7 +53,7 @@ void main() {
       await tester.tap(find.text('My Mix'));
       await tester.pumpAndSettle();
 
-      // One was new, one was already there — not "Added 2 songs".
+      // One was new, one was already there - not "Added 2 songs".
       expect(find.textContaining('Added to My Mix'), findsOneWidget);
       expect(find.textContaining('1 skipped'), findsOneWidget);
       expect(find.textContaining('Added 2 songs'), findsNothing);

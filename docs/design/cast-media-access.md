@@ -8,7 +8,7 @@ no more than the one song it is playing. It tracks
 [#576](https://github.com/TheZupZup/Linthra/issues/576).
 
 This is defence in depth, not the fix. Narrowing what a receiver gets does not
-make an unauthenticated receiver safe to talk to — that is
+make an unauthenticated receiver safe to talk to - that is
 [#575](https://github.com/TheZupZup/Linthra/issues/575) and
 [cast-receiver-trust.md](cast-receiver-trust.md). Casting stays off in shipped
 builds until that lands.
@@ -18,15 +18,15 @@ builds until that lands.
 `CastMediaAccess` (`lib/core/services/cast/cast_media_access.dart`) is how a
 source declares what casting one of its tracks hands over:
 
-- **`delegation`** — a `scopedCapability` (a signed or otherwise scoped URL good
+- **`delegation`** - a `scopedCapability` (a signed or otherwise scoped URL good
   for this item and nothing else), an `accountCredential` (the credential
   itself, because that is all the server accepts), or `none`.
-- **`scope`** — how far it reaches if it is observed or kept: the single item, or
+- **`scope`** - how far it reaches if it is observed or kept: the single item, or
   the whole account.
-- **`lifetime`** / **`revocableIndependently`** — whether the server bounds it,
+- **`lifetime`** / **`revocableIndependently`** - whether the server bounds it,
   and whether the user can revoke this access without invalidating their session
   or changing their password.
-- **`summary`** — a short sentence safe to print anywhere. It describes a URL's
+- **`summary`** - a short sentence safe to print anywhere. It describes a URL's
   authority, never its contents.
 
 Each resolver declares its own (`JellyfinCastMediaResolver.access`,
@@ -37,7 +37,7 @@ which reads as account-level exposure: an omission shows up as an overstatement,
 never as a quiet under-statement.
 
 `test/core/services/cast/cast_media_access_test.dart` holds the model to that,
-including the part that matters most — no source may claim a scoped capability
+including the part that matters most - no source may claim a scoped capability
 its server does not issue.
 
 ## What each server supports
@@ -45,15 +45,15 @@ its server does not issue.
 | Source | How a stream request is authenticated | Scoped alternative available? | What a receiver ends up holding |
 | --- | --- | --- | --- |
 | **Jellyfin** | The session access token, in the URL's `api_key`. A receiver cannot send headers, so the credential has to be in the URL. | Not in the stable API: no per-item signed URL, no scoped download token, no server-side expiry to request. | An account credential that keeps working until the server revokes it. Signing out of Jellyfin in Linthra forgets the token here; it does not ask the server to invalidate it, so a receiver that kept the URL is unaffected until the user revokes that device in Jellyfin. |
-| **Subsonic / Navidrome** | User name plus a salted token derived from the password, in the query, on every endpoint including streams. | Not through the Subsonic API. Navidrome has its own native API with shorter-lived tokens, but that is not the API Linthra speaks, and requiring it would break every other Subsonic server. | An account credential that does not expire on its own. It is derived from the password, so signing out here does not take it back either — only changing the password does. |
-| **Plex** | The `X-Plex-Token` **header** — Linthra never puts it in a URL. Not wired for casting today. | Plex issues transient tokens, which bound the lifetime but are still account-scoped rather than per-item. | Would be a shorter-lived account credential, if casting ever routed through Plex. |
+| **Subsonic / Navidrome** | User name plus a salted token derived from the password, in the query, on every endpoint including streams. | Not through the Subsonic API. Navidrome has its own native API with shorter-lived tokens, but that is not the API Linthra speaks, and requiring it would break every other Subsonic server. | An account credential that does not expire on its own. It is derived from the password, so signing out here does not take it back either - only changing the password does. |
+| **Plex** | The `X-Plex-Token` **header** - Linthra never puts it in a URL. Not wired for casting today. | Plex issues transient tokens, which bound the lifetime but are still account-scoped rather than per-item. | Would be a shorter-lived account credential, if casting ever routed through Plex. |
 | **Audiobookshelf** | Bearer token. Not wired for casting today. | Not evaluated; it would need its own review before a cast resolver exists. | n/a |
 | **On-device files** | Nothing: a receiver cannot reach a `file://` path, so these are not castable at all. | n/a | Nothing. |
 
 So today, for both servers Linthra can cast from, the honest answer is
-`accountCredential` / `account`. Saying otherwise — treating a token in a query
+`accountCredential` / `account`. Saying otherwise - treating a token in a query
 string as a capability, or adding a client-side expiry the server does not
-enforce — would be inventing a restriction that only exists in our own code. A
+enforce - would be inventing a restriction that only exists in our own code. A
 receiver does not check it, and an attacker does not either.
 
 Two things follow, and both are already true in the code:
@@ -82,7 +82,7 @@ credential is forgotten here, and the server is not asked to invalidate it. For
 a handoff that has already happened, that is the difference between "the
 receiver's copy stops working" and "it keeps working until the user goes and
 revokes the device themselves". Jellyfin can revoke a session server-side, so
-calling that on sign-out is a concrete, self-contained improvement — and a
+calling that on sign-out is a concrete, self-contained improvement - and a
 change to sign-out behaviour for every user, not only those who cast, so it
 belongs in its own change rather than riding along here. Subsonic has no
 equivalent: its credential is the password.
@@ -179,18 +179,18 @@ until [#575](https://github.com/TheZupZup/Linthra/issues/575) is done.
 enforce; sending a credential to a receiver that has not been authenticated
 (regardless of scope); and weakening the model to keep a self-hosted deployment
 working. Where a server simply cannot do better, the answer is to document the
-limitation — as above — rather than pretend it away.
+limitation - as above - rather than pretend it away.
 
 ## If a scoped capability is ever added
 
 Whatever mints it has to define, and test:
 
-- **expiry** — short, server-enforced, and long enough only for the track;
-- **revocation** — disconnecting or ending the session invalidates it, and the
+- **expiry** - short, server-enforced, and long enough only for the track;
+- **revocation** - disconnecting or ending the session invalidates it, and the
   user can revoke it without touching their password;
-- **cleanup** — nothing outlives the session: not in the catalog, not in a log,
+- **cleanup** - nothing outlives the session: not in the catalog, not in a log,
   not in app state, not on disk;
-- **redaction** — the same rule as today: the capability appears on exactly one
+- **redaction** - the same rule as today: the capability appears on exactly one
   field, and never in metadata, diagnostics, errors, or `toString()`.
 
 And it still does not remove the receiver-authentication requirement.

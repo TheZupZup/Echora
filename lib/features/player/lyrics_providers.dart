@@ -32,7 +32,7 @@ final lyricsServiceProvider = Provider<LyricsService>((ref) {
 });
 
 /// Lyrics for a single track, keyed by the track itself (whose equality is its
-/// provider-namespaced uri), fetched on demand and cached while watched — so two
+/// provider-namespaced uri), fetched on demand and cached while watched - so two
 /// same-bare-id copies from different providers (`jellyfin:101`, `subsonic:101`)
 /// resolve independently. Auto-disposed so a track no longer current drops its
 /// request.
@@ -42,8 +42,8 @@ final trackLyricsProvider =
 });
 
 /// The track playing right now, distinct by uri. Selecting `currentTrack` (whose
-/// equality is uri-based) means this changes only when the *track* changes — not
-/// on every position tick — so lyrics aren't refetched every second. Falls back
+/// equality is uri-based) means this changes only when the *track* changes - not
+/// on every position tick - so lyrics aren't refetched every second. Falls back
 /// to the controller's latest state until the first stream event arrives, so
 /// opening lyrics mid-playback resolves immediately (mirroring the player UI).
 final lyricsTrackProvider = Provider.autoDispose<Track?>((ref) {
@@ -54,7 +54,7 @@ final lyricsTrackProvider = Provider.autoDispose<Track?>((ref) {
   return streamed ?? controller.state.currentTrack;
 });
 
-/// Lyrics for whatever is playing now — the seam the Now Playing lyrics view
+/// Lyrics for whatever is playing now - the seam the Now Playing lyrics view
 /// watches. It re-resolves whenever the current track changes (keyed, through
 /// [trackLyricsProvider], by the track's provider-namespaced uri) and reports
 /// loading during
@@ -83,7 +83,7 @@ final localLyricsReaderProvider = Provider<LocalLyricsReader>((ref) {
 });
 
 /// Production binding: a [LyricsResolver] that routes each track, by the
-/// source that owns its URI, to that source's [LyricsProvider] — a signed-in
+/// source that owns its URI, to that source's [LyricsProvider] - a signed-in
 /// Jellyfin, Subsonic/Navidrome, or Plex server, or the sidecar file next to a
 /// local track. The live clients + sessions are read lazily so signing in/out
 /// (connecting/disconnecting) is picked up without a rebuild; the local reader

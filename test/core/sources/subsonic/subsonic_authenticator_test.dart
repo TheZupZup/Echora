@@ -27,7 +27,7 @@ void main() {
       expect(info.type, 'navidrome');
       expect(client.lastBaseUrl, 'https://music.example.com');
       expect(client.lastUsername, 'alice');
-      // The token is md5(password + salt) for the fixed salt — never the
+      // The token is md5(password + salt) for the fixed salt - never the
       // password itself.
       expect(client.lastCredentials!.salt, 'fixedsalt');
       expect(

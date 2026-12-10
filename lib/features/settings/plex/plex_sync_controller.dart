@@ -22,7 +22,7 @@ import 'plex_library_signature.dart';
 import 'plex_settings_controller.dart';
 import 'plex_sync_state.dart';
 
-/// Drives the "Sync Plex library" action — built to stay smooth on large
+/// Drives the "Sync Plex library" action - built to stay smooth on large
 /// libraries (1000+ tracks), where the old one-shot sync froze the UI.
 ///
 /// Three things keep a scan off the UI thread and incremental:
@@ -33,24 +33,24 @@ import 'plex_sync_state.dart';
 ///    (`library_browse_providers.dart`) and are *not* persisted, so fetching
 ///    them was three full library walks of wasted work.
 ///  - **Writing is batched.** Results are stored through the
-///    `MusicLibraryRepository` under the stable `plex` source id — the same
-///    catalog the Library screen reads — but in chunks of [_writeBatchSize],
+///    `MusicLibraryRepository` under the stable `plex` source id - the same
+///    catalog the Library screen reads - but in chunks of [_writeBatchSize],
 ///    upserted over the rows already there through [ReconcilingCatalogWriter]
 ///    and pruned once every chunk has landed, so a sync cut off halfway never
 ///    leaves the library shorter than it was.
-///  - **Unchanged libraries are skipped — across restarts.** A content
+///  - **Unchanged libraries are skipped - across restarts.** A content
 ///    signature of the last successful sync is kept, and persisted (see
 ///    [PlexSyncCacheStore]); a re-sync (a re-tapped *Sync* button, a same-server
 ///    reconnect, or a selection toggle that settles back to an already-synced
 ///    set) that finds the same content skips the whole database rebuild +
-///    refresh — even on the first sync after a restart, which the old in-memory
+///    refresh - even on the first sync after a restart, which the old in-memory
 ///    signature could not. The durable catalog itself already lives in SQLite,
 ///    so the app never re-scans Plex on launch just to show the library; this
 ///    avoids redundant *re*-syncs rebuilding it.
 ///
 /// Playback is untouched: a scan only writes the catalog, never the player. A
 /// `plex:` track resolves its stream URL lazily at play time, so music keeps
-/// playing — and new tracks stay playable — throughout a sync.
+/// playing - and new tracks stay playable - throughout a sync.
 ///
 /// Unlike Jellyfin/Subsonic (which sync the whole server), the Plex library is
 /// **scoped by the user's selected music sections**, so the catalog mirrors the
@@ -66,7 +66,7 @@ import 'plex_sync_state.dart';
 ///
 /// Security: the source mints any authenticated stream URL lazily at play time,
 /// so nothing persisted here carries a credential, and the content signature is
-/// built from credential-free catalog fields only — so the durable
+/// built from credential-free catalog fields only - so the durable
 /// [PlexSyncCacheStore] record (a one-way content hash plus the non-secret
 /// server id) holds no secret either. This controller never logs the session,
 /// and surfaces only friendly, secret-free messages through [PlexSyncState].
@@ -77,17 +77,17 @@ class PlexSyncController extends Notifier<PlexSyncState> {
   bool _syncing = false;
 
   /// Set when a selection change lands while a sync is already running, so
-  /// the in-flight sync re-runs once when it finishes — the catalog must end
+  /// the in-flight sync re-runs once when it finishes - the catalog must end
   /// on the newest selection, not the one the first walk started with.
   bool _selectionChangedDuringSync = false;
 
   /// Content signature of the last successful sync (selection + the scanned
   /// tracks). When a fresh scan produces the same signature, the database
-  /// rebuild and the library refresh are skipped — the expensive part of a
+  /// rebuild and the library refresh are skipped - the expensive part of a
   /// re-sync of an unchanged library. Seeded once per controller from the
   /// durable [PlexSyncCacheStore] (see [_signatureLoaded]) and persisted back
   /// after each successful rebuild, so the "nothing changed" fast path survives
-  /// a restart — not just the SQLite catalog it guards, which already did.
+  /// a restart - not just the SQLite catalog it guards, which already did.
   String? _lastSyncedSignature;
 
   /// Whether [_lastSyncedSignature] has been seeded from the durable
@@ -138,13 +138,13 @@ class PlexSyncController extends Notifier<PlexSyncState> {
 
   /// Removes every synced Plex row from the local catalog and refreshes the
   /// Library screen. Used on disconnect (the rows are unplayable without a
-  /// session — phase 1 has no offline cache) and when connecting to a
+  /// session - phase 1 has no offline cache) and when connecting to a
   /// different server (the old rows' ratingKeys belong to another machine).
   ///
-  /// Quiet by design: it reports nothing through [state] — the caller owns the
-  /// user-facing message — but throws on a storage failure so the caller can
-  /// phrase that message honestly. Resets the content signature — the in-memory
-  /// value and the durable [PlexSyncCacheStore] record — so the next sync
+  /// Quiet by design: it reports nothing through [state] - the caller owns the
+  /// user-facing message - but throws on a storage failure so the caller can
+  /// phrase that message honestly. Resets the content signature - the in-memory
+  /// value and the durable [PlexSyncCacheStore] record - so the next sync
   /// rebuilds rather than mistaking the freshly-emptied slice for "already in
   /// sync" with a future server's identical content.
   Future<void> removeSyncedCatalog() async {
@@ -193,7 +193,7 @@ class PlexSyncController extends Notifier<PlexSyncState> {
       await _ensureSignatureLoaded(source.session.machineIdentifier);
 
       // 1. Read the library from the server. An empty selection is an empty
-      //    library by definition, so it touches no network — and still flows
+      //    library by definition, so it touches no network - and still flows
       //    through the same write path so a previously wider selection's rows
       //    are pruned. The scan itself decodes off the UI isolate.
       final List<Track> tracks;
@@ -261,7 +261,7 @@ class PlexSyncController extends Notifier<PlexSyncState> {
   /// Seeds [_lastSyncedSignature] from the durable [PlexSyncCacheStore] the
   /// first time this controller syncs, scoped to the current server's
   /// [machineIdentifier]. Idempotent (runs once per controller) and best-effort:
-  /// a missing record — or a read hiccup — leaves the signature null, so the
+  /// a missing record - or a read hiccup - leaves the signature null, so the
   /// sync simply rebuilds, the safe default. Only seeds when nothing is set yet,
   /// so an in-session value from an earlier write always wins over the durable
   /// one.
@@ -280,7 +280,7 @@ class PlexSyncController extends Notifier<PlexSyncState> {
 
   /// Persists [signature] as the last successful sync for [machineIdentifier].
   /// Best-effort: a write failure must not fail a sync whose catalog write has
-  /// already succeeded — it only costs a redundant rebuild on the next launch.
+  /// already succeeded - it only costs a redundant rebuild on the next launch.
   Future<void> _persistSignature(
     String machineIdentifier,
     String signature,
@@ -412,7 +412,7 @@ class PlexSyncController extends Notifier<PlexSyncState> {
     final List<List<Track>> batches = _chunk(tracks, _writeBatchSize);
 
     if (batches.isEmpty) {
-      // No tracks — still clear the slice (deselected, or an empty library).
+      // No tracks - still clear the slice (deselected, or an empty library).
       final bool cleared = await _writeInTurn(
         mayWrite,
         () => writer.beginCatalogReplacement(
@@ -522,7 +522,7 @@ class PlexSyncController extends Notifier<PlexSyncState> {
   }
 
   /// Turns a typed Plex failure into a friendly, actionable line. Branches on
-  /// [PlexErrorKind] rather than message text, and never carries the token —
+  /// [PlexErrorKind] rather than message text, and never carries the token -
   /// every string here is static.
   String _friendlyMessage(PlexException error) {
     switch (error.kind) {

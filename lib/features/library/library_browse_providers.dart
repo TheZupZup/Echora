@@ -10,7 +10,7 @@ import 'unified_library_providers.dart';
 /// Albums derived from the unified (de-duplicated) catalog, recomputed whenever
 /// the library reloads (scan, sync, or a removal) or the source preference
 /// changes. The Albums tab and the artist detail read from here so grouping
-/// lives in exactly one place — and grouping logical tracks (not raw per-provider
+/// lives in exactly one place - and grouping logical tracks (not raw per-provider
 /// rows) keeps a song that exists on two servers from being counted twice.
 final libraryAlbumsProvider = Provider<List<Album>>((ref) {
   return groupAlbums(ref.watch(libraryUnifiedTracksProvider));
@@ -27,7 +27,7 @@ final libraryArtistsProvider = Provider<List<Artist>>((ref) {
 /// lists a server's tree on demand, so it can show a track whose album has
 /// never been synced. `AlbumDetailScreen` resolves its id against
 /// [libraryAlbumsProvider] alone, so a row like that must not offer "Show
-/// album" — the page it would open says "Album not found".
+/// album" - the page it would open says "Album not found".
 ///
 /// A set rather than a scan: the menu asks this per row, and a linear walk of
 /// every album on a large library would be an O(N) pass per open.

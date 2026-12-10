@@ -119,7 +119,7 @@ void main() {
         coverArtId: 'al-123',
       );
       // The image URL is fetched plainly (NetworkImage), so the salt+token must
-      // ride in the query exactly like stream/download — and never in the path.
+      // ride in the query exactly like stream/download - and never in the path.
       final Map<String, String> q = uri.queryParameters;
       expect(q['u'], _user);
       expect(q['t'], _creds.token);

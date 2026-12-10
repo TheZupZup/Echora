@@ -10,7 +10,7 @@ import '../repositories/library_added_store.dart';
 /// list. Pure and synchronous: it takes everything it needs as arguments and
 /// performs no IO, so each mix is trivially unit-testable in isolation.
 ///
-/// All inputs are catalog [Track]s and non-secret track ids — the resolver
+/// All inputs are catalog [Track]s and non-secret track ids - the resolver
 /// never sees (or produces) a token or authenticated URL, so the resulting mix
 /// is safe to render and queue as-is.
 class SmartPlaylistResolver {
@@ -18,7 +18,7 @@ class SmartPlaylistResolver {
 
   /// Upper bound on the size of an open-ended, signal-ranked mix (recently
   /// added/played, most played, random, never played). Keeps a mix a digestible
-  /// set — and keeps the random mix bounded — rather than the whole library.
+  /// set - and keeps the random mix bounded - rather than the whole library.
   /// User-curated mixes (favourites, downloaded) are not capped: they're only as
   /// large as the user made them.
   final int maxTracks;
@@ -95,7 +95,7 @@ class SmartPlaylistResolver {
     ]);
   }
 
-  /// Catalog-ordered subset whose uris are in [uris] — the favourites mix. Keyed
+  /// Catalog-ordered subset whose uris are in [uris] - the favourites mix. Keyed
   /// by [Track.uri] so a same-id copy from another provider isn't pulled in. Not
   /// bounded: favourites are user-curated, so the mix shows all of them.
   List<Track> _filter(List<Track> allTracks, Set<String> uris) {
@@ -105,7 +105,7 @@ class SmartPlaylistResolver {
     ];
   }
 
-  /// Catalog-ordered subset whose provider-aware cache key is in [keys] — the
+  /// Catalog-ordered subset whose provider-aware cache key is in [keys] - the
   /// downloaded mix. Keyed by [CachedTrack.cacheKeyForTrack] (not the bare id) so
   /// only the copy actually downloaded appears, never a same-id copy from another
   /// provider that isn't cached. Not bounded: downloads are user-curated.

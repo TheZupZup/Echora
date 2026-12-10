@@ -53,7 +53,7 @@ enum AudiobookshelfFault {
 ///
 /// Security invariant: a message must NEVER contain the password or an
 /// access/refresh token. Do not add the request body or the `Authorization`
-/// header to any message here — the factories below intentionally carry only
+/// header to any message here - the factories below intentionally carry only
 /// a status code and a generic, safe explanation.
 class AudiobookshelfException implements Exception {
   const AudiobookshelfException(

@@ -5,13 +5,13 @@ import '../native/native_playback_rules.dart';
 /// raw error so the player can recover (a bounded retry) or show a precise,
 /// friendly message.
 enum StreamInterruptionKind {
-  /// A transient connection glitch — usually recoverable with one retry.
+  /// A transient connection glitch - usually recoverable with one retry.
   networkDropped,
 
   /// The server could not be reached (DNS, refused, unreachable).
   serverUnreachable,
 
-  /// The server rejected the request — the session/token is no longer valid.
+  /// The server rejected the request - the session/token is no longer valid.
   sessionExpired,
 
   /// The engine can't decode this stream (unsupported container/codec).
@@ -65,7 +65,7 @@ const int unsupportedAudioFormatErrorCode = 4005;
 ///
 /// Security invariant: the engine's raw error can carry the tokenized stream URL
 /// (e.g. a `ClientException` echoing the request URI). This NEVER echoes, logs,
-/// or interpolates the error text — it only *reads* it to pick a branch and
+/// or interpolates the error text - it only *reads* it to pick a branch and
 /// returns a fixed, safe message. So a token can't leak through a playback error.
 ///
 /// The track's own location is not evidence of anything: an item id, a

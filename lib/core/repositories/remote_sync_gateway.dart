@@ -6,7 +6,7 @@ import '../models/playlist.dart';
 ///
 /// Each provider's gateway catches its own transport/API exception (e.g.
 /// `JellyfinException`, `SubsonicException`) and rethrows this common type
-/// carrying only a display-safe [message] — so the provider-agnostic
+/// carrying only a display-safe [message] - so the provider-agnostic
 /// repositories can report an honest sync status without importing any one
 /// provider's error type, and without a token or URL ever reaching a log or the
 /// UI.
@@ -98,8 +98,8 @@ class RemotePlaylistListing {
 /// to and from one server.
 ///
 /// Membership edits are pushed through [syncMembership], which each provider
-/// implements with whatever its API supports — incremental add/remove for
-/// Jellyfin, a single full ordered replace for Subsonic — from the same inputs.
+/// implements with whatever its API supports - incremental add/remove for
+/// Jellyfin, a single full ordered replace for Subsonic - from the same inputs.
 /// [pushesRename]/[pushesReorder] tell the repository which edits actually reach
 /// the server, so an unsupported edit stays local-only instead of silently
 /// pretending to sync. All ids/uris are non-secret; no credential is persisted

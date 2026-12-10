@@ -37,7 +37,7 @@ const double listDetailMinWidth = detailPaneWidth + mediumWindowWidth;
 /// having to know it is one of three.
 ///
 /// The split is decided from the box this widget is given, not from the window
-/// or the platform, so it holds wherever the screen is hosted — inside the
+/// or the platform, so it holds wherever the screen is hosted - inside the
 /// desktop shell, on a tablet, in a test that pumps it at a fixed size. The
 /// same rule as everywhere else in `shared/layout`.
 ///
@@ -140,8 +140,8 @@ class _ListDetailPanesState extends State<ListDetailPanes> {
           fixedWidth: widget.paneWidth,
           flexible: list,
           fixedFirst: false,
-          // A grid is happy at any width — it answers extra room with more
-          // cards — so this one is not capped the way a column of rows is.
+          // A grid is happy at any width - it answers extra room with more
+          // cards - so this one is not capped the way a column of rows is.
           maxWidth: double.infinity,
         );
       },
@@ -152,8 +152,8 @@ class _ListDetailPanesState extends State<ListDetailPanes> {
 /// Two panes side by side with a hairline between them: one at a fixed width,
 /// the other taking what is left.
 ///
-/// The shape every desktop composition in Linthra ends up wanting — a header
-/// pane beside a scrolling list, a grid beside a detail — written once so the
+/// The shape every desktop composition in Linthra ends up wanting - a header
+/// pane beside a scrolling list, a grid beside a detail - written once so the
 /// divider, the cap and the stretch behaviour cannot drift apart between them.
 ///
 /// Content is capped at [maxWidth] and centred: past that, a two-pane layout
@@ -169,7 +169,7 @@ class SplitPanes extends StatelessWidget {
     super.key,
   });
 
-  /// The pane with a natural width — a cover and its actions, one album's page.
+  /// The pane with a natural width - a cover and its actions, one album's page.
   final Widget fixed;
   final double fixedWidth;
 

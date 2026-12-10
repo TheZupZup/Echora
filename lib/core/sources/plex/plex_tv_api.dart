@@ -5,11 +5,11 @@
 /// `plex_reply.dart`), and live behind the `PlexTvClient`;
 /// nothing outside the Plex source should touch them. They are deliberately
 /// separate from `plex_api.dart`: that file models the user's own Plex Media
-/// Server, this one models Plex's account service — two different hosts with
+/// Server, this one models Plex's account service - two different hosts with
 /// two different envelopes (plex.tv answers bare objects/arrays, a PMS wraps
 /// everything in `MediaContainer`).
 ///
-/// **Secrets.** A [PlexPin] holds **no** token by design — the granted
+/// **Secrets.** A [PlexPin] holds **no** token by design - the granted
 /// `authToken` is read off the poll response by the client and handed straight
 /// to the caller, never parked on a DTO. A [PlexResource] must carry its
 /// per-server `accessToken` (that token is the very thing the flow is after),
@@ -26,8 +26,8 @@ import '../../native/api/plex.dart' as rust;
 /// The [id] is what Linthra polls (`GET /api/v2/pins/{id}`) and the [code] is
 /// what the plex.tv auth page consumes (woven into the `app.plex.tv/auth` URL
 /// the browser opens). Neither is the auth token: the code is the *public*
-/// half of the handshake — approving it requires the user's signed-in plex.tv
-/// session in the browser — and the granted token is returned only by the
+/// half of the handshake - approving it requires the user's signed-in plex.tv
+/// session in the browser - and the granted token is returned only by the
 /// poll, bound to the `X-Plex-Client-Identifier` that created the PIN.
 class PlexPin {
   const PlexPin({required this.id, required this.code, this.expiresInSeconds});
@@ -49,11 +49,11 @@ class PlexPin {
 }
 
 /// One device on the user's Plex account, from
-/// `GET https://plex.tv/api/v2/resources` — Linthra keeps the ones that
+/// `GET https://plex.tv/api/v2/resources` - Linthra keeps the ones that
 /// [providesServer] (the user's Plex Media Servers).
 ///
 /// Carries the **server-scoped** [accessToken] (the narrowest credential that
-/// works — see docs/servers/plex.md → Token scope) plus the [connections] the server
+/// works - see docs/servers/plex.md → Token scope) plus the [connections] the server
 /// can be reached on. [toString] redacts the token.
 class PlexResource {
   const PlexResource({
@@ -70,13 +70,13 @@ class PlexResource {
   final String name;
 
   /// The device's stable identifier. For a Plex Media Server this is its
-  /// `machineIdentifier` — the same value `GET /identity` reports. Not secret.
+  /// `machineIdentifier` - the same value `GET /identity` reports. Not secret.
   final String clientIdentifier;
 
   /// Comma-separated capabilities (`"server"`, `"client,player"`, …).
   final String provides;
 
-  /// The **server-scoped** token plex.tv minted for this user on this server —
+  /// The **server-scoped** token plex.tv minted for this user on this server -
   /// the credential Linthra prefers over the account token. Secret: never log,
   /// never put in a URL outside the documented stream/art builders.
   final String? accessToken;
@@ -125,7 +125,7 @@ class PlexResourceConnection {
   final bool local;
 
   /// Whether this address goes through the plex.tv relay (reachable from
-  /// anywhere but bandwidth-limited — a last resort for streaming).
+  /// anywhere but bandwidth-limited - a last resort for streaming).
   final bool relay;
 
   /// `http` / `https`, when reported.
@@ -139,7 +139,7 @@ class PlexResourceConnection {
 /// One Plex Home user (profile) on the signed-in account, from
 /// `GET https://plex.tv/api/v2/home/users`.
 ///
-/// Plex Home lets several people share one account — the owner plus managed
+/// Plex Home lets several people share one account - the owner plus managed
 /// profiles (a partner, a kids profile). Linthra lists them right after sign-in
 /// so the person can pick **whose** library to use on this device before any
 /// sync runs; the picked profile's own token (minted by the separate switch
@@ -159,7 +159,7 @@ class PlexHomeUser {
     this.protected = false,
   });
 
-  /// The profile's stable UUID — what the switch endpoint addresses. Not a
+  /// The profile's stable UUID - what the switch endpoint addresses. Not a
   /// credential.
   final String uuid;
 
@@ -173,7 +173,7 @@ class PlexHomeUser {
   /// account token, so switching into them needs no extra call.
   final bool admin;
 
-  /// Whether this is a restricted (managed) profile — its token sees only the
+  /// Whether this is a restricted (managed) profile - its token sees only the
   /// libraries the owner shared with it.
   final bool restricted;
 

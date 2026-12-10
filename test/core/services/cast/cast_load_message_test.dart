@@ -108,7 +108,7 @@ void main() {
     test('the displayed metadata block never carries the stream token', () {
       final meta = CastLoadMessage.metadata(_media(
         // Even an (incorrectly) token-bearing artwork URL would be the only
-        // other place a token could appear — assert the safe path stays clean.
+        // other place a token could appear - assert the safe path stays clean.
         artworkUrl:
             Uri.parse('https://music.example.com/Items/t1/Images/Primary'),
       ));
