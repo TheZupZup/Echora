@@ -1,9 +1,9 @@
 # Contributor roadmap
 
-This is a map of where help is genuinely useful right now — not a corporate
-roadmap or a promise of dates. Linthra is early alpha, built by a small group of
-people who care about owning their music. Pick whatever looks fun; small
-contributions are welcome and land fast.
+This is a map of where help is genuinely useful right now, not a corporate
+roadmap or a promise of dates. Linthra is stable on Android and Linux desktop.
+Windows desktop is planned, and contributors are welcome to help bring it to
+the platform. Small, focused contributions are appreciated.
 
 For the higher-level product direction — the phased plan from the v0.1.7
 stabilization pass through Backup/Restore, the optional Linthra Connect, and
@@ -12,6 +12,26 @@ task-level companion.
 
 New to the project? Start with [CONTRIBUTING.md](../../CONTRIBUTING.md) for setup,
 then come back here to find something to work on.
+
+## Windows desktop (planned)
+
+**Contributors wanted:** Linthra does not have a Windows build yet. We are
+looking for developers interested in helping bring the Flutter desktop app to
+Windows. Useful experience includes:
+
+- Flutter Windows desktop and the Windows runner.
+- Windows-specific audio, media-session and secure-storage integration.
+- Packaging, installers, signing and update workflows.
+- Windows CI, automated smoke tests and real-device testing.
+
+The goal is a standalone music player that connects directly to Jellyfin,
+Navidrome / Subsonic and Plex. It must work independently of the Android app;
+Linthra Connect remains optional. The scope and design are in the
+[Windows MVP phase of the product roadmap](../roadmap.md#phase-4--linthra-desktop--windows-mvp).
+
+The Windows target is exploratory and has no release date. If you want to help,
+open an issue to discuss the approach before starting a large implementation.
+Small, reviewable contributions are preferred.
 
 ## Testing
 
@@ -71,14 +91,18 @@ touching the rest of the app.
 - **Queue polish** — reordering, "play next", and saving the queue.
 - **ReplayGain / volume normalization** — a later, nice-to-have refinement.
 
-## Release readiness
+## Release maintenance
 
-These are honest checklists, not claims that Linthra is on any store yet.
+Linthra is already distributed through Google Play and GitHub Releases, with
+Linux desktop builds available from GitHub Releases. Useful ongoing work:
 
-- **F-Droid prep** — metadata, license/dependency audit, reproducible build
-  notes ([#87](https://github.com/thezupzup/linthra/issues/87)).
-- **Play Store closed-testing prep** — data safety, signing, screenshots,
-  testing group ([#88](https://github.com/thezupzup/linthra/issues/88)).
+- **Android regression testing** — verify playback, background behavior,
+  Android Auto and provider compatibility across supported devices and OS
+  versions.
+- **Linux release testing** — smoke-test the published Flatpak and native
+  bundle on real GNOME and KDE desktops.
+- **Installation documentation** — keep setup, upgrade and troubleshooting
+  instructions accurate as releases evolve.
 
 ## Suggested issue labels
 
