@@ -63,7 +63,7 @@ void main() {
     });
 
     test('an ordinary chord is not a text-editing key', () {
-      // The rule is not "no shortcuts while typing" — Ctrl+K opens search from
+      // The rule is not "no shortcuts while typing" - Ctrl+K opens search from
       // inside a search field, which is where people press it.
       for (final LogicalKeyboardKey key in <LogicalKeyboardKey>[
         LogicalKeyboardKey.keyK,

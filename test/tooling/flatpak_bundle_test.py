@@ -8,8 +8,8 @@ the artifact's name, and what a bundle has to contain before it is attached to
 a GitHub Release.
 
 A real `.flatpak` is a few hundred megabytes and takes a full flatpak-builder
-run to produce, so every case below builds the *extracted* tree instead — the
-`metadata`, `files/` and `export/` layout `ostree checkout` leaves behind — and
+run to produce, so every case below builds the *extracted* tree instead - the
+`metadata`, `files/` and `export/` layout `ostree checkout` leaves behind - and
 calls the same checks the script runs on it. That is exactly the surface the
 script reads, so a fixture is a faithful stand-in, and it keeps these tests
 offline and independent of the Flatpak toolchain.

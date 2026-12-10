@@ -4,8 +4,8 @@ import 'package:path/path.dart' as p;
 
 /// The FileProvider authority that serves Linthra's cached media-session cover
 /// art. Must match `android:authorities` on the `<provider>` in
-/// `android/app/src/main/AndroidManifest.xml` (and is fixed — independent of the
-/// build's `applicationId` — so the authority is the same in debug and release).
+/// `android/app/src/main/AndroidManifest.xml` (and is fixed - independent of the
+/// build's `applicationId` - so the authority is the same in debug and release).
 const String kMediaArtworkAuthority =
     'io.github.thezupzup.linthra.mediaartwork';
 
@@ -22,7 +22,7 @@ const String kMediaArtworkPathName = 'media_artwork';
 /// for the session's embedded album-art bitmap.
 ///
 /// Privacy: the path is only the provider name plus the file's **hashed**
-/// basename (a SHA-256 of the credential-free `subsonic-cover:` reference) — it
+/// basename (a SHA-256 of the credential-free `subsonic-cover:` reference) - it
 /// carries no username, password, token, salt, server URL, or auth query. The
 /// matching `<cache-path>` maps the private cover-cache dir, so nothing else is
 /// exposed.

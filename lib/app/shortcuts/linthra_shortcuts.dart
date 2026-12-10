@@ -57,7 +57,7 @@ Map<ShortcutActivator, Intent> shortcutActivators(
 /// **Where it sits.** Above the router, wrapping everything the app ever shows,
 /// rather than inside the navigation shell. Key events travel up from whatever
 /// has focus, so a binding under the shell would be invisible to routes pushed
-/// over it — the full-screen Now Playing screen above all, which is exactly
+/// over it - the full-screen Now Playing screen above all, which is exactly
 /// where a shortcut is most likely to be pressed. That position is also why it
 /// takes [navigatorKey] instead of using its own context: above the router
 /// there is no `Navigator` ancestor to show an overlay or a sheet on.
@@ -66,7 +66,7 @@ Map<ShortcutActivator, Intent> shortcutActivators(
 /// width it is given, not on `Platform.isLinux`, and a shortcut can only fire
 /// when a real keyboard sends the chord. A phone is unaffected by construction,
 /// while an Android tablet with a keyboard case gets the same bindings for
-/// free — the rule the quick-search binding has always followed.
+/// free - the rule the quick-search binding has always followed.
 ///
 /// **What it does not do.** It never invents playback behaviour. Every action
 /// forwards to the same `PlaybackController`, router and overlay the buttons
@@ -89,7 +89,7 @@ class LinthraShortcuts extends ConsumerStatefulWidget {
 }
 
 class _LinthraShortcutsState extends ConsumerState<LinthraShortcuts> {
-  /// Guards against a second overlay stacking on the first — pressing the
+  /// Guards against a second overlay stacking on the first - pressing the
   /// search chord again while the overlay already has focus must be a no-op.
   bool _searchShowing = false;
 
@@ -180,7 +180,7 @@ class _LinthraShortcutsState extends ConsumerState<LinthraShortcuts> {
     // Only ever an *open*. Closing is the sheet's own business: it claims the
     // queue action through [ShortcutSurface] while it is up, so this runs only
     // when there is no sheet on screen to take away. That is what lets the
-    // chord toggle a sheet the mini-player button opened, too — one queue,
+    // chord toggle a sheet the mini-player button opened, too - one queue,
     // however it was put there.
     unawaited(showQueueSheet(context));
   }
@@ -191,7 +191,7 @@ class _LinthraShortcutsState extends ConsumerState<LinthraShortcuts> {
     final GoRouter? router = GoRouter.maybeOf(context);
     if (router == null) return;
     // Pressing it again while the player is already up must not stack a second
-    // copy of it — the same promise the search overlay makes.
+    // copy of it - the same promise the search overlay makes.
     //
     // Read off the top of the match list rather than off
     // `currentConfiguration.uri`: an imperative `push` leaves that uri on the
@@ -208,7 +208,7 @@ class _LinthraShortcutsState extends ConsumerState<LinthraShortcuts> {
   @override
   Widget build(BuildContext context) {
     // Nothing is bound until first-run setup is done. Onboarding is gated only
-    // by the router's `initialLocation` — there is no redirect guard — so a
+    // by the router's `initialLocation` - there is no redirect guard - so a
     // Ctrl+L from a focused onboarding control would have walked straight into
     // the library with setup half-finished, and the next launch would have
     // sent the user back to onboarding. None of these actions mean anything
@@ -300,7 +300,7 @@ class _ShortcutCommand<T extends Intent> extends Action<T> {
   /// The action's own binding, not the key actually pressed, because an
   /// `Action` is never told which activator matched. The only combination this
   /// distinction could matter for is a fixed alias, and a test holds the
-  /// registry to aliases that are not text-editing keys — so in any shipped
+  /// registry to aliases that are not text-editing keys - so in any shipped
   /// configuration the two answers are the same one.
   final ShortcutBinding binding;
 
@@ -310,8 +310,8 @@ class _ShortcutCommand<T extends Intent> extends Action<T> {
   bool isEnabled(T intent) {
     if (!primaryFocusIsEditingText()) return true;
     // Judge the chord that actually fired, not the action's stored binding.
-    // One action can answer to several chords — search has the fixed Ctrl+F
-    // alias beside its remappable binding — and reading the binding alone
+    // One action can answer to several chords - search has the fixed Ctrl+F
+    // alias beside its remappable binding - and reading the binding alone
     // switched Ctrl+F off inside a text field whenever search had been
     // remapped onto something a field wanted, even though Ctrl+F is not a
     // chord any field uses.

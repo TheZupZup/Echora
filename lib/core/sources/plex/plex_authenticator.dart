@@ -10,12 +10,12 @@ import 'plex_server_url.dart';
 /// separate from session storage (the `PlexSessionStore`) and from library
 /// fetching (the `PlexMusicSource`): it normalizes the URL and asks the
 /// [PlexClient] to confirm the address is a reachable Plex Media Server that
-/// accepts the token, via `GET /identity`. It does not persist anything — the
-/// controller decides whether/where to store the session — so this stays a
+/// accepts the token, via `GET /identity`. It does not persist anything - the
+/// controller decides whether/where to store the session - so this stays a
 /// pure coordinator that's trivial to test with a fake client.
 ///
 /// Token safety: the token is only trimmed, handed to the client (which sends it
-/// as the `X-Plex-Token` **header** — never a logged URL), and copied into the
+/// as the `X-Plex-Token` **header** - never a logged URL), and copied into the
 /// returned session (whose [PlexSession.toString] redacts it). It is never
 /// logged, and the client's [PlexException]s are static and token-free, so a
 /// failure on any path can't leak it. The session stores only the token (prefer a

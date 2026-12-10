@@ -18,7 +18,7 @@ import 'subsonic_sync_state.dart';
 /// directly, and the password is cleared from memory as soon as it's used.
 ///
 /// Subsonic's `ping` requires credentials, so both "Test connection" and "Sign
-/// in" need all three fields — a successful test confirms sign-in will work.
+/// in" need all three fields - a successful test confirms sign-in will work.
 class SubsonicSettingsSection extends ConsumerStatefulWidget {
   const SubsonicSettingsSection({super.key});
 

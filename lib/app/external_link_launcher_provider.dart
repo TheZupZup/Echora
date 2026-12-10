@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/services/external_link_launcher.dart';
 
-/// The browser seam the app launches external pages through — the "Report a
+/// The browser seam the app launches external pages through - the "Report a
 /// bug" flow's prefilled GitHub issue and the Plex "Connect with Plex"
 /// sign-in page. One shared provider (declared here at the app level, like
 /// `notificationPermissionProvider`) so every feature opens the browser

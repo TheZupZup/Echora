@@ -37,7 +37,7 @@ class FakeJellyfinClient implements JellyfinClient {
 
   /// A failure [fetchItems] throws for one specific kind only (takes precedence
   /// over [itemsError]), so a test can fail e.g. the albums read while the
-  /// tracks read succeeds — proving the best-effort secondary fetches don't sink
+  /// tracks read succeeds - proving the best-effort secondary fetches don't sink
   /// a good track sync.
   Map<JellyfinItemKind, JellyfinException> errorByKind =
       const <JellyfinItemKind, JellyfinException>{};

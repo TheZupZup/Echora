@@ -95,8 +95,8 @@ class MainActivity : AudioServiceActivity() {
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     // Open the system folder chooser (ACTION_OPEN_DOCUMENT_TREE)
-                    // and return the picked content:// tree URI — the scoped-
-                    // storage-correct selection — *with its read grant persisted*.
+                    // and return the picked content:// tree URI - the scoped-
+                    // storage-correct selection - *with its read grant persisted*.
                     // This is the fix for "no music found": file_picker's
                     // getDirectoryPath resolves the pick to a raw /storage path
                     // that dart:io cannot read under scoped storage, so the SAF
@@ -104,8 +104,8 @@ class MainActivity : AudioServiceActivity() {
                     // scan through SafDocumentScanner instead.
                     "pickFolderTree" -> startFolderPick(result)
                     // Walks the picked tree and returns its audio documents.
-                    // The scan itself runs off this (platform) thread — see
-                    // PlatformChannelWorker — so this branch only queues it and
+                    // The scan itself runs off this (platform) thread - see
+                    // PlatformChannelWorker - so this branch only queues it and
                     // returns; `result` is encoded and answered from the worker
                     // once the walk finishes.
                     "listAudioDocuments" -> {
@@ -248,7 +248,7 @@ class MainActivity : AudioServiceActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode != REQUEST_CODE_PICK_FOLDER) {
-            // Not ours — let the engine forward it to plugins as usual.
+            // Not ours - let the engine forward it to plugins as usual.
             super.onActivityResult(requestCode, resultCode, data)
             return
         }
@@ -275,7 +275,7 @@ class MainActivity : AudioServiceActivity() {
 
         // Deliver the outcome to the waiting Dart future. Because the reply is held
         // in a process-scoped holder (see the companion object), a MainActivity
-        // recreated mid-pick still finds and completes it here — so the picker
+        // recreated mid-pick still finds and completes it here - so the picker
         // always settles to a selection (the tree URI) or a cancel (null), and the
         // Settings card never stays stuck loading. If the whole engine was torn
         // down with the activity, the Dart isolate that awaited this reply is gone

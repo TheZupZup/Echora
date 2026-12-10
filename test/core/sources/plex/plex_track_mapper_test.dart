@@ -72,7 +72,7 @@ void main() {
 
       final track = PlexTrackMapper.toTrack(item);
 
-      // The uri is the opaque ratingKey only — no query, no token.
+      // The uri is the opaque ratingKey only - no query, no token.
       expect(track.uri, 'plex:301');
       expect(track.uri, isNot(contains('?')));
       expect(track.uri, isNot(contains('X-Plex-Token')));
@@ -112,7 +112,7 @@ void main() {
         originalTitle: 'Lovefoxxx',
       );
       // The album artist keeps every track of one album under a single
-      // grouping key, mirroring Jellyfin's albumArtist preference — so the
+      // grouping key, mirroring Jellyfin's albumArtist preference - so the
       // per-track originalTitle is only a fallback, never an override.
       expect(PlexTrackMapper.toTrack(item).artistName, 'Kavinsky');
     });
@@ -166,8 +166,8 @@ void main() {
         originalTitle: 'Lovefoxxx',
       );
       final track = PlexTrackMapper.toTrack(item);
-      // originalTitle is a track's *own* credited artist — exactly what
-      // differs across a collaboration album — so using it as the album
+      // originalTitle is a track's *own* credited artist - exactly what
+      // differs across a collaboration album - so using it as the album
       // artist would re-split the album it is meant to hold together. The
       // per-track artistName still surfaces it.
       expect(track.albumArtistName, isNull);
@@ -234,7 +234,7 @@ void main() {
         parentThumb: '/library/metadata/201/thumb/9',
       );
       // A track without distinct art still shows its album cover, the way a
-      // Subsonic track (whose coverArt is the album's) always does — and the
+      // Subsonic track (whose coverArt is the album's) always does - and the
       // reference stays a credential-free plex-thumb: path.
       expect(
         PlexTrackMapper.toTrack(missing).artworkUri.toString(),
@@ -409,7 +409,7 @@ void main() {
       // The trap: the Uri constructor *preserves* valid escape triplets, so a
       // thumb whose `url=` value is itself percent-encoded would store with
       // the server's `%3A`/`%26` and the builder's `%3F` collapsed into one
-      // encoding level — and a single decode would strip the server's level
+      // encoding level - and a single decode would strip the server's level
       // too, promoting the inner `&b=2` to a top-level param. The builder
       // pre-escapes `%` so the decode restores the exact reported bytes.
       const String nestedThumb = '/photo/:/transcode'

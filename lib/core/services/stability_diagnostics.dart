@@ -8,15 +8,15 @@ import '../diagnostics/safe_event_log.dart';
 /// stabilization pass targets, and the playback-output handoffs that surround
 /// them. Filter device logs with `adb logcat | grep linthra.stability`.
 ///
-/// Each breadcrumb is also recorded into [SafeEventLog.instance] — a bounded,
-/// in-memory ring buffer — so the "Report a bug" flow can include the last few
+/// Each breadcrumb is also recorded into [SafeEventLog.instance] - a bounded,
+/// in-memory ring buffer - so the "Report a bug" flow can include the last few
 /// app events even in a release build, where the `developer.log` output below
 /// is silent. The recorder runs in every build (it is just memory, no I/O) but
 /// is surfaced only when the user explicitly opts in while building a report.
 ///
 /// Secret-free *by construction*: every method takes only a fixed, structural
-/// label — an output name, a lifecycle state, a pre-cache outcome, an error
-/// *kind* (an enum name) — and there is no parameter for a token, password,
+/// label - an output name, a lifecycle state, a pre-cache outcome, an error
+/// *kind* (an enum name) - and there is no parameter for a token, password,
 /// authenticated URL, track title, or local path. The `describe*` helpers are
 /// pure and public so a test can assert the emitted line carries no secret.
 abstract final class StabilityDiagnostics {
@@ -30,7 +30,7 @@ abstract final class StabilityDiagnostics {
 
   /// The most recent app lifecycle state seen (`resumed`, `paused`, …), retained
   /// for diagnostics so a bug report can show what transition the app was in.
-  /// Null until the first transition. A fixed enum-name label — never a secret.
+  /// Null until the first transition. A fixed enum-name label - never a secret.
   static String? lastLifecycleState;
 
   /// The playback status (`playing`, `buffering`, `paused`, …) captured the last
@@ -50,13 +50,13 @@ abstract final class StabilityDiagnostics {
   /// `noisy:paused`), retained for diagnostics. Null until one occurs.
   ///
   /// This is the breadcrumb that proves playback is *not* auto-resumed when
-  /// audio focus comes back — the screen-wake / exit-Doze / exit-battery-saver /
+  /// audio focus comes back - the screen-wake / exit-Doze / exit-battery-saver /
   /// return-from-another-app path that used to surprise-start music. A regain is
   /// always recorded as `regain:ignored`, never a play. A fixed structural label
-  /// — never a track, URL, or token.
+  /// - never a track, URL, or token.
   static String? lastAudioFocusEvent;
 
-  /// An app lifecycle transition (`resumed`, `paused`, `inactive`, …) — the
+  /// An app lifecycle transition (`resumed`, `paused`, `inactive`, …) - the
   /// boundary most freezes/ANRs cluster around (background/foreground).
   static void lifecycle(String state) {
     lastLifecycleState = state;
@@ -69,7 +69,7 @@ abstract final class StabilityDiagnostics {
   /// The playback status at the moment the app was backgrounded (screen off /
   /// app hidden). Retained in [playbackStateAtBackground] and recorded as a
   /// breadcrumb so a screen-off "playback stopped" report is correlatable.
-  /// [status] is a stable [PlaybackStatus] name — never a track, URL, or token.
+  /// [status] is a stable [PlaybackStatus] name - never a track, URL, or token.
   static void backgroundPlaybackState(String status) {
     playbackStateAtBackground = status;
     SafeEventLog.instance.record('bg-playback', status);
@@ -99,7 +99,7 @@ abstract final class StabilityDiagnostics {
   static String describePrecache(String outcome) => 'precache: $outcome';
 
   /// A playback / stream-resolution failure, by its safe [kind] (a
-  /// [StreamInterruptionKind] name or a fixed label like `resolution`/`load`) —
+  /// [StreamInterruptionKind] name or a fixed label like `resolution`/`load`) -
   /// never the raw error, which can carry a tokenized URL.
   static void playbackError(String kind) {
     lastInterruptionKind = kind;
@@ -180,7 +180,7 @@ abstract final class StabilityDiagnostics {
       'playback recovery: $step';
 
   /// An audio-focus event for the on-device engine and how it was handled.
-  /// [event] is a fixed structural label — e.g. `loss-transient:paused` (a real
+  /// [event] is a fixed structural label - e.g. `loss-transient:paused` (a real
   /// transient loss, so we paused), `loss-duck:ducked` (a duckable transient, so
   /// we lowered the volume but kept playing), `unduck:restored` (the duck ended,
   /// so we restored full volume), `regain:resumed`/`regain:ignored` (focus came
@@ -198,10 +198,10 @@ abstract final class StabilityDiagnostics {
   static String describeAudioFocus(String event) => 'audio focus: $event';
 
   /// A media-session now-playing item re-broadcast that did NOT originate from
-  /// playback — e.g. a cover finished warming so the card was refreshed to show
+  /// playback - e.g. a cover finished warming so the card was refreshed to show
   /// the art. Recorded so a "cover art / metadata refresh restarted my music"
   /// report can show the rebroadcast happened off the playback path (it issues
-  /// no transport command). [cause] is a fixed label such as `artwork` — never a
+  /// no transport command). [cause] is a fixed label such as `artwork` - never a
   /// URL, id, or title.
   static void mediaItemRebroadcast(String cause) {
     SafeEventLog.instance.record('rebroadcast', cause);
@@ -211,7 +211,7 @@ abstract final class StabilityDiagnostics {
   static String describeMediaItemRebroadcast(String cause) =>
       'media item rebroadcast: $cause';
 
-  /// A play command that arrived through the platform media session — a user
+  /// A play command that arrived through the platform media session - a user
   /// tapping the notification / lock-screen play, or Android Auto / Bluetooth /
   /// a headset sending PLAY. Recorded so every legitimate resume is accounted
   /// for and distinguishable from an unwanted self-resume (which no longer
@@ -223,7 +223,7 @@ abstract final class StabilityDiagnostics {
 
   static String describePlayCommand(String source) => 'play command: $source';
 
-  /// A pause command that arrived through the platform media session — a user
+  /// A pause command that arrived through the platform media session - a user
   /// tapping the notification / lock-screen pause, or Android Auto / Bluetooth /
   /// a headset sending PAUSE. (Android routes all of these through the one media
   /// session, so the specific transport isn't distinguishable here; the label is
@@ -240,7 +240,7 @@ abstract final class StabilityDiagnostics {
   static String describePauseCommand(String source) => 'pause command: $source';
 
   /// A track-navigation command that arrived through the platform media session
-  /// — Android Auto's on-screen Next/Previous, a steering-wheel or Bluetooth
+  /// - Android Auto's on-screen Next/Previous, a steering-wheel or Bluetooth
   /// button, a wired headset, or the notification. [direction] is `next` or
   /// `previous`; Android routes every transport through the one session, so the
   /// specific hardware isn't distinguishable here.

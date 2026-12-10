@@ -10,8 +10,8 @@
 
 Linthra can hand a Jellyfin or Navidrome/Subsonic stream off to a **Chromecast**
 device (a Cast-enabled speaker, TV, or display) on your network. It uses a
-pure-Dart implementation of the Google Cast v2 protocol — **no Google Play
-Services and no proprietary Cast SDK** — so casting works the same on a sideloaded
+pure-Dart implementation of the Google Cast v2 protocol - **no Google Play
+Services and no proprietary Cast SDK** - so casting works the same on a sideloaded
 or F-Droid-style build.
 
 ## Using it
@@ -23,12 +23,12 @@ or F-Droid-style build.
    receiver, and pauses local audio so you don't hear it twice.
 5. While connected, the sheet shows a **Cast volume** slider and mute that drive
    the *device's* own volume. Disconnecting (or the receiver dropping) resumes
-   local playback, **paused**, at the receiver's last position — so it never
+   local playback, **paused**, at the receiver's last position - so it never
    surprise-starts the phone.
 
 ## Good to know
 
-- **On-device (local) files can't be cast** — a receiver can't reach a `file://`
+- **On-device (local) files can't be cast** - a receiver can't reach a `file://`
   path on your phone, so only network streams hand off. The sheet says so plainly
   rather than failing silently.
 - Discovery uses mDNS, so a device only appears if it's reachable on your LAN
@@ -50,8 +50,8 @@ metadata so the TV/speaker/display shows what's playing rather than a bare URL:
 | **Duration** | ✅ when known | the track's catalog duration (so the seek bar has a length immediately) |
 | **Artwork** | ✅ Jellyfin · ❌ Subsonic | see below |
 
-This metadata is built in one tested place — `CastLoadMessage` (in
-`lib/core/services/cast/`) — from a `CastMedia` produced by the source's
+This metadata is built in one tested place - `CastLoadMessage` (in
+`lib/core/services/cast/`) - from a `CastMedia` produced by the source's
 `CastMediaResolver`. `ChromecastCastTransport` only serialises that message onto
 the wire, so metadata formatting never scatters across the app or into a widget.
 When the current track changes, the new track's metadata is sent automatically; a
@@ -61,7 +61,7 @@ stream just to refresh metadata.
 ### Artwork
 
 - **Jellyfin** cover art (`/Items/<id>/Images/Primary`) needs no auth, so it is a
-  safe, token-free URL the receiver can fetch directly — Linthra sends it.
+  safe, token-free URL the receiver can fetch directly - Linthra sends it.
 - **Subsonic/Navidrome** cover art (`getCoverArt`) requires the salt+token in its
   query, so sending it would leak the credential to the receiver. Linthra
   **omits** Subsonic artwork rather than leak a token. (A token-free cover proxy
@@ -85,7 +85,7 @@ not something Linthra can fix from the sender:
   is what keeps it F-Droid/open-source friendly. That receiver renders the media
   metadata above, but always under its own generic branding.
 - Showing **"Linthra" + the Linthra logo** on the receiver would require shipping a
-  **custom Cast receiver application** — a small hosted HTML/JS app registered in
+  **custom Cast receiver application** - a small hosted HTML/JS app registered in
   Google's Cast Developer Console under a Linthra-owned app id. That is a hosting +
   registration commitment (and arguably a Play-Services-adjacent dependency), so
   it is **out of scope** for now and tracked as a follow-up.
@@ -97,7 +97,7 @@ artwork) and is honest about the rest.
 ## How it works (architecture)
 
 The UI renders a `CastState` and drives discovery/connection through the
-`CastService` interface, never a cast SDK directly — mirroring how the audio
+`CastService` interface, never a cast SDK directly - mirroring how the audio
 engine is hidden behind `PlaybackController`.
 
 - `DefaultCastService` owns cast state and the playback handoff: it resolves the
@@ -127,13 +127,13 @@ access rather than inferring the details from the code.
 It is enforced at three independent layers, because a containment one edit can
 undo is not a containment:
 
-1. **Production wiring** — `containedCastServiceOverride` binds
+1. **Production wiring** - `containedCastServiceOverride` binds
    `UnavailableCastService` on every platform. No live backend is constructed,
    so there is nothing to discover or connect with.
-2. **Transport** — `ChromecastCastTransport` refuses discovery and connection
+2. **Transport** - `ChromecastCastTransport` refuses discovery and connection
    outright. Re-wiring the service on its own, or injecting the transport from
    somewhere else, still cannot open a receiver socket.
-3. **Media handoff** — the session handle refuses to hand media to a receiver,
+3. **Media handoff** - the session handle refuses to hand media to a receiver,
    so a session obtained some other way is still given nothing.
 
 `CastContainment.isActive` is a compile-time constant. There is deliberately no
@@ -144,12 +144,12 @@ restoration requires.
 What demonstrates the containment is the test suite: the production-wiring tests
 build the real override list per platform and drive the service, and the
 transport tests call it directly. `scripts/check_cast_containment.py`, which also
-runs in CI, is a much weaker tripwire on top of that — it matches source patterns
+runs in CI, is a much weaker tripwire on top of that - it matches source patterns
 and only catches the obvious removals it knows about. Its limitations are written
 down in the script itself; it is not evidence that casting cannot be reached.
 
 Both of those look at the source tree. A release also has to answer a different
-question — is the safeguard in the file people actually install? — so
+question - is the safeguard in the file people actually install? - so
 `scripts/verify_release_containment.py` reads the compiled Dart inside the built
 APK/AAB/tarball, and the release workflows run it before an artifact is uploaded
 and again on the published assets. The shipped `v0.2.6` artifacts and their
@@ -157,7 +157,7 @@ SHA-256 digests are recorded in
 [release-artifact-verification.md](../distribution/release-artifact-verification.md).
 
 In the app, the cast button stays visible but muted and the sheet says casting is
-temporarily unavailable — it does not claim the platform is unsupported, which
+temporarily unavailable - it does not claim the platform is unsupported, which
 would be untrue on the phones this affects.
 
 ### Restoring casting
@@ -226,7 +226,7 @@ receiver authentication: casting stays contained until that lands.
 ## Resilience while casting
 
 - A dropped receiver returns playback to the device **paused** at the last
-  position, with a friendly Cast/session notice — it never restarts unexpectedly.
+  position, with a friendly Cast/session notice - it never restarts unexpectedly.
 - Local engine errors are ignored while casting (the engine is suspended), so a
   cast session never falls back to duplicate local playback. See
   [streaming.md](streaming.md#cast).
@@ -235,7 +235,7 @@ receiver authentication: casting stays contained until that lands.
 
 - **Casting is off in shipped builds** pending the security fix above. Everything
   below describes the feature as built, for when it returns.
-- **No Linthra app name/logo on the receiver** with the default media receiver —
+- **No Linthra app name/logo on the receiver** with the default media receiver -
   it shows "Default Media Receiver". True branding needs a custom receiver app
   (see [above](#receiver-app-name--logo-branding)). Tracked as a follow-up.
 - **Subsonic/Navidrome artwork is not shown** on the receiver, because its

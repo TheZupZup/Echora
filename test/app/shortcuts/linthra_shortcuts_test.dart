@@ -44,7 +44,7 @@ const PlaybackState _paused = PlaybackState(
   currentTrack: _current,
 );
 
-/// A stalled stream. Not playing, not paused — and the moment you most want
+/// A stalled stream. Not playing, not paused - and the moment you most want
 /// the play/pause key to stop it.
 const PlaybackState _buffering = PlaybackState(
   status: PlaybackStatus.buffering,
@@ -170,7 +170,7 @@ class _Harness {
       router.routerDelegate.currentConfiguration.matches.last.matchedLocation;
 
   /// How deep the stack is, so "pressing it twice did not push twice" can be
-  /// asserted rather than eyeballed — two identical player screens look like
+  /// asserted rather than eyeballed - two identical player screens look like
   /// one.
   int get stackDepth =>
       router.routerDelegate.currentConfiguration.matches.length;
@@ -302,7 +302,7 @@ void main() {
         find.text('Library detail'),
         findsOneWidget,
         reason: 'the shortcut switches the branch, so the tab keeps its own '
-            'stack — a plain go() would have thrown the detail page away',
+            'stack - a plain go() would have thrown the detail page away',
       );
       expect(app.location, '/library/detail');
     });
@@ -323,7 +323,7 @@ void main() {
     testWidgets('and reaches past whatever is drawn over the frame',
         (tester) async {
       // A modal over the shell makes its route non-current, which used to make
-      // the frame decline and hand Ctrl+L to the `go` fallback — losing the
+      // the frame decline and hand Ctrl+L to the `go` fallback - losing the
       // very stack the frame was there to restore.
       final _Harness app = await _pumpApp(
         tester,
@@ -400,7 +400,7 @@ void main() {
         app.playback.playCount,
         0,
         reason: 'no source is installed yet, so play() would resume whatever '
-            'was loaded before — which is why the transport button is '
+            'was loaded before - which is why the transport button is '
             'disabled here too',
       );
       expect(app.playback.pauseCount, 0);
@@ -686,7 +686,7 @@ void main() {
       expect(
         find.byKey(const Key('quick_search_field')),
         findsOneWidget,
-        reason: 'the rule is not "no shortcuts while typing" — a field never '
+        reason: 'the rule is not "no shortcuts while typing" - a field never '
             'wanted Ctrl+K',
       );
     });

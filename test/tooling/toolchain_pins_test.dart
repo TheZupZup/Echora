@@ -14,7 +14,7 @@ import 'package:path/path.dart' as p;
 ///   * `android/gradle/wrapper/gradle-wrapper.properties` Gradle
 ///   * `android/settings.gradle` ....................... AGP + Kotlin plugin
 ///
-/// Everything else — CI workflows, scripts, docs — must either read those files
+/// Everything else - CI workflows, scripts, docs - must either read those files
 /// or, where prose has to name a version, name the *pinned* one. Before this
 /// suite existed the Flutter version was copied into seven workflows, two
 /// workflow comments still advertised a three-years-stale AGP/Gradle/Kotlin
@@ -57,7 +57,7 @@ void main() {
     test('.flutter-version holds one bare stable version', () {
       expect(flutterPin, matches(RegExp(r'^\d+\.\d+\.\d+$')),
           reason: '.flutter-version must hold exactly the stable Flutter '
-              'version (e.g. 3.44.7) — scripts/setup_flutter.sh, '
+              'version (e.g. 3.44.7) - scripts/setup_flutter.sh, '
               'scripts/doctor.sh, the F-Droid recipe and '
               '.github/actions/setup-flutter all read it verbatim.');
     });
@@ -66,7 +66,7 @@ void main() {
       expect(javaPin, matches(RegExp(r'^\d+(\.\d+)*$')),
           reason: '.java-version must hold exactly the JDK version '
               'actions/setup-java should install (e.g. 17). It is the single '
-              'source of truth for the JDK — see docs/development/setup.md.');
+              'source of truth for the JDK - see docs/development/setup.md.');
     });
 
     test('Gradle, AGP and Kotlin are pinned to exact versions', () {
@@ -77,7 +77,7 @@ void main() {
       }.entries) {
         expect(pin.value, matches(RegExp(r'^\d+\.\d+\.\d+$')),
             reason: '${pin.key} must be pinned to an exact version, not a '
-                'range or a "+" wildcard — the F-Droid build resolves it '
+                'range or a "+" wildcard - the F-Droid build resolves it '
                 'offline from these files.');
       }
     });
@@ -340,7 +340,7 @@ const List<String> _scannedDirs = <String>['docs', 'scripts', '.github'];
 /// Versions a file is allowed to name because it is describing *history*, not
 /// the current pin: dated investigation notes and audits keep naming the
 /// toolchain they were run against. Anything not listed here must match the
-/// pin — including the current-toolchain sentences in these same files.
+/// pin - including the current-toolchain sentences in these same files.
 const Map<String, Set<String>> _historicalVersions = <String, Set<String>>{
   'docs/distribution/f-droid/reproducibility-arm64.md': <String>{
     '3.27.4',
@@ -376,8 +376,8 @@ void _expectMentions(String root, RegExp pattern, String pin, String label) {
         expected,
         reason:
             '${f.path} says "${m.group(0)!.trim()}" but $label is pinned to '
-            '$pin. Update the text, or — if the mention is deliberately '
-            'historical — add it to _historicalVersions in '
+            '$pin. Update the text, or - if the mention is deliberately '
+            'historical - add it to _historicalVersions in '
             'test/tooling/toolchain_pins_test.dart.',
       );
     }
@@ -403,7 +403,7 @@ List<_RepoFile> _workflowFiles(String root) => _filesUnder(
 List<_RepoFile> _actionFiles(String root) =>
     _filesUnder(root, p.join('.github', 'actions'), <String>['.yml', '.yaml']);
 
-/// Every file that could name a toolchain version, minus the release notes —
+/// Every file that could name a toolchain version, minus the release notes -
 /// those are immutable records of what shipped, not statements about today.
 List<_RepoFile> _scannedFiles(String root) {
   final List<_RepoFile> files = <_RepoFile>[

@@ -8,7 +8,7 @@ Nothing in this directory is Linthra's current license.
 
 | File | Applies to | Status |
 | --- | --- | --- |
-| [`MPL-2.0.txt`](./MPL-2.0.txt) | Every Linthra release and source tag published **before** the AGPL relicensing commit, up to and including **v0.2.4** | Historical — preserved verbatim, do not edit |
+| [`MPL-2.0.txt`](./MPL-2.0.txt) | Every Linthra release and source tag published **before** the AGPL relicensing commit, up to and including **v0.2.4** | Historical - preserved verbatim, do not edit |
 
 ## Current license
 

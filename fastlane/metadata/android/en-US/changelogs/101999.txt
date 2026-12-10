@@ -1,4 +1,4 @@
-Linthra 0.1.1 — now available on F-Droid.
+Linthra 0.1.1 - now available on F-Droid.
 
 Changed:
 - Improved Chromecast battery behavior while paused: receiver polling now

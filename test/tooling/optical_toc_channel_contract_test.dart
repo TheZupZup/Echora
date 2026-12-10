@@ -165,7 +165,7 @@ void main() {
 
   group('the runner is careful about what it reports', () {
     // These four are the bugs a review found in the first cut of this file.
-    // None of them can be reached from a Dart test — there is no drive — so
+    // None of them can be reached from a Dart test - there is no drive - so
     // the shape of each fix is asserted here instead of nowhere.
 
     test('only a definite empty tray is reported as no disc', () {
@@ -199,8 +199,8 @@ void main() {
     });
 
     test('a malformed answer is never classified by a stale errno', () {
-      // The TOC helpers fail two ways — an ioctl the kernel refused, and an
-      // answer that makes no sense — and only the first leaves anything in
+      // The TOC helpers fail two ways - an ioctl the kernel refused, and an
+      // answer that makes no sense - and only the first leaves anything in
       // `errno`. A bare bool made the caller reach for `errno` either way,
       // which on a reused worker thread classifies a malformed disc by
       // whatever unrelated syscall failed on that thread last.
@@ -230,7 +230,7 @@ void main() {
 
     test('a disc that leaves mid-read is a change, not an empty tray', () {
       // The drive said it held a disc moments earlier, so ENOMEDIUM now means
-      // somebody pressed eject — and the caller is owed "ask again" rather
+      // somebody pressed eject - and the caller is owed "ask again" rather
       // than "there is nothing in the drive".
       expect(source(), contains('kDiscChangedError'));
       expect(

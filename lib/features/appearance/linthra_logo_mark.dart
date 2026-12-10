@@ -12,7 +12,7 @@ import '../../app/colors.dart';
 ///
 /// The default mark is Linthra's classic violet→orange look. Callers can pass a
 /// different [gradient] (top colour first) and [bars] pattern to render one of
-/// the optional branding variants — the bar group always spans the same
+/// the optional branding variants - the bar group always spans the same
 /// footprint and keeps the same gap-to-bar proportions, so any bar count stays
 /// centred and never overflows the box. This widget is purely presentational and
 /// holds no state; `SelectedLinthraLogoMark` is the consumer that feeds it the
@@ -33,7 +33,7 @@ class LinthraLogoMark extends StatelessWidget {
   /// Bar heights as fractions of [size], left to right.
   final List<double> bars;
 
-  /// The classic violet→orange gradient — the default mark and Linthra's
+  /// The classic violet→orange gradient - the default mark and Linthra's
   /// primary identity.
   static const List<Color> classicGradient = <Color>[
     AppColors.brandBright,

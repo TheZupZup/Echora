@@ -10,12 +10,12 @@ import 'package:path/path.dart' as p;
 /// (`fastlane/metadata/android/en-US/changelogs/<code>.txt`) and shows it as the
 /// release's "What's New". The `Prepare release bump` workflow / its local twin
 /// `scripts/prepare_release_bump.py` always create this file, so the only way to
-/// reach `main` without it is a hand-edited bump that forgot it — exactly what
+/// reach `main` without it is a hand-edited bump that forgot it - exactly what
 /// this test catches, on every PR, before a tag is ever cut.
 ///
 /// It reads `pubspec.yaml` (the single source of truth for `<name>+<code>`; see
 /// docs/distribution/release-process.md §1) and only checks that the matching changelog
-/// exists — it does not assert anything about the body, so refining the wording
+/// exists - it does not assert anything about the body, so refining the wording
 /// in a PR stays friction-free. Sibling coverage:
 /// test/core/app_info_version_test.dart pins that the `versionCode` is the
 /// canonical encoding of the `versionName`; test/tooling/prepare_release_bump_test.dart
@@ -39,7 +39,7 @@ void main() {
       changelog.existsSync(),
       isTrue,
       reason: 'No Fastlane changelog for the current release versionCode '
-          '($code). Add fastlane/metadata/android/en-US/changelogs/$code.txt — '
+          '($code). Add fastlane/metadata/android/en-US/changelogs/$code.txt - '
           'the `Prepare release bump` workflow / scripts/prepare_release_bump.py '
           'do this automatically. See docs/distribution/release-process.md §3.',
     );

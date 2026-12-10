@@ -17,23 +17,23 @@ there.
 What is read (all of it committed, so the check needs no network and no
 toolchain):
 
-  * `pubspec.lock` — the resolved Dart/Flutter graph, the closest thing to a
+  * `pubspec.lock` - the resolved Dart/Flutter graph, the closest thing to a
     bill of materials the app has.
-  * `flatpak/generated/sources/pubspec.json` — the pub archives the Flatpak
+  * `flatpak/generated/sources/pubspec.json` - the pub archives the Flatpak
     build actually downloads. Derived from the lockfile, but it is what the
     Linux package is built from, so it is read on its own terms.
-  * `linux/flutter/generated_plugins.cmake` — the plugins that get linked into
+  * `linux/flutter/generated_plugins.cmake` - the plugins that get linked into
     the Linux binary.
-  * `android/**/*.gradle` and `*.gradle.kts` — Maven coordinates and Gradle
+  * `android/**/*.gradle` and `*.gradle.kts` - Maven coordinates and Gradle
     plugin ids. Linthra declares no Maven dependencies of its own today; the
     point is the line that adds the first one.
-  * `third_party/**/*.gradle` — the same, for vendored Android modules
+  * `third_party/**/*.gradle` - the same, for vendored Android modules
     (just_audio's plugin build and Media3's FLAC decoder module, #674).
-  * `native/**/Cargo.lock` — the Rust core's resolved crates.
+  * `native/**/Cargo.lock` - the Rust core's resolved crates.
 
 **Matching is exact, never substring.** A Dart entry has to equal a package
-name; a Maven entry has to equal a whole `group:artifact` coordinate, or — with
-`"match": "group"` — the coordinate's group exactly. That is the difference
+name; a Maven entry has to equal a whole `group:artifact` coordinate, or - with
+`"match": "group"` - the coordinate's group exactly. That is the difference
 between a check people keep and a check people switch off: `grep -i amplitude`
 over a *music player's* dependency graph is a machine for generating false
 alarms, and `com.google.firebaseui` is not Firebase.
@@ -47,12 +47,12 @@ kind next to each finding so a reviewer can see the difference the file cannot.
 **What a failure means.** It means a human has to decide, not that somebody did
 something wrong. If the decision is that Linthra should ship the dependency
 anyway, that goes in the `exceptions` list in the policy file, with a reason and
-a link to where it was decided — and an exception that stops matching anything
+a link to where it was decided - and an exception that stops matching anything
 fails the run too, so a reason cannot outlive the dependency it explains.
 
 **What this does not prove.** It proves a narrow, dependency-level property: no
 *named* tracking SDK is in the graph. It cannot see a tracker nobody has named
-yet, and it says nothing about code Linthra writes itself — the app could send
+yet, and it says nothing about code Linthra writes itself - the app could send
 anything anywhere with `package:http` alone. The rest of #504 (fixed network
 destinations, the manifest surface, the release APK report, the runtime network
 smoke test) is what covers those. docs/audits/tracker-dependencies.md spells the
@@ -79,7 +79,7 @@ ECOSYSTEMS = ("cargo", "dart", "gradle-plugin", "maven")
 
 #: Match kinds. "group" is Maven-only: a Maven identifier is `group:artifact`,
 #: and a group rule compares the group half for equality. There is deliberately
-#: no prefix or regex kind — see the module docstring.
+#: no prefix or regex kind - see the module docstring.
 MATCHES = ("exact", "group")
 
 _DENYLIST_KEYS = frozenset(
@@ -374,7 +374,7 @@ def load_policy(path: Path) -> Policy:
 
 
 # --------------------------------------------------------------------------
-# Parsers — one per file format, each returning identifiers, each fail-closed
+# Parsers - one per file format, each returning identifiers, each fail-closed
 # --------------------------------------------------------------------------
 
 _LOCK_PACKAGE = re.compile(r"^  ([A-Za-z0-9_]+):\s*$")
@@ -573,7 +573,7 @@ def parse_cargo_lock(text: str, source: str) -> list[Observation]:
 
 #: The files the check reads, in report order. Every one of them is required:
 #: a check that passes because the file it reads was deleted is worse than no
-#: check, so a missing path — or a glob that matches nothing — is a failure.
+#: check, so a missing path - or a glob that matches nothing - is a failure.
 SOURCES: tuple[tuple[str, str, object], ...] = (
     ("pubspec.lock", "file", parse_pubspec_lock),
     ("flatpak/generated/sources/pubspec.json", "file", parse_flatpak_pub_sources),
@@ -686,7 +686,7 @@ def render_text(report: Report) -> str:
     policy = report.policy
     lines = [
         "Linthra tracker-dependency audit (#504)",
-        f"  policy: {policy.path.name} — {len(policy.entries)} reviewed entries",
+        f"  policy: {policy.path.name} - {len(policy.entries)} reviewed entries",
         "",
         "Inspected:",
     ]
@@ -729,7 +729,7 @@ def render_text(report: Report) -> str:
         lines.append("")
 
     if report.ok:
-        lines.append("Result — no reviewed tracker-dependency matched:")
+        lines.append("Result - no reviewed tracker-dependency matched:")
         for key in sorted(policy.categories):
             lines.append(f"  {policy.categories[key]}: none")
         if report.applied_exceptions:
@@ -738,7 +738,7 @@ def render_text(report: Report) -> str:
             for exception in report.applied_exceptions:
                 lines.append(
                     f"  {exception.ecosystem} {exception.identifier} "
-                    f"— {exception.reason} ({exception.reviewed_in})"
+                    f"- {exception.reason} ({exception.reviewed_in})"
                 )
     else:
         lines.append("Every match needs a human decision before this check can pass.")

@@ -139,7 +139,7 @@ void main() {
 
       expect(tracks, isNotEmpty);
       for (final Track t in tracks) {
-        // The id is the bare ratingKey — no token, no server address.
+        // The id is the bare ratingKey - no token, no server address.
         expect(t.id, '301');
         expect(t.id, isNot(contains(_token)));
         // The opaque plex: uri carries no token, no query, no server address.
@@ -197,7 +197,7 @@ void main() {
 
       // The play-time lookup used the ratingKey from the opaque uri.
       expect(client.requestedRatingKeys, <String>['301']);
-      // The resolved URL streams the Part key — not the ratingKey — and the
+      // The resolved URL streams the Part key - not the ratingKey - and the
       // token is woven into its query only now, at play time.
       expect(uri, isNotNull);
       expect(uri!.path, '/library/parts/9001/1700000000/file.flac');
@@ -290,7 +290,7 @@ void main() {
         () async {
       // A corrupt catalog row could carry a bare `plex:`; that names no item,
       // so it must fail as the same typed "not available" a vanished item
-      // gets — and never reach the server as a malformed /library/metadata/
+      // gets - and never reach the server as a malformed /library/metadata/
       // request.
       const Track malformed = Track(id: '', title: 'x', uri: 'plex:');
       await expectLater(
@@ -305,7 +305,7 @@ void main() {
     test('a Part key that is not server-absolute fails typed, never corrupt',
         () async {
       // Joined as-is, `file.flac` would splice into the base URL's authority
-      // (`…:32400file.flac` — an invalid port, or worse a different host).
+      // (`…:32400file.flac` - an invalid port, or worse a different host).
       // The source must refuse it as the typed "response Linthra could not
       // use" instead of minting a corrupt URL or escaping as an untyped
       // FormatException the player can't word.
@@ -330,7 +330,7 @@ void main() {
     test('the resolution diagnostic line redacts the id and holds no token',
         () async {
       // resolvePlayableUri logs exactly this line; the diagnostics API has no
-      // parameter a token could even ride in, and the ratingKey is hashed —
+      // parameter a token could even ride in, and the ratingKey is hashed -
       // a 9-digit key cannot survive into the ≤8-hex-char redacted tag.
       const String ratingKey = '987654321';
       final String line = PlaybackDiagnostics.describe(

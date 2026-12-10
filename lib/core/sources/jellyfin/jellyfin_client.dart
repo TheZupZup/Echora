@@ -5,7 +5,7 @@ import 'jellyfin_api.dart';
 /// The single seam through which Linthra talks HTTP to a Jellyfin server.
 ///
 /// Every request to Jellyfin goes through this interface, so the rest of the
-/// app (authenticator, source, settings) depends only on it — never on `http`,
+/// app (authenticator, source, settings) depends only on it - never on `http`,
 /// URLs, headers, or JSON. That keeps networking swappable and, crucially,
 /// lets tests drive the whole feature with a fake client and canned responses
 /// (no real server, no Cloudflare).
@@ -45,8 +45,8 @@ abstract interface class JellyfinClient {
     required JellyfinItemKind kind,
   });
 
-  /// Confirms [session] is still accepted by the server — the token is valid
-  /// and the server is reachable — without fetching anything large.
+  /// Confirms [session] is still accepted by the server - the token is valid
+  /// and the server is reachable - without fetching anything large.
   ///
   /// Backs the pre-stream check the playback resolver runs so it can report an
   /// expired session or an unreachable server precisely. Throws a
@@ -67,7 +67,7 @@ abstract interface class JellyfinClient {
   Future<JellyfinStreamProbe> probeStream(Uri url);
 
   /// Fetches lyrics for the audio item [itemId], or `null` when the server has
-  /// none (a 404 — a normal outcome, not an error). Throws a [JellyfinException]
+  /// none (a 404 - a normal outcome, not an error). Throws a [JellyfinException]
   /// for transport or auth failures.
   Future<Lyrics?> fetchLyrics(JellyfinSession session, String itemId);
 
@@ -77,7 +77,7 @@ abstract interface class JellyfinClient {
   /// state stays in sync.
   ///
   /// The server keys the session on the client/device identity in the
-  /// `Authorization` header — the same one used at sign-in — so a
+  /// `Authorization` header - the same one used at sign-in - so a
   /// pause/resume updates one player entry instead of spawning new ones.
   /// Throws a [JellyfinException] on failure; the *caller* (the playback
   /// reporter) treats every failure as best-effort and swallows it.

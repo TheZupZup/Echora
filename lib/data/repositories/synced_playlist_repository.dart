@@ -27,8 +27,8 @@ import '../../core/sources/subsonic/subsonic_track_mapper.dart';
 /// Local playlists never touch a server. A playlist whose [Playlist.source] is
 /// a remote provider ([PlaylistSource.jellyfin], [PlaylistSource.subsonic]) is
 /// mirrored through that provider's [RemotePlaylistGateway]: create, membership
-/// changes (add / remove / reorder), rename, and delete are pushed best-effort —
-/// each provider using whatever its API supports — and [refreshFromRemote]
+/// changes (add / remove / reorder), rename, and delete are pushed best-effort -
+/// each provider using whatever its API supports - and [refreshFromRemote]
 /// imports server playlists and adopts server membership for already-synced
 /// ones. A server failure never throws out of an editing method: the local
 /// change stands and the playlist's [Playlist.syncState] flips to
@@ -50,7 +50,7 @@ import '../../core/sources/subsonic/subsonic_track_mapper.dart';
 /// store; it builds the playlists those decisions describe, in their order.
 ///
 /// Security: only non-secret metadata and track ids are stored or sent. Sessions
-/// (with their tokens) live behind the gateways — never logged or persisted here.
+/// (with their tokens) live behind the gateways - never logged or persisted here.
 class SyncedPlaylistRepository
     implements PlaylistRepository, TrackIdentityReassignable {
   SyncedPlaylistRepository({
@@ -78,7 +78,7 @@ class SyncedPlaylistRepository
 
   /// Supplies the current catalog for the one-time bare-id → uri membership
   /// migration of *local* playlists, or null when none is needed (tests, the
-  /// data-layer default). A remote-synced playlist needs no oracle — its bare
+  /// data-layer default). A remote-synced playlist needs no oracle - its bare
   /// ids are unambiguously that provider's items.
   final Future<List<Track>> Function()? _catalogForMigration;
 
@@ -334,7 +334,7 @@ class SyncedPlaylistRepository
     if (playlist == null) return;
     // Best-effort server delete for a synced playlist (only ever reached after
     // the UI's explicit delete confirmation). A failure can't restore the local
-    // copy, so it is intentionally swallowed — the local delete stands.
+    // copy, so it is intentionally swallowed - the local delete stands.
     if (playlist.isRemote && playlist.remoteId != null) {
       final RemotePlaylistGateway? gateway = _gatewayFor(playlist);
       if (gateway != null) {
@@ -1095,7 +1095,7 @@ class SyncedPlaylistRepository
   /// of its bare ids is namespaced with that scheme unambiguously. A local
   /// playlist's members are resolved against the catalog: a local path is
   /// already its own uri; a bare remote id adopts its catalog owner's uri when a
-  /// single provider exposes it, and is left untouched when more than one does —
+  /// single provider exposes it, and is left untouched when more than one does -
   /// or when the catalog doesn't have it. Persists locally only (never pushes).
   Future<void> _migrateLegacyTrackIdsOnce() async {
     if (_migratedLegacyTrackIds) return;

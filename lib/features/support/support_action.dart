@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 ///
 /// A small, closed set so the Support screen can render any action uniformly
 /// and never embeds donation or payment logic itself (the product rule). A
-/// future build adds a new kind for its channel — e.g. a Google Play Billing
-/// supporter purchase — and supplies the matching set through
+/// future build adds a new kind for its channel - e.g. a Google Play Billing
+/// supporter purchase - and supplies the matching set through
 /// `supportActionsProvider`, rather than the screen growing platform-specific
 /// branches.
 enum SupportActionKind {
@@ -28,8 +28,8 @@ enum SupportActionKind {
 /// The Support feature is deliberately data-driven: `supportActionsProvider`
 /// assembles the right list for the current build (external links for
 /// F-Droid/dev, with room for a Play supporter purchase later) and
-/// `SupportScreen` renders whatever it is given. Keeping actions as data — not
-/// hard-coded widgets — is what lets future builds swap the set without
+/// `SupportScreen` renders whatever it is given. Keeping actions as data - not
+/// hard-coded widgets - is what lets future builds swap the set without
 /// touching the screen, and keeps the whole feature unit-testable without a
 /// real browser or store.
 class SupportAction {
@@ -57,7 +57,7 @@ class SupportAction {
   /// Leading glyph for the row.
   final IconData icon;
 
-  /// What happens on tap — see [SupportActionKind].
+  /// What happens on tap - see [SupportActionKind].
   final SupportActionKind kind;
 
   /// The page to open for a [SupportActionKind.externalLink] action; null for
@@ -74,8 +74,8 @@ class SupportAction {
 ///
 /// Defense in depth. Every link that ships today is an `https` constant in
 /// `SupportLinks`, so in a correct build this always passes; the guard exists so
-/// that a future mis-edited link carrying a non-web scheme — a `tel:`,
-/// `mailto:`, `file:`, `javascript:`, or a custom app-intent URI — fails *safe*:
+/// that a future mis-edited link carrying a non-web scheme - a `tel:`,
+/// `mailto:`, `file:`, `javascript:`, or a custom app-intent URI - fails *safe*:
 /// the screen declines to launch it rather than handing an unexpected scheme to
 /// the OS. It is the runtime backstop to the compile-time `https` check the
 /// support-links test enforces, and it is pure so it is unit-testable without a

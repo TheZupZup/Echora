@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/services/stream_interruption.dart';
 
 /// A stand-in for the audio engine's raw error whose [toString] carries text the
-/// classifier branches on — including, deliberately, a tokenized URL, so we can
+/// classifier branches on - including, deliberately, a tokenized URL, so we can
 /// prove the friendly message never echoes it.
 class _EngineError {
   _EngineError(this._text);

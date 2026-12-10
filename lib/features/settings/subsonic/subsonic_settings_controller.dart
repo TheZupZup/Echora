@@ -29,9 +29,9 @@ import 'subsonic_sync_controller.dart';
 /// Drives the Subsonic/Navidrome settings screen: loads any saved session,
 /// tests a connection, signs in, and clears settings.
 ///
-/// The single coordinator between the three separated concerns — the
+/// The single coordinator between the three separated concerns - the
 /// authenticator (auth), the session store (persistence), and the source
-/// (library access) — so the UI only ever talks to this controller and its
+/// (library access) - so the UI only ever talks to this controller and its
 /// [SubsonicSettingsState], never to HTTP or storage.
 ///
 /// The live [session] (with its salt+token) is kept privately for building the
@@ -211,9 +211,9 @@ class SubsonicSettingsController extends Notifier<SubsonicSettingsState> {
       );
       // Onboarding: start the first library sync for this connection so the
       // library (tracks, playlists, favourites) fills in on its own, without
-      // the user hunting for "Sync Navidrome library". Fire-and-forget —
+      // the user hunting for "Sync Navidrome library". Fire-and-forget -
       // sign-in returns now and the UI reflects the sync's progress/result
-      // through SubsonicSyncState — and it only actually syncs the first time
+      // through SubsonicSyncState - and it only actually syncs the first time
       // for a given server/account (see autoSyncIfNeeded), so reconnecting the
       // same account won't trigger an unsolicited resync. Mirrors Jellyfin.
       unawaited(

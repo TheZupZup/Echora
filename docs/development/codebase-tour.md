@@ -1,7 +1,7 @@
 # Codebase tour
 
-New to the code? Start here. This is the map — *where things live and how they
-fit together* — so you can find the file you need without reading all 250 of
+New to the code? Start here. This is the map - *where things live and how they
+fit together* - so you can find the file you need without reading all 250 of
 them first.
 
 It's a companion to [architecture.md](architecture.md), which explains the
@@ -18,7 +18,7 @@ Linthra is a layered Flutter app. Four directories, one rule:
 ```
 lib/
   app/        wiring: router, theme, design tokens
-  core/       the domain layer — framework-free. models, interfaces, source impls
+  core/       the domain layer - framework-free. models, interfaces, source impls
   data/       concrete storage: the SQLite catalog, repository implementations
   features/   one folder per screen (library, player, settings, …)
   shared/     a few reusable widgets
@@ -33,7 +33,7 @@ Two data-flow ideas explain almost everything:
 1. **Sources sync *into* a local catalog; the UI reads the catalog.** A
    `MusicSource` (local folder, Jellyfin, Subsonic) fetches tracks and writes
    them into the on-device SQLite cache (`MusicLibraryRepository`). Screens
-   watch that repository — never a server directly. That's what makes the app
+   watch that repository - never a server directly. That's what makes the app
    instant and fully offline.
 2. **All playback goes through one controller.** The now-playing screen,
    mini-player, lock screen, and Android Auto all read a single
@@ -42,7 +42,7 @@ Two data-flow ideas explain almost everything:
 
 Dependencies are wired with [Riverpod](https://riverpod.dev) providers. When
 you want to know "what's the real implementation behind this interface?", find
-the `*_provider.dart` (or `*_providers.dart`) file — that's where a concrete
+the `*_provider.dart` (or `*_providers.dart`) file - that's where a concrete
 class is bound to its interface, and where tests swap in fakes.
 
 ## Where does X live?
@@ -76,14 +76,14 @@ class is bound to its interface, and where tests swap in fakes.
 
 Everything that makes sound lives under `lib/core/services/`, and the UI only
 ever talks to **one** thing: `PlaybackController`
-(`playback_controller.dart`). It owns playback *and* the up-next queue —
-`playTracks`, `skipToNext`, `seek`, shuffle, and repeat — and emits immutable
+(`playback_controller.dart`). It owns playback *and* the up-next queue -
+`playTracks`, `skipToNext`, `seek`, shuffle, and repeat - and emits immutable
 `PlaybackState` snapshots. The widgets hold no playback logic of their own.
 
 Three layers sit behind that interface:
 
 - **`ActivePlaybackController`** (`active_playback_controller.dart`) is the
-  router. It picks the active output — the phone or a Cast device — and merges
+  router. It picks the active output - the phone or a Cast device - and merges
   the receiver's position/play-state onto the local queue while casting, so the
   UI follows whatever is actually playing. This is the seam that prevents Cast
   desync.
@@ -92,7 +92,7 @@ Three layers sit behind that interface:
   the `PlaybackQueue`, the shuffle/repeat modes, volume normalization, and
   error recovery.
 - **`LinthraAudioHandler`** (`linthra_audio_handler.dart`) bridges to
-  `audio_service` — the media notification, lock-screen controls, and the
+  `audio_service` - the media notification, lock-screen controls, and the
   Android Auto browse tree (`media_browser_tree.dart`). It's a thin adapter,
   not a second engine: it listens to the controller's state and forwards
   platform button presses back.
@@ -103,15 +103,15 @@ with `shuffled()`/`unshuffled()` transforms), and `RepeatMode`.
 **How a `Track` becomes something the engine can open** is a small chain of
 `PlayableUriResolver`s (`playable_uri_resolver.dart`), composed offline-first:
 
-1. `OfflineFirstPlayableUriResolver` — if a downloaded copy exists, play the
+1. `OfflineFirstPlayableUriResolver` - if a downloaded copy exists, play the
    local file and stop here.
-2. `RemoteCacheResolver` — otherwise reuse a pre-warmed (prebuffered) remote
+2. `RemoteCacheResolver` - otherwise reuse a pre-warmed (prebuffered) remote
    stream URL if one is still fresh (`core/services/remote_cache/`).
-3. `RoutingPlayableUriResolver` — otherwise route to the per-source resolver
+3. `RoutingPlayableUriResolver` - otherwise route to the per-source resolver
    (`jellyfin_playable_uri_resolver.dart`, `subsonic_playable_uri_resolver.dart`,
    or the local one), which mints the real URL.
 
-Remote URL minting — and the credentials woven into those URLs — lives *here*,
+Remote URL minting - and the credentials woven into those URLs - lives *here*,
 never in the audio layer. The remote prebuffer/cache foundation that warms those
 URLs ahead of a skip (credential-free keys in memory, plus a durable
 credential-free on-disk index that never stores the URL) is described in
@@ -124,13 +124,13 @@ wires all of this is `lib/features/player/player_providers.dart`. Deeper dives:
 
 Cast lives in two places: the seam in `lib/core/services/cast/` and the UI in
 `lib/features/player/cast/`. As with playback, the UI only touches an
-interface — `CastService` (`cast_service.dart`) — and renders a `CastState`.
+interface - `CastService` (`cast_service.dart`) - and renders a `CastState`.
 
 - **`DefaultCastService`** (`default_cast_service.dart`) owns discovery,
   session lifecycle, and the hand-off when the playing track changes.
 - **`ChromecastCastTransport`** (`chromecast_cast_transport.dart`) is the thin
   layer that actually speaks the Cast protocol (mDNS discovery, the TLS
-  session). It's pure Dart — no Google Play Services.
+  session). It's pure Dart - no Google Play Services.
 - **`CastMediaResolver`** turns a track into a castable media item.
   `RoutingCastMediaResolver` dispatches to `jellyfin_cast_media_resolver.dart`
   or `subsonic_cast_media_resolver.dart`. `CastLoadMessage` builds the Cast v2
@@ -139,7 +139,7 @@ interface — `CastService` (`cast_service.dart`) — and renders a `CastState`.
   rest of the app doesn't special-case it.
 
 **What's sent to the receiver:** the authenticated stream URL plus display
-metadata (title, artist, album, and — for Jellyfin — a token-free artwork URL).
+metadata (title, artist, album, and - for Jellyfin - a token-free artwork URL).
 That's it. The receiver never sees your queue, your other tracks, or app state.
 
 **Token rules (read this before touching Cast).** The stream URL carries the
@@ -153,8 +153,8 @@ intentionally *omitted* from the cast payload rather than leaked. Full picture:
 
 ## Providers (where your music comes from)
 
-A "provider" is a music backend. They all implement one contract —
-`MusicSource` (`lib/core/services/music_source.dart`) — and each declares what
+A "provider" is a music backend. They all implement one contract -
+`MusicSource` (`lib/core/services/music_source.dart`) - and each declares what
 it can actually do through a small **capability model** in
 `lib/core/sources/music_provider.dart` (`canStream`, `canCache`, `canCast`,
 `canSyncFavorites`, `canLyrics`, and friends). The UI reads those flags so it
@@ -163,20 +163,20 @@ everywhere.
 
 Three sources ship today, each in its own folder under `lib/core/sources/`:
 
-- **Local files** — `local/`. `LocalMusicSource` scans a folder you pick.
+- **Local files** - `local/`. `LocalMusicSource` scans a folder you pick.
   On Android the picker returns a Storage Access Framework tree URI, so
   `audio_file_scanner.dart` walks it through the content resolver
   (`saf_document_lister.dart`) with **no broad storage permission**. See the
   SAF section in [architecture.md](architecture.md#android-folder-selection-saf).
-- **Jellyfin** — `jellyfin/`. `JellyfinMusicSource` orchestrates an HTTP
+- **Jellyfin** - `jellyfin/`. `JellyfinMusicSource` orchestrates an HTTP
   client (`http_jellyfin_client.dart` behind the `JellyfinClient` interface),
   with URL building in `jellyfin_endpoints.dart`, wire-to-`Track` conversion in
   `jellyfin_track_mapper.dart`, and sign-in in `jellyfin_authenticator.dart`.
-- **Navidrome / Subsonic** — `subsonic/`. Same shape:
+- **Navidrome / Subsonic** - `subsonic/`. Same shape:
   `SubsonicMusicSource`, `http_subsonic_client.dart`, `subsonic_endpoints.dart`,
   `subsonic_track_mapper.dart`, `subsonic_authenticator.dart`.
 
-Jellyfin and Subsonic look like near-mirror images on purpose — they're two
+Jellyfin and Subsonic look like near-mirror images on purpose - they're two
 independent protocols, so the duplication is healthy, not accidental. If you're
 adding **WebDAV/NAS**, copy that shape: implement `MusicSource`, declare your
 capabilities, and let the rest of the app stay unchanged. WebDAV already has a
@@ -196,7 +196,7 @@ SQLite cache (`lib/data/database/`, kept by the Rust core). The library/sync con
 
 The whole download policy lives in one place:
 `lib/data/repositories/cache_download_repository.dart` (the `DownloadRepository`
-interface is in `core/`). Keeping it in one file is deliberate — there's a
+interface is in `core/`). Keeping it in one file is deliberate - there's a
 single place to reason about *when* a download is allowed, *whether* it fits,
 and *what* gets evicted.
 
@@ -219,7 +219,7 @@ and *what* gets evicted.
   It's best-effort and invisible: pre-cached entries don't show up as downloads,
   are evicted before any track you explicitly kept, and only ever displace
   other pre-cached entries. Settings live in `features/settings/precache/`.
-- **Wi-Fi vs. mobile data.** There is exactly one chokepoint — the
+- **Wi-Fi vs. mobile data.** There is exactly one chokepoint - the
   `_networkDecision()` check inside `CacheDownloadRepository`. Both manual
   downloads and pre-cache pass through it: Wi-Fi is always allowed, mobile data
   only with the explicit opt-in (`features/settings/network/`), offline never.
@@ -227,8 +227,8 @@ and *what* gets evicted.
 - **Half-written files.** A download fetches its bytes fully, then *commits*
   under a serialized lock so concurrent downloads can't jointly overshoot the
   cache limit. If you remove or clear the track while its bytes are still in
-  flight, a cancellation guard makes the commit a no-op — no file, no metadata,
-  no status — so a partial fetch can never masquerade as a finished download.
+  flight, a cancellation guard makes the commit a no-op - no file, no metadata,
+  no status - so a partial fetch can never masquerade as a finished download.
   The cache file name is derived from the **non-secret track id** (sanitized so
   an odd id can't escape the directory), never from a token or URL.
 
@@ -243,7 +243,7 @@ reads the local catalog through `MusicLibraryRepository`
 - **Search** is client-side and instant: pure functions in
   `library_search.dart` filter the in-memory list as you type, normalizing case
   and accents so "Bjork" finds "Björk".
-- **Albums & artists** aren't stored as separate rows — they're *derived* from
+- **Albums & artists** aren't stored as separate rows - they're *derived* from
   the track list by `lib/core/catalog/library_grouping.dart`, which is the one
   place grouping and stable IDs live so the list, the detail screens, and the
   Android Auto browse tree never disagree.
@@ -266,8 +266,8 @@ More: [library.md](../features/library.md), [playlists-and-delete.md](../feature
 
 ## Diagnostics & "Report a bug"
 
-The friendliest way to report a bug is built into the app — **Settings → Report
-a bug** — and the whole point is that it's **secret-free by construction.**
+The friendliest way to report a bug is built into the app - **Settings → Report
+a bug** - and the whole point is that it's **secret-free by construction.**
 
 - `lib/features/settings/bug_report/` is the screen and form; it composes a
   Markdown report from a diagnostics snapshot plus a short event log, which you
@@ -280,7 +280,7 @@ a bug** — and the whole point is that it's **secret-free by construction.**
   raw.
 - `lib/core/diagnostics/safe_event_log.dart` is a small ring buffer of recent
   events. Each event is a fixed *category* plus a *structural* detail
-  (`lifecycle`, `bg-playback`, `output`, `precache`, `error`-by-kind) — there's
+  (`lifecycle`, `bg-playback`, `output`, `precache`, `error`-by-kind) - there's
   no free-text field for a secret to slip into. `StabilityDiagnostics`
   (`core/services/`) is what writes to it.
 
@@ -291,20 +291,20 @@ keep it on that side of the line. Details: [reporting-bugs.md](../reporting-bugs
 ## Settings
 
 `lib/features/settings/settings_screen.dart` is just a host: it stacks one
-section widget per concern, each in its own folder beside it — `jellyfin/`,
+section widget per concern, each in its own folder beside it - `jellyfin/`,
 `subsonic/`, `cache/`, `network/`, `precache/`, `playback/`, `bug_report/`,
 `diagnostics/`. Each section follows the same small pattern: a widget for the
 UI and a controller that reads/writes persistence. The repetition is
-intentional — each controller is a handful of trivial lines, and a generic
+intentional - each controller is a handful of trivial lines, and a generic
 abstraction would hide more than it saved.
 
 Persistence comes in **two tiers**, and the split is a security boundary:
 
 - **Plain preferences** (non-secret scalars: "allow mobile data", cache size,
-  "normalize volume", pre-cache count) go in shared preferences —
+  "normalize volume", pre-cache count) go in shared preferences -
   `lib/data/repositories/shared_preferences_*.dart`.
 - **Secrets** (your Jellyfin / Subsonic session token) go in
-  `flutter_secure_storage`, encrypted at rest —
+  `flutter_secure_storage`, encrypted at rest -
   `secure_jellyfin_session_store.dart`, `secure_subsonic_session_store.dart`.
   The settings *state* objects deliberately hold no token: only the URL,
   username, and server name needed to render the screen.
@@ -312,7 +312,7 @@ Persistence comes in **two tiers**, and the split is a security boundary:
 ## What must never leak
 
 A single rule runs through playback, Cast, providers, downloads, and
-diagnostics — it's worth stating in one place:
+diagnostics - it's worth stating in one place:
 
 - **The password is used once, then discarded.** Sign-in trades it for a
   session token; the password is never stored. The one opt-in exception is
@@ -320,7 +320,7 @@ diagnostics — it's worth stating in one place:
   [Music providers](../servers/overview.md)), which keeps it in the encrypted store.
 - **Tokens are encrypted at rest** (`flutter_secure_storage`), never written to
   shared preferences, logs, or diagnostics, and never shown on screen.
-- **Authenticated stream URLs are minted on demand** and never persisted — not
+- **Authenticated stream URLs are minted on demand** and never persisted - not
   to disk, not to the cache (file names come from the non-secret track id), not
   to logs, not to a bug report.
 - **Logs and the event log are secret-free by design.** They carry categories
@@ -332,12 +332,12 @@ for contributors in [CONTRIBUTING.md](../../CONTRIBUTING.md#privacy--security).
 
 ## Where to go next
 
-- [architecture.md](architecture.md) — the layering, the golden rule, and the
+- [architecture.md](architecture.md) - the layering, the golden rule, and the
   extension points (this is the natural next read).
-- [Development](setup.md) — setup in two commands, the verify script,
+- [Development](setup.md) - setup in two commands, the verify script,
   and how CI runs.
 - The per-feature docs linked throughout, and the table in the
   [README](../../README.md#documentation).
 
 Found something here that's out of date? Fixing it is a genuinely useful first
-contribution — this map only stays helpful if it tracks the code.
+contribution - this map only stays helpful if it tracks the code.

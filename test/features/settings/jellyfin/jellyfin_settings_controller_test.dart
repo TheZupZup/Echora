@@ -484,8 +484,8 @@ void main() {
 
       await container.read(jellyfinSettingsControllerProvider.notifier).clear();
 
-      // The account's hearts are cleared so they can't linger — or be re-pushed
-      // to a different account — after signing out.
+      // The account's hearts are cleared so they can't linger - or be re-pushed
+      // to a different account - after signing out.
       expect(favorites.clearRemoteCalls, 1);
     });
 
@@ -668,7 +668,7 @@ void main() {
       await notifier.testConnection('other.example.com');
 
       final report = notifier.diagnosticsReport();
-      // Diagnostics must describe the address that was just tried — not carry
+      // Diagnostics must describe the address that was just tried - not carry
       // the previously-seen server's identity into an unrelated failure.
       expect(report, isNot(contains('Home')));
       expect(report, isNot(contains('10.9.11')));

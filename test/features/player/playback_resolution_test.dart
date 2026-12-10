@@ -151,7 +151,7 @@ void main() {
 
     test('never hands a bare jellyfin:<id> URI to the engine', () async {
       // The controller plays `resolved.uri.toString()`; this proves that string
-      // is always a real, openable URL — never the opaque `jellyfin:` scheme.
+      // is always a real, openable URL - never the opaque `jellyfin:` scheme.
       final source = _FakeStreamSource(
         Uri.parse('https://music.example.com/Audio/t1/stream?static=true'),
       );

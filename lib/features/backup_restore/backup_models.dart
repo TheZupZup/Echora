@@ -16,7 +16,7 @@
 /// `X-Plex-Token`, any password, or the device-/session-specific ids
 /// (`deviceId` / `userId` / `serverId` / `machineIdentifier` /
 /// `clientIdentifier` / version strings). Because the field simply does not
-/// exist, [toJson] can never emit one — and `backup_security_test.dart` asserts
+/// exist, [toJson] can never emit one - and `backup_security_test.dart` asserts
 /// exactly that against the real projection.
 ///
 /// ## Forward-compatibility
@@ -77,11 +77,11 @@ List<String> _backupStringList(Object? value) {
 int? _backupInt(Object? value) => value is int ? value : null;
 
 /// Reads [value] as a non-empty `String`, or `null` otherwise (empty and
-/// missing are treated the same — "not present").
+/// missing are treated the same - "not present").
 String? _backupString(Object? value) =>
     (value is String && value.isNotEmpty) ? value : null;
 
-/// The full contents of a backup — everything under the [kBackupEnvelopeKey]
+/// The full contents of a backup - everything under the [kBackupEnvelopeKey]
 /// wrapper. [toJson] returns this inner object; framing it as
 /// `{ "linthraBackup": { ... } }` and pretty-printing is
 /// `backup_validation.dart`'s job, mirroring how a session's `toJson` returns
@@ -178,7 +178,7 @@ class BackupGeneratedBy {
       };
 
   /// Parses [value] tolerantly, returning `null` when it is not an object or
-  /// carries neither field — so an absent or junk `generatedBy` simply
+  /// carries neither field - so an absent or junk `generatedBy` simply
   /// disappears rather than failing the import.
   static BackupGeneratedBy? fromJson(Object? value) {
     final Map<String, dynamic>? map = backupJsonObject(value);
@@ -192,7 +192,7 @@ class BackupGeneratedBy {
 
 /// One configured source, tagged by [type]. This is a sealed hierarchy so the
 /// known types are exhaustive at compile time, while [UnknownBackupServer]
-/// absorbs any `type` this build doesn't recognise — that's what keeps an older
+/// absorbs any `type` this build doesn't recognise - that's what keeps an older
 /// reader (or Desktop) from crashing on a newer file's server type.
 ///
 /// Per-type fields are **all non-secret** by construction; see the file header.
@@ -203,8 +203,8 @@ sealed class BackupServer {
   /// server's reported name (falling back to the URL host) at export time.
   final String? displayName;
 
-  /// The stable type tag: `"jellyfin"`, `"subsonic"`, `"plex"`, `"local"`, or —
-  /// for [UnknownBackupServer] — whatever unrecognised string the file carried.
+  /// The stable type tag: `"jellyfin"`, `"subsonic"`, `"plex"`, `"local"`, or -
+  /// for [UnknownBackupServer] - whatever unrecognised string the file carried.
   String get type;
 
   /// Serializes this entry, always leading with `type` so the document is
@@ -267,7 +267,7 @@ class JellyfinBackupServer extends BackupServer {
         if (username != null) 'username': username,
       };
 
-  /// Returns `null` when `baseUrl` is missing/blank — a Jellyfin entry with no
+  /// Returns `null` when `baseUrl` is missing/blank - a Jellyfin entry with no
   /// address can't be restored, so it is dropped rather than half-imported.
   static JellyfinBackupServer? fromJson(Map<String, dynamic> json) {
     final String? baseUrl = _backupString(json['baseUrl']);
@@ -398,7 +398,7 @@ class LocalBackupServer extends BackupServer {
   }
 }
 
-/// A server entry whose `type` this build does not recognise — a future
+/// A server entry whose `type` this build does not recognise - a future
 /// provider, or a platform-specific type (e.g. `local` on Desktop). It is kept
 /// (not dropped) so the importer can skip it *with a notice*. The original
 /// object is preserved in [raw] so nothing is silently lost and the entry can
@@ -430,7 +430,7 @@ class UnknownBackupServer extends BackupServer {
 
 /// Non-secret user preferences read from `shared_preferences`. Every field is
 /// optional: a backup carries only the keys the user actually has, and a reader
-/// applies only the keys present (clamping/validating each — see
+/// applies only the keys present (clamping/validating each - see
 /// `backup_validation.dart`).
 class BackupPreferences {
   const BackupPreferences({
@@ -457,7 +457,7 @@ class BackupPreferences {
   /// Appearance preferences, or `null` when none are set.
   final BackupAppearancePreferences? appearance;
 
-  /// Serializes only the keys that are set, producing `{}` when nothing is —
+  /// Serializes only the keys that are set, producing `{}` when nothing is -
   /// exactly the "apply only the keys present" contract, in reverse.
   Map<String, dynamic> toJson() {
     final Map<String, dynamic>? cacheJson = cache?.toJson();
@@ -492,7 +492,7 @@ class BackupPreferences {
 }
 
 /// Offline-cache preferences. The numeric fields are stored verbatim here and
-/// clamped to the live ranges by `backup_validation.dart` on restore — never
+/// clamped to the live ranges by `backup_validation.dart` on restore - never
 /// pushed out of bounds by a hand-edited or newer file.
 class BackupCachePreferences {
   const BackupCachePreferences({

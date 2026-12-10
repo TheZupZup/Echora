@@ -6,7 +6,7 @@ import '../../../../l10n/l10n_context.dart';
 
 /// One line of lyrics, styled for its [emphasis].
 ///
-/// The single place a [LyricEmphasis] becomes type, colour, and weight — used by
+/// The single place a [LyricEmphasis] becomes type, colour, and weight - used by
 /// both the synced and the plain viewport, so a timed and an untimed line share
 /// their metrics and only differ where they genuinely should.
 ///
@@ -23,7 +23,7 @@ class LyricLineTile extends StatelessWidget {
     super.key,
   });
 
-  /// The line's text. May be empty — a deliberate blank between stanzas, which
+  /// The line's text. May be empty - a deliberate blank between stanzas, which
   /// keeps its vertical rhythm rather than collapsing.
   final String text;
 
@@ -33,7 +33,7 @@ class LyricLineTile extends StatelessWidget {
   /// leaves the line inert (plain lyrics, or a timed set's untimed leftovers),
   /// and the tile then claims no tap target and no button semantics.
   ///
-  /// Ignored for a blank line even when one is supplied — see [build].
+  /// Ignored for a blank line even when one is supplied - see [build].
   final VoidCallback? onTap;
 
   /// The smallest comfortable height for a seekable line. Lyric rows are short
@@ -57,7 +57,7 @@ class LyricLineTile extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final bool reduceMotion = MediaQuery.disableAnimationsOf(context);
     final Duration duration = reduceMotion ? Duration.zero : transition;
-    // A blank line is stanza rhythm, not content — and an `.lrc` can legally
+    // A blank line is stanza rhythm, not content - and an `.lrc` can legally
     // give one a timestamp (`[00:10.00]` with nothing after it), which
     // LyricsTextParser preserves. Such a row must stay pure spacing: seeking to
     // it would offer an unlabelled button with a "Play from this line" hint, and
@@ -69,7 +69,7 @@ class LyricLineTile extends StatelessWidget {
     Widget line = Row(
       children: <Widget>[
         // Plain lyrics have no active line, so they get no gutter at all and
-        // sit flush — the layout itself says "nothing here is highlighted".
+        // sit flush - the layout itself says "nothing here is highlighted".
         if (emphasis != LyricEmphasis.untimed)
           _ActiveMarker(
             active: !isBlank && emphasis == LyricEmphasis.active,
@@ -130,7 +130,7 @@ class LyricLineTile extends StatelessWidget {
   /// The line height every *timed* emphasis shares. Auto-follow animates the
   /// list to the active line while the rows are restyling, so any metric that
   /// differs between emphases changes row geometry mid-scroll and the target
-  /// slides out from under the animation. Holding leading — and size, below —
+  /// slides out from under the animation. Holding leading - and size, below -
   /// constant is what makes the follow land where it aimed.
   static const double _timedHeight = 1.35;
 
@@ -138,7 +138,7 @@ class LyricLineTile extends StatelessWidget {
   ///
   /// Emphasis is carried by opacity *and* weight, not opacity alone, so the
   /// active line stays dominant even where a bright cover pushes the contrast
-  /// around — and, with the marker and the selected semantics, survives a user
+  /// around - and, with the marker and the selected semantics, survives a user
   /// who can't distinguish the colours. It is deliberately *not* carried by
   /// size: every timed state shares one font size and one line height, so a line
   /// occupies exactly the same space whether or not it is the one playing.
@@ -186,7 +186,7 @@ class LyricLineTile extends StatelessWidget {
 
 /// The small accent pill marking the active line.
 ///
-/// It is a *redundant* cue — the line is already heavier and brighter — which is
+/// It is a *redundant* cue - the line is already heavier and brighter - which is
 /// what lets the active state survive a user who can't distinguish the colours.
 /// Its gutter is reserved whether or not it is drawn, so the lines never shift
 /// sideways as the marker moves down the song.
@@ -212,8 +212,8 @@ class _ActiveMarker extends StatelessWidget {
             width: LyricLineTile._markerWidth,
             height: LyricLineTile._markerHeight,
             decoration: BoxDecoration(
-              // The brand's energy accent — the same token the progress line
-              // and play button use — so the highlight reads as Linthra's.
+              // The brand's energy accent - the same token the progress line
+              // and play button use - so the highlight reads as Linthra's.
               color: colors.secondary,
               borderRadius: BorderRadius.circular(AppRadii.pill),
             ),

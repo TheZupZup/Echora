@@ -323,7 +323,7 @@ enum _PlaylistMenuAction { rename, delete }
 
 /// The empty Playlists state, worded for the situation: signed in to a server
 /// (your server playlists land here after a sync) vs not (create one, or sign in
-/// to import). A failed *load* is a separate state — see [_PlaylistsError].
+/// to import). A failed *load* is a separate state - see [_PlaylistsError].
 class _PlaylistsEmpty extends StatelessWidget {
   const _PlaylistsEmpty({required this.serverConnected});
 

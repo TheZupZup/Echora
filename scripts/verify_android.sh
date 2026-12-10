@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 #
-# verify_android.sh — run the same checks CI runs, locally.
+# verify_android.sh - run the same checks CI runs, locally.
 #
 # Order mirrors .github/workflows/ci.yml:
 #   flutter pub get --enforce-lockfile  ->  dart format (check)  ->
 #   flutter analyze  ->  flutter test  ->  secret & privacy scan
 #
 # If an Android SDK is available it additionally builds a debug APK. A missing
-# Android SDK only skips the APK build — it never fails verification. Any real
+# Android SDK only skips the APK build - it never fails verification. Any real
 # failure (pub get / format / analyze / tests / APK build) makes this script
 # exit non-zero.
 #
@@ -95,7 +95,7 @@ main() {
 
   # Also Flutter-independent, and the reason it is a check at all: a library
   # walk that drifts back onto the platform thread still compiles and still
-  # passes every test — it only shows up as an ANR on a real library (#346).
+  # passes every test - it only shows up as an ANR on a real library (#346).
   run_step "Android channel threading" \
     python3 scripts/check_android_channel_threading.py
   run_step "Android channel threading tooling tests" \

@@ -7,11 +7,11 @@ import 'local_audio_metadata.dart';
 /// name is kept because a bare content URI does not reliably expose a real title
 /// or file type; the MIME type is kept so an audio file the platform recognises
 /// by content (e.g. `audio/mpeg`) is still treated as audio even when its name
-/// lacks a known extension — the catalog needs both signals to recognise audio.
+/// lacks a known extension - the catalog needs both signals to recognise audio.
 ///
 /// [metadata] carries the audio tags the native walk extracted for this document
 /// (title/artist/album/duration/track number/disc number) and a `file://` URI to
-/// its cached embedded cover art, or null when none were available — an older
+/// its cached embedded cover art, or null when none were available - an older
 /// native build, an unreadable file, or a format with no tags. It is only a
 /// *hint*: [LocalTrackMapper] still falls back to the name when a field is
 /// missing, so a document without metadata indexes exactly as before (and shows
@@ -43,7 +43,7 @@ class SafAudioDocument {
   final String? mimeType;
 
   /// The audio tags the native side read for this document, or null when none
-  /// were available. See the class doc — purely a hint over the name fallback.
+  /// were available. See the class doc - purely a hint over the name fallback.
   final LocalAudioMetadata? metadata;
 }
 
@@ -71,7 +71,7 @@ class SafCueSheet {
 /// non-audio); [foldersVisited] counts the directories it successfully listed
 /// (the selected root plus any readable subfolders); [documents] are the audio
 /// ones; [readFailures] counts subfolders whose listing failed and were
-/// skipped — the scoped-storage / removable-SD signal that tells an empty
+/// skipped - the scoped-storage / removable-SD signal that tells an empty
 /// result apart from a permission problem.
 class SafScanResult {
   const SafScanResult({
@@ -101,7 +101,7 @@ class SafUnsupportedException implements Exception {
 }
 
 /// Lists the audio documents under an Android SAF `content://` tree URI using
-/// the platform content resolver — the scoped-storage-friendly way to read a
+/// the platform content resolver - the scoped-storage-friendly way to read a
 /// user-picked folder without any broad storage permission.
 ///
 /// This is the seam that lets a content-URI folder actually be scanned. The

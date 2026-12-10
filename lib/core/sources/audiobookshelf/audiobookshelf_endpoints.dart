@@ -13,20 +13,20 @@ import '../../native/api/audiobookshelf.dart' as rust;
 /// need and return a [Uri]. Nothing here performs I/O, logs, or holds state.
 ///
 /// Paths confirmed directly against Audiobookshelf's own server source
-/// (`server/Server.js`, `server/Auth.js`, `server/routers/ApiRouter.js`) —
+/// (`server/Server.js`, `server/Auth.js`, `server/routers/ApiRouter.js`) -
 /// see PR description for the exact references. The paths and the query are
 /// written in the Rust core (native/linthra_core/src/audiobookshelf/
 /// request.rs); a path is joined to the base URL and parsed here.
 abstract final class AudiobookshelfEndpoints {
   static rust.AbsPaths get _paths => rust.audiobookshelfPaths();
 
-  /// `GET /status` — public, unauthenticated. Confirms the address is a
+  /// `GET /status` - public, unauthenticated. Confirms the address is a
   /// reachable Audiobookshelf server (the response includes `app:
   /// "audiobookshelf"`) and returns its version, without needing credentials.
   /// Backs "Test connection".
   static Uri status(String baseUrl) => _join(baseUrl, _paths.status);
 
-  /// `POST /login` — exchanges a username + password for an access token
+  /// `POST /login` - exchanges a username + password for an access token
   /// (and, when the request carries the `x-return-tokens: true` header, a
   /// refresh token in the response body instead of only as an httpOnly
   /// cookie a mobile client can't use).
@@ -39,7 +39,7 @@ abstract final class AudiobookshelfEndpoints {
   /// pair has to replace it.
   static Uri refresh(String baseUrl) => _join(baseUrl, _paths.refresh);
 
-  /// `GET /api/libraries` — the signed-in user's accessible libraries.
+  /// `GET /api/libraries` - the signed-in user's accessible libraries.
   /// Requires the `Authorization: Bearer <accessToken>` header.
   static Uri libraries(String baseUrl) => _join(baseUrl, _paths.libraries);
 

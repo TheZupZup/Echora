@@ -11,11 +11,11 @@ import 'launcher_icon_service.dart';
 /// Each branding variant has its own alias in `AndroidManifest.xml`, all
 /// targeting `.MainActivity`; the native handler (`LauncherIconChannel.kt`)
 /// enables the chosen alias and disables the others via
-/// `PackageManager.setComponentEnabledSetting(..., DONT_KILL_APP)` — so the
+/// `PackageManager.setComponentEnabledSetting(..., DONT_KILL_APP)` - so the
 /// running process, the audio foreground service, notifications, and Android
 /// Auto are never interrupted.
 ///
-/// Off Android — or when the native handler isn't registered — every call is a
+/// Off Android - or when the native handler isn't registered - every call is a
 /// safe no-op returning `false`, mirroring how `MethodChannelSafFolderPicker`
 /// degrades, so callers never have to guard the platform split.
 class AndroidLauncherIconService implements LauncherIconService {

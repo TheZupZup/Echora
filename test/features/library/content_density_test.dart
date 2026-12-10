@@ -10,7 +10,7 @@ import 'package:linthra/features/library/widgets/artist_tile.dart';
 
 /// Desktop density (#384): a Linux window fits materially more of a library per
 /// screen, and a phone's rows do not move a pixel. The signal is the platform,
-/// not the width — an Android tablet in landscape is as wide as a desktop window
+/// not the width - an Android tablet in landscape is as wide as a desktop window
 /// and still driven by a thumb.
 final List<Artist> _artists = <Artist>[
   for (int i = 0; i < 12; i++)

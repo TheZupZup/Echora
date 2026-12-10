@@ -14,7 +14,7 @@ import 'local_audio_metadata.dart';
 import 'local_metadata_reader.dart';
 import 'mp4_box_guard.dart';
 
-/// Reads audio tags — and embedded cover art — from a real file on disk: the
+/// Reads audio tags - and embedded cover art - from a real file on disk: the
 /// desktop/Linux half of [LocalMetadataReader], where Android's SAF walk reads
 /// both natively.
 ///

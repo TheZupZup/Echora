@@ -11,8 +11,8 @@ import 'jellyfin_server_url.dart';
 /// This is the "authentication" concern, kept separate from settings storage
 /// (the `JellyfinSessionStore`) and from library fetching (the
 /// `JellyfinMusicSource`): it validates the URL, mints a stable device id, and
-/// asks the [JellyfinClient] to authenticate. It does not persist anything —
-/// the controller decides whether/where to store the session — so this stays a
+/// asks the [JellyfinClient] to authenticate. It does not persist anything -
+/// the controller decides whether/where to store the session - so this stays a
 /// pure coordinator that's trivial to test with a fake client.
 ///
 /// The password is passed straight through to the one auth call and is never
@@ -42,7 +42,7 @@ class JellyfinAuthenticator {
   /// [serverInfo], when known from a prior [testConnection], is carried into the
   /// session (server name/version/product) for display and diagnostics. When it
   /// is absent, sign-in reads `/System/Info/Public` itself so the session still
-  /// records the server's version — best-effort, since the auth call is the real
+  /// records the server's version - best-effort, since the auth call is the real
   /// gate and a public-info hiccup must not block a valid sign-in.
   ///
   /// Throws [JellyfinException] for a bad URL, missing username, or rejected

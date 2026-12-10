@@ -20,7 +20,7 @@ Future<void> main(List<String> arguments) async {
   // `linthra --version` on Linux, where the runner forwards its argv to this
   // entrypoint. Answered from the compiled [AppInfo.version], which is the
   // only copy of the version the shipped bundle carries, so the reply can
-  // never be a manifest's claim about a build rather than the build itself —
+  // never be a manifest's claim about a build rather than the build itself -
   // that is what makes it worth asking an *installed* package
   // (scripts/flatpak_launch_smoke.sh does exactly that).
   //
@@ -90,7 +90,7 @@ Future<void> main(List<String> arguments) async {
   //
   // A bootstrap that fails has already released whatever it managed to create
   // (see [bootstrapApplication]) and rethrows, so the app never reaches `runApp`
-  // half-initialized — and never leaves a database or socket behind either.
+  // half-initialized - and never leaves a database or socket behind either.
   final ApplicationHandle lifecycle = await bootstrapApplication(container);
 
   runApp(

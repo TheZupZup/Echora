@@ -1,4 +1,4 @@
-Linthra 0.1.12 — clean reinstalls and safer Android data handling.
+Linthra 0.1.12 - clean reinstalls and safer Android data handling.
 
 - Reinstalling Linthra no longer restores stale songs, settings, server state, or inaccessible folder references.
 - Switching from a debug APK to stable now starts with a clean library after uninstall.

@@ -56,8 +56,8 @@ Future<void> _open(
 ///
 /// Goes through a real pointer sequence rather than calling the reorder
 /// callback directly, so the framework's own index bookkeeping is part of what
-/// is under test. The travel deliberately overshoots the list — the drop index
-/// clamps to the end — which keeps the gesture readable and independent of row
+/// is under test. The travel deliberately overshoots the list - the drop index
+/// clamps to the end - which keeps the gesture readable and independent of row
 /// metrics, rather than tuned to land on a particular pixel.
 Future<void> _dragToEdge(
   WidgetTester tester, {
@@ -644,7 +644,7 @@ void main() {
       await _open(tester, controller);
       // Focus D, then drag B from the top past it. D is now one row higher, so
       // the chord has to follow D rather than stay on the index it used to sit
-      // at — which E has since slid into.
+      // at - which E has since slid into.
       await _focusHandle(tester, 2); // up next is [B, C, D, E]
       await _dragToEdge(tester, from: 0, toEnd: true);
       expect(controller.state.upNext.map((Track t) => t.id).toList(),

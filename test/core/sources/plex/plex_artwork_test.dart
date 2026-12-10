@@ -37,7 +37,7 @@ void main() {
         () {
       // Mirrors SubsonicArtwork.resolve(size:): the media-session cache asks for
       // a small, fast-to-decode cover, so a plain thumb resolves to a photo-
-      // transcode URL at the requested size — keeping Plex's media-session art
+      // transcode URL at the requested size - keeping Plex's media-session art
       // the same modest size as Subsonic's, not a full-resolution bitmap.
       final Uri? resolved = PlexArtwork.resolve(
         _reference('/library/metadata/123/thumb/1670000000'),
@@ -97,7 +97,7 @@ void main() {
 
     test('resolves a sizing-transcoder reference with its query intact', () {
       // The reference a mapper built for a query-carrying thumb: the encoded
-      // `?` must come back out as a real query — with the token merged in,
+      // `?` must come back out as a real query - with the token merged in,
       // not replacing the transcoder's own params.
       final Uri reference = _reference(
         '/photo/:/transcode?url=/library/metadata/123/thumb/167&width=200',
@@ -117,7 +117,7 @@ void main() {
         'resolves a transcoder reference whose url value PMS pre-encoded, '
         'end to end', () {
       // Built by the real mapper from the wire thumb, persisted, re-parsed,
-      // and resolved — the inner encoding must reach the final URL untouched:
+      // and resolved - the inner encoding must reach the final URL untouched:
       // no decode/re-encode may promote the url value's `&b=2` to a top-level
       // param or truncate the inner URL the transcoder fetches.
       const String nestedThumb = '/photo/:/transcode'

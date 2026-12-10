@@ -169,7 +169,7 @@ void main() {
         'once unreachable is remembered, the next resolve fails fast (no probe)',
         () async {
       // The core anti-stall behavior: a server that just failed isn't probed
-      // again for every following track — the second attempt skips the inner
+      // again for every following track - the second attempt skips the inner
       // resolver entirely and falls straight through to the caller's fallback.
       final reachability = CachingProviderReachability();
       final inner = _FakeInner(
@@ -249,7 +249,7 @@ void main() {
       );
       expect(inner.calls, 0, reason: 'offline must not hit the network');
       // Device-offline is judged fresh and never cached, so it doesn't poison
-      // the per-server memory — a reconnect probes straight away (next test).
+      // the per-server memory - a reconnect probes straight away (next test).
       expect(reachability.statusOf('jellyfin'), isNull);
     });
 

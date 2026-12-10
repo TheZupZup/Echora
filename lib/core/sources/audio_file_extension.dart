@@ -3,7 +3,7 @@
 /// Shared by the remote downloaders (Jellyfin, Subsonic) so the on-disk cache
 /// names a downloaded file sensibly. Returns `null` for unknown types; the audio
 /// engine sniffs the container regardless, so the extension is only a
-/// convenience — never relied on for correctness, and (security) it carries no
+/// convenience - never relied on for correctness, and (security) it carries no
 /// token, since a content type isn't a credential.
 abstract final class AudioFileExtension {
   /// The lowercase extension (without the dot) for [contentType], or `null` when

@@ -7,7 +7,7 @@
 /// logged or shown in the UI. [toString] deliberately redacts both so an
 /// accidental interpolation can't leak them into logs or error text.
 ///
-/// The user's password is *not* part of a session and is never stored — it is
+/// The user's password is *not* part of a session and is never stored - it is
 /// used once at sign-in to obtain the tokens and then discarded.
 class AudiobookshelfSession {
   const AudiobookshelfSession({
@@ -33,7 +33,7 @@ class AudiobookshelfSession {
   /// Secret refresh token, present only when the server returned one (it does
   /// so only when the sign-in request sends the `x-return-tokens: true`
   /// header a mobile client needs, since otherwise Audiobookshelf sets it as
-  /// an httpOnly cookie instead — not usable outside a browser). Never log
+  /// an httpOnly cookie instead - not usable outside a browser). Never log
   /// this. `null` means the session can't be silently refreshed and a future
   /// 401 requires a fresh sign-in.
   final String? refreshToken;

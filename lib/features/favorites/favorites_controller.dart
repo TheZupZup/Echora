@@ -10,7 +10,7 @@ import '../player/favorites_providers.dart';
 
 /// The favourited tracks to show in the Favorites view.
 ///
-/// Joins the favourite uri set (from [favoriteIdsProvider] — local-folder
+/// Joins the favourite uri set (from [favoriteIdsProvider] - local-folder
 /// favourites plus the Jellyfin server's set, which is the source of truth for
 /// remote tracks) against the offline catalog, matching on the
 /// provider-namespaced [Track.uri] so a same-id track from another provider is

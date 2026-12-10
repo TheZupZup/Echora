@@ -19,9 +19,9 @@ import 'method_channel_cdrom_toc_source.dart';
 /// ## It asks the drive, not the last snapshot
 ///
 /// [inspect] does not refuse a drive whose [OpticalDrive.disc] says `empty` or
-/// `otherMedia`. Detection cannot tell a damaged disc from an empty tray —
+/// `otherMedia`. Detection cannot tell a damaged disc from an empty tray -
 /// both properties it reads come from the same udev flag, which is written up
-/// in `docs/linux/optical-media.md` — and actually reading the disc is the only
+/// in `docs/linux/optical-media.md` - and actually reading the disc is the only
 /// thing that can. Short-circuiting on the snapshot would throw that away and
 /// hand the user "there is no disc" for a disc they are holding the case of.
 ///
@@ -35,7 +35,7 @@ import 'method_channel_cdrom_toc_source.dart';
 /// ## Every failure is a value
 ///
 /// [inspect] cannot throw, including when the disc leaves the drive while it
-/// is being read — the one failure this feature is guaranteed to meet in the
+/// is being read - the one failure this feature is guaranteed to meet in the
 /// field, because ejecting is a button on the hardware.
 class LinuxAudioCdTocService implements AudioCdTocService {
   LinuxAudioCdTocService({
@@ -49,7 +49,7 @@ class LinuxAudioCdTocService implements AudioCdTocService {
   ///
   /// Generous on purpose: a drive that has been idle has to spin up, focus and
   /// read the lead-in, which takes seconds on healthy media and longer on a
-  /// marginal disc. Unbounded is not an option — a drive struggling with a
+  /// marginal disc. Unbounded is not an option - a drive struggling with a
   /// scratched disc can retry for minutes, and a caller waiting on that has no
   /// way to tell it from a hang.
   static const Duration defaultReadDeadline = Duration(seconds: 20);
@@ -74,7 +74,7 @@ class LinuxAudioCdTocService implements AudioCdTocService {
   Future<AudioCdInspection> inspect(OpticalDrive drive) async {
     if (!isSupported) return const AudioCdInspection.unsupported();
     // The node came from UDisks2, not from a person, so this is a guard
-    // against a bug rather than against an attacker — but the thing on the
+    // against a bug rather than against an attacker - but the thing on the
     // other side of it is an open() on a device, and a guard there is cheap.
     if (!isPlausibleOpticalDeviceNode(drive.id)) {
       return const AudioCdInspection.driveUnavailable();

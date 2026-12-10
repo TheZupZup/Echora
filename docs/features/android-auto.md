@@ -4,7 +4,7 @@ How Linthra integrates with Android Auto, why a sideloaded build may not appear
 at first, how to test it on a real head unit or the Desktop Head Unit, and how to
 troubleshoot.
 
-> TL;DR — the most common reason Linthra "doesn't show up in Android Auto" is
+> TL;DR - the most common reason Linthra "doesn't show up in Android Auto" is
 > **not a bug in Linthra**: Android Auto hides media apps that were not installed
 > from the Play Store until you enable **Developer mode → Add unknown sources**
 > in the Android Auto settings. Linthra ships via F-Droid / GitHub Releases, so
@@ -15,7 +15,7 @@ troubleshoot.
 
 | Capability | Status |
 | --- | --- |
-| Listed as an Android Auto **media app** | ✅ (manifest + automotive descriptor; needs "unknown sources" for sideloaded builds — see below) |
+| Listed as an Android Auto **media app** | ✅ (manifest + automotive descriptor; needs "unknown sources" for sideloaded builds - see below) |
 | Browsable tree (Songs / Albums / Artists / Playlists / Favorites / Offline / Queue) | ✅ |
 | Album / artist grouping in the car | ✅ (derived from the synced catalog, same grouping as the phone) |
 | Play a track from the car; queue the rest | ✅ |
@@ -26,12 +26,12 @@ troubleshoot.
 | Tap a row in the car's Up Next list (skip-to-queue-item) | ✅ |
 | Shuffle / repeat from the car | ✅ |
 | Now-playing metadata (title / artist / album / artwork) | ✅ (Jellyfin / local / Subsonic / Plex covers; the Subsonic & Plex covers are fetched + cached to a private file so no credential reaches `artUri`) |
-| Offline / downloaded section | ✅ (user downloads only — smart pre-cache is not listed) |
+| Offline / downloaded section | ✅ (user downloads only - smart pre-cache is not listed) |
 | Cast-safe (no duplicate local playback while casting) | ✅ |
-| Search from Android Auto | ❌ (not implemented — [follow-up](#known-limitations)) |
+| Search from Android Auto | ❌ (not implemented - [follow-up](#known-limitations)) |
 | Folder grouping in the car | ❌ (Songs is a flat list; albums/artists are grouped) |
 | Recently added / smart mixes in the car | ❌ ([follow-up](#known-limitations)) |
-| Custom car screens / content-style hints | ❌ (intentionally — safe browsing only) |
+| Custom car screens / content-style hints | ❌ (intentionally - safe browsing only) |
 
 Linthra exposes a **standard `MediaBrowserService` + media session** via the
 [`audio_service`](https://pub.dev/packages/audio_service) plugin. There is no
@@ -49,14 +49,14 @@ recommended model for a media app.
   - the `com.ryanheise.audioservice.MediaButtonReceiver` for hardware /
     Bluetooth / Android Auto media-button intents;
   - the `com.google.android.gms.car.application` meta-data pointing at
-    `res/xml/automotive_app_desc.xml`, which declares `<uses name="media" />` —
+    `res/xml/automotive_app_desc.xml`, which declares `<uses name="media" />` -
     this is what makes Android Auto treat Linthra as a media app.
 - `android/app/.../MainActivity.kt` extends `AudioServiceActivity` (not the
   plain `FlutterActivity`) so the Flutter activity binds to the session.
 - `lib/main.dart` calls `connectMediaSession(...)` **before** `runApp(...)`, so
   the handler registers as the app's `main()` runs. When Android Auto starts the
   service cold (app never opened in this process), the same `main()` runs and the
-  browse tree is answerable from the persisted catalog/playlists/favourites — it
+  browse tree is answerable from the persisted catalog/playlists/favourites - it
   does **not** wait for any phone screen to be built.
 - `lib/core/services/media_browser_tree.dart` (`MediaBrowserTree`) is **pure
   Dart**: it builds the browse tree from the `MusicLibraryRepository`, a
@@ -65,12 +65,12 @@ recommended model for a media app.
   widget dependency, so it is fully unit-tested.
 - Albums and artists are **derived from the track catalog** (Linthra stores no
   album/artist ids), via the shared grouping in
-  `lib/core/catalog/library_grouping.dart` — the **same** grouping the in-app
+  `lib/core/catalog/library_grouping.dart` - the **same** grouping the in-app
   Library tabs use, so the car and the phone show identical albums/artists.
   Browsing reads only the local synced catalog; it never calls a remote server
   or mints a stream URL.
 - The **Offline** section reads `DownloadRepository.downloadedTrackIds()`, which
-  reports only **user-initiated downloads** — smart pre-cached tracks are
+  reports only **user-initiated downloads** - smart pre-cached tracks are
   deliberately not marked downloaded, so they never appear here (it mirrors the
   in-app Downloads screen exactly).
 - `lib/core/services/linthra_audio_handler.dart` (`LinthraAudioHandler`) is the
@@ -79,14 +79,14 @@ recommended model for a media app.
   selected item into a `PlaybackController.playTracks(...)` call. It also mirrors
   the controller's queue out as the session's **Up Next** list and maps a tapped
   queue row (`skipToQueueItem`) back onto the controller's history / up-next
-  jumps — so the car's queue stays in sync and is navigable without the handler
+  jumps - so the car's queue stays in sync and is navigable without the handler
   ever touching `just_audio` or the cast SDK.
 
 ### Transport controls & hardware buttons
 
-The car's Next / Previous / Play / Pause — whether tapped on the head-unit
+The car's Next / Previous / Play / Pause - whether tapped on the head-unit
 screen, pressed on the steering wheel, or sent over Bluetooth / a wired headset
-— all arrive as the same media-session callbacks (`onSkipToNext`,
+- all arrive as the same media-session callbacks (`onSkipToNext`,
 `onSkipToPrevious`, `onPlay`, …). audio_service forwards them to
 `LinthraAudioHandler`, which calls the matching `PlaybackController` method
 (`skipToNext`, `skipToPrevious`, `play`, `pause`, `seek`, `skipToQueueItem`).
@@ -100,19 +100,19 @@ repeat stay consistent however you press a button.
   Next / Previous and queue-row buttons live regardless of where you are in the
   queue.
 - While a track change is **opening** the next track, the session reports
-  `AudioProcessingState.buffering` — never `loading`. That distinction is not
+  `AudioProcessingState.buffering` - never `loading`. That distinction is not
   cosmetic: `loading` is the one value `audio_service` maps to
   `PlaybackStateCompat.STATE_CONNECTING`, which the platform defines as "this
-  session is connecting to a new destination". Android Auto reads it that way —
+  session is connecting to a new destination". Android Auto reads it that way -
   it shows its connecting placeholder, drops the progress it was drawing, and
-  **stops dispatching transport presses** — so a Next pressed during the change
+  **stops dispatching transport presses** - so a Next pressed during the change
   was acknowledged by the car and never reached Linthra. Since Linthra enters
   the controller's `loading` state on *every* track change (it publishes it
   while resolving the next track's playable URI, a network round trip on a
   remote source), that window covered most of the time a listener actually
   presses Next, which is what made the car's Next/Previous look unreliable
-  (#638). Buffering is also simply the truthful state — the item is being
-  prepared — and the session keeps reporting `playing` through the change, so
+  (#638). Buffering is also simply the truthful state - the item is being
+  prepared - and the session keeps reporting `playing` through the change, so
   the foreground service is held exactly as before. Bluetooth/headset and
   notification buttons never regressed with it: those arrive as media-button
   intents the session dispatches whatever state it is in.
@@ -120,7 +120,7 @@ repeat stay consistent however you press a button.
   `skipToPrevious` button only appears once a previous track exists and
   `skipToNext` only while one is queued, so no dead button is ever shown.
 - At a queue boundary (Next on the last track, Previous on the first) the action
-  is a safe no-op — the queue and the now-playing state are left untouched.
+  is a safe no-op - the queue and the now-playing state are left untouched.
 - Previous always steps to the previous track (it does not restart the current
   track first); there is no "double-press to go back" behaviour. The car gets
   the *shared* policy: `LinthraAudioHandler.skipToPrevious` calls
@@ -132,7 +132,7 @@ repeat stay consistent however you press a button.
 - The session handler is attached **once per process**
   (`connectMediaSession`). A second attach reuses the live handler rather than
   initialising `audio_service` again, which would leave two handlers mirroring
-  into the same session, and a handler that is detached is inert — a command
+  into the same session, and a handler that is detached is inert - a command
   still in flight across a reconnect can't drive a controller it no longer
   speaks for.
 
@@ -154,7 +154,7 @@ root
 
 Selecting a track plays it and queues the rest of **the list it was opened
 from** (the album's tracks for an album track, the artist's for an artist track,
-the playlist's for a playlist track, …) — exactly like tapping a track in that
+the playlist's for a playlist track, …) - exactly like tapping a track in that
 screen on the phone.
 A **Queue** row is the exception: picking it moves to that song within the
 current queue, like the car's Up Next list, and the song already playing stays
@@ -184,7 +184,7 @@ Stable media IDs:
 | Empty-state placeholder | `empty` |
 
 `<albumId>` / `<artistId>` are URL-safe, **opaque** grouping ids (a base64url
-token, or an `unknown-album` / `unknown-artist` sentinel) — never a name, path,
+token, or an `unknown-album` / `unknown-artist` sentinel) - never a name, path,
 or token.
 
 `<uriHash>` is the same opaque SHA-256 of the track uri that the Songs leaves
@@ -205,7 +205,7 @@ has left the list.
 Android Auto media items are deliberately **secret-free**:
 
 - A media item's **id** is built only from opaque catalog/track/playlist ids and
-  small integer indices — never a Jellyfin/Subsonic access token or an
+  small integer indices - never a Jellyfin/Subsonic access token or an
   authenticated stream URL.
 - `Track.uri` is the opaque `jellyfin:<id>` / `subsonic:<id>` scheme (or a local
   file/SAF path), not a stream URL. The **authenticated stream URL is minted
@@ -222,12 +222,12 @@ Android Auto media items are deliberately **secret-free**:
   along in artwork.
 - The diagnostic log (see below) prints only the **category** of a media id
   (e.g. `library`, `album`, `artist`, `playlist`, `favorite`, `offline`) and
-  small counts — never a raw id, title, URI, or token.
+  small counts - never a raw id, title, URI, or token.
 - Album/artist grouping ids and the cover-art URL never carry a token: browse
   art is the **token-free** `Track.artworkUri` (a public image endpoint, a
   private `file:`, or null). A credential-free reference (e.g. Subsonic's
   `subsonic-cover:<id>`) that hasn't been fetched to a local file is **dropped to
-  null** for browse rows rather than handed over unloadable — only the
+  null** for browse rows rather than handed over unloadable - only the
   now-playing cover is fetched and cached locally.
 
 ## Diagnostics / logging
@@ -242,16 +242,16 @@ adb logcat | grep Linthra.AndroidAuto
 
 You should see, in order:
 
-- `media session attached (Android Auto browser ready)` — `AudioService.init`
+- `media session attached (Android Auto browser ready)` - `AudioService.init`
   succeeded. If you instead see `media session init failed: <Type>`, the media
-  session never attached (so the app won't appear / won't browse) — investigate
+  session never attached (so the app won't appear / won't browse) - investigate
   that first.
-- `browse: root -> N children` — Android Auto bound and requested the root. If
+- `browse: root -> N children` - Android Auto bound and requested the root. If
   you never see a `browse:` line after connecting, Android Auto isn't binding
-  (usually the "unknown sources" gate — see troubleshooting).
-- `browse: albums -> N children` (or `library`, `artists`, `offline`, …) — a
+  (usually the "unknown sources" gate - see troubleshooting).
+- `browse: albums -> N children` (or `library`, `artists`, `offline`, …) - a
   category was opened; `N` tells you whether the catalog is populated.
-- `play: album-track resolved=true` — a selection resolved to something
+- `play: album-track resolved=true` - a selection resolved to something
   playable. `resolved=false` means a stale id resolved to nothing.
 
 Transport commands are breadcrumbed separately, under the `linthra.stability`
@@ -263,14 +263,14 @@ adb logcat | grep linthra.stability
 
 Those logcat lines are **debug builds only**. In a release build the same
 breadcrumbs are still recorded, in the bounded in-memory event log the "Report a
-bug" flow can attach — so a listener's report can carry them without a laptop.
+bug" flow can attach - so a listener's report can carry them without a laptop.
 
-- `skip command: next` / `skip command: previous` — a Next/Previous arrived
+- `skip command: next` / `skip command: previous` - a Next/Previous arrived
   through the media session. Android routes the car's on-screen control, a
   steering-wheel or Bluetooth button, a wired headset and the notification all
-  through the one session, so the specific transport isn't distinguishable —
+  through the one session, so the specific transport isn't distinguishable -
   what matters is that the command reached the app at all.
-- `play command: media-session` / `pause command: media-session` — the same for
+- `play command: media-session` / `pause command: media-session` - the same for
   play/pause.
 
 These are secret-free: a fixed label, never a track, id, URL or token.
@@ -289,7 +289,7 @@ on-device catalog, so it is empty until the app has synced at least once.
 
 ## Testing
 
-### A) Desktop Head Unit (DHU) — no car required
+### A) Desktop Head Unit (DHU) - no car required
 
 The DHU is Google's official Android Auto emulator and is the fastest way to
 verify the browse tree and playback from a desk.
@@ -319,7 +319,7 @@ Reference: <https://developer.android.com/training/cars/testing/dhu>
 Use the [manual checklist](#manual-checklist) below. You still need Developer
 mode → **Add unknown sources** enabled for a sideloaded build. If you only have
 five minutes, run the
-[track navigation smoke test](#track-navigation-smoke-test) instead — it is the
+[track navigation smoke test](#track-navigation-smoke-test) instead - it is the
 one that catches a broken Next/Previous.
 
 ## Manual checklist
@@ -329,36 +329,36 @@ one that catches a broken Next/Previous.
 3. Sign in / sync Jellyfin or Navidrome if you use one (so the catalog persists);
    download a couple of tracks for offline if you want to test the Offline row.
 4. Enable Android Auto **Developer mode → Add unknown sources** (sideloaded builds).
-5. Connect the phone to Android Auto (USB or wireless) — or start the DHU.
+5. Connect the phone to Android Auto (USB or wireless) - or start the DHU.
 6. Open the Android Auto **app launcher / media list** and confirm **Linthra
    appears**; open it.
-7. Browse **Songs** and play a track — confirm it starts and the rest of the list
+7. Browse **Songs** and play a track - confirm it starts and the rest of the list
    becomes up-next.
-8. Browse **Albums**, open an album, play a track — confirm the queue is that
+8. Browse **Albums**, open an album, play a track - confirm the queue is that
    album, in track order.
-9. Browse **Artists**, open an artist, play a track — confirm the queue is that
+9. Browse **Artists**, open an artist, play a track - confirm the queue is that
    artist's tracks.
 10. Browse **Playlists**, open a playlist, play a track (if you have any).
 11. Browse **Favorites** and play a track (if you have any liked tracks).
-12. Browse **Offline** and play a downloaded track (if you have any) — confirm it
+12. Browse **Offline** and play a downloaded track (if you have any) - confirm it
     plays (ideally with the phone offline, to prove no network is needed).
-13. Press the car / head-unit **Next** / **Previous** — confirm Linthra skips
+13. Press the car / head-unit **Next** / **Previous** - confirm Linthra skips
     correctly (Previous steps back; it does not restart the current track
     first). The [track navigation smoke test](#track-navigation-smoke-test)
     below covers this properly; run it on anything that touches the media
     session, the playback controller, or the queue.
-14. Open the car's **Up Next** list and tap a row — confirm playback jumps to it.
-15. Test **shuffle / repeat** and **Play / Pause** — confirm both stay in sync.
-16. **Lock the phone screen** and press car **Next** — confirm music keeps
+14. Open the car's **Up Next** list and tap a row - confirm playback jumps to it.
+15. Test **shuffle / repeat** and **Play / Pause** - confirm both stay in sync.
+16. **Lock the phone screen** and press car **Next** - confirm music keeps
     playing and skips correctly (no drop-out during the track change).
-17. Reopen Linthra on the phone — confirm it shows the **correct current track**
+17. Reopen Linthra on the phone - confirm it shows the **correct current track**
     and **no duplicate playback**.
 18. With a **Cast** session active, select a track (and press Next) from Android
     Auto and confirm **no duplicate audio starts on the phone** (it follows the
     receiver).
 19. On the car screen, confirm **no private server URL, token, or file path** is
     ever shown (only titles, artists, albums).
-20. Skim `adb logcat | grep Linthra.AndroidAuto` — confirm **no tokens or
+20. Skim `adb logcat | grep Linthra.AndroidAuto` - confirm **no tokens or
     authenticated stream URLs** appear (only category labels and counts).
 
 ## Track navigation smoke test
@@ -371,20 +371,20 @@ Takes about five minutes on a real head unit or the DHU.
 
 **Setup.** Install the build, open Linthra once on the phone, and start an album
 or playlist with **at least 3 tracks**. Leave a `adb logcat | grep -E
-"Linthra.AndroidAuto|linthra.stability"` running if you can — it is what turns a
+"Linthra.AndroidAuto|linthra.stability"` running if you can - it is what turns a
 "nothing happened" into a diagnosis.
 
 | # | Do this | Expect |
 | - | ------- | ------ |
 | 1 | Connect Android Auto and open Linthra's now-playing screen. | The current track, its artist/album, artwork, and a **running progress bar**. |
 | 2 | Press **Next** once. | Exactly **one** track forward. Title, artist, artwork and progress all follow within a second or so. |
-| 3 | Press **Next** three more times, roughly one press per second. | Three tracks forward — not two, not five. Every press lands even though each one starts a new track opening. |
+| 3 | Press **Next** three more times, roughly one press per second. | Three tracks forward - not two, not five. Every press lands even though each one starts a new track opening. |
 | 4 | Press **Previous** twice. | Two tracks back. Previous steps back; it does **not** restart the current track first. |
 | 5 | Pause, then press **Next**. | The track changes while still paused, and the card updates. It does not start playing on its own. |
 | 6 | Lock the phone, press **Next** on the head unit. | Music keeps playing and skips cleanly, with no drop-out across the change. |
 | 7 | Go to the **first** track and press **Previous**; go to the **last** and press **Next**. | Both are quiet no-ops. Nothing restarts, nothing jumps to the other end of the queue, and the buttons stay live. |
 | 8 | Turn **shuffle** on, press Next a few times; then **repeat-all**, then **repeat-one**. | Navigation follows the same order the phone shows. Repeat/shuffle state stays in sync between the car and the app. |
-| 9 | Disconnect Android Auto, wait a few seconds, reconnect, press **Next**. | One track forward. Not two — a reconnect must not leave a second handler taking the same press. |
+| 9 | Disconnect Android Auto, wait a few seconds, reconnect, press **Next**. | One track forward. Not two - a reconnect must not leave a second handler taking the same press. |
 | 10 | Disconnect Android Auto. Start playback from the phone, **then** connect. Press **Next**. | One track forward, with the session showing the track that was already playing. |
 | 11 | Open the car's **Up Next** list and tap a row. | Playback jumps to that row and the highlight moves to it. |
 | 12 | Back on the phone: use the **notification** Next/Previous, then a **Bluetooth/headset** button. | Both still work, and the car stays in sync with them. |
@@ -394,11 +394,11 @@ or playlist with **at least 3 tracks**. Leave a `adb logcat | grep -E
 that reaches the app records a `skip command: next` / `skip command: previous`
 breadcrumb. That is what separates the two very different causes:
 
-- **No breadcrumb** — the press never reached Linthra. The head unit swallowed
+- **No breadcrumb** - the press never reached Linthra. The head unit swallowed
   it, which is the #638 shape: check that the session is not sitting in
   `STATE_CONNECTING` (i.e. that a track change reports *buffering*, not
   *loading*).
-- **A breadcrumb, but no track change** — the command arrived and was a
+- **A breadcrumb, but no track change** - the command arrived and was a
   legitimate no-op: you are at a queue boundary, or the queue holds one track.
 
 ## Troubleshooting
@@ -415,7 +415,7 @@ breadcrumb. That is what separates the two very different causes:
    service have run at least once.
 3. **Confirm the session attached:** `adb logcat | grep Linthra.AndroidAuto`
    should show `media session attached`. If it shows `media session init
-   failed`, the media session isn't starting — that's the blocker.
+   failed`, the media session isn't starting - that's the blocker.
 4. **Re-install and reconnect.** Android Auto caches its media-app list; toggling
    the connection or restarting Android Auto refreshes it.
 
@@ -429,10 +429,10 @@ breadcrumb. That is what separates the two very different causes:
   a favourite / playlist / downloaded track that hasn't been synced to the
   on-device catalog is skipped.
 - **Offline** lists only **user-downloaded** tracks. Smart pre-cached tracks are
-  not counted as downloads, so they don't appear here — download a track from the
+  not counted as downloads, so they don't appear here - download a track from the
   app to see it in the car.
 - Check `adb logcat | grep Linthra.AndroidAuto` for `browse: albums -> 0
-  children` — that confirms the bind works but the catalog is empty.
+  children` - that confirms the bind works but the catalog is empty.
 
 ### Playback controls don't work
 
@@ -440,32 +440,32 @@ breadcrumb. That is what separates the two very different causes:
   track. `resolved=false` means a stale id resolved to nothing (re-open the
   category to refresh).
 - On Android 13+, the media notification (and some controls) require the
-  `POST_NOTIFICATIONS` runtime permission — grant it when prompted on first
+  `POST_NOTIFICATIONS` runtime permission - grant it when prompted on first
   launch, or in system app settings.
 
 ### Next / Previous doesn't change the song
 
-Work it in this order — the first step tells you which half of the path is at
+Work it in this order - the first step tells you which half of the path is at
 fault, and they need completely different fixes.
 
 1. **Did the command reach the app?** On a debug build,
    `adb logcat | grep linthra.stability` and press Next; a `skip command: next`
    line means it did. On a release build, ask for the same breadcrumbs through
    "Report a bug" with recent app events included.
-2. **No line at all** — the head unit never dispatched the press. That is the
+2. **No line at all** - the head unit never dispatched the press. That is the
    #638 failure: the session was reporting `PlaybackStateCompat.STATE_CONNECTING`
    (from `AudioProcessingState.loading`) for the whole of every track change,
    and Android Auto suspends its transport row in that state. A track change
    must report *buffering*. The notification and Bluetooth buttons keep working
    while this is broken, because a media-button intent is dispatched whatever
-   state the session is in — so "the car is broken but my headphones aren't" is
+   state the session is in - so "the car is broken but my headphones aren't" is
    the signature, not a coincidence.
-3. **A line, but no track change** — the command arrived and the controller made
+3. **A line, but no track change** - the command arrived and the controller made
    it a no-op. Check where you are in the queue: Next on the last track and
    Previous on the first are deliberate no-ops, and a one-track queue has
    nowhere to go. Next does not wrap even with repeat-all on; only auto-advance
    at the end of a track does.
-4. **Two track changes for one press** — something attached the session twice.
+4. **Two track changes for one press** - something attached the session twice.
    `connectMediaSession` attaches once per process and logs
    `media session already attached (reusing the live handler)` if it is asked
    again; a second `AudioService.init` would leave two handlers mirroring into
@@ -477,13 +477,13 @@ fault, and they need completely different fixes.
   selection are routed to the **single `PlaybackController`**, which has
   suspended the local engine for the duration of the cast session. So selecting
   a track or pressing play from the car updates the queue and the **cast
-  receiver** plays it — the phone does **not** start a second, duplicate stream.
+  receiver** plays it - the phone does **not** start a second, duplicate stream.
 - Ending the cast session returns playback to the phone **paused** at the
   receiver's last position, so nothing surprise-starts.
 
 ## Known limitations
 
-- **Sideloaded builds need "unknown sources"** (see above) — a device setting,
+- **Sideloaded builds need "unknown sources"** (see above) - a device setting,
   not something Linthra can change.
 - **Search from Android Auto is not implemented** (voice "play …" and the car's
   search box). It's a planned follow-up: the browse leaves already have stable,
@@ -516,7 +516,7 @@ fault, and they need completely different fixes.
   1. fetches the cover itself (Subsonic **server-downscaled** via its `size`
      param; Plex as the stored thumb) and caches the bytes to a private file,
      keyed by a hash of the credential-free reference (`subsonic-cover:` /
-     `plex-thumb:`) — never the URL;
+     `plex-thumb:`) - never the URL;
   2. **pre-warms** the now-playing + next few covers off the playback path
      (now-playing first, retrying a transient miss on the next queue change), so a
      cover is cached before its track reaches the now-playing card; if it lands
@@ -525,7 +525,7 @@ fault, and they need completely different fixes.
      double-pushes or loops) instead of waiting for the next playback tick;
   3. hands the session a credential-free **`content://` URI** for the cover via a
      `FileProvider` (`MediaArtworkFileProvider`, authority
-     `…linthra.mediaartwork`, serving only the hashed-filename cover cache —
+     `…linthra.mediaartwork`, serving only the hashed-filename cover cache -
      `res/xml/media_artwork_paths.xml`). The session loads `MediaItem.artUri` in
      its **own process**, which can read a `content://` URI (and `audio_service`
      also decodes it in-process) but **not** an app-private `file:` path. The
@@ -536,7 +536,7 @@ fault, and they need completely different fixes.
      would otherwise get a permission denial reading the URI from their own
      processes. `MediaArtworkFileProvider` overrides `openFile` to
      `grantUriPermission(<consumer>, uri, FLAG_GRANT_READ_URI_PERMISSION)` for
-     those well-known media hosts whenever Linthra itself opens a cover — which
+     those well-known media hosts whenever Linthra itself opens a cover - which
      `audio_service` does at metadata-publish time, just before the same URI is
      delivered to the consumers, so the **read** grant is already in place when
      they read it. Read-only, per-URI, best-effort, and never write.
@@ -545,10 +545,10 @@ fault, and they need completely different fixes.
     paths fixed playback smoothness (downscale + pre-warm + a synchronous handler)
     but the cover stayed blank, because Android Auto loads the art URI in its own
     process and can't read an app-private `file:` (nor an *ungranted*
-    `content://`) — Jellyfin's `http` cover works precisely because Android Auto
+    `content://`) - Jellyfin's `http` cover works precisely because Android Auto
     can fetch it. The granted `content://` gives Android Auto a readable cover
     without ever exposing a credential. **Still pending real-car confirmation.**
-  - **Privacy:** the `content://` path is `…/media_artwork/<sha256>.img` — no
+  - **Privacy:** the `content://` path is `…/media_artwork/<sha256>.img` - no
     username, password, token, salt, server URL, or auth query, anywhere in the
     URI, the filename, the metadata, logs, or the DB. A failed/slow fetch leaves
     the card art-less and never blocks playback.

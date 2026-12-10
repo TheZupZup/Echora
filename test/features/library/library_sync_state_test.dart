@@ -67,7 +67,7 @@ Future<void> _pumpLibrary(
   await tester.pumpWidget(
     ProviderScope(
       overrides: <Override>[
-        // An empty catalog — the case onboarding starts from.
+        // An empty catalog - the case onboarding starts from.
         musicLibraryRepositoryProvider
             .overrideWithValue(FakeMusicLibraryRepository()),
         jellyfinSyncControllerProvider
@@ -176,7 +176,7 @@ void main() {
 
     testWidgets('a finished sync falls back to the normal empty state',
         (tester) async {
-      // Success/error/idle are all "not syncing" — the screen must go back to
+      // Success/error/idle are all "not syncing" - the screen must go back to
       // its ordinary empty state rather than pinning a spinner.
       await _pumpLibrary(
         tester,

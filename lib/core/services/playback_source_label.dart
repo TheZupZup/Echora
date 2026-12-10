@@ -5,12 +5,12 @@ import '../sources/music_provider.dart';
 /// the now-playing source indicator.
 ///
 /// A logical track can have several source candidates, so the indicator must
-/// reflect the copy the resolver actually played — not the active/default
+/// reflect the copy the resolver actually played - not the active/default
 /// provider. The value is derived from the resolved track's opaque URI (which
 /// provider owns it) and the [PlaybackSource] the resolver reported (a cache hit
 /// vs a live stream vs an on-device file).
 ///
-/// Security: only fixed, non-identifying display names are ever returned —
+/// Security: only fixed, non-identifying display names are ever returned -
 /// "Navidrome", "Jellyfin", "Plex", "Local music", "Cache", or "Unknown
 /// source". A server URL, IP, username, token, or file path is never exposed.
 abstract final class PlaybackSourceLabel {
@@ -43,7 +43,7 @@ abstract final class PlaybackSourceLabel {
   /// sourceId`), without a track to go through.
   ///
   /// Same vocabulary as [of], exposed for the surfaces that talk about a
-  /// *source* rather than about the audio currently playing — the desktop
+  /// *source* rather than about the audio currently playing - the desktop
   /// sidebar's status indicators above all. Sharing the switch is the point:
   /// a sidebar and a now-playing line must never call one server by two names.
   static String forSourceId(String sourceId) {
@@ -70,7 +70,7 @@ abstract final class PlaybackSourceLabel {
     return forSourceId(sourceId);
   }
 
-  /// "Playing from X" — the full phrase the indicator shows.
+  /// "Playing from X" - the full phrase the indicator shows.
   static String phrase(
           {required String? trackUri, required PlaybackSource? source}) =>
       'Playing from ${of(trackUri: trackUri, source: source)}';

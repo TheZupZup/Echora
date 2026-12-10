@@ -10,7 +10,7 @@ import 'package:linthra/app/theme.dart';
 /// setting by default, and the light themes render for real.
 ///
 /// They did not used to be. The light themes were built alongside the dark ones
-/// and then never rendered — the app pinned `ThemeMode.dark` — so their tones
+/// and then never rendered - the app pinned `ThemeMode.dark` - so their tones
 /// silently drifted out of the accessible range: before this suite, Classic's
 /// `primaryBright` carried text buttons at 2.71:1 and its `accent` carried
 /// SnackBar action text at 1.65:1. That is what this suite exists to prevent
@@ -46,7 +46,7 @@ void main() {
     expect(
       ratio,
       greaterThanOrEqualTo(atLeast),
-      reason: '$reason — got ${ratio.toStringAsFixed(2)}:1, '
+      reason: '$reason - got ${ratio.toStringAsFixed(2)}:1, '
           'need ${atLeast.toStringAsFixed(1)}:1 '
           '($foreground on $background)',
     );
@@ -288,7 +288,7 @@ void main() {
 
     test('light and dark palettes are genuinely different tones', () {
       // Guards against a future variant being added to allLight by copying its
-      // dark entry — which is precisely the bug this PR fixes.
+      // dark entry - which is precisely the bug this PR fixes.
       for (final ({String id, BrandPalette palette}) variant in lightPalettes) {
         if (variant.id == 'blackwhite') {
           continue; // Pure black/white by design; asserted in brand_theme_test.
@@ -328,7 +328,7 @@ void main() {
 
     test('Classic keeps its Linthra hues in light mode', () {
       // "Accessible" must not mean "beige". Classic stays a violet identity
-      // paired with a warm orange energy accent — the same two hue families as
+      // paired with a warm orange energy accent - the same two hue families as
       // dark mode, only re-toned for light surfaces.
       final HSLColor violet =
           HSLColor.fromColor(BrandPalettes.classicLight.primary);

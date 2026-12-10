@@ -68,7 +68,7 @@ void main() {
     // Material composes its clamping default over RangeMaintainingScrollPhysics,
     // which is what holds a list's offset steady when content is removed or the
     // window is resized. Naming the physics without its parent would drop that
-    // everywhere — a jump on resize rather than a desktop improvement.
+    // everywhere - a jump on resize rather than a desktop improvement.
     for (final TargetPlatform platform in <TargetPlatform>[
       TargetPlatform.linux,
       TargetPlatform.android,
@@ -138,7 +138,7 @@ void main() {
   test('a mouse is not a drag device', () {
     // Press-and-move with a mouse means selecting, rubber-banding or dragging
     // a row to a playlist. A list that scrolled out from under that would make
-    // all three unusable — a mouse scrolls with its wheel.
+    // all three unusable - a mouse scrolls with its wheel.
     expect(
       const AppScrollBehavior().dragDevices,
       isNot(contains(PointerDeviceKind.mouse)),

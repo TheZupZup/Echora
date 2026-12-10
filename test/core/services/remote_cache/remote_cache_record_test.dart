@@ -8,7 +8,7 @@ import 'package:linthra/core/services/remote_cache/remote_cache_record.dart';
 
 const String _token = 'SUPER-SECRET-TOKEN';
 
-/// A live, in-memory entry whose stream URL carries a token — exactly the thing
+/// A live, in-memory entry whose stream URL carries a token - exactly the thing
 /// that must never reach the persisted record built from it.
 RemoteCacheEntry _entry(
   String uri, {
@@ -45,7 +45,7 @@ void main() {
       }
     });
 
-    test('copies only the credential-free key — never the stream URL', () {
+    test('copies only the credential-free key - never the stream URL', () {
       final RemoteCacheEntry entry = _entry('plex:101', now: now);
       final RemoteCacheRecord record = RemoteCacheRecord.fromEntry(
         entry,
@@ -71,7 +71,7 @@ void main() {
       }
     });
 
-    test('the JSON has only the opaque key and timestamps — no URL field', () {
+    test('the JSON has only the opaque key and timestamps - no URL field', () {
       final Map<String, dynamic> json = RemoteCacheRecord.fromEntry(
               _entry('jellyfin:abc', now: now),
               recordedAt: now,
@@ -102,7 +102,7 @@ void main() {
       expect(restored.expiresAt, expires);
     });
 
-    test('a restored record carries no stream URL — forcing a fresh resolve',
+    test('a restored record carries no stream URL - forcing a fresh resolve',
         () {
       // The persisted form has nowhere to keep a URL, so after a "restart"
       // (load from JSON) there is nothing stale to replay: only the key remains.

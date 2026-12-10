@@ -20,14 +20,14 @@ import '../../core/sources/music_provider.dart';
 /// before it existed) reads as nothing pending.
 ///
 /// Identity is the provider-namespaced [Track.uri] (`jellyfin:101`, a local
-/// path), matching the catalog re-key — so favouriting `jellyfin:101` can never
+/// path), matching the catalog re-key - so favouriting `jellyfin:101` can never
 /// be confused with `subsonic:101`. The local set already held uris (a local
 /// track's id *is* its path); the remote set held bare Jellyfin item ids.
 ///
 /// Versioning:
-///  * **v1** (`favorites_v1`) — bare ids: local paths in `local`, bare Jellyfin
+///  * **v1** (`favorites_v1`) - bare ids: local paths in `local`, bare Jellyfin
 ///    item ids in `remote`.
-///  * **v2** (`favorites_v2`) — provider-namespaced uris in both sets. Later
+///  * **v2** (`favorites_v2`) - provider-namespaced uris in both sets. Later
 ///    v2 documents also carry `owners` (uri scheme → account key): whose
 ///    remote hearts and queued writes they are. A v2 document without it was
 ///    written before owners were kept, so nothing says which account its
@@ -37,7 +37,7 @@ import '../../core/sources/music_provider.dart';
 ///
 /// A v1 store is migrated to uris on first load (the v1 key is left untouched so
 /// the data is recoverable). The remote set could only ever hold Jellyfin items
-/// — Subsonic/Plex don't support favouriting — so prefixing each bare id with
+/// - Subsonic/Plex don't support favouriting - so prefixing each bare id with
 /// the `jellyfin:` scheme is unambiguous and never mis-attributes a favourite.
 class SharedPreferencesFavoritesStore implements FavoritesStore {
   const SharedPreferencesFavoritesStore();

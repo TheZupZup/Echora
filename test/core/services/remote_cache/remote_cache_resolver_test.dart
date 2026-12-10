@@ -27,7 +27,7 @@ void main() {
       expect(inner.resolved, <String>['a']); // warmed once
 
       final ResolvedPlayable served = await resolver.resolve(track);
-      // Served from the warm cache — the inner resolver was NOT called again.
+      // Served from the warm cache - the inner resolver was NOT called again.
       expect(inner.resolved, <String>['a']);
       expect(served.uri.toString(), contains('n=1'));
       expect(served.source, PlaybackSource.streamingDirect);
@@ -102,7 +102,7 @@ void main() {
     });
 
     test('a local track always falls through to the inner resolver', () async {
-      // A local track has no cache key, so it is never served from the cache —
+      // A local track has no cache key, so it is never served from the cache -
       // it always delegates straight to the inner resolver.
       final FakeStreamResolver inner =
           FakeStreamResolver(source: PlaybackSource.localFile);

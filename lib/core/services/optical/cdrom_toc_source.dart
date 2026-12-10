@@ -8,7 +8,7 @@ const int cdDataTrackControlFlag = 0x04;
 /// data session that follows it: 152 seconds, in frames.
 ///
 /// On a CD-Extra the data track's start position is *not* where the audio
-/// stops — the run-out, the second session's lead-in and its pre-gap all sit in
+/// stops - the run-out, the second session's lead-in and its pre-gap all sit in
 /// between. Treating the data track's start as the last audio track's end
 /// would add two and a half minutes of silence to it.
 const int cdXaInterval = (60 + 90 + 2) * 75;
@@ -59,8 +59,8 @@ class CdromTocException implements Exception {
 /// One entry of a disc's table of contents, exactly as the drive reported it.
 ///
 /// Undecoded on purpose: this is the platform's answer, and every rule about
-/// what it *means* — which tracks are playable, where each one ends, how long
-/// it runs — is applied above it by pure functions that fixtures can drive.
+/// what it *means* - which tracks are playable, where each one ends, how long
+/// it runs - is applied above it by pure functions that fixtures can drive.
 @immutable
 class RawCdTocTrack {
   const RawCdTocTrack({
@@ -148,7 +148,7 @@ class RawCdToc {
   ///
   /// Deliberately undecoded bytes rather than parsed strings. CD-Text is a
   /// stream of 18-byte packs with CRCs, continuations and a character-set
-  /// declaration, and every one of those is a place to get it wrong — so the
+  /// declaration, and every one of those is a place to get it wrong - so the
   /// decoding happens in Dart, under test, instead of in the platform half
   /// where no fixture can reach it.
   final Uint8List? cdText;

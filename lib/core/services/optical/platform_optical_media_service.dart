@@ -10,7 +10,7 @@ import 'unsupported_optical_media_service.dart';
 /// The one place that knows about the platform split, mirroring
 /// [PlatformAudioOutputDeviceService] and [PlatformShareService]. Linux gets
 /// [LinuxOpticalMediaService], which reads UDisks2 over D-Bus; every other
-/// platform — **Android above all** — gets
+/// platform - **Android above all** - gets
 /// [UnsupportedOpticalMediaService] and never loads a line of the Linux
 /// implementation, never opens a bus and never gains a permission.
 ///

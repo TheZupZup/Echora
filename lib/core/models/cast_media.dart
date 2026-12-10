@@ -2,13 +2,13 @@ import '../services/cast/cast_media_access.dart';
 
 /// A track resolved into something a cast receiver (e.g. a Chromecast) can
 /// fetch and play. The receiver pulls the bytes itself over the network, so
-/// [url] must be a reachable `http`/`https` URL — never a `file://` path, which
+/// [url] must be a reachable `http`/`https` URL - never a `file://` path, which
 /// is why on-device files cannot be cast.
 ///
 /// Security: [url] may embed an access token in its query (a Jellyfin stream URL
 /// does). It is resolved on demand at cast time, handed straight to the cast
 /// session, and never persisted. [toString] redacts the query and any userinfo
-/// so the URL cannot leak into a log or error message — only the host and path
+/// so the URL cannot leak into a log or error message - only the host and path
 /// survive, mirroring how [JellyfinSession] redacts its token.
 ///
 /// [access] says what that URL actually delegates: a capability for this one
@@ -45,7 +45,7 @@ class CastMedia {
   final Duration? duration;
 
   /// What handing [url] to a receiver delegates, as declared by the source that
-  /// minted it. Defaults to [CastMediaAccess.undeclared] — the widest reading —
+  /// minted it. Defaults to [CastMediaAccess.undeclared] - the widest reading -
   /// so a source that says nothing is never mistaken for a safe one.
   final CastMediaAccess access;
 

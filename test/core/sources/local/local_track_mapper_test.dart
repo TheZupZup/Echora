@@ -4,7 +4,7 @@ import 'package:linthra/core/sources/local/local_track_mapper.dart';
 import 'package:linthra/core/sources/local/saf_document_lister.dart';
 
 void main() {
-  group('LocalTrackMapper.fromPath — filename/folder fallback', () {
+  group('LocalTrackMapper.fromPath - filename/folder fallback', () {
     test('uses the file name without extension as the title', () {
       final track = LocalTrackMapper.fromPath('/music/Holocene.mp3');
       expect(track.title, 'Holocene');
@@ -92,7 +92,7 @@ void main() {
     });
   });
 
-  group('LocalTrackMapper.fromPath — tags override the fallback', () {
+  group('LocalTrackMapper.fromPath - tags override the fallback', () {
     test('tag fields win over filename/folder, each independently', () {
       final track = LocalTrackMapper.fromPath(
         '/music/Folder Artist/Folder Album/01 - Folder Title.mp3',
@@ -145,7 +145,7 @@ void main() {
 
     // Issue #281: local files have no server to mint a stable album id, so
     // albumId always stays null and grouping uses the name-based tiers.
-    test('never sets an albumId — there is no stable local album id', () {
+    test('never sets an albumId - there is no stable local album id', () {
       final tagged = LocalTrackMapper.fromPath(
         '/music/Artist/Album/01 - Song.mp3',
         scanRoot: '/music',
@@ -160,7 +160,7 @@ void main() {
     });
 
     test('carries the embedded album-artist tag as albumArtistName', () {
-      // A real, stable local value straight off the file's own tag — so a
+      // A real, stable local value straight off the file's own tag - so a
       // tagged collaboration album groups correctly for local files too.
       final track = LocalTrackMapper.fromPath(
         '/music/song.mp3',
@@ -185,7 +185,7 @@ void main() {
         metadata: const LocalAudioMetadata(albumArtist: '   '),
       );
       final untagged = LocalTrackMapper.fromPath('/music/song.mp3');
-      // Never derived from a folder name — only a real tag counts.
+      // Never derived from a folder name - only a real tag counts.
       final folderOnly = LocalTrackMapper.fromPath(
         '/music/Artist/Album/song.mp3',
         scanRoot: '/music',
@@ -273,7 +273,7 @@ void main() {
     });
   });
 
-  group('LocalTrackMapper — embedded cover art', () {
+  group('LocalTrackMapper - embedded cover art', () {
     final Uri art = Uri.parse(
       'file:///data/user/0/app/cache/linthra_local_artwork/abc123.img',
     );

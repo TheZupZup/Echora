@@ -17,7 +17,7 @@ import '../player/fake_playback_controller.dart';
 /// "Show album" has to lead somewhere (#386).
 ///
 /// The folder browser lists a server's tree on demand, so it happily shows a
-/// well-tagged track the flat catalog has never seen — browsed before a sync,
+/// well-tagged track the flat catalog has never seen - browsed before a sync,
 /// or from a library the user never synced at all. The album page resolves its
 /// id against that catalog alone, so offering the action there drops the user
 /// on "Album not found" straight after they picked a song that plays fine.

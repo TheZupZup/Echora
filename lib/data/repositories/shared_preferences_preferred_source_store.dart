@@ -7,7 +7,7 @@ import '../../core/repositories/preferred_source_store.dart';
 /// A [PreferredSourceStore] backed by `shared_preferences`.
 ///
 /// The preferred provider order is a tiny list of non-secret source ids, so a
-/// single JSON string under one key is plenty — no token, URL, or library
+/// single JSON string under one key is plenty - no token, URL, or library
 /// content is ever written here. A corrupt or absent value reads as "no
 /// preference yet" rather than throwing, so a storage hiccup can never break
 /// library loading or playback.

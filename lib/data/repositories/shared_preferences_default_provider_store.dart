@@ -5,7 +5,7 @@ import '../../core/repositories/default_provider_store.dart';
 /// A [DefaultProviderStore] backed by `shared_preferences`.
 ///
 /// The explicit default is a single non-secret source id, so one string under
-/// one key is plenty — no token, URL, or library content is ever written here.
+/// one key is plenty - no token, URL, or library content is ever written here.
 /// An absent (or empty) value reads as **Automatic** (`null`) rather than
 /// throwing, so a storage hiccup can never break library loading or playback.
 class SharedPreferencesDefaultProviderStore implements DefaultProviderStore {

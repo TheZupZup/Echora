@@ -8,12 +8,12 @@
 //!
 //! * **Accent folding.** `Björk` and `bjork` must find each other (#336).
 //!   A byte-prefix search already happened to work when the accent came last
-//!   (`beyonce` → `beyoncé`), which made the gap easy to miss — but an accent in
+//!   (`beyonce` → `beyoncé`), which made the gap easy to miss - but an accent in
 //!   the middle of a word had no chance.
 //! * **Combining marks.** The same text can arrive precomposed (`ö`, one char)
 //!   or decomposed (`o` + U+0308, two chars). Splitting on "not alphanumeric"
 //!   treated the mark as a separator, so `Mötley` written the second way became
-//!   the two tokens `mo` and `tley` — the word was not merely unaccented, it was
+//!   the two tokens `mo` and `tley` - the word was not merely unaccented, it was
 //!   shredded. Marks now stay attached and fold away with the letter.
 //!
 //! ## What the fold covers, and what it does not
@@ -28,7 +28,7 @@
 //! types the "unaccented" spelling of a name, so folding them would be
 //! inventing a behaviour nobody asked for. Vietnamese, which stacks marks
 //! beyond Latin Extended-A, folds only as far as its precomposed characters
-//! reach — the decomposed form folds fully through the combining-mark rule.
+//! reach - the decomposed form folds fully through the combining-mark rule.
 //!
 //! This is why the crate still has no dependencies. A full Unicode
 //! normalization crate would buy correctness for scripts the fold intentionally

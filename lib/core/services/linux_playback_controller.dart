@@ -55,7 +55,7 @@ const Map<String, String> linuxMpvProperties = <String, String>{
 /// before it builds a controller (`tool/linux_audio_backend_smoke.dart`), and
 /// `LinuxAudioOutputDeviceService` sets `audio-device` when the listener picks
 /// an output. Merging rather than assigning keeps both working whichever order
-/// they land in — and keeps the smoke honest: it exercises the same cache
+/// they land in - and keeps the smoke honest: it exercises the same cache
 /// configuration production uses, with only the output device swapped.
 Map<String, String> resolveLinuxMpvProperties(Map<String, String> configured) =>
     <String, String>{...linuxMpvProperties, ...configured};

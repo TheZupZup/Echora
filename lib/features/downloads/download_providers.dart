@@ -76,8 +76,8 @@ final downloadedTracksProvider = Provider<AsyncValue<List<Track>>>((ref) {
       .whenData((DownloadCatalog catalog) => catalog.downloaded);
 });
 
-/// The catalog tracks that are queued, downloading, or failed — i.e. not yet
-/// finished — recomputed whenever the status map changes. Ordered downloading →
+/// The catalog tracks that are queued, downloading, or failed - i.e. not yet
+/// finished - recomputed whenever the status map changes. Ordered downloading →
 /// queued → failed (then by id) so active work sits on top and the order is
 /// stable across rebuilds. Powers the Downloads screen's "In progress" section,
 /// which makes the bounded-parallel caching visible (and cancel/retry reachable)
@@ -110,7 +110,7 @@ final cacheEntriesByKeyProvider = Provider<Map<String, CachedTrack>>((ref) {
 });
 
 /// The provider-aware cache keys ([CachedTrack.cacheKey]) of tracks that have an
-/// offline copy on disk (a downloaded or pre-cached copy with managed bytes) —
+/// offline copy on disk (a downloaded or pre-cached copy with managed bytes) -
 /// the safe, in-memory signal playback candidate ordering uses to favour
 /// cache/local copies, without a disk scan or any path/URL. Keyed by cache key
 /// (not bare id), so a download of `subsonic:101` never makes `jellyfin:101` look
@@ -184,7 +184,7 @@ final smartPrecacheEnabledProvider =
 final remoteTrackDownloaderOverride =
     remoteTrackDownloaderProvider.overrideWith((ref) {
   // Read (not watch) the live sources lazily at fetch time, mirroring the
-  // playback resolver — so the downloader is built once and signing in/out
+  // playback resolver - so the downloader is built once and signing in/out
   // doesn't rebuild it (which would reset in-flight download state).
   final http.Client Function() transport =
       ref.read(serverDownloadTransportProvider);

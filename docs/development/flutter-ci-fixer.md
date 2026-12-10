@@ -24,8 +24,8 @@ flutter test
 
 Two repository Actions secrets are required:
 
-- `OPENAI_API_KEY` — used only by the read-token Codex repair job.
-- `CI_FIXER_GITHUB_TOKEN` — a dedicated fine-grained GitHub token used only by the separate publication job.
+- `OPENAI_API_KEY` - used only by the read-token Codex repair job.
+- `CI_FIXER_GITHUB_TOKEN` - a dedicated fine-grained GitHub token used only by the separate publication job.
 
 The publication token must be able to push branches and create/comment on pull requests. For a fine-grained personal access token, grant repository access to Linthra with **Contents: read/write**, **Pull requests: read/write**, and **Issues: read/write**. Do not give this token to the Codex job.
 

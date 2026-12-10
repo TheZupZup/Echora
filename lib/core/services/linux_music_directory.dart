@@ -6,7 +6,7 @@ import '../platform/host_platform.dart';
 import 'xdg_user_dirs.dart';
 
 /// Resolves the Linux XDG Music directory (`$XDG_MUSIC_DIR`) to *suggest* as
-/// the starting folder in the desktop folder chooser — this never scans a
+/// the starting folder in the desktop folder chooser - this never scans a
 /// folder itself, and the user remains free to navigate anywhere else in the
 /// chooser.
 ///
@@ -14,13 +14,13 @@ import 'xdg_user_dirs.dart';
 /// [XdgUserDirs]) instead of assuming `~/Music`, so a localized or
 /// user-renamed Music directory (`~/Musique`, `~/My Music`, a directory with
 /// non-ASCII characters, ...) is suggested correctly. No shell is ever
-/// invoked — the config file is read and parsed as plain text.
+/// invoked - the config file is read and parsed as plain text.
 ///
-/// Resolution fails safe to `null` — "suggest nothing, let the chooser fall
-/// back to its own default" — whenever the result can't be trusted: off
+/// Resolution fails safe to `null` - "suggest nothing, let the chooser fall
+/// back to its own default" - whenever the result can't be trusted: off
 /// Linux, no `$HOME` in the environment, no config file, no `XDG_MUSIC_DIR`
 /// entry, a value in a form `xdg-user-dirs` doesn't itself write, the entry
-/// disabled (pointing at `$HOME` itself — `xdg-user-dirs`'s own way of saying
+/// disabled (pointing at `$HOME` itself - `xdg-user-dirs`'s own way of saying
 /// "no separate Music folder"), or a resolved directory that doesn't actually
 /// exist.
 class LinuxMusicDirectory {

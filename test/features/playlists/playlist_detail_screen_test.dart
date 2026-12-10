@@ -95,7 +95,7 @@ Future<InMemoryPlaylistStore> _seededStore({
 
 /// Drags the track row at [from] by its handle past the end of the list.
 ///
-/// Overshoots deliberately — the drop index clamps to the last slot — so the
+/// Overshoots deliberately - the drop index clamps to the last slot - so the
 /// gesture reads as "drag it to the bottom" and does not depend on row metrics.
 Future<void> _dragToEnd(WidgetTester tester, {required int from}) async {
   final Finder handles = find.byIcon(Icons.drag_handle);

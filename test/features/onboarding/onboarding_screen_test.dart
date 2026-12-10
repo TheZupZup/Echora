@@ -39,8 +39,8 @@ void main() {
 
   testWidgets('welcome survives a viewport shorter than its own padding',
       (tester) async {
-    // A split-screen window — or any embedding that reports a viewport smaller
-    // than the page's vertical padding — used to drive the welcome's minimum
+    // A split-screen window - or any embedding that reports a viewport smaller
+    // than the page's vertical padding - used to drive the welcome's minimum
     // height negative, and a non-normalized BoxConstraints asserts on build.
     // The page must lay out and stay readable instead.
     tester.view.physicalSize = const Size(400, 40);

@@ -97,7 +97,7 @@ final smartMixesProvider = FutureProvider<List<SmartMixSummary>>((ref) async {
   ];
 });
 
-/// The resolved tracks for one mix. Auto-disposed so each visit recomputes —
+/// The resolved tracks for one mix. Auto-disposed so each visit recomputes -
 /// which gives the random mix a fresh shuffle every time it's opened while
 /// keeping it stable for the duration of that visit.
 final smartPlaylistTracksProvider = FutureProvider.autoDispose

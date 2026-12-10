@@ -25,7 +25,7 @@ TrackSourceCandidate _candidate(
     );
 
 void main() {
-  group('LogicalTrack.displayArtworkUri — deterministic best-available cover',
+  group('LogicalTrack.displayArtworkUri - deterministic best-available cover',
       () {
     test('uses the preferred copy\'s own artwork when it has some', () {
       final LogicalTrack row = LogicalTrack(<TrackSourceCandidate>[
@@ -76,7 +76,7 @@ void main() {
     });
   });
 
-  group('LogicalTrack.displayTrack — primary identity, best cover', () {
+  group('LogicalTrack.displayTrack - primary identity, best cover', () {
     test('keeps the primary id and uri but fills in the fallback cover', () {
       final LogicalTrack row = LogicalTrack(<TrackSourceCandidate>[
         _candidate('subsonic', id: 's'),

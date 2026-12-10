@@ -7,13 +7,13 @@ import 'subsonic_auth.dart';
 /// server (such as Navidrome).
 ///
 /// Every request goes through this interface, so the rest of the app
-/// (authenticator, source, settings) depends only on it — never on `http`,
+/// (authenticator, source, settings) depends only on it - never on `http`,
 /// URLs, the auth query, or JSON. That keeps networking swappable and lets
 /// tests drive the whole feature with a fake client and canned responses.
 ///
 /// Implementations throw a [SubsonicException] (with a friendly message and a
-/// [SubsonicErrorKind]) for every failure — including a Subsonic error returned
-/// *inside a 200 response* — and must never put the password, salt, or token
+/// [SubsonicErrorKind]) for every failure - including a Subsonic error returned
+/// *inside a 200 response* - and must never put the password, salt, or token
 /// into an exception, log, or any other output.
 abstract interface class SubsonicClient {
   /// Confirms [baseUrl] is a reachable Subsonic server that accepts the given
@@ -84,7 +84,7 @@ abstract interface class SubsonicClient {
   /// activity panel shows this client), `submission: true` records a completed
   /// play (play count / last played / configured scrobble forwarding).
   ///
-  /// Throws a [SubsonicException] on failure — including a server that
+  /// Throws a [SubsonicException] on failure - including a server that
   /// doesn't support scrobbling, which answers with a Subsonic error
   /// envelope; the *caller* (the playback reporter) treats every failure as
   /// best-effort and swallows it. The credential is woven into the request
@@ -96,7 +96,7 @@ abstract interface class SubsonicClient {
   });
 
   /// The song ids the signed-in user has starred (favourited), read from
-  /// `getStarred2` (the ID3 starred list). Only songs are returned — Linthra
+  /// `getStarred2` (the ID3 starred list). Only songs are returned - Linthra
   /// mirrors track hearts, not album/artist stars.
   Future<Set<String>> getStarredSongIds(SubsonicSession session);
 
@@ -106,7 +106,7 @@ abstract interface class SubsonicClient {
   /// Removes the star (favourite) from the song [songId] via `unstar`.
   Future<void> unstar(SubsonicSession session, String songId);
 
-  /// The signed-in user's playlists — id + name only, without entries. Contents
+  /// The signed-in user's playlists - id + name only, without entries. Contents
   /// are fetched per-playlist with [getPlaylistSongIds].
   Future<List<SubsonicPlaylistDto>> getPlaylists(SubsonicSession session);
 

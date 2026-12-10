@@ -27,7 +27,7 @@ void main() {
     });
 
     test('the server version/product are not secret and survive toString', () {
-      // They are display/diagnostics fields, so they may appear in toString —
+      // They are display/diagnostics fields, so they may appear in toString -
       // unlike the token, which must stay redacted.
       final String text = _session.toString();
       expect(text, contains('10.9.11'));

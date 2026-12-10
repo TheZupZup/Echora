@@ -19,13 +19,13 @@ import 'bug_report_email.dart';
 /// "Report a bug" and "Email support" open the user's mail app through a
 /// `mailto:` link (the bug action prefills a recipient, subject, and a fill-in
 /// body for Google Play closed testers); the privacy policy opens in the
-/// browser. All go through the shared [externalLinkLauncherProvider] — the same
-/// seam the rest of the About page and the diagnostics "Report a bug" flow use —
+/// browser. All go through the shared [externalLinkLauncherProvider] - the same
+/// seam the rest of the About page and the diagnostics "Report a bug" flow use -
 /// so every launch is an explicit tap and widget tests stay plugin-free.
 ///
 /// "Copy app info" is kept separate from the email flow: it copies a short,
 /// paste-ready app-info block (built by [AppInfoReport]) to the clipboard and
-/// confirms with a snackbar. It sends nothing and collects no personal data —
+/// confirms with a snackbar. It sends nothing and collects no personal data -
 /// only the app version and, on Android, the OS version, with blank prompts the
 /// tester fills in.
 class SupportSection extends ConsumerWidget {
@@ -34,7 +34,7 @@ class SupportSection extends ConsumerWidget {
   /// Where support and privacy questions go (also the contact in PRIVACY.md).
   static const String _supportEmail = 'support@linthra.ca';
 
-  /// The privacy policy, served from the repository — the same `blob/main` form
+  /// The privacy policy, served from the repository - the same `blob/main` form
   /// the License link on this page uses, so it tracks the released branch.
   static const String _privacyPolicyUrl =
       'https://github.com/thezupzup/linthra/blob/main/PRIVACY.md';
@@ -115,7 +115,7 @@ class SupportSection extends ConsumerWidget {
 
   /// Opens [url] through the shared launcher, falling back to a snackbar if the
   /// platform can't (the launcher never throws). The messenger is captured
-  /// before the await so we don't touch [context] across an async gap — the same
+  /// before the await so we don't touch [context] across an async gap - the same
   /// guard the About page's own link rows use.
   Future<void> _open(BuildContext context, WidgetRef ref, Uri url) async {
     final AppLocalizations l10n = context.l10n;
@@ -130,12 +130,12 @@ class SupportSection extends ConsumerWidget {
   }
 
   /// Copies a short, paste-ready app-info block to the clipboard and confirms
-  /// with a snackbar — the low-friction path for a tester to attach useful
+  /// with a snackbar - the low-friction path for a tester to attach useful
   /// details to a bug report. The block is assembled by [AppInfoReport] from the
   /// app version and, on Android, the OS version; nothing is sent and no
   /// personal data, server URL, token, username, or path is included. The
   /// messenger is captured before the await so we don't touch [context] across
-  /// an async gap — the same guard the link rows use.
+  /// an async gap - the same guard the link rows use.
   Future<void> _copyAppInfo(BuildContext context) async {
     final AppLocalizations l10n = context.l10n;
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);

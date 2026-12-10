@@ -24,7 +24,7 @@ typedef DBusClientFactory = DBusClient Function();
 /// name, the exported object, and the subscription that keeps it current.
 ///
 /// [MprisPlayerObject] does the translating; this class does the owning. The
-/// split matters for shutdown as much as for testing — a media player that
+/// split matters for shutdown as much as for testing - a media player that
 /// leaves `org.mpris.MediaPlayer2.linthra` on the bus after it exits leaves a
 /// ghost in every shell that was listening.
 class MprisMediaSession implements MediaSession {
@@ -148,7 +148,7 @@ class MprisMediaSession implements MediaSession {
   /// Diffed rather than emitted per tick: the state stream also carries position
   /// updates, and a signal several times a second per listening shell is exactly
   /// the kind of chatter that makes a player unpleasant to have on a desktop.
-  /// `Position` is not in the diff at all — the spec has shells extrapolate it
+  /// `Position` is not in the diff at all - the spec has shells extrapolate it
   /// and listen for `Seeked` instead, which the player object emits.
   void _start(PlaybackController controller) {
     Map<String, DBusValue> previous =
@@ -231,7 +231,7 @@ class MprisMediaSession implements MediaSession {
 ///
 /// Mirrors [AudioServiceMediaSessionBinding]'s shape so
 /// [PlatformMediaSessionBinding] routes to it exactly the way it routes to
-/// Android's — and so `audio_service` stays untouched on desktop.
+/// Android's - and so `audio_service` stays untouched on desktop.
 class MprisMediaSessionBinding implements MediaSessionBinding {
   const MprisMediaSessionBinding({
     DBusClientFactory clientFactory = DBusClient.session,
@@ -252,8 +252,8 @@ class MprisMediaSessionBinding implements MediaSessionBinding {
     MediaArtworkSource? artwork,
     DesktopApplicationActions? application,
   }) {
-    // The repositories are Android Auto's browse tree. MPRIS has no browsing —
-    // `HasTrackList` is false — so they are deliberately unused here.
+    // The repositories are Android Auto's browse tree. MPRIS has no browsing -
+    // `HasTrackList` is false - so they are deliberately unused here.
     return MprisMediaSession.connect(
       controller,
       artwork: artwork,

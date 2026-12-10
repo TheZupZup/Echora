@@ -10,7 +10,7 @@ import 'media_labels.dart';
 import 'mpris/mpris_media_session.dart';
 import 'playback_controller.dart';
 
-/// Attaches Linthra's playback to the platform's media session — the thing that
+/// Attaches Linthra's playback to the platform's media session - the thing that
 /// draws the notification / lock-screen controls and answers Android Auto.
 ///
 /// The session is a *platform integration*, not a playback engine: whether one
@@ -56,7 +56,7 @@ abstract interface class MediaSessionBinding {
 ///
 /// Android's session belongs to `audio_service`'s foreground service and the
 /// platform, so its detach is a no-op. Linux's is a session-bus connection and a
-/// well-known name that Linthra owns and must give back — a player that exits
+/// well-known name that Linthra owns and must give back - a player that exits
 /// still holding `org.mpris.MediaPlayer2.linthra` leaves a ghost in every shell
 /// that was listening.
 abstract interface class MediaSession {
@@ -107,7 +107,7 @@ class AudioServiceMediaSessionBinding implements MediaSessionBinding {
       artwork: artwork,
       labels: _labels,
     );
-    // Inert on purpose: the Android session outlives this app object — it
+    // Inert on purpose: the Android session outlives this app object - it
     // belongs to `audio_service`'s foreground service and the platform, and the
     // graceful-shutdown path that would call detach is desktop-only anyway.
     return handler == null ? null : const InertMediaSession();

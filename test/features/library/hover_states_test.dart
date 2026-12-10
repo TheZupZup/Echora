@@ -11,7 +11,7 @@ import 'package:linthra/shared/widgets/hover_highlight.dart';
 
 /// Hover feedback (#385). A mouse user has to be able to tell what is
 /// interactive, and hover has to stay distinct from selected, focused and
-/// pressed — a row that looks selected because a pointer is resting on it is
+/// pressed - a row that looks selected because a pointer is resting on it is
 /// worse than no feedback at all.
 final List<Album> _albums = <Album>[
   for (int i = 0; i < 6; i++)

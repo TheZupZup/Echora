@@ -20,7 +20,7 @@ class ConfiguredSourceStatus {
     required this.presentation,
   });
 
-  /// `MusicProvider.sourceId` — the stable key, used for widget keys and for
+  /// `MusicProvider.sourceId` - the stable key, used for widget keys and for
   /// asserting isolation in tests. Not shown to the user.
   final String sourceId;
 
@@ -60,7 +60,7 @@ const List<MusicProvider> _selfHostedSources = <MusicProvider>[
 /// publish no availability of their own.
 ///
 /// Each source is asked the same question its own `*MusicSourceProvider` asks,
-/// because that is what actually decides whether the source is serving music —
+/// because that is what actually decides whether the source is serving music -
 /// and a sidebar row that disagrees with it is the row lying.
 ///
 /// Jellyfin and Subsonic gate on the connected phase: their sign-in is a single
@@ -72,7 +72,7 @@ const List<MusicProvider> _selfHostedSources = <MusicProvider>[
 /// so a *reconnect* moves the phase to `linking` → `loadingUsers` →
 /// `pickingServer` while `session` stays put and `plexMusicSourceProvider`
 /// keeps serving. Reading the phase would have pulled the Plex row out of the
-/// sidebar for the whole flow and popped it back on cancel — while Plex was
+/// sidebar for the whole flow and popped it back on cancel - while Plex was
 /// still playing.
 final _configuredSourceIdsProvider = Provider<Set<String>>((ref) {
   // Watched for the rebuild, read for the session: the session lives on the
@@ -106,8 +106,8 @@ final _configuredSourceIdsProvider = Provider<Set<String>>((ref) {
 /// reason the indicators can be live without a polling system behind them.
 ///
 /// **A source that publishes a probe wins.** For a source listed in
-/// [sourceAvailabilityProvider], that value is the single truth — it already
-/// encodes "not configured" — so the sidebar and the library filter can never
+/// [sourceAvailabilityProvider], that value is the single truth - it already
+/// encodes "not configured" - so the sidebar and the library filter can never
 /// disagree about whether a server is away. Only a source that publishes
 /// nothing yet (Navidrome and Plex today) falls back to "configured, and
 /// therefore assumed reachable", which is exactly what the rest of the app
@@ -118,7 +118,7 @@ final _configuredSourceIdsProvider = Provider<Set<String>>((ref) {
 /// a Jellyfin probe coming back negative cannot move Plex's row.
 ///
 /// **No flicker by construction.** The probe controllers publish `checking`
-/// only when nothing is known yet — a fresh sign-in or a cold start — and never
+/// only when nothing is known yet - a fresh sign-in or a cold start - and never
 /// on an ordinary re-probe, which writes its settled answer directly. So a
 /// server that is simply being polled stays "connected" on screen instead of
 /// blinking through a spinner every interval.

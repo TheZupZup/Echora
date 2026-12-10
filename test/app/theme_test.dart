@@ -28,7 +28,7 @@ void main() {
       final ThemeData neon = AppTheme.dark(
         BrandPalettes.byId('neon', brightness: Brightness.dark),
       );
-      // Primary and secondary are the same neon accent — no violet anywhere.
+      // Primary and secondary are the same neon accent - no violet anywhere.
       expect(neon.colorScheme.primary, BrandPalettes.neon.accent);
       expect(neon.colorScheme.secondary, BrandPalettes.neon.accent);
       expect(neon.colorScheme.primary, isNot(AppColors.brand));
@@ -37,7 +37,7 @@ void main() {
       expect(neon.colorScheme.error, AppColors.error);
     });
 
-    test('Gold is a black-and-gold theme — gold brand + gold accent, no violet',
+    test('Gold is a black-and-gold theme - gold brand + gold accent, no violet',
         () {
       final ThemeData gold = AppTheme.dark(
         BrandPalettes.byId('gold', brightness: Brightness.dark),
@@ -66,7 +66,7 @@ void main() {
     });
 
     test('Classic selected navigation uses the bright Linthra purple', () {
-      // Identity details — selected/active navigation — carry the (accessible)
+      // Identity details - selected/active navigation - carry the (accessible)
       // bright purple tone, distinct from the orange energy accent.
       final ThemeData theme = AppTheme.dark(BrandPalettes.classic);
       final IconThemeData? icon = theme.navigationBarTheme.iconTheme

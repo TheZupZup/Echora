@@ -21,8 +21,8 @@ import '../../models/optical_media.dart';
 ///
 /// ## It never throws
 ///
-/// Every outcome — no disc, a disc pulled out mid-read, a scratched disc, a
-/// refused open, a platform with no optical media at all — comes back as an
+/// Every outcome - no disc, a disc pulled out mid-read, a scratched disc, a
+/// refused open, a platform with no optical media at all - comes back as an
 /// [AudioCdInspection]. A drive is the one piece of hardware a user can remove
 /// with their thumb while the software is reading it, so "the disc went away"
 /// has to be an ordinary answer rather than an exception somebody forgot to
@@ -37,8 +37,8 @@ abstract interface class AudioCdTocService {
 
   /// Reads the disc in [drive] now.
   ///
-  /// [drive] comes from an [OpticalMediaSnapshot]. It may already be stale —
-  /// the disc it described can be in somebody's hand by the time this runs —
+  /// [drive] comes from an [OpticalMediaSnapshot]. It may already be stale -
+  /// the disc it described can be in somebody's hand by the time this runs -
   /// which is exactly why the answer is a value with a status on it.
   Future<AudioCdInspection> inspect(OpticalDrive drive);
 }

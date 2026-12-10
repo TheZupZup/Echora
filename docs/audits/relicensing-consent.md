@@ -12,7 +12,7 @@ summarises it; #503 is the source of truth.
 This file is not itself a license, it does not change the license of any
 existing Linthra release, and it is not legal advice.
 
-Releases published under MPL-2.0 — up to and including **v0.2.4** — remain under
+Releases published under MPL-2.0 - up to and including **v0.2.4** - remain under
 those terms. See [`license-transition.md`](license-transition.md).
 
 ## What the consent is meant to do
@@ -31,8 +31,8 @@ the pull request or issue that tracks the relicensing:
 > contributions to the repository `TheZupZup/Linthra`.
 >
 > I grant TheZupZup and the Linthra maintainers permission to license and
-> distribute my contributions to that repository — those I have already made and
-> any I make in future — under **AGPL-3.0-or-later**, in addition to, and without
+> distribute my contributions to that repository - those I have already made and
+> any I make in future - under **AGPL-3.0-or-later**, in addition to, and without
 > withdrawing, the MPL-2.0 terms under which they were originally contributed.
 >
 > I understand that this permission extends to downstream recipients under the

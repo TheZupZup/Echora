@@ -1,7 +1,7 @@
 # Music providers
 
 Linthra is a **self-hosted / user-owned** music player. It plays music you
-already have — on your device or on a server you run — and is built around one
+already have - on your device or on a server you run - and is built around one
 extension point, the **`MusicSource`** (`lib/core/services/music_source.dart`),
 so new backends slot in without touching the UI or storage layers.
 
@@ -23,7 +23,7 @@ source actually supports:
 | `canCast`              | A track's playback URL is network-reachable, so it can cast.  |
 
 A track carries an opaque `scheme:` URI (`subsonic:<id>`, `jellyfin:<id>`,
-`plex:<ratingKey>`, or a file path) and **never** an authenticated URL —
+`plex:<ratingKey>`, or a file path) and **never** an authenticated URL -
 stream/download URLs are minted on demand at play/download time and discarded,
 so no secret reaches the persisted catalog.
 
@@ -31,14 +31,14 @@ so no secret reaches the persisted catalog.
 
 | Provider              | sourceId   | Stream | Cache | Favorites | Playlists | Lyrics | Cast |
 | --------------------- | ---------- | :----: | :---: | :-------: | :-------: | :----: | :--: |
-| Local music           | `local`    |   ✅   |  —    | ✅ local  | ✅ local  |   ✅   |  —   |
+| Local music           | `local`    |   ✅   |  -    | ✅ local  | ✅ local  |   ✅   |  -   |
 | Jellyfin              | `jellyfin` |   ✅   |  ✅   | ✅ synced | ✅ synced |   ✅   |  ✅  |
 | Navidrome / Subsonic  | `subsonic` |   ✅   |  ✅   | ✅ synced | ✅ synced |   ✅   |  ✅  |
 | Plex                  | `plex`     |   ✅   |  ✅   |    🔜     |    🔜     |   ✅   |  🔜  |
 | WebDAV / NAS          | `webdav`   |   📝   |  📝   | 📝 local  |    ❌     |   📝   |  ❌  |
 
 ✅ implemented · 🔜 planned follow-up · 📝 designed, not built
-([webdav.md](../design/webdav.md)) · ❌ not supported by design · — not applicable.
+([webdav.md](../design/webdav.md)) · ❌ not supported by design · - not applicable.
 "local" favourites/playlists stay on-device; "synced" ones mirror with the
 server (server is the source of truth on refresh). WebDAV favourites are local
 because a WebDAV share has no per-user state to sync, and WebDAV cast is off
@@ -61,13 +61,13 @@ Pick a folder with the Android Storage Access Framework picker and scan it.
 Tracks play from their on-device path. The scan **reads each file's audio tags**
 (title/artist/album/track number/duration) so a local library indexes and groups
 like a server source, falling back cleanly to the file name and
-`…/Artist/Album/Track` folders when a tag is missing — see
+`…/Artist/Album/Track` folders when a tag is missing - see
 [local-music.md](../features/local-music.md). The chosen folder and the scanned catalog
 survive a restart. No broad storage permission is requested (tags are read
 through the same folder grant). A file's **embedded** cover art is read during
 the same scan and cached privately, so local tracks show their artwork too.
 A track's **lyrics** are read on demand from a sidecar file sitting next to the
-audio — `Song.lrc` (synced) or `Song.txt` (plain) beside `Song.mp3` — located
+audio - `Song.lrc` (synced) or `Song.txt` (plain) beside `Song.mp3` - located
 through the same folder grant (never a raw `/storage/…` path); when present they
 appear in the normal Lyrics panel, synced highlighting included, and a track
 with none (or one that can't be read) keeps the calm "no lyrics" state. Reading
@@ -77,7 +77,7 @@ On-device files cannot be cast (a receiver can't reach a file on your phone).
 ## Jellyfin
 
 Connect to your own Jellyfin server, test the connection, sign in, sync your
-library, and stream — including over an HTTPS/Cloudflare-proxied domain. A sync
+library, and stream - including over an HTTPS/Cloudflare-proxied domain. A sync
 also imports your **playlists** and adopts your **liked/favourite** tracks by
 default, and synced lyrics work; tracks can be marked for offline use and cast
 to a Chromecast. The access token is stored encrypted on-device; the password is
@@ -95,13 +95,13 @@ Linthra speaks the **Subsonic-compatible REST API**, so it works with
 - **Configure** a server (`Settings → Navidrome / Subsonic`): server URL,
   username, password. HTTPS reverse-proxy / self-hosted domains are supported;
   no personal domain is hardcoded.
-- **Test connection** and **sign in** — both verify the credentials against the
+- **Test connection** and **sign in** - both verify the credentials against the
   server's `ping` endpoint. A successful sign-in **starts the first sync
-  automatically** (tracks, playlists, and favourites), exactly like Jellyfin —
+  automatically** (tracks, playlists, and favourites), exactly like Jellyfin -
   no extra "Sync" tap needed. It runs once per server/account: reconnecting the
   same account later doesn't trigger an unsolicited full re-sync, and if the
   first sync fails (server unreachable right after sign-in) the account stays
-  connected and the sync retries on the next fresh connection — with manual sync
+  connected and the sync retries on the next fresh connection - with manual sync
   always available.
 - **Sync library** (“Sync Navidrome library”): tracks are read by walking the
   ID3 album lists and saved into the local catalog under the `subsonic` source
@@ -125,7 +125,7 @@ Linthra speaks the **Subsonic-compatible REST API**, so it works with
   renaming a synced playlist update the server (Subsonic replaces the full
   ordered song list in one idempotent `createPlaylist` call). Deleting a synced
   playlist removes it from the server only behind the same explicit confirmation
-  as every delete — a local-only playlist delete never touches the server.
+  as every delete - a local-only playlist delete never touches the server.
 - **Stream** a track: tapping an uncached Subsonic track streams it directly,
   resolving the URL at play time. A cached copy is preferred automatically.
 - **Offline cache**: a Subsonic track can be downloaded for offline use (the
@@ -141,17 +141,17 @@ Linthra speaks the **Subsonic-compatible REST API**, so it works with
   authenticated `getCoverArt` URL is resolved on demand at render time (the
   salt+token are woven in then, never persisted), exactly like stream URLs.
   - **Media session (lock screen / Android Auto).** The platform session loads
-    `MediaItem.artUri` in its **own process** — where the render-time resolver
-    can't reach and a credentialed URL must never go — so Linthra fetches a
+    `MediaItem.artUri` in its **own process** - where the render-time resolver
+    can't reach and a credentialed URL must never go - so Linthra fetches a
     **server-downscaled** cover itself, caches it to a private file keyed by a
     hash of the credential-free reference, and pre-warms the now-playing + next
     covers off the playback path. The handler then hands the session a
     credential-free **`content://` URI** (`MediaArtworkFileProvider`, authority
-    `…linthra.mediaartwork`, serving only that hashed-filename cover cache —
+    `…linthra.mediaartwork`, serving only that hashed-filename cover cache -
     `res/xml/media_artwork_paths.xml`). The provider is `exported="false"` and
     grants the media hosts (Android Auto / SystemUI / Bluetooth) **read-only**
-    access to each cover URI when Linthra opens it — so their own processes can
-    read it — and `audio_service` also decodes it in-process; the embedded
+    access to each cover URI when Linthra opens it - so their own processes can
+    read it - and `audio_service` also decodes it in-process; the embedded
     album-art bitmap is downscaled (`artDownscale*`) so it survives delivery to
     the car. The credential is used once and never stored, logged, exposed, or
     put in the URI / filename. A failed/slow fetch leaves the card art-less and
@@ -168,7 +168,7 @@ Linthra speaks the **Subsonic-compatible REST API**, so it works with
 
 ### Server URL & local testing
 
-Enter the **server root** (e.g. `http://192.168.1.50:4533`) — Linthra appends
+Enter the **server root** (e.g. `http://192.168.1.50:4533`) - Linthra appends
 the `/rest/<method>.view` API paths itself, so you never type `/rest` (and a
 trailing `/rest` you paste is stripped). A bare host defaults to HTTPS; an
 explicit `http://` is kept for a LAN server, and reverse-proxy subpaths are
@@ -186,7 +186,7 @@ Subsonic's modern auth sends, on every request,
 `u=<user>&t=<token>&s=<salt>` where `token = md5(password + salt)`. Linthra
 computes **one** random salt and its token at sign-in and stores **only those**
 (encrypted on-device, via `flutter_secure_storage`). The password is used to
-derive the token and then **discarded — never persisted, never logged**. This
+derive the token and then **discarded - never persisted, never logged**. This
 mirrors how Jellyfin stores a derived access token rather than the password.
 
 Concretely, Linthra:
@@ -249,24 +249,24 @@ that can be revoked.
 These are declared **unsupported** in the capability model today, so their
 actions stay hidden/disabled rather than failing:
 
-- **Synced lyrics from the legacy endpoint** — the OpenSubsonic
+- **Synced lyrics from the legacy endpoint** - the OpenSubsonic
   `getLyricsBySongId` path returns synced lyrics today; the legacy `getLyrics`
   fallback is treated as plain text, so any LRC-style timestamps embedded in its
   value aren't time-synced yet. That refinement is a follow-up.
-- **Per-track cast content type** — the cast receiver is sent a generic
+- **Per-track cast content type** - the cast receiver is sent a generic
   `audio/mpeg` hint; an exact per-track type / transcode profile is a follow-up.
-- **In-app browse/search by artist/album** — the synced catalog lists tracks;
+- **In-app browse/search by artist/album** - the synced catalog lists tracks;
   richer browsing is shared work across all providers.
 
 ## Plex
 
 A **read-only** [Plex Media Server](https://www.plex.tv/) provider built behind
-the same `MusicSource` seam — see [plex.md](plex.md) for the full design and
+the same `MusicSource` seam - see [plex.md](plex.md) for the full design and
 issue #178 for the history. **Connect from Settings** with your Plex account
 (the in-app *Connect with Plex* sign-in) or, under *Manual setup (advanced)*, a
 server URL + Plex token. Linthra verifies the server, persists the session
-encrypted at rest, and — unlike Jellyfin/Subsonic, which sync the whole
-server — asks the user to **pick which music libraries** to include (the
+encrypted at rest, and - unlike Jellyfin/Subsonic, which sync the whole
+server - asks the user to **pick which music libraries** to include (the
 selection is saved with the session and scopes every fetch; connected with
 nothing selected simply means an empty library).
 
@@ -275,7 +275,7 @@ catalog sync automatically (rapid checkbox changes coalesce into one re-run),
 and a *Sync Plex library* button reruns it on demand; the synced tracks then
 appear in the Library like any other source's. Because the selection scopes
 the Plex library, a sync **replaces** the catalog's Plex slice even when the
-result is empty — deselecting a library really removes its tracks. A library
+result is empty - deselecting a library really removes its tracks. A library
 deleted on the server is pruned from the selection on the next refresh.
 **Disconnecting** removes the Plex session *and* the synced Plex rows (without
 a session, streaming can't resolve a play URL again); reconnecting to the
@@ -287,7 +287,7 @@ URIs in the playback router (two-step play resolution, minting the tokenized
 stream URL only at play time), and render-time resolution of credential-free
 `plex-thumb:` cover references. **Streaming, lyrics, and offline caching are
 supported**, alongside the plex.tv *Connect with Plex* sign-in; **favorites,
-playlists, and cast stay unsupported** — declared off so their actions stay
+playlists, and cast stay unsupported** - declared off so their actions stay
 hidden rather than offered and failing. Plex follows the same token-safety
 rules as every other provider (token encrypted at rest, never logged, never
 shown again after saving, never woven into a persisted URI or cache filename).
@@ -295,7 +295,7 @@ shown again after saving, never woven into a persisted URI or cache filename).
 Linthra also reports a playback **timeline**, so it appears as an active player
 in the server's Now Playing dashboard. That report is one-way, though, so the
 player does not yet *react* to remote play/pause/skip commands from other Plex
-apps — receiving those is the separate **Plex Companion** protocol, designed in
+apps - receiving those is the separate **Plex Companion** protocol, designed in
 [plex-remote-control.md](../design/plex-remote-control.md).
 
 ## Future provider possibilities

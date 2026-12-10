@@ -25,7 +25,7 @@ class FakeStreamResolver implements PlayableUriResolver {
   /// When true, every resolve throws a typed, secret-free playback error.
   bool fail;
 
-  /// The secret woven into every minted URL's query — tests assert it never
+  /// The secret woven into every minted URL's query - tests assert it never
   /// reaches a cache key, filename, metadata, or diagnostics string.
   final String token;
 
@@ -43,7 +43,7 @@ class FakeStreamResolver implements PlayableUriResolver {
   bool handles(Track track) {
     final String scheme = Uri.tryParse(track.uri)?.scheme.toLowerCase() ?? '';
     // Remote schemes, plus on-device tracks (a path with no scheme, or a
-    // file:///content:// document) — mirroring the real catch-all router.
+    // file:///content:// document) - mirroring the real catch-all router.
     return _remoteSchemes.contains(scheme) ||
         scheme.isEmpty ||
         scheme == 'file' ||

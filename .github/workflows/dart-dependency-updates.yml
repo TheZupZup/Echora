@@ -11,7 +11,7 @@ name: Dart dependency updates
 #
 #   * It resolves with its own bare Dart SDK and installs no Flutter at all,
 #     while pubspec.lock has to be resolved with the SDK pinned in
-#     .flutter-version — the reproducible F-Droid build resolves from that
+#     .flutter-version - the reproducible F-Droid build resolves from that
 #     committed lockfile (docs/distribution/release-process.md §7). The difference is not
 #     theoretical: a resolution with the pinned SDK writes `flutter: ">=3.44.0"`
 #     into the lockfile's `sdks:` block, which a Flutter-less resolver cannot
@@ -24,7 +24,7 @@ name: Dart dependency updates
 # workflow keeps pub. See docs/development/dependency-updates.md.
 on:
   schedule:
-    # Mondays, early UTC — same weekly cadence as the Dependabot ecosystems.
+    # Mondays, early UTC - same weekly cadence as the Dependabot ecosystems.
     - cron: "17 4 * * 1"
   workflow_dispatch:
 
@@ -36,7 +36,7 @@ concurrency:
 
 # The job's own GITHUB_TOKEN stays read-only. Every write goes through the
 # dedicated publication token in the publish step, because a push or PR made
-# with GITHUB_TOKEN does not trigger the PR's normal CI — and an update PR that
+# with GITHUB_TOKEN does not trigger the PR's normal CI - and an update PR that
 # runs no checks is a broken updater.
 permissions:
   contents: read
@@ -212,7 +212,7 @@ jobs:
             echo "| \`flutter analyze\` | $(verdict "$ANALYZE_OUTCOME") |"
             echo "| \`flutter test\` | $(verdict "$TEST_OUTCOME") |"
             echo
-            echo "A failure above is not a bug in this PR — it means an update needs"
+            echo "A failure above is not a bug in this PR - it means an update needs"
             echo "application changes, and that is a decision for a human. The PR is"
             echo "left red on purpose; the CI fixer is kept off this branch."
             echo

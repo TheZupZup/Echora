@@ -1,4 +1,4 @@
-Linthra 0.1.0-alpha.36 — build & packaging maintenance.
+Linthra 0.1.0-alpha.36 - build & packaging maintenance.
 
 Changed:
 - The Android build no longer runs Jetifier. Every dependency is already
@@ -11,4 +11,4 @@ Note:
   version-match check. The existing v0.1.0-alpha.35 tag is left untouched;
   this is a clean v0.1.0-alpha.36 instead.
 
-Still an alpha — expect rough edges. Not on F-Droid yet.
+Still an alpha - expect rough edges. Not on F-Droid yet.

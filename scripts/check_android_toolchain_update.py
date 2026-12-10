@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""check_android_toolchain_update.py — are newer Gradle / AGP / Kotlin releases
+"""check_android_toolchain_update.py - are newer Gradle / AGP / Kotlin releases
 available than the ones Linthra pins?
 
 This is the detection half of the Android toolchain updater (issue #362, the
 fifth and last phase). It answers one question per tool and stops there:
 
     Is the version pinned in the repository still the newest stable release in
-    its own major line — and, separately, has a newer major line appeared?
+    its own major line - and, separately, has a newer major line appeared?
 
 It changes nothing. It writes no file in the repository, creates no commit and
 talks to no part of GitHub. Publishing is
@@ -20,9 +20,9 @@ The two answers are deliberately independent
 
 For each tool the script reports *both*:
 
-  * `latest_in_current_major` — the newest stable release that still shares the
+  * `latest_in_current_major` - the newest stable release that still shares the
     pinned major. This is the only version an automatic PR may ever propose.
-  * `latest` — the newest stable release overall, and `major_status` when that
+  * `latest` - the newest stable release overall, and `major_status` when that
     release is on a newer major than the pin.
 
 Keeping them apart is the point. If the pin is on 8.x and upstream has both a
@@ -57,7 +57,7 @@ third-party version API is consulted.
   kotlin   https://repo1.maven.org/maven2/
              org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml
 
-           Maven metadata for the Kotlin Gradle plugin on Maven Central — the
+           Maven metadata for the Kotlin Gradle plugin on Maven Central - the
            artifact the `org.jetbrains.kotlin.android` plugin id resolves to,
            served by the `mavenCentral()` repository in the same block.
 
@@ -74,7 +74,7 @@ it is the only shape an automatic update may write into one. It also does the
 prerelease filtering structurally: `8.13.0-alpha01`, `2.4.20-RC`,
 `2.2.20-Beta1`, `9.0.0-milestone-1`, `-rc-1`, `-SNAPSHOT` and every other
 non-final build carries a suffix and is therefore not a triple. Gradle's
-historical two-component tags are excluded by the same rule — a pin file may
+historical two-component tags are excluded by the same rule - a pin file may
 not hold one.
 
 On top of that, Gradle entries must be `final`, not `broken`, not a snapshot /
@@ -91,7 +91,7 @@ the whole run rather than letting two tools publish while a third is broken:
   * a pin that is not a bare triple;
   * an index that is not valid JSON / XML, or is not the document it should be;
   * an index with no usable stable release at all;
-  * an index whose newest release is *older* than the pin — an automatic update
+  * an index whose newest release is *older* than the pin - an automatic update
     must never propose a downgrade, so that is a hard failure, not a no-op;
   * an index that lists no release at all on the pinned major line, which means
     it is not describing the tool we think it is.
@@ -205,8 +205,8 @@ class Candidates:
 
     def __init__(self) -> None:
         self.versions: List[Version] = []
-        # Rejected because they are recognisably prereleases. Routine — every
-        # index is full of them — so they are counted, not shouted about.
+        # Rejected because they are recognisably prereleases. Routine - every
+        # index is full of them - so they are counted, not shouted about.
         self.prereleases = 0
         # Rejected for any other reason: a legacy two-component tag, a build
         # marked broken, a distribution served from somewhere unexpected.
@@ -230,7 +230,7 @@ def load_index(url: str, path: Optional[str]) -> Tuple[str, str]:
 
     if not url.startswith("https://"):
         raise CheckError(
-            f"refusing to fetch a release index over {url!r} — https is required"
+            f"refusing to fetch a release index over {url!r} - https is required"
         )
     try:
         with urllib.request.urlopen(url, timeout=_FETCH_TIMEOUT_SECONDS) as response:
@@ -260,7 +260,7 @@ def parse_gradle_versions(raw: str, origin: str) -> Candidates:
     Upstream states outright whether a build is finished, so that statement is
     what gets trusted: `final` must be exactly true, and every "this is not a
     release" flag must be clear. The version shape is checked as well, which is
-    what drops the historical two-component tags (`8.14`) — a pin file may only
+    what drops the historical two-component tags (`8.14`) - a pin file may only
     hold a bare triple.
     """
     try:
@@ -280,7 +280,7 @@ def parse_gradle_versions(raw: str, origin: str) -> Candidates:
         version_text = entry.get("version")
 
         # Upstream's own verdict first. Everything that is not a finished
-        # release — snapshots, nightlies, RCs, milestones — says so here.
+        # release - snapshots, nightlies, RCs, milestones - says so here.
         #
         # Which bucket a skipped row lands in is reporting only, and for Gradle
         # the flags are a better witness than the version string: a
@@ -345,7 +345,7 @@ def parse_gradle_versions(raw: str, origin: str) -> Candidates:
         ):
             # A final release must be downloadable from the distribution host
             # the wrapper points at. A row that is not names nothing this
-            # repository could install, so it is not a version to propose — and
+            # repository could install, so it is not a version to propose - and
             # it contradicts the `final` claim, so say so rather than counting
             # it quietly.
             found.notes.append(
@@ -450,7 +450,7 @@ def classify(current: Version, latest: Version) -> str:
     if latest < current:
         raise CheckError(
             "the newest stable release ({}) is older than the pinned version "
-            "({}). Refusing to propose a downgrade — check the pin and the "
+            "({}). Refusing to propose a downgrade - check the pin and the "
             "upstream release index.".format(
                 format_version(latest), format_version(current)
             )
@@ -480,7 +480,7 @@ def evaluate(
     in_major = [v for v in found.versions if v[0] == current[0]]
     if not in_major:
         # Our own major line is missing from the index entirely. That is not a
-        # tool that dropped a line — it is an index that is not describing the
+        # tool that dropped a line - it is an index that is not describing the
         # tool we think it is, and acting on it would be acting on data we
         # cannot read.
         raise CheckError(
@@ -623,7 +623,7 @@ def report(results: Dict[str, Dict[str, str]]) -> None:
         label = result["label"]
         if result["status"] == STATUS_UP_TO_DATE:
             print(
-                f"{label}: up to date on {result['current']} — the newest "
+                f"{label}: up to date on {result['current']} - the newest "
                 f"release in the current major line."
             )
         else:
@@ -633,7 +633,7 @@ def report(results: Dict[str, Dict[str, str]]) -> None:
             )
         if result["major_status"] == MAJOR_AVAILABLE:
             print(
-                f"  a newer major exists: {result['major_latest']} — issue "
+                f"  a newer major exists: {result['major_latest']} - issue "
                 "only, never an automatic pin change"
             )
         if result["releases_considered"] != "0":

@@ -22,26 +22,26 @@ This design slots **behind the existing `MusicSource` seam**
 [architecture.md](../development/architecture.md) and [Music providers](overview.md), without
 changing any existing provider path.
 
-## Scope — phase 1 (read-only)
+## Scope - phase 1 (read-only)
 
 Phase 1 is a **read-only** Plex provider, mirroring how Subsonic shipped
 streaming first and deferred the rest:
 
 - Connect to a Plex Media Server.
-- **Token-based authentication** — the plex.tv **PIN sign-in** ("Connect with
+- **Token-based authentication** - the plex.tv **PIN sign-in** ("Connect with
   Plex", shipped after the phase-1 polish) as the primary flow, with the
   original **manual server URL + manual token** kept as the advanced
   fallback.
 - Discover and let the user **select** which music libraries (sections) to use.
 - List artists, albums, and tracks.
-- **Stream** tracks — **direct play only** (no server-side transcoding).
+- **Stream** tracks - **direct play only** (no server-side transcoding).
 - Load cover art.
 - **No writes to the server.**
 
 ### Out of scope for phase 1
 
 Declared **unsupported** in the capability model so their actions stay
-hidden/disabled rather than failing — exactly how Subsonic deferred
+hidden/disabled rather than failing - exactly how Subsonic deferred
 favorites/etc:
 
 - Offline downloads / caching.
@@ -56,7 +56,7 @@ favorites/etc:
 
 PMS exposes an HTTP API. Default responses are **XML**; pass
 `Accept: application/json` to get JSON (the first big difference from
-Jellyfin/Subsonic, which are JSON-native — see [Risks](#risks-vs-jellyfin-and-navidrome)).
+Jellyfin/Subsonic, which are JSON-native - see [Risks](#risks-vs-jellyfin-and-navidrome)).
 Plex uses three numeric metadata types for music: **8 = artist, 9 = album,
 10 = track**. Every item carries a stable per-server **`ratingKey`**.
 
@@ -95,7 +95,7 @@ Jellyfin's device id + `Authorization` client header.
 
 ### Two ways to obtain a token
 
-- **PIN sign-in via plex.tv — the primary flow (shipped).** "Connect with
+- **PIN sign-in via plex.tv - the primary flow (shipped).** "Connect with
   Plex" in Settings: `POST https://plex.tv/api/v2/pins?strong=true` →
   `{id, code}`; the browser opens
   `https://app.plex.tv/auth#?clientID=…&code=…&context[device][product]=…`
@@ -111,28 +111,28 @@ Jellyfin's device id + `Authorization` client header.
   connections are probed in order (relay last) against `GET /identity`, and
   only then is a session persisted. The account token lives **only in
   memory** for the duration of the flow and is released the moment the flow
-  ends — connected, cancelled, or failed.
+  ends - connected, cancelled, or failed.
   Implementation: `plex_tv_endpoints.dart` / `plex_tv_api.dart` /
   `plex_tv_client.dart` / `http_plex_tv_client.dart` / `plex_pin_auth.dart`.
-- **Manual token + server URL — the advanced fallback (kept).** The user
+- **Manual token + server URL - the advanced fallback (kept).** The user
   pastes their `X-Plex-Token` and server URL under "Manual setup (advanced)";
   Linthra verifies it against `/identity`. Closest to the existing
   Jellyfin/Subsonic "URL + credential, verify against the server" flow, with
-  no browser handoff — useful for dev setups and tokens scoped by hand.
+  no browser handoff - useful for dev setups and tokens scoped by hand.
 
 ### Plex Home user selection (whose library to sync)
 
-A Plex account can host a **Plex Home** — several profiles (the owner plus
+A Plex account can host a **Plex Home** - several profiles (the owner plus
 managed users like a partner or a kids profile) sharing one account. After the
 PIN grants the account token, Linthra lists the Home users
 (`GET https://plex.tv/api/v2/home/users`) and, when there is more than one,
 shows a **user picker** *before* the server step and any sync. Picking a profile
-is what keeps onboarding fast and scoped — only that profile's library is
+is what keeps onboarding fast and scoped - only that profile's library is
 synced:
 
-- **Owner/admin** — already who the account token belongs to, so no switch is
+- **Owner/admin** - already who the account token belongs to, so no switch is
   made; the flow continues with the account token.
-- **A managed profile** — Linthra switches into it
+- **A managed profile** - Linthra switches into it
   (`POST https://plex.tv/api/v2/home/users/{uuid}/switch`, plus the profile's
   PIN when it is protected) to mint that profile's **own** token, then lists
   servers and builds the session with it. A restricted profile's token only
@@ -141,7 +141,7 @@ synced:
 
 The picker is an **enhancement, never a gate**: an account without Plex Home
 (one user), or a plex.tv hiccup while listing profiles, simply skips it and
-connects as the owner — identical to the pre-picker behaviour. As before,
+connects as the owner - identical to the pre-picker behaviour. As before,
 nothing syncs automatically on connect (a fresh sign-in starts with an empty
 selection and clears the Plex catalog slice rather than kicking a full library
 walk); the existing library picker + *Sync* path is unchanged.
@@ -154,14 +154,14 @@ in `plex_pin_auth.dart`; and the new UI states (`loadingUsers` / `pickingUser`,
 as the rest of the flow: the per-profile token is minted by the switch, lives
 only in the controller's in-memory flow state until the session is persisted
 (encrypted), and never reaches `state`, a log, or an exception. The switch URL
-carries the **profile PIN** (a short, low-entropy local PIN — *not* the
+carries the **profile PIN** (a short, low-entropy local PIN - *not* the
 `X-Plex-Token`) as a query param; the account token always rides in the header.
 
 ### Token scope (key safety decision)
 
 Prefer the **per-server `accessToken`** from the resources endpoint over the
 **account token**: the account token grants access to the whole Plex account,
-not just one server — a far bigger blast radius if it ever leaks. The design
+not just one server - a far bigger blast radius if it ever leaks. The design
 defaults to the **narrowest token that works**. The shipped PIN flow follows
 this: `PlexPinAuth.connectToServer` persists the picked server's
 `accessToken` and falls back to the account token only when plex.tv didn't
@@ -170,7 +170,7 @@ provide one; the account token itself is never persisted anywhere.
 ## Token safety rules
 
 These follow the existing non-negotiables documented in
-[Music providers](overview.md) and enforced for Jellyfin/Subsonic — Plex adds one
+[Music providers](overview.md) and enforced for Jellyfin/Subsonic - Plex adds one
 extra concern (the token rides in **query params** for stream/art URLs).
 
 - **Store only the token** (prefer the server-scoped `accessToken`), encrypted
@@ -194,7 +194,7 @@ extra concern (the token rides in **query params** for stream/art URLs).
 - **Guard URL logging centrally.** Because the token rides in stream/art
   **query params**, a single leaked URL log line exposes the whole token.
   Redact `X-Plex-Token=…` centrally in the HTTP layer.
-- **Diagnostics are secret-free by construction** — reduce the server address to
+- **Diagnostics are secret-free by construction** - reduce the server address to
   its **host only** and assert in tests that no token reaches any sink.
 
 ## MusicSource mapping
@@ -219,7 +219,7 @@ The `MusicSource` contract is small (`id`, `displayName`,
   and a track with no `thumb` falls back to its album cover (`parentThumb`) so
   it shows art the way a Subsonic track's `coverArt` always does. The shared
   `Track` model carries no **disc** number, so Plex's `parentIndex` is left
-  unmapped — matching Jellyfin and Subsonic, which carry no disc field either.
+  unmapped - matching Jellyfin and Subsonic, which carry no disc field either.
 - **Track URIs** → `plex:<ratingKey>`. The `ratingKey` is the stable per-server
   id; it is **not** the Part key, so it carries no credential and never names a
   file path.
@@ -256,18 +256,18 @@ in phase 1 to keep the credential-in-URL surface small.
 
 Lyrics are fetched **on demand, off the playback path** by
 `PlexLyricsProvider` (registered for `plex:` tracks in the shared
-`LyricsResolver`, exactly like the Jellyfin/Subsonic/Local providers — no
+`LyricsResolver`, exactly like the Jellyfin/Subsonic/Local providers - no
 provider-architecture change). `PlexClient.fetchLyrics` does the two-step
 lookup:
 
-1. `GET /library/metadata/{ratingKey}` — the track's full metadata carries its
+1. `GET /library/metadata/{ratingKey}` - the track's full metadata carries its
    `Media → Part → Stream` list; a **lyric stream is Plex's `streamType=4`**,
    whose `key` (e.g. `/library/streams/12345`) and `format` (`lrc`/`txt`) name
    the content.
-2. `GET {key}` — the stream body, parsed into the shared `Lyrics` model. Plex
+2. `GET {key}` - the stream body, parsed into the shared `Lyrics` model. Plex
    serves either its **structured JSON** (`MediaContainer.Lyrics[].Line[].Span[]`
    with millisecond `startOffset`s, for agent / LyricFind lyrics) or the **raw
-   `.lrc`/`.txt` bytes** of a local sidecar — both handled, with `.lrc`-style
+   `.lrc`/`.txt` bytes** of a local sidecar - both handled, with `.lrc`-style
    timed content rendering synced and plain content static, via the same
    `LyricsTextParser` the local reader uses.
 
@@ -281,23 +281,23 @@ calm "No lyrics available" state; a transport/auth failure throws a token-free
 Like every source, Plex **syncs into the local SQLite catalog** the UI reads
 from (`MusicLibraryRepository`); the browse screens never hit the server, so the
 library is instant and survives restarts without re-fetching. A sync writes
-**tracks** only — albums and artists are derived from them at display time
+**tracks** only - albums and artists are derived from them at display time
 (`core/catalog/library_grouping.dart`), so they're cached implicitly with no
 extra library walks.
 
 Re-syncing an **unchanged** library is cheap, even across launches. After each
-successful sync the controller stores a credential-free **content signature** —
+successful sync the controller stores a credential-free **content signature** -
 the selected sections plus a one-way hash of every track's identity/display
-fields — through `PlexSyncCacheStore` (plain `shared_preferences`, scoped by the
-server's `machineIdentifier`). On the next sync — a manual *Sync* tap, a
-same-server reconnect, or the auto-sync after a selection change — a scan that
+fields - through `PlexSyncCacheStore` (plain `shared_preferences`, scoped by the
+server's `machineIdentifier`). On the next sync - a manual *Sync* tap, a
+same-server reconnect, or the auto-sync after a selection change - a scan that
 produces the same signature **skips the catalog rebuild and the Library
 refresh** instead of rewriting rows that didn't change. Previously that
 signature lived only in memory, so the first sync after a restart always rebuilt.
 
 **Invalidation is conservative on purpose.** The signature is computed *after*
 the scan, so a sync still lists the library every time and can never miss a real
-change — the fast path only avoids redundant *writes*, never the fetch. Any
+change - the fast path only avoids redundant *writes*, never the fetch. Any
 change to the selection, or to a track's id / title / artist / album / duration /
 track number / artwork, changes the signature and forces a rebuild. Disconnecting
 or connecting to a *different* server clears the stored signature (and the
@@ -311,16 +311,16 @@ fetched cover bytes on disk through `MediaArtworkCache`, keyed by the reference
 hash, so a cover fetched once is reused across launches without re-downloading.
 Plex feeds that shared cache exactly like Subsonic: the in-app render fetches the
 full-size cover, while the media session asks for a small, fast-to-decode one
-(`kMediaSessionArtworkSize`) — the Subsonic side via `getCoverArt?size=…`, the
+(`kMediaSessionArtworkSize`) - the Subsonic side via `getCoverArt?size=…`, the
 Plex side via PMS's photo transcoder (`/photo/:/transcode?width=…&height=…&url=…`).
 The size lives only in the fetched URL, never in the cache key (still the
 size-free `plex-thumb:` reference hash), so the two render paths share one cache
 entry per cover and a Plex cover is cached at the same modest size as a Subsonic
-one — no full-resolution media-session bitmap, no provider-specific cache logic.
+one - no full-resolution media-session bitmap, no provider-specific cache logic.
 
 > **Security.** Nothing cached here carries a credential: the catalog stores
 > opaque `plex:` / `plex-thumb:` references, and the durable signature is a
-> one-way hash plus the non-secret server id — never a token, URL, or title.
+> one-way hash plus the non-secret server id - never a token, URL, or title.
 
 ## Playback reporting / Now Playing (shipped after phase 1)
 
@@ -328,10 +328,10 @@ Phase 1 above is read-only. The one deliberate exception added since:
 **timeline reporting**, so a Plex Media Server shows Linthra as an active
 player in its Now Playing dashboard while a `plex:` track plays. It is a
 benign, ephemeral write (PMS updates its session list; nothing in the library
-is modified) and is **best-effort by contract** — a failed report is silently
+is modified) and is **best-effort by contract** - a failed report is silently
 dropped and can never stall, stop, or alter playback.
 
-> **Note — this is reporting only, not remote control.** Timeline reporting is
+> **Note - this is reporting only, not remote control.** Timeline reporting is
 > a one-way *push*; it lists the session but does not open the channel a Plex
 > controller uses to drive it, so Linthra appears in the dashboard but does not
 > yet react to remote play/pause/skip commands. Receiving those commands is the
@@ -350,30 +350,30 @@ python-plexapi's `updateTimeline` and the community API docs):
 | `identifier` | `com.plexapp.plugins.library` (fixed protocol constant) |
 | `state` | `playing` / `paused` / `stopped` (`buffering` exists; unused) |
 | `time` | playback position, **milliseconds** |
-| `duration` | item length, **milliseconds** — omitted when unknown |
+| `duration` | item length, **milliseconds** - omitted when unknown |
 
 The token rides in the `X-Plex-Token` **header** (like every API call), so a
 timeline URL is token-free and safe to log. The `X-Plex-*` identity headers
 name the player: `X-Plex-Product` / `X-Plex-Device` / `X-Plex-Device-Name`
 are `Linthra`, and `X-Plex-Client-Identifier` is the stable per-install id
-persisted with the session — PMS keys the session on it, so pause/resume
+persisted with the session - PMS keys the session on it, so pause/resume
 update one player entry instead of spawning new ones. `state=stopped` clears
 the entry.
 
 ### Architecture (provider-neutral seam)
 
 - **`ServerPlaybackReporter`** (`core/services/server_playback_reporter.dart`)
-  — the neutral contract: `onPlaybackStarted/Progress/Paused/Resumed/Stopped`
+  - the neutral contract: `onPlaybackStarted/Progress/Paused/Resumed/Stopped`
   + `onTrackChanged`, with a `NoOpServerPlaybackReporter` for providers
   without reporting.
-- **`RoutingServerPlaybackReporter`** — selects the reporter whose `handles`
+- **`RoutingServerPlaybackReporter`** - selects the reporter whose `handles`
   claims the track's uri; `plex:` routes to Plex, `jellyfin:` to the Jellyfin
   reporter, `subsonic:` to the Subsonic one, and local files report nowhere,
   so one provider's playback can never trigger another provider's call.
   `onTrackChanged` is forwarded to the owners of *both* sides, so a Plex
   session closes even when the next track belongs to another provider.
 - **`PlaybackReportingService`** (`core/services/playback_reporting_service.dart`)
-  — listens to the unified `PlaybackState` stream and derives the lifecycle:
+  - listens to the unified `PlaybackState` stream and derives the lifecycle:
   first play → started, pause/resume → immediate, idle/completed/error →
   stopped, queue move → track change. Progress is **throttled** (one report
   per 10s of steady play) so position ticks never spam the server; reports
@@ -381,9 +381,9 @@ the entry.
   swallowed. `loading`/`buffering` are not transitions (no pause/resume flap
   on a re-buffer; a track that never starts is never reported).
 - **`PlexPlaybackReporter`** (`core/sources/plex/plex_playback_reporter.dart`)
-  — every Plex-specific detail (state mapping, ratingKey extraction, ms
+  - every Plex-specific detail (state mapping, ratingKey extraction, ms
   units) stays here, behind the neutral interface. It reads the live session
-  and client lazily — signed out means silent no-op — exactly like the
+  and client lazily - signed out means silent no-op - exactly like the
   playable-uri resolver.
 
 ### Token safety (same non-negotiables)
@@ -391,7 +391,7 @@ the entry.
 The timeline path adds **no** new token surface: the token goes only to the
 `PlexClient` (header), never into the URL, a log, an error, or diagnostics;
 the reporter never throws, so no failure can carry anything out; timeline
-URLs are minted per report and discarded — nothing about reporting is ever
+URLs are minted per report and discarded - nothing about reporting is ever
 persisted. Tests prove the URL builder is token-free, the HTTP errors are
 token-free, and the reporter swallows every failure kind.
 
@@ -455,32 +455,32 @@ docs/servers/plex.md
 Tests use hand-written `Fake*` clients (no mocking library) and Riverpod
 overrides.
 
-- `plex_endpoints_test.dart` — pure URL builders (sections, items by type,
+- `plex_endpoints_test.dart` - pure URL builders (sections, items by type,
   metadata, part stream, thumb), incl. token placement and pagination params.
-- `plex_track_mapper_test.dart` — type 8/9/10 → Artist/Album/Track,
+- `plex_track_mapper_test.dart` - type 8/9/10 → Artist/Album/Track,
   parent/grandparent wiring, `plex:` scheme, `plex-thumb:` artwork reference,
   missing-field fallbacks.
-- `http_plex_client_test.dart` — JSON parsing via `Accept: application/json`,
+- `http_plex_client_test.dart` - JSON parsing via `Accept: application/json`,
   error → `PlexException` mapping, **token never in exception/log**, paging.
-- `plex_authenticator_test.dart` — token-paste verify against `/identity`.
-- `plex_tv_endpoints_test.dart` — pins/resources/auth-app builders (fragment
+- `plex_authenticator_test.dart` - token-paste verify against `/identity`.
+- `plex_tv_endpoints_test.dart` - pins/resources/auth-app builders (fragment
   shape, encoding, token-free URLs).
-- `plex_tv_api_test.dart` — PIN/resource parsing, `providesServer`,
+- `plex_tv_api_test.dart` - PIN/resource parsing, `providesServer`,
   **`PlexResource.toString` redacts the accessToken**.
-- `http_plex_tv_client_test.dart` — pin create/poll/expiry, resources array,
+- `http_plex_tv_client_test.dart` - pin create/poll/expiry, resources array,
   token in header only, every failure token-free.
-- `plex_pin_auth_test.dart` — poll pacing/cancel/expiry/transient tolerance,
+- `plex_pin_auth_test.dart` - poll pacing/cancel/expiry/transient tolerance,
   server filtering (owned first), per-server vs account token selection,
   connection probe order (relay last; unauthorized aborts), session building.
-- `fake_plex_client.dart` / `fake_plex_tv_client.dart` — reusable
+- `fake_plex_client.dart` / `fake_plex_tv_client.dart` - reusable
   canned-response/error fakes.
-- `plex_music_source_test.dart` — fetch + `resolvePlayableUri` (part-key
+- `plex_music_source_test.dart` - fetch + `resolvePlayableUri` (part-key
   lookup), library-selection scoping.
-- `plex_settings_controller_test.dart` — connect/select-libraries/sign-out,
+- `plex_settings_controller_test.dart` - connect/select-libraries/sign-out,
   state holds **no** token, password/token cleared after use; the sign-in
   flow's linking/picker/cancel/error states, server selection, and a
   full-flow token sweep over every state field.
-- Capability-matrix test — Plex declares stream-only in phase 1.
+- Capability-matrix test - Plex declares stream-only in phase 1.
 - A guard test that `MusicProviders.forTrackUri` still routes existing
   `jellyfin:` / `subsonic:` / local URIs unchanged (no regression).
 
@@ -488,23 +488,23 @@ overrides.
 
 Small, incremental, each independently reviewable:
 
-1. **Design doc** — this `docs/servers/plex.md` (endpoints, auth choice, token-scope
+1. **Design doc** - this `docs/servers/plex.md` (endpoints, auth choice, token-scope
    rule, capability matrix). **No code wiring.** ← *this PR*
-2. **DTOs + endpoints** — `plex_api.dart`, `plex_endpoints.dart`, fully
+2. **DTOs + endpoints** - `plex_api.dart`, `plex_endpoints.dart`, fully
    unit-tested, no UI, no wiring.
-3. **Client** — `plex_client.dart` + `http_plex_client.dart` +
+3. **Client** - `plex_client.dart` + `http_plex_client.dart` +
    `fake_plex_client.dart` (identity, sections, items, metadata) + tests. No UI.
-4. **Auth + session + secure store** — token-paste verify (PIN flow optional /
+4. **Auth + session + secure store** - token-paste verify (PIN flow optional /
    behind a follow-up), `plex_session.dart`, secure + in-memory stores + tests.
-5. **Mapper + source** — `plex_track_mapper.dart`,
+5. **Mapper + source** - `plex_track_mapper.dart`,
    `plex_music_source.dart` / `plex_stream_source.dart`, register `plex:` in
    `MusicProviders` with a stream-only capability set + tests (incl. the
    no-regression routing guard).
-6. **Library selection + settings UI** — section discovery/picker,
+6. **Library selection + settings UI** - section discovery/picker,
    `plex_settings_section/controller/state`, Riverpod providers + tests.
-7. **Cover art** — `plex-thumb:` reference resolver at render time; update the
+7. **Cover art** - `plex-thumb:` reference resolver at render time; update the
    [Music providers](overview.md) provider matrix to add the Plex row.
-8. **Real-device hardening & phase-1 polish** — the catalog sync
+8. **Real-device hardening & phase-1 polish** - the catalog sync
    (`plex_sync_controller`: a *Sync Plex library* action plus an automatic,
    coalesced sync after every committed library-selection change; the sync
    **replaces** the catalog's Plex slice even when empty, so the catalog
@@ -512,25 +512,25 @@ Small, incremental, each independently reviewable:
    in the library picker, selection pruning when a section vanishes
    server-side, same-server reconnects keeping the selection, startup-restore
    race guards and a friendly restore-failure message, and disconnect also
-   removing the synced (now unplayable) Plex rows — with tests for each state
+   removing the synced (now unplayable) Plex rows - with tests for each state
    and for token redaction on every new message path.
 9. **Playback & artwork final polish** (the last phase-1 PR before
-   real-device testing) — precise playback errors: a track whose metadata
+   real-device testing) - precise playback errors: a track whose metadata
    resolves but carries **no playable Part** says so (instead of a generic
    "couldn't stream"), a `plex:` uri with no ratingKey fails typed without a
    junk request, and a malformed Part key fails typed instead of escaping as
    an untyped error or splicing into the server URL. Artwork hardening:
    `plex-thumb:` references round-trip query-carrying (sizing-transcoder)
-   thumb paths byte-for-byte — including a `url=` value PMS itself
-   percent-encoded — the minted stream/art URLs **merge** the token into an
+   thumb paths byte-for-byte - including a `url=` value PMS itself
+   percent-encoded - the minted stream/art URLs **merge** the token into an
    existing query rather than replacing it, splicing the existing pairs
    through raw (and dropping any token-named param a stored path might
-   smuggle, however encoded), and the render-time resolver never throws —
+   smuggle, however encoded), and the render-time resolver never throws -
    a degenerate session, a non-absolute thumb path, or an unparseable
    reference all degrade to the row's placeholder. Tests sweep every failure
    kind for token/URL-free messages and re-prove the Jellyfin/Subsonic/local
    artwork chain is untouched.
-10. **plex.tv PIN sign-in ("Connect with Plex")** — the browser/PIN flow as
+10. **plex.tv PIN sign-in ("Connect with Plex")** - the browser/PIN flow as
     the primary connection path (this section's [Authentication](#authentication)
     describes it): mint a strong PIN, open `app.plex.tv/auth` in the browser,
     poll for approval (cancellable, transient-failure tolerant), list the
@@ -540,11 +540,11 @@ Small, incremental, each independently reviewable:
     server-scoped session. Manual URL + token stays available under
     "Manual setup (advanced)", and a rejected/expired session offers
     "Reconnect with Plex" right at the error.
-11. **Scan performance & reliability** — make a large-library sync (≈1000+
+11. **Scan performance & reliability** - make a large-library sync (≈1000+
     tracks) non-blocking and incremental, fixing the UI freeze / "app not
     responding" reports. Four changes, all Plex-scoped:
     - **Off-isolate decode.** A library page's `jsonDecode` + `MediaContainer`
-      parse — the heaviest synchronous step — runs on a background isolate
+      parse - the heaviest synchronous step - runs on a background isolate
       (`HttpPlexClient` decodes bodies over a size threshold via `compute`);
       small replies stay inline.
     - **Tracks only.** The sync reads just tracks; albums/artists are derived
@@ -558,10 +558,10 @@ Small, incremental, each independently reviewable:
     - **Skip unchanged.** A credential-free content signature of the last
       successful sync lets a re-sync that finds the same library skip the
       database rebuild entirely (the durable catalog already lives in SQLite, so
-      launch never re-scans — this only avoids redundant re-syncs).
+      launch never re-scans - this only avoids redundant re-syncs).
 
-    Playback is untouched — a `plex:` track resolves its stream URL lazily at
-    play time, so music keeps playing during a scan — and the sync status gains
+    Playback is untouched - a `plex:` track resolves its stream URL lazily at
+    play time, so music keeps playing during a scan - and the sync status gains
     explicit `scanning` / `syncing` (writing) / `done` phases.
 
 ## Notes

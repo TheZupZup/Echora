@@ -10,7 +10,7 @@ import '../../../shared/widgets/artwork_image.dart';
 /// the screen feels like it belongs to the song; otherwise it falls back to a
 /// calm accent-tinted gradient. Either way a dark scrim is layered on top so the
 /// title, slider, and controls stay legible. Artwork that fails to load quietly
-/// drops back to the gradient — the background is decorative and never blocks
+/// drops back to the gradient - the background is decorative and never blocks
 /// playback.
 class NowPlayingBackground extends StatelessWidget {
   const NowPlayingBackground({required this.artworkUri, super.key});
@@ -27,7 +27,7 @@ class NowPlayingBackground extends StatelessWidget {
     // The backdrop is expensive to paint (a full-screen 40px gaussian blur) but
     // changes only when the track's artwork changes. A RepaintBoundary gives it
     // its own retained compositing layer so the high-frequency playback updates
-    // layered above it — the ~4 Hz progress bar, the equalizer indicator — never
+    // layered above it - the ~4 Hz progress bar, the equalizer indicator - never
     // re-rasterize the blur. That isolation matters more on 90/120/144 Hz panels,
     // where there are simply more frames in which the cached layer pays off.
     return RepaintBoundary(

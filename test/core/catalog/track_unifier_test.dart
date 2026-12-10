@@ -37,7 +37,7 @@ Track _sub(
     );
 
 /// An untagged local file: a path for id+uri, the file name as title, and no
-/// artist/album/duration — the shape the local scanner produces for bare files.
+/// artist/album/duration - the shape the local scanner produces for bare files.
 Track _local(String name) =>
     Track(id: '/m/$name', title: name, uri: '/m/$name');
 
@@ -45,7 +45,7 @@ const _subsonicPreferred = SourcePriority(<String>['subsonic', 'jellyfin']);
 const _jellyfinPreferred = SourcePriority(<String>['jellyfin', 'subsonic']);
 
 void main() {
-  group('unifyTracks — collapsing cross-provider duplicates', () {
+  group('unifyTracks - collapsing cross-provider duplicates', () {
     test('the same song on Jellyfin + Navidrome becomes one row', () {
       final List<LogicalTrack> logical = unifyTracks(
         <Track>[_jelly('j', title: 'Hello'), _sub('s', title: 'Hello')],
@@ -62,7 +62,7 @@ void main() {
         'two DIFFERENT songs that share a bare server-side id across providers '
         'stay separate (no mis-group or duplicate row)', () {
       // Grouping keys on the provider-namespaced uri, so a Jellyfin "101" and a
-      // Subsonic "101" that are unrelated songs never collide into one group —
+      // Subsonic "101" that are unrelated songs never collide into one group -
       // and neither is duplicated or dropped.
       final List<LogicalTrack> logical = unifyTracks(
         <Track>[
@@ -124,7 +124,7 @@ void main() {
     });
   });
 
-  group('unifyTracks — single-source songs are untouched', () {
+  group('unifyTracks - single-source songs are untouched', () {
     test('a Jellyfin-only track still appears and plays from Jellyfin', () {
       final List<LogicalTrack> logical = unifyTracks(
         <Track>[_jelly('j', title: 'Solo')],
@@ -155,7 +155,7 @@ void main() {
     });
   });
 
-  group('unifyTracks — local files behave exactly as before', () {
+  group('unifyTracks - local files behave exactly as before', () {
     test('local-only tracks each stay their own row', () {
       final List<Track> local = <Track>[_local('a.mp3'), _local('b.mp3')];
       final List<LogicalTrack> logical = unifyTracks(local, _subsonicPreferred);
@@ -169,7 +169,7 @@ void main() {
     });
   });
 
-  group('unifyTracks — conservative, never over-merging', () {
+  group('unifyTracks - conservative, never over-merging', () {
     test('different songs that share a title are not merged', () {
       final List<LogicalTrack> logical = unifyTracks(
         <Track>[
@@ -217,10 +217,10 @@ void main() {
     });
   });
 
-  group('unifyTracks — tolerant of real Jellyfin/Navidrome metadata drift', () {
+  group('unifyTracks - tolerant of real Jellyfin/Navidrome metadata drift', () {
     test('a featured artist tagged on only one provider still merges', () {
       // Jellyfin: "CAREFUL" by "NF"; Navidrome: "CAREFUL feat. Cordae" by
-      // "NF, Cordae" — the same song, the exact key used to split them.
+      // "NF, Cordae" - the same song, the exact key used to split them.
       final List<LogicalTrack> logical = unifyTracks(
         <Track>[
           _jelly('j', title: 'CAREFUL', artist: 'NF', album: 'The Search'),
@@ -261,7 +261,7 @@ void main() {
     });
   });
 
-  group('unifyTracks — default-provider-first display & fallback', () {
+  group('unifyTracks - default-provider-first display & fallback', () {
     test('a song on both providers shows and plays the default provider copy',
         () {
       final List<Track> tracks = <Track>[
@@ -288,7 +288,7 @@ void main() {
     });
   });
 
-  group('unifyTracks — output ordering', () {
+  group('unifyTracks - output ordering', () {
     test('a merged row appears at its first occurrence; order is preserved',
         () {
       final Track jellyHello = _jelly('j', title: 'Hello');

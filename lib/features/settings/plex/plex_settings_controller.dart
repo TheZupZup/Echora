@@ -33,10 +33,10 @@ import 'plex_sync_controller.dart';
 /// disconnects (also dropping the synced Plex rows, which are unplayable
 /// without a session).
 ///
-/// The single coordinator between the separated concerns — the PIN auth flow
+/// The single coordinator between the separated concerns - the PIN auth flow
 /// ([PlexPinAuth]), the manual authenticator (verify a URL + token against
 /// `/identity`), the session store (encrypted persistence), the client
-/// (library-section discovery), and the source (library access) — so the UI
+/// (library-section discovery), and the source (library access) - so the UI
 /// only ever talks to this controller and its [PlexSettingsState], never to
 /// HTTP or storage.
 ///
@@ -46,7 +46,7 @@ import 'plex_sync_controller.dart';
 /// once to the authenticator and never retained here. The sign-in flow's
 /// account token and token-bearing server resources live only in private
 /// fields for the duration of the flow ([state] gets display-safe
-/// [PlexServerChoice]s instead) and are released the moment the flow ends —
+/// [PlexServerChoice]s instead) and are released the moment the flow ends -
 /// connected, cancelled, or failed. Every error message surfaced through the
 /// state comes from a static, token-free [PlexException] factory. See
 /// docs/servers/plex.md → Token safety rules.
@@ -57,7 +57,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   /// Monotonic id of the current "Connect with Plex" attempt. Every await in
   /// the flow re-checks it afterwards, so a cancel / disconnect / newer
   /// attempt makes the superseded continuation drop its result instead of
-  /// clobbering fresh state — the polling loop can outlive several user
+  /// clobbering fresh state - the polling loop can outlive several user
   /// actions while the user is away in the browser.
   int _linkAttempt = 0;
 
@@ -84,13 +84,13 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   PlexPinLink? _activeLink;
 
   /// True from the moment a "Connect with Plex" flow starts until it connects,
-  /// is cancelled, or is superseded — i.e. while the flow owns the card.
+  /// is cancelled, or is superseded - i.e. while the flow owns the card.
   ///
   /// Broader than the phase-based [PlexSettingsState.isLinkFlowActive]: it
   /// stays true through the flow's `connecting` **probe** too, which shares
   /// the `connecting` phase with the manual form and so can't be told apart by
   /// phase alone. The startup restore consults this (not the phase) so a slow
-  /// secure-storage read landing mid-flow — on success **or** failure — can't
+  /// secure-storage read landing mid-flow - on success **or** failure - can't
   /// clobber the visible sign-in with a restored session or a restore error.
   bool _linkFlowOwnsCard = false;
 
@@ -111,7 +111,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   /// Set once a user action (connect/disconnect) has taken ownership of the
   /// session while the startup restore was still reading storage. The restore
   /// then discards its stale result instead of overwriting a fresh connect or
-  /// resurrecting a just-cleared session — secure-storage reads can be slow on
+  /// resurrecting a just-cleared session - secure-storage reads can be slow on
   /// real devices, so this race is reachable.
   bool _restoreSuperseded = false;
 
@@ -204,11 +204,11 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     _session = saved;
     if (_linkFlowOwnsCard) {
       // A "Connect with Plex" flow started while this slow read was still in
-      // flight and owns the card now — including its `connecting` probe, which
+      // flight and owns the card now - including its `connecting` probe, which
       // [PlexSettingsState.isLinkFlowActive] wouldn't catch. The restored
       // session stays live behind it (a cancel rebuilds the connected view
       // from it), but two things must NOT happen now: the visible state must
-      // not be clobbered, and — critically — the restored client identifier
+      // not be clobbered, and - critically - the restored client identifier
       // must NOT be published. Publishing it would swap the
       // `X-Plex-Client-Identifier` mid-flow (the running PIN is bound to the
       // id `begin()` minted with), so the browser approval could be rejected
@@ -269,7 +269,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   /// flow): verifies them against `/identity`, then persists and finishes
   /// like every connect ([_completeConnect]). Returns whether the connection
   /// succeeded (a failure to *list libraries* afterwards does not fail the
-  /// connect — it surfaces as a retryable error).
+  /// connect - it surfaces as a retryable error).
   Future<bool> connect({
     required String url,
     required String token,
@@ -305,8 +305,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
 
   /// Starts the "Connect with Plex" browser sign-in: mints a plex.tv PIN,
   /// opens the hosted approval page in the browser, polls until the user
-  /// approves it, then fetches the account's Plex Home users (profiles) and —
-  /// when there is more than one — shows the user picker ([selectUser] finishes
+  /// approves it, then fetches the account's Plex Home users (profiles) and -
+  /// when there is more than one - shows the user picker ([selectUser] finishes
   /// it) so only the chosen profile's library is synced. A single-profile
   /// account skips straight to the server step: fetch the account's Plex Media
   /// Servers, connecting straight away when there is exactly one, otherwise
@@ -371,14 +371,14 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     // Cancelled (null) or superseded: someone else owns the card now.
     if (_linkAttempt != attempt || accountToken == null) return;
 
-    // The flow now holds the account token — only until a server is connected,
+    // The flow now holds the account token - only until a server is connected,
     // the flow is cancelled, or it fails.
     _accountToken = accountToken;
 
     // Before any sync, fetch the account's Plex Home users so the person can
     // pick whose library to use. Best-effort by contract: an account without
     // Plex Home (or a plex.tv hiccup) just skips the picker and connects as the
-    // owner, exactly as before this step existed — listing profiles must never
+    // owner, exactly as before this step existed - listing profiles must never
     // gate the sign-in.
     state = state.copyWith(
       phase: PlexConnectionPhase.loadingUsers,
@@ -395,7 +395,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     if (_linkAttempt != attempt) return;
 
     if (users.length <= 1) {
-      // Zero or one profile: nothing to choose — connect as the owner with the
+      // Zero or one profile: nothing to choose - connect as the owner with the
       // account token.
       await _continueToServers(accountToken, attempt);
       return;
@@ -433,7 +433,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     if (_linkAttempt != attempt) return;
 
     // The flow now holds the connection-scoping token plus the per-server
-    // tokens — only until a server is connected, the flow is cancelled, or it
+    // tokens - only until a server is connected, the flow is cancelled, or it
     // fails.
     _accountToken = accountToken;
     _flowServers = servers;
@@ -443,7 +443,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       await _connectToFlowServer(servers.single, attempt);
       return;
     }
-    // Several servers (the user picks) — or none (the picker's empty state).
+    // Several servers (the user picks) - or none (the picker's empty state).
     state = state.copyWith(
       phase: PlexConnectionPhase.pickingServer,
       servers: _choicesFor(servers),
@@ -465,8 +465,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   }
 
   /// Connects as the picked Plex Home user from the user picker. Switches into
-  /// that profile to mint its own token — so the fetched servers and the
-  /// eventual sync only ever see what that profile may — then continues to the
+  /// that profile to mint its own token - so the fetched servers and the
+  /// eventual sync only ever see what that profile may - then continues to the
   /// server step. The owner/admin already holds the account token, so picking
   /// them needs no switch. A protected profile needs its [pin]; a failed switch
   /// returns to the user picker with a friendly, token-free reason so another
@@ -500,7 +500,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
 
     final String userToken;
     if (picked.admin) {
-      // The owner's profile is exactly who the account token belongs to — no
+      // The owner's profile is exactly who the account token belongs to - no
       // switch call (or PIN) needed.
       userToken = accountToken;
     } else {
@@ -512,7 +512,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
             );
       } on PlexException catch (error) {
         if (_linkAttempt != attempt) return false;
-        // Back to the user picker so another profile — or the right PIN — can
+        // Back to the user picker so another profile - or the right PIN - can
         // be tried. A protected profile's rejection is almost always the PIN.
         final bool pinIssue =
             picked.protected && error.kind == PlexErrorKind.unauthorized;
@@ -540,7 +540,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     _restoreIdleState();
   }
 
-  /// Re-opens the sign-in page for the active link — for when the user
+  /// Re-opens the sign-in page for the active link - for when the user
   /// closed the browser tab before approving. The PIN (and its poll) keep
   /// running; this only re-hands the same page to the browser.
   Future<void> reopenPlexSignIn() async {
@@ -622,7 +622,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     return null;
   }
 
-  /// The shared tail of every successful verify — manual form and sign-in
+  /// The shared tail of every successful verify - manual form and sign-in
   /// flow alike: stamps the announced client identifier, persists the session
   /// (token encrypted at rest), flips to connected, fetches the music
   /// libraries for the picker, and brings the synced catalog in step.
@@ -630,7 +630,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   /// Reconnecting to the **same** server (recognised by its
   /// `machineIdentifier`, e.g. after rotating or re-granting the token) keeps
   /// the existing library selection and refreshes the synced catalog against
-  /// it — wiping the selection would silently empty the user's Plex library
+  /// it - wiping the selection would silently empty the user's Plex library
   /// on the next sync. A different server starts with a clean (empty)
   /// selection, and any rows the previous server synced are dropped quietly:
   /// their ratingKeys belong to another machine and could never play.
@@ -650,7 +650,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     final bool sameServer = previous != null &&
         previous.machineIdentifier == newSession.machineIdentifier;
     // Persist the client identifier the verify above announced, so every
-    // later launch presents the same install to the server — and carry the
+    // later launch presents the same install to the server - and carry the
     // library selection (and any already-known server name) over a
     // same-server reconnect. A fresh name from the sign-in flow wins over a
     // remembered one (the server may have been renamed).
@@ -672,8 +672,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       // The new connection couldn't be persisted; without that it would
       // silently vanish on restart, so don't adopt it. The sign-in flow's
       // in-memory tokens are released here. A previous session, if any, is
-      // untouched — the failed write didn't replace it at rest, and [_session]
-      // still holds it — so restore its connected view with the error rather
+      // untouched - the failed write didn't replace it at rest, and [_session]
+      // still holds it - so restore its connected view with the error rather
       // than dropping to a disconnected card while [plexMusicSourceProvider]
       // keeps serving it ([_setFailure] rebuilds from the live [_session], or
       // shows a plain signed-out error when there is none).
@@ -693,7 +693,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
 
     // The just-connected server becomes the active/default provider for picking
     // among duplicate sources, so a song that also lives on another server now
-    // prefers Plex. Persisted and best-effort — mirrors Jellyfin/Subsonic
+    // prefers Plex. Persisted and best-effort - mirrors Jellyfin/Subsonic
     // sign-in (an explicit "Default source" choice still wins, see
     // SourcePreferenceController).
     unawaited(
@@ -709,7 +709,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     ref
         .read(plexPersistedClientIdentifierProvider.notifier)
         .publish(stamped.clientIdentifier);
-    // A fresh connection gets a fresh sync status — the old "Synced N tracks"
+    // A fresh connection gets a fresh sync status - the old "Synced N tracks"
     // line described the previous session.
     ref.invalidate(plexSyncControllerProvider);
     state = PlexSettingsState(
@@ -774,7 +774,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     state = const PlexSettingsState();
   }
 
-  /// The display-safe picker projections of the flow's Home users — the only
+  /// The display-safe picker projections of the flow's Home users - the only
   /// shape of them that may reach [state].
   List<PlexUserChoice> _userChoicesFor(List<PlexHomeUser> users) {
     return List<PlexUserChoice>.unmodifiable(<PlexUserChoice>[
@@ -790,7 +790,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
     ]);
   }
 
-  /// The display-safe picker projections of the flow's server resources —
+  /// The display-safe picker projections of the flow's server resources -
   /// the only shape of them that may reach [state].
   List<PlexServerChoice> _choicesFor(List<PlexResource> servers) {
     return List<PlexServerChoice>.unmodifiable(<PlexServerChoice>[
@@ -866,13 +866,13 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
 
   /// Drops selected section keys that no longer exist on the server (the
   /// music library was deleted or re-created server-side), so the selection
-  /// can't hold an invisible entry the picker shows no checkbox for — one
+  /// can't hold an invisible entry the picker shows no checkbox for - one
   /// that would 404 every sync with no way to deselect it.
   ///
   /// Only runs against a **successful** sections fetch: a transient listing
   /// failure must never shrink the selection. Quiet best-effort: if the
   /// pruned selection can't be persisted the stale keys simply remain until
-  /// the next refresh, and no sync is kicked here — the next sync (manual or
+  /// the next refresh, and no sync is kicked here - the next sync (manual or
   /// selection-driven) drops the vanished section's tracks.
   ///
   /// Runs on the session write queue, so it can't write the token back after a
@@ -934,7 +934,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
 
   /// Saves [sectionKeys] as the selected music libraries: updates the live
   /// session (which scopes every future fetch) and persists it, so the choice
-  /// survives a restart. An empty list is valid — connected, nothing chosen
+  /// survives a restart. An empty list is valid - connected, nothing chosen
   /// yet.
   ///
   /// Saves run on the session write queue ([_queueSessionWrite]), each on the
@@ -988,7 +988,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
 
   /// Disconnects Plex: removes the saved session, resets to the signed-out
   /// state, resets the sync status, and removes the synced Plex tracks from
-  /// the local catalog — without a session (and with no offline cache in
+  /// the local catalog - without a session (and with no offline cache in
   /// phase 1) they are permanently unplayable rows. Other providers' data is
   /// untouched: only the Plex store and the catalog's `plex` slice change.
   /// Any sign-in flow still in flight is abandoned (and its in-memory tokens
@@ -1071,7 +1071,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   }
 
   /// Removes the synced Plex rows from the catalog without reporting through
-  /// any state — used when a connect made them stale (different server).
+  /// any state - used when a connect made them stale (different server).
   Future<void> _clearCatalogQuietly() async {
     try {
       await ref.read(plexSyncControllerProvider.notifier).removeSyncedCatalog();
@@ -1096,8 +1096,8 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
   String _failureMessage(PlexException error) => plexErrorMessage(_l10n, error);
 
   /// Reports a failure without dropping an existing connection: a failed test
-  /// or re-connect attempt keeps any session that's still valid — the
-  /// connected state is rebuilt from the live session — and just surfaces the
+  /// or re-connect attempt keeps any session that's still valid - the
+  /// connected state is rebuilt from the live session - and just surfaces the
   /// (token-free) message.
   void _setFailure(PlexException error, {String? url, String? message}) {
     final String text = message ?? _failureMessage(error);
@@ -1106,7 +1106,7 @@ class PlexSettingsController extends Notifier<PlexSettingsState> {
       // Announce the session's client identifier before showing it as the
       // active connection. A mid-flow restore deferred publishing it (a
       // publish would have swapped the in-flight PIN's identity); if that
-      // flow now fails back to this session, this is where it's restored —
+      // flow now fails back to this session, this is where it's restored -
       // otherwise later Plex requests would run under the temporary PIN/launch
       // id instead of the session's persisted one. Idempotent (a no-op when
       // the id was already published at startup or connect).
@@ -1163,7 +1163,7 @@ final plexSettingsControllerProvider =
 /// placeholder.
 ///
 /// Watches the whole settings state (not just the connected flag) because a
-/// library-selection change also swaps the session behind the source — the
+/// library-selection change also swaps the session behind the source - the
 /// selected section keys scope every fetch. Rebuilds are cheap: the source is
 /// a thin orchestrator over the shared client.
 final plexMusicSourceProvider = Provider<PlexMusicSource?>((ref) {

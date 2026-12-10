@@ -3,8 +3,8 @@ import 'dart:io';
 
 /// A live control connection to a Jellyfin server's session WebSocket.
 ///
-/// Abstracted behind this seam so the receiver's logic — parse, emit, keepalive,
-/// reconnect — is unit-testable with a fake, while the real implementation is a
+/// Abstracted behind this seam so the receiver's logic - parse, emit, keepalive,
+/// reconnect - is unit-testable with a fake, while the real implementation is a
 /// thin `dart:io` [WebSocket] (no extra package, so the committed lockfile is
 /// untouched).
 abstract interface class JellyfinControlSocket {

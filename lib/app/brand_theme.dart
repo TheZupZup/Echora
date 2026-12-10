@@ -13,11 +13,11 @@ import 'colors.dart';
 /// `AppIconVariants.byId`), and `AppTheme` threads the chosen palette through
 /// the whole [ThemeData] so no screen has to know about variants.
 ///
-/// Keeping this as plain `const` data — no images, no extra assets — means the
+/// Keeping this as plain `const` data - no images, no extra assets - means the
 /// whole registry ships in every build and is trivially unit-testable, mirroring
 /// the `AppIconVariant` catalog it parallels.
 ///
-/// Roles — black-first: surfaces stay dark and colour carries identity and
+/// Roles - black-first: surfaces stay dark and colour carries identity and
 /// energy. Classic pairs the Linthra purple identity with a warm orange accent
 /// (black + orange + purple); the neutral themes (Neon neon-blue, Gold gold,
 /// Black & White white) stay a single accent that fills both roles:
@@ -25,7 +25,7 @@ import 'colors.dart';
 ///    identity tone for selected navigation, text buttons, input focus, and
 ///    selected rows (Linthra purple for Classic). [primaryBright] is the
 ///    accessible-on-dark tone.
-///  - [accent]/[onAccent]        → `colorScheme.secondary`/`onSecondary` — the
+///  - [accent]/[onAccent]        → `colorScheme.secondary`/`onSecondary` - the
 ///    energy accent on filled call-to-action buttons, progress, sliders, the
 ///    play button, and small emphasis (warm orange for Classic). Equal to
 ///    [primary] for the single-accent neutral themes.
@@ -59,8 +59,8 @@ class BrandPalette {
   /// Text/icon colour on a [primary] fill (and the selected switch thumb).
   final Color onPrimary;
 
-  /// The identity tone for text/icons/borders — selected navigation, text
-  /// buttons, selected rows, input focus — where [primary] itself can fall
+  /// The identity tone for text/icons/borders - selected navigation, text
+  /// buttons, selected rows, input focus - where [primary] itself can fall
   /// short of the text-contrast bar.
   ///
   /// "Bright" is relative to the surfaces it sits on: a *lighter* take on
@@ -129,7 +129,7 @@ class LinthraAccents extends ThemeExtension<LinthraAccents> {
 /// The built-in brand palettes, one per [AppIconVariant], and the resolver the
 /// theme reads them through.
 ///
-/// [classic] is the full Linthra identity — black surfaces, a warm orange
+/// [classic] is the full Linthra identity - black surfaces, a warm orange
 /// energy accent, and a Linthra-purple [primary] for the identity details
 /// (selected navigation, text buttons, input focus, selected rows). The neutral
 /// themes are a single accent with no second hue: [neon] neon cyan/blue, [gold]
@@ -140,9 +140,9 @@ class LinthraAccents extends ThemeExtension<LinthraAccents> {
 /// Each variant has both a dark palette (in [all]) and a light one (in
 /// [allLight], suffixed `Light`); [byId] picks between them by brightness.
 /// Error/destructive colours are never themed by variant, though the light
-/// themes do use a deeper red than the dark ones — see [AppColors.lightError].
+/// themes do use a deeper red than the dark ones - see [AppColors.lightError].
 abstract final class BrandPalettes {
-  /// The default — black + orange + purple: a warm orange energy accent with a
+  /// The default - black + orange + purple: a warm orange energy accent with a
   /// Linthra-purple identity ([primary]) for selected navigation, text buttons,
   /// input focus, and selected rows on the dark surfaces. Also the fallback for
   /// an unknown/absent id (see [byId]).
@@ -187,7 +187,7 @@ abstract final class BrandPalettes {
 
   /// A strictly black-and-white theme for dark mode: pure white accents/brand on
   /// the dark surfaces, with pure-black glyphs. Every colour here is pure black
-  /// or pure white — no gray, no tint. (Light mode flips to black-on-white; see
+  /// or pure white - no gray, no tint. (Light mode flips to black-on-white; see
   /// [_blackWhiteLight] / [byId].)
   static const BrandPalette blackWhite = BrandPalette(
     id: 'blackwhite',
@@ -215,13 +215,13 @@ abstract final class BrandPalettes {
     accentContainer: Color(0xFFFFFFFF),
   );
 
-  /// The light-mode counterpart of [classic] — the same purple identity and
+  /// The light-mode counterpart of [classic] - the same purple identity and
   /// warm orange energy accent, re-toned for light surfaces.
   ///
   /// The dark tones are not merely dimmer here, they are unreadable: on
   /// [AppColors.lightBackground] the dark [primaryBright] reaches 2.71:1 and the
   /// dark [accent] 2.04:1, both far under the 4.5:1 text bar. Hue is preserved
-  /// exactly (251.8° violet, 29.4° orange) so Classic still reads as Linthra —
+  /// exactly (251.8° violet, 29.4° orange) so Classic still reads as Linthra -
   /// only lightness moves. See `AppColors` for the per-token contrast figures
   /// and `test/app/light_contrast_test.dart` for the enforced matrix.
   static const BrandPalette classicLight = BrandPalette(
@@ -253,7 +253,7 @@ abstract final class BrandPalettes {
 
   /// The light-mode counterpart of [gold]: the same single gold accent, deepened
   /// into a bronze-gold that survives light surfaces (the dark `0xFFF5C518`
-  /// manages 1.7:1 on white — gold is the worst offender of the four).
+  /// manages 1.7:1 on white - gold is the worst offender of the four).
   static const BrandPalette goldLight = BrandPalette(
     id: 'gold',
     primary: Color(0xFF7A5C00),
@@ -274,7 +274,7 @@ abstract final class BrandPalettes {
     blackWhite,
   ];
 
-  /// Every light palette, in the same order as [all] — one per entry, so a
+  /// Every light palette, in the same order as [all] - one per entry, so a
   /// variant can never have a dark palette but no light one.
   static const List<BrandPalette> allLight = <BrandPalette>[
     classicLight,
@@ -284,14 +284,14 @@ abstract final class BrandPalettes {
   ];
 
   /// Resolves a stored/selected variant [id] to its palette for [brightness],
-  /// falling back to Classic for a null, empty, or unrecognised value — the same
+  /// falling back to Classic for a null, empty, or unrecognised value - the same
   /// "unknown → Classic" rule [AppIconVariants.byId] uses, so the theme can
   /// never land on a palette that does not exist. The fallback is itself
   /// brightness-correct: an unknown id in light mode yields [classicLight], not
   /// the dark Classic.
   ///
   /// Every variant now differs by brightness. Accents chosen for dark surfaces
-  /// do *not* stay legible on light ones — that assumption held only while
+  /// do *not* stay legible on light ones - that assumption held only while
   /// Linthra was dark-only, and each light palette exists to replace it.
   static BrandPalette byId(String? id, {required Brightness brightness}) {
     final List<BrandPalette> palettes =

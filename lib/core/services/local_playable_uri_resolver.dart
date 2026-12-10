@@ -33,8 +33,8 @@ class IoLocalFilePresence implements LocalFilePresence {
   }
 }
 
-/// Resolves on-device tracks — local file paths and Android SAF `content://`
-/// document URIs — to a URI the audio engine can open.
+/// Resolves on-device tracks - local file paths and Android SAF `content://`
+/// document URIs - to a URI the audio engine can open.
 ///
 /// This is the default resolver and the only one needed when no remote source
 /// is connected. A filesystem path becomes a `file://` URI, and a `content://`

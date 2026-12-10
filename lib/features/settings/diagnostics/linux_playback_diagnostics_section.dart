@@ -12,8 +12,8 @@ import 'linux_playback_diagnostics_collector.dart';
 /// The "Linux playback" card on Settings ▸ Diagnostics & support.
 ///
 /// Shows what a contributor needs to debug native audio on a machine they do
-/// not have — which backend is playing, whether libmpv answered and at what
-/// version, which output subsystem is selected, and what has been failing —
+/// not have - which backend is playing, whether libmpv answered and at what
+/// version, which output subsystem is selected, and what has been failing -
 /// and lets the listener copy it straight into a GitHub issue.
 ///
 /// Linux only. Off Linux it renders nothing rather than a card full of "not
@@ -137,7 +137,7 @@ class _LinuxPlaybackDiagnosticsSectionState
 /// there is not.
 ///
 /// Side by side, each button gets half of a card that can be as narrow as the
-/// Linux window's 420 px minimum — about 170 px. "Copy playback report" does
+/// Linux window's 420 px minimum - about 170 px. "Copy playback report" does
 /// not fit that at a large text scale: it wraps onto four lines and the button
 /// grows to several times its normal height. Nothing overflows, but a listener
 /// who needs 2× text is exactly the listener who should not be given the worst

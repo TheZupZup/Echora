@@ -6,8 +6,8 @@ import 'package:linthra/shared/scroll/horizontal_wheel_scroll.dart';
 
 /// The one place a vertical wheel is allowed to mean "sideways" (#396).
 ///
-/// Everywhere else the rule is the strict one Flutter already applies — a
-/// surface reads only the axis it scrolls along — because guessing is what
+/// Everywhere else the rule is the strict one Flutter already applies - a
+/// surface reads only the axis it scrolls along - because guessing is what
 /// makes a sideways trackpad flick scroll a library list. A shelf that is the
 /// only thing under the pointer is the exception every desktop toolkit makes:
 /// without it a one-wheel mouse simply cannot reach the far end of the row.
@@ -103,7 +103,7 @@ void main() {
     expect(
       state.page.offset,
       0,
-      reason: 'the page must not move as well — that is the double effect',
+      reason: 'the page must not move as well - that is the double effect',
     );
   });
 
@@ -159,7 +159,7 @@ void main() {
     testWidgets('a trackpad swiping vertically over the row scrolls the list',
         (tester) async {
       // A wheel has one axis and no way to ask for the other. A trackpad has
-      // both, so a deliberate vertical swipe means vertical — turning it
+      // both, so a deliberate vertical swipe means vertical - turning it
       // sideways would leave the list unreachable from the strip above it.
       final _SiblingHarnessState state = await _pumpSiblings(tester);
 
@@ -190,7 +190,7 @@ void main() {
         (tester) async {
       // The audiobook browser's shape: the chip row and the list are siblings
       // in a column, so an unclaimed signal has no ancestor to fall through
-      // to — the list is simply not on the pointer's hit-test path.
+      // to - the list is simply not on the pointer's hit-test path.
       final _SiblingHarnessState state = await _pumpSiblings(tester);
 
       state.shelf!.jumpTo(state.shelf!.position.maxScrollExtent);

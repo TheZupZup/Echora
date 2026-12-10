@@ -9,7 +9,7 @@ import 'package:linthra/data/repositories/in_memory_playback_preferences.dart';
 import '../../features/player/fake_playback_controller.dart';
 
 /// Preferences that hand back exactly what a test put in the store, including
-/// the values a healthy app would never write — that is the point.
+/// the values a healthy app would never write - that is the point.
 class _RawPreferences implements PlaybackPreferences {
   _RawPreferences(this.stored);
 
@@ -17,7 +17,7 @@ class _RawPreferences implements PlaybackPreferences {
   final List<double> writes = <double>[];
   bool throwOnRead = false;
 
-  /// When set, a write parks here until the test completes it — so a test can
+  /// When set, a write parks here until the test completes it - so a test can
   /// hold a save in flight and prove shutdown waits for it.
   Completer<void>? writeGate;
 

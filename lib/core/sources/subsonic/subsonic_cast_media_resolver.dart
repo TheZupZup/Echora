@@ -14,7 +14,7 @@ import 'subsonic_track_mapper.dart';
 /// [SubsonicStreamSource.resolvePlayableUri]), so the cast URL is minted on
 /// demand at cast time, with the salt+token woven in by the source and never
 /// stored on the track or in the catalog. The receiver fetches that URL
-/// directly, so a Subsonic track casts as a live stream — including one that
+/// directly, so a Subsonic track casts as a live stream - including one that
 /// also has an offline copy, since a receiver can't read the on-device file but
 /// can reach the server.
 ///

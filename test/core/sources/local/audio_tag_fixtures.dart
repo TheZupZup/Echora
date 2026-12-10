@@ -9,7 +9,7 @@ import 'dart:typed_data';
 /// comment a test is claiming to write, and a fixture that drifts from the
 /// spec fails the test rather than silently decoding to something else.
 ///
-/// Each file is metadata plus the smallest plausible audio payload — a few
+/// Each file is metadata plus the smallest plausible audio payload - a few
 /// hundred bytes, not a real song.
 abstract final class AudioTagFixtures {
   /// An MP3 carrying an ID3v2.3 tag.
@@ -39,8 +39,8 @@ abstract final class AudioTagFixtures {
     }
 
     frame('TIT2', title); // Title
-    frame('TPE1', artist); // Lead performer — this track's artist
-    frame('TPE2', albumArtist); // Band/orchestra — the album artist
+    frame('TPE1', artist); // Lead performer - this track's artist
+    frame('TPE2', albumArtist); // Band/orchestra - the album artist
     frame('TALB', album); // Album
     frame('TRCK', track); // Track number, possibly "3/12"
     if (coverImage != null) _apicFrame(frames, coverImage, coverMimeType);
@@ -59,7 +59,7 @@ abstract final class AudioTagFixtures {
   /// Appends an ID3v2.3 `APIC` (attached picture) frame to [frames]: an
   /// encoding byte, the null-terminated MIME type, a picture-type byte (`0x03`
   /// = cover front), an empty null-terminated description, then the image
-  /// bytes verbatim — the exact layout `Id3v2Reader.getPicture` walks.
+  /// bytes verbatim - the exact layout `Id3v2Reader.getPicture` walks.
   static void _apicFrame(
     BytesBuilder frames,
     Uint8List image,
@@ -167,7 +167,7 @@ abstract final class AudioTagFixtures {
 
   /// A FLAC `PICTURE` metadata block body: picture type, MIME type, an empty
   /// description, dimensions/depth/colour-count (unused by the reader, so
-  /// zeroed), then the image bytes — the exact layout the FLAC parser's
+  /// zeroed), then the image bytes - the exact layout the FLAC parser's
   /// `case 6` walks.
   static Uint8List _pictureBlock(Uint8List image, String mimeType) {
     final BytesBuilder block = BytesBuilder();
@@ -625,7 +625,7 @@ abstract final class AudioTagFixtures {
     // min/max frame size stay zero ("unknown"), which is legal.
 
     // 20 bits sample rate, 3 bits (channels - 1), 5 bits (bits per sample - 1),
-    // 36 bits total samples — 64 bits starting at byte 10.
+    // 36 bits total samples - 64 bits starting at byte 10.
     const int channels = 2;
     const int bitsPerSample = 16;
     final int high = (sampleRate << 12) |

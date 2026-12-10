@@ -104,7 +104,7 @@ void main() {
     });
 
     test('falls back to null when user-dirs.dirs is missing', () async {
-      // No writeUserDirs() call — ~/.config/user-dirs.dirs doesn't exist.
+      // No writeUserDirs() call - ~/.config/user-dirs.dirs doesn't exist.
       final result = await resolver.resolve(
         host: HostPlatform.linux,
         environment: envFor(tempHome),
@@ -232,7 +232,7 @@ void main() {
         'ignores a stray ~/.config/user-dirs.dirs when XDG_CONFIG_HOME '
         'points elsewhere', () async {
       // ~/.config has a usable entry, but XDG_CONFIG_HOME redirects to a
-      // directory with no user-dirs.dirs at all — that redirection must win.
+      // directory with no user-dirs.dirs at all - that redirection must win.
       await writeUserDirs(
         'XDG_MUSIC_DIR="\$HOME/Music"',
         musicDirName: 'Music',

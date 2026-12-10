@@ -22,7 +22,7 @@ List<Track> _catalog(int count) => List<Track>.generate(
       (int i) => Track(
         id: 't$i',
         uri: 'file:///t$i.mp3',
-        title: i.isEven ? 'Track $i Midnight Signal' : 'Song $i — Café',
+        title: i.isEven ? 'Track $i Midnight Signal' : 'Song $i - Café',
         artistName: i % 11 == 0 ? null : _artists[i % _artists.length],
         albumName: i % 13 == 0 ? null : 'Album ${i % 40}',
         albumArtistName:

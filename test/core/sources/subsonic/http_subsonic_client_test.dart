@@ -560,7 +560,7 @@ void main() {
       );
 
       expect(lyrics!.lines.single.text, 'found');
-      // Only the primary endpoint was hit — the legacy fallback is skipped.
+      // Only the primary endpoint was hit - the legacy fallback is skipped.
       expect(paths, <String>['/rest/getLyricsBySongId.view']);
       expect(captured!.url.queryParameters['id'], 's-42');
     });

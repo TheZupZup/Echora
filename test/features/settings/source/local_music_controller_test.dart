@@ -149,7 +149,7 @@ ProviderContainer _container({
 }
 
 /// What is actually on disk (well, in the in-memory repository) rather than the
-/// controller's in-flight state — the distinction the transactional switch is
+/// controller's in-flight state - the distinction the transactional switch is
 /// about.
 Future<List<String>> folderRepoValues(ProviderContainer container) =>
     container.read(selectedMusicFolderRepositoryProvider).getSelectedFolders();
@@ -178,8 +178,8 @@ void main() {
   group('LocalMusicController', () {
     test('losing access to a desktop folder is noticed on the next scan',
         () async {
-      // Access is lost while the app runs — a drive unplugged, a Flatpak portal
-      // document revoked — and the *selection* never changes when that happens.
+      // Access is lost while the app runs - a drive unplugged, a Flatpak portal
+      // document revoked - and the *selection* never changes when that happens.
       // A rescan is the user's natural way to find out, so the access line has
       // to be re-probed then rather than staying on the answer cached when the
       // folder was first picked.
@@ -338,7 +338,7 @@ void main() {
     // nothing (#550): the catalog is deliberately preserved when a scan fails,
     // so persisting the MediaStore sentinel before the first scan succeeded
     // would leave the app configured for MediaStore while still showing the old
-    // folder's tracks — with the folder reference needed to rescan them gone.
+    // folder's tracks - with the folder reference needed to rescan them gone.
     group('switching to device-wide music', () {
       ProviderContainer androidContainer({
         required _FakeAndroidMediaLibrary media,

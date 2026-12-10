@@ -8,7 +8,7 @@ import 'local_lyrics_reader.dart';
 /// Android SAF audio document, through the same native `…/saf` method channel
 /// the document lister uses. The native side finds the sibling document with the
 /// same base name and the requested extension *within the tree the user already
-/// granted*, reads its text, and returns it — so it needs no extra storage
+/// granted*, reads its text, and returns it - so it needs no extra storage
 /// permission and never touches a raw `/storage/...` path.
 ///
 /// Only `content://` document URIs are its job; a filesystem path (desktop) is
@@ -16,7 +16,7 @@ import 'local_lyrics_reader.dart';
 /// when the native handler isn't registered, it returns `null` too.
 ///
 /// Best-effort and total: a [MissingPluginException] or [PlatformException]
-/// becomes `null` (no lyrics), never a surfaced error — and the native message,
+/// becomes `null` (no lyrics), never a surfaced error - and the native message,
 /// which could carry a file detail, is never propagated.
 class MethodChannelSafLyricsReader implements LocalLyricsReader {
   const MethodChannelSafLyricsReader();

@@ -1,6 +1,6 @@
 import '../native/api/diagnostics.dart' show formatCacheBytes;
 
-/// Cache-size presets, the default limit, and byte formatting — the small,
+/// Cache-size presets, the default limit, and byte formatting - the small,
 /// pure pieces the cache settings UI and persistence share.
 ///
 /// Sizes are in bytes throughout the cache layer so there is one unit; the

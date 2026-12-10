@@ -37,7 +37,7 @@ void main() {
 
       final track = SubsonicTrackMapper.toTrack(song);
 
-      // The persisted artwork is the opaque, credential-free reference — never
+      // The persisted artwork is the opaque, credential-free reference - never
       // an auth-bearing getCoverArt URL.
       expect(track.artworkUri, SubsonicArtwork.reference('al-7'));
       expect(track.artworkUri.toString(), 'subsonic-cover:al-7');
@@ -48,7 +48,7 @@ void main() {
       const song = SubsonicSongDto(id: 's1', title: 'x', coverArt: 'al-1');
       final track = SubsonicTrackMapper.toTrack(song);
 
-      // The uri is the opaque id only — no query, no token/salt.
+      // The uri is the opaque id only - no query, no token/salt.
       expect(track.uri, 'subsonic:s1');
       expect(track.uri, isNot(contains('?')));
       expect(track.uri, isNot(contains('token')));
@@ -100,7 +100,7 @@ void main() {
     test('never guesses an album artist', () {
       // The classic Subsonic response carries no album-artist field distinct
       // from the song's own artist, so this stays null rather than reusing
-      // `artist` — grouping falls back to the name-based tiers instead.
+      // `artist` - grouping falls back to the name-based tiers instead.
       const song = SubsonicSongDto(
         id: 's',
         title: 't',

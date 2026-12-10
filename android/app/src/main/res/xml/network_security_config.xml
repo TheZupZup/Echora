@@ -6,7 +6,7 @@
     Navidrome / Subsonic or Jellyfin server on the local network, reached over
     plain http:// at an address like http://192.168.1.50:4533. Android blocks
     cleartext (http) traffic by default on modern targets, so without this the
-    app could not connect to a LAN server at all — only to HTTPS endpoints.
+    app could not connect to a LAN server at all - only to HTTPS endpoints.
 
     Android's Network Security Config can only whitelist specific domains, not
     private-IP ranges, and LAN servers use arbitrary private IPs, so cleartext
@@ -19,7 +19,7 @@
     added under Settings > Security > Encryption & credentials > User
     credentials). Self-hosted servers often use a private CA or self-signed
     certificate; installing that CA on the device lets Linthra connect without
-    weakening TLS — certificate chains and hostnames are still fully verified,
+    weakening TLS - certificate chains and hostnames are still fully verified,
     and a certificate not anchored in either store is still rejected (the app
     surfaces a clear "couldn't verify your server's certificate" message).
 -->

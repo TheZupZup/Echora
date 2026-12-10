@@ -67,7 +67,7 @@ void main() {
         resolve(hasOfflineCopy: true),
         TrackAvailabilityStatus.cached,
         reason: 'the user never asked for it, and it can be evicted underneath '
-            'them — calling it "Downloaded" would promise more than it can keep',
+            'them - calling it "Downloaded" would promise more than it can keep',
       );
     });
 

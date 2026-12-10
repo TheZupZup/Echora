@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for helping make Linthra easier to understand! Confusing steps,
-        missing gotchas, and out-of-date instructions are all worth flagging —
+        missing gotchas, and out-of-date instructions are all worth flagging -
         and fixing the docs is a great first contribution.
   - type: input
     id: location

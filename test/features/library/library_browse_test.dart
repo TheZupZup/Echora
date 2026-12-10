@@ -14,7 +14,7 @@ import 'package:linthra/features/player/player_providers.dart';
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
 
-// No artworkUri anywhere, so these widget tests never reach for the network —
+// No artworkUri anywhere, so these widget tests never reach for the network -
 // artwork falls back to the placeholder (mirrors the player screen tests).
 List<Track> _sampleTracks() => const <Track>[
       Track(

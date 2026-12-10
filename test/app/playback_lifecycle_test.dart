@@ -88,7 +88,7 @@ void main() {
     await _background(tester);
 
     // The screen-off bug guard: a background transition must not touch
-    // transport at all — the foreground service keeps audio alive instead.
+    // transport at all - the foreground service keeps audio alive instead.
     expect(controller.pauseCount, 0);
     expect(controller.stopCount, 0);
     expect(controller.playedTracks, isEmpty);
@@ -169,7 +169,7 @@ void main() {
 
     await _background(tester);
 
-    // Already playing: the foreground service keeps it alive — no pause/stop,
+    // Already playing: the foreground service keeps it alive - no pause/stop,
     // and equally no spurious re-trigger of play().
     expect(controller.state.status, PlaybackStatus.playing);
     expect(controller.pauseCount, 0);
@@ -223,7 +223,7 @@ void main() {
         await _pumpApp(tester, permission: _FailingNotificationPermission());
 
     // The Android 13+ POST_NOTIFICATIONS request rejected, but the app built
-    // and playback was untouched — background audio works without the grant
+    // and playback was untouched - background audio works without the grant
     // (only the notification / lock-screen controls are suppressed).
     expect(tester.takeException(), isNull);
     expect(controller.pauseCount, 0);

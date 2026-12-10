@@ -47,10 +47,10 @@ final linuxPlaybackRuntimeProblemProvider =
 
 /// Gathers the Linux playback stack into a [LinuxPlaybackDiagnosticsData].
 ///
-/// It reads only values that are already display-safe — the audio-output
+/// It reads only values that are already display-safe - the audio-output
 /// controller's *state* (which holds a device id, deliberately reduced here to
 /// a driver and a kind), a playback status enum name, and [SafeEventLog]'s
-/// structural breadcrumbs — so nothing sensitive can be assembled in the first
+/// structural breadcrumbs - so nothing sensitive can be assembled in the first
 /// place. There is no sanitising pass over a raw blob, because no raw blob is
 /// ever collected.
 ///
@@ -123,7 +123,7 @@ class LinuxPlaybackDiagnosticsCollector {
   /// [SafeEventLog] is already the bounded, secret-free record: an entry is a
   /// fixed category plus a structural detail, and there is no field on it for a
   /// raw error. Reading it rather than adding a second failure sink is what
-  /// keeps this report safe by construction — the raw engine error, the one
+  /// keeps this report safe by construction - the raw engine error, the one
   /// value that can carry a tokenized URL, is never collected anywhere.
   static List<LinuxPlaybackFailure> recentFailures(SafeEventLog log) {
     final Map<String, int> counts = <String, int>{};

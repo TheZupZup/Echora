@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""set_android_toolchain_pin.py — move exactly one Android toolchain pin.
+"""set_android_toolchain_pin.py - move exactly one Android toolchain pin.
 
 The write half of the Android toolchain updater (issue #362, PR 5). It is the
 only script in this repository allowed to change the Gradle, AGP or Kotlin pin,
@@ -11,7 +11,7 @@ of the file carried through untouched.
 
 Doing this in Python rather than with `sed` in the workflow is not ceremony.
 `agp` and `kotlin` live in the *same file*, so the edit has to be aimed by
-content, not by filename — and the aiming has to be the same aiming
+content, not by filename - and the aiming has to be the same aiming
 scripts/check_toolchain_pin_diff.py verifies afterwards, or the guard would be
 checking something the writer never touches. Sharing one module is what makes
 those two agree.
@@ -20,10 +20,10 @@ What it refuses
 ---------------
 
   * a version that is not a bare MAJOR.MINOR.PATCH;
-  * a version that is not strictly newer than the pin — an automatic update
+  * a version that is not strictly newer than the pin - an automatic update
     never proposes a downgrade, and re-writing the same value is a no-op the
     caller should have skipped;
-  * a version on a different major — Gradle, AGP and Kotlin majors are all
+  * a version on a different major - Gradle, AGP and Kotlin majors are all
     manual migrations, and no automatic path may cross one;
   * a pin file that does not contain exactly one place to make the edit.
 
@@ -68,7 +68,7 @@ def apply(repo_root: Path, name: str, version_text: str) -> str:
     if target < current:
         raise CheckError(
             f"refusing to move {t.label} from {format_version(current)} back "
-            f"to {format_version(target)} — an automatic update never proposes "
+            f"to {format_version(target)} - an automatic update never proposes "
             "a downgrade"
         )
     if target[0] != current[0]:

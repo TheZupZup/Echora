@@ -21,7 +21,7 @@ are covered by [network-destinations.md](network-destinations.md). The others
 (the Android manifest surface, a report tied to the release APK's SHA-256, and a
 runtime outbound-network smoke test) are separate work, and
 [PRIVACY_AUDIT.md](../../PRIVACY_AUDIT.md) tracks where each one stands. **Nothing
-on this page substitutes for them** — see [Limits](#limits).
+on this page substitutes for them** - see [Limits](#limits).
 
 ## What it proves
 
@@ -68,8 +68,8 @@ file itself cannot make.
 Matching is on **exact identifiers**, never on substrings.
 
 - A Dart entry has to equal a pub package name.
-- A Maven entry has to equal a whole `group:artifact` coordinate, or — with
-  `"match": "group"` — the coordinate's group, compared whole.
+- A Maven entry has to equal a whole `group:artifact` coordinate, or - with
+  `"match": "group"` - the coordinate's group, compared whole.
 - A Gradle plugin entry has to equal a plugin id.
 - A Cargo entry has to equal a crate name.
 
@@ -82,7 +82,7 @@ The reviewed data lives in
 [`scripts/tracker_policy.json`](../../scripts/tracker_policy.json). Each entry
 carries its ecosystem, match kind, identifier, category, vendor and the reason it
 is on the list, so a reviewer can disagree with a specific line rather than with
-the list as a whole. The loader is strict — an unknown key, a blank rationale, a
+the list as a whole. The loader is strict - an unknown key, a blank rationale, a
 duplicate or an out-of-order list is an error, not something to skip past,
 because an entry that is silently ignored is a rule that quietly stopped
 applying.
@@ -125,7 +125,7 @@ Specifically, this check:
 ## Reviewing a finding
 
 A failure means a human has to decide. It does not mean someone did something
-wrong — a new tracking dependency is usually transitive, arriving through a
+wrong - a new tracking dependency is usually transitive, arriving through a
 package update nobody read line by line.
 
 The output names everything you need:
@@ -179,7 +179,7 @@ statement and the check agree.
 
 **4. If the finding is wrong, fix the policy, not the symptom.** If an entry
 matches something innocent, that is a bug in
-[`scripts/tracker_policy.json`](../../scripts/tracker_policy.json) — correct the
+[`scripts/tracker_policy.json`](../../scripts/tracker_policy.json) - correct the
 identifier and add a regression test in
 [`test/tooling/check_tracker_dependencies_test.py`](../../test/tooling/check_tracker_dependencies_test.py)
 so it stays fixed.
@@ -222,14 +222,14 @@ python3 scripts/check_tracker_dependencies.py --json
 
 ## See also
 
-- [`PRIVACY.md`](../../PRIVACY.md) — the policy this check backs up
+- [`PRIVACY.md`](../../PRIVACY.md) - the policy this check backs up
 - [network-destinations.md](network-destinations.md): the same question for
   Linthra's own code
-- [Dependency & license audit](dependency-licenses.md) — the other audit
+- [Dependency & license audit](dependency-licenses.md) - the other audit
   of the same dependency set, for licensing
-- [dependency-updates.md](../development/dependency-updates.md) — how dependency bumps reach
+- [dependency-updates.md](../development/dependency-updates.md) - how dependency bumps reach
   the repository in the first place
-- [pr-security-guard.md](pr-security-guard.md) — the security-surface guard on
+- [pr-security-guard.md](pr-security-guard.md) - the security-surface guard on
   pull requests
-- [F-Droid readiness checklist](../distribution/f-droid/readiness.md) — why Linthra ships no Google Play
+- [F-Droid readiness checklist](../distribution/f-droid/readiness.md) - why Linthra ships no Google Play
   Services at all

@@ -6,7 +6,7 @@ deliberately-separated model for removing or deleting songs. The guiding
 principle throughout is safety: **"remove from Linthra" and "delete from your
 source/server/device" are different actions, and Linthra never silently destroys
 your real music files or server items.** Linthra also works with **no server at
-all** — local-only playlists and favourites live entirely on-device.
+all** - local-only playlists and favourites live entirely on-device.
 
 ## Playlists
 
@@ -30,7 +30,7 @@ What you can do:
 - **Remove tracks** from a playlist (per-row, with an Undo snackbar, or via
   multi-select). Undo puts the track back where it was, every copy of it if a
   synced playlist held it twice.
-- **Reorder tracks** by dragging the handle on a row — see
+- **Reorder tracks** by dragging the handle on a row - see
   [Reordering a playlist](#reordering-a-playlist).
 - **Play** the playlist, or **Shuffle** it, from the detail screen. Tapping any
   track plays from there and queues the rest of the playlist behind it.
@@ -57,12 +57,12 @@ server that refuses it leaves the local order applied and the playlist marked
 
 Reordering is offered only when every stored track resolved to something in your
 library. If some entries are missing (the "N songs are no longer in your
-library" note), the list is not reorderable at all — the visible rows no longer
+library" note), the list is not reorderable at all - the visible rows no longer
 line up 1:1 with the stored order, so a drag could scramble entries you cannot
 see.
 
 Playlists persist locally via `shared_preferences` (the same lightweight,
-plugin-only storage used for favourites and the offline-download set) — no
+plugin-only storage used for favourites and the offline-download set) - no
 secrets are ever written to playlist metadata.
 
 ### Dragging tracks into a playlist
@@ -116,8 +116,8 @@ Linthra never pretends a sync worked when the server rejected it.
 
 When you're signed in to Jellyfin you can create a playlist that mirrors to your
 server (toggle "Sync with Jellyfin" in the create dialog). Linthra also **imports
-your existing Jellyfin playlists by default** — on app launch and on every
-**Sync library** — so they appear on the Playlists tab without any extra step. A
+your existing Jellyfin playlists by default** - on app launch and on every
+**Sync library** - so they appear on the Playlists tab without any extra step. A
 synced playlist row shows a subtle "· Jellyfin" source label.
 
 ### Reconcile on refresh (server is the source of truth)
@@ -127,8 +127,8 @@ Each refresh (startup or Sync library):
 - **imports** new server playlists (name + membership), mapping items to your
   synced tracks; items not in your library are counted as unavailable and shown
   honestly on the detail screen, never crashed;
-- **updates** an already-synced playlist's name and membership — so a server-side
-  rename shows up on the next sync — and is idempotent: repeated syncs never
+- **updates** an already-synced playlist's name and membership - so a server-side
+  rename shows up on the next sync - and is idempotent: repeated syncs never
   duplicate a playlist or its entries;
 - **drops** a synced playlist whose server copy is gone (it was deleted on the
   server). One the server still lists but whose tracks couldn't be loaded this
@@ -149,8 +149,8 @@ in that moment is deleted on the server once it exists there. Signing out of a
 server while a refresh is loading discards that server's answer.
 
 On **sign-out**, this account's imported Jellyfin playlists (and its server
-favourites) are cleared so they can't linger — or be confused with a different
-account — after disconnecting; your local-only playlists stay on-device. A
+favourites) are cleared so they can't linger - or be confused with a different
+account - after disconnecting; your local-only playlists stay on-device. A
 playlist you created to sync that never reached the server (it was created
 while the server couldn't be reached) stays too: this device has the only
 copy, so it becomes a local playlist instead of being dropped.
@@ -166,7 +166,7 @@ playlists):
 
 Friendly, secret-free errors are surfaced for: not signed in, an expired
 session, an unreachable server, and unexpected/unsupported responses. A failed
-server write never throws out of an edit — the local change stands and the
+server write never throws out of an edit - the local change stands and the
 playlist's sync state flips to `syncFailed` so you can see it didn't reach the
 server.
 
@@ -198,13 +198,13 @@ Jellyfin today:
 - **Add / remove / reorder** tracks in a synced playlist. Subsonic replaces the
   full ordered song list in one idempotent `createPlaylist` call, so add, remove,
   **and reorder** all reach the server.
-- **Rename** a synced playlist (`updatePlaylist`) — pushed to the server.
-- **Delete** a synced playlist from the server (`deletePlaylist`) — only behind
+- **Rename** a synced playlist (`updatePlaylist`) - pushed to the server.
+- **Delete** a synced playlist from the server (`deletePlaylist`) - only behind
   the same explicit delete confirmation as every other provider.
 
 Both providers run through the same provider-agnostic playlist repository, which
 dispatches each remote operation to the signed-in provider that owns the
-playlist — so a user connected to both keeps each server's playlists cleanly
+playlist - so a user connected to both keeps each server's playlists cleanly
 scoped (a Jellyfin sign-out never drops Navidrome playlists, and vice-versa).
 
 ### Write-sync limitations (documented on purpose)
@@ -229,8 +229,8 @@ the provider capability model until they can be done robustly and safely.
 
 | Action | What it touches | Reversible? | Enabled now |
 | --- | --- | --- | --- |
-| **Remove from Linthra library** | Linthra's local catalog/index only | Yes — a re-scan/re-sync brings it back | ✅ |
-| **Remove offline copy** | Only Linthra's app-managed cached file | Yes — re-download / stream again | ✅ (cached tracks) |
+| **Remove from Linthra library** | Linthra's local catalog/index only | Yes - a re-scan/re-sync brings it back | ✅ |
+| **Remove offline copy** | Only Linthra's app-managed cached file | Yes - re-download / stream again | ✅ (cached tracks) |
 | **Delete local file from device** | The real file on disk | No | ❌ (not wired up safely yet) |
 | **Delete from server** | The item in Jellyfin, for all devices | No | ❌ (not enabled in this release) |
 
@@ -239,7 +239,7 @@ the provider capability model until they can be done robustly and safely.
   Jellyfin/Navidrome. It's the safe default.
 - **Remove offline copy** deletes only the app-managed download under Linthra's
   private cache directory. The source remains streamable. The currently-playing
-  track is never deleted out from under playback — it's skipped and reported.
+  track is never deleted out from under playback - it's skipped and reported.
 - **Delete local file** and **Delete from server** are modelled in the
   capability matrix but **not enabled** in this release, because doing them
   safely (SAF permissions for device files; admin permissions and irreversible
@@ -258,7 +258,7 @@ the whole selection**:
 - Remove from playlist (inside a playlist)
 
 A destructive *delete* would only ever be offered when **every** selected track
-supports it (and, for a server delete, they're all the same provider) — so a
+supports it (and, for a server delete, they're all the same provider) - so a
 mixed-source selection automatically hides any unsafe delete. Bulk removals
 always confirm with the count (e.g. "Remove 12 songs from Linthra?") and report
 a success/failure summary.
@@ -266,7 +266,7 @@ a success/failure summary.
 ## Confirmation dialogs
 
 Every destructive action confirms first, with an explicit **Cancel** and a
-clearly-labelled action button ("Remove", "Delete") — never a vague "OK".
+clearly-labelled action button ("Remove", "Delete") - never a vague "OK".
 Examples:
 
 - Delete playlist: "Delete playlist '<name>'? This removes the playlist from
@@ -285,7 +285,7 @@ are shown:
 | Capability | Local | Jellyfin | Subsonic |
 | --- | --- | --- | --- |
 | `canRemoveFromLibrary` | ✅ | ✅ | ✅ |
-| `canRemoveOfflineCopy` | — (already local) | ✅ | ✅ |
+| `canRemoveOfflineCopy` | - (already local) | ✅ | ✅ |
 | `canDeleteLocalFile` | ❌ (not wired up) | ❌ | ❌ |
 | `canDeleteRemoteItem` | ❌ | ❌ (not enabled) | ❌ |
 | `canFavoriteTracks` | ✅ | ✅ | ✅ |
@@ -300,7 +300,7 @@ are shown:
 ## Safety guarantees
 
 1. Linthra never deletes a user's file or a server item without explicit
-   confirmation — and the file/server delete actions stay disabled until they're
+   confirmation - and the file/server delete actions stay disabled until they're
    robust.
 2. Offline-cache cleanup (and "remove offline copy") only ever touches
    app-managed files inside Linthra's private cache directory, never the user's

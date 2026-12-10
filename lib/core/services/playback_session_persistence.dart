@@ -13,7 +13,7 @@ import 'local_playback_controller.dart';
 /// restores it as a **paused** queue on the next launch.
 ///
 /// Writes only [PersistedPlaybackSession] documents (logical track identity,
-/// modes, position) — never stream URLs or tokens. On restore, remote tracks
+/// modes, position) - never stream URLs or tokens. On restore, remote tracks
 /// are loaded through the engine's normal resolver path and [autoplay] stays
 /// off so a crash/restart never blasts audio. Tracks that can't play right now
 /// are left out of the engine but kept in the record; only a record that can't
@@ -55,7 +55,7 @@ class PlaybackSessionPersistence {
   /// Every save re-encodes the whole logical queue and rewrites the store's one
   /// document, so this interval is the cost of the feature: at a couple of
   /// seconds it was hundreds of encodes and disk writes an hour for a session
-  /// nobody was reading — real CPU and I/O on a laptop running on battery, for
+  /// nobody was reading - real CPU and I/O on a laptop running on battery, for
   /// a record only a crash ever consumes. Every *meaningful* moment still
   /// persists immediately (a track change, a queue edit, pause/stop, and a
   /// clean shutdown via [dispose]), so what this interval bounds is the
@@ -213,8 +213,8 @@ class PlaybackSessionPersistence {
       _positionTimer = null;
       _pendingPositionState = null;
       // Paused, and nothing the *document* holds has moved. A state can change
-      // for reasons this document has no field for — a volume step or a mute,
-      // which emit as fast as a slider drags — and rewriting an identical
+      // for reasons this document has no field for - a volume step or a mute,
+      // which emit as fast as a slider drags - and rewriting an identical
       // session for each of those is a disk write per pointer move.
       if (_lastPersisted!.position == state.position) return;
       unawaited(_persist(state, positionOnly: true));
@@ -404,7 +404,7 @@ class PlaybackSessionPersistence {
   Future<void> dispose() async {
     if (_disposed) return;
     // Marked disposed up front, so a second (or concurrent) dispose can't run
-    // the flush again — [_persist] itself deliberately doesn't check the flag,
+    // the flush again - [_persist] itself deliberately doesn't check the flag,
     // which is what lets this last write through.
     _disposed = true;
     _positionTimer?.cancel();

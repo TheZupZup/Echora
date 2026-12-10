@@ -9,7 +9,7 @@ import 'artist_tile.dart';
 /// the name and the "3 albums • 41 songs" line start to clip on real libraries.
 const double _minRowWidth = 340;
 
-/// Widest a row may get before the grid adds a column instead — the same idea
+/// Widest a row may get before the grid adds a column instead - the same idea
 /// as the album grid's card cap. A single 2400 px row would put the avatar and
 /// the chevron a screen apart.
 const double _maxRowWidth = 520;
@@ -42,7 +42,7 @@ int artistGridColumnCount(double width) {
 /// The Artists tab body: [ArtistTile] rows that flow into columns as the window
 /// widens.
 ///
-/// At one column this is the list it replaces, row for row — same tile, same
+/// At one column this is the list it replaces, row for row - same tile, same
 /// tap and long-press. Wider windows lay the same rows out in two or more
 /// columns instead of stretching each one across the monitor, which is what
 /// made the Artists tab read as a blown-up phone screen on Linux.
@@ -53,7 +53,7 @@ class ArtistGrid extends StatelessWidget {
   final void Function(Artist artist) onOpen;
 
   /// Height of one row. [ArtistTile] is a two-line [ListTile], so 72 is its
-  /// natural height — but the grid has to give every cell a fixed extent, so
+  /// natural height - but the grid has to give every cell a fixed extent, so
   /// scaled-up text gets the room it needs rather than overflowing the cell.
   static double rowExtent(BuildContext context) {
     final ThemeData theme = Theme.of(context);

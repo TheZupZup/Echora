@@ -179,7 +179,7 @@ void main() {
     });
   });
 
-  group('fetchSectionItems — music types 8 / 9 / 10', () {
+  group('fetchSectionItems - music types 8 / 9 / 10', () {
     test('artists request type=8 on the section listing path', () async {
       http.Request? captured;
       final HttpPlexClient client = _client(MockClient((http.Request r) async {
@@ -256,7 +256,7 @@ void main() {
     });
   });
 
-  group('fetchSectionItems — pagination', () {
+  group('fetchSectionItems - pagination', () {
     test('walks every page via X-Plex-Container-Start until totalSize is met',
         () async {
       final List<String?> requestedStarts = <String?>[];
@@ -504,7 +504,7 @@ void main() {
   });
 
   group('fetchLyrics', () {
-    // A 200 text/plain response — Plex serves a local `.lrc`/`.txt` sidecar's
+    // A 200 text/plain response - Plex serves a local `.lrc`/`.txt` sidecar's
     // bytes raw (no JSON envelope).
     http.Response text(String body) => http.Response(
           body,
@@ -776,7 +776,7 @@ void main() {
       );
     });
 
-    test('tolerates any 2xx body — empty, XML, or JSON — without parsing',
+    test('tolerates any 2xx body - empty, XML, or JSON - without parsing',
         () async {
       for (final http.Response response in <http.Response>[
         http.Response('', 200),
@@ -1000,7 +1000,7 @@ void main() {
       int parserCalls = 0;
       final HttpPlexClient client = HttpPlexClient(
         identity: _identity,
-        // Default 64 KiB threshold — a tiny reply stays inline.
+        // Default 64 KiB threshold - a tiny reply stays inline.
         backgroundParser: (Uint8List bytes) async {
           parserCalls++;
           return decodeInline(bytes);

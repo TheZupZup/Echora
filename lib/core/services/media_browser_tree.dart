@@ -24,19 +24,19 @@ import 'media_labels.dart';
 /// Category IDs are plain constants; leaf and container IDs encode where the
 /// item lives so a later `playFromMediaId` can be resolved back to a track
 /// without extra state:
-///  - `library/<uriHash>` — a catalog track (the Songs list), keyed by an
+///  - `library/<uriHash>` - a catalog track (the Songs list), keyed by an
 ///    opaque hash of the track uri so two providers' same-id songs never collide.
-///  - `album/<albumId>` — an album *container* (browsable); its children are
+///  - `album/<albumId>` - an album *container* (browsable); its children are
 ///    `album/<albumId>/<index>` track leaves.
-///  - `artist/<artistId>` — an artist *container* (browsable); its children are
+///  - `artist/<artistId>` - an artist *container* (browsable); its children are
 ///    `artist/<artistId>/<index>` track leaves.
-///  - `playlist/<playlistId>` — a playlist *container* (browsable); its children
+///  - `playlist/<playlistId>` - a playlist *container* (browsable); its children
 ///    are `playlist/<playlistId>/<index>` track leaves.
 ///  - `queue/<index>/<uriHash>`: a position in the live play queue, with the
 ///    opaque hash of the track listed there (see [MediaId.queueItem]).
-///  - `favorite/<index>` — a position in the (catalog-ordered) favourites list.
-///  - `offline/<index>` — a position in the (catalog-ordered) downloaded list.
-///  - `page/<sectionId>/<start>-<end>` — a *browse page* container: the
+///  - `favorite/<index>` - a position in the (catalog-ordered) favourites list.
+///  - `offline/<index>` - a position in the (catalog-ordered) downloaded list.
+///  - `page/<sectionId>/<start>-<end>` - a *browse page* container: the
 ///    half-open window `[start, end)` of some other section's children. Always
 ///    browsable, never playable (see [MediaBrowserTree] for why big sections are
 ///    served as pages).
@@ -50,9 +50,9 @@ import 'media_labels.dart';
 /// no trailing `/<index>`, and an album/artist id is a URL-safe base64url token
 /// (or an `al-`/`ar-`/`unknown-...` sentinel) that never itself contains a `/`.
 /// The `page/` prefix is likewise distinct from every playable-leaf prefix, so a
-/// page container can never be mistaken for — or resolved as — a track.
+/// page container can never be mistaken for - or resolved as - a track.
 ///
-/// Security invariant: every id is built only from non-secret, opaque ids — a
+/// Security invariant: every id is built only from non-secret, opaque ids - a
 /// derived album/artist grouping id, a local playlist id, a small integer index,
 /// a browse-page window (two integers), or an opaque hash of the track uri (the
 /// Songs and Queue leaves, and the `@<uriHash>` of a published leaf). No id
@@ -85,8 +85,8 @@ abstract final class MediaId {
 
   /// A playable leaf for a flat-"Songs" track, keyed by an opaque hash of the
   /// track's provider-namespaced [Track.uri]. Hashing (not the raw uri) keeps the
-  /// id collision-free across providers — two songs that share a bare server-side
-  /// id (`jellyfin:101` vs `subsonic:101`) get distinct leaves — while upholding
+  /// id collision-free across providers - two songs that share a bare server-side
+  /// id (`jellyfin:101` vs `subsonic:101`) get distinct leaves - while upholding
   /// the security invariant above: the id carries no scheme, path, or uri, only
   /// hex. It is also stable for a given track (same uri → same hash), so a
   /// `playFromMediaId` resolves deterministically. Resolve by re-hashing each
@@ -136,7 +136,7 @@ abstract final class MediaId {
   static String offlineItem(int index) => _build(4, index: index);
 
   /// A *browse page* container: the half-open window `[start, end)` of the
-  /// children of [sectionId]. Browsable only — deliberately in its own `page/`
+  /// children of [sectionId]. Browsable only - deliberately in its own `page/`
   /// namespace so it can never be confused with (or resolved as) a playable
   /// leaf, and deterministic: the same section at the same size always yields
   /// the same page ids, so repeated browses are byte-identical.
@@ -289,31 +289,31 @@ abstract final class MediaId {
   static Uint16List _units(String text) => Uint16List.fromList(text.codeUnits);
 }
 
-/// Android's `MediaBrowserCompat` browse options — the page window a media
-/// browser client asks for when it subscribes — and how to apply one.
+/// Android's `MediaBrowserCompat` browse options - the page window a media
+/// browser client asks for when it subscribes - and how to apply one.
 ///
 /// Applying these is the **app's** job on this stack, and only the app's.
 /// `MediaBrowserServiceCompat.performLoadChildren` filters a result through its
 /// own `applyOptions` *only* when `RESULT_FLAG_OPTION_NOT_HANDLED` is set, and
 /// that flag is set only by the base-class `onLoadChildren(parentId, result,
-/// options)` — the compatibility shim for services that don't handle options.
+/// options)` - the compatibility shim for services that don't handle options.
 /// `audio_service`'s `AudioService` overrides that three-argument method, so the
 /// flag is never set on Linthra's path and the framework passes the returned
 /// list through untouched. Applying the window here is therefore correct and
 /// carries no double-paging risk: without it a client that asks for page 1 would
 /// silently receive page 0's list all over again.
 abstract final class MediaBrowseOptions {
-  /// `MediaBrowserCompat.EXTRA_PAGE` — the zero-based page index requested.
+  /// `MediaBrowserCompat.EXTRA_PAGE` - the zero-based page index requested.
   static const String extraPage = 'android.media.browse.extra.PAGE';
 
-  /// `MediaBrowserCompat.EXTRA_PAGE_SIZE` — how many children per page.
+  /// `MediaBrowserCompat.EXTRA_PAGE_SIZE` - how many children per page.
   static const String extraPageSize = 'android.media.browse.extra.PAGE_SIZE';
 
   /// [children] narrowed to the page [options] asks for, or all of them when no
   /// (or no usable) page is requested.
   ///
   /// Deliberately a byte-for-byte port of `MediaBrowserServiceCompat`'s own
-  /// `applyOptions`, including its edge cases — a page beyond the end and a
+  /// `applyOptions`, including its edge cases - a page beyond the end and a
   /// nonsensical window both yield an empty list (which is how a client learns
   /// it has reached the end), and a partly-specified window is treated exactly
   /// as the framework would. Matching it means enabling or disabling app-side
@@ -385,7 +385,7 @@ class MediaNode {
 
   /// Cover art for a *browsable* node (an album/artist container). Track leaves
   /// carry their art on [track] instead. Always a token-free image URL (the same
-  /// `Track.artworkUri` source) or null — never a credentialed endpoint.
+  /// `Track.artworkUri` source) or null - never a credentialed endpoint.
   final Uri? artworkUri;
 }
 
@@ -402,21 +402,21 @@ class MediaPlaybackRequest {
 }
 
 /// Builds the browsable media tree from the [MusicLibraryRepository] (catalog),
-/// a [PlaybackState] snapshot (the live queue), and — when wired — the user's
+/// a [PlaybackState] snapshot (the live queue), and - when wired - the user's
 /// [PlaylistRepository], [FavoritesRepository], and [DownloadRepository], and
 /// resolves a selected media ID back to a playback request.
 ///
 /// Pure application logic with no audio backend and no UI dependency: it reads
 /// only repository seams (and the pure album/artist grouping in
 /// `core/catalog`), so Android Auto can browse it the moment the media service
-/// starts — before any phone screen is opened. The handler maps its [MediaNode]s
+/// starts - before any phone screen is opened. The handler maps its [MediaNode]s
 /// onto `audio_service` media items and drives playback through the
 /// [PlaybackController]. That keeps this fully testable with fake repositories.
 ///
 /// Albums and artists are *derived* from the track catalog (the catalog has no
 /// persisted album/artist ids), via the same grouping the in-app Library uses,
 /// so the car and the phone show identical groupings. Browsing reads only the
-/// local synced catalog — it never calls a remote server or mints a stream URL.
+/// local synced catalog - it never calls a remote server or mints a stream URL.
 ///
 /// Defensive by design: every repository read is guarded, and an unknown or
 /// stale id yields an empty list / null rather than throwing, so a browse or
@@ -444,7 +444,7 @@ class MediaBrowserTree {
   /// The bound exists because the whole child list is delivered to the media
   /// browser client in a single Binder transaction, whose per-process buffer is
   /// ~1 MB; a Songs response crosses that at roughly 1.5k tracks, and the
-  /// resulting `RemoteException` is swallowed by `MediaBrowserServiceCompat` —
+  /// resulting `RemoteException` is swallowed by `MediaBrowserServiceCompat` -
   /// the client simply never receives `onChildrenLoaded` and spins forever. At
   /// this size a page of rich track rows is on the order of 150 kB, comfortably
   /// inside the buffer even alongside other in-flight transactions.
@@ -473,7 +473,7 @@ class MediaBrowserTree {
 
   final Duration _catalogSnapshotTtl;
 
-  /// The last catalog read, its timestamp, and the read currently in flight —
+  /// The last catalog read, its timestamp, and the read currently in flight -
   /// see [_defaultCatalogSnapshotTtl]. `_inFlight` collapses the concurrent
   /// browse requests Android Auto issues into a single repository read.
   List<Track>? _catalogSnapshot;
@@ -614,7 +614,7 @@ class MediaBrowserTree {
   /// The result is always at most [browsePageSize] nodes: a section with more
   /// children than that is served as a list of `page/` containers spanning it
   /// (see [_bounded]), so no browse response can ever outgrow the media
-  /// browser's Binder transaction — while every child stays reachable by
+  /// browser's Binder transaction - while every child stays reachable by
   /// walking into the page it falls in.
   Future<List<MediaNode>> childrenOf(
     String parentId,
@@ -671,8 +671,8 @@ class MediaBrowserTree {
   /// The window `[start, end)` of [section], bounded to [browsePageSize] nodes.
   ///
   /// A window that already fits is materialized as-is. A larger one is covered
-  /// by evenly sized `page/` containers instead — at most [browsePageSize] of
-  /// them, by growing the step in powers of [browsePageSize] — so browsing
+  /// by evenly sized `page/` containers instead - at most [browsePageSize] of
+  /// them, by growing the step in powers of [browsePageSize] - so browsing
   /// recurses into narrower windows until it reaches real children. Two levels
   /// already span 62 500 children and three span 15 million, so the tree stays
   /// shallow for any realistic library.
@@ -890,7 +890,7 @@ class MediaBrowserTree {
 
   /// The flat Songs section, kept *lazy*: it reports the catalog size and builds
   /// a leaf only for the index actually asked for. That is what keeps a 200k
-  /// library cheap to browse — a page request materializes 250 nodes, not
+  /// library cheap to browse - a page request materializes 250 nodes, not
   /// 200 000 of which 249 750 are immediately discarded.
   Future<_Section> _songSection() async {
     final List<Track> tracks = await _allTracks();
@@ -900,7 +900,7 @@ class MediaBrowserTree {
     return _Section(
       tracks.length,
       // Key each leaf by a hash of the provider-namespaced uri so two same-id
-      // songs from different providers get distinct, collision-free media ids —
+      // songs from different providers get distinct, collision-free media ids -
       // and so a leaf id stays the same whichever page it was listed on.
       (int i) => _trackNode(MediaId.libraryTrack(tracks[i].uri), tracks[i]),
     );
@@ -1016,7 +1016,7 @@ class MediaBrowserTree {
   /// The favourite tracks in stable catalog order, so a `favorite/<index>` leaf
   /// listed and resolved within the same browse session refers to the same
   /// track. Favourite ids with no matching catalog track (e.g. a server
-  /// favourite not synced to this device) are dropped — they can't be played.
+  /// favourite not synced to this device) are dropped - they can't be played.
   Future<List<Track>> _favoriteTracks() async {
     final Set<String> uris = await _favoriteIds();
     if (uris.isEmpty) return const <Track>[];
@@ -1043,7 +1043,7 @@ class MediaBrowserTree {
 
   /// The downloaded (offline) tracks in stable catalog order, so an
   /// `offline/<index>` leaf listed and resolved in the same browse session
-  /// refers to the same track. Only user-downloaded tracks appear — smart
+  /// refers to the same track. Only user-downloaded tracks appear - smart
   /// pre-cached tracks are deliberately not reported as downloaded by the
   /// repository, so they never leak into this section. Ids with no catalog track
   /// are dropped.
@@ -1140,7 +1140,7 @@ class MediaBrowserTree {
   ///
   /// Served from a short-lived snapshot (see [_defaultCatalogSnapshotTtl]) so
   /// the burst of browse requests behind one car interaction costs a single
-  /// catalog read and sees one consistent list — otherwise every page of a
+  /// catalog read and sees one consistent list - otherwise every page of a
   /// large library would re-scan the whole catalog, and a sync landing
   /// mid-scroll could shift the page windows underneath the user. Concurrent
   /// callers share the in-flight read rather than each starting their own.
@@ -1220,7 +1220,7 @@ class _Section {
   final int length;
   final MediaNode Function(int index) nodeAt;
 
-  /// A section with no children — an unknown or dead-stop node.
+  /// A section with no children - an unknown or dead-stop node.
   static const _Section empty = _Section(0, _noNode);
 }
 

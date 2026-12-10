@@ -6,8 +6,8 @@ import '../settings_panes.dart';
 
 /// The shared frame for a Settings category page (the screen a hub row opens).
 ///
-/// It is a thin host — an [AppBar] with the category [title] and a scrolling
-/// body — so every category page looks and scrolls the same and the page files
+/// It is a thin host - an [AppBar] with the category [title] and a scrolling
+/// body - so every category page looks and scrolls the same and the page files
 /// stay a plain list of the *existing* setting cards. The cards themselves are
 /// unchanged; only where they are shown moves here.
 class SettingsDetailScaffold extends StatelessWidget {

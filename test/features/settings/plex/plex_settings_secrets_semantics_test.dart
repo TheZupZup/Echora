@@ -17,8 +17,8 @@ import '../../../core/sources/plex/fake_plex_tv_client.dart';
 /// Server-connection screens are the one place in Linthra that holds a secret,
 /// and semantics is an easy place to leak one: a label built from the server
 /// address and the token is invisible on screen and spoken out loud. This walks
-/// the whole semantics tree of the Plex section — the surface with the most
-/// sensitive field, a bare access token — and asserts the token never appears
+/// the whole semantics tree of the Plex section - the surface with the most
+/// sensitive field, a bare access token - and asserts the token never appears
 /// in anything a screen reader would read.
 const String _token = 'super-secret-plex-token';
 

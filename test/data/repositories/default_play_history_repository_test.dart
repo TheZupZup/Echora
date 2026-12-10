@@ -137,7 +137,7 @@ void main() {
 
     test('records the provider-namespaced uri, not the bare id', () async {
       // The stored key is the uri (the catalog's identity), so a same-id track
-      // from another provider keeps its own count — and the bare id is never the
+      // from another provider keeps its own count - and the bare id is never the
       // key, so it never collides.
       final DefaultPlayHistoryRepository repository = build();
       await repository.recordCompletion(_t('a'));

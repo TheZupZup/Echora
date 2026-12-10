@@ -63,7 +63,7 @@ Matcher _failsAs(PlaybackResolutionErrorKind kind) => throwsA(
     isA<PlaybackResolutionException>().having((e) => e.kind, 'kind', kind));
 
 void main() {
-  group('source routing with Plex registered — no regression', () {
+  group('source routing with Plex registered - no regression', () {
     test('a local path still plays from its on-device file', () async {
       final resolved = await _router().resolve(_localTrack);
       expect(resolved.uri.scheme, 'file');
@@ -119,7 +119,7 @@ void main() {
   group('plex: routes only when a Plex session/source is available', () {
     test('signed out (the only production state today): a friendly gate',
         () async {
-      // Recognized — the Plex resolver claims the scheme — but unavailable,
+      // Recognized - the Plex resolver claims the scheme - but unavailable,
       // because no source is connected. Without registration this would be the
       // router's streamUnavailable instead.
       await expectLater(
@@ -201,7 +201,7 @@ void main() {
       final resolved = await resolver.resolve(_plexTrack);
 
       // The two-step resolution ran (metadata lookup → Part key → stream URL)
-      // and the token was woven in only now, in the query — never in the
+      // and the token was woven in only now, in the query - never in the
       // track's opaque uri.
       expect(client.requestedRatingKeys, <String>['101']);
       expect(resolved.source, PlaybackSource.streamingDirect);

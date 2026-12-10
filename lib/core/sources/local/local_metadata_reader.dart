@@ -51,7 +51,7 @@ abstract interface class LocalMetadataReadOutcomes {
 /// Kept as a *separate* interface, and reached through a `is` check at the one
 /// call site (`LibraryController._scanLocal`), for the same reason
 /// `StampedCatalogWriter` is: it lets the capability exist without every
-/// `LocalMetadataReader` — the Android one, and the fakes in six test files —
+/// `LocalMetadataReader` - the Android one, and the fakes in six test files -
 /// having to answer a question that is meaningless for them.
 ///
 /// It is also the platform seam. Android's tags and artwork come from the
@@ -67,7 +67,7 @@ abstract interface class LocalArtworkMaintainer {
   /// was deleted, moved, or re-tagged since, and is dead weight.
   ///
   /// Must never throw, and must never touch anything outside the cache it
-  /// owns — emphatically including the user's audio files, which Linthra only
+  /// owns - emphatically including the user's audio files, which Linthra only
   /// ever reads.
   Future<void> retainArtwork(Set<Uri> live);
 }

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""check_linux_runner.py — hold the committed Linux runner to Linthra's identity.
+"""check_linux_runner.py - hold the committed Linux runner to Linthra's identity.
 
 The `linux/` directory is Flutter template code that Linthra has edited. That
 combination rots quietly: `flutter create --platforms=linux .` regenerates those
 files from the template, and a regeneration silently restores the template's
-lowercase `"linthra"` window title, drops the window-size constants, and — the
-expensive one — drops the SQLite pre-fetch seam that lets the app build with no
+lowercase `"linthra"` window title, drops the window-size constants, and - the
+expensive one - drops the SQLite pre-fetch seam that lets the app build with no
 network. Nothing fails; the app still compiles. It just stops being Linthra, or
 stops building offline, and nobody notices until packaging.
 
@@ -22,8 +22,8 @@ product; a window title that disagrees with `AppInfo.name` would mean the title
 bar and the About screen disagree.
 
 The same three answers are what the installed desktop entry
-(`linux/packaging/<app-id>.desktop`, #434) has to repeat — its filename, its
-`Icon=`, its `Name=` and its `Exec=` — so it is checked against those sources
+(`linux/packaging/<app-id>.desktop`, #434) has to repeat - its filename, its
+`Icon=`, its `Name=` and its `Exec=` - so it is checked against those sources
 of truth too, rather than against the runner's copy of them. A desktop entry
 that disagrees is not a build failure either: it installs, it just launches
 nothing, shows the wrong name, or (with a filename that is not the app id)
@@ -60,7 +60,7 @@ It also checks the one runner<->Dart contract that is a pair of strings and
 nothing else: the folder-picker method channel (#438). The runner answers on
 `linux/runner/folder_picker_channel.cc`'s channel name and Dart calls
 `MethodChannelLinuxFolderPicker.channelName`; if those drift, or the source
-file stops being compiled into the runner, nothing fails to build — every pick
+file stops being compiled into the runner, nothing fails to build - every pick
 just reports "no chooser here" and silently falls back to `file_picker`, which
 inside the Flatpak has no `zenity`/`kdialog` to run. The same channel's save
 dialog (#748) is held to its method name too, and `MethodChannelLinuxFileSaver`
@@ -149,7 +149,7 @@ FLATPAK_TEMPLATE = FLATPAK_DIR / "flatpak-flutter.yml"
 # Everything broader stays rejected by this exact list rather than quietly
 # accepted: --socket=session-bus, an org.mpris.MediaPlayer2.* wildcard that
 # would cover other players, any --talk-name, and the same names on the system
-# bus. In particular secure credential storage (#441) still needs no grant —
+# bus. In particular secure credential storage (#441) still needs no grant -
 # it reaches the platform keyring through the xdg-desktop-portal Secret
 # portal, which every Flatpak may talk to without a finish-arg, so
 # --talk-name=org.freedesktop.secrets is still not here. See
@@ -185,10 +185,10 @@ ICON_EXTENSION = ".svg"
 # The raster half of the same icon set. A launcher can resolve the SVG at any
 # size, but a *window* icon cannot: GTK builds X11's `_NET_WM_ICON` by asking
 # gdk-pixbuf to decode whatever the icon theme hands it, and gdk-pixbuf carries
-# no SVG loader — librsvg's pixbuf module is obsolete and glycin, its
+# no SVG loader - librsvg's pixbuf module is obsolete and glycin, its
 # replacement, is not wired into GTK 3's icon-theme path in org.gnome.Platform.
 # A scalable-only install therefore resolves to nothing, GTK sets no icon list,
-# and the packaged window ships with no `_NET_WM_ICON` at all — the failure
+# and the packaged window ships with no `_NET_WM_ICON` at all - the failure
 # scripts/flatpak_launch_smoke.sh checks for on every launch. These PNGs are
 # rasterised from the same source design by tool/branding/generate_icons.py, so
 # they are a second encoding of the one brand mark rather than a second mark.
@@ -210,8 +210,8 @@ SVG_ROOT_TAG = "{http://www.w3.org/2000/svg}svg"
 # Comments belong inside the root element instead.
 SVG_SIGNATURE_WINDOW_BYTES = 256
 
-# An SVG that pulls in something it does not carry — an <image href=...>, an
-# external stylesheet or font, a `file://` or `https://` reference — renders
+# An SVG that pulls in something it does not carry - an <image href=...>, an
+# external stylesheet or font, a `file://` or `https://` reference - renders
 # differently or not at all inside the sandbox, where none of that is
 # reachable. Internal fragment references (`fill="url(#bars)"`, the gradients
 # the mark is built from) are exactly what an SVG is supposed to do, so they
@@ -557,7 +557,7 @@ def window_metric(root: Path, name: str) -> int:
 
 
 def android_application_id(root: Path) -> str:
-    """Android's applicationId — the identity Linux has to match."""
+    """Android's applicationId - the identity Linux has to match."""
     return _extract(
         _read(root, BUILD_GRADLE),
         r'^\s*applicationId\s*=\s*"([^"]+)"',
@@ -572,7 +572,7 @@ def pubspec_name(root: Path) -> str:
 
 
 def app_display_name(root: Path) -> str:
-    """`AppInfo.name` — the product name the app shows about itself."""
+    """`AppInfo.name` - the product name the app shows about itself."""
     return _extract(
         _read(root, APP_INFO),
         r"static const String name\s*=\s*'([^']+)'",
@@ -595,8 +595,8 @@ def desktop_entry(root: Path) -> dict[str, str]:
 
     A hand-rolled reader rather than `configparser`, which lowercases option
     names by default (`Name` and `Exec` would come back as `name`/`exec`) and
-    whose default interpolation treats `%` — the field-code character in a
-    desktop `Exec=` — as syntax. Only the default group is returned; a
+    whose default interpolation treats `%` - the field-code character in a
+    desktop `Exec=` - as syntax. Only the default group is returned; a
     localized `Name[de]` key is a distinct key here, and a later group
     (`[Desktop Action …]`) is not read at all.
     """
@@ -636,7 +636,7 @@ def desktop_entry_problems(root: Path) -> list[str]:
     require("Type", "Application", "a launchable desktop entry")
     require("Name", app_display_name(root), "lib/core/app_info.dart AppInfo.name")
     # Exec is the bare command, not a path: /app/bin/<name> inside the Flatpak,
-    # whatever a native package chose outside it. No `%U`/`%F` field code —
+    # whatever a native package chose outside it. No `%U`/`%F` field code -
     # Linthra takes no file or URI argument, so accepting one would advertise a
     # handler that silently drops what it is opened with.
     require("Exec", pubspec_name(root), "pubspec.yaml name")
@@ -665,7 +665,7 @@ def desktop_entry_problems(root: Path) -> list[str]:
     missing = [name for name in REQUIRED_CATEGORIES if name not in categories]
     if missing:
         problems.append(
-            f"{where}: Categories is missing {', '.join(missing)} — an audio "
+            f"{where}: Categories is missing {', '.join(missing)} - an audio "
             f"player needs {';'.join(REQUIRED_CATEGORIES)}"
         )
 
@@ -784,7 +784,7 @@ def icon_install_problems(root: Path) -> list[str]:
     problems: list[str] = []
     if not (root / ICON_SOURCE).is_file():
         problems.append(
-            f"{ICON_SOURCE} is missing — it is the canonical vector source the "
+            f"{ICON_SOURCE} is missing - it is the canonical vector source the "
             "Linux packaging installs as the application icon"
         )
 
@@ -806,7 +806,7 @@ def icon_install_problems(root: Path) -> list[str]:
         source = RASTER_ICON_SOURCE_DIR / leaf
         if not (root / source).is_file():
             problems.append(
-                f"{source} is missing — regenerate the icon set with "
+                f"{source} is missing - regenerate the icon set with "
                 "`python3 tool/branding/generate_icons.py`"
             )
         raster_install = re.compile(
@@ -844,7 +844,7 @@ def icon_source_problems(root: Path) -> list[str]:
     try:
         element = ElementTree.parse(path).getroot()
     except ElementTree.ParseError as error:
-        return [f"{ICON_SOURCE}: not well-formed XML — {error}"]
+        return [f"{ICON_SOURCE}: not well-formed XML - {error}"]
     if element.tag != SVG_ROOT_TAG:
         problems.append(
             f"{ICON_SOURCE}: root element is {element.tag!r}, not an SVG in the "
@@ -869,10 +869,10 @@ def icon_source_problems(root: Path) -> list[str]:
 
     if element.get("viewBox") is None:
         # Without a viewBox the drawing has no coordinate system to scale, so
-        # the file lands in `scalable/` without actually being scalable — it
+        # the file lands in `scalable/` without actually being scalable - it
         # renders at its intrinsic size and every launcher resamples it.
         problems.append(
-            f"{ICON_SOURCE}: no viewBox, so it does not scale — an icon in "
+            f"{ICON_SOURCE}: no viewBox, so it does not scale - an icon in "
             f"{ICON_INSTALL_DIR} has to render sharply at every size"
         )
     for line_number, line in enumerate(
@@ -1657,8 +1657,8 @@ def window_state_problems(root: Path) -> list[str]:
     # Specifically inside my_application_shutdown(), not just somewhere in the
     # file. There is a second save on the window-recreation path in activate(),
     # so a plain substring search would keep passing while the one that runs on
-    # every ordinary exit — the only one that persists the geometry a session
-    # ends with — had been dropped by a merge or a regeneration.
+    # every ordinary exit - the only one that persists the geometry a session
+    # ends with - had been dropped by a merge or a regeneration.
     shutdown_start, shutdown_end = _function_body(
         my_application, RUNNER_SHUTDOWN_FUNCTION, MY_APPLICATION
     )

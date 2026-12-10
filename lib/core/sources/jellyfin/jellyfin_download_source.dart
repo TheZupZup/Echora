@@ -6,7 +6,7 @@ import '../../models/track.dart';
 ///
 /// The mirror image of [JellyfinStreamSource] (which mints a *stream* URL).
 /// [JellyfinMusicSource] implements both; keeping this tiny lets the downloader
-/// depend on just this — not the whole source or any HTTP — and lets tests fake
+/// depend on just this - not the whole source or any HTTP - and lets tests fake
 /// it to drive every download outcome without a real server.
 ///
 /// Security: [resolveDownloadUri] weaves the access token into the URL on

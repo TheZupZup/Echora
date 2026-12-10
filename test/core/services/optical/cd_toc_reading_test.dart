@@ -215,7 +215,7 @@ void main() {
           audioCdDiscFrom(sevenTrackCdExtra(), driveId: '/dev/sr0')!;
       final AudioCdDisc pureAudio =
           audioCdDiscFrom(sevenTrackAudioCd(), driveId: '/dev/sr0')!;
-      // The naive reading would have made track 7 run to 126 000 — two and a
+      // The naive reading would have made track 7 run to 126 000 - two and a
       // half minutes of silence longer than it is.
       expect(
         disc.tracks.last.frameCount,
@@ -635,7 +635,7 @@ void main() {
 
     test('CD-Text follows the disc\'s own track numbers', () {
       // Track 1 is data and is not playable, so the CD-Text for it belongs to
-      // nothing — and track 2\'s title must not slide onto track 1\'s row.
+      // nothing - and track 2\'s title must not slide onto track 1\'s row.
       final AudioCdDisc disc = audioCdDiscFrom(
         tocOf(
           tracks: <RawCdTocTrack>[

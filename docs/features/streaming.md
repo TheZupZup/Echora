@@ -17,7 +17,7 @@ Playback opens whatever URI a `PlayableUriResolver` returns, so local files,
 Android SAF `content://` documents, and remote streams all share one path:
 
 1. **Offline first.** If the track has a downloaded copy, it plays from the local
-   `file://` cache — no network.
+   `file://` cache - no network.
 2. **Stream on a miss.** For a Jellyfin/Subsonic track the source verifies the
    session (a tiny reachability check) while it mints the **authenticated
    stream URL at play time** and **probes** it (a one-byte ranged GET,
@@ -25,10 +25,10 @@ Android SAF `content://` documents, and remote streams all share one path:
    together, so a track waits one round trip for its URL rather than two; when
    both fail, the session check's answer is the one shown.
 3. The minted URL is handed to the engine and **never stored on the track,
-   logged, or shown** — see [Security](#security).
+   logged, or shown** - see [Security](#security).
 
-`static=true` (Jellyfin) requests the original file bytes — the reliable
-"direct play" path — rather than a negotiated transcode/HLS variant.
+`static=true` (Jellyfin) requests the original file bytes - the reliable
+"direct play" path - rather than a negotiated transcode/HLS variant.
 
 ## Friendly errors
 
@@ -62,7 +62,7 @@ network hiccup is absorbed instead of stalling playback:
 ## Preloading the next track
 
 While a remote track plays, Linthra warms the **immediate next** remote track's
-stream URL ahead of time, so a skip — or the natural roll into the next track —
+stream URL ahead of time, so a skip - or the natural roll into the next track -
 starts faster instead of re-running the session check + URL probe at the change.
 
 - With shuffle **off** it warms the next track in queue order; with shuffle
@@ -74,14 +74,14 @@ starts faster instead of re-running the session check + URL probe at the change.
   fresh URL instead of paying the session check and probe at the change. That
   second warm reaches the server only when the first one has gone stale, or
   would before the change.
-- Under **repeat-one** it warms nothing — the current track loops, so an
+- Under **repeat-one** it warms nothing - the current track loops, so an
   upcoming track won't play soon.
 - It is **best-effort and never blocks** the current track; a failed warm just
   means that track resolves normally when reached.
 
 **This is not the offline cache.** Preloading only holds a **short-lived,
 in-memory** resolved URL that is **consumed on first use**. It never writes bytes
-to disk, never marks a track as downloaded, and never fills the offline cache —
+to disk, never marks a track as downloaded, and never fills the offline cache -
 that is the separate, explicit job of downloads and smart pre-cache (see
 [offline-cache.md](offline-cache.md)). Because the warmed URL is consumed on use,
 a retry after a failed load always re-resolves a **fresh** URL rather than
@@ -109,7 +109,7 @@ If a stream fails **mid-playback**, Linthra recovers rather than dying silently:
   its own single retry.
 
 The engine's raw error can carry the tokenized stream URL; it is **only
-classified, never echoed, logged, or surfaced** — the message shown is always a
+classified, never echoed, logged, or surfaced** - the message shown is always a
 fixed, secret-free string.
 
 ## When a track can't play at all
@@ -198,7 +198,7 @@ the timer, alive with the screen off.
 
 ## Streaming over mobile data (LTE)
 
-- **Streaming works over LTE by default** when you've chosen to stream — normal
+- **Streaming works over LTE by default** when you've chosen to stream - normal
   playback is never treated as a forbidden download/cache action.
 - The **Wi-Fi-only gate controls downloads and the offline cache**, not
   streaming playback (see [offline-cache.md](offline-cache.md)).
@@ -219,7 +219,7 @@ The player exposes distinct states so the UI is honest and never looks frozen:
 | `error` | a specific, friendly failure | the message plus the recoveries that apply (Retry / another source / Skip) |
 
 `loading` and `buffering` are deliberately separate: a fresh load shows a
-spinner, while a mid-stream stall shows a subtle "Buffering…" — so the
+spinner, while a mid-stream stall shows a subtle "Buffering…" - so the
 mini-player keeps signalling activity and the screen never reads as frozen.
 
 ## Security
@@ -227,7 +227,7 @@ mini-player keeps signalling activity and the screen never reads as frozen.
 - A track's stored URI stays the token-free `jellyfin:<id>` / `subsonic:<id>`.
 - The authenticated stream/download URL is built **only on demand** and is never
   written to the catalog, logged, shown in the UI, or placed in player state.
-- Playback error messages are asserted in tests to contain **no token** — even
+- Playback error messages are asserted in tests to contain **no token** - even
   when a transport error would otherwise echo the tokenized URL.
 - Diagnostics are secret-free by construction (host only, no token/URL).
 
@@ -249,9 +249,9 @@ behaviour is in [cast.md](cast.md).
   and finally surfaces a friendly error.
 - **Preload warms one track ahead.** Only the immediate next remote track's URL
   is warmed in memory; warming further ahead to *disk* is smart pre-cache's job.
-- **Direct play only** — no server-side transcoding fallback for exotic formats.
-- **On-device files can't be cast** — a receiver can't reach a `file://` path.
-- **Connectivity is optimistic** — the Wi-Fi / mobile-data gate (for downloads)
+- **Direct play only** - no server-side transcoding fallback for exotic formats.
+- **On-device files can't be cast** - a receiver can't reach a `file://` path.
+- **Connectivity is optimistic** - the Wi-Fi / mobile-data gate (for downloads)
   relies on a placeholder detector until real detection lands; it does **not**
   block normal streaming playback.
 

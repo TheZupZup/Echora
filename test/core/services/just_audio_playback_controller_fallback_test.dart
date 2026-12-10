@@ -227,7 +227,7 @@ void main() {
 
     test('a preferred copy that resolves but won\'t start falls back',
         () async {
-      // Jellyfin resolves fine, but the engine can't open its stream URL — a
+      // Jellyfin resolves fine, but the engine can't open its stream URL - a
       // "start playback" failure, which must also trigger fallback.
       final player = _FakePlayer(failUrls: <String>{'https://jelly/stream/j'});
       final resolver = _FakeResolver(
@@ -327,7 +327,7 @@ void main() {
           "Couldn't play this track from any available source.");
       // No URLs/credentials in the surfaced message.
       expect(s.errorMessage, isNot(contains('http')));
-      // Each candidate was tried exactly once — no looping.
+      // Each candidate was tried exactly once - no looping.
       expect(resolver.calls, <String>['jellyfin:j', 'subsonic:s']);
       // It is every copy's failure, not the displayed track's provider's.
       expect(s.failure!.acrossSources, isTrue);
@@ -351,14 +351,14 @@ void main() {
   });
 
   group('offline-cache load failure falls back to streaming', () {
-    // A Plex track with a cached copy and no sibling copy on another provider —
+    // A Plex track with a cached copy and no sibling copy on another provider -
     // its own only candidate, so cross-provider fallback can't save it.
     final Track plex = _track('p', 'plex:101');
 
     test('a single-source cached copy that won\'t open streams the same track',
         () async {
       // The primary resolver reports a cache hit (a file://), but the engine
-      // can't open that file — corrupt, or reclaimed after the existence check.
+      // can't open that file - corrupt, or reclaimed after the existence check.
       final player = _FakePlayer(failUrls: <String>{'file:///cache/p.flac'});
       final resolver = _FakeResolver(
         resolved: <String, ResolvedPlayable>{
@@ -384,7 +384,7 @@ void main() {
       expect(s.currentTrack?.uri, 'plex:101');
       expect(s.source, PlaybackSource.streamingDirect);
       expect(s.status, isNot(PlaybackStatus.error));
-      // It really tried the cache file first, then the stream — each once.
+      // It really tried the cache file first, then the stream - each once.
       expect(player.setUrlCalls,
           <String>['file:///cache/p.flac', 'https://plex/stream/101']);
     });
@@ -415,7 +415,7 @@ void main() {
       await controller.playTracks(<Track>[plex]);
 
       expect(controller.state.status, PlaybackStatus.error);
-      // Cache, then stream — each tried exactly once.
+      // Cache, then stream - each tried exactly once.
       expect(player.setUrlCalls,
           <String>['file:///cache/p.flac', 'https://plex/stream/101']);
     });
@@ -452,7 +452,7 @@ void main() {
         () async {
       // The additive guarantee: with no fallback resolver wired (the default and
       // in tests), a single-source cache failure still surfaces an error exactly
-      // as it did before — so nothing regresses.
+      // as it did before - so nothing regresses.
       final player = _FakePlayer(failUrls: <String>{'file:///cache/p.flac'});
       final resolver = _FakeResolver(
         resolved: <String, ResolvedPlayable>{
@@ -548,7 +548,7 @@ void main() {
 
   // Regression: when the user changes the default source mid-queue, the candidate
   // source recomputes under the controller (it reads it lazily). End-of-track
-  // continuation must pick up the new order for the *next* queued copy — and must
+  // continuation must pick up the new order for the *next* queued copy - and must
   // never get stuck on stale source state. The map is keyed by every copy's uri,
   // so a queued Jellyfin copy still resolves to its candidates after the switch.
   group('end-of-track continuation after a source change', () {
@@ -616,7 +616,7 @@ void main() {
 
     test('continuation still falls back when the new source fails', () async {
       // After the switch Subsonic leads, but the Subsonic copy of song 2 is
-      // unreachable — continuation must fall back to Jellyfin rather than stall.
+      // unreachable - continuation must fall back to Jellyfin rather than stall.
       final player = _FakePlayer();
       final resolver = _FakeResolver(
         resolveFailures: <String>{'subsonic:s2'},
@@ -641,7 +641,7 @@ void main() {
       completeCurrent(controller);
       await Future<void>.delayed(Duration.zero);
 
-      // It tried Subsonic first, then fell back to Jellyfin — playback continues.
+      // It tried Subsonic first, then fell back to Jellyfin - playback continues.
       expect(controller.state.currentTrack?.uri, 'jellyfin:j2');
       expect(controller.state.status, isNot(PlaybackStatus.error));
     });

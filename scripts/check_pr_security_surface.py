@@ -88,7 +88,7 @@ SENSITIVE_PATH_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     # hook/ is build-time code execution.
     (re.compile(r"^hook/"), "Dart build hook (runs at build time)"),
     # A Cargo dependency may carry a build script, which runs at build time on
-    # the CI machine — the same trust boundary pubspec.yaml crosses.
+    # the CI machine - the same trust boundary pubspec.yaml crosses.
     (re.compile(r"(?:^|/)Cargo\.(?:toml|lock)$"), "dependency manifest / lockfile"),
     # flutter-ci-fixer.yml keeps its own list of paths its agent may not touch.
     # Cross-checking against it turned up these, beyond the analyzer config that
@@ -167,7 +167,7 @@ SENSITIVE_ADDITION_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
 def _split_literal(*fragments: str) -> str:
     """Join the fragments of a literal this file must not contain contiguously.
 
-    Blocked rules are matched against every added line of every changed file —
+    Blocked rules are matched against every added line of every changed file -
     including the lines of this file and of its tests. Spelling a blocked
     literal out here would make the guard reject any PR that edits its own
     source, so the handful that would otherwise self-match are assembled at
@@ -191,10 +191,10 @@ _DOWNLOAD_CLIENT = rf"(?:{_split_literal('cu', 'rl')}|{_split_literal('wg', 'et'
 # literal, and getting that wrong is itself a bypass: a crafted `/*` inside a
 # string would make the stripper swallow the real code that follows it. Widening
 # the gap between two tokens cannot hide anything, because the separator only
-# ever matches whitespace and comments — never code.
+# ever matches whitespace and comments - never code.
 # Shell whitespace, including a backslash continuation. A command may be broken
 # across lines at any point where a space is legal, so every gap in the download
-# rules has to accept one — the flag, its value and the interpreter's argument
+# rules has to accept one - the flag, its value and the interpreter's argument
 # alike, not just the first of them.
 # Commands that launch another command. `| env sh` and `&& nohup bash f` run the
 # interpreter just as surely as naming it alone does, so the whole class is
@@ -339,7 +339,7 @@ BLOCKED_ADDITION_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
 
 # Downloaded, then marked runnable, but not invoked here. Fetching a tool and
 # installing it is a normal packaging step, so this is not the unconditional
-# block that running it is — an approval must remain possible. It is still a
+# block that running it is - an approval must remain possible. It is still a
 # supply-chain event an owner should see.
 SENSITIVE_ADDITION_RULES = SENSITIVE_ADDITION_RULES + (
     (
@@ -355,7 +355,7 @@ SENSITIVE_ADDITION_RULES = SENSITIVE_ADDITION_RULES + (
 
 # Addition rules that must not fire on prose. The credential words are ordinary
 # English, so matching them in documentation would put every docs PR through
-# owner review — exactly the ceremony this guard promises ordinary PRs will not
+# owner review - exactly the ceremony this guard promises ordinary PRs will not
 # face. Code keeps the rule; a sentence explaining how to sign in does not.
 _PROSE_PATH = re.compile(r"\.(?:md|markdown|txt|rst|html?|example)$", re.I)
 
@@ -495,7 +495,7 @@ def changed_files(base: str, head: str) -> list[str]:
 
 
 # Destination of a `+++ /dev/null` header: the file is gone at head. Distinct
-# from None, which means the header could not be parsed at all — one is an
+# from None, which means the header could not be parsed at all - one is an
 # ordinary deletion, the other is a reason to stop and ask for a human.
 DELETED = "\0deleted"
 
@@ -526,7 +526,7 @@ class ChangedSource:
 # a `false` guard. This is the signal the sensitive tier watches, in place of a
 # net line count.
 #
-# Net loss was too weak — replacing `/*` with a blank line loses nothing — and
+# Net loss was too weak - replacing `/*` with a blank line loses nothing - and
 # "any removed line" is far too strong, since a one-for-one edit removes its old
 # line and 216 files carry a sensitive match. Looking at what was removed is
 # both narrower and more complete than either.
@@ -665,7 +665,7 @@ def touches_added_lines(
     This is what lets the scanner read whole post-change files without
     punishing code the PR never touched: a construct already present in an
     untouched region matches, but does not count. It also catches the reverse
-    case, where a PR completes a blocked construct out of existing tokens — the
+    case, where a PR completes a blocked construct out of existing tokens - the
     match then spans the added fragment and is reported.
     """
 
@@ -720,7 +720,7 @@ def classify(
                 # explaining which APIs are forbidden necessarily writes them
                 # down. Downgrade rather than drop, because a README telling a
                 # reader to pipe a download into a shell is still worth an
-                # owner's eyes — it just must not be an unclearable block.
+                # owner's eyes - it just must not be an unclearable block.
                 reviewed = BLOCKED_RULE_REVIEWED_PATHS.get(reason)
                 if rules is BLOCKED_ADDITION_RULES and is_prose:
                     hit_sink, hit_reason = sensitive, f"textual reference to {reason}"
@@ -746,7 +746,7 @@ def classify(
                     elsewhere = True
                 else:
                     # The construct is in the file, but on lines this PR left
-                    # alone. That is usually grandfathered code and no concern —
+                    # alone. That is usually grandfathered code and no concern -
                     # except that a change elsewhere in the file can make it
                     # live without retyping it. Deleting a comment opener does
                     # that; so does flipping `if (false)` to `if (true)`, which
@@ -766,14 +766,14 @@ def classify(
                             )
                         )
                     elif source.suppression_removed:
-                        # The sensitive patterns are far broader — 356 files
+                        # The sensitive patterns are far broader - 356 files
                         # carry one. Asking on every edit to any of them would
                         # make the ordinary UI/tests/docs PR a reviewed PR,
                         # which is the one thing this guard must not do. So the
                         # signal here is narrow and specific: the PR removed a
                         # line that had been suppressing code. An edit that
                         # activates without removing such a line is not caught,
-                        # and is accepted — this tier gates review, not merge.
+                        # and is accepted - this tier gates review, not merge.
                         sensitive.append(
                             Finding(
                                 source.path,
@@ -799,14 +799,14 @@ def write_report(
         if blocked:
             report.write("### Blocked high-risk additions\n\n")
             for finding in blocked:
-                report.write(f"- `{finding.path}` — {finding.reason}\n")
+                report.write(f"- `{finding.path}` - {finding.reason}\n")
             report.write(
                 "\nThese patterns require redesign or a separate maintainer-controlled implementation; an approval does not bypass them.\n\n"
             )
         if sensitive:
             report.write("### Sensitive surfaces requiring maintainer review\n\n")
             for finding in sensitive:
-                report.write(f"- `{finding.path}` — {finding.reason}\n")
+                report.write(f"- `{finding.path}` - {finding.reason}\n")
         else:
             report.write(
                 "No security-sensitive trust boundary was detected in this diff.\n"

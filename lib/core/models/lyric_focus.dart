@@ -6,7 +6,7 @@
 /// painter, or a playback controller. Presentation widgets map an emphasis onto
 /// type, colour, and opacity; they never derive it themselves.
 enum LyricEmphasis {
-  /// The line playing right now — the one the eye should land on.
+  /// The line playing right now - the one the eye should land on.
   active,
 
   /// Immediately before or after the active line: clearly readable, plainly
@@ -31,7 +31,7 @@ enum LyricEmphasis {
 /// In that case every line comes back as [LyricEmphasis.near]: uniformly calm,
 /// with nothing highlighted, rather than guessing at a line that isn't playing.
 ///
-/// The fade is symmetric — a line two ahead recedes as much as a line two back.
+/// The fade is symmetric - a line two ahead recedes as much as a line two back.
 /// Distance is the only input, so this stays a pure function of the two indices.
 LyricEmphasis lyricEmphasisFor({
   required int index,

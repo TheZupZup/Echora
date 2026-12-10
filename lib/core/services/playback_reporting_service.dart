@@ -7,7 +7,7 @@ import 'play_report_rules.dart';
 import 'server_playback_reporter.dart';
 
 /// Watches live playback and reports its lifecycle to the
-/// [ServerPlaybackReporter] — the bridge that makes the user's own media
+/// [ServerPlaybackReporter] - the bridge that makes the user's own media
 /// server (Plex, Jellyfin, Subsonic/Navidrome) show Linthra as an active
 /// player.
 ///
@@ -17,12 +17,12 @@ import 'server_playback_reporter.dart';
 ///  - `playing` → `paused` → [ServerPlaybackReporter.onPlaybackPaused];
 ///  - `paused` → `playing` → [ServerPlaybackReporter.onPlaybackResumed];
 ///  - steady playing → throttled [ServerPlaybackReporter.onPlaybackProgress]
-///    (at most one per [progressInterval], so position ticks — up to several a
-///    second — can never spam the server);
+///    (at most one per [progressInterval], so position ticks - up to several a
+///    second - can never spam the server);
 ///  - idle / completed / error → [ServerPlaybackReporter.onPlaybackStopped];
 ///  - a queue move → [ServerPlaybackReporter.onTrackChanged] (so the outgoing
 ///    track's session is closed even when the next track belongs to another
-///    provider — or fails to load).
+///    provider - or fails to load).
 ///
 /// `loading` and `buffering` are deliberately *not* transitions: a mid-stream
 /// re-buffer keeps the session "playing" rather than flapping pause/resume,
@@ -31,11 +31,11 @@ import 'server_playback_reporter.dart';
 /// What it deliberately does NOT do:
 ///  - **Never blocks or breaks playback.** Events are dispatched off the
 ///    playback path, strictly one at a time (so a slow report can't reorder a
-///    pause behind a later progress), and every failure is swallowed —
+///    pause behind a later progress), and every failure is swallowed -
 ///    reporting is best-effort by contract.
 ///  - **No provider knowledge, no secrets.** It hands reporters only the
-///    catalog [Track] and positions; which server (if any) is told — and how
-///    credentials are woven in — is entirely the reporter's business.
+///    catalog [Track] and positions; which server (if any) is told - and how
+///    credentials are woven in - is entirely the reporter's business.
 class PlaybackReportingService {
   PlaybackReportingService({
     required Stream<PlaybackState> playbackStates,

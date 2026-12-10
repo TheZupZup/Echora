@@ -2,7 +2,7 @@
 /// pair.
 ///
 /// `pubspec.yaml` is the single source of truth for what a build actually
-/// ships (see docs/distribution/release-process.md §1) — a plain `flutter build` (CI,
+/// ships (see docs/distribution/release-process.md §1) - a plain `flutter build` (CI,
 /// local, and F-Droid alike) reads `versionName`/`versionCode` straight from
 /// it, with no `--build-name`/`--build-number`/`--dart-define` flags.
 ///
@@ -10,7 +10,7 @@
 /// for any supported `v*` tag, the canonical `versionCode` is the one this
 /// tool computes. `scripts/release_preflight.sh` (called locally before
 /// tagging and by the GitHub release workflow on a `v*` push) verifies that
-/// `pubspec.yaml`'s `version: <name>+<code>` matches that canonical encoding —
+/// `pubspec.yaml`'s `version: <name>+<code>` matches that canonical encoding -
 /// so the tag, `pubspec.yaml`, and F-Droid can never disagree. The bash
 /// encoding in that script mirrors this Dart encoding, and
 /// `test/tooling/version_from_tag_test.dart` plus
@@ -88,7 +88,7 @@ const int _maxMinor = 99;
 const int _maxPatch = 99;
 const int _maxPreNumber = 299;
 
-/// The stable (no pre-release) rank — above every pre-release of the same patch.
+/// The stable (no pre-release) rank - above every pre-release of the same patch.
 const int _stableRank = 999;
 
 /// Per-tier base rank; the pre-release number is added on top.

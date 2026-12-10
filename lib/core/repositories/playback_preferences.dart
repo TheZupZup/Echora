@@ -4,7 +4,7 @@
 /// can consult the user's choices without binding to a storage plugin.
 ///
 ///  - "Normalize volume": when on, playback applies a track's ReplayGain so
-///    songs play at a more even loudness. Off by default — the safe choice, so
+///    songs play at a more even loudness. Off by default - the safe choice, so
 ///    audio is never altered unless the listener opts in.
 ///  - The playback volume the desktop controls set, so a window that is closed
 ///    and reopened comes back at the level it was left at.

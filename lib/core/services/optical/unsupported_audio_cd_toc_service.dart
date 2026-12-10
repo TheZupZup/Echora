@@ -4,8 +4,8 @@ import 'audio_cd_toc_service.dart';
 
 /// An [AudioCdTocService] that reads nothing and always answers "unsupported".
 ///
-/// The real implementation on every platform without optical media — Android
-/// above all, which #631 must leave exactly as it was — and the default
+/// The real implementation on every platform without optical media - Android
+/// above all, which #631 must leave exactly as it was - and the default
 /// binding everywhere else, so a unit or widget test never reaches a method
 /// channel.
 ///

@@ -235,7 +235,7 @@ void main() {
       );
       await _pumpSheet(tester, service);
 
-      // Invoke the slider's commit callback directly — a deterministic stand-in
+      // Invoke the slider's commit callback directly - a deterministic stand-in
       // for a drag-and-release at that level.
       tester.widget<Slider>(find.byType(Slider)).onChangeEnd!(0.75);
       await tester.pump();

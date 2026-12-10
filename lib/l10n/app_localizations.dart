@@ -1004,19 +1004,19 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrecacheIntro.
   ///
   /// In en, this message translates to:
-  /// **'Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.'**
+  /// **'Linthra quietly caches the next few tracks in your queue so they play instantly - even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.'**
   String get settingsPrecacheIntro;
 
   /// No description provided for @settingsPrecacheOff.
   ///
   /// In en, this message translates to:
-  /// **'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.'**
+  /// **'This is Linthra\'s automatic song cache. Turn it off to stop Linthra fetching song data on its own - streaming still works, and any song you explicitly download stays available offline.'**
   String get settingsPrecacheOff;
 
   /// No description provided for @settingsPrecacheKeep.
   ///
   /// In en, this message translates to:
-  /// **'To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.'**
+  /// **'To keep a song for good, use \"Keep offline\" on a download - pinned tracks are protected and never removed automatically.'**
   String get settingsPrecacheKeep;
 
   /// No description provided for @settingsPrecacheToggle.
@@ -1052,7 +1052,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCacheIntro.
   ///
   /// In en, this message translates to:
-  /// **'Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)'**
+  /// **'Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first - your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)'**
   String get settingsCacheIntro;
 
   /// No description provided for @settingsCacheChangeLimit.
@@ -1190,7 +1190,7 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceIconUpdated.
   ///
   /// In en, this message translates to:
-  /// **'Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.'**
+  /// **'Launcher icon updated. Some launchers take a few seconds - or a refresh - to show the new icon.'**
   String get appearanceIconUpdated;
 
   /// No description provided for @appearanceIdea.
@@ -1208,7 +1208,7 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceIntroCustom.
   ///
   /// In en, this message translates to:
-  /// **'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only — never how Linthra plays, syncs, or stores your music.'**
+  /// **'Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only - never how Linthra plays, syncs, or stores your music.'**
   String get appearanceIntroCustom;
 
   /// No description provided for @appearanceIntro.
@@ -1250,7 +1250,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportOptional.
   ///
   /// In en, this message translates to:
-  /// **'Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking — support simply helps the project keep going.'**
+  /// **'Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking - support simply helps the project keep going.'**
   String get supportOptional;
 
   /// No description provided for @supportNoAds.
@@ -1304,7 +1304,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportAllFree.
   ///
   /// In en, this message translates to:
-  /// **'All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette — never change how the app plays, syncs, caches, or connects to your music.'**
+  /// **'All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette - never change how the app plays, syncs, caches, or connects to your music.'**
   String get supportAllFree;
 
   /// No description provided for @supportSponsorAccount.
@@ -1760,13 +1760,13 @@ abstract class AppLocalizations {
   /// No description provided for @providerJellyfinUnreachable.
   ///
   /// In en, this message translates to:
-  /// **'Your Jellyfin server can\'t be reached right now, so its tracks are hidden from your library. Nothing was deleted — they come back automatically when the server is reachable again. Downloaded tracks stay playable.'**
+  /// **'Your Jellyfin server can\'t be reached right now, so its tracks are hidden from your library. Nothing was deleted - they come back automatically when the server is reachable again. Downloaded tracks stay playable.'**
   String get providerJellyfinUnreachable;
 
   /// No description provided for @providerJellyfinRejected.
   ///
   /// In en, this message translates to:
-  /// **'Your Jellyfin server rejected this sign-in, so its tracks are hidden from your library. Nothing was deleted — sign in again to restore them. Downloaded tracks stay playable.'**
+  /// **'Your Jellyfin server rejected this sign-in, so its tracks are hidden from your library. Nothing was deleted - sign in again to restore them. Downloaded tracks stay playable.'**
   String get providerJellyfinRejected;
 
   /// No description provided for @providerJellyfinName.
@@ -1856,7 +1856,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerJellyfinNew.
   ///
   /// In en, this message translates to:
-  /// **'This is a newer major version of Jellyfin than Linthra has been tested against. Streaming should still work — please report any issues.'**
+  /// **'This is a newer major version of Jellyfin than Linthra has been tested against. Streaming should still work - please report any issues.'**
   String get providerJellyfinNew;
 
   /// No description provided for @providerSyncing.
@@ -1880,7 +1880,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerSyncUnfinishedKept.
   ///
   /// In en, this message translates to:
-  /// **'Connected — the library sync didn\'t finish, but your existing music is still available.'**
+  /// **'Connected - the library sync didn\'t finish, but your existing music is still available.'**
   String get providerSyncUnfinishedKept;
 
   /// No description provided for @providerSyncUnfinished.
@@ -1916,7 +1916,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerSubsonicTokenNote.
   ///
   /// In en, this message translates to:
-  /// **'Your password is never stored — only a derived token is kept.'**
+  /// **'Your password is never stored - only a derived token is kept.'**
   String get providerSubsonicTokenNote;
 
   /// No description provided for @providerSubsonicName.
@@ -2036,7 +2036,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerPlexBrowserHint.
   ///
   /// In en, this message translates to:
-  /// **'Sign in with your Plex account in the browser — no token needed. Linthra never sees your password and stores only the access token Plex grants, encrypted on this device.'**
+  /// **'Sign in with your Plex account in the browser - no token needed. Linthra never sees your password and stores only the access token Plex grants, encrypted on this device.'**
   String get providerPlexBrowserHint;
 
   /// No description provided for @providerPlexManual.
@@ -2048,7 +2048,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerPlexManualHint.
   ///
   /// In en, this message translates to:
-  /// **'Already have an X-Plex-Token? Paste the server address and the token — it is stored encrypted on this device and never shown again.'**
+  /// **'Already have an X-Plex-Token? Paste the server address and the token - it is stored encrypted on this device and never shown again.'**
   String get providerPlexManualHint;
 
   /// No description provided for @providerPlexToken.
@@ -2108,7 +2108,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerPlexChooseUserHint.
   ///
   /// In en, this message translates to:
-  /// **'Pick the profile to use on this device — only its library is synced, so onboarding stays fast.'**
+  /// **'Pick the profile to use on this device - only its library is synced, so onboarding stays fast.'**
   String get providerPlexChooseUserHint;
 
   /// No description provided for @providerPlexOwner.
@@ -2132,7 +2132,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerPlexPinHint.
   ///
   /// In en, this message translates to:
-  /// **'This Plex profile is protected — enter its PIN to switch into it.'**
+  /// **'This Plex profile is protected - enter its PIN to switch into it.'**
   String get providerPlexPinHint;
 
   /// No description provided for @providerPlexPin.
@@ -2174,7 +2174,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerPlexChooseServerHint.
   ///
   /// In en, this message translates to:
-  /// **'Your account can reach more than one server — pick the one with your music.'**
+  /// **'Your account can reach more than one server - pick the one with your music.'**
   String get providerPlexChooseServerHint;
 
   /// No description provided for @providerPlexServerVersion.
@@ -2246,7 +2246,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerPlexNoneSelected.
   ///
   /// In en, this message translates to:
-  /// **'No libraries selected yet — select at least one to play its music.'**
+  /// **'No libraries selected yet - select at least one to play its music.'**
   String get providerPlexNoneSelected;
 
   /// No description provided for @providerScanning.
@@ -2282,7 +2282,7 @@ abstract class AppLocalizations {
   /// No description provided for @providerAbsIntro.
   ///
   /// In en, this message translates to:
-  /// **'Connect your self-hosted Audiobookshelf server to browse your audiobooks. Your password is never stored — only the sign-in token the server returns is kept, in encrypted storage. This connection is separate from your music sources.'**
+  /// **'Connect your self-hosted Audiobookshelf server to browse your audiobooks. Your password is never stored - only the sign-in token the server returns is kept, in encrypted storage. This connection is separate from your music sources.'**
   String get providerAbsIntro;
 
   /// No description provided for @providerAbsUrlHint.
@@ -2846,7 +2846,7 @@ abstract class AppLocalizations {
   /// No description provided for @localHintPartial.
   ///
   /// In en, this message translates to:
-  /// **'{down, plural, =1{1 of {total} folders couldn\'t be read.} other{{down} of {total} folders couldn\'t be read.}} Their music stays in your library — reconnect the drive or select the folder again, then rescan.'**
+  /// **'{down, plural, =1{1 of {total} folders couldn\'t be read.} other{{down} of {total} folders couldn\'t be read.}} Their music stays in your library - reconnect the drive or select the folder again, then rescan.'**
   String localHintPartial(int down, int total);
 
   /// No description provided for @localHintBadNames.
@@ -2882,7 +2882,7 @@ abstract class AppLocalizations {
   /// No description provided for @localHintSdCards.
   ///
   /// In en, this message translates to:
-  /// **' — common with SD cards'**
+  /// **' - common with SD cards'**
   String get localHintSdCards;
 
   /// No description provided for @localHintNoAudio.
@@ -2918,7 +2918,7 @@ abstract class AppLocalizations {
   /// No description provided for @localBlurbDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Play music from folders on this computer or on external drives. Add as many as you like — they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.'**
+  /// **'Play music from folders on this computer or on external drives. Add as many as you like - they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.'**
   String get localBlurbDesktop;
 
   /// No description provided for @localPrivacy.
@@ -3026,7 +3026,7 @@ abstract class AppLocalizations {
   /// No description provided for @bugIntro.
   ///
   /// In en, this message translates to:
-  /// **'Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device — review it before sharing, then copy it or open a prefilled GitHub issue.'**
+  /// **'Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device - review it before sharing, then copy it or open a prefilled GitHub issue.'**
   String get bugIntro;
 
   /// No description provided for @bugCopiedReview.
@@ -3038,19 +3038,19 @@ abstract class AppLocalizations {
   /// No description provided for @bugCopiedPaste.
   ///
   /// In en, this message translates to:
-  /// **'Bug report copied — paste it into an email, chat, or issue.'**
+  /// **'Bug report copied - paste it into an email, chat, or issue.'**
   String get bugCopiedPaste;
 
   /// No description provided for @bugOpeningIssue.
   ///
   /// In en, this message translates to:
-  /// **'Opening a prefilled issue — review and submit it yourself.'**
+  /// **'Opening a prefilled issue - review and submit it yourself.'**
   String get bugOpeningIssue;
 
   /// No description provided for @bugBrowserFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t open the browser — issue link copied instead.'**
+  /// **'Couldn\'t open the browser - issue link copied instead.'**
   String get bugBrowserFailed;
 
   /// No description provided for @bugSaveDialog.
@@ -3158,7 +3158,7 @@ abstract class AppLocalizations {
   /// No description provided for @bugOnDevice.
   ///
   /// In en, this message translates to:
-  /// **'The report is generated on your device. Review it before sharing — nothing is sent anywhere automatically.'**
+  /// **'The report is generated on your device. Review it before sharing - nothing is sent anywhere automatically.'**
   String get bugOnDevice;
 
   /// No description provided for @bugIncludePlayback.
@@ -3242,7 +3242,7 @@ abstract class AppLocalizations {
   /// No description provided for @diagIntro.
   ///
   /// In en, this message translates to:
-  /// **'Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs — just versions, connection state, server host, counts, and feature status.'**
+  /// **'Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs - just versions, connection state, server host, counts, and feature status.'**
   String get diagIntro;
 
   /// No description provided for @diagCopy.
@@ -3272,7 +3272,7 @@ abstract class AppLocalizations {
   /// No description provided for @linuxDiagIntro.
   ///
   /// In en, this message translates to:
-  /// **'What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names — only the audio subsystem and the kind of output.'**
+  /// **'What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names - only the audio subsystem and the kind of output.'**
   String get linuxDiagIntro;
 
   /// No description provided for @linuxDiagCopy.
@@ -4010,13 +4010,13 @@ abstract class AppLocalizations {
   /// No description provided for @iconBlackWhiteHint.
   ///
   /// In en, this message translates to:
-  /// **'Strictly black and white — pure, high-contrast, minimal.'**
+  /// **'Strictly black and white - pure, high-contrast, minimal.'**
   String get iconBlackWhiteHint;
 
   /// No description provided for @customThemeIntro.
   ///
   /// In en, this message translates to:
-  /// **'Choose separate colors for Linthra’s identity and playback accent. This changes appearance only — never music features.'**
+  /// **'Choose separate colors for Linthra’s identity and playback accent. This changes appearance only - never music features.'**
   String get customThemeIntro;
 
   /// No description provided for @customThemeUse.
@@ -5228,7 +5228,7 @@ abstract class AppLocalizations {
   /// No description provided for @ctrlJellyfinNotJellyfin.
   ///
   /// In en, this message translates to:
-  /// **'That address responded, but it doesn\'t look like a Jellyfin server. Double-check the URL — if you use Cloudflare, confirm the domain points to your Jellyfin instance.'**
+  /// **'That address responded, but it doesn\'t look like a Jellyfin server. Double-check the URL - if you use Cloudflare, confirm the domain points to your Jellyfin instance.'**
   String get ctrlJellyfinNotJellyfin;
 
   /// No description provided for @ctrlJellyfinServerError.
@@ -5294,7 +5294,7 @@ abstract class AppLocalizations {
   /// No description provided for @ctrlJellyfinSyncEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Your Jellyfin library looks empty — nothing to sync yet.'**
+  /// **'Your Jellyfin library looks empty - nothing to sync yet.'**
   String get ctrlJellyfinSyncEmpty;
 
   /// No description provided for @ctrlJellyfinSynced.
@@ -5324,7 +5324,7 @@ abstract class AppLocalizations {
   /// No description provided for @ctrlJellyfinSyncPartial.
   ///
   /// In en, this message translates to:
-  /// **'Your server is connected, but the library could not be fully synced just now. Your existing music is still here — try again in a moment.'**
+  /// **'Your server is connected, but the library could not be fully synced just now. Your existing music is still here - try again in a moment.'**
   String get ctrlJellyfinSyncPartial;
 
   /// No description provided for @ctrlJellyfinSyncRetry.
@@ -5432,7 +5432,7 @@ abstract class AppLocalizations {
   /// No description provided for @ctrlSubsonicNotSubsonic.
   ///
   /// In en, this message translates to:
-  /// **'That address responded, but it doesn\'t look like a Subsonic-compatible server (such as Navidrome). Double-check the URL — point it at the server root, not a sub-page.'**
+  /// **'That address responded, but it doesn\'t look like a Subsonic-compatible server (such as Navidrome). Double-check the URL - point it at the server root, not a sub-page.'**
   String get ctrlSubsonicNotSubsonic;
 
   /// No description provided for @ctrlSubsonicServerError.
@@ -5510,7 +5510,7 @@ abstract class AppLocalizations {
   /// No description provided for @ctrlSubsonicSyncEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Your library looks empty — nothing to sync yet.'**
+  /// **'Your library looks empty - nothing to sync yet.'**
   String get ctrlSubsonicSyncEmpty;
 
   /// No description provided for @ctrlSubsonicSyncedLibrary.
@@ -5708,7 +5708,7 @@ abstract class AppLocalizations {
   /// No description provided for @ctrlPlexNotPlex.
   ///
   /// In en, this message translates to:
-  /// **'That address responded, but it doesn\'t look like a Plex Media Server. Double-check the URL — point it at the server root (Plex normally listens on port 32400).'**
+  /// **'That address responded, but it doesn\'t look like a Plex Media Server. Double-check the URL - point it at the server root (Plex normally listens on port 32400).'**
   String get ctrlPlexNotPlex;
 
   /// No description provided for @ctrlPlexServerError.
@@ -5810,13 +5810,13 @@ abstract class AppLocalizations {
   /// No description provided for @ctrlPlexSyncNoLibraries.
   ///
   /// In en, this message translates to:
-  /// **'No music libraries are selected — choose at least one above to sync its music.'**
+  /// **'No music libraries are selected - choose at least one above to sync its music.'**
   String get ctrlPlexSyncNoLibraries;
 
   /// No description provided for @ctrlPlexSyncNoTracks.
   ///
   /// In en, this message translates to:
-  /// **'Your selected libraries have no tracks yet — nothing to sync.'**
+  /// **'Your selected libraries have no tracks yet - nothing to sync.'**
   String get ctrlPlexSyncNoTracks;
 
   /// No description provided for @ctrlPlexSyncUpToDate.
@@ -6512,7 +6512,7 @@ abstract class AppLocalizations {
   /// No description provided for @localMusicNoneMaybeBlocked.
   ///
   /// In en, this message translates to:
-  /// **'No music found. Linthra may not have access to that folder — try selecting it again.'**
+  /// **'No music found. Linthra may not have access to that folder - try selecting it again.'**
   String get localMusicNoneMaybeBlocked;
 
   /// No description provided for @localMusicNoneInFolders.
@@ -6686,7 +6686,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportActionSponsorsHint.
   ///
   /// In en, this message translates to:
-  /// **'Sponsor Linthra on GitHub — one-off or monthly.'**
+  /// **'Sponsor Linthra on GitHub - one-off or monthly.'**
   String get supportActionSponsorsHint;
 
   /// No description provided for @supportActionModelTitle.
@@ -6710,7 +6710,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportActionSourceHint.
   ///
   /// In en, this message translates to:
-  /// **'Linthra is open source — read, build, and contribute.'**
+  /// **'Linthra is open source - read, build, and contribute.'**
   String get supportActionSourceHint;
 
   /// No description provided for @supportActionPlayTitle.

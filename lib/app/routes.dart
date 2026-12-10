@@ -62,7 +62,7 @@ abstract final class AppRoutes {
   /// nav and pop back into that tab.
   static const String settings = '/settings';
 
-  /// "Connections" — the music-source connections (Jellyfin, Plex,
+  /// "Connections" - the music-source connections (Jellyfin, Plex,
   /// Navidrome/Subsonic, local files). A child of [settings].
   static const String settingsConnections = '/settings/connections';
 
@@ -72,29 +72,29 @@ abstract final class AppRoutes {
   /// gets its own destination (its own change, agreed on issue #484).
   static const String audiobooks = '/settings/audiobooks';
 
-  /// "Music & playback" — default source and playback behaviour. A child of
+  /// "Music & playback" - default source and playback behaviour. A child of
   /// [settings].
   static const String settingsPlayback = '/settings/playback';
 
-  /// "Downloads & storage" — the on-device cache limit, smart pre-cache and the
+  /// "Downloads & storage" - the on-device cache limit, smart pre-cache and the
   /// Wi-Fi / mobile-data download policy. A child of [settings].
   static const String settingsStorage = '/settings/storage';
 
-  /// "Language" — the interface language. A child of [settings].
+  /// "Language" - the interface language. A child of [settings].
   static const String settingsLanguage = '/settings/language';
 
-  /// "Appearance" — pick an in-app branding variant for the Linthra mark. Purely
+  /// "Appearance" - pick an in-app branding variant for the Linthra mark. Purely
   /// cosmetic; a child of [settings].
   static const String settingsAppearance = '/settings/appearance';
 
-  /// "Diagnostics & support" — report a bug and copy a safe diagnostics
+  /// "Diagnostics & support" - report a bug and copy a safe diagnostics
   /// snapshot. A child of [settings].
   static const String settingsDiagnostics = '/settings/diagnostics';
 
-  /// "About" — version, build, and project links. A child of [settings].
+  /// "About" - version, build, and project links. A child of [settings].
   static const String settingsAbout = '/settings/about';
 
-  /// "Support Linthra" — voluntary, optional ways to support development.
+  /// "Support Linthra" - voluntary, optional ways to support development.
   /// A Settings category after About. Free and open-source: nothing here
   /// gates a feature.
   static const String settingsSupport = '/settings/support';

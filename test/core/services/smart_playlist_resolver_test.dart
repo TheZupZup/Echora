@@ -142,7 +142,7 @@ void main() {
 
     test('downloaded mix is provider-aware for same-id copies', () {
       // Two providers expose the same bare id 101; only the Subsonic copy is
-      // downloaded. The mix must show that copy alone — never the Jellyfin copy
+      // downloaded. The mix must show that copy alone - never the Jellyfin copy
       // that merely shares the id.
       const Track jelly = Track(id: '101', title: 'A', uri: 'jellyfin:101');
       const Track sub = Track(id: '101', title: 'A', uri: 'subsonic:101');
@@ -196,7 +196,7 @@ void main() {
 
       test('never played keeps the unplayed sibling', () {
         // The Jellyfin copy was played; the Subsonic copy never was, so only it
-        // appears — not excluded by its sibling's history.
+        // appears - not excluded by its sibling's history.
         expect(resolveTwo(SmartPlaylistKind.neverPlayed).map((t) => t.uri),
             <String>['subsonic:101']);
       });

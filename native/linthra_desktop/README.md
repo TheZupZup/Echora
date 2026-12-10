@@ -5,8 +5,8 @@ toolkit calls, so they can be tested without a display server.
 
 Today that is the window-state policy behind #383: what a saved geometry means,
 when it is too damaged to trust, and whether a remembered position still lands
-on a monitor that exists. `linux/runner/` does the GTK/GDK half — reading the
-config file, asking GDK for the monitors, moving the window — and calls in here
+on a monitor that exists. `linux/runner/` does the GTK/GDK half - reading the
+config file, asking GDK for the monitors, moving the window - and calls in here
 for every rule.
 
 Build and test it on its own:

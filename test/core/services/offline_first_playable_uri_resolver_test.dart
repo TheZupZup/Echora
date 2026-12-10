@@ -161,7 +161,7 @@ void main() {
     test('prefers a cached Plex file, reporting the offline-cache source',
         () async {
       // Provider-agnostic: a plex: track resolves to its cached file exactly
-      // like a Jellyfin one — cached playback source selection.
+      // like a Jellyfin one - cached playback source selection.
       const plex = Track(id: '101', title: 'Nightcall', uri: 'plex:101');
       final fallback = _RecordingResolver(Uri.parse('https://plex/stream/101'));
       final resolver = OfflineFirstPlayableUriResolver(

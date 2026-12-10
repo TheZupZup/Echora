@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# setup_flutter.sh — install the Flutter version this project is pinned to.
+# setup_flutter.sh - install the Flutter version this project is pinned to.
 #
 # Goal: a contributor or agent can run this once and get a Flutter toolchain
 # that matches CI, without sudo and without committing the SDK. It is safe to
@@ -55,7 +55,7 @@ flutter_download_url() {
   case "$os" in
     Linux)  platform="linux";  ext="tar.xz" ;;
     Darwin) platform="macos";  ext="zip" ;;
-    *) die "unsupported OS '$os' — install Flutter $version manually (see docs/development/setup.md)" ;;
+    *) die "unsupported OS '$os' - install Flutter $version manually (see docs/development/setup.md)" ;;
   esac
 
   local arch_suffix=""
@@ -147,7 +147,7 @@ main() {
       print_path_help "$required"
       return 0
     fi
-    warn "Project-local Flutter is $local_version, expected $required — reinstalling."
+    warn "Project-local Flutter is $local_version, expected $required - reinstalling."
   fi
 
   # 2. Reuse a matching Flutter already on PATH (don't disturb the contributor's
@@ -157,7 +157,7 @@ main() {
     path_bin="$(command -v flutter)"
     path_version="$(flutter_version_of "$path_bin")"
     if [ "$path_version" = "$required" ]; then
-      info "Flutter $path_version already on PATH ($path_bin) — using it, nothing to install."
+      info "Flutter $path_version already on PATH ($path_bin) - using it, nothing to install."
       return 0
     fi
     warn "Flutter on PATH is $path_version, project needs $required."

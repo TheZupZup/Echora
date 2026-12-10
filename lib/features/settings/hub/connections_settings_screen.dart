@@ -9,8 +9,8 @@ import 'settings_detail_scaffold.dart';
 
 /// The "Connections" page of the Settings hub.
 ///
-/// Stacks the existing music-source cards — Jellyfin, Navidrome/Subsonic, Plex,
-/// and Local music — each of which already shows status and offers edit /
+/// Stacks the existing music-source cards - Jellyfin, Navidrome/Subsonic, Plex,
+/// and Local music - each of which already shows status and offers edit /
 /// reconnect / remove behind its own "Manage" sheet, then the audiobook
 /// connection under its own heading. This page only groups the cards; how a
 /// source connects or syncs is unchanged.

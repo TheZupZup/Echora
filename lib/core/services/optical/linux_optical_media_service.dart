@@ -13,7 +13,7 @@ import 'udisks_object_source.dart';
 /// The state machine of the feature: [UDisksObjectSource] holds the bus and
 /// [opticalSnapshotFrom] does the decoding, and this decides *when* to look
 /// and *what to say* about a look that did not work. It is the piece with the
-/// rules in it, so it is the piece with the tests — none of which need a bus,
+/// rules in it, so it is the piece with the tests - none of which need a bus,
 /// a drive or a disc.
 ///
 /// ## Nothing polls
@@ -21,8 +21,8 @@ import 'udisks_object_source.dart';
 /// UDisks2 already watches the hardware, so Linthra does not have to. A disc
 /// going in or coming out, a USB drive plugged in or pulled, a disc finishing
 /// its identification: each one is a D-Bus signal, and a signal is what makes
-/// this class read again. At rest — which is all the time, for a machine
-/// nobody is touching — there is no timer armed, no device open and no
+/// this class read again. At rest - which is all the time, for a machine
+/// nobody is touching - there is no timer armed, no device open and no
 /// syscall being made on a schedule. That also means Linthra never spins up a
 /// drive the user let go quiet.
 ///
@@ -35,7 +35,7 @@ import 'udisks_object_source.dart';
 /// ## Every failure is a value
 ///
 /// [inspect] cannot throw. A machine with no system bus, a UDisks2 that is not
-/// installed, one that refuses, one that stops answering — each comes back as
+/// installed, one that refuses, one that stops answering - each comes back as
 /// an [OpticalMediaSnapshot] whose [OpticalMediaAvailability] says which, so a
 /// caller can tell "you have no CD drive" from "Linthra was not allowed to
 /// look", which are very different things to put in front of somebody.
@@ -45,7 +45,7 @@ import 'udisks_object_source.dart';
 /// This class publishes readings. It owns no tracks, no queue and no catalog
 /// rows, and there is no code path here that can remove one. A disc that
 /// leaves the machine moves an enum, exactly as an unplugged music folder does
-/// in [LocalRootAvailabilityMonitor] — the policy for what a *playing* disc
+/// in [LocalRootAvailabilityMonitor] - the policy for what a *playing* disc
 /// track should do when that happens belongs with the queue, and lands with
 /// playback in a later PR.
 class LinuxOpticalMediaService implements OpticalMediaService {
@@ -70,7 +70,7 @@ class LinuxOpticalMediaService implements OpticalMediaService {
   /// A local daemon answers in milliseconds, so a call still outstanding after
   /// this was not coming back. Without a bound, one wedged read would leave
   /// this class believing a read is in flight for the rest of the session and
-  /// silently stop reacting to every later event — a failure that looks
+  /// silently stop reacting to every later event - a failure that looks
   /// exactly like a broken drive.
   static const Duration defaultCallDeadline = Duration(seconds: 5);
 
@@ -92,7 +92,7 @@ class LinuxOpticalMediaService implements OpticalMediaService {
   OpticalMediaSnapshot? _published;
 
   /// How many looks have been *started*, ever. Stamped onto each read so a
-  /// result that has been overtaken can be recognised — see [_publish].
+  /// result that has been overtaken can be recognised - see [_publish].
   int _looks = 0;
 
   /// The generation of the newest look that has reached [_publish].
@@ -112,7 +112,7 @@ class LinuxOpticalMediaService implements OpticalMediaService {
   /// False inside the Flatpak, and that is a packaging fact rather than a
   /// runtime failure. UDisks2 lives on the **system** bus, Linthra's sandbox
   /// grants no system-bus reach of any kind, and `docs/audits/flatpak-permissions.md`
-  /// refuses `--system-talk-name=` outright — so a Flatpak build cannot ask,
+  /// refuses `--system-talk-name=` outright - so a Flatpak build cannot ask,
   /// and saying so up front is more honest than opening a connection that is
   /// certain to be denied and reporting it as an error the user could fix.
   /// Whether that grant is worth making is #631's Flatpak PR; see
@@ -126,7 +126,7 @@ class LinuxOpticalMediaService implements OpticalMediaService {
     // Deliberately *not* queued behind a read already in flight: a caller
     // asking "look now" is owed an answer about the machine as it is when
     // they asked, not the answer to a question asked before them. It is the
-    // publishing that is ordered, not the looking — see [_publish].
+    // publishing that is ordered, not the looking - see [_publish].
     final int look = ++_looks;
     final OpticalMediaSnapshot snapshot = await _read();
     // Published through the same path as an event-driven read, so a listener
@@ -232,7 +232,7 @@ class LinuxOpticalMediaService implements OpticalMediaService {
   /// at once: [inspect] does not queue behind an event-driven read, by design.
   /// Requests are issued in order, but nothing guarantees the *answers* come
   /// back in that order, and without this an older look landing last would
-  /// overwrite a newer reading with a stale one — and, because nothing would
+  /// overwrite a newer reading with a stale one - and, because nothing would
   /// then be owed, leave every listener stale until the next time somebody
   /// physically touched the machine.
   ///
@@ -254,17 +254,17 @@ class LinuxOpticalMediaService implements OpticalMediaService {
   /// Three outcomes, and the distinction between them is the whole reason this
   /// function exists rather than a bare `catch`:
   ///
-  ///  * **A host with no UDisks2 at all** — a minimal or embedded install, a
-  ///    container — is [OpticalMediaAvailability.unsupported]. Nothing is
+  ///  * **A host with no UDisks2 at all** - a minimal or embedded install, a
+  ///    container - is [OpticalMediaAvailability.unsupported]. Nothing is
   ///    broken and there is nothing for the user to fix; this machine simply
   ///    cannot answer, the same as Android.
   ///  * **A refusal** is [OpticalMediaAvailability.permissionDenied], because
   ///    the one thing a user can act on is a permission. UDisks2 allows a
   ///    local logged-in session to read drive properties without any polkit
-  ///    prompt, so this is rare — a hardened polkit policy, or a session the
+  ///    prompt, so this is rare - a hardened polkit policy, or a session the
   ///    host does not consider local.
-  ///  * **Anything else** — a timeout, a dropped connection, a reply that
-  ///    does not parse — is [OpticalMediaAvailability.error].
+  ///  * **Anything else** - a timeout, a dropped connection, a reply that
+  ///    does not parse - is [OpticalMediaAvailability.error].
   static OpticalMediaSnapshot _snapshotForFailure(Object error) {
     if (error is DBusServiceUnknownException) {
       return const OpticalMediaSnapshot.unsupported();

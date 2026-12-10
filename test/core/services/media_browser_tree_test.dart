@@ -742,7 +742,7 @@ void main() {
         );
 
         final nodes = await _kids(tree, MediaId.favorites);
-        // Only the favourited copy appears — not its same-id Subsonic sibling.
+        // Only the favourited copy appears - not its same-id Subsonic sibling.
         expect(nodes.map((n) => n.title), <String>['Alpha']);
       });
     });
@@ -793,7 +793,7 @@ void main() {
     group('large catalogs are browsed from the local repository only', () {
       // A repo that records how many times the catalog was read, so we can show
       // browsing never reaches past it to a remote server (the tree has no
-      // source/server seam at all — only this local repository).
+      // source/server seam at all - only this local repository).
       test('browsing a large catalog reads only the synced catalog', () async {
         final big = <Track>[
           for (int i = 0; i < 600; i++)
@@ -813,7 +813,7 @@ void main() {
         expect(await _allSongLeaves(tree), hasLength(600));
         expect(albums, hasLength(groupAlbums(big).length));
         expect(artists, hasLength(groupArtists(big).length));
-        // One bounded catalog read serves the whole browse burst — no per-track
+        // One bounded catalog read serves the whole browse burst - no per-track
         // fan-out, no remote call, and no re-scan per section or per page.
         expect(repo.getAllTracksCalls, 1);
       });
@@ -823,7 +823,7 @@ void main() {
     // with one MediaItem per catalog track. Past ~1.5k tracks that single
     // response outgrows the media browser's ~1 MB Binder transaction, the
     // RemoteException is swallowed by MediaBrowserServiceCompat, and the car
-    // never receives onChildrenLoaded — the endless "scanning" spinner. Songs is
+    // never receives onChildrenLoaded - the endless "scanning" spinner. Songs is
     // now served as deterministic `page/` containers so no response can outgrow
     // the transaction, while every song stays reachable.
     group('large Songs catalogs are browsed in bounded pages (#539)', () {
@@ -1087,7 +1087,7 @@ void main() {
 
         // The tail block covers the odd 137-track remainder. It is already
         // under the bound, so it holds songs directly rather than splitting
-        // again — and it ends on the catalog's very last track.
+        // again - and it ends on the catalog's very last track.
         final tail = await _kids(tree, top.last.id);
         expect(tail, hasLength(137));
         expect(tail.every((n) => n.playable), isTrue);
@@ -1124,7 +1124,7 @@ void main() {
 
       test('the catalog snapshot is a TTL, not a freeze', () async {
         // With no TTL every browse re-reads, so a library that changed between
-        // two browses is still picked up — the snapshot only collapses a burst.
+        // two browses is still picked up - the snapshot only collapses a burst.
         final repo = _CountingLibraryRepository(_bigCatalog(4 * pageSize + 7));
         final tree = MediaBrowserTree(repo, catalogSnapshotTtl: Duration.zero);
 
@@ -1135,7 +1135,7 @@ void main() {
       });
 
       // The bound is generic, so the same defect latent in the other flat
-      // sections is fixed by the same code — no section-specific paging.
+      // sections is fixed by the same code - no section-specific paging.
       test('large Albums and Artists sections are bounded and complete',
           () async {
         // Enough distinct albums/artists to blow past the bound on both.

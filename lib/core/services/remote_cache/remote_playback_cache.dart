@@ -9,12 +9,12 @@ import 'remote_cache_key.dart';
 ///  - It holds [RemoteCacheEntry] values keyed by a **credential-free**
 ///    [RemoteCacheKey]; the token-bearing `streamUri` lives only inside an entry,
 ///    in memory.
-///  - It **persists nothing** — there is no serialization here. The whole store
+///  - It **persists nothing** - there is no serialization here. The whole store
 ///    is dropped when the process ends (and swept of stale entries as it runs),
 ///    so a tokenized URL can never outlive the session or reach disk.
 ///
 /// Freshness is enforced on every read: an expired entry is treated as absent
-/// (and removed), so a stale URL is never served — the caller resolves a fresh
+/// (and removed), so a stale URL is never served - the caller resolves a fresh
 /// one instead.
 class RemotePlaybackCache {
   RemotePlaybackCache({RemoteCacheCleanup cleanup = const RemoteCacheCleanup()})
@@ -30,7 +30,7 @@ class RemotePlaybackCache {
     _entries[entry.key.value] = entry;
   }
 
-  /// Whether a *fresh* entry exists for [key] at [now], without consuming it —
+  /// Whether a *fresh* entry exists for [key] at [now], without consuming it -
   /// used to avoid re-resolving something already warm.
   bool contains(RemoteCacheKey key, DateTime now) {
     final RemoteCacheEntry? entry = _entries[key.value];
@@ -70,7 +70,7 @@ class RemotePlaybackCache {
   /// Discards everything (e.g. on sign-out, so no warmed URL outlives a session).
   void clear() => _entries.clear();
 
-  /// The number of stored entries (fresh or not) — for tests/diagnostics counts;
+  /// The number of stored entries (fresh or not) - for tests/diagnostics counts;
   /// never exposes a URL.
   int get length => _entries.length;
 }

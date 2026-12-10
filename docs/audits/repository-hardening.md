@@ -33,7 +33,7 @@ For every PR, including maintainer PRs:
 - files whose extension claims WOFF/WOFF2/TTF/OTF/PNG/JPEG/GIF/WEBP but whose
   contents are not structurally that format. A magic prefix is not enough:
   `wOF2` followed by JavaScript is four valid bytes, so each format is checked
-  against a self-describing field — a declared length that must equal the real
+  against a self-describing field - a declared length that must equal the real
   file size, or a redundant field derived from another
 - active/executable SVG content such as `<script>`, any `on*=` event handler,
   `javascript:` URLs, `foreignObject`, or external executable references. The
@@ -59,7 +59,7 @@ text scan flag the test file itself.
 
 The carve-out for this is deliberately small. A line inside
 `test/tooling/check_repository_integrity_test.py` is skipped by the
-asset-execution text scan — and by that check only — when it carries the
+asset-execution text scan - and by that check only - when it carries the
 marker `integrity-guard-fixture`. Every other line of that file, and every
 other check, still applies, and the same path is maintainer-controlled for
 external PRs so a fork cannot introduce a marked line. Fixture content written
@@ -76,7 +76,7 @@ Container validation raises the cost of disguising an executable as an asset;
 it does not close the class. The honest boundary:
 
 - **Binary formats** (WOFF/WOFF2, TrueType/OpenType, PNG, JPEG, GIF, WEBP, ICO)
-  are validated structurally end to end — declared lengths must match, chunk and
+  are validated structurally end to end - declared lengths must match, chunk and
   block chains must land exactly on the end of the file, and an image must carry
   a real bitstream signature. Polyglots against these are hard.
 - **PDF is different.** A shell reads a file line by line and continues past
@@ -163,7 +163,7 @@ the only `pull-requests: write` grant.
 For a pull request opened from a fork, GitHub delivers
 `workflow_run.pull_requests` as an empty array. The reporter used to require
 that array to be populated, so on external pull requests the check went red
-with no comment explaining why — observed on #513, #514 and #515.
+with no comment explaining why - observed on #513, #514 and #515.
 
 The pull request is now recovered from the scanner artifact and then bound to
 evidence a contributor cannot forge. The scanner workflow file is
@@ -187,7 +187,7 @@ only when all of the following hold:
    query must be asked of the **head** repository: a fork's head commit is not
    in the base repository's commit list, so
    `/repos/{base}/commits/{fork_sha}/pulls` answers `[]` for exactly the fork
-   pull requests this path exists to resolve — confirmed against the live API
+   pull requests this path exists to resolve - confirmed against the live API
    with #513's head. Asking a contributor-controlled repository grants nothing,
    because the repository name is `workflow_run.head_repository.full_name`,
    which GitHub sets, and step 5 still constrains every candidate it returns.
@@ -223,7 +223,7 @@ reporter re-derives them with `scripts/recompute_repository_integrity_report.py`
 running the checker from this trusted default-branch checkout over the same
 commit range, from a base SHA, head SHA and PR author read from the live pull
 request rather than from the artifact. A divergence between the uploaded and
-re-derived results is reported and the re-derived one wins — refusing to comment
+re-derived results is reported and the re-derived one wins - refusing to comment
 on a mismatch would let a forged artifact suppress the finding it was forged to
 hide.
 
@@ -231,7 +231,7 @@ The checker itself is read out of the pull request's **base commit**, the same
 revision the scanner loads with `git show "$BASE_SHA:…"`. Running the reporter's
 own default-branch copy instead would apply a different revision whenever the
 base is not the default branch, or whenever the checker changed on the default
-branch between the scan and the report — and the two can enforce different
+branch between the scan and the report - and the two can enforce different
 rules, so the comment could report CLEAN while the guard is red. Both revisions
 are maintainer-controlled, so this is a consistency requirement rather than a
 trust one: the check and the comment explaining it must never disagree.
@@ -239,9 +239,9 @@ trust one: the check and the comment explaining it must never disagree.
 One window is left open deliberately. `base.sha` on a pull request tracks the
 base branch's current tip, not the tip the scanner saw, so if the base branch
 advances between the scan and the report the reporter re-derives against a
-slightly newer base. The commit set is unaffected — commits pushed to the base
+slightly newer base. The commit set is unaffected - commits pushed to the base
 after the scan are not reachable from a head that predates them, so
-`rev-list head --not base` yields the same commits either way — and only the
+`rev-list head --not base` yields the same commits either way - and only the
 checker revision can differ, and only when the push that moved the base also
 changed the checker, inside the seconds between the two runs. Closing it would
 mean taking the scan-time base SHA from the contributor-controlled artifact,
@@ -252,7 +252,7 @@ No pull-request code is executed and no pull-request tree is checked out. The
 checker reads git objects only, so the objects are fetched into the trusted
 checkout through this repository's own `refs/pull/N/head` and analysed as data;
 the working tree stays on the default branch. A checker that cannot evaluate the
-range — or a base commit that carries none — is an error, never an empty finding
+range - or a base commit that carries none - is an error, never an empty finding
 list.
 
 Every failure is silent-and-red rather than best-effort: a malformed artifact,
@@ -263,9 +263,9 @@ never overwrites a newer verdict.
 
 One case is deliberately not a failure: the guard job does not run on draft pull
 requests, so those runs upload no artifact and there is genuinely nothing to
-report. That is told apart from every other reason the report can be missing —
+report. That is told apart from every other reason the report can be missing -
 a transport error, an expired artifact, a permissions failure, a scan that died
-before uploading — by reading the run's artifact list and then the guard job's
+before uploading - by reading the run's artifact list and then the guard job's
 conclusion from the Actions API, before downloading anything. A skipped guard
 job is not by itself proof of a draft: the scanner workflow file comes from the
 merge ref, which is why the scanner loads its checker from the trusted base

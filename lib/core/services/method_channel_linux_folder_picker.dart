@@ -13,7 +13,7 @@ import 'linux_music_directory.dart';
 /// binaries exist inside the sandbox, so a Flatpak pick failed before any
 /// dialog appeared. The runner instead uses GTK's `GtkFileChooserNative`, which
 /// GTK routes to the **xdg-desktop-portal** FileChooser when the app is
-/// sandboxed and draws in-process otherwise — so one path serves both builds:
+/// sandboxed and draws in-process otherwise - so one path serves both builds:
 ///
 ///  - Native Linux: the ordinary GTK folder dialog, returning a real path.
 ///  - Flatpak: the portal runs the chooser on the host, and the folder the user
@@ -42,7 +42,7 @@ class MethodChannelLinuxFolderPicker implements FolderPickerService {
   /// Mirrors `kPickFolderMethod` in the runner.
   static const String pickFolderMethod = 'pickFolder';
 
-  /// The runner's "GTK could not give me a chooser" code — the one platform
+  /// The runner's "GTK could not give me a chooser" code - the one platform
   /// error that means "fall back", rather than "no folder was chosen".
   static const String chooserUnavailableCode = 'chooser_unavailable';
 
@@ -55,7 +55,7 @@ class MethodChannelLinuxFolderPicker implements FolderPickerService {
   final HostPlatform? _host;
   final MethodChannel _channel;
 
-  /// The folder to open the chooser at — only ever a suggestion; see
+  /// The folder to open the chooser at - only ever a suggestion; see
   /// [LinuxMusicDirectory].
   final LinuxMusicDirectory _suggestedDirectory;
 

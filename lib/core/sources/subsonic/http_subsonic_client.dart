@@ -190,7 +190,7 @@ class HttpSubsonicClient implements SubsonicClient {
   Future<SubsonicStreamProbe> probeStream(Uri url) async {
     // A one-byte ranged GET: enough to see the real status and content type the
     // engine will get, without downloading the track. The credential rides in
-    // the URL's query — exactly how the engine will fetch — so no extra header
+    // the URL's query - exactly how the engine will fetch - so no extra header
     // is added. The status is returned, not checked, so the caller can tell
     // auth / web-page / non-audio apart; only a transport failure throws.
     //
@@ -501,7 +501,7 @@ class HttpSubsonicClient implements SubsonicClient {
   /// GETs a lyrics endpoint and runs [parse] on a successful envelope.
   ///
   /// Lyrics are best-effort: only a transport failure (from [_send]) propagates
-  /// — surfacing the UI's "couldn't load lyrics" hint when offline. Every other
+  /// - surfacing the UI's "couldn't load lyrics" hint when offline. Every other
   /// outcome (an HTTP error status, a non-Subsonic body, or a Subsonic error
   /// inside a 200: no match, unsupported method, an old server) means "no lyrics
   /// here" and yields `null`, so the UI keeps its calm empty state rather than a
@@ -606,7 +606,7 @@ class HttpSubsonicClient implements SubsonicClient {
   /// matching friendly exception.
   ///
   /// Security: the error text can contain the request URL (and thus the
-  /// salt+token), so it is only inspected here to classify — it is NEVER placed
+  /// salt+token), so it is only inspected here to classify - it is NEVER placed
   /// into the thrown message, which is always one of the static, secret-free
   /// factories. A platform cleartext block surfaces with "Cleartext HTTP
   /// traffic … not permitted"; a self-signed/untrusted certificate surfaces as

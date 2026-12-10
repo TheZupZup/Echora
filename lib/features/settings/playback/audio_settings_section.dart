@@ -138,7 +138,7 @@ class _OutputSettings extends ConsumerWidget {
           const SizedBox(height: AppSpacing.sm),
           // The one case where playback may not be coming out anywhere:
           // the chosen output went away and the system default was refused
-          // too. Recoverable, and said so — never left silently muted.
+          // too. Recoverable, and said so - never left silently muted.
           _Note(
             icon: Icons.volume_off_outlined,
             text: context.l10n.settingsAudioGone,
@@ -287,7 +287,7 @@ class _Note extends StatelessWidget {
   final String text;
   final Color color;
 
-  /// An optional way out of the state the note describes — the retry a failed
+  /// An optional way out of the state the note describes - the retry a failed
   /// recovery needs, so "playback may be silent" is never a dead end.
   final ({String label, VoidCallback? onPressed})? action;
 

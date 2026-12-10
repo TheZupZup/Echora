@@ -56,7 +56,7 @@ class PlaybackState {
 
   /// Where [currentTrack]'s audio is coming from (local file, direct stream, or
   /// offline cache), as decided by the resolver at play time. Null until a track
-  /// resolves, and cleared when playback stops or errors — so the UI only shows
+  /// resolves, and cleared when playback stops or errors - so the UI only shows
   /// a source badge for audio actually loaded.
   final PlaybackSource? source;
 
@@ -64,10 +64,10 @@ class PlaybackState {
   /// queue holds only the current track.
   final List<Track> upNext;
 
-  /// Tracks played before [currentTrack], in play order — the queue's history,
+  /// Tracks played before [currentTrack], in play order - the queue's history,
   /// shown in the Queue screen so the listener can step back to one. Empty when
   /// the current track is the first. Carries only catalog [Track]s (id, title,
-  /// artist, album, artwork) — never a resolved/authenticated stream URL.
+  /// artist, album, artwork) - never a resolved/authenticated stream URL.
   final List<Track> previous;
 
   /// Whether a previous track exists to step back to. Kept as a flag the
@@ -79,7 +79,7 @@ class PlaybackState {
   final Duration duration;
 
   /// Whether shuffle is on. A playback *mode* owned by the controller, so it
-  /// persists across track changes and is re-applied to any new queue — not a
+  /// persists across track changes and is re-applied to any new queue - not a
   /// property of a single track. The UI renders the shuffle button from this.
   final bool shuffleEnabled;
 
@@ -91,7 +91,7 @@ class PlaybackState {
   /// The listener's own playback volume, 0.0 (silent) to 1.0 (full).
   ///
   /// A controller-owned mode like [shuffleEnabled] and [repeatMode], and the
-  /// *user's* level — not the engine's. What the engine is actually set to also
+  /// *user's* level - not the engine's. What the engine is actually set to also
   /// folds in ReplayGain normalization and any audio-focus duck, so the two are
   /// deliberately not the same number: those are automatic attenuations the
   /// listener never asked for and must not see their slider move for.
@@ -102,7 +102,7 @@ class PlaybackState {
   final double volume;
 
   /// Whether playback is muted. Independent of [volume], which keeps the level
-  /// to come back to — so unmute restores exactly what was playing before.
+  /// to come back to - so unmute restores exactly what was playing before.
   final bool muted;
 
   /// Whether playback is paused *only* because another app is holding a
@@ -116,7 +116,7 @@ class PlaybackState {
   /// that ends the interruption. It is set only while a transient loss that
   /// interrupted *active* playback is outstanding, and cleared on the regain, on
   /// a permanent loss, on any explicit user transport, and once the controller's
-  /// bounded hold window expires — so an ordinary user pause still demotes the
+  /// bounded hold window expires - so an ordinary user pause still demotes the
   /// service and holds no wake lock. See
   /// `JustAudioPlaybackController._armTransientResume` and
   /// `LinthraAudioHandler._isSessionPlaying`.
@@ -189,7 +189,7 @@ class PlaybackState {
   /// reads this one getter so they can never disagree.
   bool get isPlayingOrStalled => isPlaying || (isBuffering && playWhenReady);
 
-  /// Whether the player is preparing, re-buffering, or reconnecting — i.e.
+  /// Whether the player is preparing, re-buffering, or reconnecting - i.e.
   /// working, not idle and not steadily playing. The mini-player shows a
   /// spinner for this so it never looks frozen during a network stall.
   bool get isBusy =>
@@ -276,7 +276,7 @@ class PlaybackState {
   /// Like [withTransientFocusInterruption] this re-stamps a state the
   /// controller has already built, so [failure] survives: the volume is
   /// orthogonal to why playback stopped. Controllers stamp every emission
-  /// through here, so no emit path can publish a stale level — including the
+  /// through here, so no emit path can publish a stale level - including the
   /// paths that build a fresh state rather than copying the last one.
   PlaybackState withVolume({required double volume, required bool muted}) {
     if (volume == this.volume && muted == this.muted) return this;
@@ -356,8 +356,8 @@ class PlaybackState {
 
   /// Forces [value] into the only range a volume may ever hold: 0.0–1.0.
   ///
-  /// Every path that can produce a volume from outside the app — a persisted
-  /// preference, an MPRIS client, a scroll/keyboard step's arithmetic — goes
+  /// Every path that can produce a volume from outside the app - a persisted
+  /// preference, an MPRIS client, a scroll/keyboard step's arithmetic - goes
   /// through here, so an out-of-range or non-finite value is corrected at the
   /// edge instead of reaching the audio engine. A non-finite value has no
   /// sensible clamp, so it falls back to full volume: the level the app plays

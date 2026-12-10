@@ -31,7 +31,7 @@ class FakePlexTvClient implements PlexTvClient {
 
   /// One entry consumed per [checkPin] call: a `String` is returned as the
   /// granted token, `null` means still pending, and a [PlexException] is
-  /// thrown. An exhausted script keeps answering "pending" — the state a
+  /// thrown. An exhausted script keeps answering "pending" - the state a
   /// timeout test needs.
   final List<Object?> checkPinScript;
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""toolchain_pins.py — where Linthra's Android toolchain pins live, and how to
+"""toolchain_pins.py - where Linthra's Android toolchain pins live, and how to
 read, compare and rewrite exactly one of them.
 
 This is the shared core behind the three Android toolchain scripts (issue
@@ -10,7 +10,7 @@ This is the shared core behind the three Android toolchain scripts (issue
     scripts/check_toolchain_pin_diff.py         guard       (verifies a diff)
 
 They share this module on purpose. The detector, the writer and the guard must
-agree byte-for-byte on *what a pin is* — if the guard's idea of "the AGP
+agree byte-for-byte on *what a pin is* - if the guard's idea of "the AGP
 version" ever drifted from the writer's, the guard would be checking something
 the writer never touches, and the safety story would be theatre.
 
@@ -31,8 +31,8 @@ module exists as more than a table of filenames: a filename allowlist cannot
 tell an AGP bump from a Kotlin bump, so the boundary between those two updaters
 has to be expressed in terms of file *content*. Each tool's regex captures its
 own version and nothing else, `replace_pin` rewrites only that capture, and
-scripts/check_toolchain_pin_diff.py proves — against the real before/after text
-— that everything outside that one capture is unchanged.
+scripts/check_toolchain_pin_diff.py proves - against the real before/after text
+- that everything outside that one capture is unchanged.
 
 Versions
 --------
@@ -40,8 +40,8 @@ Versions
 A pin is a bare `MAJOR.MINOR.PATCH`. That is the shape
 test/tooling/toolchain_pins_test.dart already requires of all three pin files,
 so it is also the only shape an automatic update may propose. Upstream rows
-that are not bare triples — Gradle's historical two-component tags, every
-`-alpha`/`-beta`/`-RC`/`-Beta1` plugin build — are simply not candidates. That
+that are not bare triples - Gradle's historical two-component tags, every
+`-alpha`/`-beta`/`-RC`/`-Beta1` plugin build - are simply not candidates. That
 one rule does most of the prerelease filtering for free, structurally, rather
 than by trying to enumerate every marker upstream might invent.
 
@@ -71,7 +71,7 @@ from typing import Dict, List, Optional, Tuple
 _VERSION_RE = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 
 # Markers that make an upstream version string a prerelease. Nothing is decided
-# by this list — the bare-triple rule above already rejects every one of these,
+# by this list - the bare-triple rule above already rejects every one of these,
 # because they all carry a suffix. It exists so the checker can *report* "these
 # rows were skipped because they are prereleases" separately from "these rows
 # were skipped because they were malformed", which is a genuinely useful
@@ -85,7 +85,7 @@ Version = Tuple[int, int, int]
 
 
 class CheckError(Exception):
-    """Input that cannot be trusted. Always fatal — never worked around."""
+    """Input that cannot be trusted. Always fatal - never worked around."""
 
 
 class Tool:
@@ -122,7 +122,7 @@ TOOLS: Dict[str, Tool] = {
         # Note that the match ends at `.zip` rather than at the end of the
         # line. Everything a pattern matches but does not capture is dropped by
         # `replace_pin`, so an ungrouped `\s*$` here would silently eat the
-        # file's trailing newline — which is precisely the kind of "changed
+        # file's trailing newline - which is precisely the kind of "changed
         # something else" the guard exists to reject.
         pattern=re.compile(
             r"(?m)^(distributionUrl=\S*?/gradle-)(\d+\.\d+\.\d+)(-(?:all|bin)\.zip)"
@@ -184,7 +184,7 @@ def parse_version(text: object, what: str) -> Version:
 def try_version(text: object) -> Optional[Version]:
     """Parse a candidate from upstream, or return None if it is not a triple.
 
-    Used where a non-triple is *expected and fine* — an upstream index lists
+    Used where a non-triple is *expected and fine* - an upstream index lists
     prereleases and legacy tags alongside the releases we care about. Anywhere a
     version has to be trustworthy (a pin, a CLI argument, a target) use
     `parse_version`, which raises instead.
@@ -214,7 +214,7 @@ def find_pin(text: str, name: str, origin: str = "the pin file") -> str:
 
     Exactly one match is required. Zero means the file no longer looks the way
     this module thinks it does, and more than one means an edit could not be
-    aimed unambiguously — both are refusals, not guesses.
+    aimed unambiguously - both are refusals, not guesses.
     """
     t = tool(name)
     matches = t.pattern.findall(text)
@@ -236,8 +236,8 @@ def replace_pin(text: str, name: str, version: str) -> str:
     """`text` with `name`'s pin set to `version`, and nothing else changed.
 
     Only capture group 2 of the tool's pattern is rewritten, so every byte
-    outside the version — comments, other plugins, other properties, ordering,
-    trailing whitespace — is carried through untouched by construction.
+    outside the version - comments, other plugins, other properties, ordering,
+    trailing whitespace - is carried through untouched by construction.
     """
     t = tool(name)
     find_pin(text, name)  # raises unless there is exactly one place to edit

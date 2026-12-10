@@ -119,7 +119,7 @@ void main() {
 
     expect(controller.state.currentTrack?.id, '1');
     // The list is sorted by title, so after "Song One" comes "Song Three"
-    // then "Song Two" — the up-next queue follows that visible order.
+    // then "Song Two" - the up-next queue follows that visible order.
     expect(
       controller.state.upNext.map((t) => t.id).toList(),
       ['3', '2'],

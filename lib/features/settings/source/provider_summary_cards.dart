@@ -27,13 +27,13 @@ import 'local_music_settings_section.dart';
 
 /// The compact "Music sources" overview on the Settings screen.
 ///
-/// Each music source is shown as a small [ProviderSummaryCard] — name, a
+/// Each music source is shown as a small [ProviderSummaryCard] - name, a
 /// one-word status, an optional detail line (the last sync result, the chosen
 /// folder, …) and a short row of actions. The full, technical settings (edit
 /// the server URL, change credentials, test the connection, disconnect) are no
 /// longer always on screen; they open behind **Manage**, which presents the
 /// *existing* provider settings widget in a bottom sheet. Nothing about how a
-/// source connects or syncs changes — only how the screen is laid out.
+/// source connects or syncs changes - only how the screen is laid out.
 ///
 /// These cards are presentation only: every action is forwarded to the same
 /// controllers the detailed sections already use, so behaviour (and the
@@ -47,7 +47,7 @@ enum ProviderStatusTone { positive, neutral, error }
 ///
 /// Tapping anywhere on the card opens [onManage]; callers pass the context
 /// actions (Sync now, Rescan, Connect, …) to show as buttons. The card holds no
-/// provider logic of its own — the provider-specific cards below build it.
+/// provider logic of its own - the provider-specific cards below build it.
 class ProviderSummaryCard extends StatelessWidget {
   const ProviderSummaryCard({
     super.key,
@@ -74,7 +74,7 @@ class ProviderSummaryCard extends StatelessWidget {
   /// Drives the colour of the status dot and label.
   final ProviderStatusTone statusTone;
 
-  /// A secondary line under the status — the last sync summary, the selected
+  /// A secondary line under the status - the last sync summary, the selected
   /// folder, or a short hint. Omitted when null.
   final String? detail;
 
@@ -100,7 +100,7 @@ class ProviderSummaryCard extends StatelessWidget {
 
     return Card(
       // The card's text already merges into its tap target, so it announces as
-      // one thing — "Jellyfin, Connected, Signed in as …" — but without a role
+      // one thing - "Jellyfin, Connected, Signed in as …" - but without a role
       // to go with it. Declaring the button here (the same way the hand-built
       // play button does) is what tells a screen reader the card can be
       // activated, rather than leaving it as a block of text that happens to
@@ -334,7 +334,7 @@ class _BusyTonalButton extends StatelessWidget {
 
 /// Opens a provider's existing settings widget ([child]) in a Material 3 modal
 /// bottom sheet. Reusing the unchanged section keeps every edit-URL / change-
-/// credentials / test / disconnect affordance exactly as it was — only its
+/// credentials / test / disconnect affordance exactly as it was - only its
 /// entry point moves behind Manage.
 Future<void> showProviderSettingsSheet(
   BuildContext context, {

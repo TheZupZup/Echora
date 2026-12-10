@@ -25,14 +25,14 @@ import 'subsonic_track_mapper.dart';
 /// delegated to a [SubsonicClient] and mapping to [SubsonicTrackMapper], keeping
 /// this class a thin orchestrator.
 ///
-/// Like the other sources, it does not persist anything itself — the
+/// Like the other sources, it does not persist anything itself - the
 /// `MusicLibraryRepository` syncs these results into the offline cache the UI
 /// reads from. Streaming/casting/downloading are wired through the narrow
 /// [SubsonicStreamSource] seam, which mints a credential-bearing URL only on
 /// demand at play/download time so the salt+token never reach the catalog.
 ///
 /// Subsonic has no single "all songs" endpoint, so [fetchTracks] walks every
-/// album (`getAlbumList2` then `getAlbum`) and flattens the songs — the standard
+/// album (`getAlbumList2` then `getAlbum`) and flattens the songs - the standard
 /// ID3 enumeration. The library sync uses [walkTracks], the same walk handed
 /// out in batches, so a large library never has to fit in memory at once.
 class SubsonicMusicSource implements MusicSource, SubsonicStreamSource {

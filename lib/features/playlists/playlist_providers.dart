@@ -15,8 +15,8 @@ final playlistsProvider = StreamProvider<List<Playlist>>((ref) {
   return ref.watch(playlistRepositoryProvider).playlistsStream;
 });
 
-/// The servers a new playlist can be synced to — one [PlaylistSyncTarget] per
-/// connected remote provider — so the create dialog only offers a "sync to"
+/// The servers a new playlist can be synced to - one [PlaylistSyncTarget] per
+/// connected remote provider - so the create dialog only offers a "sync to"
 /// choice for servers the user is actually signed in to. Empty for a local-only
 /// setup, keeping the dialog local-only.
 final playlistSyncTargetsProvider = Provider<List<PlaylistSyncTarget>>((ref) {

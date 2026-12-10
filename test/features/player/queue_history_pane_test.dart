@@ -179,7 +179,7 @@ void main() {
     testWidgets('tracks played before the pane is ever opened are kept',
         (tester) async {
       // The regression: the provider used to be created by the queue pane, and
-      // the controller's state stream does not replay — so a listener who
+      // the controller's state stream does not replay - so a listener who
       // played an album and then opened Recently played found it empty.
       final FakePlaybackController controller = FakePlaybackController();
       addTearDown(controller.dispose);
@@ -266,7 +266,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(controller.state.currentTrack?.id, '1');
-      // Up next is preserved — this is the in-queue step back, not a rebuild.
+      // Up next is preserved - this is the in-queue step back, not a rebuild.
       expect(
         controller.state.upNext.map((Track t) => t.id),
         <String>['2', '3'],

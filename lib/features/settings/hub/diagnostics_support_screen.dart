@@ -14,7 +14,7 @@ import 'settings_detail_scaffold.dart';
 /// generated or sent on its own.
 ///
 /// On Linux a third card sits underneath: the native playback report,
-/// which answers the questions the general snapshot cannot — which backend is
+/// which answers the questions the general snapshot cannot - which backend is
 /// playing, whether libmpv answered, which output subsystem is in use. It
 /// renders nothing off Linux, so the Android page is unchanged.
 class DiagnosticsSupportScreen extends StatelessWidget {

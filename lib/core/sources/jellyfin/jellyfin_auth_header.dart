@@ -6,7 +6,7 @@ import '../../native/api/jellyfin.dart' as rust;
 /// Jellyfin authenticates with a `MediaBrowser` scheme that identifies the
 /// client and (once signed in) carries the access token. Kept pure and separate
 /// from [HttpJellyfinClient] so the exact format is unit-testable, and so the
-/// token is only ever woven into a request header here — never logged.
+/// token is only ever woven into a request header here - never logged.
 abstract final class JellyfinAuthHeader {
   /// The header for an unauthenticated call (connection test, sign-in): it
   /// identifies the client and device but carries no token.

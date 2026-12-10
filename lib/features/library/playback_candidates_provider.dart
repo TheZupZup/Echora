@@ -17,18 +17,18 @@ import 'unified_library_providers.dart';
 
 /// Maps *every source copy's* [Track.uri] to its song's ordered source
 /// candidates, so playback can fall back to another copy of the same song when
-/// the preferred one fails — no matter which copy was the one actually queued.
+/// the preferred one fails - no matter which copy was the one actually queued.
 ///
 /// Keying by every copy's uri (not just the displayed/primary one) is what keeps
 /// the queue honest when the user changes the default source: the displayed copy
 /// flips to the new provider, but a copy already sitting in the queue (or saved in
 /// a playlist) keeps its old uri. Mapping that uri to the *same* freshly-ordered
 /// candidate list means the next play of that queued copy uses the new preferred
-/// source — and still has its fallbacks — instead of being orphaned to the old
+/// source - and still has its fallbacks - instead of being orphaned to the old
 /// source until the queue is rebuilt (an app restart). The uri (not the bare id)
 /// is the key so two providers' same-id copies never collide on one entry.
 ///
-/// Only de-duplicated rows that actually span more than one provider are listed —
+/// Only de-duplicated rows that actually span more than one provider are listed -
 /// a single-source song needs no fallback and is left out (the controller treats
 /// an absent id as "no fallback"). Each candidate carries the row's best-available
 /// cover ([LogicalTrack.displayArtworkUri]) so a fallback copy keeps the artwork

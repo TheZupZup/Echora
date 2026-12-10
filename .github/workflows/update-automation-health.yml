@@ -2,8 +2,8 @@ name: Update automation health
 
 # Watches the watchers (issue #362).
 #
-# Linthra's three scheduled updaters — Dart packages, the Flutter SDK, and the
-# Gradle/AGP/Kotlin pins — each run weekly, detect what can move and open a
+# Linthra's three scheduled updaters - Dart packages, the Flutter SDK, and the
+# Gradle/AGP/Kotlin pins - each run weekly, detect what can move and open a
 # draft PR. A human decides what lands; nothing here merges anything, and that
 # stays true of this workflow too.
 #
@@ -13,7 +13,7 @@ name: Update automation health
 # From the repository's point of view a broken updater and a week with no
 # updates are indistinguishable, so the pins quietly stop moving.
 #
-# That is not hypothetical — it is how `.flutter-version` fell behind stable
+# That is not hypothetical - it is how `.flutter-version` fell behind stable
 # while every weekly run correctly detected the newer release and then died
 # before publishing it. The mismatch surfaced only when a contributor hit it on
 # their own machine.
@@ -37,7 +37,7 @@ concurrency:
   cancel-in-progress: false
 
 # Read-only by default. The one write is `issues: write`, granted to the single
-# job that files the report — the same shape the updaters' own major-upgrade
+# job that files the report - the same shape the updaters' own major-upgrade
 # issue jobs use. No publication token is involved: an issue triggers no CI, so
 # it needs none of that token's reach, and the built-in GITHUB_TOKEN is enough.
 permissions:
@@ -172,7 +172,7 @@ jobs:
             echo "### Why this matters"
             echo
             echo "A failed scheduled run opens no PR. Nothing else in the repository"
-            echo "reports that, so a broken updater and a quiet week look identical —"
+            echo "reports that, so a broken updater and a quiet week look identical -"
             echo "and the pins stop moving without anyone being told."
             echo
             echo "### First thing to check"
@@ -201,7 +201,7 @@ jobs:
             echo "workflow only reports; the updaters publish, and a human reviews what"
             echo "they publish (#362)."
             echo
-            echo "Close this once the updaters are green again — the next run will"
+            echo "Close this once the updaters are green again - the next run will"
             echo "refile it if they are not."
             echo
             echo "Filed by [\`update-automation-health.yml\`](.github/workflows/update-automation-health.yml)."

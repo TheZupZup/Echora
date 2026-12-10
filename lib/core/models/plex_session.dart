@@ -4,18 +4,18 @@ import 'package:flutter/foundation.dart';
 /// requests to one Plex Media Server, kept in one immutable value so it can be
 /// persisted as a unit and passed to the source.
 ///
-/// Security — the token is the whole credential. Plex's `X-Plex-Token` rides in
+/// Security - the token is the whole credential. Plex's `X-Plex-Token` rides in
 /// an `X-Plex-Token` *header* for API calls and in a *query param* for stream/art
 /// URLs, so a single leak exposes everything the token can reach. Linthra stores
-/// **only** the token — preferring a **server-scoped** token over an account-wide
-/// one, the narrowest blast radius if it ever leaks — plus the small amount of
+/// **only** the token - preferring a **server-scoped** token over an account-wide
+/// one, the narrowest blast radius if it ever leaks - plus the small amount of
 /// server metadata needed to talk to that one server. The token is persisted only
 /// through the `PlexSessionStore` (the production binding is encrypted on-device)
 /// and must never be logged or shown in the UI. [toString] deliberately redacts
 /// it so an accidental interpolation can't leak it into logs or error text.
 ///
 /// No password is involved (phase 1 pastes a token directly), and an
-/// authenticated stream/art URL is **never** part of a session — those are minted
+/// authenticated stream/art URL is **never** part of a session - those are minted
 /// on demand at play/render time and discarded. See docs/servers/plex.md → Token safety
 /// rules.
 class PlexSession {
@@ -54,14 +54,14 @@ class PlexSession {
 
   /// The `X-Plex-Client-Identifier` this install announced when the session was
   /// created, persisted so the same client identity is presented to the server
-  /// across restarts (a PMS lists devices by it) — mirroring how
+  /// across restarts (a PMS lists devices by it) - mirroring how
   /// `JellyfinSession` keeps its per-sign-in `deviceId`. `null` only for a
   /// record persisted before this field existed; callers then fall back to a
   /// fresh per-launch identifier. Not a secret: it never grants access.
   final String? clientIdentifier;
 
   /// `key`s of the music library sections the user chose to include. Starts
-  /// empty at sign-in — the library picker in Settings fills it — and scopes
+  /// empty at sign-in - the library picker in Settings fills it - and scopes
   /// every artist/album/track fetch (see docs/servers/plex.md → MusicSource mapping).
   /// Section keys are not secret.
   final List<String> selectedSectionKeys;

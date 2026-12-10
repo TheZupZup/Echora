@@ -9,7 +9,7 @@ import java.util.concurrent.Executors
  *
  * Flutter invokes a `MethodChannel` handler on the platform (main) thread.
  * Doing the work *inside* the handler therefore blocks the UI for as long as it
- * takes — fine
+ * takes - fine
  * for reading a flag, not fine for walking a music library through the content
  * resolver (#346). This is the seam between the two: [submit] hands the work to
  * a background thread and invokes exactly one callback there. Flutter permits

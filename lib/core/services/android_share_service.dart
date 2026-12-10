@@ -8,11 +8,11 @@ import 'share_service.dart';
 /// method channel.
 ///
 /// The native handler (`ShareChannel.kt`) fires a plain `ACTION_SEND` intent
-/// wrapped in a chooser — the standard AOSP share sheet, no Google Play
+/// wrapped in a chooser - the standard AOSP share sheet, no Google Play
 /// Services and no permission required. The text is the only thing crossing the
 /// channel; there is no recipient, account, or tracking.
 ///
-/// Off Android — or when the native handler isn't registered — every call is a
+/// Off Android - or when the native handler isn't registered - every call is a
 /// safe no-op returning `false`, mirroring how [AndroidLauncherIconService]
 /// degrades, so callers never have to guard the platform split.
 class AndroidShareService implements ShareService {

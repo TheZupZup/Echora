@@ -1,4 +1,4 @@
-# flatpak-flutter.yml — input template for flatpak-flutter.py.
+# flatpak-flutter.yml - input template for flatpak-flutter.py.
 #
 # This is NOT the manifest flatpak-builder consumes. It is the hand-authored
 # source that `flatpak-flutter.py` (https://github.com/TheAppgineer/flatpak-flutter,
@@ -32,7 +32,7 @@ sdk: org.gnome.Sdk
 # build fetches nothing.
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.llvm22
-# linux/CMakeLists.txt: BINARY_NAME "linthra" — check_linux_runner.py asserts
+# linux/CMakeLists.txt: BINARY_NAME "linthra" - check_linux_runner.py asserts
 # this matches pubspec.yaml's `name:`.
 command: linthra
 
@@ -53,7 +53,7 @@ finish-args:
   # still the correct, minimal grant for audio: PipeWire's default desktop
   # deployment ships pipewire-pulse, a PulseAudio-protocol-compatible server,
   # so --socket=pulseaudio is what reaches both a native PulseAudio session
-  # and a PipeWire one — there is no separate "--socket=pipewire" finish-arg.
+  # and a PipeWire one - there is no separate "--socket=pipewire" finish-arg.
   - --socket=pulseaudio
   # User-configured Jellyfin, Navidrome/Subsonic and Plex servers are ordinary
   # HTTP(S) destinations. Flatpak disables all networking unless this single
@@ -72,7 +72,7 @@ finish-args:
   # These two grants are the narrowest form that works. --own-name is not
   # --talk-name: owning a name lets other clients call Linthra, and gives
   # Linthra no way to call anything. Both are scoped to Linthra's own player
-  # names, so no other player's MPRIS interface becomes reachable — which
+  # names, so no other player's MPRIS interface becomes reachable - which
   # --socket=session-bus, or an `org.mpris.MediaPlayer2.*` wildcard, would both
   # do. The second line covers the spec's `.instance<pid>` fallback, used when a
   # second Linthra window finds the plain name already taken.
@@ -114,7 +114,7 @@ finish-args:
   #
   # Local music folders (#438) need nothing here on purpose. Linthra's Linux
   # runner opens GTK's GtkFileChooserNative, which GTK routes to the
-  # xdg-desktop-portal FileChooser inside a sandbox — every app may talk to the
+  # xdg-desktop-portal FileChooser inside a sandbox - every app may talk to the
   # portal, so no finish-arg grants it. The folder the user picks comes back
   # through the document portal (already mounted for every Flatpak) as a path
   # under the app's own document store, which is readable *because* the user
@@ -140,15 +140,15 @@ modules:
   # === Self-contained libmpv audio runtime, built from pinned upstream source
   #
   # media_kit/just_audio_media_kit dlopen libmpv.so/.so.1/.so.2 synchronously
-  # during Linthra's startup bootstrap — before the first frame — and nothing
+  # during Linthra's startup bootstrap - before the first frame - and nothing
   # in the call path catches a failed dlopen (see linux_playback_controller.dart
   # and media_kit's native_library.dart). A GNOME/freedesktop runtime does not
   # ship libmpv, so this module exists in the first place because #432 could
   # not reach a usable first frame without it. #433 turns that bootstrap
   # libmpv into a real playback engine: mpv's own meson.build hard-requires
   # libavcodec/libavfilter/libavformat/libavutil/libswresample/libswscale
-  # (ffmpeg), libplacebo and libass unconditionally — there is no smaller mpv
-  # — so this stays one module chain, just configured for real audio output
+  # (ffmpeg), libplacebo and libass unconditionally - there is no smaller mpv
+  # - so this stays one module chain, just configured for real audio output
   # and remote streaming instead of the #432 bootstrap minimum.
   #
   # ffmpeg is built from source, not via org.freedesktop.Platform.ffmpeg-full:
@@ -157,27 +157,27 @@ modules:
   # into /app only after the build), so it cannot satisfy a build-time
   # pkg-config dependency() check. This is also what the official
   # io.mpv.Mpv Flathub manifest does. LGPL only (no --enable-gpl/--enable-nonfree):
-  # Linthra is audio-only, so no video codec/hwaccel libraries are enabled —
+  # Linthra is audio-only, so no video codec/hwaccel libraries are enabled -
   # only the container/codec support current main actually needs (see
   # lib/core/sources/local/audio_file_types.dart's `supportedExtensions`:
   # mp3, flac, m4a, aac, ogg, opus, wav) plus network protocols for remote
   # HTTP(S) playback (#433's other requirement). Every one of those seven
   # formats decodes with an ffmpeg *native* decoder (mp3float/aac/flac/
-  # vorbis/opus/pcm_*/alac) — none needs an external codec library
-  # (libmp3lame/libvorbis/libopus are encoder-side only) — so no additional
+  # vorbis/opus/pcm_*/alac) - none needs an external codec library
+  # (libmp3lame/libvorbis/libopus are encoder-side only) - so no additional
   # codec module was added; the #432 chain already carried full decode
   # coverage for Linthra's supported formats, it just couldn't reach the
   # network to fetch remote bytes.
   #
   # --enable-network (replacing #432's --disable-network) turns on ffmpeg's
   # http/https/tcp/tls protocol layer, which mpv's stream_lavf.c uses
-  # directly for any http(s):// URL — the same path both local files and
+  # directly for any http(s):// URL - the same path both local files and
   # resolved Jellyfin/Navidrome-Subsonic/Plex stream URLs already go through
   # (see docs/linux/desktop.md "Audio playback"). --enable-gnutls adds the
   # TLS backend https:// needs: GnuTLS is LGPLv2.1+, so it keeps this LGPL-only
   # build's licensing unchanged, and org.gnome.Sdk//51 already ships gnutls.pc
   # (verified: `pkg-config --modversion gnutls` inside the SDK resolves to
-  # 3.8.13), so no new module/source is declared for it — it links against
+  # 3.8.13), so no new module/source is declared for it - it links against
   # the runtime's own gnutls the same way mpv already links the runtime's
   # alsa/pulse below. Flatpak's sandbox also always exposes the host's CA
   # trust store at /etc/ssl/certs regardless of filesystem permissions, so
@@ -205,7 +205,7 @@ modules:
 
   # libplacebo: a hard mpv dependency (meson.build's `dependencies = [libass,
   # ..., libplacebo, ...]` has no feature toggle), even though Linthra never
-  # renders video — mpv 0.41's GPU-rendering path is not optional. Vulkan is
+  # renders video - mpv 0.41's GPU-rendering path is not optional. Vulkan is
   # required: libplacebo's own meson.build errors out at configure time if
   # compiled without Vulkan support. jinja/markupsafe/glad are libplacebo git
   # submodules the checkout below leaves out (submodules are off, so they show
@@ -303,12 +303,12 @@ modules:
       # Both audio outputs were already declared in #432 in anticipation of
       # this issue. They now do real work: mpv's ao=auto picks pulse, which
       # is also the protocol pipewire-pulse (the default PipeWire
-      # compatibility server on modern desktops) speaks — the same target
+      # compatibility server on modern desktops) speaks - the same target
       # --socket=pulseaudio opens up above. alsa=enabled stays as the
       # non-PipeWire/non-Pulse fallback (org.gnome.Sdk//51 ships both
-      # alsa.pc and libpulse.pc — verified). No new mpv build option is
+      # alsa.pc and libpulse.pc - verified). No new mpv build option is
       # needed for network streaming: mpv has no separate "network" toggle
-      # of its own — it opens http(s):// URLs straight through ffmpeg's
+      # of its own - it opens http(s):// URLs straight through ffmpeg's
       # protocol layer, which is where --enable-network/--enable-gnutls
       # above actually live.
       - -Dalsa=enabled
@@ -316,11 +316,11 @@ modules:
       # mpv's own `pipewire` audio-output option defaults to meson's `auto`
       # (unlike every other feature here, which #432 already pinned
       # explicitly), and org.gnome.Sdk//51 happens to carry libpipewire's
-      # dev files — so leaving it on `auto` would silently build a *second*,
+      # dev files - so leaving it on `auto` would silently build a *second*,
       # undeclared audio backend the committed finish-args don't grant a
       # socket for (a native PipeWire client needs its own IPC socket;
       # --socket=pulseaudio only exposes the PulseAudio-protocol/
-      # pipewire-pulse endpoint pulse=enabled above already targets — see
+      # pipewire-pulse endpoint pulse=enabled above already targets - see
       # flatpak-flutter.yml's finish-args comment). Disabling it explicitly
       # keeps this module's actual audio-output surface matching exactly
       # what's declared and granted, rather than depending on what a future
@@ -355,17 +355,17 @@ modules:
       # Desktop entry (#434). Installed from the app's own source tree (the
       # `dir` source below stages the whole checkout into this module's build
       # directory), so the file that a native package would install is the one
-      # the Flatpak installs — there is no packaging-only copy to drift.
+      # the Flatpak installs - there is no packaging-only copy to drift.
       #
       # /app/share/applications is where flatpak-builder looks at `finish`
       # time: it exports every desktop file it finds there, rewriting `Exec=`
       # into the `flatpak run io.github.thezupzup.linthra` form the host
       # launcher needs, and it only exports files whose name starts with the
-      # app id — this one *is* the app id, so no `rename-desktop-file`. `Icon=`
+      # app id - this one *is* the app id, so no `rename-desktop-file`. `Icon=`
       # names the icon installed immediately below.
       - install -Dm644 linux/packaging/io.github.thezupzup.linthra.desktop /app/share/applications/io.github.thezupzup.linthra.desktop
       # Application icon (#436), installed from Linthra's canonical vector
-      # source — `tool/branding/linthra_icon.svg`, the same design
+      # source - `tool/branding/linthra_icon.svg`, the same design
       # `tool/branding/generate_icons.py` rasterises into the Android launcher
       # mipmaps and the store graphics. It is copied, not redrawn: nothing here
       # may fork the brand mark, and installing the source directly means there
@@ -380,24 +380,24 @@ modules:
       #
       # flatpak-builder exports `/app/share/icons/hicolor/**` whose basename
       # starts with the app id at `finish` time, the same rule as the desktop
-      # entry — so this needs no `rename-icon` either.
+      # entry - so this needs no `rename-icon` either.
       - install -Dm644 tool/branding/linthra_icon.svg /app/share/icons/hicolor/scalable/apps/io.github.thezupzup.linthra.svg
       # The raster half of the same icon (#436). A launcher resolves the SVG
       # above at whatever size it likes, but the *window* icon cannot: GTK
       # builds X11's `_NET_WM_ICON` by asking gdk-pixbuf to decode what the
-      # icon theme hands it, and gdk-pixbuf has no SVG loader of its own —
+      # icon theme hands it, and gdk-pixbuf has no SVG loader of its own -
       # librsvg's pixbuf module is obsolete and its replacement (glycin) is not
       # wired into GTK 3's icon-theme path in org.gnome.Platform. With only a
       # scalable icon installed the lookup produces nothing, GTK sets no icon
       # list at all, and the window ships with no `_NET_WM_ICON` for panels,
-      # task switchers and window lists to read — which is exactly what
+      # task switchers and window lists to read - which is exactly what
       # scripts/flatpak_launch_smoke.sh caught. PNG is decoded by a loader built
       # into gdk-pixbuf itself, so these always resolve, and GTK prefers an
       # exact fixed-size match over a scalable one, so nothing else changes.
       #
       # Rasterised from the same source design by tool/branding/generate_icons.py
       # (`python3 tool/branding/generate_icons.py`), like the Android launcher
-      # mipmaps — still no second brand mark, just a second encoding of the one.
+      # mipmaps - still no second brand mark, just a second encoding of the one.
       - install -Dm644 linux/packaging/icons/hicolor/48x48/apps/io.github.thezupzup.linthra.png /app/share/icons/hicolor/48x48/apps/io.github.thezupzup.linthra.png
       - install -Dm644 linux/packaging/icons/hicolor/64x64/apps/io.github.thezupzup.linthra.png /app/share/icons/hicolor/64x64/apps/io.github.thezupzup.linthra.png
       - install -Dm644 linux/packaging/icons/hicolor/128x128/apps/io.github.thezupzup.linthra.png /app/share/icons/hicolor/128x128/apps/io.github.thezupzup.linthra.png
@@ -419,7 +419,7 @@ modules:
     sources:
       # The app's own source. flatpak-flutter's pre-processing step cannot
       # read a `dir` source (it only fetches `git` sources to inspect
-      # pubspec.lock — see flatpak/README.md), so generating
+      # pubspec.lock - see flatpak/README.md), so generating
       # generated/sources/pubspec.json requires a one-time staged directory;
       # the committed *output* manifest keeps this `dir` source, which
       # flatpak-builder itself handles natively at real build time.

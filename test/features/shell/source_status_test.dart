@@ -21,12 +21,12 @@ final AppLocalizationsEn _en = AppLocalizationsEn();
 ///
 /// Two properties are pinned here because they are the ones that make the
 /// indicators trustworthy rather than decorative: the mapping from availability
-/// to words is total and secret-free, and the list is *derived* — a source is
+/// to words is total and secret-free, and the list is *derived* - a source is
 /// listed only when the user actually configured it, and one server's state can
 /// never be read off another's.
 
 /// The probe answers, held as state so a test can move one while the derived
-/// list is already being watched — the reconnect case.
+/// list is already being watched - the reconnect case.
 final StateProvider<Map<String, SourceAvailability>> _probed =
     StateProvider<Map<String, SourceAvailability>>(
   (ref) => const <String, SourceAvailability>{},
@@ -166,7 +166,7 @@ void main() {
         SourceAvailability.unreachable,
         sourceName: 'Jellyfin',
       )!;
-      // Same tone — both need the user — but never the same words or glyph:
+      // Same tone - both need the user - but never the same words or glyph:
       // the fix for one is signing in, for the other it is the network.
       expect(rejected.label(_en), 'Sign-in needed');
       expect(rejected.description(_en), 'Jellyfin sign-in needed');
@@ -244,7 +244,7 @@ void main() {
     });
 
     test('a probing source is described by its probe, not by its session', () {
-      // The session is saved, so the settings screen still says "connected" —
+      // The session is saved, so the settings screen still says "connected" -
       // and the sidebar must still say the server is away.
       final ProviderContainer container = _container(
         probed: <String, SourceAvailability>{

@@ -10,7 +10,7 @@ import 'track.dart';
 ///
 /// This is the pure queue model the [PlaybackController] keeps behind its
 /// state. Every mutation returns a new instance, so transitions are trivial to
-/// test in isolation — no audio engine required.
+/// test in isolation - no audio engine required.
 ///
 /// Shuffle lives here too: [tracks] is always the *effective* play order, so
 /// `current`/`upNext`/`next`/`previous` never need to know about shuffle. When
@@ -145,7 +145,7 @@ class PlaybackQueue {
     return tracks.sublist(currentIndex + 1);
   }
 
-  /// The tracks played before the current one, in play order — the queue's
+  /// The tracks played before the current one, in play order - the queue's
   /// history. Empty when the current track is the first (or the queue is
   /// empty). Lets the queue UI show where you've been without the controller
   /// carrying a separate history list. Named [history] (not `previous`) to
@@ -314,7 +314,7 @@ class PlaybackQueue {
   ///
   /// While shuffled this reorders only the *effective* (shuffled) order;
   /// [originalOrder] is left intact, so a later [unshuffled] restores the
-  /// pre-shuffle order and drops the manual move — keeping shuffle coherent.
+  /// pre-shuffle order and drops the manual move - keeping shuffle coherent.
   PlaybackQueue reorderUpNext(int oldUpNextIndex, int newUpNextIndex) {
     return _nativeEdit(
       QueueEditOp.reorderUpNext,
@@ -324,14 +324,14 @@ class PlaybackQueue {
   }
 
   /// Makes the upcoming track at [upNextIndex] (0-based into [upNext]) the
-  /// current one — "play this now". The tracks between the old current and it
+  /// current one - "play this now". The tracks between the old current and it
   /// fall into [previous] (history). A no-op for an out-of-range index.
   PlaybackQueue jumpToUpNext(int upNextIndex) =>
       _moved(QueueMove.jumpToUpNext, upNextIndex);
 
   /// Steps back to the previously-played track at [historyIndex] (0-based into
-  /// [history]), making it current. The tracks after it — including the old
-  /// current — become [upNext] again. A no-op for an out-of-range index.
+  /// [history]), making it current. The tracks after it - including the old
+  /// current - become [upNext] again. A no-op for an out-of-range index.
   PlaybackQueue jumpToHistory(int historyIndex) =>
       _moved(QueueMove.jumpToHistory, historyIndex);
 

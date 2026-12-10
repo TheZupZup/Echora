@@ -3,11 +3,11 @@
 When the same song exists on more than one provider, Linthra decides *which copy
 to play* in layers (see [unified-library.md](unified-library.md)):
 
-1. **Default source** — the user's chosen/most-recently-signed-in provider is
+1. **Default source** - the user's chosen/most-recently-signed-in provider is
    preferred (PR1).
-2. **Runtime fallback** — if the preferred copy fails to resolve or start,
+2. **Runtime fallback** - if the preferred copy fails to resolve or start,
    playback tries the next candidate of the same song (PR2).
-3. **Capability metadata** — an honest, derive-only snapshot of *what each
+3. **Capability metadata** - an honest, derive-only snapshot of *what each
    candidate is* (PR3a).
 4. **Automatic ordering**: a downloaded or on-device copy goes before the
    server copies (below).
@@ -19,7 +19,7 @@ the now-playing source indicator.
 ## The model: `PlaybackSourceCapability`
 
 `core/catalog/source_capability.dart` defines a small, immutable
-`PlaybackSourceCapability` — an honest snapshot of what Linthra knows about one
+`PlaybackSourceCapability` - an honest snapshot of what Linthra knows about one
 source candidate. It is derived from existing data only and **decides nothing**.
 
 | Field | Meaning | Source today |
@@ -30,14 +30,14 @@ source candidate. It is derived from existing data only and **decides nothing**.
 | `duration` | Track length when known | `Track.duration` |
 | `codec`, `bitrateKbps`, `fileSizeBytes` | Audio quality / data cost | **not captured yet → `null` (unknown)** |
 | `transcoded` | Whether the server would transcode | **unknown (`null`)** |
-| `isLikelyLan` | LAN vs. public internet | **unknown (`null`)** — never guessed from a URL/IP |
+| `isLikelyLan` | LAN vs. public internet | **unknown (`null`)** - never guessed from a URL/IP |
 | `transcodingKnown` / `qualityKnown` / `dataCostKnown` | Whether those are known at all | derived |
 
 It is built two ways, both pure (no network, no disk, no background work):
 
-- `PlaybackSourceCapability.fromTrack(track)` — owning provider, inherent
+- `PlaybackSourceCapability.fromTrack(track)` - owning provider, inherent
   delivery (local file vs. remote stream), and duration.
-- `PlaybackSourceCapability.fromResolvedSource(track, playbackSource)` — refines
+- `PlaybackSourceCapability.fromResolvedSource(track, playbackSource)` - refines
   delivery with what the resolver actually chose, so a downloaded copy is marked
   `cache` using the existing, safe `PlaybackSource.offlineCache` signal.
 
@@ -51,7 +51,7 @@ It is built two ways, both pure (no network, no disk, no background work):
 - **Unknown stays unknown.** Anything not safely derivable is `null` / `unknown`,
   never a fabricated value.
 - **No new I/O.** No network calls, no probing, no background polling, no extra
-  battery use — only existing in-memory `Track` / resolver data is read.
+  battery use - only existing in-memory `Track` / resolver data is read.
 - **No private data.** The model stores only a non-identifying `sourceId` plus
   enums and numbers. The track URI, file path, server host, username, and tokens
   are never stored or printed; `toString()` is safe to log.

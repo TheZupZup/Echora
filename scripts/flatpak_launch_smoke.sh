@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install Linthra from a local Flatpak repository — or from a standalone
-# `.flatpak` bundle — and prove that the packaged application reaches a real
+# Install Linthra from a local Flatpak repository - or from a standalone
+# `.flatpak` bundle - and prove that the packaged application reaches a real
 # desktop window inside its sandbox, and that the window introduces itself as
 # io.github.thezupzup.linthra (#554).
 #
@@ -47,7 +47,7 @@ command -v timeout >/dev/null 2>&1 || fail "timeout (coreutils) is not installed
 # holds pubspec.yaml to the Flatpak manifest and the AppStream release list. All
 # of that is true before a single byte is packaged. What none of it can say is
 # what the package a user ends up running reports about itself, which is the one
-# question an installed artifact can still answer wrongly — and the one a user
+# question an installed artifact can still answer wrongly - and the one a user
 # asks when a build looks stale.
 #
 # Resolved from the checkout this script lives in rather than the working

@@ -36,7 +36,7 @@ import 'jellyfin_sync_state.dart';
 ///
 /// Reads the signed-in [JellyfinMusicSource] (via [jellyfinMusicSourceProvider])
 /// to fetch the catalog, then hands the results to the
-/// `MusicLibraryRepository` under the stable `jellyfin` source id — the same
+/// `MusicLibraryRepository` under the stable `jellyfin` source id - the same
 /// upsert path local scanning uses. It then refreshes the user's Jellyfin
 /// playlists and favourites/liked tracks, so a single "Sync library" brings the
 /// whole account across (and picks up changes made on the server since last
@@ -114,7 +114,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
   Future<void> autoSyncIfNeeded() async {
     final JellyfinMusicSource? source = ref.read(jellyfinMusicSourceProvider);
     if (source == null) {
-      // Not connected (shouldn't happen right after a sign-in) — nothing to do.
+      // Not connected (shouldn't happen right after a sign-in) - nothing to do.
       return;
     }
     final String fingerprint = jellyfinAccountFingerprint(source.session);
@@ -124,7 +124,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
       lastSynced = await store.read();
     } catch (_) {
       // A storage hiccup must never block onboarding; treat it as "not synced
-      // yet" and let the sync proceed — re-running it is safe and idempotent.
+      // yet" and let the sync proceed - re-running it is safe and idempotent.
       lastSynced = null;
     }
     bool tookOver;
@@ -381,7 +381,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
       // Cancellation safety: if the user signed out or switched servers/users
       // while the (possibly long) fetch ran, the live source is gone or
       // different. Don't commit this now-stale result over the current
-      // account's catalog. Reset to idle before bailing — leaving the abandoned
+      // account's catalog. Reset to idle before bailing - leaving the abandoned
       // run's `syncing()` state would pin the card on a perpetual "Syncing…"
       // spinner for the *new* account (whose own sync drives the card from
       // here); the catalog the active source left is untouched.
@@ -416,7 +416,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
         await ref.read(libraryControllerProvider.notifier).refresh();
       }
 
-      // Pull playlists and favourites too — this is what makes a Jellyfin sync
+      // Pull playlists and favourites too - this is what makes a Jellyfin sync
       // bring across the user's playlists and liked tracks by default, and pick
       // up server-side changes. Both are best-effort and never throw out here.
       final PlaylistSyncResult playlists = await _refreshPlaylists();
@@ -456,7 +456,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
               .write(recordFingerprint);
         } catch (_) {
           // Failing to persist the marker only risks one extra (idempotent)
-          // auto-sync next time — harmless, and never surfaced to the user.
+          // auto-sync next time - harmless, and never surfaced to the user.
         }
       }
     } on JellyfinException catch (error) {
@@ -469,7 +469,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
       // A typed failure. Classify it by *probing the live session*, so a
       // library-sync failure on a reachable server (a slow/large listing, a
       // transient error, a partial response) isn't mislabeled "couldn't reach
-      // server" or "sign in again" — the misleading case seen in the field where
+      // server" or "sign in again" - the misleading case seen in the field where
       // the app had clearly reached the server (it knew the name/version) yet
       // reported it unreachable. The probe also records a diagnostics breadcrumb.
       final JellyfinSyncFailureReason reason =
@@ -514,7 +514,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
 
   /// Builds the friendly success line from what actually synced: tracks,
   /// playlists, and favourites that came across, plus a calm note for any items
-  /// skipped or any part that couldn't load — so a partial outcome reads clearly
+  /// skipped or any part that couldn't load - so a partial outcome reads clearly
   /// ("Some items could not be synced") rather than as a scary failure. All
   /// values are display-safe; no secret can reach here.
   String _composeMessage({
@@ -552,7 +552,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
       message.write(l10n.ctrlJellyfinSynced(_joinAnd(synced)));
     }
 
-    // A calm, non-scary note for entries that couldn't be mapped — never a raw
+    // A calm, non-scary note for entries that couldn't be mapped - never a raw
     // error, just "some items could not be synced".
     if (skippedCount > 0) {
       if (message.isNotEmpty) message.write(' ');
@@ -569,7 +569,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
   }
 
   /// Whether [source] is still the live Jellyfin source for the *current*
-  /// account — i.e. the user hasn't signed out or switched servers/users while
+  /// account - i.e. the user hasn't signed out or switched servers/users while
   /// this sync's fetch was in flight. Compared by session value, so a sign-out
   /// (the source goes null) or a reconnect as a different account makes a
   /// mid-flight sync abort instead of committing stale data.
@@ -637,7 +637,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
     );
   }
 
-  /// Maps a typed Jellyfin failure straight to a reason without probing — the
+  /// Maps a typed Jellyfin failure straight to a reason without probing - the
   /// fallback used when the reachability probe itself failed inconclusively.
   JellyfinSyncFailureReason _staticReason(JellyfinErrorKind kind) {
     switch (kind) {
@@ -670,7 +670,7 @@ class JellyfinSyncController extends Notifier<JellyfinSyncState> {
 
   /// The friendly, secret-free line for a classified failure [reason]. Branches
   /// on the *reason* (the probe-informed classification) rather than the raw
-  /// error kind, so the message always matches the next step the UI offers —
+  /// error kind, so the message always matches the next step the UI offers -
   /// and a connected-but-sync-failed never reads as "couldn't reach server".
   String _messageForReason(
     JellyfinSyncFailureReason reason,

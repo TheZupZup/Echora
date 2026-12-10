@@ -9,7 +9,7 @@ import 'playback_controller.dart';
 /// The `ActivePlaybackController` drives this: when a cast handoff begins it
 /// calls [suspend] so the local engine goes silent while still owning the queue
 /// (skips/`playTracks` keep updating the current track and up-next, which the
-/// cast service mirrors onto the receiver — without any local audio). When
+/// cast service mirrors onto the receiver - without any local audio). When
 /// casting ends it calls [resume] to load the current track at the receiver's
 /// last position, *paused by default* so the device never surprise-starts.
 abstract interface class LocalPlaybackController implements PlaybackController {

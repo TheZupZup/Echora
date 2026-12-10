@@ -11,9 +11,9 @@
 
 Google Play's Data Safety form distinguishes:
 
-- **Collected** — user data transmitted **off the device** to the developer or a
+- **Collected** - user data transmitted **off the device** to the developer or a
   third party the developer works with.
-- **Shared** — user data transferred to a **third party**.
+- **Shared** - user data transferred to a **third party**.
 
 The key fact for Linthra: **the Linthra project operates no backend.** There is
 no Linthra account and no Linthra server. The app only talks to sources **the
@@ -36,7 +36,7 @@ does not receive any user data.
 - **Ads:** none. Linthra contains **no advertising SDK** and shows no ads.
 - **Third-party analytics / crash reporting:** **none present.** There is no
   analytics, telemetry, or crash-reporting SDK in the app. (Verify against
-  `pubspec.yaml` at submission time — see the dependency list below.)
+  `pubspec.yaml` at submission time - see the dependency list below.)
 - **Data sold:** **no.** Linthra does not sell user data.
 - **Data shared with third parties:** **no** (the developer has no backend; data
   the user sends to their own Jellyfin or Subsonic/Navidrome server is not shared
@@ -59,8 +59,8 @@ Linthra developer (there is no developer backend).
 | ---- | ------- | ------------ | -------------- |
 | **Server URL** (Jellyfin or Subsonic/Navidrome) | Connect to the user's chosen server | Encrypted secure storage (Android Keystore-backed) | Only to the user's own server, only if configured |
 | **Username** + server identity | Display the signed-in account; auth | Encrypted secure storage | Sent to the user's own server during auth |
-| **Session credential** — a Jellyfin session token, or a Subsonic/Navidrome `salt`+`token` (`token = md5(password + salt)`) | Keep the user signed in | Encrypted secure storage (never plaintext, never logged) | Sent to the user's own server as the auth header/params |
-| **Password** | One-time sign-in only | **Not stored** — used once to derive the token/credential, then discarded. Exception: opt-in Subsonic legacy sign-in (off by default, for servers that refuse tokens) keeps it in encrypted secure storage until sign-out | Sent once to the user's own server (Jellyfin), or used only locally to derive the Subsonic token, to authenticate. With legacy sign-in, sent to the user's own server over https with every request |
+| **Session credential** - a Jellyfin session token, or a Subsonic/Navidrome `salt`+`token` (`token = md5(password + salt)`) | Keep the user signed in | Encrypted secure storage (never plaintext, never logged) | Sent to the user's own server as the auth header/params |
+| **Password** | One-time sign-in only | **Not stored** - used once to derive the token/credential, then discarded. Exception: opt-in Subsonic legacy sign-in (off by default, for servers that refuse tokens) keeps it in encrypted secure storage until sign-out | Sent once to the user's own server (Jellyfin), or used only locally to derive the Subsonic token, to authenticate. With legacy sign-in, sent to the user's own server over https with every request |
 | **Music library metadata** (track/album/artist) | Browse/play, work offline | Local SQLite database on device | No |
 | **Offline cache / downloaded tracks** | User-requested offline playback | Local app file storage on device | No (downloaded *from* the user's server on request) |
 | **App settings** (selected folder, cache size, download prefs) | App functionality | Local Android preference storage | No |
@@ -70,7 +70,7 @@ Notes for the form:
 - The **server URL, username, and session credential** (a Jellyfin token, or a
   Subsonic/Navidrome salt+token) are the only account/credential-style data, and
   they live in **encrypted** on-device storage. The **password is not
-  stored** — for Subsonic/Navidrome it is only used locally to compute the
+  stored** - for Subsonic/Navidrome it is only used locally to compute the
   `md5(password + salt)` token, then discarded. The one exception is the opt-in
   Subsonic legacy sign-in (off by default, https only) for servers such as
   Nextcloud Music that refuse tokens: it keeps the password in the same
@@ -87,7 +87,7 @@ Notes for the form:
 
 - **Encrypted in transit:** traffic to a Jellyfin or Subsonic/Navidrome server is
   encrypted **when the user's server uses HTTPS**. Because the user supplies the
-  server URL, Linthra cannot guarantee HTTPS for every user — answer this
+  server URL, Linthra cannot guarantee HTTPS for every user - answer this
   question honestly ("encrypted in transit when the configured server uses
   HTTPS") rather than an unqualified "yes."
 - **Encrypted at rest:** the server session (URL, username, and the Jellyfin
@@ -98,14 +98,14 @@ Notes for the form:
   **uninstall** the app to remove locally stored data. There is no server-side
   data to request deletion of, because there is no Linthra server.
 
-## Casting / Google dependencies — implications
+## Casting / Google dependencies - implications
 
 - Casting uses a **pure-Dart Cast v2 protocol** implementation (`cast`) with
   **mDNS** discovery (`bonsoir`, via AOSP `NsdManager`). It does **not** use
   Google Play Services or the proprietary Google Cast SDK, so casting introduces
   **no Google data-collection SDK**.
 - Cast traffic goes to a device on the user's **local network** that the user
-  selects — not through any Linthra or Google cloud service.
+  selects - not through any Linthra or Google cloud service.
 - The `AndroidManifest.xml` entry `com.google.android.gms.car.application` is a
   **metadata declaration** that lets Android Auto recognize Linthra as a media
   app (it points at `automotive_app_desc.xml`). It does **not** link the GMS
@@ -133,7 +133,7 @@ reviewers:
 If any future dependency adds ads/analytics/telemetry behavior, the Data Safety
 form (and the privacy policy) must be updated.
 
-## Before submitting — checklist
+## Before submitting - checklist
 
 - [ ] Re-confirm no ads / analytics / crash SDK was added since this was
       written (check `pubspec.yaml`).
@@ -147,9 +147,9 @@ form (and the privacy policy) must be updated.
 
 ## Related docs
 
-- [docs/privacy-policy.md](../../privacy-policy.md) — must stay consistent with this
+- [docs/privacy-policy.md](../../privacy-policy.md) - must stay consistent with this
   form.
-- [docs/distribution/google-play/readiness.md](readiness.md) — overall readiness.
-- [docs/audits/dependency-licenses.md](../../audits/dependency-licenses.md) — dependency
+- [docs/distribution/google-play/readiness.md](readiness.md) - overall readiness.
+- [docs/audits/dependency-licenses.md](../../audits/dependency-licenses.md) - dependency
   and anti-feature review.
 </content>

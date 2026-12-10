@@ -10,20 +10,20 @@ possible without rewriting the UI.
 
 ## Philosophy
 
-- **Local-first & offline-first** — the UI always reads from a local cache.
-- **Privacy-focused** — no telemetry, no forced sync.
-- **User-controlled downloads** — never automatic; Wi-Fi only by default, with
+- **Local-first & offline-first** - the UI always reads from a local cache.
+- **Privacy-focused** - no telemetry, no forced sync.
+- **User-controlled downloads** - never automatic; Wi-Fi only by default, with
   an explicit "Allow mobile data" opt-in.
-- **No vendor lock-in** — sources (local, Jellyfin, Subsonic, WebDAV, NAS) sit
+- **No vendor lock-in** - sources (local, Jellyfin, Subsonic, WebDAV, NAS) sit
   behind a single interface.
-- **Contributor-friendly** — small focused files, explicit naming, clean layers.
+- **Contributor-friendly** - small focused files, explicit naming, clean layers.
 
 ## Target platforms
 
 Android and Linux desktop, from one Flutter codebase; possibly Windows later.
 
 Android is the platform Linthra ships on. The native Linux target builds and
-launches, and is deliberately incomplete — playback and the desktop UX are still
+launches, and is deliberately incomplete - playback and the desktop UX are still
 being built out. What each platform does and does not have is in
 [Linux desktop](../linux/desktop.md).
 
@@ -75,7 +75,7 @@ lib/
 
 ## Key extension points
 
-- **`MusicSource`** (`core/services/music_source.dart`) — a media backend.
+- **`MusicSource`** (`core/services/music_source.dart`) - a media backend.
   `LocalMusicSource` shipped first; `JellyfinMusicSource` and
   `SubsonicMusicSource` (Navidrome and other Subsonic-compatible servers) now
   implement the same contract over their own HTTP clients, each with a separate
@@ -87,52 +87,52 @@ lib/
   secrets) is settled in [webdav.md](../design/webdav.md), and it deliberately reuses the
   local-file scanner's shape rather than introducing a second library. See
   [Music providers](../servers/overview.md).
-- **`MusicLibraryRepository`** (`core/repositories/`) — the local SQLite cache
+- **`MusicLibraryRepository`** (`core/repositories/`) - the local SQLite cache
   the UI reads from. Sources *sync into* it; the UI never talks to a source
   directly. This is what keeps the app fast and fully offline.
 - **Source availability layer** (`core/sources/source_availability.dart`,
-  `core/catalog/available_tracks.dart`) — separates *configured* from
+  `core/catalog/available_tracks.dart`) - separates *configured* from
   *reachable*. A saved server session is not a promise that the server can be
   reached: a LAN-only address is unreachable the moment the device leaves the
   network. Each source carries a `SourceAvailability`
   (`notConfigured` / `checking` / `available` / `unreachable` /
   `authenticationError`), established by a cheap session probe on startup, on app
   resume, on a periodic re-probe while the app is on screen (it stands down
-  while hidden — see [battery.md](../features/battery.md)), and from what the playback path
+  while hidden - see [battery.md](../features/battery.md)), and from what the playback path
   already discovered. `selectAvailableTracks` then narrows the stored catalog to the
   *active library* before de-duplication, so an unreachable server's streamed
-  tracks drop out of every browse surface at once — while its downloaded copies
+  tracks drop out of every browse surface at once - while its downloaded copies
   stay playable and local music is untouched. It is a **view, never a removal**:
   no catalog row, playlist, favourite, download, or session is touched, so the
   full library returns on its own when the server answers again.
-- **Unified library layer** (`core/catalog/track_unifier.dart`) — a pure,
+- **Unified library layer** (`core/catalog/track_unifier.dart`) - a pure,
   display-time transform that collapses the per-provider rows the repository
   stores (*source tracks*) into one *logical track* per song, keeping every copy
   as an ordered playback candidate. The browse UI reads the logical tracks; the
   repository and storage are untouched (no migration). Source preference
   (active/default-first, with deterministic fallback) decides which copy plays.
   See [unified-library.md](unified-library.md).
-- **`PlaybackController`** (`core/services/playback_controller.dart`) — playback
+- **`PlaybackController`** (`core/services/playback_controller.dart`) - playback
   *and* the up-next queue, fully decoupled from `just_audio`. It owns a pure
   `PlaybackQueue` model (current track + upcoming tracks) and exposes
   `playTracks`, `playNext`, `skipToNext`, `clearQueue`, and the shuffle/repeat
   modes. `LinthraAudioHandler` wraps it for background audio / the platform
   media session (notification, lock screen, Android Auto); MPRIS can attach the
   same way later. The UI depends only on this interface, never on the engine.
-- **`PlayableUriResolver`** (`core/services/playable_uri_resolver.dart`) — turns
+- **`PlayableUriResolver`** (`core/services/playable_uri_resolver.dart`) - turns
   a `Track` into a URI the engine can open. A routing resolver composes
   per-source resolvers (Jellyfin / Subsonic / local) behind an offline-first
-  wrapper that prefers a downloaded copy. Remote URL minting — and the secrets it
-  weaves in — lives here, never in the audio layer. See
+  wrapper that prefers a downloaded copy. Remote URL minting - and the secrets it
+  weaves in - lives here, never in the audio layer. See
   [streaming.md](../features/streaming.md).
-- **`CastService`** (`core/services/cast/cast_service.dart`) — the seam for
+- **`CastService`** (`core/services/cast/cast_service.dart`) - the seam for
   remote playback handoff (Chromecast). The UI renders a `CastState` and drives
   discovery/connection through this interface, never a cast SDK directly. See
   [cast.md](../features/cast.md).
-- **`DownloadRepository`** (`core/repositories/`) — enforces the user-initiated,
+- **`DownloadRepository`** (`core/repositories/`) - enforces the user-initiated,
   mobile-data-respecting download policy in one place. See
   [offline-cache.md](../features/offline-cache.md).
-- **`MediaSessionBinding`** (`core/services/media_session_binding.dart`) — the
+- **`MediaSessionBinding`** (`core/services/media_session_binding.dart`) - the
   platform media session (notification, lock screen, Android Auto), separated
   from playback itself. Android attaches the `audio_service` session;
   a platform with none gets an inert binding, so `audio_service` is never
@@ -171,7 +171,7 @@ the widgets hold no playback logic of their own.
   remote tracks, on-device for local ones), optimistically and token-free.
 - **Lyrics** are fetched behind a `LyricsService` seam. The shipped
   implementation is a `LyricsResolver` that routes each track, by the source
-  that owns its URI (`MusicProviders.forTrackUri` — the same registry playback
+  that owns its URI (`MusicProviders.forTrackUri` - the same registry playback
   and capabilities key off), to that source's registered `LyricsProvider`:
   Jellyfin, Subsonic/Navidrome, Plex, and the local sidecar `.lrc`/`.txt`
   reader.
@@ -186,7 +186,7 @@ the widgets hold no playback logic of their own.
   how a timed line reacts to the active index, and `LyricsBackdrop` owns the
   background treatment. No widget derives timing for itself, and the model and
   the wire format are untouched by any of it. Lyrics are shown in place on Now
-  Playing — the artwork hero swaps for the lyrics panel — so the transport
+  Playing - the artwork hero swaps for the lyrics panel - so the transport
   controls stay exactly where they are.
 - **Cast** drives real Chromecast through `CastService`; see [cast.md](../features/cast.md).
 
@@ -212,15 +212,15 @@ How a selection is addressed (path vs `content://`) is decided once by
 behind the `SafDocumentLister` seam, and the UI never sees a platform channel.
 
 **Resilience.** Neither walk lets one bad entry zero out the library. The native
-SAF walk skips (and counts) a subfolder whose listing fails — a provider hiccup,
-a vanished entry on a removable SD card — instead of aborting; only a *total*
+SAF walk skips (and counts) a subfolder whose listing fails - a provider hiccup,
+a vanished entry on a removable SD card - instead of aborting; only a *total*
 access denial (a revoked grant) still surfaces as a clear error. The filesystem
 walk likewise skips an unreadable subtree rather than throwing. An audio file is
 kept when **either** its name has a known extension **or** the provider reports
 an `audio/*` MIME type, so a file recognised only by content type isn't dropped.
 
 **Diagnostics.** Each scan records a secret-free `LocalScanReport` into
-`LocalScanDiagnostics` — files visited, audio candidates, skipped-unsupported,
+`LocalScanDiagnostics` - files visited, audio candidates, skipped-unsupported,
 read failures, and the last error *kind* (an enum name, never a path/URI). The
 Settings ▸ Diagnostics report surfaces these alongside whether a folder is
 selected and whether a persisted SAF read grant is still held, so a "no music
@@ -228,7 +228,7 @@ found" report distinguishes an empty folder from a permission loss (the common
 removable-SD-card cause) without revealing anything private.
 
 > **The folder path needs no storage permission.** `MANAGE_EXTERNAL_STORAGE`
-> ("all files access") is intentionally *not* used — it is the opposite of the
+> ("all files access") is intentionally *not* used - it is the opposite of the
 > scoped-storage approach this project prefers. The separate, opt-in **All
 > music on this device** mode does not use SAF: it queries MediaStore's audio
 > collection and asks for `READ_MEDIA_AUDIO` on Android 13+ or the legacy

@@ -8,14 +8,14 @@ import '../../../shared/widgets/artwork_image.dart';
 /// Artwork resolution lives in [artworkImageProvider] (the shared seam): a
 /// Jellyfin primary-image URL needs no token (it is built token-free in the
 /// track mapper and stored as `Track.artworkUri`) so it loads over the network,
-/// while a local file's embedded cover — extracted into Linthra's cache and
-/// stored as a `file://` URI — loads from disk. Subsonic and untagged local
+/// while a local file's embedded cover - extracted into Linthra's cache and
+/// stored as a `file://` URI - loads from disk. Subsonic and untagged local
 /// tracks carry no artwork and show the placeholder below.
 ///
 /// It fills whatever box the parent gives it (wrap in a `SizedBox`/`AspectRatio`
 /// to size it) and degrades gracefully: a missing URL, a load error, or a slow
 /// fetch all show the same calm placeholder, so the layout never jumps or shows
-/// broken-image glyphs — the UI stays beautiful with no artwork at all.
+/// broken-image glyphs - the UI stays beautiful with no artwork at all.
 class AlbumArtwork extends StatelessWidget {
   const AlbumArtwork({
     required this.artworkUri,

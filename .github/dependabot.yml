@@ -1,10 +1,10 @@
-# Dependabot opens update PRs and stops there. Nothing here merges itself —
+# Dependabot opens update PRs and stops there. Nothing here merges itself -
 # a human reviews every PR and decides what lands (issue #362).
 #
 # Dart packages are deliberately NOT here. Dependabot supports the pub
 # ecosystem, but it resolves with its own bare Dart SDK and installs no Flutter,
 # while pubspec.lock has to be resolved with the SDK pinned in .flutter-version
-# for the reproducible F-Droid build — and pub has no `lockfile-only` versioning
+# for the reproducible F-Droid build - and pub has no `lockfile-only` versioning
 # strategy, so every option it offers (widen / increase / increase-if-necessary)
 # rewrites the constraints in pubspec.yaml, which an automatic update must never
 # do. .github/workflows/dart-dependency-updates.yml handles pub instead; adding
@@ -15,7 +15,7 @@
 # Dependabot PRs run the normal CI: ci.yml triggers on `pull_request` with no
 # branch filter, and both it and rust-core.yml declare `permissions:
 # contents: read` and use no secrets, which is exactly the context a Dependabot
-# PR gets. No dedicated token is needed here — the CI_FIXER_GITHUB_TOKEN
+# PR gets. No dedicated token is needed here - the CI_FIXER_GITHUB_TOKEN
 # pattern in flutter-ci-fixer.yml exists because a *workflow* pushing with the
 # default GITHUB_TOKEN cannot retrigger CI. Dependabot is not a workflow, so
 # that limitation does not apply to it.
@@ -30,7 +30,7 @@ updates:
   # group-by: dependency-name is what makes the two directories safe. Without
   # it a grouped multi-directory update opens one PR per directory, so an action
   # used in both a workflow and the composite action would move in two separate
-  # PRs — and test/tooling/toolchain_pins_test.dart fails the moment the same
+  # PRs - and test/tooling/toolchain_pins_test.dart fails the moment the same
   # action is pinned to two different refs across .github/. Both PRs would be
   # red by construction. With it, each action gets one PR that updates every
   # directory at once, so a ref can never be half-applied. The cost is a PR per

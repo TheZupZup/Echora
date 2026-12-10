@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for testing Linthra! This is alpha software, so rough edges are
-        expected — clear reports help a lot.
+        expected - clear reports help a lot.
 
         **Tip:** in the app, open **Settings → Report a bug** to build a
         secret-free report, review it, then tap **Open GitHub issue** to land

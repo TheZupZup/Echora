@@ -35,7 +35,7 @@ import 'subsonic_sync_state.dart';
 ///
 /// Reads the signed-in [SubsonicMusicSource] (via [subsonicMusicSourceProvider])
 /// to fetch the catalog, then hands the results to the `MusicLibraryRepository`
-/// under the stable `subsonic` source id — the same upsert path local scanning
+/// under the stable `subsonic` source id - the same upsert path local scanning
 /// and Jellyfin use. The Library screen reads from that repository, so a refresh
 /// after the upsert makes the synced tracks appear. It then imports Navidrome
 /// **playlists** and adopts server **favourites** best-effort (mirroring the
@@ -46,7 +46,7 @@ import 'subsonic_sync_state.dart';
 /// manual "Sync Navidrome library" button. It runs the exact same path as the
 /// manual [sync] and is gated by a persisted per-account fingerprint, so it
 /// fires for a new server/account but not on a reconnect, a rebuild, a reopened
-/// Settings screen, or an app restart of an already-synced account — mirroring
+/// Settings screen, or an app restart of an already-synced account - mirroring
 /// the Jellyfin onboarding. The manual [sync] is always available.
 ///
 /// Large libraries: a Navidrome library of ~80k tracks takes
@@ -136,7 +136,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
   Future<void> autoSyncIfNeeded() async {
     final SubsonicMusicSource? source = ref.read(subsonicMusicSourceProvider);
     if (source == null) {
-      // Not connected (shouldn't happen right after a sign-in) — nothing to do.
+      // Not connected (shouldn't happen right after a sign-in) - nothing to do.
       return;
     }
     final String fingerprint = subsonicAccountFingerprint(source.session);
@@ -146,7 +146,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
       lastSynced = await store.read();
     } catch (_) {
       // A storage hiccup must never block onboarding; treat it as "not synced
-      // yet" and let the sync proceed — re-running it is safe and idempotent.
+      // yet" and let the sync proceed - re-running it is safe and idempotent.
       lastSynced = null;
     }
     bool tookOver;
@@ -216,7 +216,7 @@ class SubsonicSyncController extends Notifier<SubsonicSyncState> {
   /// remembered **only after the walk ran to its end**, so a sync that failed
   /// (e.g. the server became unreachable right after sign-in) is retried
   /// automatically on the next fresh connection rather than being silently
-  /// marked done — and the manual sync stays available meanwhile.
+  /// marked done - and the manual sync stays available meanwhile.
   Future<void> _runSync({String? recordFingerprint}) async {
     if (_syncing) {
       // A sync is already in flight; never stack a second concurrent one.

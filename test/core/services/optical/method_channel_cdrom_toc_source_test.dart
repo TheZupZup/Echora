@@ -129,7 +129,7 @@ void main() {
 
     test('the CD-Text bytes cannot be rewritten after the read', () async {
       // `RawCdToc` is `@immutable`, and the CD-Text buffer feeds both the
-      // decoded metadata and the value's hashCode — so it is copied, exactly
+      // decoded metadata and the value's hashCode - so it is copied, exactly
       // as the track list is.
       final Uint8List bytes = Uint8List.fromList(<int>[0, 2, 0, 0]);
       answerWith((MethodCall call) async => replyFor(cdText: bytes));
@@ -172,7 +172,7 @@ void main() {
 
     test('a present but wrongly typed cdText is refused, not dropped',
         () async {
-      // Absent is ordinary — most discs have no CD-Text. Present and the
+      // Absent is ordinary - most discs have no CD-Text. Present and the
       // wrong type means the two halves of the build disagree about the wire,
       // and reading it as "no CD-Text" would hide that behind a disc that
       // looks fine apart from having lost its titles.

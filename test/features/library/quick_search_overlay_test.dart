@@ -205,7 +205,7 @@ void main() {
       await _open(tester);
 
       expect(find.byKey(const Key('quick_search_field')), findsOneWidget);
-      // The host screen is still mounted underneath — the overlay is a dialog,
+      // The host screen is still mounted underneath - the overlay is a dialog,
       // not a navigation.
       expect(find.text('host screen'), findsOneWidget);
       expect(_visited, isEmpty);
@@ -435,7 +435,7 @@ void main() {
         (tester) async {
       final FakePlaybackController playback = await _open(tester);
 
-      // Type and press Enter immediately — well inside the 200 ms window, so
+      // Type and press Enter immediately - well inside the 200 ms window, so
       // the ranking has not run yet.
       await tester.enterText(
         find.byKey(const Key('quick_search_field')),
@@ -494,7 +494,7 @@ void main() {
       await tester.pump();
 
       // Beyonce's rows are [Halo, Sasha Fierce, Beyonce], so one step down from
-      // the top lands on the album — not on the old query's second song.
+      // the top lands on the album - not on the old query's second song.
       expect(_highlightedTitle(tester), 'Sasha Fierce');
       expect(find.text('Get Lucky'), findsNothing);
     });

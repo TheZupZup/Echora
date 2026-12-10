@@ -145,7 +145,7 @@ void main() {
       );
 
       final SemanticsNode mute = tester.getSemantics(find.byTooltip('Mute'));
-      // Still a toggle, just an off one — not a button with no state.
+      // Still a toggle, just an off one - not a button with no state.
       expect(mute.flagsCollection.isSelected, Tristate.isFalse);
       handle.dispose();
     });

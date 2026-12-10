@@ -127,7 +127,7 @@ void main() {
     test('an unresolved reference (e.g. signed out) is never fetched',
         () async {
       // resolveFetchUrl returns the reference itself (unresolved), which is
-      // not http(s) — the cache must skip fetching rather than attempt (and
+      // not http(s) - the cache must skip fetching rather than attempt (and
       // fail) an unsupported request.
       final cache = build(resolveFetchUrl: (Uri key) => key);
       final key = Uri.parse('subsonic-cover:al-123');
@@ -181,7 +181,7 @@ void main() {
       expect(first, isNotNull);
       final String firstPath = first!.path;
 
-      // Force a re-fetch under a rotated token by deleting the cached file —
+      // Force a re-fetch under a rotated token by deleting the cached file -
       // the resulting file must land at the exact same, token-independent path.
       await first.delete();
       token = 'token-two';

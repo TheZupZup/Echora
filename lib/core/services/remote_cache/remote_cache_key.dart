@@ -6,12 +6,12 @@ import '../../native/api/caches.dart' as rust;
 /// A **credential-free** identity for a remote track in the remote playback
 /// cache.
 ///
-/// This is the one place that decides *what may be keyed* — and it is the
+/// This is the one place that decides *what may be keyed* - and it is the
 /// security boundary for the whole cache foundation. A cache key (and anything
 /// derived from it: an on-disk filename, a metadata row, a diagnostics line)
 /// must NEVER carry a token, salt, password, or an authenticated stream URL. So
-/// a key is built only from a track's stable, opaque [Track.uri] —
-/// `jellyfin:<id>`, `subsonic:<id>`, `plex:<ratingKey>` — none of which embed a
+/// a key is built only from a track's stable, opaque [Track.uri] -
+/// `jellyfin:<id>`, `subsonic:<id>`, `plex:<ratingKey>` - none of which embed a
 /// credential (the token is woven into the *stream URL* at play time, never
 /// onto the track). Local files (`/music/a.mp3`, `file://…`) and Android
 /// `content://` documents have no remote credential to protect and gain nothing
@@ -20,7 +20,7 @@ import '../../native/api/caches.dart' as rust;
 ///
 /// As defence in depth, [forUri] refuses to key anything that *looks* tokenized
 /// (a query string, or a known secret marker) even though a well-formed remote
-/// `uri` never contains one — a malformed or future input can't smuggle a
+/// `uri` never contains one - a malformed or future input can't smuggle a
 /// secret into a filename through this seam.
 class RemoteCacheKey {
   const RemoteCacheKey._(this.sourceId, this.value);
@@ -29,7 +29,7 @@ class RemoteCacheKey {
   /// from the URI scheme. Safe to log and to use as a metadata column.
   final String sourceId;
 
-  /// The credential-free stable identity — the track's own opaque `uri`. Safe
+  /// The credential-free stable identity - the track's own opaque `uri`. Safe
   /// to log, persist, and (via [fileSafeName]) turn into a filename.
   final String value;
 

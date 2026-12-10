@@ -252,7 +252,7 @@ void main() {
       await reporter.onPlaybackStarted(second, Duration.zero, _duration);
       await reporter.onTrackChanged(second, null);
 
-      // First track: now-playing + submission. Second: now-playing only —
+      // First track: now-playing + submission. Second: now-playing only -
       // its play never moved past zero, whatever the first track did.
       expect(
         client.scrobbles.map((s) => '${s.songId}:${s.submission}'),

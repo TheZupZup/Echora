@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 // The network security config carries two deliberate choices for a self-hosted
-// app: cleartext http for LAN servers, and — issue #266 — HTTPS trust for
+// app: cleartext http for LAN servers, and - issue #266 - HTTPS trust for
 // user-installed CAs, so a private-CA / self-signed Jellyfin or Navidrome
 // certificate works once its CA is installed on the device. Neither weakens
 // TLS: chains and hostnames are still verified by the platform, and a

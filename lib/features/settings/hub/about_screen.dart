@@ -18,8 +18,8 @@ import 'settings_detail_scaffold.dart';
 ///
 /// A calm brand panel (the Linthra mark, name, and tagline), the version/build
 /// the app is running, and a short list of project links. The links open in the
-/// browser through the shared [externalLinkLauncherProvider] — the same seam the
-/// "Report a bug" flow uses — so every launch is an explicit tap and tests stay
+/// browser through the shared [externalLinkLauncherProvider] - the same seam the
+/// "Report a bug" flow uses - so every launch is an explicit tap and tests stay
 /// plugin-free.
 class AboutScreen extends ConsumerWidget {
   const AboutScreen({super.key});
@@ -31,7 +31,7 @@ class AboutScreen extends ConsumerWidget {
       'https://github.com/thezupzup/linthra/blob/main/LICENSE';
 
   // Community & sharing links. Plain public pages opened in the browser, plus a
-  // native share sheet — no account, login, or tracking. These are an optional
+  // native share sheet - no account, login, or tracking. These are an optional
   // invitation, never a gate; every core feature works whether or not they are
   // ever tapped.
   static const String _communityUrl = 'https://reddit.com/r/Linthra';
@@ -39,10 +39,10 @@ class AboutScreen extends ConsumerWidget {
   static const String _latestReleaseUrl =
       'https://github.com/TheZupZup/Linthra/releases/latest';
 
-  /// The invite handed to the system share sheet — the app's name, what it is,
+  /// The invite handed to the system share sheet - the app's name, what it is,
   /// and its public GitHub page. No tracking parameters, nothing personal.
   static const String _shareMessage =
-      'Linthra — a free, open-source, local-first music player. '
+      'Linthra - a free, open-source, local-first music player. '
       'https://github.com/TheZupZup/Linthra';
 
   @override
@@ -120,7 +120,7 @@ class AboutScreen extends ConsumerWidget {
   }
 }
 
-/// The Linthra mark, name, and tagline — the same calm brand footer the old
+/// The Linthra mark, name, and tagline - the same calm brand footer the old
 /// settings screen carried, promoted to the top of the About page.
 class _BrandPanel extends StatelessWidget {
   const _BrandPanel();
@@ -181,7 +181,7 @@ class _BuildInfoCard extends StatelessWidget {
           const Divider(height: 0),
           // Derived from AppInfo.version (the single source of truth) rather
           // than hardcoded, so the stable 0.1.8 build reads "Stable" and a
-          // future pre-release reads its tier — never a stale "Alpha".
+          // future pre-release reads its tier - never a stale "Alpha".
           _InfoRow(
             icon: Icons.flag_outlined,
             label: context.l10n.settingsReleaseChannel,
@@ -224,8 +224,8 @@ class _InfoRow extends StatelessWidget {
 ///
 /// Joining the community, opening GitHub, and viewing the latest release open
 /// public pages in the browser; "Share Linthra" hands the system share sheet a
-/// short invite. Everything here is voluntary and quiet — no popups, no account
-/// or login, no tracking — an invitation, never a gate. The "Share Linthra" row
+/// short invite. Everything here is voluntary and quiet - no popups, no account
+/// or login, no tracking - an invitation, never a gate. The "Share Linthra" row
 /// is shown only when [onShare] is non-null (a device with a native share
 /// sheet); otherwise it is omitted.
 class _CommunityCard extends StatelessWidget {

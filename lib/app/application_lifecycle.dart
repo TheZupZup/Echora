@@ -49,8 +49,8 @@ export 'application_container.dart' show productionApplicationOverrides;
 /// Owns the root [ProviderContainer] and every resource `main()` installs
 /// outside Riverpod.
 ///
-/// [shutdown] is idempotent, safe after a partial startup, and — the part that
-/// makes it a lifecycle rather than a best-effort teardown — **awaited to
+/// [shutdown] is idempotent, safe after a partial startup, and - the part that
+/// makes it a lifecycle rather than a best-effort teardown - **awaited to
 /// completion**: when its future completes, every app-owned resource that has
 /// to be gone before the app can start again (the SQLite connection, the audio
 /// engine, the Jellyfin control socket, the artwork HTTP client, the
@@ -62,7 +62,7 @@ export 'application_container.dart' show productionApplicationOverrides;
 /// One thing it deliberately does not release: the Android media session. The
 /// graceful-shutdown path is desktop-only (see `PlatformShutdownPolicy`), and
 /// on Android the session belongs to `audio_service`'s foreground service and
-/// the platform, not to this handle — so its [MediaSession] detaches to
+/// the platform, not to this handle - so its [MediaSession] detaches to
 /// nothing. Linux's MPRIS session *is* released here: the bus name is Linthra's
 /// to give back.
 class ApplicationHandle {
@@ -147,7 +147,7 @@ class ApplicationHandle {
   ///
   /// Never throws: a resource that fails to close is skipped so the ones behind
   /// it still get their chance (the failures stay readable through
-  /// [AsyncDisposalRegistry.failures]). Calling it again — or concurrently —
+  /// [AsyncDisposalRegistry.failures]). Calling it again - or concurrently -
   /// returns the same future instead of tearing anything down twice.
   Future<void> shutdown() => _shutdown ??= _runShutdown();
 
@@ -283,7 +283,7 @@ Future<ApplicationHandle> bootstrapApplication(
     // Injectable for the same reason `MprisMediaSessionBinding` takes a D-Bus
     // client factory: the default reads the real host, so a bootstrap test run
     // on a Linux machine reaches the real session bus. That is not this
-    // suite's business, and it is not deterministic either — how long the
+    // suite's business, and it is not deterministic either - how long the
     // connection attempt takes decides how far bootstrap has got by the time
     // the test looks, which is what made the failure-cleanup test flaky.
     //
@@ -306,13 +306,13 @@ Future<ApplicationHandle> bootstrapApplication(
     );
     // Owned so shutdown gives the session back. On Android that is a no-op (the
     // session belongs to the foreground service), but on Linux it releases the
-    // MPRIS bus name — a player that exits still holding it leaves a ghost in
+    // MPRIS bus name - a player that exits still holding it leaves a ghost in
     // every shell that was listening.
     if (session != null) handle.own(session.detach);
 
     // Side-effect-only services: instantiating each one wires its listener.
-    // They are disposed with the container, and — because each registers with
-    // [AsyncDisposalRef.onDisposeAsync] — awaited by [ApplicationHandle].
+    // They are disposed with the container, and - because each registers with
+    // [AsyncDisposalRef.onDisposeAsync] - awaited by [ApplicationHandle].
     container.read(mediaArtworkPrewarmServiceProvider);
     container.read(smartPrecacheServiceProvider);
     container.read(remotePrebufferServiceProvider);
@@ -376,7 +376,7 @@ Future<ApplicationHandle> bootstrapApplication(
     // built when the first track loads, and it reads the chosen output at
     // construction. A restore still in flight at that moment means the opening
     // seconds play on the system default and only then jump to the right
-    // speakers. Waiting here closes that window — a track cannot be started
+    // speakers. Waiting here closes that window - a track cannot be started
     // before the first frame.
     //
     // Bounded, because a wedged audio backend must not hold the window shut:
@@ -386,7 +386,7 @@ Future<ApplicationHandle> bootstrapApplication(
     //
     // Cheap by design when there is nothing to restore: the controller does not
     // probe the backend just to confirm the system default, and off Linux the
-    // seam is a no-op that never loads libmpv at all — in both cases this
+    // seam is a no-op that never loads libmpv at all - in both cases this
     // returns without touching anything.
     final Future<void> audioOutputRestored = _restoreAudioOutput(container);
     handle.ownPendingWork(audioOutputRestored);
@@ -526,7 +526,7 @@ Future<ApplicationHandle> bootstrapApplication(
     return handle;
   } catch (error, stackTrace) {
     // Unwind everything this bootstrap managed to create, then surface the
-    // original failure untouched — the cleanup must not become the error the
+    // original failure untouched - the cleanup must not become the error the
     // caller sees.
     await handle.shutdown();
     Error.throwWithStackTrace(error, stackTrace);
@@ -549,7 +549,7 @@ const Duration _sessionRestoreDeadline = Duration(milliseconds: 1500);
 /// Builds the audio-output controller, which re-applies a saved output device.
 ///
 /// Failure is swallowed on purpose: an audio backend that will not answer must
-/// never break launch, and the fallback — the system default — is exactly what
+/// never break launch, and the fallback - the system default - is exactly what
 /// the app does without this.
 Future<void> _restoreAudioOutput(ProviderContainer container) async {
   try {

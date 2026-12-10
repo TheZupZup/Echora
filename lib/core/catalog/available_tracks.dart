@@ -5,7 +5,7 @@ import 'track_identity.dart';
 /// by holding back the rows that belong to a source Linthra currently cannot
 /// reach.
 ///
-/// This is the *source-availability layer* the rest of the app filters at — one
+/// This is the *source-availability layer* the rest of the app filters at - one
 /// pure function over the catalog, applied once before de-duplication, so every
 /// browse surface (Songs, Albums, Artists, search, the detail screens, the
 /// playback-candidate map) agrees without any of them knowing what a "Jellyfin"
@@ -17,12 +17,12 @@ import 'track_identity.dart';
 ///
 ///  * **Nothing is deleted.** This returns a view. The repository still holds
 ///    every row, and the moment [unavailableSourceIds] empties the full catalog
-///    is back — no re-sync, no re-scan, no reconnect.
+///    is back - no re-sync, no re-scan, no reconnect.
 ///  * **Local music is untouched.** Only the named sources are held back, so a
 ///    device library stays complete while a server is away.
 ///  * **A downloaded copy still counts.** A track from an unreachable source
 ///    that has been made available offline plays fine without the server, so
-///    [isAvailableOffline] keeps it — hiding it would take away music the user
+///    [isAvailableOffline] keeps it - hiding it would take away music the user
 ///    downloaded precisely for this situation.
 ///
 /// When [unavailableSourceIds] is empty the input list is returned as-is, so the
@@ -41,7 +41,7 @@ List<Track> selectAvailableTracks(
   ];
 }
 
-/// How many of [tracks] [selectAvailableTracks] would hold back — the count
+/// How many of [tracks] [selectAvailableTracks] would hold back - the count
 /// diagnostics reports so a bug report shows *why* a library looks short,
 /// instead of leaving the user to guess.
 int countUnavailableTracks(

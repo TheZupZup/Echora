@@ -7,7 +7,7 @@
 /// must never be logged or shown in the UI. [toString] deliberately redacts it
 /// so an accidental interpolation can't leak it into logs or error text.
 ///
-/// The user's password is *not* part of a session and is never stored — it is
+/// The user's password is *not* part of a session and is never stored - it is
 /// used once to obtain [accessToken] and then discarded.
 class JellyfinSession {
   const JellyfinSession({

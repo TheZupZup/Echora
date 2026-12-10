@@ -15,7 +15,7 @@ import 'plex_sync_state.dart';
 ///
 /// The primary path is **Connect with Plex**: a plex.tv sign-in in the
 /// browser, a server picker when the account has several servers, then the
-/// music-library picker — no token hunting. Manually pasting a server URL +
+/// music-library picker - no token hunting. Manually pasting a server URL +
 /// `X-Plex-Token` remains available under "Manual setup (advanced)".
 ///
 /// The widget owns only its text fields and the advanced-section toggle:
@@ -26,7 +26,7 @@ import 'plex_sync_state.dart';
 /// tokens never reach this widget (the state exposes display-safe
 /// [PlexServerChoice]s only), and a manually pasted token is obscured while
 /// typed, forwarded once to the controller, and cleared from the field the
-/// moment the connection is saved — after that it is never shown again
+/// moment the connection is saved - after that it is never shown again
 /// anywhere (the connected view renders only server metadata).
 ///
 /// Unlike Jellyfin/Subsonic (which sync the whole server), the connected view
@@ -108,7 +108,7 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
               token: _tokenController.text,
             );
     // Never keep the token in the field (or memory) once it's been saved to
-    // the encrypted store — it is never shown again.
+    // the encrypted store - it is never shown again.
     if (ok) {
       _tokenController.clear();
     }
@@ -144,7 +144,7 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
     final ThemeData theme = Theme.of(context);
 
     // After a restart restored the session, the picker still needs the
-    // library list; ask for it once the frame is built (idempotent — the
+    // library list; ask for it once the frame is built (idempotent - the
     // controller only fetches when it hasn't tried for this connection).
     if (state.isConnected) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -193,7 +193,7 @@ class _PlexSettingsSectionState extends ConsumerState<PlexSettingsSection> {
               const SizedBox(height: AppSpacing.md),
               _StatusLine(message: state.errorMessage!, isError: true),
               // A rejected/expired session is fixed by signing in again, not
-              // by hunting for a new token — offer that right at the error.
+              // by hunting for a new token - offer that right at the error.
               if (state.isConnected &&
                   state.errorKind == PlexErrorKind.unauthorized) ...[
                 const SizedBox(height: AppSpacing.sm),
@@ -453,7 +453,7 @@ class _CapabilityChips extends StatelessWidget {
 }
 
 /// The "waiting for the browser sign-in" view: the poll runs while the user
-/// approves Linthra on plex.tv; they can re-open the page or cancel — the
+/// approves Linthra on plex.tv; they can re-open the page or cancel - the
 /// flow never traps them.
 class _LinkingView extends StatelessWidget {
   const _LinkingView({
@@ -549,10 +549,10 @@ class _FlowBusyView extends StatelessWidget {
 }
 
 /// The user picker: one entry per Plex Home user (profile) on the signed-in
-/// account, so the person chooses whose library to use before any sync — the
+/// account, so the person chooses whose library to use before any sync - the
 /// step that keeps onboarding fast. A protected profile reveals an inline PIN
 /// entry on tap; an unprotected one is picked straight away. Shows display
-/// names only — never tokens (the listing has none anyway).
+/// names only - never tokens (the listing has none anyway).
 class _UserPickerView extends StatefulWidget {
   const _UserPickerView({
     required this.users,
@@ -663,7 +663,7 @@ class _UserPickerViewState extends State<_UserPickerView> {
   }
 }
 
-/// The inline PIN entry shown when a protected Plex Home profile is picked —
+/// The inline PIN entry shown when a protected Plex Home profile is picked -
 /// part of the same card, never a dialog, matching the rest of the flow.
 class _PinEntry extends StatelessWidget {
   const _PinEntry({
@@ -734,7 +734,7 @@ class _PinEntry extends StatelessWidget {
 
 /// The server picker: one entry per Plex Media Server on the signed-in
 /// account (owned ones first), with a clean empty state when the account has
-/// none. Shows names and versions only — never tokens.
+/// none. Shows names and versions only - never tokens.
 class _ServerPickerView extends StatelessWidget {
   const _ServerPickerView({
     required this.servers,
@@ -816,7 +816,7 @@ class _ServerPickerView extends StatelessWidget {
 /// The connected view: which server, the music-library picker (with explicit
 /// loading / failed / empty states), the sync action, and disconnect.
 ///
-/// Shows only server metadata — never the token.
+/// Shows only server metadata - never the token.
 class _ConnectedView extends StatelessWidget {
   const _ConnectedView({
     required this.state,
@@ -909,7 +909,7 @@ class _ConnectedView extends StatelessWidget {
         else if (!state.sectionsLoaded)
           // The list was never fetched successfully for this connection (the
           // specific reason, e.g. "couldn't reach", is in the error line
-          // below) — offer a retry instead of a misleading "no libraries".
+          // below) - offer a retry instead of a misleading "no libraries".
           _PickerNotice(
             message: context.l10n.providerPlexLibrariesNotLoaded,
             actionLabel: context.l10n.providerTryAgain,

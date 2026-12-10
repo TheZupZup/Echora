@@ -6,14 +6,14 @@ import '../models/track.dart';
 ///
 /// A logical (de-duplicated) library row can be backed by the same song on more
 /// than one provider (Jellyfin + Navidrome/Subsonic + local). The UI plays the
-/// preferred copy, but only passes that single [Track] into playback — the
+/// preferred copy, but only passes that single [Track] into playback - the
 /// sibling copies are lost at that boundary. This seam re-supplies them, ordered
 /// most-preferred first, so a failed preferred copy can deterministically fall
 /// back to the next.
 ///
 /// Returning `[track]` (just the track itself) means "no fallback": that is the
 /// answer for a single-source song, a non-library track (e.g. a specific playlist
-/// entry), or the default implementation — so existing single-source playback
+/// entry), or the default implementation - so existing single-source playback
 /// behaves exactly as it did before runtime fallback existed.
 abstract interface class PlaybackCandidateSource {
   /// The ordered candidates to try for [track], most-preferred first. Never
@@ -38,8 +38,8 @@ class NoFallbackCandidateSource implements PlaybackCandidateSource {
 /// The map is read through a callback at every [candidatesFor] call, never cached,
 /// so the session-pinned playback controller always sees the latest library
 /// (after a scan, sync, sign-in, or a change to the default-source setting)
-/// without being rebuilt. A track absent from the map — a single-source song, or
-/// any track that isn't a unified library row — yields `[track]`, i.e. no
+/// without being rebuilt. A track absent from the map - a single-source song, or
+/// any track that isn't a unified library row - yields `[track]`, i.e. no
 /// fallback. Keyed by uri (not the bare id) so a queued `subsonic:101` can't
 /// resolve to a different song's candidates that happen to be `jellyfin:101`.
 class MapPlaybackCandidateSource implements PlaybackCandidateSource {

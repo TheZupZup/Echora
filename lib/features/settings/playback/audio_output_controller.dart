@@ -87,7 +87,7 @@ class AudioOutputSettingsState {
 ///  * a device whose id will not survive a reboot is applied but not stored,
 ///    so nothing silently routes to a different card next boot;
 ///  * a backend that could not be enumerated, or that refused a switch, changes
-///    nothing — neither what is stored nor what is shown as playing.
+///    nothing - neither what is stored nor what is shown as playing.
 ///
 /// [build] is deliberately cheap when nothing is stored: it does not enumerate,
 /// so launching the app never probes the audio backend just to confirm the
@@ -96,7 +96,7 @@ class AudioOutputSettingsState {
 /// ## Hotplug
 ///
 /// It also owns what happens when the *host* changes an output underneath
-/// playback — a headset unplugged, a Bluetooth speaker dropping and coming
+/// playback - a headset unplugged, a Bluetooth speaker dropping and coming
 /// back, an HDMI sink appearing when a monitor wakes, the system default
 /// moving. [AudioOutputDeviceService.deviceChanges] reports those; the rules
 /// for reacting live here, next to the ones above, because they are the same
@@ -135,8 +135,8 @@ class AudioOutputController extends AsyncNotifier<AudioOutputSettingsState> {
   /// while it is unplugged.
   ///
   /// Deliberately separate from the *stored* preference. Disk forgets a device
-  /// that was not there at startup — that is the "saved on another machine"
-  /// rule and it stays — but a device that has been seen working this
+  /// that was not there at startup - that is the "saved on another machine"
+  /// rule and it stays - but a device that has been seen working this
   /// session and then vanished is a hotplug, not a stale preference, so memory
   /// keeps it and [onDevicesChanged] can hand playback back when it returns.
   String? _desiredId;
@@ -175,8 +175,8 @@ class AudioOutputController extends AsyncNotifier<AudioOutputSettingsState> {
 
   /// Opens the one device-change subscription, closing it with the notifier.
   ///
-  /// Idempotent by construction — it is called once, from [build], and a
-  /// rebuild disposes the previous notifier first — but the null check makes
+  /// Idempotent by construction - it is called once, from [build], and a
+  /// rebuild disposes the previous notifier first - but the null check makes
   /// that explicit: two subscriptions would mean one unplug handled twice.
   void _watchDevices(AudioOutputDeviceService service) {
     if (_deviceChanges != null) return;
@@ -218,7 +218,7 @@ class AudioOutputController extends AsyncNotifier<AudioOutputSettingsState> {
 
       if (desired == AudioOutputDevice.systemDefaultId) {
         // Nothing was chosen, so the system default is the choice and it
-        // follows the host by itself — including when the host moves it.
+        // follows the host by itself - including when the host moves it.
         // Refresh the list and leave playback exactly where it is.
         state = AsyncData<AudioOutputSettingsState>(
           current.copyWith(devices: devices, hasEnumerated: true),
@@ -241,7 +241,7 @@ class AudioOutputController extends AsyncNotifier<AudioOutputSettingsState> {
           );
           return;
         }
-        // It is back after being lost — a Bluetooth speaker reconnecting, a
+        // It is back after being lost - a Bluetooth speaker reconnecting, a
         // monitor waking its HDMI sink. Hand playback back to it.
         final bool routed = await _apply(present);
         state = AsyncData<AudioOutputSettingsState>(
@@ -333,7 +333,7 @@ class AudioOutputController extends AsyncNotifier<AudioOutputSettingsState> {
           state.valueOrNull ?? const AudioOutputSettingsState();
 
       if (!await _apply(device)) {
-        // The backend refused — the device disappeared between the list and the
+        // The backend refused - the device disappeared between the list and the
         // tap. Playback is still where it was, so nothing is stored and nothing
         // is shown as switched; the card says the switch did not happen.
         state = AsyncData<AudioOutputSettingsState>(
@@ -404,7 +404,7 @@ class AudioOutputController extends AsyncNotifier<AudioOutputSettingsState> {
     if (devices.isEmpty) {
       // The backend could not be asked. That is not evidence the chosen device
       // is gone, so nothing is cleared, nothing is re-routed, and the live
-      // selection is kept — dropping it here would make the *next* refresh
+      // selection is kept - dropping it here would make the *next* refresh
       // route away from an output the listener is still using. The card just
       // reports that it found no outputs.
       return AudioOutputSettingsState(

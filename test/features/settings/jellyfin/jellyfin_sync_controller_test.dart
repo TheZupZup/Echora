@@ -106,7 +106,7 @@ JellyfinItemDto _audio(String id) => JellyfinItemDto(
       indexNumber: 1,
     );
 
-/// Builds a real [JellyfinMusicSource] over a [FakeJellyfinClient] — the "fake
+/// Builds a real [JellyfinMusicSource] over a [FakeJellyfinClient] - the "fake
 /// source" for these tests, with no real HTTP or server.
 JellyfinMusicSource _source({
   Map<JellyfinItemKind, List<JellyfinItemDto>> items =
@@ -325,7 +325,7 @@ void main() {
     test('a malformed track is skipped without failing the whole sync',
         () async {
       // The headline guarantee: bad items are dropped, the good ones still sync,
-      // and the outcome is a calm "synced with skipped items" — not an error.
+      // and the outcome is a calm "synced with skipped items" - not an error.
       final client = FakeJellyfinClient(
         itemsByKind: <JellyfinItemKind, List<JellyfinItemDto>>{
           JellyfinItemKind.audio: <JellyfinItemDto>[_audio('a'), _audio('b')],
@@ -422,7 +422,7 @@ void main() {
       expect(state.failureReason, JellyfinSyncFailureReason.librarySyncFailed);
       expect(state.connectionOkButSyncFailed, isTrue);
       expect(state.needsSignIn, isFalse);
-      // Not the misleading "couldn't reach" line — a calm, library-kept message.
+      // Not the misleading "couldn't reach" line - a calm, library-kept message.
       expect(state.message, isNot(contains("Couldn't reach")));
       expect(state.message, contains('still here'));
       // The old library is untouched.
@@ -432,7 +432,7 @@ void main() {
 
     test('a sync failure whose session probe is rejected needs sign-in',
         () async {
-      // The library fetch failed and the follow-up probe says 401 — the session
+      // The library fetch failed and the follow-up probe says 401 - the session
       // really is invalid, so (and only so) we ask the user to sign in again.
       final container = _container(
         repository: _RecordingRepository(),

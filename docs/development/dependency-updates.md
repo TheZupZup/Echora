@@ -9,8 +9,8 @@ Seven things are covered, by four different mechanisms:
 
 | What | Handled by | Cadence | Outcome |
 | --- | --- | --- | --- |
-| GitHub Actions | Dependabot — [`.github/dependabot.yml`](../../.github/dependabot.yml) | weekly | PR |
-| Cargo (`native/linthra_core`) | Dependabot — same file | weekly | PR |
+| GitHub Actions | Dependabot - [`.github/dependabot.yml`](../../.github/dependabot.yml) | weekly | PR |
+| Cargo (`native/linthra_core`) | Dependabot - same file | weekly | PR |
 | Dart / Flutter packages | [`dart-dependency-updates.yml`](../../.github/workflows/dart-dependency-updates.yml) | weekly | draft PR |
 | Flutter SDK | [`flutter-sdk-updates.yml`](../../.github/workflows/flutter-sdk-updates.yml) | weekly | draft PR, or an issue for a major |
 | Gradle | [`android-toolchain-updates.yml`](../../.github/workflows/android-toolchain-updates.yml) | weekly | draft PR, and/or an issue for a major |
@@ -19,7 +19,7 @@ Seven things are covered, by four different mechanisms:
 
 The JDK is deliberately not on that list. `.java-version` is what CI, the local
 setup and the F-Droid builder all install, and a JDK change ripples through the
-whole Android build at once — issue #362 lists it under the upgrades that stay
+whole Android build at once - issue #362 lists it under the upgrades that stay
 manual, and it still is.
 
 A fifth workflow watches the three scheduled ones rather than any dependency:
@@ -41,7 +41,7 @@ Issue #362 was delivered in five phases, in this order:
 | 5 | this one | Gradle, AGP and Kotlin update checking |
 
 Every phase reuses the same safety model rather than inventing its own, and the
-later ones tightened it where the earlier ones had been too loose — #373's
+later ones tightened it where the earlier ones had been too loose - #373's
 switch from a `toolchain/*` prefix match to an exact branch match is the clearest
 example, and phase 5 keeps that rule.
 
@@ -83,7 +83,7 @@ If it does change, the workflow:
 1. asserts that `pubspec.lock` is the only file that moved,
 2. re-checks the result with `flutter pub get --enforce-lockfile`,
 3. runs `dart format`, `flutter analyze` and `flutter test`,
-4. opens — or updates — a single draft PR on the `deps/dart-packages` branch.
+4. opens - or updates - a single draft PR on the `deps/dart-packages` branch.
 
 Step 3 is reported, not enforced. A dependency that needs application changes
 produces a red PR on purpose; see [Red PRs are the point](#red-prs-are-the-point).
@@ -103,7 +103,7 @@ $ echo $?
 The flag also does the opposite of what an automatic update wants: it *rewrites
 the constraints in `pubspec.yaml`* so that majors can be pulled in. Plain
 `flutter pub upgrade` is already the "newest compatible versions, no constraint
-edits" command — `just_audio: ^0.9.42` cannot resolve to `0.10.0`, and
+edits" command - `just_audio: ^0.9.42` cannot resolve to `0.10.0`, and
 `permission_handler: ^11.3.1` cannot resolve to `12.0.0`. The rule is enforced
 by the caret ranges a human wrote, which is exactly where that decision belongs.
 
@@ -128,8 +128,8 @@ code. It cannot meet two of Linthra's requirements:
   names the Flutter line it was resolved against, which a Flutter-less resolver
   cannot produce.
 - **Constraints must not move.** pub has no `lockfile-only` versioning strategy.
-  All three strategies it offers — `widen`, `increase`, `increase-if-necessary`
-  — rewrite the constraints in `pubspec.yaml`.
+  All three strategies it offers - `widen`, `increase`, `increase-if-necessary`
+  - rewrite the constraints in `pubspec.yaml`.
 
 Dependabot keeps GitHub Actions and Cargo, where neither problem exists.
 `test/tooling/dependency_update_guardrails_test.dart` fails if a `pub` ecosystem
@@ -147,7 +147,7 @@ pubspec.lock
 Anything else fails the run before a commit exists.
 `scripts/check_dependency_update_files.sh` owns that list, and it runs twice:
 once inside the updater, and again in CI against the real PR diff for any
-`deps/` branch — so a "just fix the failing test" commit pushed onto the update
+`deps/` branch - so a "just fix the failing test" commit pushed onto the update
 PR afterwards is caught too.
 
 In particular an automatic update never changes dependency constraints,
@@ -175,7 +175,7 @@ that would break a co-dependency is simply never selected.
 ### Red PRs are the point
 
 If the update needs application changes, the PR stays red. That is the finding,
-not a failure of the bot — the Flutter 3.44.7 upgrade is the worked example of
+not a failure of the bot - the Flutter 3.44.7 upgrade is the worked example of
 why blind auto-updates are not wanted here.
 
 So the Flutter CI fixer is kept away from these branches. It skips `deps/*`
@@ -188,14 +188,14 @@ application code into a PR that is guarded to contain nothing but the lockfile.
 
 The workflow needs one repository Actions secret:
 
-- `DEPENDENCY_UPDATE_TOKEN` — a dedicated fine-grained token with **Contents:
+- `DEPENDENCY_UPDATE_TOKEN` - a dedicated fine-grained token with **Contents:
   read/write** and **Pull requests: read/write** on this repository.
 
 This is the same pattern as `CI_FIXER_GITHUB_TOKEN` in
 [flutter-ci-fixer.md](flutter-ci-fixer.md), and for the same reason: a push or
 a PR made with the workflow's default `GITHUB_TOKEN` does not trigger further
 workflows, so the PR would open with no checks on it. An update PR that runs no
-CI is a broken updater, so the workflow fails loudly rather than opening one —
+CI is a broken updater, so the workflow fails loudly rather than opening one -
 but only when there is actually an update to publish. A week with no updates
 never touches the token.
 
@@ -223,7 +223,7 @@ Pass `--output-dir DIR` to also write the Markdown summary and the raw
 - Read the package list in the PR body, and the "needs a closer look" section.
 - Check CI. Red is informative; work out *which* bump caused it.
 - If it needs code changes, do that in a separate PR. Do not push the fix onto
-  the update branch — the CI guard rejects it, and the next scheduled run
+  the update branch - the CI guard rejects it, and the next scheduled run
   refuses to force-push over commits it did not write.
 - The Flatpak's pinned Dart sources are derived from `pubspec.lock`, and the
   same guard keeps them off this branch, so refresh them in a follow-up PR:
@@ -246,7 +246,7 @@ package updater resolves the lockfile with it, and the F-Droid recipe reads the
 same file. `test/tooling/toolchain_pins_test.dart` fails if a workflow or a
 document starts naming a version instead of reading this one.
 
-A Flutter SDK update is therefore a one-line change — and that is exactly what
+A Flutter SDK update is therefore a one-line change - and that is exactly what
 the updater is allowed to write.
 
 ### Where the release information comes from
@@ -266,15 +266,15 @@ version API, no scraped web page, no `git ls-remote` against the SDK repo.
 The manifest lists every release on every channel. A release is a candidate
 here only if all three hold:
 
-1. its `channel` is exactly `stable` — beta, dev and master are ignored, and so
+1. its `channel` is exactly `stable` - beta, dev and master are ignored, and so
    are the `-0.N.pre` builds that ride the beta channel;
-2. its `version` is a bare `MAJOR.MINOR.PATCH` — this drops the historical
+2. its `version` is a bare `MAJOR.MINOR.PATCH` - this drops the historical
    `v1.12.13+hotfix.9`-style stable tags, the only stable rows that are not
    plain triples;
 3. its `archive` lives under `stable/`.
 
 The newest candidate is the one with the highest `(major, minor, patch)`, not
-the first row in the array — a hotfix on an older line can be published after a
+the first row in the array - a hotfix on an older line can be published after a
 newer line already exists. The manifest's own `current_release.stable` pointer
 is resolved as a cross-check and any disagreement is reported, but the highest
 version wins either way, so the answer never depends on array order.
@@ -341,7 +341,7 @@ Exactly one file:
 Notably **not** `pubspec.lock`. A new SDK can require the lockfile to be
 re-resolved, but that resolution is what the reproducible F-Droid build depends
 on ([release-process.md](../distribution/release-process.md) §7), so it is a human's decision
-in a human's PR — not something an SDK bump drags along.
+in a human's PR - not something an SDK bump drags along.
 
 `scripts/check_dependency_update_files.sh` owns the list. It takes an explicit
 `--kind`, because the two updaters have deliberately different reach:
@@ -353,7 +353,7 @@ in a human's PR — not something an SDK bump drags along.
 
 Neither kind can write the other's file. And as with the Dart updater, the
 guard runs twice: once inside the workflow before a commit exists, and again in
-CI against the **real PR diff** for the `toolchain/flutter-sdk` branch — so a
+CI against the **real PR diff** for the `toolchain/flutter-sdk` branch - so a
 commit pushed onto the update PR afterwards is caught too. CI matches that
 branch exactly, not by `toolchain/` prefix: a human's own toolchain PR is an
 ordinary PR and is not held to the pin-only rule. An automatic SDK update
@@ -364,14 +364,14 @@ licenses, and it never migrates a deprecated API.
 ### Normal CI runs on it, and red is the point
 
 The PR is published with the dedicated token, so GitHub triggers the repository's
-normal `pull_request` checks on it exactly like any other PR — format, analyze,
+normal `pull_request` checks on it exactly like any other PR - format, analyze,
 test, the lockfile-enforced dependency install, the secret scan, and the
 `toolchain/flutter-sdk` file guard.
 
 A new SDK can deprecate an API Linthra uses, reformat the codebase with a newer
 Dart, or make the committed lockfile fail its enforced resolve. Any of those
 turns the PR red, and **that is the finding**: the bump needs a migration. The
-migration is a separate, human PR. Do not push it onto the update branch — the
+migration is a separate, human PR. Do not push it onto the update branch - the
 file guard rejects it, and the next scheduled run refuses to force-push over
 commits it did not write.
 
@@ -387,8 +387,8 @@ test asserts that stays true.
 ### Major releases get an issue, not a PR
 
 A new major stable release produces no branch, no commit and no change to
-`.flutter-version`. The workflow opens — or updates, so the weekly run does not
-refile it — one issue explaining that a major migration is available, which
+`.flutter-version`. The workflow opens - or updates, so the weekly run does not
+refile it - one issue explaining that a major migration is available, which
 version it is, and why it is intentionally manual:
 
 - **Application APIs.** A major removes what earlier releases only deprecated.
@@ -406,7 +406,7 @@ version it is, and why it is intentionally manual:
 - Check CI. Red is informative; work out whether it is an API deprecation, a
   formatting change from the newer Dart, or a lockfile that needs re-resolving.
 - Do any migration in a separate PR, and refresh `pubspec.lock` with the new SDK
-  there as well — the F-Droid build resolves from the committed lockfile.
+  there as well - the F-Droid build resolves from the committed lockfile.
 - Re-read [F-Droid build recipe planning & reproducible-build notes](../distribution/f-droid/build-recipe.md) and the
   reproducibility notes, and update them if the bump changes what a builder must
   install.
@@ -420,12 +420,12 @@ version it is, and why it is intentionally manual:
 
 The same repository Actions secret the Dart package updater uses:
 
-- `DEPENDENCY_UPDATE_TOKEN` — a dedicated fine-grained token with **Contents:
+- `DEPENDENCY_UPDATE_TOKEN` - a dedicated fine-grained token with **Contents:
   read/write** and **Pull requests: read/write** on this repository.
 
 There is deliberately no second credential. A PR opened with the workflow's
 default `GITHUB_TOKEN` triggers no checks, and an update PR that runs no CI is a
-broken updater — so the workflow fails loudly rather than opening one. It only
+broken updater - so the workflow fails loudly rather than opening one. It only
 asks for the token in the job that publishes, so a week with no update (or a
 major, which files an issue) never touches it.
 
@@ -447,7 +447,7 @@ android/settings.gradle                            AGP and the Kotlin plugin
 ```
 
 `test/tooling/toolchain_pins_test.dart` already requires each of those to be an
-exact `MAJOR.MINOR.PATCH` — the F-Droid build resolves them offline from these
+exact `MAJOR.MINOR.PATCH` - the F-Droid build resolves them offline from these
 files, so a range or a `+` wildcard is not allowed. That means every update here
 is, like the Flutter SDK one, a single version string.
 
@@ -465,7 +465,7 @@ fetched or scraped, and no third-party version API is consulted.
 Each of those is the index Gradle itself would resolve the pin from:
 `services.gradle.org` is the host in `distributionUrl`, and the two
 `maven-metadata.xml` files describe the artifacts the `com.android.application`
-and `org.jetbrains.kotlin.android` plugin ids resolve to — served by the
+and `org.jetbrains.kotlin.android` plugin ids resolve to - served by the
 `google()` and `mavenCentral()` repositories already declared in
 `android/settings.gradle`'s `pluginManagement` block. So a version this checker
 proposes is one this project can actually resolve, by construction.
@@ -488,8 +488,8 @@ On top of that:
   anything guessable from a version string;
 - Maven metadata must declare the group and artifact that was asked for, so a
   redirect or a typo cannot make the updater start tracking someone else's
-  numbers. Its `<latest>` and `<release>` pointers are *ignored* — Kotlin's
-  `<release>` routinely names an `-RC` build — and the version list is filtered
+  numbers. Its `<latest>` and `<release>` pointers are *ignored* - Kotlin's
+  `<release>` routinely names an `-RC` build - and the version list is filtered
   instead.
 
 ### Two answers, kept apart
@@ -497,7 +497,7 @@ On top of that:
 This is the part worth reading twice. For each tool the checker reports two
 independent things:
 
-- **the newest release still on the pinned major** — the only version an
+- **the newest release still on the pinned major** - the only version an
   automatic PR may ever propose;
 - **the newest release overall**, and whether that is on a newer major.
 
@@ -579,9 +579,9 @@ So there are two guards, and they run together:
    result to be byte-identical to the old file.
 
 That second check is the interesting one, because it needs no list of things to
-watch out for. Everything outside the one captured version — the other plugin's
+watch out for. Everything outside the one captured version - the other plugin's
 version, comments, whitespace, ordering, the other wrapper properties, the
-distribution flavour — is protected by construction: putting the old version
+distribution flavour - is protected by construction: putting the old version
 back could not possibly reproduce the old file if anything else had moved. It
 also rejects a target that is not a bare triple, a downgrade, and any change
 that crosses a major.
@@ -618,7 +618,7 @@ repository's normal `pull_request` checks on them exactly like any other PR.
 A newer build tool can change a default, tighten a deprecation or need
 configuration this project does not have yet. Any of that turns the PR red, and
 **that is the finding**. The migration is a separate, human PR. Do not push it
-onto the update branch — the guards reject it, and the next scheduled run
+onto the update branch - the guards reject it, and the next scheduled run
 refuses to force-push over commits it did not write.
 
 So the Flutter CI fixer is kept away from these branches too. It already skips
@@ -634,7 +634,7 @@ test asserts that stays true.
 ### Major releases get an issue, not a PR
 
 A new major produces no branch, no commit and no pin change. The workflow opens
-— or updates, so the weekly run does not refile it — one issue per tool, titled
+- or updates, so the weekly run does not refile it - one issue per tool, titled
 for the whole major line so a later release within that major edits it in place.
 
 The issue states the currently pinned version, the newest stable version, the
@@ -659,7 +659,7 @@ this whole document: Linthra's F-Droid release still builds its per-ABI
 `versionCode`s by iterating `applicationVariants` in `android/app/build.gradle`.
 That is legacy Android DSL, and the next AGP major removes the API it depends
 on. Bumping that pin without first porting the logic does not necessarily
-produce a build failure — it can produce a **wrong `versionCode` scheme**, which
+produce a build failure - it can produce a **wrong `versionCode` scheme**, which
 is the one thing an F-Droid release cannot get wrong, because published version
 codes can never be reused or walked back. The port is the work item; the version
 bump is the easy part.
@@ -681,11 +681,11 @@ bump is the easy part.
 The same repository Actions secret the other two updaters use, and no second
 credential:
 
-- `DEPENDENCY_UPDATE_TOKEN` — a dedicated fine-grained token with **Contents:
+- `DEPENDENCY_UPDATE_TOKEN` - a dedicated fine-grained token with **Contents:
   read/write** and **Pull requests: read/write** on this repository.
 
 The token is only required in the job that publishes a PR, so a week with
-nothing to propose never touches it — and neither does the major path, which
+nothing to propose never touches it - and neither does the major path, which
 uses the workflow's own `GITHUB_TOKEN` with `issues: write` granted in that one
 job. Everything else in the workflow stays `contents: read`.
 
@@ -705,7 +705,7 @@ Everything above describes what happens when an updater *runs*. This section is
 about what happens when one stops.
 
 A failed scheduled workflow tells almost nobody. It opens no PR, files no issue
-and puts no red mark on any branch — the run simply goes red in the Actions tab,
+and puts no red mark on any branch - the run simply goes red in the Actions tab,
 where nothing forces a maintainer to look. From the repository's point of view a
 broken updater and a week with genuinely nothing to update are indistinguishable,
 so the pins quietly stop moving and everything keeps looking current.
@@ -725,11 +725,11 @@ any of them has failed two or more scheduled runs in a row.
 | Watches | `dart-dependency-updates.yml`, `flutter-sdk-updates.yml`, `android-toolchain-updates.yml` |
 | Counts | completed **scheduled** runs only |
 | Reports after | 2 consecutive failures (one week of grace for a runner blip) |
-| Outcome | one issue, updated in place — never a PR, never a merge |
+| Outcome | one issue, updated in place - never a PR, never a merge |
 | Token | the workflow's own `GITHUB_TOKEN`; no repository secret is read |
 
 Only scheduled runs count. A `workflow_dispatch` run is a maintainer testing the
-workflow by hand and says nothing about whether the weekly cadence still works —
+workflow by hand and says nothing about whether the weekly cadence still works -
 counting a manual green run would let "I ran it once to check" mask a month of
 dead Mondays. A cancelled run is treated as no evidence in either direction: it
 bounds the streak rather than being read as a pass or a failure.
@@ -787,14 +787,14 @@ omission waiting to be filled in.
 | Question | Answer |
 | --- | --- |
 | What does Dependabot monitor? | GitHub Actions (`/` and `/.github/actions/setup-flutter`) and Cargo (`native/linthra_core`) |
-| What monitors Dart/Flutter packages? | `dart-dependency-updates.yml`, not Dependabot — see [Why not Dependabot](#why-not-dependabot) |
+| What monitors Dart/Flutter packages? | `dart-dependency-updates.yml`, not Dependabot - see [Why not Dependabot](#why-not-dependabot) |
 | Schedule | weekly, Mondays, for every mechanism |
 | What auto-merges? | **nothing** |
 | What needs manual review? | **everything**, patch and minor included |
-| How are majors handled? | an issue, never a PR — for the SDK, Gradle, AGP and Kotlin alike |
+| How are majors handled? | an issue, never a PR - for the SDK, Gradle, AGP and Kotlin alike |
 | How is the Flutter SDK handled? | detect newer stable → draft PR that changes `.flutter-version` and nothing else → full CI → human review → merge |
 | Required repository settings | `DEPENDENCY_UPDATE_TOKEN`, plus the `main` ruleset in [repository-hardening.md](../audits/repository-hardening.md) |
-| Is "Allow auto-merge" needed? | no — leave it off |
+| Is "Allow auto-merge" needed? | no - leave it off |
 
 ### Three independent reasons, not one policy
 
@@ -802,7 +802,7 @@ Even if an auto-merge workflow were added tomorrow, it could not merge anything
 unattended. Three separate controls each stop it on their own:
 
 1. **Code-owner review.** [`CODEOWNERS`](../../.github/CODEOWNERS) is `* @TheZupZup`
-   — every path, no exceptions — and the required `main` ruleset enables
+   - every path, no exceptions - and the required `main` ruleset enables
    *Require review from Code Owners* and *Require approval of the most recent
    reviewable push*. Dependabot cannot approve its own pull request, and
    **Allow GitHub Actions to create and approve pull requests** is deliberately
@@ -811,7 +811,7 @@ unattended. Three separate controls each stop it on their own:
 
 2. **The security surface guard.** `scripts/check_pr_security_surface.py`
    classifies `.github/**` as CI/automation configuration and `Cargo.toml` /
-   `Cargo.lock` as a dependency manifest — both security-sensitive. Those are
+   `Cargo.lock` as a dependency manifest - both security-sensitive. Those are
    *exactly* the two ecosystems Dependabot is configured for here, so every
    Dependabot PR this repository can produce is sensitive by construction, and
    `pr-security-review.yml` requires the repository owner to approve the exact
@@ -823,7 +823,7 @@ unattended. Three separate controls each stop it on their own:
    - a `pull_request`-triggered workflow gets a **read-only** `GITHUB_TOKEN` on
      Dependabot PRs, whatever its `permissions:` block says;
    - `pull_request_target` is a **blocked** high-risk pattern in
-     `check_pr_security_surface.py` — a hard block that a maintainer approval
+     `check_pr_security_surface.py` - a hard block that a maintainer approval
      deliberately cannot clear;
    - a PAT would put a long-lived credential in a context driven by
      dependency metadata, which is the supply-chain shape the SHA pinning and
@@ -835,7 +835,7 @@ One click. The owner must read and approve every dependency PR either way
 (reasons 1 and 2), so auto-merge would only save coming back to press **Merge**
 once the long checks finish. Against that: a new workflow holding write
 permission, a reversal of an invariant that three test suites currently assert,
-and — for the only implementations GitHub offers — a primitive this repository
+and - for the only implementations GitHub offers - a primitive this repository
 blocks on purpose.
 
 It is not worth it, so it is not here. If a future maintainer does want it, the
@@ -844,5 +844,5 @@ honest version is a scheduled workflow in trusted context that reads Dependabot'
 `version-update:semver-patch` and `version-update:semver-minor`, treats anything
 ambiguous as a major, and calls GitHub's auto-merge so branch protection still
 decides. What it must **not** do is weaken any of the three controls above to
-make itself useful — at which point it is worth re-reading this section and
+make itself useful - at which point it is worth re-reading this section and
 asking what was actually gained.

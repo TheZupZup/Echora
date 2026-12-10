@@ -20,7 +20,7 @@ import '../../core/services/track_prefetcher.dart';
 
 /// The app's [DownloadRepository] *and* [OfflineCacheManager]: it owns the
 /// offline-cache *policy* in one place and delegates the moving parts to focused
-/// seams — durable metadata to a [DownloadStore], cached bytes to an
+/// seams - durable metadata to a [DownloadStore], cached bytes to an
 /// [OfflineFileStore], the remote byte-fetch to a [RemoteTrackDownloader], and
 /// the (pure) eviction decision to a [CacheEvictionPolicy].
 ///
@@ -36,7 +36,7 @@ import '../../core/services/track_prefetcher.dart';
 ///    cache; the track streams when it's reached.
 ///  - **Bounded parallelism.** Several downloads fetch their bytes at once (via
 ///    a [DownloadScheduler]) so caching feels fast, but never more than the
-///    scheduler's small limit — the app never opens an unbounded number of
+///    scheduler's small limit - the app never opens an unbounded number of
 ///    requests. The byte fetch runs in parallel; the cache *commit* (eviction +
 ///    write + metadata) is serialized, so the limit is honored even when several
 ///    downloads finish at once. A repeated request for a track already
@@ -65,7 +65,7 @@ import '../../core/services/track_prefetcher.dart';
 ///    friendly [CacheStorageException] and nothing is cached.
 ///
 /// Safety: only app-managed cache files (in the offline directory) are ever
-/// deleted — by file name derived from the non-secret track id. The user's
+/// deleted - by file name derived from the non-secret track id. The user's
 /// local source files (an on-device track's own path) are never passed to the
 /// file store, so they can't be deleted here. A managed file the OS reclaimed
 /// is detected on load and its stale metadata pruned, so playback falls back to
@@ -75,7 +75,7 @@ import '../../core/services/track_prefetcher.dart';
 /// [RemoteTrackDownloader] at fetch time; this repository never sees, stores, or
 /// logs it. Persisted metadata carries only the non-secret track id, a
 /// id-derived file name, the source's URI scheme, a byte size, timestamps, and
-/// the pinned flag — never a token or URL.
+/// the pinned flag - never a token or URL.
 class CacheDownloadRepository
     implements DownloadRepository, OfflineCacheManager, TrackPrefetcher {
   CacheDownloadRepository({
@@ -132,7 +132,7 @@ class CacheDownloadRepository
   /// Supplies the track currently playing (or `null`), so it is never evicted
   /// out from under the user. A whole [Track] (not just an id) so its
   /// provider-aware [CachedTrack.cacheKey] protects exactly that provider's
-  /// copy — a same-id track from another provider stays evictable. Read lazily
+  /// copy - a same-id track from another provider stays evictable. Read lazily
   /// so the repository doesn't depend on the playback layer at construction.
   final Track? Function()? _currentlyPlayingTrack;
 
@@ -199,7 +199,7 @@ class CacheDownloadRepository
 
   /// The user download in flight for each track (queued for a slot or
   /// actively fetching). Reserved synchronously at the start of
-  /// [requestDownload] so two rapid taps — or two callers — can never start the
+  /// [requestDownload] so two rapid taps - or two callers - can never start the
   /// same fetch twice.
   final Map<String, _CacheOperation> _inFlight = <String, _CacheOperation>{};
 
@@ -259,7 +259,7 @@ class CacheDownloadRepository
     for (final CachedTrack record in records) {
       CachedTrack cached = record;
       // Legacy (pre-v0.1.6) records carry no sourceType, so they key as
-      // `\0<id>` while a live track keys as `<scheme>\0<id>` — the download would
+      // `\0<id>` while a live track keys as `<scheme>\0<id>` - the download would
       // look missing to the row/offline consumers, and a fresh request would
       // re-fetch it. Re-key by inferring the provider from the catalog
       // (unambiguous matches only); the cache file name is untouched, so the
@@ -466,7 +466,7 @@ class CacheDownloadRepository
     await _ensureLoaded();
     // A plain catalog-id convenience: the catalog's primary key makes ids unique
     // there, so a bare id resolves to one track. The cache itself is keyed
-    // provider-aware (see [_snapshot]) and [statusStream] emits those keys — the
+    // provider-aware (see [_snapshot]) and [statusStream] emits those keys - the
     // app's per-row status joins on the cache key, never this. Scans the
     // provider-aware map by id so a caller can still ask by plain id; under a
     // cross-provider same-id collision it returns the first matching copy.
@@ -547,7 +547,7 @@ class CacheDownloadRepository
       rethrow;
     } catch (_) {
       // Other errors may carry source-specific detail; the UI only needs the
-      // failed state (which offers a retry) — but a download the user cancelled
+      // failed state (which offers a retry) - but a download the user cancelled
       // mid-fetch must stay gone, not flip to "failed".
       if (!operation.canceled) {
         _set(key, DownloadStatus.failed);
@@ -717,7 +717,7 @@ class CacheDownloadRepository
   }) async {
     await _ensureLoaded();
     final String key = _keyForTrack(track);
-    // Already cached — nothing to do. (A track that is downloading or queued is
+    // Already cached - nothing to do. (A track that is downloading or queued is
     // already in [_inFlight], so it never reaches here a second time.)
     if (_statuses[key] == DownloadStatus.downloaded) {
       return DownloadRequestOutcome.started;
@@ -971,8 +971,8 @@ class CacheDownloadRepository
   }) async {
     final String key = _keyForTrack(track);
     // The user removed or cleared this download while its bytes were still in
-    // flight: honour that and commit nothing — no file write, no metadata, no
-    // status — so a late fetch can't resurrect it or leave a stray file.
+    // flight: honour that and commit nothing - no file write, no metadata, no
+    // status - so a late fetch can't resurrect it or leave a stray file.
     // The mark stays for the request's own cleanup, which settles the status.
     // Asked again after every await below, since the removal isn't serialized
     // with this commit and can land in any of them.
@@ -986,7 +986,7 @@ class CacheDownloadRepository
       final CachedTrack? existing = _downloads[key];
       // A user download for the same track raced this preload (commits are
       // serialized, so by now the winner is known). Don't clobber or duplicate
-      // a real download with a preloaded copy — let the user's copy stand.
+      // a real download with a preloaded copy - let the user's copy stand.
       if (_inFlight.containsKey(key) ||
           (existing != null && !existing.preloaded)) {
         return;
@@ -1123,7 +1123,7 @@ class CacheDownloadRepository
       sourceType: _sourceTypeOf(track),
       sizeBytes: incoming,
       cachedAt: now,
-      // A preload hasn't been played yet, so it has no access time — which also
+      // A preload hasn't been played yet, so it has no access time - which also
       // keeps it ahead of played tracks of its own kind in eviction order.
       lastAccessedAt: preloaded ? null : now,
       preloaded: preloaded,
@@ -1189,7 +1189,7 @@ class CacheDownloadRepository
     if (!_downloader.isRemote(track)) return;
     final String key = _keyForTrack(track);
     // Already cached (download or earlier preload), or a user download already
-    // has it in flight — skip rather than fetch the same bytes twice.
+    // has it in flight - skip rather than fetch the same bytes twice.
     if (_downloads.containsKey(key)) return;
     if (_inFlight.containsKey(key)) return;
     if (_statuses[key] == DownloadStatus.downloading) return;
@@ -1358,7 +1358,7 @@ class CacheDownloadRepository
     // Cancel any in-flight fetch first (synchronously, before any await), so a
     // download finishing mid-clear can't write a file and re-add an entry the
     // user just cleared. An in-flight download holds no committed entry yet, so
-    // it is unpinned by nature — correct to drop under either clear mode.
+    // it is unpinned by nature - correct to drop under either clear mode.
     for (final _CacheOperation operation in _inFlight.values) {
       operation.canceled = true;
     }
@@ -1614,7 +1614,7 @@ class CacheDownloadRepository
   }
 
   /// Deletes the app-managed cache file behind [entry], if any. A `null` entry
-  /// or an on-device record (no managed file) is a safe no-op — the file store
+  /// or an on-device record (no managed file) is a safe no-op - the file store
   /// is only ever asked to delete files it created in the offline directory.
   Future<void> _deleteManagedFile(CachedTrack? entry) async {
     final String? fileName = entry?.fileName;
@@ -1680,7 +1680,7 @@ class CacheDownloadRepository
 
   /// Runs [action] (a cache commit) only after any in-flight commit finishes,
   /// so the eviction + write step is never interleaved across the otherwise
-  /// parallel downloads — which is what keeps the cache limit exact under load.
+  /// parallel downloads - which is what keeps the cache limit exact under load.
   /// The chain itself never rejects (errors are routed to [action]'s future),
   /// so one failed commit doesn't stall the ones behind it.
   Future<T> _commit<T>(Future<T> Function() action) {
@@ -1709,7 +1709,7 @@ class CacheDownloadRepository
   }
 
   /// A copy of the provider-aware status map, keyed by each track's
-  /// [CachedTrack.cacheKey] (`scheme\0id`) — the very key a live [Track] produces
+  /// [CachedTrack.cacheKey] (`scheme\0id`) - the very key a live [Track] produces
   /// via [CachedTrack.cacheKeyForTrack]. Keeping the provider-aware key in the
   /// public projection is what stops two providers' same-id copies (`jellyfin:101`
   /// vs `subsonic:101`) from sharing a status: the per-row status/progress
@@ -1735,7 +1735,7 @@ class CacheDownloadRepository
   }
 
   /// The track's non-secret URI scheme (`jellyfin`, `file`, …), never the full
-  /// URL — safe to persist as the cached track's source type. Delegates to
+  /// URL - safe to persist as the cached track's source type. Delegates to
   /// [CachedTrack.schemeOf] so the repository's stored key and the key a consumer
   /// computes from a live [Track] via [CachedTrack.cacheKeyForTrack] can never
   /// drift to different scheme logic.
@@ -1748,13 +1748,13 @@ class CacheDownloadRepository
   static String _keyForTrack(Track track) =>
       _cacheKey(_sourceTypeOf(track), track.id);
 
-  /// The same identity for a persisted [entry] — its provider-aware
+  /// The same identity for a persisted [entry] - its provider-aware
   /// [CachedTrack.cacheKey], built from the same `(sourceType, trackId)` it was
   /// written with, so a reloaded entry maps back to exactly the key its live
   /// track produces and cache state stays stable across restarts.
   static String _keyForCached(CachedTrack entry) => entry.cacheKey;
 
-  /// Composes a credential-free cache key from a source scheme and catalog id —
+  /// Composes a credential-free cache key from a source scheme and catalog id -
   /// delegating to the one shared definition [CachedTrack.cacheKeyFor], so the
   /// repository, the metadata records, and the eviction policy can never drift
   /// to different key formats. [_trackIdOfKey] recovers the id for the id-keyed
@@ -1762,7 +1762,7 @@ class CacheDownloadRepository
   static String _cacheKey(String? sourceType, String trackId) =>
       CachedTrack.cacheKeyFor(sourceType, trackId);
 
-  /// The catalog id embedded in a [key] from [_cacheKey] — used to project the
+  /// The catalog id embedded in a [key] from [_cacheKey] - used to project the
   /// internal, provider-aware maps back onto the id-keyed snapshots the UI and
   /// the cross-provider sync layers consume.
   static String _trackIdOfKey(String key) =>

@@ -15,7 +15,7 @@ import 'diagnostics_collector.dart';
 /// Lets a user copy (or save) a secret-free snapshot of the app's state to paste
 /// into a bug report. The text is assembled by [DiagnosticsCollector] and, by
 /// construction, carries no password, token, `Authorization` header, or full
-/// authenticated URL — only host-only addresses, counts, and feature flags.
+/// authenticated URL - only host-only addresses, counts, and feature flags.
 class DiagnosticsSettingsSection extends ConsumerStatefulWidget {
   const DiagnosticsSettingsSection({super.key});
 

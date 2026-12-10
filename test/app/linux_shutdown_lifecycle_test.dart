@@ -276,7 +276,7 @@ void main() {
           reason: 'the control-command stream is closed, not closing');
     });
 
-    test('the database is closed — not closing — when shutdown completes',
+    test('the database is closed - not closing - when shutdown completes',
         () async {
       final ProviderContainer container = ProviderContainer(
         overrides: linuxLifecycleOverrides(audioPlayer: CountingAudioPlayer()),
@@ -320,7 +320,7 @@ void main() {
 
       // The disk-cache hook is gone: the same render is a plain network load.
       expect(artworkImageProvider(cover), isA<NetworkImage>());
-      // And so is the resolver hook — which closed over the now-disposed
+      // And so is the resolver hook - which closed over the now-disposed
       // container, so a leaked one would throw here instead of resolving.
       expect(
         artworkImageProvider(Uri.parse('subsonic-cover:1')),
@@ -428,7 +428,7 @@ void main() {
         overrides: linuxLifecycleOverrides(audioPlayer: player),
       );
 
-      // Read only the early startup surface — not the full bootstrap graph.
+      // Read only the early startup surface - not the full bootstrap graph.
       container.read(musicLibraryRepositoryProvider);
       container.read(playbackControllerProvider);
 

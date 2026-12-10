@@ -25,9 +25,9 @@ export '../../core/native/api/offline_files.dart' show OfflineFaults;
 /// The base directory is injected so tests can point it at a temp folder; the
 /// app uses `path_provider`'s application-support directory by default.
 ///
-/// Security: the cache file name is built only from the *non-secret* track id —
+/// Security: the cache file name is built only from the *non-secret* track id -
 /// sanitized to filename-safe characters so an odd id can't escape the offline
-/// directory — never from a token or an authenticated URL.
+/// directory - never from a token or an authenticated URL.
 class FileSystemOfflineFileStore implements OfflineFileStore {
   FileSystemOfflineFileStore({
     Future<Directory> Function()? directory,

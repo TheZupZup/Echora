@@ -57,7 +57,7 @@ RawCdToc sevenTrackAudioCd({Uint8List? cdText}) => tocOf(
       cdText: cdText,
     );
 
-/// The same seven audio tracks plus a data session — a CD-Extra.
+/// The same seven audio tracks plus a data session - a CD-Extra.
 ///
 /// The data track starts 126 000 frames in, which is *not* where the audio
 /// stops: the run-out, the second session's lead-in and its pre-gap sit in
@@ -147,7 +147,7 @@ List<Uint8List> cdTextPacksFor({
 }) {
   final List<int> stream = <int>[];
   // Where each item's text begins in the stream, so a pack can be stamped with
-  // the item it starts inside — which is what the decoder anchors on.
+  // the item it starts inside - which is what the decoder anchors on.
   final List<int> itemStarts = <int>[];
   for (final String text in texts) {
     itemStarts.add(stream.length);
@@ -168,7 +168,7 @@ List<Uint8List> cdTextPacksFor({
       }
     }
     // How much of this pack's text was carried in from earlier packs,
-    // saturating at 15 — the value a conforming mastering tool writes into
+    // saturating at 15 - the value a conforming mastering tool writes into
     // the low nibble of byte 3, and the one the decoder checks against its
     // own running count.
     final int carried = offset - itemStart;
@@ -261,7 +261,7 @@ Uint8List cdTextResponse(List<Uint8List> packs, {int? declaredLength}) {
 ///
 /// A block's sequence counter is shared by every pack type in it, so a disc
 /// that carries titles and then performers numbers them straight through. A
-/// gap means a pack went missing, which the decoder refuses — so a fixture
+/// gap means a pack went missing, which the decoder refuses - so a fixture
 /// that assembled two groups each starting at zero, or each starting at a
 /// guess, would be testing the wrong thing.
 List<Uint8List> cdTextBlockOf(List<List<Uint8List>> groups) {

@@ -91,7 +91,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
     }
 
     // Reuse the album grouping the Albums tab already memoized, instead of
-    // re-grouping the entire catalog on every build — that O(N) pass (base64
+    // re-grouping the entire catalog on every build - that O(N) pass (base64
     // key + sort per track) blocked the UI thread for seconds on large
     // libraries when opening a detail page. Only the per-album track list, a
     // single bounded filter, is derived here.
@@ -226,7 +226,7 @@ class _AlbumDetailScreenState extends ConsumerState<AlbumDetailScreen> {
 
   /// Desktop-width composition: a persistent album pane beside the scrolling
   /// track list. Both read the same `tracks` list and the same selection set,
-  /// so nothing here duplicates state — it is the single-column body, laid out.
+  /// so nothing here duplicates state - it is the single-column body, laid out.
   Widget _twoPaneBody(
     Album album,
     List<Track> tracks, {
@@ -358,8 +358,8 @@ class _AlbumHeader extends StatelessWidget {
   final ValueChanged<CollectionAction> onAction;
 
   /// Cover above the text rather than beside it. Used by the desktop pane,
-  /// which is tall and narrow — the reverse of the phone header's proportions
-  /// — so the cover gets the pane's full width instead of a 120 px thumbnail.
+  /// which is tall and narrow - the reverse of the phone header's proportions
+  /// - so the cover gets the pane's full width instead of a 120 px thumbnail.
   final bool stacked;
 
   @override

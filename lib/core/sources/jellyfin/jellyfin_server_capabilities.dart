@@ -5,7 +5,7 @@
 /// the user (and a bug report) can see "you're on an older, untested server" or
 /// "you're on a newer major version we haven't validated yet".
 ///
-/// It must never be used to branch request behavior — the endpoints Linthra
+/// It must never be used to branch request behavior - the endpoints Linthra
 /// uses (see [JellyfinEndpoints] and docs/servers/jellyfin-compatibility.md) are stable
 /// across the Jellyfin 10.x line and into Jellyfin 12, so there is no need for
 /// version-sniffing hacks, and adding them would be exactly the kind of fragile
@@ -65,13 +65,13 @@ enum JellyfinServerSupport {
 
   /// Newer than the newest tested **major** (e.g. Jellyfin 12, where Linthra is
   /// tested through the 10.x line). Forward-tolerant: Linthra allows it and
-  /// expects it to work — the endpoints it uses are stable and it never
-  /// version-branches — but the combination is not yet validated, so the user
+  /// expects it to work - the endpoints it uses are stable and it never
+  /// version-branches - but the combination is not yet validated, so the user
   /// is gently told to report any issues.
   newerUntested,
 
-  /// Older than the tested minimum. Linthra may still work — the endpoints it
-  /// uses are long-standing — but the combination is untested.
+  /// Older than the tested minimum. Linthra may still work - the endpoints it
+  /// uses are long-standing - but the combination is untested.
   untested,
 
   /// The version string was absent or unparseable, so support is unknown.
@@ -106,14 +106,14 @@ const JellyfinServerVersion kMinimumTestedJellyfinVersion =
 /// a server reporting major 12 or above is a forward jump Linthra has not yet
 /// validated. Like the floor, this is a conservative diagnostic boundary, never
 /// a gate: such a server is labelled [JellyfinServerSupport.newerUntested] (and
-/// the user is gently told streaming should still work) — never blocked — and
+/// the user is gently told streaming should still work) - never blocked - and
 /// it never changes which endpoints or parameters Linthra sends. Raise it only
 /// when a newer major has actually been tested.
 const int kMaximumTestedJellyfinMajor = 10;
 
 /// Classifies a reported [version] string into a [JellyfinServerSupport] band,
 /// using [kMinimumTestedJellyfinVersion] as the floor and
-/// [kMaximumTestedJellyfinMajor] as the forward ceiling. Diagnostic only — the
+/// [kMaximumTestedJellyfinMajor] as the forward ceiling. Diagnostic only - the
 /// result drives a calm note and the diagnostics report, never request
 /// behavior.
 JellyfinServerSupport jellyfinServerSupportFor(String? version) =>

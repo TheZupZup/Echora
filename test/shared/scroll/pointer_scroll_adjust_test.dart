@@ -138,7 +138,7 @@ void main() {
       (tester) async {
     // Fingers lifting from a trackpad look exactly like a pause, so a swipe
     // that stopped short of a notch must not be completed by an unrelated one
-    // later — the first would appear to do nothing and the second to overshoot.
+    // later - the first would appear to do nothing and the second to overshoot.
     final _HarnessState state = await _pump(tester);
 
     const Offset third = Offset(0, wheelNotchExtent / 3);
@@ -227,8 +227,8 @@ void main() {
     await tester.pump();
     await tester.pump();
 
-    // `adjusting` is deliberately still set — the control is wrong about
-    // itself — and the page must scroll anyway.
+    // `adjusting` is deliberately still set - the control is wrong about
+    // itself - and the page must scroll anyway.
     expect(state.adjusting, isTrue);
     await _scrollOver(tester, find.byKey(_elsewhere), const Offset(0, 53));
     expect(state.page.offset, 53);

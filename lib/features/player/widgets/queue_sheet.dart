@@ -193,13 +193,13 @@ class _ModalQueueSheetState extends ConsumerState<_ModalQueueSheet> {
 /// Reads the live [PlaybackState] (so it stays current while open) and shows,
 /// top to bottom: a header with Save/Clear actions, the played history, the
 /// current track, and the reorderable up-next list. Every edit goes through the
-/// [PlaybackController] — the same single source of truth the mini-player, Now
-/// Playing, Cast, and the media session use — so editing the queue here can
+/// [PlaybackController] - the same single source of truth the mini-player, Now
+/// Playing, Cast, and the media session use - so editing the queue here can
 /// never start a second, duplicate playback (local or cast). It only ever holds
 /// catalog [Track]s, never a resolved/authenticated stream URL.
 ///
-/// **History differs by host, on purpose.** As a sheet — which is what
-/// Android gets, at any window width — the history section is the current
+/// **History differs by host, on purpose.** As a sheet - which is what
+/// Android gets, at any window width - the history section is the current
 /// queue's own already-played prefix, unchanged: tapping a row steps back
 /// inside the queue. On a **desktop** pane the section is instead the session's
 /// bounded recent-playback history ([PlaybackHistory]), which survives the
@@ -229,7 +229,7 @@ class QueueSheet extends ConsumerWidget {
     // rebuild the entire sheet while it's open. The controller reuses the same
     // up-next/history list instances on a position tick (copyWith carries them
     // through), so this record compares equal and the sheet stays put; it
-    // rebuilds only on a real queue change — skip, reorder, add, remove, clear,
+    // rebuilds only on a real queue change - skip, reorder, add, remove, clear,
     // or a track change. The current-track equalizer still animates on
     // play/pause via [_CurrentTile]'s own nowPlayingProvider watch.
     final (Track?, List<Track>, List<Track>) queue = ref.watch(
@@ -397,7 +397,7 @@ class QueueSheet extends ConsumerWidget {
     final PlaylistRepository repository = ref.read(playlistRepositoryProvider);
     final AppLocalizations l10n = context.l10n;
     // Read the freshest full queue at tap time rather than capturing it in
-    // build — build now selects only the queue identity (see above), and a save
+    // build - build now selects only the queue identity (see above), and a save
     // is a one-off action, not a hot path.
     final PlaybackState state = ref.read(playbackControllerProvider).state;
     final List<Track> tracks = <Track>[
@@ -567,7 +567,7 @@ class _HistoryTile extends StatelessWidget {
 
 /// A track from the session's recent-playback history.
 ///
-/// Tapping it plays that song again through the normal path — the queue if it
+/// Tapping it plays that song again through the normal path - the queue if it
 /// is still in it, the ordinary play path otherwise (see
 /// [playFromRecentHistory]). The row carries a catalog [Track] and nothing
 /// else, so a replay always resolves a fresh playable source.
@@ -652,8 +652,8 @@ class _RecentHistoryFootnote extends StatelessWidget {
 ///
 /// Stateful for one reason: keyboard reordering. A pointer drag carries the row
 /// under the pointer, so the framework keeps the gesture aimed at the right
-/// track by itself. A keyboard move is a jump instead — the list rebuilds with
-/// the moved track a row away — so focus has to be handed to the row it landed
+/// track by itself. A keyboard move is a jump instead - the list rebuilds with
+/// the moved track a row away - so focus has to be handed to the row it landed
 /// on, or a second Ctrl+Arrow would move whatever slid into the old position.
 ///
 /// The focus nodes are per *position*, not per track, which is what makes that
@@ -688,7 +688,7 @@ class _UpNextListState extends ConsumerState<_UpNextList> {
   }
 
   /// Moves the up-next track at [from] to [to] (both 0-based into up-next,
-  /// [to] being the destination after removal — the index a normalised
+  /// [to] being the destination after removal - the index a normalised
   /// reorderable list reports, and the one [PlaybackQueue.reorderUpNext] takes).
   ///
   /// Out-of-range moves are dropped here as well as in the queue model, so a
@@ -703,7 +703,7 @@ class _UpNextListState extends ConsumerState<_UpNextList> {
   }
 
   /// Moves the track the handle on row [rowIndex] belongs to by [delta]
-  /// positions — the keyboard and screen-reader route.
+  /// positions - the keyboard and screen-reader route.
   void _moveBy(int rowIndex, int delta) {
     final int from = _walk.sourceFor(rowIndex);
     final int to = from + delta;
@@ -758,7 +758,7 @@ class _UpNextListState extends ConsumerState<_UpNextList> {
 }
 
 /// An upcoming track: tap to play now, an X to remove it from the queue, and a
-/// drag handle to reorder. Removing only drops the queue entry — it never
+/// drag handle to reorder. Removing only drops the queue entry - it never
 /// deletes the track from the library or its offline copy.
 class _UpNextTile extends StatelessWidget {
   const _UpNextTile({

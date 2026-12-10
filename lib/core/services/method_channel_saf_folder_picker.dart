@@ -6,7 +6,7 @@ import 'folder_picker_service.dart';
 
 /// A [FolderPickerService] that opens Android's Storage Access Framework folder
 /// chooser through the native SAF method channel and returns the picked
-/// `content://` tree URI — with its read grant persisted by the native side.
+/// `content://` tree URI - with its read grant persisted by the native side.
 ///
 /// This exists because the `file_picker` plugin's `getDirectoryPath` resolves an
 /// Android folder pick to a raw `/storage/...` filesystem path (and takes no
@@ -16,7 +16,7 @@ import 'folder_picker_service.dart';
 /// the scan through the content resolver (`SafDocumentScanner`), the only path
 /// scoped storage actually allows.
 ///
-/// Off Android — or when the native handler isn't registered — it returns `null`
+/// Off Android - or when the native handler isn't registered - it returns `null`
 /// (treated as "no selection") so callers can fall back to another picker.
 class MethodChannelSafFolderPicker implements FolderPickerService {
   const MethodChannelSafFolderPicker();

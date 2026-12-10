@@ -46,7 +46,7 @@ class _MaintainingMetadataReader
   Map<String, LocalAudioMetadata> byPath;
 
   /// One entry per sweep, so a test can tell "never asked" from "asked with
-  /// the wrong set" — and can see a superseded scan not sweeping at all.
+  /// the wrong set" - and can see a superseded scan not sweeping at all.
   final List<Set<Uri>> sweeps = <Set<Uri>>[];
 
   @override

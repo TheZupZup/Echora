@@ -192,7 +192,7 @@ jobs:
       # Same before/after gh run list pattern as the Android dispatch above,
       # applied to linux-desktop-build.yml. This tag was already pushed and
       # the Release already created by the "Create annotated tag and GitHub
-      # Release" step, both done with this job's own GITHUB_TOKEN — which is
+      # Release" step, both done with this job's own GITHUB_TOKEN - which is
       # exactly why a plain push/release event can't be relied on to start
       # the Linux workflow (GITHUB_TOKEN-authored events generally don't
       # trigger new runs; workflow_dispatch is the documented exception), so
@@ -259,7 +259,7 @@ jobs:
       # instead of extracting the native tarball and installing its runtime
       # dependencies by hand. flatpak-build.yml checks out the exact tag,
       # verifies the release metadata at it, builds and launches the package,
-      # exports the bundle and attaches it — see docs/distribution/release-process.md §4b.
+      # exports the bundle and attaches it - see docs/distribution/release-process.md §4b.
       - name: Dispatch Flatpak release build
         id: dispatch-flatpak
         env:
@@ -379,7 +379,7 @@ jobs:
           sudo apt-get update || echo 'apt-get update was incomplete; the install below decides'
           sudo apt-get install -y --no-install-recommends flatpak ostree
 
-      # The assets exist — this asks what is inside them. Casting is withheld
+      # The assets exist - this asks what is inside them. Casting is withheld
       # from shipped builds while a reported security issue is resolved
       # (lib/core/services/cast/cast_containment.dart), and the check that
       # matters for a release is not "the tree was contained when CI ran" but
@@ -389,7 +389,7 @@ jobs:
       #
       # It also records every asset's SHA-256 in the job summary, so the release
       # has an auditable list of exactly which bytes were verified. The script
-      # fails closed and its limits are in its docstring — it is evidence about
+      # fails closed and its limits are in its docstring - it is evidence about
       # the shipped artifact, not a proof that the binary cannot cast.
       - name: Verify the published artifacts carry the Cast containment
         env:

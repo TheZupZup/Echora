@@ -10,7 +10,7 @@ import 'remote_sync_result.dart';
 ///
 /// The UI reads from [playlistsStream] / [getAllPlaylists] and edits through the
 /// explicit operations below, never touching the backing store (or Jellyfin)
-/// directly — mirroring how the player reads a `PlaybackState` and never the
+/// directly - mirroring how the player reads a `PlaybackState` and never the
 /// audio engine. Editing operations persist locally first; an implementation may
 /// additionally mirror the change to a server best-effort (see
 /// [refreshFromRemote]), but a server failure never throws out of these methods.
@@ -108,8 +108,8 @@ abstract interface class PlaylistRepository {
   Future<PlaylistSyncResult> refreshFromRemote({PlaylistSource? source});
 
   /// Drops server-synced (remote-source) playlists, keeping local-only ones.
-  /// Called on sign-out so one account's imported playlists can't linger — or be
-  /// confused with a different account's — after disconnecting.
+  /// Called on sign-out so one account's imported playlists can't linger - or be
+  /// confused with a different account's - after disconnecting.
   ///
   /// Pass [source] to drop only that provider's synced playlists, leaving
   /// another still-connected provider's untouched; omit it to drop every

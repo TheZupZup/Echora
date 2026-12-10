@@ -17,8 +17,8 @@ import '../../core/repositories/play_history_store.dart';
 /// the provider-namespaced [Track.uri] (`jellyfin:101`, a local path) so two
 /// providers' same-id tracks keep separate counts.
 ///
-/// Privacy: only that uri, counts, and timestamps are written — the same
-/// identity the catalog and "recently added" store persist — never a token or
+/// Privacy: only that uri, counts, and timestamps are written - the same
+/// identity the catalog and "recently added" store persist - never a token or
 /// an authenticated stream URL, so the document can never carry a secret, and it
 /// stays on the device.
 class SharedPreferencesPlayHistoryStore implements PlayHistoryStore {

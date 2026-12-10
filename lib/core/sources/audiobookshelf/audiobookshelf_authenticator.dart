@@ -10,7 +10,7 @@ import 'audiobookshelf_server_url.dart';
 /// (a future `AudiobookshelfSessionStore`, out of scope for this PR) and from
 /// library fetching (the client's `fetchLibraries`): it validates the URL and
 /// asks the [AudiobookshelfClient] to authenticate. It does not persist
-/// anything — the caller decides whether/where to store the session — so
+/// anything - the caller decides whether/where to store the session - so
 /// this stays a pure coordinator that's trivial to test with a fake client.
 ///
 /// The password is passed straight through to the one auth call and is never

@@ -19,7 +19,7 @@ import 'package:linthra/features/player/player_screen.dart';
 import '../player/fake_playback_controller.dart';
 import 'fake_music_library_repository.dart';
 
-/// A window wide enough for three panes — rail, grid, detail — keeps the grid
+/// A window wide enough for three panes - rail, grid, detail - keeps the grid
 /// on screen while an album is open, so browsing a shelf of albums is a click
 /// each rather than a click and a trip back. Narrower windows push the same
 /// screen as a route, which is the phone behaviour and stays untouched.
@@ -172,7 +172,7 @@ void main() {
       tester.view.physicalSize = _narrowWindow;
       await tester.pumpAndSettle();
 
-      // Just the grid, at its narrow-window layout — and still on the Albums
+      // Just the grid, at its narrow-window layout - and still on the Albums
       // tab, not thrown back anywhere.
       expect(find.text('Song 0'), findsNothing);
       expect(find.text('Discovery'), findsWidgets);

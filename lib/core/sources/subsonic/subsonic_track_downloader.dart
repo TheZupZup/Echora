@@ -12,9 +12,9 @@ import 'subsonic_track_mapper.dart';
 
 /// The [RemoteTrackDownloader] for Subsonic/Navidrome tracks.
 ///
-/// Resolves the authenticated original-file download URL only at fetch time —
+/// Resolves the authenticated original-file download URL only at fetch time -
 /// through the live signed-in [SubsonicStreamSource], read via a getter so
-/// signing in or out is picked up without a rebuild — then fetches the bytes
+/// signing in or out is picked up without a rebuild - then fetches the bytes
 /// over HTTP. The URL, and the salt+token woven into it, never leave [fetch]:
 /// not stored, not returned, and not placed in any thrown error (a transport
 /// failure is re-raised as a generic message so a `ClientException` carrying the

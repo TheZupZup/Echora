@@ -7,7 +7,7 @@ docs reference this document rather than restating the plan.
 > **Linthra is now on F-Droid.** The accepted F-Droid build is
 > `0.1.0-alpha.40+100040`; F-Droid builds it from source at the git tag and signs
 > with its own key. The **next clean release should be the stable `v0.1.1`**
-> (`pubspec.yaml` version `0.1.1+101999` — see the *Next release* checklist just
+> (`pubspec.yaml` version `0.1.1+101999` - see the *Next release* checklist just
 > below, and §1 for the encoding). Pushing a `v*` tag still builds the
 > GitHub-Release artifacts automatically: **alpha/beta/rc** tags can create a
 > GitHub **pre-release** and attach the APK/AAB; a **stable** tag attaches only to
@@ -15,7 +15,7 @@ docs reference this document rather than restating the plan.
 > **Writing the release notes stays manual.** F-Droid signs and publishes its own
 > builds; this repo never publishes to a store or pushes to fdroiddata.
 
-## Next release: `v0.1.1` — F-Droid-compatible quick checklist
+## Next release: `v0.1.1` - F-Droid-compatible quick checklist
 
 Linthra is already on F-Droid (accepted `0.1.0-alpha.40+100040`), so every future
 release must keep the version **monotonic** and the GitHub-Release **asset names
@@ -31,7 +31,7 @@ sections below are the full reference.
 | `lib/core/app_info.dart` `_devVersionName` | `0.1.1` |
 | Fastlane changelog | `fastlane/metadata/android/en-US/changelogs/101999.txt` |
 | versionCode (universal / base) | `101999` |
-| versionCode (per-ABI — what F-Droid publishes) | `1019991` / `1019992` / `1019993` (armeabi-v7a / arm64-v8a / x86_64) |
+| versionCode (per-ABI - what F-Droid publishes) | `1019991` / `1019992` / `1019993` (armeabi-v7a / arm64-v8a / x86_64) |
 
 `101999` is the canonical encoding of `0.1.1` from `tool/version_from_tag.dart`
 (`MAJOR*10_000_000 + MINOR*100_000 + PATCH*1_000 + 999` for a stable release; see
@@ -57,23 +57,23 @@ that order, so Android and F-Droid both accept it as an update:
 **Invariants that must hold before tagging**
 
 - [ ] `pubspec.yaml` (`0.1.1+101999`) and `lib/core/app_info.dart`
-      (`_devVersionName = '0.1.1'`) are bumped **together, in the same commit** —
+      (`_devVersionName = '0.1.1'`) are bumped **together, in the same commit** -
       they must stay in sync.
 - [ ] **Version-drift tests pass:** `flutter test
       test/core/app_info_version_test.dart` (also run by CI). It fails if the two
       files disagree, or if the `versionCode` is not the canonical encoding of the
       `versionName`.
-- [ ] **`pubspec.lock` stays committed** (it is tracked — do **not** re-ignore
+- [ ] **`pubspec.lock` stays committed** (it is tracked - do **not** re-ignore
       it). F-Droid runs `flutter pub get --enforce-lockfile`, which needs the
       committed, in-sync lockfile (this is exactly why `alpha.40` was cut).
       Regenerate it with pinned Flutter `3.47.5` only if dependencies changed.
-- [ ] The **tag is created from `main`**, on the merged version-bump commit —
+- [ ] The **tag is created from `main`**, on the merged version-bump commit -
       never from a feature branch, and never before the bump PR is merged.
 - [ ] **Do not rewrite or move old tags**, and **do not replace old GitHub-Release
       assets.** Tags and published assets are immutable to F-Droid mirrors and
       Android updaters; if a tag is wrong, skip to the next version.
 - [ ] **Signing (GitHub-Release channel):** a stable tag **requires** the
-      `LINTHRA_*` signing secrets — the tag build fails fast without them (no
+      `LINTHRA_*` signing secrets - the tag build fails fast without them (no
       debug-key fallback, unlike alphas). F-Droid signs its own builds and needs
       none. Configure the secrets before tagging.
 - [ ] **Verify the Release assets before assuming F-Droid can update.** A stable
@@ -95,7 +95,7 @@ linthra-v%v-x86_64-release-signed.apk        ->  linthra-v0.1.1-x86_64-release-s
 names assets `linthra-<tag>-…`, so they only line up when the tag is exactly
 `v` + versionName (`v0.1.1`). Keep the `vX.Y.Z` tag shape.
 
-**If fdroiddata ever needs a manual edit** (the normal path is automatic —
+**If fdroiddata ever needs a manual edit** (the normal path is automatic -
 `AutoUpdateMode: Version` + `UpdateCheckMode: Tags`; see §5): a `Builds` entry's
 `commit:` field must be the **full 40-character commit SHA** behind the tag,
 **not** the tag name. Resolve it with:
@@ -109,11 +109,11 @@ git rev-list -n 1 v0.1.1
 **`pubspec.yaml` is the single source of truth for the version; each release
 bumps it to match the tag.** Its `version: <versionName>+<versionCode>` feeds
 Android's `versionName`/`versionCode` *and* the in-app display alike, for **every**
-build — a plain `flutter build` locally, in CI, and on F-Droid. The release tag
+build - a plain `flutter build` locally, in CI, and on F-Droid. The release tag
 must match it, and CI **fails the build** if they disagree (§4), so the tag,
 `pubspec.yaml`, the APK/AAB metadata, and the in-app version can never drift. To
 cut a release you bump the version in `pubspec.yaml` (and its in-app mirror) and
-tag the matching version (§3) — there are no per-release `--build-name`/
+tag the matching version (§3) - there are no per-release `--build-name`/
 `--build-number` flags to pass anywhere.
 
 ```
@@ -186,9 +186,9 @@ the build** (see "Malformed tags" below) instead of shipping guessed metadata.
 > response to the F-Droid maintainer's feedback on MR !39329 ("Please host
 > per-abi apks in github release and add binary to every version").
 
-> **Note — the encoding intentionally jumps from the legacy hand-numbered
+> **Note - the encoding intentionally jumps from the legacy hand-numbered
 > codes.** Alphas through `0.1.0-alpha.15` used `versionCode = N` (so `+15`).
-> The first encoded build, `v0.1.0-alpha.16`, is `100016` — far larger than `15`,
+> The first encoded build, `v0.1.0-alpha.16`, is `100016` - far larger than `15`,
 > so it is still a strict increase (Android only requires monotonicity; gaps are
 > fine). F-Droid changelog files are named by `versionCode`, so new entries live
 > at `fastlane/metadata/android/en-US/changelogs/<encoded code>.txt` (e.g.
@@ -200,18 +200,18 @@ The encoding rules live in **`tool/version_from_tag.dart`**, exercised by
 **verify** the tag matches `pubspec.yaml` (§4); and
 `test/core/app_info_version_test.dart` uses it to confirm `pubspec.yaml`'s
 `versionCode` is the canonical encoding of its `versionName`. Nothing bakes the
-version in from the tag — `pubspec.yaml` carries it.
+version in from the tag - `pubspec.yaml` carries it.
 
 ### In-app version (`AppInfo.version`)
 
 Settings/About, the diagnostics / "Report a bug" output, and the Jellyfin
 client-version header all read `AppInfo.version` in `lib/core/app_info.dart`.
-For **every** build — local, CI release, and F-Droid — it resolves to
+For **every** build - local, CI release, and F-Droid - it resolves to
 `AppInfo._devVersionName`, a `const` that mirrors `pubspec.yaml`'s `versionName`,
 so the in-app version always matches the released APK/AAB.
 `test/core/app_info_version_test.dart` **fails CI** if `_devVersionName` drifts
 from `pubspec.yaml`, or if `pubspec.yaml`'s `versionCode` is not the canonical
-encoding of its `versionName` — so the two files (and the tag) can never diverge.
+encoding of its `versionName` - so the two files (and the tag) can never diverge.
 
 A runtime package-metadata plugin was deliberately avoided: the `const` keeps
 `AppInfo.version` resolvable without a plugin and uses the *same* value the
@@ -222,7 +222,7 @@ builds need it nowhere.
 
 ### Rules
 
-- `versionCode` **increases monotonically** by construction — never reuse or
+- `versionCode` **increases monotonically** by construction - never reuse or
   decrease it. Android refuses to install an update with an equal/lower code, and
   F-Droid relies on it to order versions.
 - `versionName` follows SemVer. Pre-1.0, treat `0.y.z` as "still early; the API
@@ -232,7 +232,7 @@ builds need it nowhere.
 
 ### Malformed tags
 
-The build **fails fast** — before producing any artifact — when the tag is not a
+The build **fails fast** - before producing any artifact - when the tag is not a
 supported release tag, **or when `pubspec.yaml` does not match the tag** (§4).
 The "Verify the tag matches pubspec.yaml" step runs `tool/version_from_tag.dart`,
 which exits non-zero for, e.g.:
@@ -243,8 +243,8 @@ which exits non-zero for, e.g.:
 - fields outside the encodable range (`v0.100.0`, `v0.1.0-alpha.300`).
 
 The error names the offending tag (or the `pubspec.yaml` mismatch) and the
-expected value. Fix it — bump `pubspec.yaml` to match, or delete the bad tag and
-push a corrected one — and re-run; nothing stale is ever published.
+expected value. Fix it - bump `pubspec.yaml` to match, or delete the bad tag and
+push a corrected one - and re-run; nothing stale is ever published.
 
 ### Manual builds vs. tag builds
 
@@ -268,7 +268,7 @@ drift test enforces they agree), then tag:
 That's the whole version change. `test/core/app_info_version_test.dart` fails CI
 if the two drift, or if the `versionCode` is not the canonical encoding of the
 `versionName` (preview it with `tool/version_from_tag.dart`). There is **no
-generated version file** and **no `--build-name`/`--build-number` to pass** — the
+generated version file** and **no `--build-name`/`--build-number` to pass** - the
 tag (§2) just has to match what you put in `pubspec.yaml`.
 
 ## 2. Tagging
@@ -289,28 +289,28 @@ F-Droid (and our own release tracking) builds from a **git tag**.
   tagging (§3); the tag build verifies the match and fails fast if they diverge
   (§4). Because `pubspec.yaml` now tracks the tag in lockstep, F-Droid
   auto-detects new releases (`AutoUpdateMode: Version`, `UpdateCheckMode: Tags`)
-  instead of needing a manual `Builds` entry per release — see
+  instead of needing a manual `Builds` entry per release - see
   [F-Droid build recipe planning & reproducible-build notes §2](f-droid/build-recipe.md#2-expected-f-droid-metadata-repo-fields).
 - Tag only commits where CI is green **and** generated files are current (§3).
 
 ## 3. Pre-tag checklist
 
-Every release requires three version-linked actions — **bump `pubspec.yaml`**,
-**add the Fastlane changelog**, and **tag the matching version** — plus the usual
+Every release requires three version-linked actions - **bump `pubspec.yaml`**,
+**add the Fastlane changelog**, and **tag the matching version** - plus the usual
 green-CI / generated-files hygiene. The flow below is the *safe* order; doing
 the version bump in a merged PR **before** creating the tag is what stops the
 "tag pushed against a stale `pubspec.yaml`" failure mode that wasted
 `v0.1.0-alpha.35`.
 
-### Recommended flow — `Prepare release bump` workflow
+### Recommended flow - `Prepare release bump` workflow
 
 The fast path is the manual **Prepare release bump** GitHub Action
 (`.github/workflows/prepare-release-bump.yml`). It runs the same edits a
-contributor would do by hand — pubspec, in-app mirror, Fastlane changelog,
-F-Droid metadata, AppStream release entry — and opens a draft PR. It does NOT create the tag and does
+contributor would do by hand - pubspec, in-app mirror, Fastlane changelog,
+F-Droid metadata, AppStream release entry - and opens a draft PR. It does NOT create the tag and does
 NOT publish a release; those still happen manually after the PR is merged.
 
-1. **Run the workflow** — GitHub Actions ▸ *Prepare release bump* ▸ *Run workflow*.
+1. **Run the workflow** - GitHub Actions ▸ *Prepare release bump* ▸ *Run workflow*.
    Enter the **version name** (e.g. `0.1.1`, no leading `v`, no `+versionCode`),
    and paste a hand-written **changelog text**. For a **stable** release (e.g.
    `v0.1.1`) do **not** leave the changelog empty: the empty-input default is an
@@ -323,13 +323,13 @@ NOT publish a release; those still happen manually after the PR is merged.
 2. **Review the generated PR** (`chore(release): prepare v0.1.0-alpha.37`).
    Confirm the computed `versionCode`, the updated files, and the changelog
    body. Edit the changelog in the PR if you want to refine it.
-3. **Wait for CI green** — `flutter analyze`, `flutter test`, formatting all run
+3. **Wait for CI green** - `flutter analyze`, `flutter test`, formatting all run
    against the bump, including the version-drift test.
 4. **Merge the PR** into `main`. Do **not** tag yet.
 5. **Confirm** that `main`'s `pubspec.yaml` now reads
    `version: 0.1.0-alpha.37+100037`.
 6. **Draft/publish the GitHub Release** with tag `v0.1.0-alpha.37` targeting
-   `main`. (Or push the annotated tag from git, then add notes — see §4.)
+   `main`. (Or push the annotated tag from git, then add notes - see §4.)
 7. **Watch the Android Release Build** workflow on the pushed tag; install the
    resulting APK and smoke-test.
 8. **Update `fdroiddata`** to the new tag/version if the F-Droid submission has
@@ -341,7 +341,7 @@ NOT publish a release; those still happen manually after the PR is merged.
 
 > **The workflow never creates the tag.** The tag is created only after the
 > bump PR is merged. Never publish a release tag before the bump PR is
-> merged — that is exactly the "lost-tag" failure mode the warnings below
+> merged - that is exactly the "lost-tag" failure mode the warnings below
 > describe. If a wrong tag was pushed, skip to the next version.
 
 The workflow refuses to run when the tag already exists locally or on origin,
@@ -351,7 +351,7 @@ would be overwritten without `--force-changelog` (`--keep-changelog` leaves
 written notes alone instead, for a re-run that only has to fix the other
 metadata). See
 [scripts/prepare_release_bump.py](../../scripts/prepare_release_bump.py) for the
-full safety list — that is the same script the workflow invokes, so you can
+full safety list - that is the same script the workflow invokes, so you can
 run it locally:
 
 ```sh
@@ -370,8 +370,8 @@ month's version cannot reach Flathub quietly.
 
 ### Manual flow (the long form)
 
-If you prefer to bump everything by hand — or if the workflow doesn't fit your
-PR — the steps below are what `prepare_release_bump.py` automates. They remain
+If you prefer to bump everything by hand - or if the workflow doesn't fit your
+PR - the steps below are what `prepare_release_bump.py` automates. They remain
 the canonical source of truth for what the bump must contain.
 
 1. **Choose the version** = the tag you will push, e.g. `v0.1.0-alpha.31`.
@@ -383,17 +383,17 @@ the canonical source of truth for what the bump must contain.
    # LINTHRA_VERSION_CODE=100031
    ```
 
-2. **Bump the version in `pubspec.yaml` (and its in-app mirror)** — in one
+2. **Bump the version in `pubspec.yaml` (and its in-app mirror)** - in one
    commit on a PR, since a drift test enforces they agree:
    - `pubspec.yaml` → `version: 0.1.0-alpha.31+100031` (the `versionName` plus the
      canonical `versionCode` from step 1).
    - `lib/core/app_info.dart` → `AppInfo._devVersionName = '0.1.0-alpha.31'`.
 
-   This is **required** — it is the version the release (and F-Droid) ships.
+   This is **required** - it is the version the release (and F-Droid) ships.
    `test/core/app_info_version_test.dart` fails CI if the two files drift or if
    the `versionCode` is not the canonical encoding of the `versionName`.
 3. **Add the Fastlane changelog** named by that `versionCode` at
-   `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` — e.g.
+   `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` - e.g.
    `100031.txt`. Keep it short and factual; this is what F-Droid shows. A longer
    GitHub-Release body can live under `docs/release-notes/vX.Y.Z*.md` (see the
    [v0.1.0-alpha.9 notes](../release-notes/v0.1.0-alpha.9.md)); the version inside
@@ -407,11 +407,11 @@ the canonical source of truth for what the bump must contain.
    GNOME Software, KDE Discover and Flathub show for the installed app. Verify
    the whole set agrees with `python3 scripts/check_release_metadata_sync.py`.
 5. **Open the version-bump PR and wait for CI green**
-   (`flutter analyze`, `flutter test`, formatting) — this includes the
+   (`flutter analyze`, `flutter test`, formatting) - this includes the
    version-drift test from step 2.
-6. **Confirm licensing** is still accurate if dependencies changed — re-run the
+6. **Confirm licensing** is still accurate if dependencies changed - re-run the
    [dependency & license audit](../audits/dependency-licenses.md).
-7. **Merge the version-bump PR.** Do **not** tag yet — see the warning box
+7. **Merge the version-bump PR.** Do **not** tag yet - see the warning box
    below.
 8. **Pull latest `main` locally** so the tag points at the merged bump:
 
@@ -420,7 +420,7 @@ the canonical source of truth for what the bump must contain.
    git pull origin main
    ```
 
-9. **Run the release preflight script** — the same script the GitHub release
+9. **Run the release preflight script** - the same script the GitHub release
     workflow runs, so any mismatch fails locally with the same wording instead
     of wasting a tag:
 
@@ -433,13 +433,13 @@ the canonical source of truth for what the bump must contain.
     #   git push origin v0.1.0-alpha.31
     ```
 
-    The preflight is pure bash — it needs **no** Flutter/Dart toolchain. It
+    The preflight is pure bash - it needs **no** Flutter/Dart toolchain. It
     checks the same things CI checks: tag shape, canonical `versionCode`,
-    `pubspec.yaml` `version:`, and (locally — CI's `flutter test` already
+    `pubspec.yaml` `version:`, and (locally - CI's `flutter test` already
     covers it) `AppInfo._devVersionName`. On any mismatch it prints the
     pushed tag, the expected `pubspec.yaml` version, the actual `pubspec.yaml`
     version, and the exact fix; nothing is tagged.
-10. **Create the annotated tag (§2)** — `vX.Y.Z(-suffix.N)` must equal the
+10. **Create the annotated tag (§2)** - `vX.Y.Z(-suffix.N)` must equal the
     `versionName` you set in `pubspec.yaml` (step 2). The tag build re-verifies
     the match (§4) and fails fast if they diverge.
 
@@ -458,17 +458,17 @@ the canonical source of truth for what the bump must contain.
 >
 > * **Never push the tag before the version-bump PR is merged into `main`.**
 >   If `pubspec.yaml` still lists the previous version when the tag lands, the
->   release workflow's preflight will refuse to build — and the workflow
+>   release workflow's preflight will refuse to build - and the workflow
 >   summary will say so explicitly ("Version mismatch: release was not
 >   built.") so it is not confused with an APK build failure.
 > * **Never reuse or move an already-pushed release tag.** Tags are immutable
 >   to downstream consumers (Android updaters, F-Droid mirrors, GitHub Release
->   pages). If a wrong tag was pushed, **skip to the next version** — bump
+>   pages). If a wrong tag was pushed, **skip to the next version** - bump
 >   `pubspec.yaml` again, merge, and tag `v0.1.0-alpha.<N+1>`. The skipped
 >   version stays unbuilt; that is the safe outcome.
 > * **The git tag does NOT include the `+versionCode`.** It looks like
 >   `v0.1.0-alpha.31`. `pubspec.yaml`'s `version:` **does** include
->   `+versionCode` — `0.1.0-alpha.31+100031` — and the canonical encoding
+>   `+versionCode` - `0.1.0-alpha.31+100031` - and the canonical encoding
 >   from `tool/version_from_tag.dart` is what `+` must contain.
 > * **A tag/pubspec mismatch is "release was not built"**, not an APK build
 >   failure. The preflight step fails *before* `flutter build` runs, so
@@ -482,7 +482,7 @@ Pushing a `v*` tag starts the build. The **Android Release Build** workflow
 tag, **verifies that `pubspec.yaml` matches the tag** (§1; it fails fast on a
 mismatch or a malformed tag, before any build), builds the APK/AAB with the
 `pubspec.yaml` version, verifies the built APK carries it, and attaches them to a
-GitHub Release. **Writing the release notes stays manual** — the workflow never
+GitHub Release. **Writing the release notes stays manual** - the workflow never
 authors production notes, publishes to a store, or submits to F-Droid. It listens
 only to the tag `push` (not to `release: published`), so a tag builds exactly
 once. See [docs/distribution/release-signing.md](release-signing.md) for the signing
@@ -495,7 +495,7 @@ The attachment behavior depends on whether the tag is a **pre-release**:
   artifacts to a GitHub **pre-release**. If no Release exists for the tag yet,
   the workflow **creates one as a pre-release** with placeholder notes (edit
   them afterwards). Debug-signed artifacts are clearly named and labeled as
-  **testing-only** builds — never as a production release.
+  **testing-only** builds - never as a production release.
 - **Stable tags** (e.g. `v1.0.0`) **require release signing**. If the
   `LINTHRA_*` secrets are missing, the tag build **fails fast** rather than
   shipping a debug-signed build. Stable assets are only uploaded to a Release
@@ -527,7 +527,7 @@ APK.
 > (plus the universal `linthra-v%v-release-signed.apk` / `.aab`). These names must
 > stay stable across releases, and the tag must be exactly `v` + versionName for
 > them to line up. **Never replace or rename the assets on an already-published
-> Release** — F-Droid and sideload users resolve these exact URLs.
+> Release** - F-Droid and sideload users resolve these exact URLs.
 
 ### Recommended flow for an alpha/beta/rc pre-release (fully automatic)
 
@@ -544,11 +544,11 @@ APK.
 ### Recommended flow for a stable release (notes written first)
 
 1. Ensure generated files are current (§3) and `pubspec.yaml` matches the tag.
-2. Configure the `LINTHRA_*` keystore secrets — **required** for stable tags
+2. Configure the `LINTHRA_*` keystore secrets - **required** for stable tags
    (the tag build fails without them).
 3. In the GitHub UI, **create the Release** against a **new** stable tag
    `vX.Y.Z` **targeting `main`**, write the notes. Creating the Release on a new
-   tag also creates and pushes that tag — so `main` must already carry the merged
+   tag also creates and pushes that tag - so `main` must already carry the merged
    version bump (§3).
 4. That tag push triggers **Android Release Build** automatically. When it
    finishes, the **release-signed** APK/AAB are attached to the Release.
@@ -556,7 +556,7 @@ APK.
    update.** A stable tag does **not** auto-create a pre-release the way an
    alpha/beta/rc tag does, so if the Release did not already exist (or the signing
    secrets were missing) nothing is attached. Confirm all five
-   F-Droid-referenced assets are present by name — the three per-ABI
+   F-Droid-referenced assets are present by name - the three per-ABI
    `linthra-v%v-<abi>-release-signed.apk` plus the universal
    `linthra-v%v-release-signed.apk` / `.aab` (see the asset-name box above). Only
    once they are attached do F-Droid's `binary:` URLs resolve.
@@ -591,15 +591,15 @@ The Linux tarball is **not** wired to a `push: tags` or `release: published`
 event. Both would be unreliable here: Linthra's official release path pushes
 tags and creates Releases using the workflow's own `GITHUB_TOKEN`, and GitHub
 documents that events produced by `GITHUB_TOKEN` generally do **not** start
-new workflow runs — `workflow_dispatch` (and `repository_dispatch`) are the
+new workflow runs - `workflow_dispatch` (and `repository_dispatch`) are the
 documented exceptions. `android-release-build.yml` already works around this
 exact limitation for the Android build (see §4); the Linux tarball reuses the
 same mechanism instead of assuming a tag push or Release event will fire
 anything.
 
 [`.github/workflows/linux-desktop-build.yml`](../../.github/workflows/linux-desktop-build.yml)
-— the same workflow that already builds and validates Linux on every PR and
-push to `main` — gains an optional `workflow_dispatch` input, `release_tag`.
+- the same workflow that already builds and validates Linux on every PR and
+push to `main` - gains an optional `workflow_dispatch` input, `release_tag`.
 Left empty (or on a plain PR/push), the workflow behaves exactly as before.
 Set to an existing Release tag, it builds at that exact tag and attaches the
 archive to that Release:
@@ -607,8 +607,8 @@ archive to that Release:
 - **`build-linux`** (unchanged on PRs/`main`) first validates `release_tag`
   when one is supplied: checks its shape, then confirms via the GitHub API
   that a Release for it actually exists (a malformed or nonexistent tag fails
-  here, before any build starts). It then checks out **that exact tag** —
-  never `main` or whatever ref happens to be at the tip — and runs the full
+  here, before any build starts). It then checks out **that exact tag** -
+  never `main` or whatever ref happens to be at the tip - and runs the full
   existing gate unchanged: format, analyze, the whole `flutter test` suite,
   the runner-configuration check (`scripts/check_linux_runner.py`), the
   runner tooling test, the native audio lifecycle smoke (a real
@@ -617,7 +617,7 @@ archive to that Release:
   `flutter build linux --release`, and a check that the executable, the
   Flutter engine library, and the assets directory all exist. The full
   quality suite is deliberately **not** skipped for a release build even
-  though `main`'s own CI already ran it — a tag can in principle be cut from
+  though `main`'s own CI already ran it - a tag can in principle be cut from
   a commit that never went through `pull_request` CI, and re-running here is
   cheaper than maintaining a second, leaner job that could quietly drift from
   this one.
@@ -635,15 +635,15 @@ Only this second job is granted `contents: write` (scoped to itself); every
 other trigger of this workflow, including fork PRs and a plain no-tag manual
 run, stays `contents: read`.
 
-**Who dispatches it — the two official-release paths:**
+**Who dispatches it - the two official-release paths:**
 
 - **Stable releases** (`/publish-stable vX.Y.Z`, `publish-stable-release.yml`):
   after creating the tag and the GitHub Release, the workflow
   `gh workflow run`s `linux-desktop-build.yml` with `release_tag=vX.Y.Z`
   (the exact same before/after `gh run list` pattern already used to find the
   dispatched Android run), then `gh run watch ... --exit-status`s it. **A
-  failed Linux build fails the publish workflow** — the same as a failed
-  Android build already does — and the final "Verify every public Release
+  failed Linux build fails the publish workflow** - the same as a failed
+  Android build already does - and the final "Verify every public Release
   asset" step requires `Linthra-vX.Y.Z-linux-x64.tar.gz` alongside the signed
   APK/AAB, so a stable Release is never reported published/verified with a
   missing Linux asset.
@@ -653,9 +653,9 @@ run, stays `contents: read`.
         ↓
   publish-stable-release.yml creates the tag + GitHub Release
         ↓
-  workflow_dispatch: android-release-build.yml (release_tag=vX.Y.Z) — waited on
+  workflow_dispatch: android-release-build.yml (release_tag=vX.Y.Z) - waited on
         ↓
-  workflow_dispatch: linux-desktop-build.yml (release_tag=vX.Y.Z) — waited on
+  workflow_dispatch: linux-desktop-build.yml (release_tag=vX.Y.Z) - waited on
         ↓
   linux-desktop-build.yml checks out the exact tag, builds, packages, attaches
         ↓
@@ -672,7 +672,7 @@ run, stays `contents: read`.
   to the pushed tag, once it has confirmed the Release exists. This step is
   guarded to `github.event_name == 'push'` specifically so it never fires
   when `android-release-build.yml` was itself dispatched by
-  `publish-stable-release.yml` above — that path already dispatches Linux
+  `publish-stable-release.yml` above - that path already dispatches Linux
   directly, and dispatching it twice would just race a redundant build
   against the same asset. There is no wait/verify here (unlike the stable
   path, `android-release-build.yml`'s own success does not depend on the
@@ -680,7 +680,7 @@ run, stays `contents: read`.
   dispatches anything itself.
 
 **This tarball is the native Linux build, not the Flatpak.** It is
-Linthra's plain `flutter build linux --release` bundle — it still expects the
+Linthra's plain `flutter build linux --release` bundle - it still expects the
 Linux runtime libraries listed in
 [docs/linux/desktop.md](../linux/desktop.md#required-packages) (GTK 3,
 libmpv, a Secret Service provider, …) to already be present on the machine
@@ -690,9 +690,9 @@ by a different workflow from a different build; this one stays available for
 anyone who already has the runtime dependencies on hand.
 
 **If the Linux release build fails**, open the failed **Linux desktop
-build** run — `publish-stable-release.yml`'s and `android-release-build.yml`'s
-job summaries link directly to it as "Linux release build" — and check
-`build-linux` first — that is where the tag validation, checkout, compile,
+build** run - `publish-stable-release.yml`'s and `android-release-build.yml`'s
+job summaries link directly to it as "Linux release build" - and check
+`build-linux` first - that is where the tag validation, checkout, compile,
 test, and smoke-test steps run and where most failures surface.
 `package-linux-release` only runs after `build-linux` succeeds, so a failure
 there means the bundle built and validated fine and the problem is in
@@ -700,8 +700,8 @@ archiving or the Release upload itself.
 
 ## 4b. Linux Flatpak bundle (dispatched alongside the Android and Linux builds)
 
-A stable Release also carries `Linthra-<tag>-x86_64.flatpak` — e.g.
-`Linthra-v0.2.7-x86_64.flatpak` — the artifact a Linux user installs instead
+A stable Release also carries `Linthra-<tag>-x86_64.flatpak` - e.g.
+`Linthra-v0.2.7-x86_64.flatpak` - the artifact a Linux user installs instead
 of extracting the tarball above and installing its runtime dependencies by
 hand (#618). It is the *same* Flatpak Linthra already builds and validates on
 packaging PRs: one manifest, one application id, one desktop entry, one set of
@@ -715,8 +715,8 @@ publishes anything to it.
 ### How the bundle is produced
 
 [`.github/workflows/flatpak-build.yml`](../../.github/workflows/flatpak-build.yml)
-— the same workflow that already builds, installs and launches the Flatpak on
-packaging changes — gains an optional `workflow_dispatch` input, `release_tag`,
+- the same workflow that already builds, installs and launches the Flatpak on
+packaging changes - gains an optional `workflow_dispatch` input, `release_tag`,
 exactly like `linux-desktop-build.yml`'s and for the same
 `GITHUB_TOKEN`-can't-trigger-workflows reason (§4a). Left empty, the workflow
 behaves precisely as before.
@@ -724,7 +724,7 @@ behaves precisely as before.
 Set to an existing Release tag:
 
 - **`build-flatpak`** validates the tag's shape, confirms via the GitHub API
-  that a Release for it exists, and checks out **that exact tag** — never
+  that a Release for it exists, and checks out **that exact tag** - never
   `main`. It then verifies the release metadata *at that tag* with Linthra's
   existing tooling: `scripts/release_preflight.sh` (tag ↔ `pubspec.yaml` ↔
   `AppInfo`) and `scripts/check_release_metadata_sync.py --tag` (pubspec ↔ Play
@@ -740,7 +740,7 @@ Set to an existing Release tag:
   runtime rather than failing; Linthra's own bytes are inside the bundle.
 
   The name comes from `scripts/flatpak_bundle.py name --tag`, which derives it
-  from the tag — the workflow never spells a version itself, and
+  from the tag - the workflow never spells a version itself, and
   `publish-stable-release.yml` asks the same helper for the name it requires on
   the Release.
 
@@ -756,7 +756,7 @@ Set to an existing Release tag:
   tag, verifies the Cast containment in it, uploads it with
   `gh release upload --clobber`, and records its SHA-256 in the job summary.
 
-Every other trigger of this workflow — fork PRs included — stays
+Every other trigger of this workflow - fork PRs included - stays
 `contents: read`.
 
 ### What `flatpak_bundle.py verify` checks
@@ -767,7 +767,7 @@ disagree:
 
 - the bundle holds exactly one ref, `app/io.github.thezupzup.linthra/<arch>/master`;
 - `metadata` names that application id, the manifest's runtime, and its command;
-- every path the manifest `install`s into `/app` is present — the desktop entry
+- every path the manifest `install`s into `/app` is present - the desktop entry
   (#434), the AppStream metainfo (#435) and all five icons (#436);
 - a `libmpv` shared library is inside the bundle (#433), so playback does not
   fall back to a host-installed one;
@@ -784,8 +784,8 @@ evidence, and neither is duplicated here:
   lifecycle on the libmpv the manifest built; the local-library one
   ([Flatpak local-library sandbox smoke](flatpak/local-library-smoke.md)) covers
   what a chosen music folder can and cannot reach. Both run on a manifest
-  *derived* from the shipped one — the same package plus test binaries under
-  `/app/libexec` — precisely so the shipped package carries no test harness,
+  *derived* from the shipped one - the same package plus test binaries under
+  `/app/libexec` - precisely so the shipped package carries no test harness,
   which is also why they cannot be pointed at the release bundle itself. They
   gate the same packaging changes this bundle is built from;
 - the real-desktop checks are in
@@ -804,7 +804,7 @@ asset. `scripts/verify_release_containment.py` reads `.flatpak` files directly
 (it unpacks the bundle with the extractor in `scripts/flatpak_bundle.py`), so:
 
 - the packaging job verifies the containment in the bundle **before** the
-  upload — the Release is already public by then;
+  upload - the Release is already public by then;
 - `publish-stable-release.yml` requires `Linthra-<tag>-x86_64.flatpak` among
   the Release's assets, downloads every published asset back, and verifies them
   together, writing each one's SHA-256 into the job summary. The bundle's digest
@@ -822,11 +822,11 @@ does.
       ↓
 publish-stable-release.yml creates the tag + GitHub Release
       ↓
-workflow_dispatch: android-release-build.yml (release_tag=vX.Y.Z) — waited on
+workflow_dispatch: android-release-build.yml (release_tag=vX.Y.Z) - waited on
       ↓
-workflow_dispatch: linux-desktop-build.yml   (release_tag=vX.Y.Z) — waited on
+workflow_dispatch: linux-desktop-build.yml   (release_tag=vX.Y.Z) - waited on
       ↓
-workflow_dispatch: flatpak-build.yml         (release_tag=vX.Y.Z) — waited on
+workflow_dispatch: flatpak-build.yml         (release_tag=vX.Y.Z) - waited on
       ↓
 publish-stable-release.yml verifies every asset, including the .flatpak
 ```
@@ -836,9 +836,9 @@ The dispatch input accepts a pre-release tag, so one can be produced with a
 manual `workflow_dispatch` if a pre-release ever needs it; nothing dispatches
 it automatically.
 
-**If the Flatpak release build fails**, open the failed **Flatpak build** run —
+**If the Flatpak release build fails**, open the failed **Flatpak build** run -
 `publish-stable-release.yml`'s job summary links to it as "Flatpak release
-build" — and read `build-flatpak` first: tag validation, the release-metadata
+build" - and read `build-flatpak` first: tag validation, the release-metadata
 checks, the manifest build, the bundle export and both launch smokes all live
 there. `package-flatpak-release` only runs after that job succeeds, so a
 failure there means the bundle built and launched fine and the problem is in
@@ -851,7 +851,7 @@ consume our signed artifacts:
 
 - F-Droid builds **from source** at the `vX.Y.Z` tag on its own infrastructure
   and signs with **F-Droid's** key. (So an F-Droid APK and a GitHub-Release APK of
-  the same version cannot update each other — call it out in the release notes.)
+  the same version cannot update each other - call it out in the release notes.)
 - **Updates are auto-detected.** The fdroiddata recipe uses `UpdateCheckMode:
   Tags` + `AutoUpdateMode: Version` with an `UpdateCheckData` regex that reads the
   `versionName`/`versionCode` straight from `pubspec.yaml` at each tag. F-Droid
@@ -868,7 +868,7 @@ consume our signed artifacts:
   ```
 
   Then set `CurrentVersion` / `CurrentVersionCode` to the new release (`0.1.1` /
-  `1019993`, the highest per-ABI code). **This repo never pushes to fdroiddata** —
+  `1019993`, the highest per-ABI code). **This repo never pushes to fdroiddata** -
   that change, if needed, is made in the fdroiddata repo.
 - The submission flow, metadata fields, and recipe live in
   [docs/distribution/f-droid/build-recipe.md](f-droid/build-recipe.md) and
@@ -880,7 +880,7 @@ consume our signed artifacts:
 | Action | Automated? |
 | ------ | ---------- |
 | Quality CI (format/analyze/test) + lockfile-enforced `pub get` on PRs & `main` | **Automatic** (`ci.yml`, job `flutter`; `flutter pub get --enforce-lockfile` catches a dependency change that forgot to refresh `pubspec.lock`). |
-| Secret & privacy scan on PRs & `main` | **Automatic** (`ci.yml`, job `secret-scan`; runs `scripts/check_secrets.sh` — offline, no secrets). |
+| Secret & privacy scan on PRs & `main` | **Automatic** (`ci.yml`, job `secret-scan`; runs `scripts/check_secrets.sh` - offline, no secrets). |
 | Fastlane changelog exists for the current `versionCode` | **Automatic** on PRs & `main` (`flutter test` ▸ `test/tooling/release_changelog_test.dart`). |
 | Release-bump PR touches only version files | **Automatic** on `release/*` PRs only (`ci.yml`, job `release-bump-guard`; `scripts/check_release_bump_files.sh`). |
 | Dart/Flutter package updates inside the current constraints | **Automatic PR only** (weekly `dart-dependency-updates.yml`); resolves with the pinned SDK, changes only `pubspec.lock`, opens a **draft** PR and never merges. See [dependency-updates.md](../development/dependency-updates.md). |
@@ -891,8 +891,8 @@ consume our signed artifacts:
 | Verifying the tag matches `pubspec.yaml` (versionName/versionCode) | **Automatic** on a `v*` tag build (`scripts/release_preflight.sh`, encoding-checked against `tool/version_from_tag.dart`); fails fast on a mismatch and the workflow summary explicitly says "Version mismatch: release was not built." so it is not confused with an APK build failure. The same script is intended to be run locally before tagging (§3 step 9). Both manual and tag builds take the version from `pubspec.yaml`. |
 | Verifying the shipped artifacts carry the Cast containment | **Automatic**: on every release build (`android-release-build.yml`, `linux-desktop-build.yml` and `flatpak-build.yml`, before each artifact is uploaded) and again on the published assets during a stable publication (`publish-stable-release.yml`, which records every SHA-256 in the job summary). Local twin: `python3 scripts/verify_release_containment.py dist/*.apk dist/*.aab`. See [release-artifact-verification.md](release-artifact-verification.md). |
 | Attaching APK/AAB to a Release | **Automatic** on a `v*` tag build. Alpha/beta/rc tags attach (debug- or release-signed) to a **pre-release**; stable tags attach **release-signed** assets to an existing Release only. There is no separate sponsor APK: the universal APK and the AAB carry the supporter palette. |
-| Linux `.tar.gz` build + attach to a Release | **Automatic**, via `workflow_dispatch` (`linux-desktop-build.yml` `release_tag` input, job `package-linux-release`) — see §4a. `publish-stable-release.yml` dispatches it for every stable release; `android-release-build.yml`'s `attach-release` job dispatches it for a directly-pushed alpha/beta/rc tag. Not wired to `push: tags` or `release: published` — a `GITHUB_TOKEN`-authored tag push/Release doesn't reliably start either. |
-| Linux `.flatpak` bundle build + attach to a Release | **Automatic** for stable releases, via `workflow_dispatch` (`flatpak-build.yml` `release_tag` input, job `package-flatpak-release`) — see §4b. `publish-stable-release.yml` dispatches it and waits for it. A directly-pushed alpha/beta/rc tag does not get one automatically. |
+| Linux `.tar.gz` build + attach to a Release | **Automatic**, via `workflow_dispatch` (`linux-desktop-build.yml` `release_tag` input, job `package-linux-release`) - see §4a. `publish-stable-release.yml` dispatches it for every stable release; `android-release-build.yml`'s `attach-release` job dispatches it for a directly-pushed alpha/beta/rc tag. Not wired to `push: tags` or `release: published` - a `GITHUB_TOKEN`-authored tag push/Release doesn't reliably start either. |
+| Linux `.flatpak` bundle build + attach to a Release | **Automatic** for stable releases, via `workflow_dispatch` (`flatpak-build.yml` `release_tag` input, job `package-flatpak-release`) - see §4b. `publish-stable-release.yml` dispatches it and waits for it. A directly-pushed alpha/beta/rc tag does not get one automatically. |
 | Creating a GitHub **pre-release** (alpha/beta/rc) | **Automatic** on the tag build if no Release exists yet (placeholder notes; edit afterwards). |
 | Creating a stable GitHub Release | **Manual** (operator, §4); never auto-created. |
 | Creating a git tag | **Manual** (operator runs `git tag`, or creates a Release on a new tag). |
@@ -907,27 +907,27 @@ Release, writes production notes, signs a store build, or submits to F-Droid.
 
 | Workflow · job | PR | Push to `main` | `v*` tag | Manual (`workflow_dispatch`) |
 | -------------- | -- | -------------- | -------- | ----------------------------- |
-| `ci.yml` · `flutter` — format, analyze, test, `pub get --enforce-lockfile` | ✅ | ✅ | — | — |
-| `ci.yml` · `secret-scan` — `scripts/check_secrets.sh` | ✅ | ✅ | — | — |
-| `ci.yml` · `release-bump-guard` — `scripts/check_release_bump_files.sh` | ✅ (only `release/*` branches) | — | — | — |
-| `ci.yml` · `dependency-guard` — `scripts/check_dependency_update_files.sh` | ✅ (only `deps/*` branches) | — | — | — |
-| `dart-dependency-updates.yml` — open/update the draft Dart package PR | — | — | — | ✅ (also weekly on a schedule) |
-| `android-debug-apk.yml` — build debug APK + verify output | ✅ | — | — | ✅ |
-| `android-release-build.yml` · `build-release`/`attach-release` — release APK/AAB, tag↔pubspec preflight, attach | — | — | ✅ | ✅ (also how `publish-stable-release.yml` triggers it for a stable release) |
-| `linux-desktop-build.yml` · `build-linux` — build/validate the Linux desktop target | ✅ | ✅ | — | ✅ (`release_tag` set: checks out that exact tag; empty: normal manual build) |
-| `linux-desktop-build.yml` · `package-linux-release` — package `.tar.gz`, attach to Release | — | — | — | ✅ (only when `release_tag` is set and its Release exists) |
-| `flatpak-build.yml` · `build-flatpak` — build, install and launch the Flatpak | ✅ (packaging paths) | ✅ (packaging paths) | — | ✅ (`release_tag` set: checks out that exact tag and exports the `.flatpak`; empty: normal manual build) |
-| `flatpak-build.yml` · `package-flatpak-release` — verify the `.flatpak`, attach to Release | — | — | — | ✅ (only when `release_tag` is set and its Release exists) |
-| `prepare-release-bump.yml` — open the version-bump PR | — | — | — | ✅ |
+| `ci.yml` · `flutter` - format, analyze, test, `pub get --enforce-lockfile` | ✅ | ✅ | - | - |
+| `ci.yml` · `secret-scan` - `scripts/check_secrets.sh` | ✅ | ✅ | - | - |
+| `ci.yml` · `release-bump-guard` - `scripts/check_release_bump_files.sh` | ✅ (only `release/*` branches) | - | - | - |
+| `ci.yml` · `dependency-guard` - `scripts/check_dependency_update_files.sh` | ✅ (only `deps/*` branches) | - | - | - |
+| `dart-dependency-updates.yml` - open/update the draft Dart package PR | - | - | - | ✅ (also weekly on a schedule) |
+| `android-debug-apk.yml` - build debug APK + verify output | ✅ | - | - | ✅ |
+| `android-release-build.yml` · `build-release`/`attach-release` - release APK/AAB, tag↔pubspec preflight, attach | - | - | ✅ | ✅ (also how `publish-stable-release.yml` triggers it for a stable release) |
+| `linux-desktop-build.yml` · `build-linux` - build/validate the Linux desktop target | ✅ | ✅ | - | ✅ (`release_tag` set: checks out that exact tag; empty: normal manual build) |
+| `linux-desktop-build.yml` · `package-linux-release` - package `.tar.gz`, attach to Release | - | - | - | ✅ (only when `release_tag` is set and its Release exists) |
+| `flatpak-build.yml` · `build-flatpak` - build, install and launch the Flatpak | ✅ (packaging paths) | ✅ (packaging paths) | - | ✅ (`release_tag` set: checks out that exact tag and exports the `.flatpak`; empty: normal manual build) |
+| `flatpak-build.yml` · `package-flatpak-release` - verify the `.flatpak`, attach to Release | - | - | - | ✅ (only when `release_tag` is set and its Release exists) |
+| `prepare-release-bump.yml` - open the version-bump PR | - | - | - | ✅ |
 
 `android-release-build.yml`'s `attach-release` job and `publish-stable-release.yml`
 are the two places that dispatch `linux-desktop-build.yml` with `release_tag`
-set — see §4a for exactly when each one fires it. `publish-stable-release.yml`
+set - see §4a for exactly when each one fires it. `publish-stable-release.yml`
 is the only place that dispatches `flatpak-build.yml` with `release_tag` set
 (§4b).
 
 The `flutter` job also runs the whole `test/` suite, which includes the
-release-safety guardrail tests below — so those gate every PR, not just release
+release-safety guardrail tests below - so those gate every PR, not just release
 PRs. Nothing in `ci.yml` uses a secret, so all four jobs run identically on
 fork PRs.
 
@@ -936,34 +936,34 @@ fork PRs.
 These complement, and do not replace, the release invariants already enforced
 elsewhere: the in-app/`pubspec.yaml` version-drift and canonical-`versionCode`
 checks (`test/core/app_info_version_test.dart`); the cross-file F-Droid
-invariants — monotonic `versionCode`, per-ABI `base*10 + rank`, stable release
+invariants - monotonic `versionCode`, per-ABI `base*10 + rank`, stable release
 asset names, tracked `pubspec.lock` (`test/tooling/fdroid_release_guardrails_test.dart`);
 and the tag↔`pubspec.yaml` preflight (`scripts/release_preflight.sh`, run on a
-`v*` tag and locally before tagging — §3 step 9, §4).
+`v*` tag and locally before tagging - §3 step 9, §4).
 
-- **Lockfile drift** — `flutter pub get --enforce-lockfile` (CI `flutter` job;
+- **Lockfile drift** - `flutter pub get --enforce-lockfile` (CI `flutter` job;
   also in `scripts/verify_android.sh` and `android-debug-apk.yml`). Fails if a
   dependency change did not refresh `pubspec.lock`, keeping it in sync with the
   lockfile the reproducible F-Droid build resolves against (§7).
-- **Committed secrets / private data** — `./scripts/check_secrets.sh` (CI
+- **Committed secrets / private data** - `./scripts/check_secrets.sh` (CI
   `secret-scan` job). Offline, dependency-free. Flags committed `.env` files,
   keystores (`*.jks`/`*.keystore`), private keys, `key.properties`, Play
   service-account JSON, and high-signal tokens (GitHub / Slack / AWS / Google);
   `*.example`/`*.sample`/`*.template` placeholders are allowed. It also scans any
   committed diagnostics **fixture/snapshot** for a real private URL, credential,
-  token, or home path — reserved example hosts (`example.com`, `localhost`,
+  token, or home path - reserved example hosts (`example.com`, `localhost`,
   RFC1918, TEST-NET) are allowed. The runtime diagnostics redaction itself is
   unit-tested in `test/core/diagnostics/`.
-- **Missing release changelog** — `test/tooling/release_changelog_test.dart`
+- **Missing release changelog** - `test/tooling/release_changelog_test.dart`
   (runs in `flutter test`). Fails if there is no non-empty
   `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` for the version
   in `pubspec.yaml`. The `Prepare release bump` workflow creates it; this catches
   a hand-edited bump that forgot it.
-- **Release-bump scope creep** — `./scripts/check_release_bump_files.sh` (CI
+- **Release-bump scope creep** - `./scripts/check_release_bump_files.sh` (CI
   `release-bump-guard`, `release/*` PRs only). A version bump must be a clean,
   version-only diff (pubspec, `app_info.dart`, the Fastlane changelog, the
   F-Droid metadata, optionally `pubspec.lock`/`docs/release-notes/**`).
-- **Debug build sanity** — `android-debug-apk.yml` verifies the debug APK exists
+- **Debug build sanity** - `android-debug-apk.yml` verifies the debug APK exists
   and is a sane size before uploading, so a silent build failure is caught.
 
 Run the Flutter checks plus the secret scan in one local pass with
@@ -981,7 +981,7 @@ git diff --name-only origin/main...HEAD | ./scripts/check_release_bump_files.sh
 The blockers that gated the first F-Droid release are resolved:
 
 1. **Release signing secrets** (`LINTHRA_*`) are used for the GitHub-Release
-   artifacts — see [release-signing.md](release-signing.md). A **stable** tag
+   artifacts - see [release-signing.md](release-signing.md). A **stable** tag
    now **requires** them (the tag build fails fast without them); F-Droid itself
    signs its own builds and needs none.
 2. **Tags exist and F-Droid is live.** Alpha tags through `v0.1.0-alpha.40` are
@@ -998,14 +998,14 @@ See [F-Droid readiness checklist](f-droid/readiness.md) for the broader F-Droid 
 
 ## 8. Related docs
 
-- [docs/distribution/release-signing.md](release-signing.md) — signing keys, CI secrets,
+- [docs/distribution/release-signing.md](release-signing.md) - signing keys, CI secrets,
   rotation.
-- [docs/distribution/release-artifact-verification.md](release-artifact-verification.md) —
+- [docs/distribution/release-artifact-verification.md](release-artifact-verification.md) -
   checking a published artifact actually carries the Cast security containment,
   and the recorded digests per release.
-- [docs/distribution/f-droid/readiness.md](f-droid/readiness.md) — F-Droid submission checklist.
-- [docs/distribution/f-droid/build-recipe.md](f-droid/build-recipe.md) — F-Droid build recipe.
-- [docs/audits/dependency-licenses.md](../audits/dependency-licenses.md) — dependency
+- [docs/distribution/f-droid/readiness.md](f-droid/readiness.md) - F-Droid submission checklist.
+- [docs/distribution/f-droid/build-recipe.md](f-droid/build-recipe.md) - F-Droid build recipe.
+- [docs/audits/dependency-licenses.md](../audits/dependency-licenses.md) - dependency
   licensing.
-- [docs/distribution/listing-assets.md](listing-assets.md) — store icon / feature graphic /
+- [docs/distribution/listing-assets.md](listing-assets.md) - store icon / feature graphic /
   screenshots.

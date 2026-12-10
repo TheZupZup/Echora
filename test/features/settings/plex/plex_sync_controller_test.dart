@@ -228,7 +228,7 @@ class _ReconcilingRepository extends _RecordingRepository
 
 /// A [FakePlexClient] whose item listings block until [gate] completes, so a
 /// test can hold a sync mid-scan and race it against selection changes (and
-/// prove playback still resolves while a scan is in flight — `fetchMetadata`,
+/// prove playback still resolves while a scan is in flight - `fetchMetadata`,
 /// the play-time lookup, is deliberately *not* gated).
 class _GatedPlexClient extends FakePlexClient {
   _GatedPlexClient({
@@ -309,7 +309,7 @@ void main() {
     test('keeps existing catalog rows when the server is unreachable',
         () async {
       // Offline-recovery guarantee: a failed scan must not delete the Plex slice
-      // it was about to replace — the begin/append writes are never reached, so
+      // it was about to replace - the begin/append writes are never reached, so
       // the already-synced rows stay visible while the server is offline.
       const existing = <Track>[
         Track(id: 'p1', title: 'Old One', uri: 'plex:p1'),
@@ -353,7 +353,7 @@ void main() {
         <String>['plex:101', 'plex:102'],
       );
       // What reaches the (persisted) catalog stays credential-free: opaque
-      // plex: URIs and plex-thumb: references — never a tokenized URL.
+      // plex: URIs and plex-thumb: references - never a tokenized URL.
       for (final Track track in repo.stored) {
         expect(track.uri, isNot(contains(_token)));
         expect(track.uri, isNot(contains('X-Plex-Token')));
@@ -593,7 +593,7 @@ void main() {
       await second.read(plexSettingsControllerProvider.notifier).ensureLoaded();
       await second.read(plexSyncControllerProvider.notifier).sync();
 
-      // The catalog was not rebuilt again — the persisted signature recognised
+      // The catalog was not rebuilt again - the persisted signature recognised
       // the unchanged library across the "restart", which the old in-memory-only
       // signature could not.
       expect(repo.beginCount, 1);
@@ -655,7 +655,7 @@ void main() {
       // Regression (issue #281): the signature must cover every field the
       // catalog persists. albumId/albumArtistName were added to Track after
       // the signature existed; if they were left out, a server that starts
-      // reporting them — or a user upgrading with an unchanged library — would
+      // reporting them - or a user upgrading with an unchanged library - would
       // hash identically to before, skip the rebuild, and leave the new
       // columns null forever.
       final client = FakePlexClient(
@@ -678,7 +678,7 @@ void main() {
       expect(repo.beginCount, 1);
       expect(repo.stored.single.albumId, isNull);
 
-      // Same track id, title, duration, artwork — only the album linkage the
+      // Same track id, title, duration, artwork - only the album linkage the
       // new fields read from appears.
       client.itemsByType = <PlexMetadataType, List<PlexMetadata>>{
         PlexMetadataType.track: const <PlexMetadata>[
@@ -694,7 +694,7 @@ void main() {
 
       await sync.sync();
 
-      // Rebuilt, not skipped — and the catalog now carries the album fields.
+      // Rebuilt, not skipped - and the catalog now carries the album fields.
       expect(repo.beginCount, 2);
       expect(repo.stored.single.albumId, 'plex:201');
       expect(repo.stored.single.albumArtistName, 'The Band');
@@ -1000,7 +1000,7 @@ void main() {
       );
       expect(uri, isNotNull);
       expect(uri.toString(), contains('/library/parts/1/file.flac'));
-      // The scan is still running — playback didn't have to wait for it.
+      // The scan is still running - playback didn't have to wait for it.
       expect(container.read(plexSyncControllerProvider).isScanning, isTrue);
 
       client.gate.complete();
@@ -1085,7 +1085,7 @@ void main() {
 
       // While the walk is held at the gate, the user widens the selection (the
       // settings controller kicks syncAfterSelectionChange itself) and also
-      // mashes the sync button — neither may stack extra walks.
+      // mashes the sync button - neither may stack extra walks.
       await settings.setSelectedSections(const <String>['5', '9']);
       await sync.sync();
 

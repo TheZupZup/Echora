@@ -8,7 +8,7 @@ import 'package:linthra/core/services/linux_audio_output_device_service.dart';
 /// does not assemble the native Linux bundle, so building a real `Player` would
 /// make these tests depend on libmpv and on the host's sound card. The seams
 /// stand in for exactly those two calls, and what is asserted is the behaviour
-/// around them — how a raw device list becomes the list Settings shows, and
+/// around them - how a raw device list becomes the list Settings shows, and
 /// that a backend which fails is reported as "nothing found" rather than an
 /// error thrown into the UI.
 void main() {
@@ -69,7 +69,7 @@ void main() {
         apply: (_) async => throw StateError('device is gone'),
       );
 
-      // Reported rather than thrown, so Settings keeps working — but reported,
+      // Reported rather than thrown, so Settings keeps working - but reported,
       // so the caller does not go on to remember an output that never started.
       expect(
         await service.select(

@@ -25,7 +25,7 @@ class _RecordingHttpClient extends http.BaseClient {
 /// A credential-free Subsonic cover reference (what the catalog persists).
 final Uri _reference = Uri.parse('subsonic-cover:al-123');
 
-/// The authenticated getCoverArt URL the live session would mint — it carries
+/// The authenticated getCoverArt URL the live session would mint - it carries
 /// the username, salt, and token, and must never end up in a filename or be
 /// returned/persisted by the cache.
 final Uri _authUrl = Uri.parse(
@@ -77,7 +77,7 @@ void main() {
       final Uri? result = await cache.resolve(_reference);
 
       expect(result, isNotNull);
-      // A FileProvider content:// URI the platform session can read — not a
+      // A FileProvider content:// URI the platform session can read - not a
       // file: path (which Android Auto's process couldn't read).
       expect(result!.isScheme('content'), isTrue);
       expect(result.host, kMediaArtworkAuthority);
@@ -365,7 +365,7 @@ void main() {
       addTearDown(sub.cancel);
 
       await cache.resolve(_reference);
-      await cache.resolve(_reference); // served from the memo — no re-emit
+      await cache.resolve(_reference); // served from the memo - no re-emit
       await pumpEventQueue();
 
       expect(ready, <Uri>[_reference]);

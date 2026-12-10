@@ -35,7 +35,7 @@ class _BootstrapFailure implements Exception {
   String toString() => 'bootstrap failed at $where';
 }
 
-/// Fails while the side-effect services are being started — after the media
+/// Fails while the side-effect services are being started - after the media
 /// session has attached, so the database, the audio engine, the playback
 /// controllers and the remote-control receiver all exist by then.
 Override _failEarly(_BootstrapFailure failure) =>
@@ -43,7 +43,7 @@ Override _failEarly(_BootstrapFailure failure) =>
       (Ref<SmartPrecacheService> ref) => throw failure,
     );
 
-/// Fails at the last bootstrap step — after the normalize-volume subscription
+/// Fails at the last bootstrap step - after the normalize-volume subscription
 /// and both global artwork hooks have been installed.
 Override _failLate(_BootstrapFailure failure) =>
     playbackSessionPersistenceProvider.overrideWith(
@@ -53,7 +53,7 @@ Override _failLate(_BootstrapFailure failure) =>
 /// A media session that attaches immediately and owns nothing.
 ///
 /// Bootstrap's default binding reads the real host, so on a Linux machine
-/// these tests would reach the real MPRIS session bus — a connection attempt
+/// these tests would reach the real MPRIS session bus - a connection attempt
 /// whose duration is the machine's business, not the test's, and long enough
 /// on a loaded runner to leave bootstrap still in attach when a test that
 /// times cleanup looks at it.
@@ -94,10 +94,10 @@ void main() {
       expect(player.disposeCount, 1);
       expect(player.disposeFinished, isTrue);
       expect(session.detachCount, 1,
-          reason: 'a failed startup gives the media session back too — on '
+          reason: 'a failed startup gives the media session back too - on '
               'Linux that is the MPRIS bus name');
       // The failure lands before the remote-control providers are read, so the
-      // receiver was never built — and cleanup does not conjure it up in order
+      // receiver was never built - and cleanup does not conjure it up in order
       // to dispose it.
       expect(receiver.disposeCount, 0);
       expect(await isDatabaseOpen(database), isFalse,
@@ -140,8 +140,8 @@ void main() {
 
       expect(player.disposeCount, 1);
       // Neither global hook survives the failed attempt: the disk cache is
-      // gone, and the resolver — which closed over the now-disposed container
-      // — would throw here instead of resolving if it had been left behind.
+      // gone, and the resolver - which closed over the now-disposed container
+      // - would throw here instead of resolving if it had been left behind.
       expect(artworkImageProvider(cover), isA<NetworkImage>());
       expect(
         artworkImageProvider(Uri.parse('subsonic-cover:1')),

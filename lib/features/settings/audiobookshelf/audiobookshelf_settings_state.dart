@@ -15,7 +15,7 @@ enum AudiobookshelfConnectionPhase {
   /// Sign-in is running.
   signingIn,
 
-  /// Signed in — a session exists.
+  /// Signed in - a session exists.
   connected,
 }
 
@@ -41,7 +41,7 @@ class AudiobookshelfLibrarySummary {
 /// Immutable snapshot the Audiobookshelf settings UI renders from.
 ///
 /// The screen reads this and never reaches into HTTP, the authenticator, or the
-/// session store directly — the controller is the only thing that mutates it.
+/// session store directly - the controller is the only thing that mutates it.
 ///
 /// Security: this state intentionally holds NO secret. There is no access or
 /// refresh token and no password field; only display-safe values (server URL,
@@ -73,7 +73,7 @@ class AudiobookshelfSettingsState {
   final String? serverVersion;
 
   /// The libraries this account can see, once listed. Empty until a signed-in
-  /// listing succeeds — an account really can have none, which the UI says
+  /// listing succeeds - an account really can have none, which the UI says
   /// rather than showing an ambiguous blank.
   final List<AudiobookshelfLibrarySummary> libraries;
 

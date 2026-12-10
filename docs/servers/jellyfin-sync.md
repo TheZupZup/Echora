@@ -1,7 +1,7 @@
 # Jellyfin sync: playlists & favourites
 
 Linthra mirrors your Jellyfin account so your library *and* the things you've
-organised — your **playlists** and your **liked/favourite** tracks — show up in
+organised - your **playlists** and your **liked/favourite** tracks - show up in
 the app by default. This document describes exactly what syncs, what stays
 local, the deliberate limitations, how to troubleshoot, and the security
 guarantees. For connectivity (URLs, Cloudflare, version floor) see
@@ -15,7 +15,7 @@ model and the capability matrix see
   to a given server/account, Linthra starts a sync on its own so the library
   fills in without you hunting for a button. It runs the **same** path as the
   manual sync below. To avoid surprising background work, this only happens for a
-  **new** server/account — reconnecting an already-synced account, reopening
+  **new** server/account - reconnecting an already-synced account, reopening
   Settings, or relaunching the app does **not** trigger another full sync.
   Signing in to a **different** server or as a **different** user starts a fresh
   first sync.
@@ -28,15 +28,15 @@ When you connect to Jellyfin (the automatic first sync), tap **Sync library**, o
 on each app launch, Linthra pulls:
 
 - **Tracks**, **albums**, and **artists** into the local catalog (the Library).
-- **Playlists** — your Jellyfin playlists are imported and listed on the
+- **Playlists** - your Jellyfin playlists are imported and listed on the
   Playlists tab.
-- **Favourites / liked tracks** — the per-user "favourite" flag from Jellyfin is
+- **Favourites / liked tracks** - the per-user "favourite" flag from Jellyfin is
   adopted, so the heart is filled for the right tracks.
 
 The sync status line reports what landed, e.g. *"Synced 42 tracks, 3 playlists
 and 9 favorites from your Jellyfin library."* If only part of the account could
-be read, it stays honest — *"Synced 42 tracks from your Jellyfin library.
-Playlists could not be loaded."* — and the **tracks still sync** even when
+be read, it stays honest - *"Synced 42 tracks from your Jellyfin library.
+Playlists could not be loaded."* - and the **tracks still sync** even when
 playlists or favourites fail.
 
 Nothing here needs a separate toggle: a sign-in + sync is enough.
@@ -48,7 +48,7 @@ Nothing here needs a separate toggle: a sign-in + sync is enough.
   Shuffle queue the available tracks.
 - **Track mapping.** A playlist stores stable Jellyfin item ids; they resolve
   against your synced catalog. A track that isn't in your library yet is counted
-  and shown as unavailable on the detail screen — never a crash, and the rest of
+  and shown as unavailable on the detail screen - never a crash, and the rest of
   the playlist still plays.
 - **Idempotent refresh.** Re-syncing never duplicates a playlist or its entries;
   it updates the existing synced record in place.
@@ -59,7 +59,7 @@ Nothing here needs a separate toggle: a sign-in + sync is enough.
   playlists). Your **local-only** playlists are never touched by a refresh.
 - **Write-back (when signed in).** Creating a "Sync with Jellyfin" playlist,
   adding Jellyfin tracks to it, removing tracks, and deleting it are pushed to
-  the server best-effort. A failed write never throws out of the edit — the local
+  the server best-effort. A failed write never throws out of the edit - the local
   change stands and the playlist's sync state flips to `syncFailed` with a
   friendly, secret-free reason.
 
@@ -73,7 +73,7 @@ Nothing here needs a separate toggle: a sign-in + sync is enough.
 - **Toggle from Linthra.** Liking/unliking a Jellyfin track updates the UI
   immediately (optimistic) and pushes the change to Jellyfin's user-data
   favourite API. If the push fails (offline, expired session), the optimistic
-  local state stands and is reconciled on the next sync rather than throwing — so
+  local state stands and is reconciled on the next sync rather than throwing - so
   the heart never gets stuck mid-tap. You can toggle from Now Playing and the
   Favorites/Library track rows where a heart is shown.
 - **External changes.** If you change favourites on Jellyfin (another client, the
@@ -83,7 +83,7 @@ Nothing here needs a separate toggle: a sign-in + sync is enough.
 
 - **Local-file favourites.** Hearts on on-device tracks are stored on-device and
   are **never** sent to Jellyfin. Mixed local + Jellyfin favourite lists work
-  cleanly — each side is tracked separately and merged for display.
+  cleanly - each side is tracked separately and merged for display.
 - **Local-only playlists.** A playlist you create without "Sync with Jellyfin"
   lives only on the device and is never pushed or pruned by a server refresh. It
   can still hold tracks from any source.
@@ -115,14 +115,14 @@ library** does that.
 
 - **The first sync is taking a while.** A large library takes a moment to pull;
   the app stays responsive and the Library shows a "syncing" note until the
-  tracks land. There's nothing to do but wait — it finishes in the background.
+  tracks land. There's nothing to do but wait - it finishes in the background.
   The library is pulled in **bounded pages** with brief yields between them, so a
   big/slow server can't time out one giant request, playback keeps working
   throughout, and a brief network/server blip is **retried a few times** before
   it gives up.
 - **"Some items could not be synced."** A few tracks had metadata too malformed
   to read (a missing title, a wrong-typed field). They are **skipped** so the
-  rest of your library still syncs — this is a calm note, not a failure, and the
+  rest of your library still syncs - this is a calm note, not a failure, and the
   usable music is fully available. The skipped count is in the debug log /
   bug-report event trail (kind + counts only, never titles).
 - **"Connected, but the library sync didn't finish."** The connection is fine,
@@ -131,7 +131,7 @@ library** does that.
   live session** (a tiny `/Users/Me` check) to tell apart three cases, so it
   never shows a misleading message:
   - **the probe succeeds** → the server and your session are fine and only the
-    *library sync* failed. You'll see "Connected — the library sync didn't
+    *library sync* failed. You'll see "Connected - the library sync didn't
     finish, but your existing music is still available", your library is kept
     intact, and **Retry** is the only thing to do. (This is the common case for
     a large library on a slow server, and it never asks you to sign in.)
@@ -140,7 +140,7 @@ library** does that.
   - **the probe also can't reach the server** → a genuine "couldn't reach your
     Jellyfin server".
 - **Server unreachable.** If the sync can't reach the server, you'll see a
-  friendly "couldn't reach your Jellyfin server" message — check the server is
+  friendly "couldn't reach your Jellyfin server" message - check the server is
   online and reachable from the device, then Retry.
 - **Session expired.** A sync (or stream) may report your session has expired;
   sign out and sign in again to refresh it, which brings your server
@@ -148,7 +148,7 @@ library** does that.
 - **Playlists not showing.** Make sure you're signed in (Settings → Jellyfin)
   and run **Sync library**. The Playlists tab's empty state tells you whether
   you're signed in. If the status line says "playlists could not be loaded", the
-  server was briefly unreachable or the session expired — try again, or sign in
+  server was briefly unreachable or the session expired - try again, or sign in
   again.
 - **Favourites not syncing.** Same first steps. A liked track that doesn't change
   on the server usually means the favourite push failed silently and was kept
@@ -169,11 +169,11 @@ library** does that.
   URI stays the token-free `jellyfin:<id>`.
 - **The auto-sync marker is a one-way fingerprint.** To remember which account
   has already had its first sync, Linthra stores a SHA-256 hash of the server
-  URL + user id — never the token, the URL, or the user id themselves — so the
+  URL + user id - never the token, the URL, or the user id themselves - so the
   marker reveals nothing and lives in plain storage safely.
 - **Metadata only.** This sync never starts a download or cache fetch; offline
   copies stay explicit and user-initiated, exactly as before.
 - **Friendly, redacted errors.** Sync/favourite/playlist failures surface as
   friendly messages branched on a typed error kind (not signed in, expired
-  session, server unreachable, permission/API error) — never a raw error or a
+  session, server unreachable, permission/API error) - never a raw error or a
   tokenised URL. Tests assert no token reaches these sinks.

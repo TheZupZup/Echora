@@ -153,7 +153,7 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
             return PlaylistDropHighlight(
               state: state,
               child: tracksAsync.when(
-                // Every edit — a reorder, a removal — re-runs the uri-to-Track
+                // Every edit - a reorder, a removal - re-runs the uri-to-Track
                 // resolution, and a spinner over the list on each one would
                 // both flash and tear down the reorder list's focus nodes
                 // mid-keyboard walk. Only the genuine first load shows the
@@ -749,8 +749,8 @@ class _PlaylistDetailScreenState extends ConsumerState<PlaylistDetailScreen> {
 /// Its own widget for the same reason the queue's Up Next list is: keyboard
 /// reordering needs to know when the rows have caught up with a move, and
 /// `didUpdateWidget` on a list that is handed its tracks is the honest signal
-/// for that. Everything about *how* a row is reordered — the grab cursor, the
-/// lift, the Ctrl/Cmd + arrow chord, the screen-reader move actions — lives in
+/// for that. Everything about *how* a row is reordered - the grab cursor, the
+/// lift, the Ctrl/Cmd + arrow chord, the screen-reader move actions - lives in
 /// the shared [ReorderHandle] and [ReorderFocusWalk], so the playlist editor
 /// and the queue cannot drift into two different gestures.
 ///
@@ -824,8 +824,8 @@ class _ReorderableTrackListState extends ConsumerState<_ReorderableTrackList> {
   /// [to] being the destination *after* removal.
   ///
   /// Out-of-range moves are dropped here as well as in the repository, so a
-  /// chord at either end of the list — or an index left stale by a playlist
-  /// that changed under the open screen — is simply harmless.
+  /// chord at either end of the list - or an index left stale by a playlist
+  /// that changed under the open screen - is simply harmless.
   ///
   /// [shown] is the order [from] and [to] index into: the repository moves
   /// the song at [from] in it by identity, wherever the stored order has it.

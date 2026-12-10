@@ -20,7 +20,7 @@ Play limit: **80 characters.** Suggested:
 Open-source, local-first music player for music you own. No forced sync.
 ```
 
-(72 characters — matches `fastlane/.../short_description.txt`.)
+(72 characters - matches `fastlane/.../short_description.txt`.)
 
 ## 2. Full description
 
@@ -28,21 +28,21 @@ Play limit: **4000 characters.**
 
 The **canonical full description is
 [`fastlane/metadata/android/en-US/full_description.txt`](../../../fastlane/metadata/android/en-US/full_description.txt)**
-— it is kept current with the shipped build, separates "works today" from
+- it is kept current with the shipped build, separates "works today" from
 "planned," states the privacy posture (no ads, no tracking, no analytics, no
 crash-reporting / telemetry SDK, no Google Play Services), and makes clear that
 Linthra is an **unofficial community client, not affiliated with Jellyfin,
 Navidrome, or Subsonic**. It is comfortably under 4000 characters.
 
 **Paste that file's contents into the Play Console.** Do **not** keep a second
-full-description copy in this doc — a duplicate drifts from the shipped app (as
+full-description copy in this doc - a duplicate drifts from the shipped app (as
 it did before). The sections below are Play-Console guidance only (limits,
 keywords, screenshots, do's and don'ts) and defer to that file for the actual
 copy.
 
 ## 3. Feature list (for the listing / promo copy)
 
-- Local-first library: scan a folder (Storage Access Framework — no broad
+- Local-first library: scan a folder (Storage Access Framework - no broad
   storage permission), then browse Songs, Albums, and Artists with search.
 - Background playback with media notification and lock-screen / Bluetooth /
   headset controls, plus shuffle, repeat, and synced lyrics.
@@ -71,7 +71,7 @@ description (§2). The shipped feature set:
 - Jellyfin **and** Navidrome / Subsonic: connect, sign in (the session
   credential is stored encrypted; the password is not saved, except with the
   opt-in Subsonic legacy sign-in, which keeps it encrypted), sync, and stream
-  — including over HTTPS.
+  - including over HTTPS.
 - Explicit, user-initiated offline downloads with a smart cache and a
   configurable size limit (Wi-Fi only by default).
 - Casting to Chromecast-compatible local-network devices (pure-Dart, no Google
@@ -87,12 +87,12 @@ Be upfront in the listing and/or release notes (keep consistent with the
 - For **Subsonic/Navidrome**, favourites, lyrics, cover art, and fuller playlist
   sync are still in progress.
 - Additional sources (WebDAV / NAS) are planned, behind the same interface.
-- Alpha overall — expect rough edges and changing behavior between versions.
+- Alpha overall - expect rough edges and changing behavior between versions.
 
 ## 6. Suggested keywords
 
 For the title/short description and ASO thinking (Play has no separate keyword
-field — weave naturally, do not keyword-stuff):
+field - weave naturally, do not keyword-stuff):
 
 `music player`, `local music`, `offline music`, `Jellyfin`, `Navidrome`,
 `Subsonic`, `self-hosted`, `open source`, `privacy`, `no ads`, `Chromecast`,
@@ -100,7 +100,7 @@ field — weave naturally, do not keyword-stuff):
 
 > Use third-party names like **Jellyfin**, **Navidrome**, **Subsonic**,
 > **Chromecast**, **Android Auto**, and **NAS** only to describe genuine
-> compatibility — never in a way that implies endorsement or affiliation.
+> compatibility - never in a way that implies endorsement or affiliation.
 > Linthra is an **unofficial community client and is not affiliated with
 > Jellyfin, Navidrome, or Subsonic.** Do **not** describe Linthra as a clone of,
 > or drop-in replacement for, any specific commercial app.
@@ -142,14 +142,14 @@ A core promise worth stating plainly in the listing and release notes:
   no server, promotes no hosted service, and runs **no cloud service of its
   own**.
 - Frame self-hosting as a benefit for people who want their library on their own
-  hardware — not as a requirement. The local-first core works without any
+  hardware - not as a requirement. The local-first core works without any
   server.
 
 ## 10. Things to avoid in the listing
 
 - **Do not** call Linthra a "Plexamp clone" (or a clone/replacement of any
   specific commercial product).
-- **Do not** overclaim production stability — it is alpha; say so.
+- **Do not** overclaim production stability - it is alpha; say so.
 - **Do not** claim availability on F-Droid or Google Play before it is actually
   published there.
 - **Do not** use third-party trademark names (Jellyfin, Navidrome, Subsonic,
@@ -158,14 +158,14 @@ A core promise worth stating plainly in the listing and release notes:
 
 ## 11. Related docs
 
-- [docs/distribution/google-play/readiness.md](readiness.md) — overall Play
+- [docs/distribution/google-play/readiness.md](readiness.md) - overall Play
   readiness and submission path.
-- [docs/distribution/google-play/data-safety.md](data-safety.md) — Data Safety
+- [docs/distribution/google-play/data-safety.md](data-safety.md) - Data Safety
   form prep.
-- [docs/distribution/google-play/review-notes.md](review-notes.md) — reviewer /
+- [docs/distribution/google-play/review-notes.md](review-notes.md) - reviewer /
   app-access notes.
-- [docs/privacy-policy.md](../../privacy-policy.md) — privacy policy draft.
-- [docs/distribution/listing-assets.md](../listing-assets.md) — image asset sizes and capture.
-- `fastlane/metadata/android/en-US/` — the canonical short/full description and
+- [docs/privacy-policy.md](../../privacy-policy.md) - privacy policy draft.
+- [docs/distribution/listing-assets.md](../listing-assets.md) - image asset sizes and capture.
+- `fastlane/metadata/android/en-US/` - the canonical short/full description and
   changelog text.
 </content>

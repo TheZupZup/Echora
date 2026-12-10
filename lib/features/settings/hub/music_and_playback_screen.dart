@@ -27,8 +27,8 @@ import 'settings_detail_scaffold.dart';
 /// window is not something Android does.
 ///
 /// And for remapping the keyboard shortcuts. The shortcuts themselves
-/// work wherever a real keyboard sends the chord — an Android tablet with a
-/// keyboard case included — but a card for rebinding them is dead weight on a
+/// work wherever a real keyboard sends the chord - an Android tablet with a
+/// keyboard case included - but a card for rebinding them is dead weight on a
 /// phone.
 class MusicAndPlaybackScreen extends ConsumerWidget {
   const MusicAndPlaybackScreen({super.key});

@@ -8,8 +8,8 @@ import 'lyrics_service.dart';
 /// Routes a lyrics lookup to the [LyricsProvider]s registered for the source
 /// that owns the track.
 ///
-/// The owner is decided by [MusicProviders.forTrackUri] — the same `scheme:`
-/// registry playback resolution and the capability matrix key off — so lyrics
+/// The owner is decided by [MusicProviders.forTrackUri] - the same `scheme:`
+/// registry playback resolution and the capability matrix key off - so lyrics
 /// routing can never drift from how the rest of the app classifies a track.
 /// Providers registered for that source are asked in registration order and
 /// the first one with lyrics wins (a same-source fallback chain: e.g. a
@@ -19,7 +19,7 @@ import 'lyrics_service.dart';
 /// sidecar reader.
 ///
 /// Missing lyrics are not an error: a source with no registered provider, or
-/// every provider declining, resolves to `null` — the UI's calm "No lyrics available" state. A provider that
+/// every provider declining, resolves to `null` - the UI's calm "No lyrics available" state. A provider that
 /// *throws* (its server is offline, the session expired) propagates, so the UI
 /// can still tell "couldn't load" apart from "no lyrics"; the failure is
 /// logged by type only (never the message) through [LyricsDiagnostics].

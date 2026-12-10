@@ -8,7 +8,7 @@ import 'package:path/path.dart' as p;
 ///
 /// The updater is allowed to do exactly one thing: notice that the official
 /// stable channel has moved past `.flutter-version` and propose the new number.
-/// Everything else about it is a safety boundary —
+/// Everything else about it is a safety boundary -
 ///
 ///   * it follows the *stable* channel only, and only bare `MAJOR.MINOR.PATCH`
 ///     releases published under a `stable/` archive;
@@ -16,7 +16,7 @@ import 'package:path/path.dart' as p;
 ///     it cannot trust rather than guessing a target;
 ///   * it never proposes a downgrade;
 ///   * a patch or minor opens one reusable draft PR that changes
-///     `.flutter-version` and nothing else — not application code, not tests,
+///     `.flutter-version` and nothing else - not application code, not tests,
 ///     not `pubspec.lock`, not the release surface;
 ///   * a major changes nothing at all and files an issue instead;
 ///   * it never merges, and the PR it opens runs the normal CI;
@@ -336,7 +336,7 @@ void main() {
     test('the manifest stable pointer is cross-checked, not obeyed blindly',
         () {
       // If current_release.stable lags the highest published stable version,
-      // the higher version still wins — and the disagreement is reported.
+      // the higher version still wins - and the disagreement is reported.
       final _Result r = _check(
         checker,
         current: '1.2.3',
@@ -351,7 +351,7 @@ void main() {
   });
 
   // ---------------------------------------------------------------------------
-  // Failing loudly. Every case here must exit non-zero — never "no update".
+  // Failing loudly. Every case here must exit non-zero - never "no update".
   // ---------------------------------------------------------------------------
   group('untrustworthy data fails loudly instead of guessing', () {
     test('the checker never proposes a downgrade', () {
@@ -556,7 +556,7 @@ void main() {
     };
 
     forbidden.forEach((String path, String why) {
-      test('$path is rejected — $why', () {
+      test('$path is rejected - $why', () {
         final ProcessResult r = _runGuard(
             guardScript, 'flutter-sdk', <String>['.flutter-version', path]);
         expect(r.exitCode, isNot(0),
@@ -748,7 +748,7 @@ void main() {
     test('it will not rewind its own branch to an older version', () {
       expect(job, contains('Refusing to rewind the open PR'),
           reason: 'If the branch already proposes something newer than the '
-              'manifest just offered, the data is wrong — stop.');
+              'manifest just offered, the data is wrong - stop.');
     });
 
     test('it re-checks its own blast radius before committing', () {
@@ -846,7 +846,7 @@ void main() {
   group('the boundary is re-checked on the PR itself', () {
     test('ci.yml guards the SDK update branch with the same script', () {
       expect(ci, contains("github.head_ref == 'toolchain/flutter-sdk'"),
-          reason: 'CI must run the pin-only guard on SDK update PRs — against '
+          reason: 'CI must run the pin-only guard on SDK update PRs - against '
               'the real PR diff, not just the files the updater thinks it '
               'changed.');
       expect(ci.contains("startsWith(github.head_ref, 'toolchain/')"), isFalse,
@@ -888,7 +888,7 @@ void main() {
         expect(
           fixer,
           contains('"\$head_branch" == $prefix*'),
-          reason: 'An SDK update that breaks CI must stay broken — the red is '
+          reason: 'An SDK update that breaks CI must stay broken - the red is '
               'the signal, and "repair the code until it passes" is the '
               'migration itself. The skip has to happen while resolving the '
               'run, before any repair is generated. Missing: $prefix',

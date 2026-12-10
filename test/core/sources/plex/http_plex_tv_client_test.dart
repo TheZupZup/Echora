@@ -52,7 +52,7 @@ void main() {
       expect(captured!.url.queryParameters['strong'], 'true');
     });
 
-    test('sends Accept JSON and the identity headers — and no token', () async {
+    test('sends Accept JSON and the identity headers - and no token', () async {
       http.Request? captured;
       final HttpPlexTvClient client = _client(MockClient((r) async {
         captured = r;
@@ -130,7 +130,7 @@ void main() {
       expect(await client.checkPin(1), isNull);
     });
 
-    test('maps a 404 to "sign-in expired" — definitive, not retryable',
+    test('maps a 404 to "sign-in expired" - definitive, not retryable',
         () async {
       final HttpPlexTvClient client =
           _client(MockClient((_) async => http.Response('', 404)));
@@ -157,7 +157,7 @@ void main() {
       expect(captured!.url.path, '/api/v2/resources');
       expect(captured!.url.queryParameters['includeHttps'], '1');
       expect(captured!.url.queryParameters['includeRelay'], '1');
-      // The token rides in the header — the URL stays token-free.
+      // The token rides in the header - the URL stays token-free.
       expect(captured!.headers['x-plex-token'], _accountToken);
       expect(captured!.url.toString(), isNot(contains(_accountToken)));
     });

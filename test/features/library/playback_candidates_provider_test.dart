@@ -104,7 +104,7 @@ void main() {
 
     test('every candidate carries the row\'s best-available cover', () async {
       // Subsonic is preferred (and carries no artwork), but the Jellyfin copy
-      // has a cover — so both candidates must carry it, so a fallback keeps art.
+      // has a cover - so both candidates must carry it, so a fallback keeps art.
       final container = await _seed(
         priority: const SourcePriority(<String>['subsonic', 'jellyfin']),
         jellyfin: <Track>[_jelly('j', title: 'Hello', artwork: _jellyArt)],
@@ -170,7 +170,7 @@ void main() {
         () async {
       // Jellyfin and Subsonic both expose id 101; only the Subsonic copy is
       // downloaded. Ordering must lead with the actually-cached
-      // Subsonic copy — the same-id Jellyfin copy must not be treated as cached
+      // Subsonic copy - the same-id Jellyfin copy must not be treated as cached
       // just because they share the bare id.
       final container = await _seed(
         priority: const SourcePriority(<String>['jellyfin', 'subsonic']),
@@ -239,7 +239,7 @@ void main() {
   });
 
   // Regression: switching the default source to Navidrome/Subsonic must take
-  // effect on the *next* play immediately — without restarting the app — even for
+  // effect on the *next* play immediately - without restarting the app - even for
   // a copy that is already sitting in the queue. The candidate source is read the
   // way the playback controller reads it (lazily, through the production
   // override), and the user's default-source choice is the live controller, so
@@ -275,7 +275,7 @@ void main() {
         'switch (not orphaned to the old source)', () async {
       final container = await seedSwitchable();
       // Read the candidate source once, exactly as the session-pinned controller
-      // does — it must reflect later changes without being rebuilt.
+      // does - it must reflect later changes without being rebuilt.
       final PlaybackCandidateSource candidates =
           container.read(playbackCandidateSourceProvider);
 
@@ -293,7 +293,7 @@ void main() {
           .setDefaultProvider('subsonic');
 
       // The next play of that *same queued copy* now leads with Subsonic (and
-      // still keeps Jellyfin as a fallback) — so playback uses the chosen source
+      // still keeps Jellyfin as a fallback) - so playback uses the chosen source
       // immediately, instead of staying stuck on Jellyfin until a restart.
       expect(
         candidates.candidatesFor(queued).map((Track t) => t.uri).toList(),

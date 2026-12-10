@@ -19,7 +19,7 @@ identity, version source, and assets but differ on signing and submission.
   (`version: <versionName>+<versionCode>`) in lockstep with the pushed `v*` tag:
   the latest released alpha is `v0.1.0-alpha.30` (versionName `0.1.0-alpha.30`,
   versionCode `100030`). See [§11](#11-versioning-for-play-uploads) and
-  [release-process.md §1](../release-process.md#1-versioning-model) — `pubspec.yaml`
+  [release-process.md §1](../release-process.md#1-versioning-model) - `pubspec.yaml`
   is the source of truth and the tag must match it.
 - **Distribution:** sideloadable pre-release APK/AAB attached to GitHub
   Releases. **Not** on Google Play, **not** on F-Droid; nothing publishes
@@ -33,11 +33,11 @@ identity, version source, and assets but differ on signing and submission.
     `assets/brand/linthra-play-store-icon-512.png` (Play masks its own corners,
     so the Play icon is full-bleed, not the F-Droid squircle).
   - A release workflow that already builds an **AAB** (`flutter build appbundle
-    --release`) as well as an APK — see
+    --release`) as well as an APK - see
     [docs/distribution/release-process.md](../release-process.md) and
     `.github/workflows/android-release-build.yml`.
   - Release signing is **wired** (env vars / `android/key.properties`) but the
-    real keystore/secrets are **not yet provisioned** — see
+    real keystore/secrets are **not yet provisioned** - see
     [docs/distribution/release-signing.md](../release-signing.md).
   - Fastlane-style listing text (`title.txt`, `short_description.txt`,
     `full_description.txt`, per-`versionCode` changelogs).
@@ -54,7 +54,7 @@ identity, version source, and assets but differ on signing and submission.
 
 - The App ID is set as both the Android `namespace` and `applicationId` in
   `android/app/build.gradle`. On Google Play the **package name is permanent**
-  once an app is created — it can never be changed for that listing, so it must
+  once an app is created - it can never be changed for that listing, so it must
   be correct at first upload. It already matches the F-Droid plan and the
   GitHub-Release artifacts.
 - License is declared in [`LICENSE`](../../../LICENSE) (GNU Affero General Public
@@ -90,7 +90,7 @@ them.
   or upload one you generated. Letting Google generate it is the low-risk
   default for a new listing.
 - The **upload key** is exactly the release keystore this repo already supports
-  (see below). If the upload key is ever lost, Google can reset it — unlike the
+  (see below). If the upload key is ever lost, Google can reset it - unlike the
   app signing key, which is permanent.
 
 ### Release keystore (the upload key)
@@ -104,7 +104,7 @@ them.
 - For Play, generate a release keystore (see release-signing.md §4) and use it
   as the **upload key**. Keep it backed up; reuse it for every upload.
 - **Debug-signed builds must never be uploaded to Play**, not even to internal
-  testing — they are clearly labeled `-debug-signed` by CI precisely so they
+  testing - they are clearly labeled `-debug-signed` by CI precisely so they
   are not mistaken for a real build.
 
 ### Do not commit secrets
@@ -124,13 +124,13 @@ production.
 | -------------------- | ----------------------------------------- | --------------- |
 | **Internal testing** | Up to 100 testers you list by email; fastest review/propagation. | **Start here.** Smoke-test the uploaded AAB, store listing, and Data Safety form end to end. |
 | **Closed testing**   | Invited testers via email lists or Google Groups. | **The goal of this prep.** Gather real feedback from a small trusted group on real devices. |
-| **Open testing**     | Anyone with the opt-in link; public.      | Optional, later — only once closed testing is stable and feedback is addressed. |
+| **Open testing**     | Anyone with the opt-in link; public.      | Optional, later - only once closed testing is stable and feedback is addressed. |
 | **Production**       | Public on the Play Store.                 | **Not yet.** Only after real closed/open feedback and the blockers in §9 are cleared. |
 
 > **Newer-account testing requirement.** Personal Google Play developer
 > accounts created after Nov 2023 must run a **closed test with at least 12
 > testers opted in for 14+ days** before they can apply for production access.
-> If this account is subject to that rule, closed testing is not optional — it
+> If this account is subject to that rule, closed testing is not optional - it
 > is the path to production. Verify the exact current requirement in the Play
 > Console before planning timelines.
 
@@ -143,12 +143,12 @@ reusable copies under `fastlane/metadata/android/en-US/images/`):
 | --------------------- | -------------------------------------------------- | ------- |
 | **App icon**          | 512×512 PNG, 32-bit with alpha, **full-bleed square**. Play applies its own corner mask and shadow, so do not pre-round. | Present (`assets/brand/linthra-play-store-icon-512.png`). |
 | **Feature graphic**   | 1024×500 PNG/JPG. Required to publish on any track.| Present (`images/featureGraphic.png`). |
-| **Phone screenshots** | 2–8, each side 320–3840 px, long side ≤ 2× short.  | Real captures exist for F-Droid (`images/phoneScreenshots/`), but at 1008×2244 (≈9:20) they exceed Play's 2:1 limit — **crop before using on Play**. |
+| **Phone screenshots** | 2–8, each side 320–3840 px, long side ≤ 2× short.  | Real captures exist for F-Droid (`images/phoneScreenshots/`), but at 1008×2244 (≈9:20) they exceed Play's 2:1 limit - **crop before using on Play**. |
 | **7-inch tablet**     | Optional.                                          | Missing (optional). |
 | **10-inch tablet**    | Optional.                                          | Missing (optional). |
 
-- Phone screenshots **exist for F-Droid / GitHub** — eight real captures under
-  `images/phoneScreenshots/` — but they're full-height 1008×2244 (≈9:20), which
+- Phone screenshots **exist for F-Droid / GitHub** - eight real captures under
+  `images/phoneScreenshots/` - but they're full-height 1008×2244 (≈9:20), which
   exceeds Play's "long side ≤ 2× short side" rule, so they must be **cropped**
   before reuse on a Play listing (still the main image to-do for Play). Always
   from a **real** running build, never mockups or upscaled placeholders. Sizes
@@ -169,10 +169,10 @@ submission:
 
 - [ ] Confirm **no ads** SDK is present (none today).
 - [ ] Confirm **no third-party analytics / crash-reporting** SDK is present
-      (none today — verify against `pubspec.yaml` at submission time).
+      (none today - verify against `pubspec.yaml` at submission time).
 - [ ] Declare the **server URL + credentials/session token** (for a user's
       Jellyfin **or** Subsonic/Navidrome server) as data stored **on the device**
-      (encrypted), not collected by us — Linthra runs no server of its own.
+      (encrypted), not collected by us - Linthra runs no server of its own.
 - [ ] Declare **no data sold** and **no data shared** with third parties.
 - [ ] State that traffic to a Jellyfin or Subsonic/Navidrome server is
       **encrypted in transit when the user's server uses HTTPS** (the user
@@ -190,7 +190,7 @@ apps that handle account/credential data). A draft is in
 - [ ] Publish it at a **stable public URL** (e.g. GitHub Pages, the repo's
       rendered Markdown, or a project site) and paste that URL into the Play
       Console listing.
-- [ ] Keep the policy and the Data Safety form **consistent** — Play checks that
+- [ ] Keep the policy and the Data Safety form **consistent** - Play checks that
       they do not contradict each other.
 - [ ] Update the policy if data handling changes.
 
@@ -200,17 +200,17 @@ These do **not** all block *closed testing*, but they block a *production*
 launch. Items marked **(closed-testing blocker)** must be done before even
 internal/closed testing.
 
-1. **Play-ratio screenshots** **(closed-testing blocker)** — real captures exist
+1. **Play-ratio screenshots** **(closed-testing blocker)** - real captures exist
    for F-Droid (`images/phoneScreenshots/`), but Play needs them cropped to its
    ≤ 2:1 ratio; see [docs/distribution/listing-assets.md](../listing-assets.md).
 2. **Release/upload keystore provisioned** and Play App Signing enrolled
-   **(closed-testing blocker)** — see
+   **(closed-testing blocker)** - see
    [docs/distribution/release-signing.md](../release-signing.md). A debug-signed build cannot
    be uploaded to any track.
-3. **Privacy policy published at a public URL** **(closed-testing blocker)** —
+3. **Privacy policy published at a public URL** **(closed-testing blocker)** -
    draft in [docs/privacy-policy.md](../../privacy-policy.md).
 4. **Data Safety form completed** in the Play Console **(closed-testing
-   blocker)** — draft in [docs/distribution/google-play/data-safety.md](data-safety.md).
+   blocker)** - draft in [docs/distribution/google-play/data-safety.md](data-safety.md).
 5. **Target API level** meets Play's current minimum. Linthra sets
    `targetSdk = 37` (Android 17) explicitly in `android/app/build.gradle`; Play
    currently requires 36 for new apps and updates. CI reads the level back out
@@ -231,7 +231,7 @@ internal/closed testing.
 1. **Internal testing first.** Upload the release-signed AAB, complete the store
    listing, Data Safety form, content rating, and privacy-policy URL. Add
    yourself and a few trusted emails as internal testers and verify the whole
-   flow on a real device — install, sign in to a Jellyfin server, play, cache,
+   flow on a real device - install, sign in to a Jellyfin server, play, cache,
    cast.
 2. **Closed testing next.** Promote the build to a closed track, invite a small
    trusted group, and gather real feedback. If the account is subject to the
@@ -265,9 +265,9 @@ Linthra's versioning model supports this safely:
 
 - [ ] The upload is built from a `vX.Y.Z[-suffix.N]` tag whose `versionName`
       matches `pubspec.yaml`, so `versionName`, `versionCode`, and the in-app
-      `AppInfo.version` are all consistent — CI verifies the tag matches pubspec.
+      `AppInfo.version` are all consistent - CI verifies the tag matches pubspec.
 - [ ] `versionCode` is **strictly greater** than every code ever uploaded to
-      Play — across **all** tracks, not just the current one (the encoded scheme
+      Play - across **all** tracks, not just the current one (the encoded scheme
       guarantees this for increasing tags). Once a code is consumed by an upload
       it can never be reused, even if that upload is discarded.
 - [ ] A matching changelog exists at
@@ -319,7 +319,7 @@ them honestly in the Console. Drafted answers for Linthra:
 ### App category and tags
 
 - **App or game:** App.
-- **Category:** **Music & Audio** — Linthra is a music player.
+- **Category:** **Music & Audio** - Linthra is a music player.
 - **Tags:** Play allows a few descriptive tags; pick the relevant ones (e.g.
   *music player*, *audio player*) without keyword-stuffing. These are distinct
   from the listing keywords in
@@ -344,14 +344,14 @@ targets, then drives the Families policy and the ads/data declarations.
   completed; a no-ads, no-objectionable-content music player typically lands at
   the lowest ratings, but answer the questionnaire from the shipped build.
 
-### App access (important — Linthra's server login is optional)
+### App access (important - Linthra's server login is optional)
 
 Play's **"App access"** section asks whether any functionality is behind a login
 or other access restriction, so a reviewer can reach it.
 
-- **Linthra is local-first and usable with no account.** The core experience —
+- **Linthra is local-first and usable with no account.** The core experience -
   pick a music folder, scan, browse, play, queue, background playback, Android
-  Auto, cast — works **without signing in to anything**. There is **no Linthra
+  Auto, cast - works **without signing in to anything**. There is **no Linthra
   account** and **no universal login gate**.
 - Connecting a **self-hosted server (Jellyfin or Subsonic/Navidrome)** is
   **optional** and entirely user-configured. So the honest default answer is
@@ -361,7 +361,7 @@ or other access restriction, so a reviewer can reach it.
   **demo/throwaway server URL and a test account** in the App-access
   *instructions* field (server URL, username, password, and a one-line "Settings
   → connect a server" walkthrough). Use a **disposable test account on a server
-  you control** — **never** a personal account, and **never** commit any
+  you control** - **never** a personal account, and **never** commit any
   credentials to the repo or this doc. This is optional: the reviewer can fully
   exercise the local-playback experience without it.
 
@@ -378,14 +378,14 @@ or other access restriction, so a reviewer can reach it.
 
 A single pass to run when preparing a Play upload. Most items link to the
 section/doc with the detail; this is the at-a-glance list. **Nothing here
-publishes automatically — every Play Console step is a manual action by the
+publishes automatically - every Play Console step is a manual action by the
 maintainer.**
 
 ### Before the Play Console
 
 - [ ] Merge the stable release PR(s) to `main`; CI green (analyze, test, format).
 - [ ] Bump `pubspec.yaml` (and `AppInfo._devVersionName`) and create the matching
-      release **tag** (`vX.Y.Z[-suffix.N]`) — the version source of truth (§11,
+      release **tag** (`vX.Y.Z[-suffix.N]`) - the version source of truth (§11,
       [release-process.md §2](../release-process.md#2-tagging)).
 - [ ] Verify **versionName / versionCode** in `pubspec.yaml` match the tag and the
       `versionCode` is **strictly greater** than every code ever uploaded to Play,
@@ -411,19 +411,19 @@ maintainer.**
       [Google Play store listing (draft)](listing.md)).
 - [ ] **Full description** (paste
       `fastlane/metadata/android/en-US/full_description.txt`).
-- [ ] **App category** — *Music & Audio* (§13).
-- [ ] **Screenshots** — 2–8 phone shots, cropped to Play's ≤ 2:1 ratio
+- [ ] **App category** - *Music & Audio* (§13).
+- [ ] **Screenshots** - 2–8 phone shots, cropped to Play's ≤ 2:1 ratio
       ([Google Play store listing (draft) §7](listing.md#7-screenshots--recommended-play-order)).
 - [ ] **App icon** (512×512 full-bleed, `assets/brand/linthra-play-store-icon-512.png`).
 - [ ] **Feature graphic** (1024×500, `images/featureGraphic.png`).
-- [ ] **Privacy policy URL** — publish [privacy-policy.md](../../privacy-policy.md)
+- [ ] **Privacy policy URL** - publish [privacy-policy.md](../../privacy-policy.md)
       at a stable public URL and paste it (§8).
 - [ ] **Data Safety** form
       ([Google Play Data Safety prep (draft)](data-safety.md), §7).
 - [ ] **Content rating** questionnaire (answer from the shipped build, §9.8).
-- [ ] **Target audience and content** — general audience, not child-directed
+- [ ] **Target audience and content** - general audience, not child-directed
       (§13).
-- [ ] **App access** instructions — local-first works with no account; add
+- [ ] **App access** instructions - local-first works with no account; add
       optional throwaway server creds in the Console only
       ([Google Play review notes (app access)](review-notes.md), §13).
 - [ ] Upload to **internal testing** first; smoke-test the whole flow end to end.
@@ -434,30 +434,30 @@ maintainer.**
 
 ### After release
 
-- [ ] Monitor crashes/ANRs via **Play Console native vitals only** — do **not**
+- [ ] Monitor crashes/ANRs via **Play Console native vitals only** - do **not**
       add a third-party crash/analytics SDK (it would change the Data Safety
       answers and the privacy posture).
 - [ ] Track user feedback (Play reviews + GitHub issues).
 - [ ] Keep **GitHub Releases aligned** with what is on Play (same tag/version).
-- [ ] Keep the **F-Droid** work separate — F-Droid builds and signs from source
+- [ ] Keep the **F-Droid** work separate - F-Droid builds and signs from source
       on its own infrastructure ([F-Droid readiness checklist](../f-droid/readiness.md));
       a Play upload does not change anything for F-Droid.
 
 ## 15. Related docs
 
-- [docs/privacy-policy.md](../../privacy-policy.md) — privacy policy draft.
-- [docs/distribution/google-play/listing.md](listing.md) — store listing draft.
-- [docs/distribution/google-play/review-notes.md](review-notes.md) — reviewer /
+- [docs/privacy-policy.md](../../privacy-policy.md) - privacy policy draft.
+- [docs/distribution/google-play/listing.md](listing.md) - store listing draft.
+- [docs/distribution/google-play/review-notes.md](review-notes.md) - reviewer /
   app-access notes.
-- [docs/distribution/google-play/data-safety.md](data-safety.md) — Data Safety
+- [docs/distribution/google-play/data-safety.md](data-safety.md) - Data Safety
   form prep.
-- [docs/distribution/release-process.md](../release-process.md) — versioning, tagging, and the
+- [docs/distribution/release-process.md](../release-process.md) - versioning, tagging, and the
   release-build workflow.
-- [docs/distribution/release-signing.md](../release-signing.md) — keystore, CI secrets,
+- [docs/distribution/release-signing.md](../release-signing.md) - keystore, CI secrets,
   rotation, and Play App Signing notes.
-- [docs/distribution/listing-assets.md](../listing-assets.md) — icon, feature graphic, and
+- [docs/distribution/listing-assets.md](../listing-assets.md) - icon, feature graphic, and
   screenshot capture.
-- [docs/distribution/f-droid/readiness.md](../f-droid/readiness.md) — the parallel F-Droid
+- [docs/distribution/f-droid/readiness.md](../f-droid/readiness.md) - the parallel F-Droid
   checklist.
 </content>
 </invoke>

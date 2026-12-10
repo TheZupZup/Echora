@@ -49,11 +49,11 @@ class RemoteTrackData {
 /// can drive downloads with a fake that returns canned bytes.
 ///
 /// Security invariant: an implementation resolves any authenticated URL only at
-/// fetch time and must never return, log, or embed an access token — or that
-/// URL — in [RemoteTrackData] or in a thrown error.
+/// fetch time and must never return, log, or embed an access token - or that
+/// URL - in [RemoteTrackData] or in a thrown error.
 abstract interface class RemoteTrackDownloader {
   /// Whether [track] is a remote track whose bytes must be fetched over the
-  /// network for offline use. On-device tracks return `false` — they are
+  /// network for offline use. On-device tracks return `false` - they are
   /// already local and need no download.
   bool isRemote(Track track);
 

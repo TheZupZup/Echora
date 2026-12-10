@@ -34,7 +34,7 @@ name: Android toolchain updates
 #   toolchain/kotlin  android/settings.gradle  (org.jetbrains.kotlin.android only)
 #
 # The last two share a file, so a filename allowlist is not a boundary between
-# them. scripts/check_toolchain_pin_diff.py is — it compares the file's real
+# them. scripts/check_toolchain_pin_diff.py is - it compares the file's real
 # before/after text and rejects any change outside the single version string
 # that updater owns, comments included. It runs here before a commit exists,
 # and again in ci.yml against the real PR diff.
@@ -42,7 +42,7 @@ name: Android toolchain updates
 # See docs/development/dependency-updates.md.
 on:
   schedule:
-    # Mondays, early UTC — the same weekly cadence as the other updaters, a few
+    # Mondays, early UTC - the same weekly cadence as the other updaters, a few
     # minutes after the Flutter SDK run so the two never contend.
     - cron: "53 4 * * 1"
   workflow_dispatch:
@@ -55,7 +55,7 @@ concurrency:
 
 # Read-only by default. The publication job below keeps this and routes its
 # writes through the dedicated token instead, because a push or PR made with
-# GITHUB_TOKEN does not trigger the PR's normal CI — and an update PR that runs
+# GITHUB_TOKEN does not trigger the PR's normal CI - and an update PR that runs
 # no checks is a broken updater.
 permissions:
   contents: read
@@ -82,9 +82,9 @@ jobs:
 
       # Local twin: python3 scripts/check_android_toolchain_update.py. Reads
       # the three pin files, fetches the three official release indexes and
-      # classifies. Exits non-zero on anything it cannot trust — a malformed
+      # classifies. Exits non-zero on anything it cannot trust - a malformed
       # pin, an index it cannot parse, an index with no release on our own
-      # major line, or a "newest release" that is behind the pin — rather than
+      # major line, or a "newest release" that is behind the pin - rather than
       # guessing a target. One tool failing stops the whole run: publishing off
       # a half-understood picture is exactly what this is meant to prevent.
       - name: Classify the pinned toolchain against upstream
@@ -258,7 +258,7 @@ jobs:
             git checkout -B "$UPDATE_BRANCH"
 
             # One version string, in one file, aimed by content rather than by
-            # filename — AGP and Kotlin share android/settings.gradle.
+            # filename - AGP and Kotlin share android/settings.gradle.
             python3 scripts/set_android_toolchain_pin.py \
               --tool "$TOOL" --version "$TARGET"
 
@@ -280,14 +280,14 @@ jobs:
 
           body="$RUNNER_TEMP/pr-body.md"
           {
-            echo "Automatic $LABEL update — **$STATUS** release on the currently pinned major line."
+            echo "Automatic $LABEL update - **$STATUS** release on the currently pinned major line."
             echo
             echo "| | |"
             echo "| --- | --- |"
             echo "| Currently pinned | \`$CURRENT\` |"
             echo "| Proposed | \`$TARGET\` |"
             echo "| Kind | $STATUS |"
-            echo "| Stable | confirmed — \`$TARGET\` is a published final release |"
+            echo "| Stable | confirmed - \`$TARGET\` is a published final release |"
             echo "| Source | \`$SOURCE\` |"
             echo
             echo "That index is the one Gradle itself resolves this plugin or distribution"
@@ -297,7 +297,7 @@ jobs:
             if [[ "$MAJOR_STATUS" == "available" ]]; then
               echo
               echo "> A newer **major** ($MAJOR_LATEST) also exists. It is deliberately not part of"
-              echo "> this PR — a major upgrade is a manual migration and gets its own issue."
+              echo "> this PR - a major upgrade is a manual migration and gets its own issue."
             fi
             echo
             echo "### What changed here"
@@ -311,7 +311,7 @@ jobs:
             echo "No application code, test code, \`pubspec.yaml\`, \`pubspec.lock\`,"
             echo "\`.flutter-version\`, \`.java-version\`, app version, F-Droid metadata,"
             echo "Fastlane file, release note, signing file, license, unrelated workflow or"
-            echo "doc was touched — and no *other* toolchain pin was touched either."
+            echo "doc was touched - and no *other* toolchain pin was touched either."
             echo "\`scripts/check_dependency_update_files.sh --kind $TOOL\` bounds which files"
             echo "moved, and \`scripts/check_toolchain_pin_diff.py --kind $TOOL\` bounds what"
             echo "changed inside them: it puts the old version back and requires the file to"
@@ -323,7 +323,7 @@ jobs:
             echo
             echo "A newer build tool can change defaults, tighten a deprecation or need a"
             echo "different configuration. Any of that turns this PR red. That is the"
-            echo "finding — it says the upgrade needs work — not a fault in the PR. **Do the"
+            echo "finding - it says the upgrade needs work - not a fault in the PR. **Do the"
             echo "migration in a separate PR.** Do not push fixes onto this branch: the"
             echo "guards reject them, and the next scheduled run refuses to force-push over"
             echo "commits it did not write. The Flutter CI fixer is kept off \`toolchain/\`"
@@ -406,7 +406,7 @@ jobs:
           set -euo pipefail
 
           major="${NEWEST%%.*}"
-          title="$LABEL ${major}.x is available — major upgrade (manual)"
+          title="$LABEL ${major}.x is available - major upgrade (manual)"
 
           body="$RUNNER_TEMP/issue-body.md"
           {
@@ -437,7 +437,7 @@ jobs:
               echo "iterating \`applicationVariants\` in \`android/app/build.gradle\`. That is"
               echo "legacy Android DSL behaviour, and the next AGP major removes the API it"
               echo "depends on. Bumping this pin without first porting that logic does not"
-              echo "produce a build failure so much as a **wrong \`versionCode\` scheme** —"
+              echo "produce a build failure so much as a **wrong \`versionCode\` scheme** -"
               echo "which is the one thing an F-Droid release cannot get wrong, because"
               echo "published version codes can never be reused or walked back."
               echo

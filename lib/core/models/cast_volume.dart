@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 /// The volume of a connected cast receiver, as reported by (and set on) the
-/// device — not the phone's media volume.
+/// device - not the phone's media volume.
 ///
 /// Emitted by a [CastSessionHandle] as the receiver's status changes and folded
 /// by [DefaultCastService] into [CastState] (its `volume`, `muted`, and

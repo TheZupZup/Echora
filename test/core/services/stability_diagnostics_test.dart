@@ -44,7 +44,7 @@ void main() {
       );
     });
 
-    test('a breadcrumb carries only its label — no room to leak a secret', () {
+    test('a breadcrumb carries only its label - no room to leak a secret', () {
       // The call sites pass enum names / fixed labels by construction; these
       // assert the rendered line is exactly that label with a fixed prefix, so
       // a token, authenticated URL, or path can never ride along.

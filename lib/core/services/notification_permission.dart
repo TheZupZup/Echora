@@ -5,7 +5,7 @@ import 'package:permission_handler/permission_handler.dart';
 /// Asks the OS for the notification permission the media session needs.
 ///
 /// On Android 13+ (API 33) the `POST_NOTIFICATIONS` permission is required
-/// before `audio_service` can show its playback notification — without it the
+/// before `audio_service` can show its playback notification - without it the
 /// foreground service still runs but the notification and its transport
 /// controls are silently suppressed. This is the single seam the app calls so
 /// the request stays testable (UI/tests inject a fake) and the rest of the app
@@ -15,7 +15,7 @@ abstract interface class NotificationPermission {
   ///
   /// Best-effort and safe to call more than once: a no-op where the permission
   /// doesn't apply (older Android, other platforms) and when already granted.
-  /// Never throws — a platform that can't service the request is treated as
+  /// Never throws - a platform that can't service the request is treated as
   /// "nothing to do" so startup is never blocked by it.
   Future<void> ensureGranted();
 

@@ -14,7 +14,7 @@ import '../models/track.dart';
 /// app), mirroring [FavoritesStore].
 ///
 /// Privacy: only non-secret, namespaced track uris and timestamps are stored
-/// here — never a token or an authenticated URL. It never leaves the device.
+/// here - never a token or an authenticated URL. It never leaves the device.
 abstract interface class LibraryAddedStore {
   Future<Map<String, DateTime>> load();
 

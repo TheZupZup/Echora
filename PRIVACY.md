@@ -90,10 +90,10 @@ https://github.com/TheZupZup/Linthra
 Some of this policy is checked automatically, so you do not have to take the
 project's word for it.
 
-Every pull request runs an audit of the dependency files Linthra ships from —
+Every pull request runs an audit of the dependency files Linthra ships from -
 the resolved Dart/Flutter packages, the archives the Linux build fetches, the
 plugins linked into the Linux binary, the Android Gradle files and the Rust
-lockfiles — against a written list of known advertising, analytics, attribution,
+lockfiles - against a written list of known advertising, analytics, attribution,
 telemetry and third-party crash-reporting SDKs. The current result is:
 
 - Advertising SDKs: none

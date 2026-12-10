@@ -83,12 +83,12 @@ class AppDiagnosticsData {
   final List<String>? platformAudioFormats;
 
   /// The device model, when a platform source for it is available. Null
-  /// otherwise — never a guess.
+  /// otherwise - never a guess.
   final String? deviceModel;
 
-  /// The Jellyfin **availability** label — what the last probe actually found
+  /// The Jellyfin **availability** label - what the last probe actually found
   /// (`connected`, `configured (unreachable)`, `configured (auth error)`,
-  /// `checking`, `disconnected`) — when Jellyfin has been touched at all. Null
+  /// `checking`, `disconnected`) - when Jellyfin has been touched at all. Null
   /// when there is nothing to report.
   ///
   /// This is deliberately not "is a session saved?". A saved session for a
@@ -119,7 +119,7 @@ class AppDiagnosticsData {
   final int? subsonicTrackCount;
 
   /// How many tracks are in the local catalog, when known. Counts every stored
-  /// row, including those a currently-unreachable source has temporarily hidden —
+  /// row, including those a currently-unreachable source has temporarily hidden -
   /// nothing is deleted when a server goes away, so the stored count doesn't
   /// change either.
   final int? libraryTrackCount;
@@ -131,7 +131,7 @@ class AppDiagnosticsData {
   final int? unavailableTrackCount;
 
   /// Whether a local music folder is currently selected, when known. The folder
-  /// path/URI itself is never carried — only its presence.
+  /// path/URI itself is never carried - only its presence.
   final bool? localFolderSelected;
 
   /// For a `content://` (SAF) selection: whether the app still holds a persisted
@@ -140,7 +140,7 @@ class AppDiagnosticsData {
   final bool? localPersistedPermission;
 
   /// How many non-directory entries the last local scan walked, when a scan has
-  /// run. Counts only — never a path or file name.
+  /// run. Counts only - never a path or file name.
   final int? localScanFilesVisited;
 
   /// How many directories the last scan successfully listed (root + readable
@@ -156,7 +156,7 @@ class AppDiagnosticsData {
   /// How many entries the last scan skipped as unsupported (e.g. artwork/notes).
   final int? localScanSkippedUnsupported;
 
-  /// How many entries/subfolders the last scan could not read and skipped — the
+  /// How many entries/subfolders the last scan could not read and skipped - the
   /// scoped-storage / removable-storage signal.
   final int? localScanReadFailures;
 
@@ -192,7 +192,7 @@ class AppDiagnosticsData {
   final String? playbackStatus;
 
   /// A non-reversible hash tag of the currently playing track's id (e.g.
-  /// `id#1a2b3c`) — never the raw id, title, or URI — so a report can correlate
+  /// `id#1a2b3c`) - never the raw id, title, or URI - so a report can correlate
   /// "which track was playing when it froze" without revealing anything.
   final String? currentTrackIdHash;
 
@@ -202,16 +202,16 @@ class AppDiagnosticsData {
 
   /// Whether the notification permission is `granted`/`denied`/`unknown`, so a
   /// "lock-screen controls don't work" report can show whether the Android 13+
-  /// `POST_NOTIFICATIONS` grant — required for the media notification and its
-  /// transport controls — is in place. Null when not collected.
+  /// `POST_NOTIFICATIONS` grant - required for the media notification and its
+  /// transport controls - is in place. Null when not collected.
   final String? notificationPermission;
 
-  /// The most recent app lifecycle state (`resumed`/`paused`/…), when known —
+  /// The most recent app lifecycle state (`resumed`/`paused`/…), when known -
   /// the background/foreground boundary screen-off playback bugs cluster around.
   final String? lastLifecycleState;
 
   /// The playback status captured the last time the app was backgrounded
-  /// (`playing`/`buffering`/`paused`/…), when known — so a "music stopped when I
+  /// (`playing`/`buffering`/`paused`/…), when known - so a "music stopped when I
   /// locked the phone" report shows what state playback was in at that boundary.
   final String? playbackStateAtBackground;
 

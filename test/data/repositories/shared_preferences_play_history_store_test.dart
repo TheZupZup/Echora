@@ -59,7 +59,7 @@ void main() {
       expect(loaded.playCountFor('a'), 2);
     });
 
-    test('the persisted document holds only uris/counts/times — no token',
+    test('the persisted document holds only uris/counts/times - no token',
         () async {
       // The stored key is the provider-namespaced uri (the catalog's identity),
       // never a token or authenticated stream URL, so the JSON can't leak one.

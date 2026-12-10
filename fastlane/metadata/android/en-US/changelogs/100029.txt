@@ -1,4 +1,4 @@
-Linthra 0.1.0-alpha.29 — cumulative alpha since alpha.25.
+Linthra 0.1.0-alpha.29 - cumulative alpha since alpha.25.
 
 New:
 - Android Auto: the play queue now mirrors to the car, you can tap a queued
@@ -11,4 +11,4 @@ Fixed:
 
 Also: the store listing now ships eight real phone screenshots.
 
-Still an alpha — expect rough edges.
+Still an alpha - expect rough edges.

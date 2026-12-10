@@ -122,7 +122,7 @@ void main() {
 
     test('the forward boundary keys off the tested major', () {
       // At or below the tested major stays supported; above it flips to
-      // newerUntested — guarding the kMaximumTestedJellyfinMajor boundary.
+      // newerUntested - guarding the kMaximumTestedJellyfinMajor boundary.
       expect(
         jellyfinServerSupportFor('$kMaximumTestedJellyfinMajor.99.99'),
         JellyfinServerSupport.supported,

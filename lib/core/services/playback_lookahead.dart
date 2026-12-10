@@ -53,7 +53,7 @@ List<Track> upcomingTracks(PlaybackState state, {required int count}) {
 /// Two properties matter for battery, and both are deliberate:
 ///
 ///  * **It allocates nothing.** These services used to fingerprint a state by
-///    building a string out of the up-next uris on *every* emission — several
+///    building a string out of the up-next uris on *every* emission - several
 ///    times a second, for the whole length of a screen-off session, over a
 ///    queue that can hold the user's entire library. The comparison below walks
 ///    at most [ahead] entries and, on the overwhelmingly common position tick,

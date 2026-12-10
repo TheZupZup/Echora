@@ -363,15 +363,15 @@
   "settingsShowQuality": "Show audio quality",
   "settingsShowQualityHint": "Show the format, sample rate and bitrate of what is playing on Now Playing, as the audio engine reports them. Anything it does not report stays hidden.",
   "settingsPrecache": "Smart pre-cache",
-  "settingsPrecacheIntro": "Linthra quietly caches the next few tracks in your queue so they play instantly — even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.",
-  "settingsPrecacheOff": "This is Linthra's automatic song cache. Turn it off to stop Linthra fetching song data on its own — streaming still works, and any song you explicitly download stays available offline.",
-  "settingsPrecacheKeep": "To keep a song for good, use \"Keep offline\" on a download — pinned tracks are protected and never removed automatically.",
+  "settingsPrecacheIntro": "Linthra quietly caches the next few tracks in your queue so they play instantly - even offline. Pre-cached tracks are automatic and may be removed automatically to stay under your cache limit.",
+  "settingsPrecacheOff": "This is Linthra's automatic song cache. Turn it off to stop Linthra fetching song data on its own - streaming still works, and any song you explicitly download stays available offline.",
+  "settingsPrecacheKeep": "To keep a song for good, use \"Keep offline\" on a download - pinned tracks are protected and never removed automatically.",
   "settingsPrecacheToggle": "Pre-cache upcoming tracks",
   "settingsPrecacheToggleHint": "Follows your mobile-data setting and cache limit",
   "settingsChange": "Change",
   "settingsSave": "Save",
   "settingsCacheTitle": "Offline downloads & cache",
-  "settingsCacheIntro": "Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first — your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)",
+  "settingsCacheIntro": "Offline downloads are songs you download to play offline. Cache is storage Linthra manages automatically to make playback faster and available offline. Both share this space and stay under your limit; when it fills, cached then least-recently-played tracks go first - your offline downloads and the track playing now are kept. (Local music lives on the device and is not stored here.)",
   "settingsCacheChangeLimit": "Change limit",
   "settingsCacheFreeUp": "Free up storage",
   "settingsCacheMax": "Maximum cache size",
@@ -394,10 +394,10 @@
   "settingsClose": "Close",
   "settingsMediaKeysNote": "Media keys are handled by your desktop, so they are not listed here.",
   "appearanceTitle": "App icon & branding",
-  "appearanceIconUpdated": "Launcher icon updated. Some launchers take a few seconds — or a refresh — to show the new icon.",
+  "appearanceIconUpdated": "Launcher icon updated. Some launchers take a few seconds - or a refresh - to show the new icon.",
   "appearanceIdea": "Have an idea for another color theme? I'm open to suggestions.",
   "appearanceMakeYours": "Make Linthra yours",
-  "appearanceIntroCustom": "Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only — never how Linthra plays, syncs, or stores your music.",
+  "appearanceIntroCustom": "Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone. The optional custom palette below changes colors only - never how Linthra plays, syncs, or stores your music.",
   "appearanceIntro": "Choose how the Linthra mark looks across the app and, on Android, on your home screen. Classic, Neon, Gold, and Black & White are free for everyone.",
   "appearanceCardTitle": "Appearance",
   "appearanceFollowsSystem": "Linthra follows your device’s light/dark setting.",
@@ -411,7 +411,7 @@
   },
   "supportTitle": "Support Linthra",
   "supportFree": "Linthra is free and open source",
-  "supportOptional": "Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking — support simply helps the project keep going.",
+  "supportOptional": "Supporting Linthra is completely optional and never required. Every core music feature is free, with no ads and no tracking - support simply helps the project keep going.",
   "supportNoAds": "No ads. No tracking. No locked core features.",
   "supportSponsorUnlocks": "An active monthly GitHub sponsorship unlocks the custom color palette. Classic, Neon, Gold, and Black & White icon themes stay free, alongside playback, offline listening, server connections, and Android Auto. Every music feature works without a GitHub account.",
   "supportWhere": "Where your support goes",
@@ -420,7 +420,7 @@
   "supportWhereStores": "App store and distribution costs",
   "supportWhereMaintenance": "Long-term maintenance",
   "supportComingSoon": "Coming soon",
-  "supportAllFree": "All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette — never change how the app plays, syncs, caches, or connects to your music.",
+  "supportAllFree": "All core features and built-in icon themes stay free and unlocked. GitHub sponsorship may unlock the custom palette - never change how the app plays, syncs, caches, or connects to your music.",
   "supportSponsorAccount": "GitHub Sponsor account",
   "supportSponsorConnectHint": "Already a GitHub Sponsor? Connect your account to verify your sponsorship.",
   "supportSponsorVerified": "Monthly sponsorship verified.",
@@ -541,8 +541,8 @@
   },
   "providerPlexPinProtected": "PIN protected",
   "providerJellyfinDiagCopied": "Jellyfin diagnostics copied (no password or token).",
-  "providerJellyfinUnreachable": "Your Jellyfin server can't be reached right now, so its tracks are hidden from your library. Nothing was deleted — they come back automatically when the server is reachable again. Downloaded tracks stay playable.",
-  "providerJellyfinRejected": "Your Jellyfin server rejected this sign-in, so its tracks are hidden from your library. Nothing was deleted — sign in again to restore them. Downloaded tracks stay playable.",
+  "providerJellyfinUnreachable": "Your Jellyfin server can't be reached right now, so its tracks are hidden from your library. Nothing was deleted - they come back automatically when the server is reachable again. Downloaded tracks stay playable.",
+  "providerJellyfinRejected": "Your Jellyfin server rejected this sign-in, so its tracks are hidden from your library. Nothing was deleted - sign in again to restore them. Downloaded tracks stay playable.",
   "providerJellyfinName": "Jellyfin",
   "providerJellyfinIntro": "Stream from your own Jellyfin music server, including one behind an HTTPS Cloudflare domain.",
   "providerJellyfinCopyDiag": "Copy Jellyfin diagnostics",
@@ -564,11 +564,11 @@
     }
   },
   "providerJellyfinOld": "This Jellyfin version is older than Linthra is tested against. Streaming should still work, but is untested.",
-  "providerJellyfinNew": "This is a newer major version of Jellyfin than Linthra has been tested against. Streaming should still work — please report any issues.",
+  "providerJellyfinNew": "This is a newer major version of Jellyfin than Linthra has been tested against. Streaming should still work - please report any issues.",
   "providerSyncing": "Syncing…",
   "providerSyncLibrary": "Sync library",
   "providerJellyfinRefresh": "You're still signed in, but your Jellyfin session needs refreshing.",
-  "providerSyncUnfinishedKept": "Connected — the library sync didn't finish, but your existing music is still available.",
+  "providerSyncUnfinishedKept": "Connected - the library sync didn't finish, but your existing music is still available.",
   "providerSyncUnfinished": "Connected, but the library sync didn't finish.",
   "providerRetrySync": "Retry sync",
   "providerSignOutClear": "Sign out & clear",
@@ -581,7 +581,7 @@
     }
   },
   "providerSubsonicLegacyNote": "With legacy sign-in, your password is kept encrypted on this device and sent with every request.",
-  "providerSubsonicTokenNote": "Your password is never stored — only a derived token is kept.",
+  "providerSubsonicTokenNote": "Your password is never stored - only a derived token is kept.",
   "providerSubsonicName": "Navidrome / Subsonic",
   "providerSubsonicIntro": "Stream from your own Navidrome or other Subsonic-compatible server, including one behind an HTTPS reverse proxy. {note}",
   "@providerSubsonicIntro": {
@@ -608,9 +608,9 @@
   "providerPlexFindingServers": "Finding your Plex Media Servers…",
   "providerPlexConnecting": "Connecting to your Plex server…",
   "providerPlexConnect": "Connect with Plex",
-  "providerPlexBrowserHint": "Sign in with your Plex account in the browser — no token needed. Linthra never sees your password and stores only the access token Plex grants, encrypted on this device.",
+  "providerPlexBrowserHint": "Sign in with your Plex account in the browser - no token needed. Linthra never sees your password and stores only the access token Plex grants, encrypted on this device.",
   "providerPlexManual": "Manual setup (advanced)",
-  "providerPlexManualHint": "Already have an X-Plex-Token? Paste the server address and the token — it is stored encrypted on this device and never shown again.",
+  "providerPlexManualHint": "Already have an X-Plex-Token? Paste the server address and the token - it is stored encrypted on this device and never shown again.",
   "providerPlexToken": "Plex token",
   "providerShowToken": "Show token",
   "providerHideToken": "Hide token",
@@ -620,7 +620,7 @@
   "providerPlexOpenAgain": "Open the sign-in page again",
   "providerPlexUser": "Plex user",
   "providerPlexChooseUser": "Choose your Plex user",
-  "providerPlexChooseUserHint": "Pick the profile to use on this device — only its library is synced, so onboarding stays fast.",
+  "providerPlexChooseUserHint": "Pick the profile to use on this device - only its library is synced, so onboarding stays fast.",
   "providerPlexOwner": "Account owner",
   "providerPlexManaged": "Managed profile",
   "providerPlexPinTitle": "Enter the PIN for {title}",
@@ -631,14 +631,14 @@
       }
     }
   },
-  "providerPlexPinHint": "This Plex profile is protected — enter its PIN to switch into it.",
+  "providerPlexPinHint": "This Plex profile is protected - enter its PIN to switch into it.",
   "providerPlexPin": "Profile PIN",
   "providerBack": "Back",
   "providerContinue": "Continue",
   "providerPlexNoServer": "No Plex Media Server found",
   "providerPlexNoServerHint": "You're signed in, but this Plex account has no Plex Media Server linked to it yet. Set up your server (or ask its owner to share it with you), then connect again.",
   "providerPlexChooseServer": "Choose your Plex server",
-  "providerPlexChooseServerHint": "Your account can reach more than one server — pick the one with your music.",
+  "providerPlexChooseServerHint": "Your account can reach more than one server - pick the one with your music.",
   "providerPlexServerVersion": "Plex Media Server {version}",
   "@providerPlexServerVersion": {
     "placeholders": {
@@ -657,13 +657,13 @@
   "providerTryAgain": "Try again",
   "providerPlexNoLibraries": "No music libraries found on this server. Create a music library in Plex, then refresh.",
   "providerRefresh": "Refresh",
-  "providerPlexNoneSelected": "No libraries selected yet — select at least one to play its music.",
+  "providerPlexNoneSelected": "No libraries selected yet - select at least one to play its music.",
   "providerScanning": "Scanning…",
   "providerSaving": "Saving…",
   "providerSyncPlex": "Sync Plex library",
   "providerPlexDisconnect": "Disconnect Plex",
   "providerAbsName": "Audiobookshelf",
-  "providerAbsIntro": "Connect your self-hosted Audiobookshelf server to browse your audiobooks. Your password is never stored — only the sign-in token the server returns is kept, in encrypted storage. This connection is separate from your music sources.",
+  "providerAbsIntro": "Connect your self-hosted Audiobookshelf server to browse your audiobooks. Your password is never stored - only the sign-in token the server returns is kept, in encrypted storage. This connection is separate from your music sources.",
   "providerAbsUrlHint": "https://audiobooks.example.com",
   "providerAbsServerVersion": "Server {version}",
   "@providerAbsServerVersion": {
@@ -900,7 +900,7 @@
       }
     }
   },
-  "localHintPartial": "{down, plural, =1{1 of {total} folders couldn't be read.} other{{down} of {total} folders couldn't be read.}} Their music stays in your library — reconnect the drive or select the folder again, then rescan.",
+  "localHintPartial": "{down, plural, =1{1 of {total} folders couldn't be read.} other{{down} of {total} folders couldn't be read.}} Their music stays in your library - reconnect the drive or select the folder again, then rescan.",
   "@localHintPartial": {
     "placeholders": {
       "down": {
@@ -933,7 +933,7 @@
       }
     }
   },
-  "localHintSdCards": " — common with SD cards",
+  "localHintSdCards": " - common with SD cards",
   "localHintNoAudio": "This folder doesn't seem to contain audio Linthra recognizes. Check that it has supported audio files (like MP3, M4A, FLAC, or OGG), or select the folder again with {chooser}.",
   "@localHintNoAudio": {
     "placeholders": {
@@ -946,7 +946,7 @@
   "localChooserSystem": "the system folder chooser",
   "localNoSource": "No local music source selected yet.",
   "localBlurbAndroid": "Choose all music on this device for device-wide MediaStore access, or select folders for narrower Android folder access. Android 13+ uses the Music and audio permission; Android 12 and older use the legacy shared-storage read permission. Linthra never requests All files access.",
-  "localBlurbDesktop": "Play music from folders on this computer or on external drives. Add as many as you like — they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.",
+  "localBlurbDesktop": "Play music from folders on this computer or on external drives. Add as many as you like - they are scanned together as one library. Linthra reads only the folders you choose in the system file chooser: it needs no broad filesystem permission, and your files are never moved or copied.",
   "localPrivacy": "Privacy & permissions",
   "localAccessLine": "Device music access: {status}",
   "@localAccessLine": {
@@ -971,11 +971,11 @@
   "localUseFolder": "Use a folder",
   "localChangeFolder": "Change folder",
   "localForget": "Forget local music",
-  "bugIntro": "Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device — review it before sharing, then copy it or open a prefilled GitHub issue.",
+  "bugIntro": "Linthra can build a safe diagnostic report to help fix bugs. It is generated on your device - review it before sharing, then copy it or open a prefilled GitHub issue.",
   "bugCopiedReview": "Bug report copied. Review it before sharing.",
-  "bugCopiedPaste": "Bug report copied — paste it into an email, chat, or issue.",
-  "bugOpeningIssue": "Opening a prefilled issue — review and submit it yourself.",
-  "bugBrowserFailed": "Couldn't open the browser — issue link copied instead.",
+  "bugCopiedPaste": "Bug report copied - paste it into an email, chat, or issue.",
+  "bugOpeningIssue": "Opening a prefilled issue - review and submit it yourself.",
+  "bugBrowserFailed": "Couldn't open the browser - issue link copied instead.",
   "bugSaveDialog": "Save bug report",
   "diagSavedTo": "Saved to {path}.",
   "@diagSavedTo": {
@@ -1000,7 +1000,7 @@
   "bugCopy": "Copy bug report",
   "bugShare": "Share bug report",
   "bugSaveFile": "Save report file",
-  "bugOnDevice": "The report is generated on your device. Review it before sharing — nothing is sent anywhere automatically.",
+  "bugOnDevice": "The report is generated on your device. Review it before sharing - nothing is sent anywhere automatically.",
   "bugIncludePlayback": "Include playback state",
   "bugIncludePlaybackHint": "Output, status, and a hashed track tag.",
   "bugIncludeCache": "Include cache state",
@@ -1014,12 +1014,12 @@
   "diagSaveDialog": "Save diagnostics",
   "diagSaveFailed": "Couldn't save diagnostics. Try Copy instead.",
   "diagTitle": "Diagnostics",
-  "diagIntro": "Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs — just versions, connection state, server host, counts, and feature status.",
+  "diagIntro": "Copy a safe snapshot of the app to paste into a bug report. It never includes your password, tokens, or full server URLs - just versions, connection state, server host, counts, and feature status.",
   "diagCopy": "Copy diagnostics",
   "linuxDiagReadFailed": "Couldn't read the playback backend just now.",
   "linuxDiagCopied": "Playback diagnostics copied (no URLs, tokens or device names).",
   "linuxDiagTitle": "Linux playback",
-  "linuxDiagIntro": "What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names — only the audio subsystem and the kind of output.",
+  "linuxDiagIntro": "What Linthra is playing through on this machine: the backend, libmpv, the selected output and anything that has been failing. It carries no stream URLs, tokens, headers or device names - only the audio subsystem and the kind of output.",
   "linuxDiagCopy": "Copy playback report",
   "linuxDiagShow": "Show report",
   "sortAlbums": "Sort albums",
@@ -1197,8 +1197,8 @@
   "iconGold": "Gold",
   "iconGoldHint": "A black-and-gold treatment of the mark.",
   "iconBlackWhite": "Black & White",
-  "iconBlackWhiteHint": "Strictly black and white — pure, high-contrast, minimal.",
-  "customThemeIntro": "Choose separate colors for Linthra’s identity and playback accent. This changes appearance only — never music features.",
+  "iconBlackWhiteHint": "Strictly black and white - pure, high-contrast, minimal.",
+  "customThemeIntro": "Choose separate colors for Linthra’s identity and playback accent. This changes appearance only - never music features.",
   "customThemeUse": "Use custom palette",
   "customThemeUseHint": "Override the colors selected by the app icon theme.",
   "customThemeIdentity": "Identity color",
@@ -1712,7 +1712,7 @@
   "ctrlJellyfinNotReachable": "Couldn't reach the server. Check the address and that you're online. If your server is behind Cloudflare, make sure the tunnel is running.",
   "ctrlJellyfinUnauthorized": "Your username or password was not accepted by the server.",
   "ctrlJellyfinUsernameMissing": "Enter your Jellyfin username.",
-  "ctrlJellyfinNotJellyfin": "That address responded, but it doesn't look like a Jellyfin server. Double-check the URL — if you use Cloudflare, confirm the domain points to your Jellyfin instance.",
+  "ctrlJellyfinNotJellyfin": "That address responded, but it doesn't look like a Jellyfin server. Double-check the URL - if you use Cloudflare, confirm the domain points to your Jellyfin instance.",
   "ctrlJellyfinServerError": "The Jellyfin server reported an error (HTTP {status}). Try again in a moment.",
   "@ctrlJellyfinServerError": {
     "placeholders": {
@@ -1744,7 +1744,7 @@
   "ctrlJellyfinSyncConnectFirst": "Connect to your Jellyfin server in Settings before syncing.",
   "ctrlJellyfinSyncSaveFailed": "Something went wrong saving your Jellyfin library. Please try again.",
   "ctrlJellyfinSyncing": "Syncing your Jellyfin library…",
-  "ctrlJellyfinSyncEmpty": "Your Jellyfin library looks empty — nothing to sync yet.",
+  "ctrlJellyfinSyncEmpty": "Your Jellyfin library looks empty - nothing to sync yet.",
   "ctrlJellyfinSynced": "Synced {parts} from your Jellyfin library.",
   "@ctrlJellyfinSynced": {
     "placeholders": {
@@ -1756,7 +1756,7 @@
   "ctrlJellyfinSkippedAll": "Some items in your Jellyfin library could not be synced.",
   "ctrlJellyfinSyncUnreachable": "Couldn't reach your Jellyfin server. Check your connection and that the server is online.",
   "ctrlJellyfinSyncSignIn": "Your Jellyfin session has expired. Sign out and sign in again to refresh it.",
-  "ctrlJellyfinSyncPartial": "Your server is connected, but the library could not be fully synced just now. Your existing music is still here — try again in a moment.",
+  "ctrlJellyfinSyncPartial": "Your server is connected, but the library could not be fully synced just now. Your existing music is still here - try again in a moment.",
   "ctrlJellyfinSyncRetry": "Your Jellyfin server reported an error. Try again in a moment.",
   "ctrlSubsonicRestoreFailed": "Couldn't restore your saved Navidrome/Subsonic sign-in from this device. {remedy}",
   "@ctrlSubsonicRestoreFailed": {
@@ -1829,7 +1829,7 @@
   "ctrlSubsonicUnauthorized": "Your username or password was not accepted by the server.",
   "ctrlSubsonicUsernameMissing": "Enter your username.",
   "ctrlSubsonicPasswordMissing": "Enter your password.",
-  "ctrlSubsonicNotSubsonic": "That address responded, but it doesn't look like a Subsonic-compatible server (such as Navidrome). Double-check the URL — point it at the server root, not a sub-page.",
+  "ctrlSubsonicNotSubsonic": "That address responded, but it doesn't look like a Subsonic-compatible server (such as Navidrome). Double-check the URL - point it at the server root, not a sub-page.",
   "ctrlSubsonicServerError": "Your music server reported an error. Try again in a moment.",
   "ctrlSubsonicServerErrorStatus": "Your music server reported an error (HTTP {status}). Try again in a moment.",
   "@ctrlSubsonicServerErrorStatus": {
@@ -1883,7 +1883,7 @@
     }
   },
   "ctrlSubsonicSyncing": "Syncing your library…",
-  "ctrlSubsonicSyncEmpty": "Your library looks empty — nothing to sync yet.",
+  "ctrlSubsonicSyncEmpty": "Your library looks empty - nothing to sync yet.",
   "ctrlSubsonicSyncedLibrary": "Synced your library.",
   "ctrlSubsonicSynced": "Synced {parts}.",
   "@ctrlSubsonicSynced": {
@@ -2003,7 +2003,7 @@
   },
   "ctrlPlexNotReachable": "Couldn't reach your Plex server. Check the address and that you're online. If your server is behind a reverse proxy or tunnel, make sure it is running.",
   "ctrlPlexUnauthorized": "Your Plex token was not accepted by the server. Check that the token is correct and still valid.",
-  "ctrlPlexNotPlex": "That address responded, but it doesn't look like a Plex Media Server. Double-check the URL — point it at the server root (Plex normally listens on port 32400).",
+  "ctrlPlexNotPlex": "That address responded, but it doesn't look like a Plex Media Server. Double-check the URL - point it at the server root (Plex normally listens on port 32400).",
   "ctrlPlexServerError": "Your Plex server reported an error (HTTP {status}). Try again in a moment.",
   "@ctrlPlexServerError": {
     "placeholders": {
@@ -2055,8 +2055,8 @@
   "ctrlPlexTokenMissing": "Enter your Plex token.",
   "ctrlPlexSyncConnectFirst": "Connect to your Plex server in Settings before syncing.",
   "ctrlPlexSyncSaveFailed": "Something went wrong saving your Plex library. Please try again.",
-  "ctrlPlexSyncNoLibraries": "No music libraries are selected — choose at least one above to sync its music.",
-  "ctrlPlexSyncNoTracks": "Your selected libraries have no tracks yet — nothing to sync.",
+  "ctrlPlexSyncNoLibraries": "No music libraries are selected - choose at least one above to sync its music.",
+  "ctrlPlexSyncNoTracks": "Your selected libraries have no tracks yet - nothing to sync.",
   "ctrlPlexSyncUpToDate": "Your Plex library is already up to date ({tracks}).",
   "@ctrlPlexSyncUpToDate": {
     "placeholders": {
@@ -2366,7 +2366,7 @@
       }
     }
   },
-  "localMusicNoneMaybeBlocked": "No music found. Linthra may not have access to that folder — try selecting it again.",
+  "localMusicNoneMaybeBlocked": "No music found. Linthra may not have access to that folder - try selecting it again.",
   "localMusicNoneInFolders": "No playable audio found in those folders.",
   "localMusicNoneInFolder": "No playable audio found in that folder.",
   "localMusicStillDevicePermission": "Linthra still isn't allowed to read this device's music library. Re-enable music access in Android settings, or use a folder instead.",
@@ -2423,11 +2423,11 @@
     }
   },
   "supportActionSponsorsTitle": "GitHub Sponsors",
-  "supportActionSponsorsHint": "Sponsor Linthra on GitHub — one-off or monthly.",
+  "supportActionSponsorsHint": "Sponsor Linthra on GitHub - one-off or monthly.",
   "supportActionModelTitle": "Funding & supporter model",
   "supportActionModelHint": "How support is used and what is planned.",
   "supportActionSourceTitle": "View source code",
-  "supportActionSourceHint": "Linthra is open source — read, build, and contribute.",
+  "supportActionSourceHint": "Linthra is open source - read, build, and contribute.",
   "supportActionPlayTitle": "Become a supporter",
   "supportActionPlayHint": "One-time supporter purchases are coming to the Play Store edition.",
   "sponsorNotConfigured": "GitHub sponsor verification is not configured in this build.",

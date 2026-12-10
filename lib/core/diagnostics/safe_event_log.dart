@@ -38,7 +38,7 @@ class SafeEventLog {
   List<SafeEvent> get events => List<SafeEvent>.unmodifiable(_events);
 
   /// The retained events rendered one per line (`category: detail`), oldest
-  /// first — the form the bug report embeds.
+  /// first - the form the bug report embeds.
   List<String> get lines =>
       _events.map((SafeEvent event) => event.line).toList(growable: false);
 
@@ -59,7 +59,7 @@ class SafeEventLog {
 class SafeEvent {
   const SafeEvent(this.category, this.detail);
 
-  /// The kind of event — e.g. `lifecycle`, `output`, `precache`, `error`.
+  /// The kind of event - e.g. `lifecycle`, `output`, `precache`, `error`.
   final String category;
 
   /// The structural detail: an enum name or fixed label (e.g. `resumed`,

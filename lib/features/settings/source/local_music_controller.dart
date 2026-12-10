@@ -578,7 +578,7 @@ final localRootFaultsProvider = Provider<Map<String, LocalRootFault>>((ref) {
   return ref.watch(localRootAvailabilityProvider).faults;
 });
 
-/// Whether any selected folder is currently unreachable — the one-line answer
+/// Whether any selected folder is currently unreachable - the one-line answer
 /// the compact source card needs.
 final localFolderAccessLostProvider = Provider<bool>((ref) {
   return ref.watch(localRootAvailabilityProvider).hasUnavailableRoots;

@@ -10,7 +10,7 @@ import '../../l10n/app_localizations.dart';
 /// three-value scale rather than a colour: "this needs you" and "this is fine"
 /// are the only distinctions the sidebar has room to make.
 enum SourceStatusTone {
-  /// Everything is answering. Rendered quietly — a healthy sidebar should read
+  /// Everything is answering. Rendered quietly - a healthy sidebar should read
   /// as no news at all.
   healthy,
 
@@ -35,7 +35,7 @@ enum SourceStatusTone {
 /// vocabulary ("Jellyfin", "Navidrome", "Plex"). There is no field a server URL,
 /// hostname, username, token or exception string could travel in, and
 /// [description] composes its sentence from that name and a translated
-/// constant — so no call site can widen it by passing something richer.
+/// constant - so no call site can widen it by passing something richer.
 ///
 /// The words are resolved by the widget that shows them, from [availability],
 /// so this stays free of a `BuildContext` and of any one language.
@@ -113,14 +113,14 @@ class SourceStatusPresentation {
 /// How [availability] should read for a source called [sourceName], or `null`
 /// when there is nothing to show.
 ///
-/// `null` is returned only for [SourceAvailability.notConfigured] — a source the
+/// `null` is returned only for [SourceAvailability.notConfigured] - a source the
 /// user never set up has no status, and the sidebar must not list it at all
 /// (an empty row saying "not connected" is the visual noise this feature is
 /// supposed to avoid). Every other state resolves, so the switch cannot rot
 /// when a new availability lands.
 ///
 /// Pure and total: no clock, no network, no provider lookup. Whatever staged
-/// this state — a real probe, a test, a source that publishes nothing yet — the
+/// this state - a real probe, a test, a source that publishes nothing yet - the
 /// answer is the same, which is what lets a widget test cover the states a real
 /// server is awkward to hold in.
 SourceStatusPresentation? sourceStatusPresentation(

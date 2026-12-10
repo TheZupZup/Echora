@@ -6,7 +6,7 @@ import '../models/theme_mode_preference.dart';
 /// library, or playback data is stored here.
 abstract interface class ThemeModeStore {
   /// Returns the stored preference, or `null` when the user has never chosen
-  /// one — which the caller resolves to [ThemeModePreference.fallback].
+  /// one - which the caller resolves to [ThemeModePreference.fallback].
   Future<ThemeModePreference?> read();
 
   /// Persists [preference].

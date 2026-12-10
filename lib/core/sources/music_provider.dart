@@ -60,7 +60,7 @@ class MusicProviderCapabilities {
   /// receiver. False for on-device files a receiver can't reach.
   final bool canCast;
 
-  /// The track can be removed from Linthra's local catalog/index — a safe,
+  /// The track can be removed from Linthra's local catalog/index - a safe,
   /// reversible action that never deletes the underlying file or server item.
   /// True for every provider.
   final bool canRemoveFromLibrary;
@@ -182,7 +182,7 @@ abstract final class MusicProviders {
       canLyrics: true,
       canCast: false,
       canRemoveFromLibrary: true,
-      // On-device tracks are already local — there is no separate app-managed
+      // On-device tracks are already local - there is no separate app-managed
       // copy to remove.
       canRemoveOfflineCopy: false,
       // Deleting the real on-device file is not wired up safely yet.
@@ -237,7 +237,7 @@ abstract final class MusicProviders {
       canStream: true,
       canCache: true,
       // Subsonic favourites map to star/unstar, read from getStarred2, and
-      // mirror two-way with the server — so the heart follows the user across
+      // mirror two-way with the server - so the heart follows the user across
       // clients, exactly like Jellyfin.
       canFavoriteTracks: true,
       canReadFavoriteState: true,
@@ -268,7 +268,7 @@ abstract final class MusicProviders {
   ///
   /// Stream, lyrics, and offline caching are implemented; favorites, playlists,
   /// and cast stay declared unsupported so their actions stay hidden/disabled
-  /// rather than failing — exactly how Subsonic shipped streaming first.
+  /// rather than failing - exactly how Subsonic shipped streaming first.
   /// Caching fetches the original Part file (`download=1`) through the shared,
   /// provider-agnostic offline cache, keyed by the stable `plex:<ratingKey>`
   /// identity and named only from the non-secret track id, so the token never
@@ -283,7 +283,7 @@ abstract final class MusicProviders {
     capabilities: MusicProviderCapabilities(
       canStream: true,
       // Offline caching fetches the original Part file into the shared cache,
-      // named only from the non-secret track id — so an app-managed copy exists
+      // named only from the non-secret track id - so an app-managed copy exists
       // to remove (canRemoveOfflineCopy below).
       canCache: true,
       canFavoriteTracks: false,
@@ -316,7 +316,7 @@ abstract final class MusicProviders {
   }
 
   /// The bare server-side id inside a remote provider's `scheme:id` [trackUri]
-  /// (the `101` in `jellyfin:101`), or `null` for a local track — whose id is
+  /// (the `101` in `jellyfin:101`), or `null` for a local track - whose id is
   /// the uri itself. Used to clean up a pre-v2, *bare-id*-keyed store entry that
   /// the uri-keyed model no longer matches (e.g. `LibraryAddedStore`).
   static String? bareRemoteIdForTrackUri(String trackUri) {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# verify_linux.sh — run the Linux desktop checks locally, the way CI runs them.
+# verify_linux.sh - run the Linux desktop checks locally, the way CI runs them.
 #
 # The twin of scripts/verify_android.sh, for the other platform. Order mirrors
 # .github/workflows/linux-desktop-build.yml:
@@ -21,7 +21,7 @@
 # rather than link it at build time, so a build can "succeed" on a machine that
 # cannot actually play audio. All of these are checked up front and a missing
 # one *skips* the build and the audio smoke test with a clear message instead
-# of failing the whole script — the same shape as verify_android.sh skipping
+# of failing the whole script - the same shape as verify_android.sh skipping
 # the APK when there is no Android SDK. See docs/linux/desktop.md for the
 # Fedora, Debian/Ubuntu and Arch package names.
 #
@@ -58,7 +58,7 @@ resolve_flutter() {
 # startup can actually be loaded. media_kit resolves it by trying
 # DynamicLibrary.open() against "libmpv.so", then "libmpv.so.2", then
 # "libmpv.so.1", in that order (media_kit's
-# lib/src/player/native/core/native_library.dart) — it is a runtime dlopen,
+# lib/src/player/native/core/native_library.dart) - it is a runtime dlopen,
 # not a build-time link, so `flutter build linux` succeeds without it and a
 # pkg-config module name (which describes the *development* package, and
 # isn't consistently named across distributions) would not actually tell us
@@ -126,7 +126,7 @@ run_audio_smoke() {
 
 # desktop-file-validate reports warnings, hints and "error (will be fatal in
 # the future)" on stdout while still exiting 0, so its exit status alone would
-# pass a deprecated key or a miscategorised entry. Any output is a failure —
+# pass a deprecated key or a miscategorised entry. Any output is a failure -
 # same rule as the CI step in .github/workflows/linux-desktop-build.yml.
 validate_desktop_entry() {
   local entry="$REPO_ROOT/linux/packaging/io.github.thezupzup.linthra.desktop"
@@ -180,8 +180,8 @@ main() {
 
   # The desktop entry's syntax (#434). check_linux_runner.py above already
   # covers its agreement with the app; this is the freedesktop tooling's own
-  # verdict on the file. Optional locally — desktop-file-utils is not one of
-  # the build dependencies — but CI always has it.
+  # verdict on the file. Optional locally - desktop-file-utils is not one of
+  # the build dependencies - but CI always has it.
   if command -v desktop-file-validate >/dev/null 2>&1; then
     run_step "Desktop entry validation" validate_desktop_entry
   else
@@ -200,7 +200,7 @@ main() {
   if [ "${#missing[@]}" -eq 0 ]; then
     # A normal Flutter widget test cannot load the Linux plugin bundle, so
     # this target runs in the real GTK runner and opens a silent local WAV
-    # through libmpv in three play → stop → dispose cycles — the same smoke CI runs.
+    # through libmpv in three play → stop → dispose cycles - the same smoke CI runs.
     run_step "Build native audio lifecycle smoke" \
       "$FLUTTER" build linux --release \
       --target=tool/linux_audio_backend_smoke.dart

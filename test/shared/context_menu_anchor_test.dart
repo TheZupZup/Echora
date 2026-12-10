@@ -7,7 +7,7 @@ import 'package:linthra/shared/widgets/context_menu_region.dart';
 /// A context menu has to open where it was asked for (#386).
 ///
 /// `showMenu` reads its position in the coordinate space of the nearest
-/// [Overlay], not in screen coordinates — and inside the desktop shell that
+/// [Overlay], not in screen coordinates - and inside the desktop shell that
 /// overlay is the branch navigator's, which starts after the navigation rail.
 /// Handing it a raw global position therefore slides every menu across by the
 /// rail's width, and clamps it against the wrong bounds near the right edge.
@@ -98,7 +98,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // The row fills everything right of the rail, so the menu key opens the
-      // menu at the middle of that remaining space — measured the same way.
+      // menu at the middle of that remaining space - measured the same way.
       final double rowCentreX = tester.getCenter(find.text('row')).dx;
       expect(find.text('Play next'), findsOneWidget);
       final Rect menu = tester.getRect(find.text('Play next'));

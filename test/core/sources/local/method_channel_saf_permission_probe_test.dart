@@ -6,7 +6,7 @@ void main() {
   group('MethodChannelSafPermissionProbe', () {
     test('reports "unknown" (null) off Android', () async {
       // The unit-test host is never Android, so the probe can't determine the
-      // grant state and must report null rather than guess — the report then
+      // grant state and must report null rather than guess - the report then
       // simply omits the persisted-permission line.
       const probe = MethodChannelSafPermissionProbe();
 

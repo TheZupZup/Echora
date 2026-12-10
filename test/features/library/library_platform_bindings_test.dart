@@ -67,7 +67,7 @@ void main() {
       container = _containerFor(HostPlatform.linux);
     });
 
-    test('no SAF traversal — the scan falls back to the filesystem walk', () {
+    test('no SAF traversal - the scan falls back to the filesystem walk', () {
       // SAF is an Android content-resolver API. On Linux the binding must be
       // the explicitly unsupported one so LocalMusicSource resolves the folder
       // as a real path instead of calling a channel that does not exist.
@@ -75,7 +75,7 @@ void main() {
           isA<UnsupportedSafDocumentLister>());
     });
 
-    test('no persisted-grant probe — there are no SAF grants to hold', () {
+    test('no persisted-grant probe - there are no SAF grants to hold', () {
       expect(container.read(safPermissionProbeProvider),
           isA<UnsupportedSafPermissionProbe>());
     });

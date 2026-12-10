@@ -7,7 +7,7 @@ import 'package:linthra/core/sources/subsonic/subsonic_endpoints.dart';
 
 void main() {
   group('SubsonicAuth.tokenFor', () {
-    test('is md5(password + salt) — known MD5 vectors', () {
+    test('is md5(password + salt) - known MD5 vectors', () {
       // md5('a') = 0cc175b9c0f1b6a831c399e269772661
       expect(
           SubsonicAuth.tokenFor('a', ''), '0cc175b9c0f1b6a831c399e269772661');

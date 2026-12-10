@@ -80,7 +80,7 @@ void main() {
 
   group('JustAudioPlaybackController.statusFor', () {
     // Pure mapping from the engine's (playing, processingState) pair to the
-    // app's PlaybackStatus — no platform channel, no playback.
+    // app's PlaybackStatus - no platform channel, no playback.
     PlaybackStatus map(bool playing, ProcessingState state) =>
         JustAudioPlaybackController.statusFor(PlayerState(playing, state));
 
@@ -116,7 +116,7 @@ void main() {
   group('engine state forwarding (foreground-service safety)', () {
     // The screen-off cutout bug: just_audio emits a transient
     // ProcessingState.idle at the *start* of every setUrl/setAudioSource (it
-    // pushes a fresh, default PlaybackEvent before loading) — so on every track
+    // pushes a fresh, default PlaybackEvent before loading) - so on every track
     // transition and every mid-stream retry reload, while `playing` is still
     // true. If that idle reached the media session, audio_service would report
     // `playing: false` + `idle` and demote the foreground media service
@@ -186,7 +186,7 @@ void main() {
       () {
     // Two field reports, one fix. just_audio's built-in handler
     // (handleInterruptions: true) pauses on any focus loss and then resumes on
-    // any regain — so (a) returning from another media app surprise-resumed, and
+    // any regain - so (a) returning from another media app surprise-resumed, and
     // (b) a transient lock/notification sound that briefly took focus would, if
     // we simply never resumed, leave background playback stuck paused. The
     // controller disables that handler and classifies focus changes per the
@@ -220,7 +220,7 @@ void main() {
         () {
       // The regain itself classifies as resume, but the controller honours it
       // only when a *transient* loss armed it. A regain after a permanent loss
-      // or with nothing playing is a no-op — the screen-on / app-return /
+      // or with nothing playing is a no-op - the screen-on / app-return /
       // exit-Doze case.
       expect(
           action(false, AudioInterruptionType.pause), AudioFocusAction.resume);

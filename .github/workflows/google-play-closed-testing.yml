@@ -220,7 +220,7 @@ jobs:
           steps.config.outputs.enabled == 'true' &&
           steps.artifact.outputs.available == 'true' &&
           steps.bundle.outputs.publish == 'true'
-        # v1.1.5 — pinned so a third-party action update cannot silently change
+        # v1.1.5 - pinned so a third-party action update cannot silently change
         # the release pipeline. Update the SHA deliberately with its guardrail test.
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5
         with:

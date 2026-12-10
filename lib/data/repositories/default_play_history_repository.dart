@@ -15,7 +15,7 @@ import '../../core/services/stability_diagnostics.dart';
 /// Loads the stored history lazily on first read, records a completed play by
 /// bumping that track's count and last-played time, then emits and persists.
 /// Mirrors `SyncedFavoritesRepository`'s shape (load-once, emit, persist) minus
-/// any server sync — play history is on-device only.
+/// any server sync - play history is on-device only.
 ///
 /// Identity is the provider-namespaced [Track.uri], not the bare server-side
 /// id, so completing `jellyfin:101` never makes `subsonic:101` look played. A
@@ -31,8 +31,8 @@ import '../../core/services/stability_diagnostics.dart';
 /// servers signed in now, keyed by plain uri; another server's plays are kept
 /// and come back with it.
 ///
-/// Privacy: the stored key is the non-secret [Track.uri] — the same identity the
-/// catalog DB and "recently added" store already persist — never a token or an
+/// Privacy: the stored key is the non-secret [Track.uri] - the same identity the
+/// catalog DB and "recently added" store already persist - never a token or an
 /// authenticated stream URL, and nothing is sent off the device. The origin
 /// recorded beside it is a one-way account fingerprint or a Plex server's
 /// public machine identifier.
@@ -206,8 +206,8 @@ class DefaultPlayHistoryRepository
   ///
   /// Each legacy bare id is resolved against the catalog's current owner of that
   /// id: a unique owner adopts the count (folding it into any uri-keyed count for
-  /// the same track), while an id exposed by more than one provider — or absent
-  /// from the catalog — is left as-is. A leftover bare key simply never matches a
+  /// the same track), while an id exposed by more than one provider - or absent
+  /// from the catalog - is left as-is. A leftover bare key simply never matches a
   /// `track.uri` at read time, so it can't cross-contaminate another provider; it
   /// is preserved (not dropped) so unambiguous data isn't lost. Runs on first
   /// read, before any new play is recorded, so the legacy count is in place when
@@ -249,7 +249,7 @@ class DefaultPlayHistoryRepository
 
     PlayHistory migrated = _history;
     for (final String key in _history.stats.keys) {
-      // Already a valid uri (local path or namespaced) — nothing to do.
+      // Already a valid uri (local path or namespaced) - nothing to do.
       if (catalogUris.contains(key)) continue;
       final String? ownerUri = ownerByBareId[key];
       // Unknown id, or ambiguous across providers: leave it (don't guess).

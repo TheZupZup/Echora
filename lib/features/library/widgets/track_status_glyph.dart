@@ -19,10 +19,10 @@ import '../source_availability_providers.dart';
 /// It is the row's one status surface, and it speaks about two axes at once so
 /// they can never contradict each other or double up:
 ///
-///  * the **download task** — queued, downloading (a determinate ring when the
+///  * the **download task** - queued, downloading (a determinate ring when the
 ///    server reported a size), or failed. Transient and actionable, so it wins
 ///    whenever it has something to say.
-///  * the **settled availability** — [TrackAvailabilityStatus], which answers
+///  * the **settled availability** - [TrackAvailabilityStatus], which answers
 ///    "will this still play when the server is away?" once nothing is being
 ///    transferred.
 ///
@@ -106,7 +106,7 @@ class TrackStatusGlyph extends ConsumerWidget {
     }
 
     // Scoped to *this* row's own source, so a probe of one server never rebuilds
-    // another's rows. An unlisted source is reachable by construction — see
+    // another's rows. An unlisted source is reachable by construction - see
     // [sourceAvailabilityProvider].
     final SourceAvailability availability = ref.watch(
       sourceAvailabilityProvider.select(

@@ -7,7 +7,7 @@ import 'remote_sync_result.dart';
 /// source of truth there, so they follow the user across clients); favourites on
 /// **local-folder** tracks are kept on-device. The UI reads [favoritesStream] /
 /// [isFavorite] and toggles through [setFavorite], never touching Jellyfin or
-/// storage directly — mirroring how the player reads a [PlaybackState] and never
+/// storage directly - mirroring how the player reads a [PlaybackState] and never
 /// the audio engine.
 abstract interface class FavoritesRepository {
   /// Emits the current favourite track-uri set immediately, then on every
@@ -31,8 +31,8 @@ abstract interface class FavoritesRepository {
   /// Pulls the signed-in user's server favourites and adopts them as the remote
   /// set (server is the source of truth there), leaving local-track favourites
   /// untouched. Never throws: it returns a [FavoritesSyncResult] describing the
-  /// outcome (not configured / synced + count / failed) so a caller — the
-  /// "Sync library" action — can report "synced favorites" or "favorites could
+  /// outcome (not configured / synced + count / failed) so a caller - the
+  /// "Sync library" action - can report "synced favorites" or "favorites could
   /// not be synced" instead of guessing.
   ///
   /// Pass [providerScheme] (e.g. `'jellyfin:'`) to refresh, and report on,
@@ -42,8 +42,8 @@ abstract interface class FavoritesRepository {
   Future<FavoritesSyncResult> refreshFromRemote({String? providerScheme});
 
   /// Drops server-sourced favourites, keeping on-device favourites. Called on
-  /// sign-out so one account's hearts can't linger — or be re-pushed to a
-  /// different account — after disconnecting.
+  /// sign-out so one account's hearts can't linger - or be re-pushed to a
+  /// different account - after disconnecting.
   ///
   /// Pass [providerScheme] (e.g. `'jellyfin:'`, `'subsonic:'`) to drop only that
   /// provider's server favourites, leaving another still-connected provider's

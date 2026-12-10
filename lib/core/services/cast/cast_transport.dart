@@ -7,13 +7,13 @@ import '../../models/cast_volume.dart';
 /// interface so the orchestration logic (discovery → state, connect → handoff,
 /// disconnect → resume local) is unit-testable with a fake, while the one real
 /// implementation that talks to the cast SDK ([ChromecastCastTransport]) stays a
-/// thin, swappable adapter — exactly how [JustAudioPlaybackController] hides
+/// thin, swappable adapter - exactly how [JustAudioPlaybackController] hides
 /// `just_audio` behind [PlaybackController].
 ///
 /// This split is what lets the network-touching parts (mDNS discovery, the TLS
 /// cast socket) live in code that can't run on a test host, while everything
-/// that decides *what* to do — including resolving and handing off the current
-/// track's URL — is covered by tests.
+/// that decides *what* to do - including resolving and handing off the current
+/// track's URL - is covered by tests.
 abstract interface class CastTransport {
   /// Scans for cast receivers for up to [timeout] and returns those found.
   /// Throws on a discovery failure so the service can show an error state.

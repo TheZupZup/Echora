@@ -22,16 +22,16 @@ const int kMediaSessionArtworkSize = 512;
 /// Resolves a credential-free media-session cover [reference] into an
 /// authenticated, ready-to-fetch cover URL for whichever provider owns its
 /// scheme, weaving the live session's credential in on demand. Returns `null`
-/// for a reference no signed-in provider owns — signed out, or an already
-/// platform-loadable Jellyfin/local cover the cache never sees — and the caller
+/// for a reference no signed-in provider owns - signed out, or an already
+/// platform-loadable Jellyfin/local cover the cache never sees - and the caller
 /// then shows no media-session artwork.
 ///
 /// Each provider's resolver owns one reference scheme and returns `null` for the
 /// rest, so they chain safely: a `subsonic-cover:` goes to Subsonic, a
 /// `plex-thumb:` to Plex. Mirrors `main.dart`'s in-app
 /// `installArtworkReferenceResolver`, but asks *each* provider for a media-
-/// session-sized cover ([kMediaSessionArtworkSize]) — small and fast to decode
-/// on the lock screen / Android Auto card — so Subsonic (`getCoverArt?size=…`)
+/// session-sized cover ([kMediaSessionArtworkSize]) - small and fast to decode
+/// on the lock screen / Android Auto card - so Subsonic (`getCoverArt?size=…`)
 /// and Plex (a photo-transcode cover) feed the shared artwork cache the same
 /// modest-size image rather than a full-resolution one. The credential is woven
 /// in here and used once by the cache to fetch; it is never persisted (the
@@ -95,7 +95,7 @@ final mediaArtworkCacheProvider = Provider<MediaArtworkCache>((ref) {
 /// Warms the now-playing + look-ahead covers into [mediaArtworkCacheProvider]
 /// off the playback path, so a cover is cached before its track reaches the
 /// now-playing card (beating the head unit's metadata snapshot). Side-effect
-/// only — like the stream preloader, instantiating it wires the listener; the
+/// only - like the stream preloader, instantiating it wires the listener; the
 /// UI reads no value from it.
 final mediaArtworkPrewarmServiceProvider =
     Provider<MediaArtworkPrewarmService>((ref) {

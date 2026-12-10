@@ -70,7 +70,7 @@ void main() {
     final media = await resolver.resolve(_track);
 
     // The cover-art endpoint would embed the salt+token, so it is deliberately
-    // never sent to the receiver — only the stream URL carries the credential.
+    // never sent to the receiver - only the stream URL carries the credential.
     expect(media.artworkUrl, isNull);
   });
 

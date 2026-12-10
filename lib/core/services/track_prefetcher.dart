@@ -4,7 +4,7 @@ import '../models/track.dart';
 ///
 /// This is the seam the `SmartPrecacheService` drives so the player feature can
 /// ask for the next queued tracks to be warmed into the offline cache without
-/// knowing anything about the download policy, connectivity, or the filesystem —
+/// knowing anything about the download policy, connectivity, or the filesystem -
 /// the [CacheDownloadRepository] implements it alongside the user-download
 /// lifecycle so both share one limit and one eviction policy.
 ///

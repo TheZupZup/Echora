@@ -5,11 +5,11 @@
 /// still needs *something* the `dart:io` scanner can walk. For the common
 /// external-storage provider the document id encodes a volume and a relative
 /// path (e.g. `primary:Music`), which maps deterministically onto the device's
-/// storage layout — so we can resolve it to a path without any native plugin or
+/// storage layout - so we can resolve it to a path without any native plugin or
 /// extra permission.
 ///
 /// This is intentionally pure string logic with no `dart:io` import: it is the
-/// whole reason content-URI scanning is unit-testable. It is *best effort* —
+/// whole reason content-URI scanning is unit-testable. It is *best effort* -
 /// SAF providers that don't expose a filesystem layout (cloud/document
 /// providers, the downloads/media providers) return `null`, and the caller
 /// turns that into a clear [FolderScanException]. Resolving those, and reading
@@ -67,7 +67,7 @@ class SafTreeUriResolver {
   ///
   /// A tree URI is `…/tree/<treeDocId>`; selecting a sub-folder yields
   /// `…/tree/<treeDocId>/document/<docId>`, where the `document` id is the
-  /// folder actually chosen — so prefer it when present.
+  /// folder actually chosen - so prefer it when present.
   String? _documentId(List<String> segments) {
     final int documentIndex = segments.indexOf('document');
     if (documentIndex >= 0 && documentIndex + 1 < segments.length) {

@@ -548,7 +548,7 @@ void main() {
       // A preferred copy fails and playback falls back to another provider's
       // copy that shares the bare id. The reporting identity is the uri, so the
       // failed copy's session is closed (onTrackChanged) and the copy actually
-      // playing opens its own start — distinguished here by its duration.
+      // playing opens its own start - distinguished here by its duration.
       final service = build();
       const Track jelly = Track(id: '101', title: 'Alpha', uri: 'jellyfin:101');
       const Track sub = Track(id: '101', title: 'Beta', uri: 'subsonic:101');

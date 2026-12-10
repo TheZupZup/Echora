@@ -98,7 +98,7 @@ class CastState {
 
   /// Whether the connected receiver allows volume control. False when not
   /// connected, when the device reports a fixed volume, or before its first
-  /// status arrives — the volume UI shows an honest disabled state in that case.
+  /// status arrives - the volume UI shows an honest disabled state in that case.
   final bool supportsVolumeControl;
 
   /// Whether a device volume level is known (connected and reported), so the UI

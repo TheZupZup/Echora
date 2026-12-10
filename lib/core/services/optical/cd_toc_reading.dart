@@ -12,8 +12,8 @@ import 'cdrom_toc_source.dart';
 /// which is why those three carry the fixture tests rather than the platform
 /// code under them.
 ///
-/// Returns null when the table of contents describes no playable audio — a
-/// data CD, a DVD, a blank — or when it does not describe a disc at all. The
+/// Returns null when the table of contents describes no playable audio - a
+/// data CD, a DVD, a blank - or when it does not describe a disc at all. The
 /// service above turns the first into [AudioCdInspectionStatus.notAudioCd] and
 /// the second into [AudioCdInspectionStatus.unreadable], which is a
 /// distinction this function deliberately does not make: it reports what it
@@ -62,7 +62,7 @@ AudioCdDisc? audioCdDiscFrom(RawCdToc toc, {required String driveId}) {
 ///    describing a disc that cannot exist, and checking only the first track
 ///    would let the tracks after the lead-out resolve to boundaries past the
 ///    end of the disc;
-///  * entries whose positions do not increase with their numbers — a disc
+///  * entries whose positions do not increase with their numbers - a disc
 ///    cannot play track 5 before track 4, so a TOC saying otherwise is
 ///    corrupt rather than unusual.
 ///
@@ -83,12 +83,12 @@ List<RawCdTocTrack>? normalizedTocEntries(RawCdToc toc) {
 /// ## Where a track ends
 ///
 /// A CD's table of contents gives only start positions, so every track's
-/// length is the distance to whatever comes next — and "whatever comes next"
+/// length is the distance to whatever comes next - and "whatever comes next"
 /// is where mixed-mode discs are won or lost:
 ///
 ///  * the **last track on the disc** ends at the lead-out;
 ///  * a track followed by another track ends where that one starts;
-///  * the **last audio track followed by a data track** — a CD-Extra — ends
+///  * the **last audio track followed by a data track** - a CD-Extra - ends
 ///    [cdXaInterval] frames before the data track starts. The second session's
 ///    run-out, lead-in and pre-gap sit in that gap, and counting them as music
 ///    adds 2:32 of silence to the last song on the disc.

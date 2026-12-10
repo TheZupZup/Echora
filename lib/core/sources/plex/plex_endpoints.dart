@@ -10,7 +10,7 @@ import 'plex_api.dart';
 ///    file (kept in sync with docs/servers/plex.md);
 ///  - the token-bearing stream and cover-art URLs are built by the same pure,
 ///    tested helpers, so the "weave the token into the query, on demand, never
-///    store it" rule — and the matching redaction — live in a single spot.
+///    store it" rule - and the matching redaction - live in a single spot.
 ///
 /// All builders are pure: they take a clean base URL (no trailing slash) plus
 /// the ids/params they need and return a [Uri]. Nothing here performs I/O,
@@ -20,11 +20,11 @@ import 'plex_api.dart';
 ///
 /// **Where the token rides (Plex's key difference).** API calls
 /// ([identity], [librarySections], [sectionItems], [metadata]) carry the
-/// `X-Plex-Token` in a *request header*, set by the client — so those builders
+/// `X-Plex-Token` in a *request header*, set by the client - so those builders
 /// take **no token** and emit token-free URLs safe to log. Only the
 /// stream/cover-art URLs ([streamUrl], [coverArt]) are handed to the audio/image
 /// layers, which can't set headers, so they must carry the token as a **query
-/// param** — a bigger leak surface. Those two builders are the *only* place a
+/// param** - a bigger leak surface. Those two builders are the *only* place a
 /// token enters a Plex URL, and [redactToken] is the matching guard for any code
 /// that logs one. See docs/servers/plex.md → Token safety rules.
 abstract final class PlexEndpoints {
@@ -90,23 +90,23 @@ abstract final class PlexEndpoints {
   static const String identifierParam = 'identifier';
   static const String libraryIdentifier = 'com.plexapp.plugins.library';
 
-  /// `GET /identity` — server identity / reachability (`machineIdentifier`,
+  /// `GET /identity` - server identity / reachability (`machineIdentifier`,
   /// version). Token-free path; the client adds the `X-Plex-Token` header.
   /// Mirrors Jellyfin `/System/Info/Public` and Subsonic `ping`.
   static Uri identity(String baseUrl) => _join(baseUrl, _identityPath);
 
-  /// `GET /library/sections` — the library sections (`Directory` entries).
+  /// `GET /library/sections` - the library sections (`Directory` entries).
   /// Linthra keeps the music ones ([PlexDirectory.isMusic]).
   static Uri librarySections(String baseUrl) => _join(baseUrl, _sectionsPath);
 
-  /// `GET /library/sections/{key}/all?type=…` — one page of a music section's
+  /// `GET /library/sections/{key}/all?type=…` - one page of a music section's
   /// items of the given [itemType] (artist 8 / album 9 / track 10).
   ///
   /// Pagination is opt-in: pass [start] and/or [size] to add the
   /// `X-Plex-Container-Start` / `X-Plex-Container-Size` query params and walk a
   /// large library page by page (reusing the paged-walk shape Subsonic uses);
   /// omit them to let PMS return its default first page. The token is **not**
-  /// added here — it rides in the client's request header.
+  /// added here - it rides in the client's request header.
   static Uri sectionItems(
     String baseUrl, {
     required String sectionKey,
@@ -123,24 +123,24 @@ abstract final class PlexEndpoints {
     return _join(baseUrl, address.path).replace(query: address.query);
   }
 
-  /// `GET /library/metadata/{ratingKey}` — a single item with its `Media`/`Part`
+  /// `GET /library/metadata/{ratingKey}` - a single item with its `Media`/`Part`
   /// entries. The play-time lookup that turns an opaque `plex:<ratingKey>` into a
   /// playable [PlexPart.key], because the Part key differs from the `ratingKey`.
   /// Token-free path; the client adds the `X-Plex-Token` header.
   static Uri metadata(String baseUrl, {required String ratingKey}) =>
       _join(baseUrl, rust.plexMetadataPath(ratingKey: ratingKey));
 
-  /// `GET {streamKey}` — fetches a track's lyric-stream content, where
+  /// `GET {streamKey}` - fetches a track's lyric-stream content, where
   /// [streamKey] is the server-absolute `key` of a `streamType=4` (lyric)
   /// `Stream` read from a `GET /library/metadata/{ratingKey}` lookup (e.g.
   /// `/library/streams/12345`). The path is already server-absolute, so it is
   /// appended to [baseUrl] as-is. Like every API call (and unlike the stream/art
-  /// URLs), the token is **not** woven in here — it rides in the client's
-  /// `X-Plex-Token` header — so a lyric-stream URL is token-free and safe to log.
+  /// URLs), the token is **not** woven in here - it rides in the client's
+  /// `X-Plex-Token` header - so a lyric-stream URL is token-free and safe to log.
   static Uri lyricStream(String baseUrl, {required String streamKey}) =>
       _join(baseUrl, streamKey);
 
-  /// `GET /:/timeline?ratingKey=…&key=…&state=…&time=…` — reports playback of
+  /// `GET /:/timeline?ratingKey=…&key=…&state=…&time=…` - reports playback of
   /// one item back to PMS, which is what makes the client appear in (and
   /// update / leave) the server's Now Playing dashboard.
   ///
@@ -148,7 +148,7 @@ abstract final class PlexEndpoints {
   /// in **milliseconds** (the unit PMS uses everywhere; omit [durationMs] when
   /// unknown rather than reporting a fake zero). The `key` is derived from the
   /// [ratingKey] (`/library/metadata/{ratingKey}`), and `identifier` is the
-  /// fixed library-provider constant — neither is a credential. Like every
+  /// fixed library-provider constant - neither is a credential. Like every
   /// API call (and unlike the stream/art URLs), the token is **not** woven in
   /// here: it rides in the client's `X-Plex-Token` header, so a timeline URL
   /// is token-free, safe to log, and never worth persisting.
@@ -172,7 +172,7 @@ abstract final class PlexEndpoints {
   /// The direct-play stream URL for a track: `{baseUrl}{partKey}?X-Plex-Token=…`.
   ///
   /// [partKey] is the `Media[0].Part[0].key` *path* read from a metadata lookup
-  /// (e.g. `/library/parts/12345/…/file.flac`) — already server-absolute, so it
+  /// (e.g. `/library/parts/12345/…/file.flac`) - already server-absolute, so it
   /// is appended to [baseUrl] as-is. Phase 1 is direct-play only (no
   /// transcoder). Unlike the API calls, this URL is fetched by the audio engine,
   /// which can't set headers, so the [token] is woven into the **query** here,
@@ -184,13 +184,13 @@ abstract final class PlexEndpoints {
   }) =>
       _withToken(_join(baseUrl, partKey), token);
 
-  /// The direct-download URL for a track's [partKey] — the original media file,
+  /// The direct-download URL for a track's [partKey] - the original media file,
   /// for the offline cache. The mirror of [streamUrl]: the same server-absolute
   /// Part path (`/library/parts/…`, appended to [baseUrl] as-is) and the same
   /// token-in-query rule, with `download=1` added so PMS serves the original
   /// bytes as a plain file (no transcode decision) and doesn't register the
   /// fetch as a play. Like [streamUrl] it is fetched by an HTTP client that
-  /// can't set headers, so the [token] rides in the **query** — woven in here,
+  /// can't set headers, so the [token] rides in the **query** - woven in here,
   /// on demand at fetch time, never stored on a [Track] or in the catalog. A
   /// query the Part key already carries is preserved ahead of `download=1`,
   /// exactly as [_withToken] preserves it ahead of the token.
@@ -209,11 +209,11 @@ abstract final class PlexEndpoints {
   /// how `SubsonicEndpoints.coverArt` treats its `size` so both providers feed
   /// the shared artwork cache the same way:
   ///
-  ///  - **full size** ([size] omitted): `{baseUrl}{thumbPath}?X-Plex-Token=…` —
+  ///  - **full size** ([size] omitted): `{baseUrl}{thumbPath}?X-Plex-Token=…` -
   ///    the original cover, for the in-app full-size render.
   ///  - **sized** ([size] given): the cover scaled through PMS's photo
-  ///    transcoder — `{baseUrl}/photo/:/transcode?width=…&height=…&url=…&X-Plex-Token=…`
-  ///    — for the platform media session (lock screen / Android Auto card),
+  ///    transcoder - `{baseUrl}/photo/:/transcode?width=…&height=…&url=…&X-Plex-Token=…`
+  ///    - for the platform media session (lock screen / Android Auto card),
   ///    which wants a small, fast-to-decode cover instead of a full-resolution
   ///    bitmap crossing the process boundary. This is the Plex analogue of the
   ///    sized cover Subsonic's `size` parameter asks its server for, so a Plex
@@ -222,10 +222,10 @@ abstract final class PlexEndpoints {
   /// [thumbPath] is the server-absolute `thumb` path an item reports (e.g.
   /// `/library/metadata/123/thumb/167…`). A thumb PMS *already* reports as a
   /// transcoder request (`/photo/:/transcode?…`) carries its own sizing in its
-  /// query, so it is served as-is even when a [size] is asked for — never
+  /// query, so it is served as-is even when a [size] is asked for - never
   /// wrapped in a second transcode (which would hand the transcoder its own URL
   /// to scale). Like [streamUrl], the image is fetched plainly (no headers), so
-  /// the [token] rides in the query — woven in here, on demand at render time,
+  /// the [token] rides in the query - woven in here, on demand at render time,
   /// and never persisted (the catalog stores only a credential-free
   /// `plex-thumb:` reference, with no size baked in).
   static Uri coverArt(
@@ -246,7 +246,7 @@ abstract final class PlexEndpoints {
   }
 
   /// [url] with the live session [token] woven into its query, **preserving**
-  /// any query the path already carried — a thumb can legitimately be a sizing
+  /// any query the path already carried - a thumb can legitimately be a sizing
   /// transcoder path (`/photo/:/transcode?url=…&width=…`), and replacing the
   /// whole query would silently strip those params and break the request.
   ///
@@ -254,7 +254,7 @@ abstract final class PlexEndpoints {
   /// decoded and re-encoded: a transcoder's `url=` value is itself
   /// percent-encoded, and a decode/re-encode cycle would normalize its bytes
   /// (e.g. `%20` ↔ `+`), handing the server a query it never wrote. Splitting
-  /// on `&` is sound on the raw form — an encoded value's own `&` is still
+  /// on `&` is sound on the raw form - an encoded value's own `&` is still
   /// `%26` there.
   ///
   /// Any pair already *naming* the token (however cased or percent-encoded) is
@@ -271,7 +271,7 @@ abstract final class PlexEndpoints {
   /// can be logged or surfaced without leaking the token.
   ///
   /// Because the token rides in stream/art **query params**, a single
-  /// unguarded URL log line would expose the whole token — so anything that logs
+  /// unguarded URL log line would expose the whole token - so anything that logs
   /// a Plex URL must pass it through here first. Pure and case-insensitive on
   /// the parameter name; the value runs up to the next `&`, `#`, whitespace, or
   /// end of string.

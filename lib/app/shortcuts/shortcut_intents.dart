@@ -6,7 +6,7 @@ import 'package:flutter/widgets.dart';
 /// and, more usefully, so a surface that knows better can *override* one
 /// locally. `Actions` is resolved from whatever holds focus upward, so the
 /// navigation shell can answer [ToggleQueueIntent] with its own side panel
-/// while the app-level fallback opens the queue sheet — with no shortcut code
+/// while the app-level fallback opens the queue sheet - with no shortcut code
 /// on either side knowing about the other.
 ///
 /// They are also the seam for a non-keyboard caller: a toolbar button or a
@@ -38,7 +38,7 @@ class OpenLibraryIntent extends Intent {
   const OpenLibraryIntent();
 }
 
-/// Show or hide the queue — the side column on a wide desktop window, the
+/// Show or hide the queue - the side column on a wide desktop window, the
 /// sheet everywhere else.
 class ToggleQueueIntent extends Intent {
   const ToggleQueueIntent();

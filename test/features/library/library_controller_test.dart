@@ -165,7 +165,7 @@ void main() {
       'surfaces a friendly, leak-free error when the repository throws',
       () async {
         // A raw store failure (a corrupt-db or filesystem error on device) must
-        // not leak its text — the user sees one clean, actionable line instead.
+        // not leak its text - the user sees one clean, actionable line instead.
         final container = _containerWith(
           FakeMusicLibraryRepository(
             error: Exception('FileSystemException: /data/.../db errno = 13'),
@@ -371,7 +371,7 @@ void main() {
       'scanFolder shows a friendly message for an unexpected scan failure',
       () async {
         // A raw scanner failure (a dart:io permission error on device, say) must
-        // not leak its text — the user sees one clean, actionable line instead.
+        // not leak its text - the user sees one clean, actionable line instead.
         final container = _scanContainer(
           repository: InMemoryMusicLibraryRepository(),
           scanner: FakeAudioFileScanner(

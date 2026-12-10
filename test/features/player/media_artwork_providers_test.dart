@@ -72,13 +72,13 @@ void main() {
       expect(resolved.port, 32400);
       // Like Subsonic, the media-session path asks PMS for a small, fast-to-
       // decode cover (via the photo transcoder) rather than the full-resolution
-      // thumb — so the now-playing card stays crisp without a huge bitmap
+      // thumb - so the now-playing card stays crisp without a huge bitmap
       // crossing the process boundary, and the shared cache holds a modest file.
       expect(resolved.path, '/photo/:/transcode');
       expect(resolved.queryParameters['url'],
           '/library/metadata/123/thumb/1670000000');
       expect(resolved.queryParameters['width'], '$kMediaSessionArtworkSize');
-      // The token rides in the query (the image layer can't set headers) — and
+      // The token rides in the query (the image layer can't set headers) - and
       // it is the live session's token, woven in on demand.
       expect(resolved.queryParameters['X-Plex-Token'], 'plex-secret-token');
     });

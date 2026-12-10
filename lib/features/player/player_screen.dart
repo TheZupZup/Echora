@@ -42,7 +42,7 @@ class PlayerScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // Watch only the current track (id-distinct), so the ~5 Hz position ticks
-    // never rebuild this whole screen — above all the full-screen *blurred*
+    // never rebuild this whole screen - above all the full-screen *blurred*
     // artwork background, which is expensive to re-paint and was rebuilding on
     // every tick. The position/status pieces watch their own slice in
     // [_LiveControls], so they stay live without dragging the heavy widgets.
@@ -255,7 +255,7 @@ class _NowPlayingState extends ConsumerState<_NowPlaying> {
         WindowSizeClass sizeClass,
       ) {
         // Width alone decides, so the same window is laid out the same way on
-        // any platform — and the side-by-side layout is the *more* forgiving of
+        // any platform - and the side-by-side layout is the *more* forgiving of
         // the two vertically, since the cover shrinks beside the controls
         // instead of stacking on top of them.
         final bool wide = sizeClass.isAtLeast(WindowSizeClass.expanded);
@@ -282,14 +282,14 @@ class _NowPlayingState extends ConsumerState<_NowPlaying> {
   }
 
   /// Desktop-width Now Playing: the cover holds one side while metadata,
-  /// transport and actions sit on the other — and lyrics open *beside* the
+  /// transport and actions sit on the other - and lyrics open *beside* the
   /// cover instead of replacing it, which is the whole point of the extra
   /// width. Same widgets, same `_showLyrics`, same playback state as the
   /// stacked layout; only the arrangement differs.
   ///
   /// Wider still ([canHostQueue]) the queue joins them as a third column rather
   /// than as a sheet over the top, so lyrics and up-next are readable at the
-  /// same time — which is the other thing the width is for. It is the same
+  /// same time - which is the other thing the width is for. It is the same
   /// [QueueSheet] the sheet shows, so a reorder or a jump behaves identically
   /// whichever shape it is wearing.
   Widget _wideLayout({required bool canHostQueue}) {
@@ -421,7 +421,7 @@ class _NowPlayingState extends ConsumerState<_NowPlaying> {
             ),
           SizedBox(height: _showLyrics ? AppSpacing.md : AppSpacing.lg),
           // The only part of the screen that follows the live, high-frequency
-          // playback state — kept separate so the stage, metadata, and the
+          // playback state - kept separate so the stage, metadata, and the
           // blurred background above never rebuild on a position tick. It stays
           // exactly where it is in both modes, so play/pause, skip, and seek are
           // never further away for reading lyrics.
@@ -515,14 +515,14 @@ class _StageAndControlsLayout extends MultiChildLayoutDelegate {
 ///
 /// They share one band on purpose: volume is a secondary control here (the
 /// transport above it is what the screen is for), and giving it a row of its own
-/// would take height from the artwork and the lyrics — which a short window at a
+/// would take height from the artwork and the lyrics - which a short window at a
 /// large text scale does not have to spare.
 ///
 /// The control is desktop-only: a phone's volume is the system's, set with its
 /// hardware keys, so mobile keeps exactly the row it had. It also steps aside
 /// while casting, where the level that matters belongs to the receiver and the
 /// cast sheet already owns it, and on a desktop window too narrow to hold both
-/// it and the five actions — a slider squeezing the queue button off the edge
+/// it and the five actions - a slider squeezing the queue button off the edge
 /// is worse than no slider.
 class _ActionsBar extends ConsumerWidget {
   /// The narrowest band that holds the five actions and the volume control
@@ -588,7 +588,7 @@ class _ActionsBar extends ConsumerWidget {
 /// The hero area of Now Playing: the album cover, or the lyrics in its place.
 ///
 /// Both fill the same box, so switching modes moves nothing below it. The
-/// crossfade is a single one-shot transition — the only motion here — and is
+/// crossfade is a single one-shot transition - the only motion here - and is
 /// skipped outright under reduced motion.
 class _Stage extends StatelessWidget {
   const _Stage({required this.track, required this.showLyrics});
@@ -704,7 +704,7 @@ class _CompactTrackLine extends StatelessWidget {
   }
 }
 
-/// The source/error line, seekable progress bar, and transport controls —
+/// The source/error line, seekable progress bar, and transport controls -
 /// everything that must follow position/status. Isolated into its own consumer
 /// so a position tick rebuilds only this slim column, not the screen.
 class _LiveControls extends ConsumerWidget {
@@ -733,7 +733,7 @@ class _LiveControls extends ConsumerWidget {
         const SizedBox(height: AppSpacing.md),
         PlaybackProgressBar(
           // Identity is the track, so a track change disposes the bar's state
-          // — including a seek it is still holding optimistically — rather than
+          // - including a seek it is still holding optimistically - rather than
           // carrying it onto the new song. Duration alone can't do that: two
           // tracks can be exactly as long as each other. The uri is what Track
           // itself calls identity (see its == ): bare ids collide across

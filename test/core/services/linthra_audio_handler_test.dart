@@ -132,7 +132,7 @@ void main() {
       // The car's Next / Previous must reach Linthra's real queue, exactly
       // once per press, and leave the session showing the track that is now
       // playing. Everything here goes through the *shared*
-      // PlaybackController API — there is no Android-Auto queue model and no
+      // PlaybackController API - there is no Android-Auto queue model and no
       // index is touched behind the controller.
 
       final List<Track> album = <Track>[
@@ -210,7 +210,7 @@ void main() {
       test('a burst of presses never advances more than it was pressed',
           () async {
         // A head unit can deliver presses faster than a track loads. Each one
-        // must still be worth exactly one step — no coalescing, no doubling.
+        // must still be worth exactly one step - no coalescing, no doubling.
         await controller.playTracks(<Track>[
           for (int i = 0; i < 6; i++) _track('t$i'),
         ]);
@@ -337,7 +337,7 @@ void main() {
         expect(controller.state.currentTrack?.id, 'b');
         expect(handler.playbackState.value.repeatMode,
             audio.AudioServiceRepeatMode.all);
-        // Repeat-all wraps when a track *finishes*, not when Next is pressed —
+        // Repeat-all wraps when a track *finishes*, not when Next is pressed -
         // the same rule the in-app button follows, unchanged here.
         await handler.skipToNext();
         await handler.skipToNext();
@@ -411,7 +411,7 @@ void main() {
           () async {
         // Resolving a media id is asynchronous, so a reconnect can detach this
         // handler while a selection is still being looked up. The command must
-        // not land on the controller afterwards — every other command reaches
+        // not land on the controller afterwards - every other command reaches
         // the controller synchronously after its check, this is the one that
         // awaits first.
         final gatedController = FakePlaybackController();
@@ -438,7 +438,7 @@ void main() {
       // PlaybackStateCompat.STATE_CONNECTING. Android Auto reads that as "this
       // session is connecting to a destination": it shows its connecting
       // placeholder, drops the progress it was drawing, and stops dispatching
-      // transport presses — so a Next pressed during a track change was
+      // transport presses - so a Next pressed during a track change was
       // swallowed by the head unit and never reached the handler. Linthra
       // enters `loading` on *every* track change (the controller publishes it
       // while it resolves the next playable URI, a network round trip on a
@@ -618,7 +618,7 @@ void main() {
         await controller.playTracks(<Track>[_track('a'), _track('b')]);
         await _settle();
         // Four position-only updates for the same track, each well under a
-        // second apart — exactly what the engine's position stream produces.
+        // second apart - exactly what the engine's position stream produces.
         for (int ms = 200; ms <= 800; ms += 200) {
           controller.emit(
             controller.state.copyWith(position: Duration(milliseconds: ms)),
@@ -652,7 +652,7 @@ void main() {
           await _settle();
         }
 
-        // Same shape, drift under the 1s threshold: nothing new was pushed —
+        // Same shape, drift under the 1s threshold: nothing new was pushed -
         // audio_service interpolates the displayed position between pushes.
         expect(pushed.length, baseline);
       });
@@ -714,7 +714,7 @@ void main() {
       test('a duration arriving for the same track still updates the item',
           () async {
         // Duration is part of what the session renders, and it lands *after*
-        // the track is already current — the one metadata change a
+        // the track is already current - the one metadata change a
         // "nothing but the position moved" shortcut could swallow.
         await controller.playTracks(<Track>[_track('a')]);
         await _settle();
@@ -801,7 +801,7 @@ void main() {
       test('a car skip that loads the next track stays playing', () async {
         // A skip (from the car/notification, screen off) briefly enters loading
         // while the next track opens. The session must stay `playing` so the
-        // foreground service isn't demoted mid-transition — and the media item
+        // foreground service isn't demoted mid-transition - and the media item
         // must already reflect the track being loaded.
         await controller.playTracks(<Track>[_track('a'), _track('b')]);
         await _settle();
@@ -833,7 +833,7 @@ void main() {
         expect(state.controls, isNot(contains(audio.MediaControl.pause)));
       });
 
-      // #499 — the battery-optimal half of the same policy: with
+      // #499 - the battery-optimal half of the same policy: with
       // `androidStopForegroundOnPause: true`, `playing` is the only lever that
       // keeps the service (and its wake lock) up, so a pause caused by another
       // app's transient focus must still report playing while a user pause must
@@ -901,7 +901,7 @@ void main() {
       test('entering the hold is pushed even though the controls do not change',
           () async {
         // The hold keeps `playing`, the processing state and the controls
-        // identical, so the speed is the only thing that moves — if the push
+        // identical, so the speed is the only thing that moves - if the push
         // filter ignored it the platform would never learn the audio stopped.
         await controller.playTracks(<Track>[_track('a')]);
         await _settle();
@@ -1541,7 +1541,7 @@ void main() {
     // Regression coverage for #539, at the audio_service boundary: whatever the
     // browse tree decides, the MediaItems this handler hands to
     // MediaBrowserServiceCompat must stay a bounded, complete, playable-vs-
-    // browsable-correct set — that list is delivered to Android Auto in one
+    // browsable-correct set - that list is delivered to Android Auto in one
     // Binder transaction, and an oversized one is dropped silently, leaving the
     // car spinning forever.
     group('large Songs catalogs page instead of flooding the browser (#539)',
@@ -1662,14 +1662,14 @@ void main() {
           await controller.dispose();
         });
 
-        // The first row of the *third* page — a song that the old flat list
+        // The first row of the *third* page - a song that the old flat list
         // would have buried past the Binder limit.
         final pages = await handler.getChildren(MediaId.library);
         final third = await handler.getChildren(pages[2].id);
         await handler.playFromMediaId(third.first.id);
         await _settle();
 
-        // The whole catalog became the queue, positioned on the selected song —
+        // The whole catalog became the queue, positioned on the selected song -
         // exactly as an unpaged Songs selection always did.
         final PlaybackState state = controller.state;
         expect(controller.playedTracks, <Track>[tracks[2 * pageSize]]);
@@ -1717,7 +1717,7 @@ void main() {
         expect(third, first);
       });
 
-      test('a small library is untouched — still one flat Songs list',
+      test('a small library is untouched - still one flat Songs list',
           () async {
         final handler = handlerFor(_library);
 
@@ -1736,7 +1736,7 @@ void main() {
     // Auto sends are honoured here, because nothing below this handler applies
     // them. MediaBrowserServiceCompat runs its own applyOptions only under
     // RESULT_FLAG_OPTION_NOT_HANDLED, which the base class sets only when the
-    // service leaves onLoadChildren(parentId, result, options) unoverridden —
+    // service leaves onLoadChildren(parentId, result, options) unoverridden -
     // and audio_service's AudioService overrides it, calling
     // result.sendResult(...) directly. So an unhandled page request would hand
     // the client page 0 over and over.
@@ -1868,7 +1868,7 @@ void main() {
           hasLength(10),
         );
         // A negative page, a zero page size, and a page past the end are all
-        // empty — how a client learns it has run out.
+        // empty - how a client learns it has run out.
         expect(
           await handler.getChildren(MediaId.library,
               <String, dynamic>{extraPage: -2, extraPageSize: 5}),
@@ -1911,7 +1911,7 @@ void main() {
     // must not move the oversized-payload problem onto the playback path.
     // Selecting a song still hands the controller the whole catalog, and
     // `queue.add(...)` becomes a native MediaSessionCompat queue delivered in
-    // one Binder transaction — so the *published* queue is a bounded window,
+    // one Binder transaction - so the *published* queue is a bounded window,
     // while the controller keeps the full queue.
     group('the published media-session queue stays bounded (#539)', () {
       const int maxQueue = LinthraAudioHandler.maxPublishedQueueItems;
@@ -1945,7 +1945,7 @@ void main() {
         return (handler, controller);
       }
 
-      /// The Songs leaf id for [track] — position-independent, so it is the
+      /// The Songs leaf id for [track] - position-independent, so it is the
       /// same id whichever page of the browse tree listed it.
       String leafIdFor(Track track) => MediaId.libraryTrack(track.uri);
 
@@ -2066,7 +2066,7 @@ void main() {
         await _settle();
 
         // Row 0 of the published window is `history` tracks behind the current
-        // one — the offset that a naive index-as-absolute mapping would get
+        // one - the offset that a naive index-as-absolute mapping would get
         // wrong.
         await handler.skipToQueueItem(0);
         await _settle();
@@ -2135,7 +2135,7 @@ void main() {
         expect(controller.state.currentTrack!.uri, tracks.last.uri);
       });
 
-      test('selecting a song starts it exactly once — no duplicate playback',
+      test('selecting a song starts it exactly once - no duplicate playback',
           () async {
         final tracks = catalog(bigCatalog);
         final (handler, controller) = rig(tracks);
@@ -2173,7 +2173,7 @@ void main() {
     // Follow-up coverage for #539 review point 3: a published row must be
     // validated against the window that was actually published, before it is
     // translated to an absolute position. Those are different checks once the
-    // window has slid — an out-of-window row can still translate to a perfectly
+    // window has slid - an out-of-window row can still translate to a perfectly
     // valid absolute index, and would then jump to a track the car never showed.
     group('published queue rows are validated before translation (#539)', () {
       const int maxQueue = LinthraAudioHandler.maxPublishedQueueItems;
@@ -2237,8 +2237,8 @@ void main() {
           () async {
         final (handler, controller, tracks) = await midWindow();
 
-        // The window is [9950, 10200). Row 250 translates to absolute 10200 —
-        // a real track in the controller's 20 000-track queue — but it was
+        // The window is [9950, 10200). Row 250 translates to absolute 10200 -
+        // a real track in the controller's 20 000-track queue - but it was
         // never published, so it must be rejected.
         const int absolute = (10000 - history) + maxQueue;
         expect(absolute, lessThan(tracks.length),
@@ -2353,7 +2353,7 @@ void main() {
       ];
 
       /// A rig that records every queue the handler ever publishes, so a test
-      /// can prove no oversized payload was emitted at any point — not just
+      /// can prove no oversized payload was emitted at any point - not just
       /// that the final one happens to be small.
       (LinthraAudioHandler, FakePlaybackController, List<int>) rig() {
         final controller = FakePlaybackController();
@@ -2456,7 +2456,7 @@ void main() {
         expect(lengths.reduce((a, b) => a > b ? a : b),
             lessThanOrEqualTo(maxQueue));
         // Even summed across every republish, the session saw a small multiple
-        // of the window — never anything proportional to 200 000.
+        // of the window - never anything proportional to 200 000.
         expect(lengths.reduce((a, b) => a + b), lessThan(20 * maxQueue));
         expect(
             controller.state.previous.length +
@@ -2491,7 +2491,7 @@ void main() {
         await _settle();
 
         // The window is [99 950, 100 200). Rows 250 and 255 translate to
-        // 100 200 and 100 205 — real tracks in the 200k controller queue that
+        // 100 200 and 100 205 - real tracks in the 200k controller queue that
         // were never published.
         for (final int row in <int>[maxQueue, 255]) {
           expect((100000 - history) + row, lessThan(target),
@@ -2528,13 +2528,13 @@ void main() {
 
       test('position ticks do not rebuild the 200k queue', () async {
         // The bridge must materialize only what it publishes. Rebuilding the
-        // flat history+current+up-next list on every state event — position
-        // ticks arrive several times a second — costs a full 200k allocation
+        // flat history+current+up-next list on every state event - position
+        // ticks arrive several times a second - costs a full 200k allocation
         // each time even when the window is unchanged and nothing is
         // republished. Measured on this suite: ~2 785 ms before, ~16 ms after,
         // for 300 ticks (about a minute of playback). The threshold is
-        // deliberately loose — 30x the observed cost, still 5x under the old
-        // one — so it catches a regression to O(queue) without being timing
+        // deliberately loose - 30x the observed cost, still 5x under the old
+        // one - so it catches a regression to O(queue) without being timing
         // flaky.
         final (handler, controller, lengths) = rig();
         await controller.playTracks(huge, startIndex: 100000);
@@ -2556,7 +2556,7 @@ void main() {
             reason: 'position ticks look O(queue), not O(window)');
       });
 
-      test('a 200k selection starts exactly one track — no duplicate playback',
+      test('a 200k selection starts exactly one track - no duplicate playback',
           () async {
         final (handler, controller, _) = rig();
 
@@ -2624,7 +2624,7 @@ void main() {
         await controller.playTracks(_library, startIndex: 1);
         await _settle();
 
-        // history (a), current (b), up-next (c) — the flat order a head unit's
+        // history (a), current (b), up-next (c) - the flat order a head unit's
         // Up Next list shows and skipToQueueItem indexes into.
         expect(handler.queue.value.map((i) => i.id), ['a', 'b', 'c']);
         // The now-playing item shares its id with its queue row, so the car
@@ -2819,7 +2819,7 @@ void main() {
       test('advertises the full transport capability set even on one track',
           () async {
         // A single-track queue has no next/previous, so the *visible* controls
-        // omit skip (asserted above) — but the session must still advertise the
+        // omit skip (asserted above) - but the session must still advertise the
         // skip capabilities steadily, so a head unit / Bluetooth device that
         // cached them at connect time keeps its Next / Previous and queue-row
         // buttons live regardless of position in the queue.
@@ -2925,7 +2925,7 @@ void main() {
         ]);
         for (final item in items) {
           // Ids never carry a token, an auth query, a URI scheme, or a stream
-          // URL — only the opaque catalog id.
+          // URL - only the opaque catalog id.
           expect(item.id, isNot(contains('api_key')));
           expect(item.id, isNot(contains('token')));
           expect(item.id, isNot(contains('jellyfin:')));
@@ -2942,7 +2942,7 @@ void main() {
       test('now-playing item and queue rows are token-free, with no extras',
           () async {
         // The same secret-free guarantee must hold for what the car shows while
-        // playing — the now-playing media item and every published queue row —
+        // playing - the now-playing media item and every published queue row -
         // not just the browse tree.
         final playController = FakePlaybackController();
         final playHandler = LinthraAudioHandler(
@@ -3010,8 +3010,8 @@ void main() {
 
     group('Subsonic media-session artwork (privacy-safe local cache)', () {
       // A Subsonic track persists a *credential-free* reference in artworkUri
-      // (subsonic-cover:<id>). The platform media session loads artUri itself —
-      // somewhere Linthra can't add the salt+token — so the handler attaches a
+      // (subsonic-cover:<id>). The platform media session loads artUri itself -
+      // somewhere Linthra can't add the salt+token - so the handler attaches a
       // *pre-warmed local* cover (a file: the MediaArtworkPrewarmService cached
       // ahead of time), never the reference and never the getCoverArt URL. The
       // read is synchronous, so a warmed cover is present on the very first push
@@ -3059,10 +3059,10 @@ void main() {
         final h = handlerWith(c, <Track>[subsonic], artwork: source);
 
         await c.playTracks(<Track>[subsonic]);
-        await _settle(); // a single broadcast — the read is synchronous
+        await _settle(); // a single broadcast - the read is synchronous
 
-        // The now-playing item — what the lock screen / Android Auto card shows
-        // — carries the safe local cover, present immediately (snapshot-safe).
+        // The now-playing item - what the lock screen / Android Auto card shows
+        // - carries the safe local cover, present immediately (snapshot-safe).
         expect(h.mediaItem.value?.id, 'sub-1');
         expect(h.mediaItem.value?.artUri, localArt);
         // It was looked up by the credential-free reference, nothing else.
@@ -3112,7 +3112,7 @@ void main() {
           'position tick needed', () async {
         // The cold first-track case: the cover finishes warming after the card
         // is published art-less. The coverReady event re-publishes the item at
-        // once — no waiting for the next playback tick (the residual delay fix).
+        // once - no waiting for the next playback tick (the residual delay fix).
         final source = _RecordingArtworkSource(); // empty at first
         final c = FakePlaybackController();
         final h = handlerWith(c, <Track>[subsonic], artwork: source);
@@ -3148,7 +3148,7 @@ void main() {
         source.warm(reference, localArt); // cover cached + coverReady
         await _settle();
 
-        // Exactly one extra push — the item that gained the art.
+        // Exactly one extra push - the item that gained the art.
         expect(pushes.length, beforeWarm + 1);
         expect(pushes.last?.artUri, localArt);
 
@@ -3162,7 +3162,7 @@ void main() {
       test('a cover warm / MediaItem rebroadcast never calls play', () async {
         // #172 artwork must stay strictly off the playback path: when a cover
         // finishes warming, the handler re-publishes the now-playing MediaItem
-        // so the art appears — but it must NOT touch transport. A rebroadcast
+        // so the art appears - but it must NOT touch transport. A rebroadcast
         // that resumed/started playback would be the "cover art restarted my
         // music" bug.
         final source = _RecordingArtworkSource();
@@ -3286,7 +3286,7 @@ void main() {
         );
         // Neither becomes a content:// URI, so they are never served by the
         // media-artwork FileProvider and its read-grant logic never runs for
-        // Jellyfin/local covers — only Subsonic references go through the cache.
+        // Jellyfin/local covers - only Subsonic references go through the cache.
         expect(nowPlayingArt?.isScheme('content'), isFalse);
         expect(locRow.artUri?.isScheme('content'), isFalse);
         // The cover source is not consulted at all for platform-loadable covers.

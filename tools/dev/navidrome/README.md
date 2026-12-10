@@ -18,5 +18,5 @@ See **[docs/servers/navidrome-dev-setup.md](../../../docs/servers/navidrome-dev-
 the full walkthrough (connecting from an emulator vs. a real device, the HTTP /
 cleartext note, troubleshooting, and the manual test checklist).
 
-> Local testing only — plain http, a throwaway `admin/admin` user. Don't expose
+> Local testing only - plain http, a throwaway `admin/admin` user. Don't expose
 > it to the internet or reuse the password.

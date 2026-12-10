@@ -1,4 +1,4 @@
-Linthra 0.1.2 — unified multi-source library & smarter playback.
+Linthra 0.1.2 - unified multi-source library & smarter playback.
 
 Added:
 - Tracks available from more than one source (local files, Jellyfin, and

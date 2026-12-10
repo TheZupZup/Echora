@@ -35,8 +35,8 @@ enum CacheStorageFault {
 /// (everything remaining is pinned or currently playing, or the track is larger
 /// than the whole limit).
 ///
-/// The [message] is friendly and secret-free by design — it never carries a
-/// URL, token, or file path — so the UI can show it verbatim.
+/// The [message] is friendly and secret-free by design - it never carries a
+/// URL, token, or file path - so the UI can show it verbatim.
 class CacheStorageException implements Exception {
   const CacheStorageException([
     this.message =
@@ -58,7 +58,7 @@ class CacheStorageException implements Exception {
 
 /// Tracks which library items are available offline.
 ///
-/// Downloads in Linthra are always *explicit and user-initiated* — never
+/// Downloads in Linthra are always *explicit and user-initiated* - never
 /// automatic. Implementations must also honor the user's mobile-data preference
 /// (queueing rather than downloading over mobile data unless the user allowed
 /// it), so that promise is enforced in one place rather than scattered through
@@ -66,7 +66,7 @@ class CacheStorageException implements Exception {
 ///
 /// [requestDownload] takes the whole [Track], not just an id, so the repository
 /// can be *source-aware*: a remote (Jellyfin) track has its bytes fetched and
-/// cached, while an on-device track — already local — is recorded as available
+/// cached, while an on-device track - already local - is recorded as available
 /// offline without any network fetch. The authenticated URL a remote fetch
 /// needs is resolved on demand, at download time, and never stored on the track.
 abstract interface class DownloadRepository {
@@ -76,14 +76,14 @@ abstract interface class DownloadRepository {
   /// joins on that key.
   Stream<Map<String, DownloadStatus>> get statusStream;
 
-  /// The status of the track with catalog id [trackId] — a plain-id convenience
+  /// The status of the track with catalog id [trackId] - a plain-id convenience
   /// (the catalog's primary key makes ids unique there). The app's per-row status
   /// instead watches [statusStream], which is keyed provider-aware; the mutating
   /// calls below take the whole [Track], so they act on one provider's copy.
   Future<DownloadStatus> statusFor(String trackId);
 
   /// Emits per-track byte progress for in-flight downloads, keyed by the
-  /// provider-aware cache key (`CachedTrack.cacheKeyForTrack`) — so two providers'
+  /// provider-aware cache key (`CachedTrack.cacheKeyForTrack`) - so two providers'
   /// same-id copies never share a progress ring. An entry appears while a track
   /// is downloading and is removed once it finishes, fails, or is canceled.
   /// Best-effort: a track whose server didn't report a content length has a null
@@ -118,7 +118,7 @@ abstract interface class DownloadRepository {
   Future<void> removeDownload(Track track);
 
   /// The provider-aware cache keys (`CachedTrack.cacheKeyForTrack`) of every
-  /// track fully available offline — keys, not bare ids, so two providers'
+  /// track fully available offline - keys, not bare ids, so two providers'
   /// same-id copies stay distinct and only the copy actually downloaded is
   /// listed. Join against a catalog [Track] with `CachedTrack.cacheKeyForTrack`.
   Future<List<String>> downloadedTrackKeys();

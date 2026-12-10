@@ -94,7 +94,7 @@ void main() {
     test('does not remember a bare numeric target', () {
       // A PipeWire/PulseAudio object id, not a name: the daemon hands the same
       // number to a different sink after a restart, and the startup check can
-      // only ask whether the id still exists — which it does, meaning something
+      // only ask whether the id still exists - which it does, meaning something
       // else. No real sink is named by a bare integer.
       expect(AudioOutputDevice.isPersistableId('pipewire/42'), isFalse);
       expect(AudioOutputDevice.isPersistableId('pulse/7'), isFalse);

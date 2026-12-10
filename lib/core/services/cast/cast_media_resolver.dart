@@ -17,7 +17,7 @@ enum CastMediaErrorKind {
 /// [CastMedia].
 ///
 /// Security invariant (identical to `PlaybackResolutionException`): [message]
-/// must NEVER contain an access token or an authenticated URL — only generic,
+/// must NEVER contain an access token or an authenticated URL - only generic,
 /// safe text the sheet can show.
 class CastMediaException implements Exception {
   const CastMediaException(this.message, {required this.kind});
@@ -35,8 +35,8 @@ class CastMediaException implements Exception {
 /// This is the cast-side counterpart to `PlayableUriResolver`: that one yields a
 /// `file://`/`content://`/`https://` URI for the on-device audio engine, while
 /// this one yields only a *network-reachable* URL (the receiver fetches it
-/// itself). [canCast] reports whether a track has any castable form at all —
-/// false for on-device files, which have no URL a receiver could reach — so the
+/// itself). [canCast] reports whether a track has any castable form at all -
+/// false for on-device files, which have no URL a receiver could reach - so the
 /// caller can show a clear limitation instead of attempting (and failing) to
 /// cast them.
 abstract interface class CastMediaResolver {
@@ -52,9 +52,9 @@ abstract interface class CastMediaResolver {
   /// What casting [track] would delegate to the receiver, without resolving
   /// anything or touching the network.
   ///
-  /// A resolver declares this from what its server actually supports — a
+  /// A resolver declares this from what its server actually supports - a
   /// capability scoped to the item, or the account credential it has no
-  /// alternative to — so the exposure of a handoff is a property of the code
+  /// alternative to - so the exposure of a handoff is a property of the code
   /// rather than a thing to work out from a URL at review time. Callers can ask
   /// before casting; [CastMedia.access] carries the same answer afterwards. See
   /// [CastMediaAccess] and docs/design/cast-media-access.md.

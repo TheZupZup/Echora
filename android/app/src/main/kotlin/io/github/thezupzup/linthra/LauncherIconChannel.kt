@@ -9,12 +9,12 @@ import io.flutter.plugin.common.MethodChannel
 // Switches the app's launcher icon by enabling exactly one <activity-alias> and
 // disabling the rest. Every alias targets .MainActivity, so the launched
 // activity, the audio_service media session, Android Auto, notifications, and
-// deep links are identical regardless of which icon is showing — only the
+// deep links are identical regardless of which icon is showing - only the
 // home-screen / app-drawer icon changes.
 //
 // Toggling is done with PackageManager.setComponentEnabledSetting(...,
-// DONT_KILL_APP), so the running process — including the audio foreground
-// service and its notification — is never killed by the switch.
+// DONT_KILL_APP), so the running process - including the audio foreground
+// service and its notification - is never killed by the switch.
 //
 // The Dart side (AndroidLauncherIconService) sends the alias *simple* name
 // (e.g. "IconNeon"); the full component is "<packageName>.<alias>". The alias
@@ -60,7 +60,7 @@ class LauncherIconChannel(private val context: Context) {
     }
 
     // Writes the enabled/disabled setting for one alias, but only when its
-    // *effective* state differs from what we want — so re-asserting the current
+    // *effective* state differs from what we want - so re-asserting the current
     // icon (e.g. on every cold start) writes nothing and triggers no launcher
     // refresh.
     private fun applyState(pm: PackageManager, alias: String, enabled: Boolean) {

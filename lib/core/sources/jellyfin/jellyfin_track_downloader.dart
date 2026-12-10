@@ -11,9 +11,9 @@ import 'jellyfin_track_mapper.dart';
 
 /// The [RemoteTrackDownloader] for Jellyfin tracks.
 ///
-/// Resolves the authenticated download URL only at fetch time — through the live
+/// Resolves the authenticated download URL only at fetch time - through the live
 /// signed-in [JellyfinDownloadSource], read via a getter so signing in or out is
-/// picked up without a rebuild — then fetches the bytes over HTTP. The URL, and
+/// picked up without a rebuild - then fetches the bytes over HTTP. The URL, and
 /// the token woven into it, never leaves [fetch]: it is not stored, not
 /// returned, and not placed in any thrown error (a transport failure is
 /// re-raised as a generic message so a `ClientException` carrying the tokenized

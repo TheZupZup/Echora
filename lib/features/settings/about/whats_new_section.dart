@@ -8,7 +8,7 @@ import '../../../l10n/l10n_context.dart';
 /// changed in the current testing build, so closed-testing testers can see at a
 /// glance what's worth a look without leaving the app.
 ///
-/// The highlights are intentionally static and local — no remote changelog,
+/// The highlights are intentionally static and local - no remote changelog,
 /// network call, or extra dependency. The version label is read from [AppInfo]
 /// (the single in-app source of truth, kept in lockstep with `pubspec.yaml`), so
 /// the card always names the build the tester is actually running. To prepare a

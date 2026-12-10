@@ -17,7 +17,7 @@ import 'widgets/track_tile.dart';
 /// Navidrome/Subsonic, one level at a time.
 ///
 /// A top-level destination beside Library, Playlists, Downloads and Settings,
-/// with its own navigation branch — so a folder you were three levels deep in
+/// with its own navigation branch - so a folder you were three levels deep in
 /// is still open when you come back to it from another tab.
 ///
 /// The hierarchy is fetched on demand, so this does not require the directory
@@ -146,7 +146,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
 
     // BackButtonListener talks directly to the Router used by go_router, and
     // can consume the physical/system Back event before the app's root route
-    // is closed — which a nested PopScope does not do reliably on every
+    // is closed - which a nested PopScope does not do reliably on every
     // Android back implementation.
     return BackButtonListener(
       onBackButtonPressed: _handleSystemBack,
@@ -165,7 +165,7 @@ class _FoldersScreenState extends ConsumerState<FoldersScreen> {
   /// screen sitting three levels deep behind the Library tab would otherwise
   /// swallow Back while the user is looking at Library. go_router marks the
   /// inactive branches by disabling their tickers, which is the one signal
-  /// available here that distinguishes "mounted" from "visible" — the branches
+  /// available here that distinguishes "mounted" from "visible" - the branches
   /// are all laid out at the same offset, so measuring bounds cannot.
   Future<bool> _handleSystemBack() async {
     if (_trail.isEmpty || !TickerMode.valuesOf(context).enabled) {

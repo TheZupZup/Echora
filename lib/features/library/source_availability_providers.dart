@@ -9,7 +9,7 @@ import '../downloads/download_providers.dart';
 import '../settings/jellyfin/jellyfin_availability_controller.dart';
 import 'library_controller.dart';
 
-/// Live availability per source id — the honest answer to "can Linthra reach
+/// Live availability per source id - the honest answer to "can Linthra reach
 /// this right now?", as opposed to "is it configured?".
 ///
 /// Only Jellyfin reports a real probe today (the source this addresses); the
@@ -54,7 +54,7 @@ final _offlineAvailabilityProvider =
 /// shows and plays". It sits above the repository and below de-duplication, so:
 ///
 ///  * the repository keeps every row, every playlist, every favourite and every
-///    download — an unreachable server hides its music, it never loses it;
+///    download - an unreachable server hides its music, it never loses it;
 ///  * grouping, search and the playback-candidate map all see the same set, so
 ///    an Album can't list a track the Songs tab hides;
 ///  * the moment the server answers again the full catalog is back, with no

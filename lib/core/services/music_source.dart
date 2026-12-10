@@ -7,8 +7,8 @@ import '../models/track.dart';
 /// This is the core extension point for the project's roadmap. The MVP ships a
 /// `LocalMusicSource` (scans on-device files); future `JellyfinMusicSource`,
 /// `WebDavMusicSource`, and NAS sources implement this same contract. Nothing
-/// in the UI or storage layers should depend on a concrete source — only on
-/// this interface — which is what keeps the app vendor-lock-in free.
+/// in the UI or storage layers should depend on a concrete source - only on
+/// this interface - which is what keeps the app vendor-lock-in free.
 ///
 /// A source's job is discovery and resolution. Persisting the results into the
 /// local SQLite cache is the [MusicLibraryRepository]'s responsibility, not the

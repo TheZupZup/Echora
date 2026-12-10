@@ -447,7 +447,7 @@ class _ColorSwatch extends StatelessWidget {
       selected: selected,
       label: choice.name(context.l10n),
       // The tooltip carries the same words, and on Android a tooltip becomes
-      // `tooltipText` beside the content description — the swatch announced
+      // `tooltipText` beside the content description - the swatch announced
       // its colour name twice. The tooltip stays for the mouse; the screen
       // reader gets the label once.
       excludeSemantics: true,

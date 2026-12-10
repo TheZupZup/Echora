@@ -43,13 +43,13 @@ lives in `scripts/check_pr_security_surface.py`; its tests are
   F-Droid build recipe under `metadata/`,
   native code under `linux/` and `native/` with its CMake build files, the Dart
   build hooks under `hook/`, or to
-  auth/network/persistence code — and added behaviour such as new network
-  clients, filesystem writes or database migrations — require **TheZupZup to
+  auth/network/persistence code - and added behaviour such as new network
+  clients, filesystem writes or database migrations - require **TheZupZup to
   have approved the exact current HEAD**. Pushing a new commit changes the
   HEAD, so the previous approval no longer applies.
 - **Naming a blocked capability in prose is not using it.** In a documentation
   or plain-text file, a blocked pattern is downgraded to a review rather than a
-  rejection — a page listing forbidden APIs has to spell them out. It is
+  rejection - a page listing forbidden APIs has to spell them out. It is
   downgraded, not ignored: a README telling a reader to pipe a download into a
   shell still gets an owner's attention. Inside source files the block stands,
   whatever the surrounding comment or string context, because deciding that
@@ -79,7 +79,7 @@ lives in `scripts/check_pr_security_surface.py`; its tests are
   were already in the file is therefore caught, while code the PR never touched
   is left alone.
 - **Touching a file that already holds a blocked construct needs review.** A
-  change elsewhere in a file can make untouched code live without retyping it —
+  change elsewhere in a file can make untouched code live without retyping it -
   deleting a comment opener does it, and so does flipping `if (false)` to
   `if (true)`, which loses no lines at all. Enumerating the ways would mean
   deciding reachability, which a regex cannot do, so any change to such a file
@@ -88,7 +88,7 @@ lives in `scripts/check_pr_security_surface.py`; its tests are
 
   The sensitive patterns get a narrower version of the same treatment: they
   match in 356 files, so asking on every edit near one would make the ordinary
-  PR a reviewed PR. There, the trigger is specific — the PR removed a line that
+  PR a reviewed PR. There, the trigger is specific - the PR removed a line that
   had been *suppressing* code: a block or markup comment delimiter, a disabled
   preprocessor branch, an `if (false)` guard. That catches uncommenting however
   it is spelled, including replacing the delimiters with blank lines, while an
@@ -106,7 +106,7 @@ repository secrets, and never executes contributor code.
 
 For `pull_request` events GitHub evaluates the workflow definition from the
 PR's merge ref. A contributor can therefore edit
-`.github/workflows/pr-security-review.yml` in their own PR — keeping the
+`.github/workflows/pr-security-review.yml` in their own PR - keeping the
 workflow name and the `Security surface guard` job name while replacing the
 steps with something that trivially succeeds. A required status check matched
 **by name** would accept that green result even though the trusted scanner
@@ -124,7 +124,7 @@ To close it, the guard has to run from a definition the PR cannot edit:
 
 With the ruleset in place, editing the workflow inside a PR no longer changes
 what runs for that PR. Without it, the classifier is still loaded from the
-trusted base — but the surrounding gate is only as trustworthy as the PR's own
+trusted base - but the surrounding gate is only as trustworthy as the PR's own
 copy of the workflow.
 
 Changes to the guard's own files are classified sensitive, so an external PR
@@ -140,7 +140,7 @@ rule's window, can still get past it.
 
 What actually bounds the risk is structural, and is described above: the scanner
 is loaded from the trusted base, sensitive surfaces need an owner approval tied
-to the exact HEAD, and — once configured — the required-workflow ruleset means a
+to the exact HEAD, and - once configured - the required-workflow ruleset means a
 PR cannot replace the gate that judges it. Treat a gap in the pattern list as a
 bug worth fixing, not as the thing standing between the repository and a
 motivated contributor.

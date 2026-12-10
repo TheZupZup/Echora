@@ -13,7 +13,7 @@ import 'source_preference_controller.dart';
 /// whenever the catalog reloads (scan, sync, removal), the source preference
 /// changes, or a source's reachability changes, so every browse surface that
 /// reads it stays consistent. The repository still stores all per-provider rows
-/// untouched — nothing is deleted.
+/// untouched - nothing is deleted.
 ///
 /// It unifies the **active** library ([activeLibraryTracksProvider]) rather than
 /// the raw catalog, so a temporarily unreachable server's copies drop out of
@@ -34,7 +34,7 @@ final libraryLogicalTracksProvider = Provider<List<LogicalTrack>>((ref) {
 /// ([LogicalTrack.displayArtworkUri]), so de-duplication never drops album
 /// artwork that one of the merged copies still has. The Songs/Albums/Artists
 /// tabs, search, and the album/artist detail screens all read from here so none
-/// of them shows the same song twice — or loses its cover.
+/// of them shows the same song twice - or loses its cover.
 final libraryUnifiedTracksProvider = Provider<List<Track>>((ref) {
   return <Track>[
     for (final LogicalTrack logical in ref.watch(libraryLogicalTracksProvider))
@@ -44,7 +44,7 @@ final libraryUnifiedTracksProvider = Provider<List<Track>>((ref) {
 
 /// Maps a preferred-copy [Track.uri] to every source copy's [Track.uri], so
 /// removing a displayed (logical) row from the library forgets all of its
-/// provider copies — otherwise a hidden duplicate would resurrect the row on the
+/// provider copies - otherwise a hidden duplicate would resurrect the row on the
 /// next reload. Keyed by uri (not the bare id) so a row's removal targets exactly
 /// its own provider copies and never a different provider's same-id track.
 ///

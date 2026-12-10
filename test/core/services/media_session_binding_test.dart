@@ -14,7 +14,7 @@ import '../../features/player/fake_playback_controller.dart';
 
 /// A binding that records whether it was reached at all.
 ///
-/// The point of the platform split is not which value comes back — it is that
+/// The point of the platform split is not which value comes back - it is that
 /// the Android delegate is never *entered* on a platform where `audio_service`
 /// has no implementation, because entering it is what leaves the plugin's
 /// statics half-configured.
@@ -126,7 +126,7 @@ void main() {
 
     test('the real defaults are the two platforms that have a session', () {
       // No delegate overrides, so this reads the bindings the app itself
-      // constructs — without attaching, which on Linux would go looking for a
+      // constructs - without attaching, which on Linux would go looking for a
       // real session bus.
       expect(
         const PlatformMediaSessionBinding(host: HostPlatform.android)

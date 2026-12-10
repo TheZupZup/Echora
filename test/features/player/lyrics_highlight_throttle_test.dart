@@ -11,7 +11,7 @@ import 'fake_playback_controller.dart';
 ///
 /// The synced lyrics view selects the *active line index* from the unified
 /// playback position (see `_SyncedLyrics._activeLine`), so it rebuilds only when
-/// the highlighted line changes — not on every ~4 Hz position tick. These tests
+/// the highlighted line changes - not on every ~4 Hz position tick. These tests
 /// exercise that exact selection through a [ProviderContainer], so a regression
 /// back to watching the raw position (which would rebuild the whole synced list
 /// four times a second for the length of a track) fails here.

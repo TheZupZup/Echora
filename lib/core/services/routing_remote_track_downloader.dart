@@ -9,7 +9,7 @@ import 'remote_track_downloader.dart';
 /// contributes its own downloader, composed here. [isRemote] is true when any
 /// member claims the track; [fetch] uses the first member that does. An
 /// on-device track (no member claims it) reports `isRemote == false`, so the
-/// download policy skips it — it is already local.
+/// download policy skips it - it is already local.
 class RoutingRemoteTrackDownloader implements RemoteTrackDownloader {
   RoutingRemoteTrackDownloader(this._downloaders);
 

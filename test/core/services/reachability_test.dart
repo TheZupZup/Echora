@@ -21,13 +21,13 @@ void main() {
 
     test('an auth failure is kept distinct from the offline states', () {
       // The whole point of the enum: "server rejected the session" must never be
-      // confused with "couldn't reach the server" — they need different fixes.
+      // confused with "couldn't reach the server" - they need different fixes.
       const ReachabilityStatus auth = ReachabilityStatus.authFailure;
       expect(auth.isAuthFailure, isTrue);
       expect(auth.isOffline, isFalse);
       expect(auth.isReachable, isFalse);
       // And crucially it is NOT a cacheable server outage, so it is never cached
-      // as "don't bother retrying" — a fresh sign-in must work immediately.
+      // as "don't bother retrying" - a fresh sign-in must work immediately.
       expect(auth.isServerOutage, isFalse);
     });
 
@@ -37,7 +37,7 @@ void main() {
       expect(ReachabilityStatus.serverUnreachable.isServerOutage, isTrue);
       expect(ReachabilityStatus.timeout.isServerOutage, isTrue);
       // networkUnavailable is device-global (judged fresh, never cached);
-      // reachable and authFailure are not outages — all three are excluded.
+      // reachable and authFailure are not outages - all three are excluded.
       expect(ReachabilityStatus.networkUnavailable.isServerOutage, isFalse);
       expect(ReachabilityStatus.reachable.isServerOutage, isFalse);
       expect(ReachabilityStatus.authFailure.isServerOutage, isFalse);

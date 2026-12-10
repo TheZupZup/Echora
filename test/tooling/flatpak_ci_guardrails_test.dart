@@ -18,12 +18,12 @@ void main() {
   // The workflow gained a release path (#618), so "no write permission
   // anywhere" is no longer the right shape of this guard. What has to stay
   // true is that the elevation exists exactly once and belongs to the job that
-  // only exists for a validated release tag — never to the build job every
+  // only exists for a validated release tag - never to the build job every
   // fork PR runs.
   test('Flatpak CI stays read-only and fork-safe', () {
     expect(workflow, contains('permissions:\n  contents: read'));
     expect(workflow, isNot(contains(r'secrets.')));
-    // The permission line itself, at job indentation — prose about it in the
+    // The permission line itself, at job indentation - prose about it in the
     // comments above is not an elevation.
     expect('\n      contents: write\n'.allMatches(workflow).length, 1);
     expect(
@@ -47,7 +47,7 @@ void main() {
   // A single bad response from a source host used to fail the whole run: main
   // died on libplacebo when code.videolan.org answered the archive request
   // with an error page and the sha256 did not match. The prefetch retries the
-  // downloads without becoming a gate of its own — it must never fail the job,
+  // downloads without becoming a gate of its own - it must never fail the job,
   // so the build step stays the one place a real source problem is reported.
   test('Flatpak CI retries source downloads without gating on them', () {
     expect(workflow, contains('--download-only'));
@@ -134,7 +134,7 @@ void main() {
   // downloads from a GitHub Release instead of extracting the native tarball.
 
   // A tag reaches a file name and a public upload, so it is validated for
-  // shape *and* for the Release actually existing before anything is built —
+  // shape *and* for the Release actually existing before anything is built -
   // the same two checks, in the same order, as linux-desktop-build.yml.
   test('a release build only runs for a validated, existing release tag', () {
     expect(workflow, contains('      release_tag:'));
@@ -160,7 +160,7 @@ void main() {
   });
 
   // The bundle is exported from the repository this same job built, launched
-  // and verified — never rebuilt — so the artifact cannot drift from what was
+  // and verified - never rebuilt - so the artifact cannot drift from what was
   // tested. Its name comes from the shared helper, not from the workflow.
   test('the bundle is exported from the repository this job built', () {
     expect(workflow, contains('flatpak build-bundle'));
@@ -191,7 +191,7 @@ void main() {
   // The Release is already public by the time the bundle is uploaded, so an
   // artifact that fails a check must never become downloadable from it.
   test('the bundle is verified before it is attached to the Release', () {
-    // The packaging job's own invocations, which run on the downloaded copy —
+    // The packaging job's own invocations, which run on the downloaded copy -
     // not the build job's earlier fail-fast check, and not the path filters.
     final int contents = workflow.indexOf(
       '.release-tooling/scripts/flatpak_bundle.py verify',

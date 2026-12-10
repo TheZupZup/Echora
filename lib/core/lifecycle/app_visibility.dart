@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// This exists for battery, not for UI: while music plays with the screen off,
 /// `audio_service` deliberately keeps the process (and the Flutter isolate)
 /// alive, so a timer that only refreshes something *nobody can see* keeps
-/// firing for the whole session — waking the CPU, and on a poll like the server
+/// firing for the whole session - waking the CPU, and on a poll like the server
 /// availability probe the cellular radio too. Background work that exists to
 /// keep the visible UI honest gates on this and stands down while hidden; the
 /// app-resume path re-runs it the moment the user comes back. See
@@ -26,7 +26,7 @@ class AppVisibility extends Notifier<bool> {
   void onShown() => _set(true);
 
   /// The app is no longer on screen (`paused` / `hidden`). A brief `inactive`
-  /// — a permission dialog, a notification shade pull — is deliberately *not*
+  /// - a permission dialog, a notification shade pull - is deliberately *not*
   /// hidden: it is over in a moment, and standing down for it would cost more
   /// than it saves.
   void onHidden() => _set(false);

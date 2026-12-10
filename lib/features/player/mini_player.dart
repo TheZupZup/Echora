@@ -30,8 +30,8 @@ import 'widgets/wavy_seek_bar.dart';
 /// A compact, persistent now-playing bar shown above the bottom navigation on
 /// every main screen (Library / Folders / Playlists / Downloads / Settings).
 ///
-/// It renders from [playbackStateProvider] — the same single
-/// [PlaybackController] the full [PlayerScreen] and the media session use — so
+/// It renders from [playbackStateProvider] - the same single
+/// [PlaybackController] the full [PlayerScreen] and the media session use - so
 /// it never owns playback state of its own and never disappears when switching
 /// tabs. When nothing is loaded it collapses to zero height. Tapping it opens
 /// the full now-playing screen; the transport buttons delegate straight to the
@@ -40,7 +40,7 @@ import 'widgets/wavy_seek_bar.dart';
 ///
 /// How much transport the bar carries depends on how much room it has. A phone
 /// in portrait gets play/pause alone, as it always has; a desktop window gets
-/// the full row — favorite · previous · play/pause · next — centred between the
+/// the full row - favorite · previous · play/pause · next - centred between the
 /// metadata and the queue button, so skipping a track or liking one never means
 /// opening the full player first.
 ///
@@ -48,7 +48,7 @@ import 'widgets/wavy_seek_bar.dart';
 /// rather than a readout: a pointer is precise enough to aim at a slim line, and
 /// jumping 30 seconds back is the one thing a listener does often enough that
 /// opening the full player for it grates. On a touch host it stays exactly the
-/// decorative line it has always been — a 14 px strip is not a touch target, and
+/// decorative line it has always been - a 14 px strip is not a touch target, and
 /// it sits right where a thumb reaches for the bar itself.
 class MiniPlayer extends ConsumerWidget {
   const MiniPlayer({super.key});
@@ -61,7 +61,7 @@ class MiniPlayer extends ConsumerWidget {
   /// and behaves exactly as it did before the transport row existed.
   static const double _favoriteBreakpoint = 360;
 
-  /// At this width — a tablet in landscape, any desktop window — the metadata
+  /// At this width - a tablet in landscape, any desktop window - the metadata
   /// can give up the space the previous/next buttons and the queue button need.
   static const double _transportBreakpoint = 600;
 
@@ -291,7 +291,7 @@ class _NowPlayingMetadata extends StatelessWidget {
         if (isCasting) ...<Widget>[
           const SizedBox(width: AppSpacing.sm),
           // Icon-only, and the only thing on the bar that says the audio is
-          // going somewhere else — so it is named.
+          // going somewhere else - so it is named.
           Icon(
             Icons.cast_connected,
             size: 18,
@@ -430,7 +430,7 @@ class _MiniSubtitle extends StatelessWidget {
 /// surfaces read as one design. Sits at 0 (an empty track) when the duration is
 /// still unknown, so it never animates indeterminately or jumps.
 ///
-/// Where a pointer is the input — [seekable], set on desktop hosts — it is the
+/// Where a pointer is the input - [seekable], set on desktop hosts - it is the
 /// same [PlaybackProgressBar] the full player uses, at its compact density and
 /// without the elapsed/total caption there is no room for. That buys the drag
 /// preview, the optimistic hold until playback acknowledges a seek, the slider
@@ -440,11 +440,11 @@ class _MiniSubtitle extends StatelessWidget {
 /// On a touch host it stays what it always was: marker-less, pinned at the full
 /// wave rather than following the play/pause swell the full player uses. At that
 /// size the wave is texture rather than a control, and this bar is on screen on
-/// every main tab — so it stays a plain repaint per position tick and adds no
+/// every main tab - so it stays a plain repaint per position tick and adds no
 /// animation frames anywhere in the app.
 ///
 /// It watches the position/duration itself, so a position tick rebuilds only
-/// this thin line — not the artwork and text above it.
+/// this thin line - not the artwork and text above it.
 class _MiniProgressBar extends ConsumerWidget {
   const _MiniProgressBar({required this.seekable});
 
@@ -499,7 +499,7 @@ class _MiniProgressBar extends ConsumerWidget {
 /// player.
 ///
 /// The track handed here is the one the controller is actually playing, so it
-/// is already the provider-specific copy a favourite write has to target — no
+/// is already the provider-specific copy a favourite write has to target - no
 /// resolution step is needed the way it is on the now-playing screen, where the
 /// displayed track can come from the unified library instead.
 class _FavoriteButton extends ConsumerWidget {

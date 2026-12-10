@@ -120,7 +120,7 @@ class _Body extends ConsumerWidget {
 /// The list's controller is held here rather than inside [_BookList] because
 /// the chip row above it has to reach it. The two are siblings in a column, so
 /// a wheel notch that the row cannot use has nothing to fall through to on its
-/// own — see [HorizontalWheelScroll.chainTo], which is what carries it down to
+/// own - see [HorizontalWheelScroll.chainTo], which is what carries it down to
 /// the books instead of it doing nothing at all.
 class _LibraryView extends StatefulWidget {
   const _LibraryView({required this.state});

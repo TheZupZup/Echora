@@ -23,10 +23,10 @@ import 'download_messages.dart';
 import 'download_providers.dart';
 
 /// Manage explicit, user-controlled downloads. Lists the tracks the user has
-/// marked for offline use — both the ones still in flight (queued / downloading
-/// with live progress / failed) and the finished ones — with their cache size
+/// marked for offline use - both the ones still in flight (queued / downloading
+/// with live progress / failed) and the finished ones - with their cache size
 /// and a "Keep offline" pin, shows how much cache is in use, and exposes the
-/// "Allow mobile data" preference. Downloads are always user-initiated — never
+/// "Allow mobile data" preference. Downloads are always user-initiated - never
 /// automatic.
 class DownloadsScreen extends ConsumerWidget {
   const DownloadsScreen({super.key});
@@ -266,7 +266,7 @@ class _SectionHeader extends StatelessWidget {
 
 /// One in-flight download row: queued, downloading (with a live progress bar and
 /// byte read-out when the server reported a size), or failed. Cancel is always
-/// offered; a failed row also offers Retry. Nothing here shows a URL or path —
+/// offered; a failed row also offers Retry. Nothing here shows a URL or path -
 /// only the track's own metadata and non-secret byte counts.
 class _ActiveDownloadTile extends ConsumerWidget {
   const _ActiveDownloadTile({required this.track, required this.status});
@@ -317,7 +317,7 @@ class _ActiveDownloadTile extends ConsumerWidget {
   }
 
   /// Re-requests the download. Surfaces the friendly, secret-free reasons it
-  /// might not start — a full cache, or the network policy queueing it — while
+  /// might not start - a full cache, or the network policy queueing it - while
   /// any other failure simply lands back in the row's failed state (which keeps
   /// offering Retry).
   Future<void> _retry(BuildContext context, WidgetRef ref) async {
@@ -340,7 +340,7 @@ class _ActiveDownloadTile extends ConsumerWidget {
 
 /// The subtitle for an in-flight row: a status line, plus a live progress bar
 /// while downloading. Progress is determinate when the server reported a size,
-/// otherwise an indeterminate bar — matching [DownloadProgress.fraction].
+/// otherwise an indeterminate bar - matching [DownloadProgress.fraction].
 class _ActiveSubtitle extends StatelessWidget {
   const _ActiveSubtitle({required this.status, required this.progress});
 

@@ -5,7 +5,7 @@ enum LibraryStatus { loading, loaded, error }
 
 /// Immutable snapshot the [LibraryScreen] renders from.
 ///
-/// The screen never reaches into the repository directly — it reads this
+/// The screen never reaches into the repository directly - it reads this
 /// state and the controller is the only thing that mutates it.
 class LibraryState {
   const LibraryState({

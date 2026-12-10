@@ -24,7 +24,7 @@ availability.
   by `.github/workflows/android-release-build.yml`. The F-Droid target is the
   latest one that launches, `v0.1.0-alpha.30` (versionName `0.1.0-alpha.30`,
   versionCode `100030`, carried in `pubspec.yaml`). Skip `v0.1.0-alpha.24`: its
-  GitHub Release is marked "Broken release — do not install … startup
+  GitHub Release is marked "Broken release - do not install … startup
   regression"; alpha.25 was the hotfix that reverted it, and the target has since
   moved on to alpha.30.
 - **Groundwork in place:** a stable application ID, the AGPL-3.0-or-later license, a real
@@ -59,16 +59,16 @@ pinned and matches CI (`.github/workflows/ci.yml`, `android-debug-apk.yml`).
 
 | Question | Answer |
 | -------- | ------ |
-| **Flutter version required?** | **Flutter 3.47.5**, `stable` channel — pinned in [`.flutter-version`](../../../.flutter-version), which the CI workflows and `scripts/setup_flutter.sh` both read. |
+| **Flutter version required?** | **Flutter 3.47.5**, `stable` channel - pinned in [`.flutter-version`](../../../.flutter-version), which the CI workflows and `scripts/setup_flutter.sh` both read. |
 | **Dart SDK?** | `>=3.6.0 <4.0.0` (`pubspec.yaml`); satisfied by Flutter 3.47.5 (Dart 3.13.4). |
 | **JDK / Gradle?** | JDK 17 (Temurin in CI, pinned in [`.java-version`](../../../.java-version)), Gradle 9.3.1, Android Gradle Plugin 9.1.1, Kotlin 2.4.21. |
 | **Android SDK required?** | **Yes.** A standard Android SDK (`platform-tools`, `platforms;android-37`, `build-tools;36.0.0`) plus the NDK + CMake are needed to compile the native components (the Rust core, with SQLite built in, and the libFLAC fallback decoder, below). `compileSdk`/`targetSdk` are set to 37 (Android 17) in `android/app/build.gradle`, since Flutter 3.47.5 still defaults to 36; `minSdk` 24 comes from Flutter. An SDK without `android-37` no longer configures the build. |
 | **Signing keys required to build?** | **No.** A from-source build needs no signing material; F-Droid signs its own builds. Linthra's release signing is optional and supplied at build time via env vars / `android/key.properties`, falling back to the debug key when absent (see [release-signing.md](../release-signing.md)). No keystore or secret is committed. |
-| **Build commands** | `flutter pub get` then `flutter build apk --release` (or `--debug`; split-per-ABI is fine — appbundle is for Play, not F-Droid). |
+| **Build commands** | `flutter pub get` then `flutter build apk --release` (or `--debug`; split-per-ABI is fine - appbundle is for Play, not F-Droid). |
 | **Generated files: committed or generated?** | **No code generator to run.** There is no `build_runner` step: the music catalog is SQLite in the Rust core, with no generated database code. |
-| **How version tags work** | A `v*` git tag is the source of truth; `tool/version_from_tag.dart` derives `versionName`/`versionCode` for GitHub-Release builds. F-Droid builds from source and runs a plain `flutter build`, which takes the version from `pubspec.yaml` — see §6 for the reconciliation caveat. |
+| **How version tags work** | A `v*` git tag is the source of truth; `tool/version_from_tag.dart` derives `versionName`/`versionCode` for GitHub-Release builds. F-Droid builds from source and runs a plain `flutter build`, which takes the version from `pubspec.yaml` - see §6 for the reconciliation caveat. |
 | **Native components** | The Rust core (see [rust.md](rust.md)), which compiles SQLite **from source** (the amalgamation `libsqlite3-sys` ships, public domain); and `libflacJNI.so`, Media3's FLAC decoder built from the vendored `third_party/libflac` (BSD-3-Clause) and `third_party/media3_decoder_flac` (Apache-2.0) sources with the same NDK + CMake (#674). No prebuilt closed blob. The playback engine is AndroidX Media3 (Apache-2.0 Maven AAR), not GMS. |
-| **F-Droid build-server constraint** | All dependencies must be free software and buildable from source (no proprietary SDKs, no Google/Firebase binaries, no prebuilt closed blobs). The dependency/license audit confirms this for the full resolved tree — see §4. |
+| **F-Droid build-server constraint** | All dependencies must be free software and buildable from source (no proprietary SDKs, no Google/Firebase binaries, no prebuilt closed blobs). The dependency/license audit confirms this for the full resolved tree - see §4. |
 
 **Repository & build hygiene** (audited for this pass):
 
@@ -82,7 +82,7 @@ pinned and matches CI (`.github/workflows/ci.yml`, `android-debug-apk.yml`).
   is in the repository; release signing material is git-ignored and injected at
   build time only (see [release-signing.md](../release-signing.md)).
 - **No build step needs private credentials.** Building from source is
-  `flutter pub get` + `flutter build apk` — the CI debug-APK build runs with
+  `flutter pub get` + `flutter build apk` - the CI debug-APK build runs with
   read-only repo access and no secrets (`android-debug-apk.yml`).
 
 ## 4. Dependencies review
@@ -102,9 +102,9 @@ accepted on F-Droid:
 | `shared_preferences`     | Persists selected folder                 | BSD-3-Clause | OK |
 | `http`                   | HTTP client for the optional self-hosted sources | BSD-3-Clause | OK (network is opt-in; see §5) |
 | `flutter_secure_storage` | Encrypted Jellyfin/Subsonic session-token store | BSD-3-Clause | OK (Android Keystore; AOSP, not GMS) |
-| `cast`                   | Real Chromecast (pure-Dart Cast v2 protocol) | MIT | OK — **no** GMS / Google Cast SDK; see [audit §5 (Casting)](../../audits/dependency-licenses.md#casting-chromecast--real-cast-without-google-play-services) |
-| `bonsoir`                | mDNS discovery used by `cast`            | MIT | OK — Android side is AOSP `NsdManager`, not GMS; pinned to 5.x for Dart 3.6 |
-| `url_launcher`           | Opens the browser for "Report a bug" → "Open GitHub issue" | BSD-3-Clause | OK — official Flutter plugin; AOSP `ACTION_VIEW` intent, no GMS; fired only on an explicit user tap. See [audit §7 (Reporting a bug)](../../audits/dependency-licenses.md#reporting-a-bug-browser-hand-off-no-auto-send) |
+| `cast`                   | Real Chromecast (pure-Dart Cast v2 protocol) | MIT | OK - **no** GMS / Google Cast SDK; see [audit §5 (Casting)](../../audits/dependency-licenses.md#casting-chromecast--real-cast-without-google-play-services) |
+| `bonsoir`                | mDNS discovery used by `cast`            | MIT | OK - Android side is AOSP `NsdManager`, not GMS; pinned to 5.x for Dart 3.6 |
+| `url_launcher`           | Opens the browser for "Report a bug" → "Open GitHub issue" | BSD-3-Clause | OK - official Flutter plugin; AOSP `ACTION_VIEW` intent, no GMS; fired only on an explicit user tap. See [audit §7 (Reporting a bug)](../../audits/dependency-licenses.md#reporting-a-bug-browser-hand-off-no-auto-send) |
 
 Dev-only dependencies (`flutter_lints`, `flutter_test`, `analyzer`) are not
 shipped in the APK.
@@ -114,15 +114,15 @@ the methodology live in [docs/audits/dependency-licenses.md](../../audits/depend
 All direct dependencies are permissive (MIT / BSD-3-Clause) and
 AGPL-3.0-or-later compatible.
 
-**Transitive audit — done.** The audit was re-run against the committed
+**Transitive audit - done.** The audit was re-run against the committed
 `pubspec.lock`, reading each package's license from its published archive at the
-locked version: **160 lockfile entries** — 100 BSD-3-Clause, 42 MIT, 6
+locked version: **160 lockfile entries** - 100 BSD-3-Clause, 42 MIT, 6
 Apache-2.0, 6 BSD-2-Clause and 1 MPL-2.0 from pub.dev, plus 4 BSD-3-Clause
-Flutter SDK entries and 1 Unlicense vendored package — with **no GPL, no LGPL,
+Flutter SDK entries and 1 Unlicense vendored package - with **no GPL, no LGPL,
 no proprietary, no unknown license**, and **no Google Play Services / Firebase /
 analytics / ads / crash-reporting package anywhere** in the tree. The single
 MPL-2.0 package (`dbus`, via `bonsoir_linux`) is AGPL-compatible under MPL-2.0
-§3.3. The only native AAR is AndroidX Media3 (Apache-2.0, the playback engine —
+§3.3. The only native AAR is AndroidX Media3 (Apache-2.0, the playback engine -
 not GMS); the Linux/Flatpak media chain is LGPL-2.1-or-later built from pinned
 source. Full results and methodology in
 [Dependency & license audit §2 & §5](../../audits/dependency-licenses.md#2-how-this-audit-was-produced-and-its-limits).
@@ -144,16 +144,16 @@ where applicable. Current assessment:
 | `Ads`              | **No** | No advertising libraries or code of any kind; no ad SDK in the resolved tree (§4). |
 | `Tracking`         | **No** | No telemetry, analytics, or crash-reporting SDK. Play history, smart-mix signals, and the "Report a bug" breadcrumb buffer all stay on-device; nothing is auto-sent. Confirmed by the transitive audit (no analytics/crash package). |
 | `NonFreeAdd`       | **No** | The app promotes/installs no non-free add-ons. |
-| `NonFreeDep`       | **No** | Every resolved dependency is permissive free software (§4 transitive audit); the playback AAR is AndroidX Media3 (Apache-2.0), and Cast is the pure-Dart `cast` package — **not** the GMS Cast SDK. |
-| `NonFreeNet`       | **No** (see note) | The local-first core needs no network. The optional Jellyfin / Navidrome / Subsonic sources are user-supplied and point at free-software servers the user hosts — not a mandatory or promoted proprietary service. |
-| `UpstreamNonFree`  | **No** | The upstream project (this repo) is entirely AGPL-3.0-or-later free software; no non-free build inputs or assets (icons are generated from a committed SVG — §7). |
+| `NonFreeDep`       | **No** | Every resolved dependency is permissive free software (§4 transitive audit); the playback AAR is AndroidX Media3 (Apache-2.0), and Cast is the pure-Dart `cast` package - **not** the GMS Cast SDK. |
+| `NonFreeNet`       | **No** (see note) | The local-first core needs no network. The optional Jellyfin / Navidrome / Subsonic sources are user-supplied and point at free-software servers the user hosts - not a mandatory or promoted proprietary service. |
+| `UpstreamNonFree`  | **No** | The upstream project (this repo) is entirely AGPL-3.0-or-later free software; no non-free build inputs or assets (icons are generated from a committed SVG - §7). |
 | `KnownVuln`        | **No (as of this audit)** | No dependency in the resolved tree is a known-vulnerable version at audit time; re-check on dependency bumps. F-Droid's own scanner will flag any `KnownVuln` at submission. |
 | `NoSourceSince`    | **No** | Source is fully published and builds are from source. |
 
 > **Optional self-hosted sources (`NonFreeNet` reasoning).** Linthra can stream
 > from a user's own **Jellyfin** or **Navidrome / Subsonic** server (server
 > settings, sign-in, encrypted session token, a library source behind an
-> interface). These are **optional and entirely user-configured** — no server is
+> interface). These are **optional and entirely user-configured** - no server is
 > bundled, promoted, defaulted-to, or required, and the local-first core works
 > with no network at all. Jellyfin, Navidrome, and the Subsonic API ecosystem are
 > themselves free/open-source, and Linthra only speaks plain HTTP(S) to them. So
@@ -185,7 +185,7 @@ permissions belong to the opt-in **All music on this device** mode.
 | `POST_NOTIFICATIONS` | App manifest | Android 13+ (API 33) runtime permission for the media notification and its lock-screen/transport controls to appear; requested once on first launch. Playback still works if denied, just without the notification. |
 | `WAKE_LOCK` | App manifest (also `audio_service` / Media3) | Keep the CPU (and, via the foreground media service, the Wi-Fi radio) awake while audio plays so playback and streaming survive the screen turning off. Held only while the service reports `playing`. |
 | `ACCESS_LOCAL_NETWORK` | App manifest | Android 17 (API 37) runtime permission, in the "Nearby devices" group, without which an app targeting 37 cannot connect to the local network. Linthra asks only when the user tests, signs in to or plays from a server that resolves to a local address (a Jellyfin/Navidrome/Plex box at home, a NAS, a `.local` name), never at launch and never for a server on the internet. Denying it leaves local music and internet servers working. Older Android versions ignore it. See [android-17.md](../../development/android-17.md). |
-| `CHANGE_WIFI_MULTICAST_STATE` | App manifest (merged from `bonsoir_android`) | Receive multicast Wi-Fi packets for mDNS (`_googlecast._tcp`) Chromecast discovery. An **AOSP** permission (Android `NsdManager`) for local-network discovery only — no internet or storage access. Cast uses **no** Google Play Services / Cast SDK. |
+| `CHANGE_WIFI_MULTICAST_STATE` | App manifest (merged from `bonsoir_android`) | Receive multicast Wi-Fi packets for mDNS (`_googlecast._tcp`) Chromecast discovery. An **AOSP** permission (Android `NsdManager`) for local-network discovery only - no internet or storage access. Cast uses **no** Google Play Services / Cast SDK. |
 | `READ_MEDIA_AUDIO` | App manifest | Android 13+ "Music and audio" permission for the optional **All music on this device** mode, which reads MediaStore's audio collection. Requested only after the user chooses that mode, never on launch. |
 | `READ_EXTERNAL_STORAGE` (`maxSdkVersion="32"`) | App manifest | Legacy permission for the same opt-in mode on Android 12 and older; Android 13+ never sees it. The OS grant is wider than audio there (all shared storage on Android 9 and older, shared photos/videos/audio on Android 10 to 12); Linthra only queries MediaStore audio with it. |
 
@@ -193,7 +193,7 @@ permissions belong to the opt-in **All music on this device** mode.
 > committed manifest. Plugins (Media3, `audio_service`, `bonsoir`) contribute
 > some of the same permissions at Gradle manifest-merge time; the exact merged
 > set should be re-confirmed against the merged manifest of a release build
-> (`flutter build apk --release`) at submission time — this preparation pass
+> (`flutter build apk --release`) at submission time - this preparation pass
 > could not run the Android build locally (see
 > [§11 Verification](#11-verification-status) and §8.2). No permission is
 > requested speculatively in code.
@@ -211,8 +211,8 @@ permissions belong to the opt-in **All music on this device** mode.
 
 ## 6. Release / tagging plan
 
-F-Droid builds from a git tag. Summary (the canonical, step-by-step process —
-including the GitHub-Release flow — is in
+F-Droid builds from a git tag. Summary (the canonical, step-by-step process -
+including the GitHub-Release flow - is in
 [docs/distribution/release-process.md](../release-process.md)):
 
 1. **`pubspec.yaml`** is the source of truth for a release's version
@@ -233,7 +233,7 @@ including the GitHub-Release flow — is in
 > **How the F-Droid build gets the right version.** F-Droid builds from source at
 > the tag and doesn't run our release workflow, but `pubspec.yaml` now carries the
 > release version in lockstep with the tag, so a plain `flutter build apk
-> --release` reads `0.1.0-alpha.30` / `100030` directly — the same value the
+> --release` reads `0.1.0-alpha.30` / `100030` directly - the same value the
 > GitHub release build uses, distinct and increasing per tag. F-Droid's default
 > `Tags` path doesn't read `pubspec.yaml`, so the recipe adds an `UpdateCheckData`
 > entry pointing at it; see
@@ -245,35 +245,35 @@ including the GitHub-Release flow — is in
 
 Stored under `fastlane/metadata/android/en-US/`:
 
-- [x] `title.txt` — app name.
-- [x] `short_description.txt` — one-line summary (under F-Droid's 80-char limit).
-- [x] `full_description.txt` — long description. **Refreshed** to match the
+- [x] `title.txt` - app name.
+- [x] `short_description.txt` - one-line summary (under F-Droid's 80-char limit).
+- [x] `full_description.txt` - long description. **Refreshed** to match the
   current alpha (shipped features no longer listed as "planned") and now carries
   the "unofficial / not affiliated" framing. F-Droid uses this as the listing
   Description.
-- [x] `changelogs/1.txt`, `9.txt`, `15.txt` — legacy per-version notes (named by
+- [x] `changelogs/1.txt`, `9.txt`, `15.txt` - legacy per-version notes (named by
   the old hand-numbered `versionCode`); kept as-is.
-- [x] `changelogs/100025.txt`, `100029.txt` — notes for the earlier alpha.25 /
+- [x] `changelogs/100025.txt`, `100029.txt` - notes for the earlier alpha.25 /
   alpha.29 targets, named by their `versionCode`; kept as history now that the
   target has moved on to alpha.30.
-- [x] `changelogs/100030.txt` — notes for the current F-Droid target
+- [x] `changelogs/100030.txt` - notes for the current F-Droid target
   `v0.1.0-alpha.30`, named by its `versionCode` `100030` (the convention going
-  forward — see
+  forward - see
   [release-process.md §1](../release-process.md#1-versioning-model)). Keep new
   changelog filenames in lockstep with `pubspec.yaml`'s `versionCode`.
-- [x] `images/icon.png` — 512×512 real Linthra store icon. The launcher icons
+- [x] `images/icon.png` - 512×512 real Linthra store icon. The launcher icons
   under `android/app/src/main/res/mipmap-*` are now the same real mark (adaptive
-  + legacy), generated from `tool/branding/` — no longer the default Flutter
+  + legacy), generated from `tool/branding/` - no longer the default Flutter
   placeholder.
-- [x] `images/featureGraphic.png` — 1024×500, the Linthra brand banner.
-- [x] `images/phoneScreenshots/*.png` — eight real phone screenshots from a
+- [x] `images/featureGraphic.png` - 1024×500, the Linthra brand banner.
+- [x] `images/phoneScreenshots/*.png` - eight real phone screenshots from a
   running build (see [docs/distribution/listing-assets.md §6](../listing-assets.md)).
-- [ ] `images/sevenInchScreenshots/*.png` / `images/tenInchScreenshots/*.png` —
+- [ ] `images/sevenInchScreenshots/*.png` / `images/tenInchScreenshots/*.png` -
   optional tablet screenshots (only if the larger layout is worth showing).
 
 The icon and feature graphic are committed (generated deterministically from
-`tool/branding/linthra_icon.svg`), and eight real phone screenshots — captured
-from a running build, not mocked — are committed under `images/phoneScreenshots/`.
+`tool/branding/linthra_icon.svg`), and eight real phone screenshots - captured
+from a running build, not mocked - are committed under `images/phoneScreenshots/`.
 What each one shows, plus the privacy review and the still-optional extras, is in
 [docs/distribution/listing-assets.md §6](../listing-assets.md); see also F-Droid's
 [descriptions, graphics & screenshots guide](https://f-droid.org/docs/All_About_Descriptions_Graphics_and_Screenshots/).
@@ -292,24 +292,24 @@ What each one shows, plus the privacy review and the still-optional extras, is i
    [docs/distribution/f-droid/submission.md §7](submission.md)).
 2. **Toolchain provisioning in the recipe** must be matched to fdroiddata's
    current Flutter convention (sudo git-clone vs. the `flutter` srclib) and
-   validated by an actual `fdroid build` — see
+   validated by an actual `fdroid build` - see
    [docs/distribution/f-droid/submission.md §3](submission.md) and
    [F-Droid build recipe planning & reproducible-build notes](build-recipe.md).
 3. **Feature maturity / pre-release tag (judgment call).** Decide whether to
    submit at the current early-alpha stage or wait for a stable (non-pre-release)
-   tag — and confirm whether F-Droid will track/suggest an `-alpha`
+   tag - and confirm whether F-Droid will track/suggest an `-alpha`
    CurrentVersion at all.
 4. **Release signing (GitHub channel only).** Not an F-Droid blocker (F-Droid
    signs its own builds), but the debug-key fallback should be replaced with real
    release signing for GitHub-Release artifacts (see
    [docs/distribution/release-signing.md](../release-signing.md)).
-5. **`pubspec.lock` policy** for reproducibility — still git-ignored; decide
+5. **`pubspec.lock` policy** for reproducibility - still git-ignored; decide
    whether to commit it at the tagged commit (§4 action items).
 
 **Resolved since the previous passes:**
 
 - **Screenshots landed.** Eight real phone screenshots, captured from a running
-  build (not mocked), are committed under `images/phoneScreenshots/` — the core
+  build (not mocked), are committed under `images/phoneScreenshots/` - the core
   set tracked by **issue #77**. What each shows and the privacy review are in
   [docs/distribution/listing-assets.md §6](../listing-assets.md). Optional extras
   (Downloads-with-tracks, Android Auto, Cast, tablet) remain nice-to-haves, not
@@ -322,7 +322,7 @@ What each one shows, plus the privacy review and the still-optional extras, is i
   monotonic; auto-update is enabled off the tags (§6).
 - **Fastlane description refreshed** to match the current alpha, with the
   "unofficial / not affiliated" framing (§7).
-- Full transitive dependency/license audit complete (§4 — 160 lockfile entries,
+- Full transitive dependency/license audit complete (§4 - 160 lockfile entries,
   all AGPL-compatible, no GMS); no codegen prebuild is needed; full permission set documented (§5).
 
 ## 9. Submission checklist (suggested order)
@@ -330,14 +330,14 @@ What each one shows, plus the privacy review and the still-optional extras, is i
 The full step-by-step submission flow and the ready-to-adapt MR text live in
 [docs/distribution/f-droid/submission.md](submission.md). Summary:
 
-1. ✅ **Dependency/license audit** — done (§4;
+1. ✅ **Dependency/license audit** - done (§4;
    [audit doc](../../audits/dependency-licenses.md)). Re-run on any dependency change.
 2. ✅ **Fastlane `full_description.txt` refreshed** to match the current alpha,
    with the "unofficial / not affiliated" framing (§7).
-3. ✅ **Target tag + versionCode decided** — `v0.1.0-alpha.30` / `100030`, with a
+3. ✅ **Target tag + versionCode decided** - `v0.1.0-alpha.30` / `100030`, with a
    matching `changelogs/100030.txt`; `pubspec.yaml` carries the version and
    auto-update tracks the tags (§6). The broken `v0.1.0-alpha.24` is excluded.
-4. ✅ **Screenshots committed** — eight real phone screenshots under
+4. ✅ **Screenshots committed** - eight real phone screenshots under
    `images/phoneScreenshots/` (§7; see [docs/distribution/listing-assets.md §6](../listing-assets.md);
    the core set for #77). Optional extras (Downloads-with-tracks, Android Auto,
    Cast, tablet) remain.
@@ -367,14 +367,14 @@ must-pass items:
 
 - [ ] App installs and launches from a clean `flutter build apk --release`
       (no debug key, no dev tooling).
-- [ ] Local-folder library: pick a folder (SAF), scan, browse, and play — with
+- [ ] Local-folder library: pick a folder (SAF), scan, browse, and play - with
       **no** storage permission prompt.
 - [ ] Self-hosted source: add a Jellyfin and a Navidrome/Subsonic server, sign
       in, sync, and stream over HTTPS.
 - [ ] Background playback: media notification + lock-screen controls appear
       (grant `POST_NOTIFICATIONS`) and survive backgrounding.
 - [ ] Cast discovery finds a device on the LAN (multicast permission works) and
-      playback hands off — confirming the pure-Dart Cast path needs no GMS.
+      playback hands off - confirming the pure-Dart Cast path needs no GMS.
 - [ ] Android Auto lists the app and loads the browse tree (DHU or head unit).
 - [ ] No crash/telemetry network traffic at rest (verify with a network monitor:
       nothing leaves the device unless the user configures a server).
@@ -389,7 +389,7 @@ readiness pass with the pinned toolchain (Flutter 3.27.4 / Dart 3.6.2); they are
 
 | Check | Result |
 | ----- | ------ |
-| Metadata YAML parses (PyYAML) | ✅ this pass — valid YAML; fields/types as expected (Summary 57 ≤ 80 chars; versionCode integer `100030`; `UpdateCheckData` regexes match the `pubspec.yaml` `version:` line). Not a full `fdroid lint`. |
+| Metadata YAML parses (PyYAML) | ✅ this pass - valid YAML; fields/types as expected (Summary 57 ≤ 80 chars; versionCode integer `100030`; `UpdateCheckData` regexes match the `pubspec.yaml` `version:` line). Not a full `fdroid lint`. |
 | `dart format` / `flutter analyze` / `flutter test` | ✅ green in CI (`ci.yml`) on every PR. Not re-run in this pass (no toolchain). |
 | transitive license audit | ✅ all permissive, no GMS (§4). |
 | `flutter build apk --debug` | ✅ built by CI per PR (`android-debug-apk.yml`). |

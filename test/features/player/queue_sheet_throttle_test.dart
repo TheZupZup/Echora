@@ -8,8 +8,8 @@ import 'fake_playback_controller.dart';
 
 /// Battery-sensitive contract for the Queue sheet.
 ///
-/// The sheet selects only the queue identity — `(currentTrack, upNext,
-/// previous)` — from the unified playback state (see `QueueSheet.build`), so the
+/// The sheet selects only the queue identity - `(currentTrack, upNext,
+/// previous)` - from the unified playback state (see `QueueSheet.build`), so the
 /// whole sheet (history, current, and the reorderable up-next list) does not
 /// rebuild on every ~4 Hz position tick while it is open. These tests exercise
 /// that exact selection through a [ProviderContainer]: position ticks reuse the
@@ -50,7 +50,7 @@ void main() {
       expect(rebuilds, 1, reason: 'the initial selection');
 
       // Pure position ticks: copyWith carries the same up-next/history list
-      // instances through, so the selected record is unchanged — no rebuild.
+      // instances through, so the selected record is unchanged - no rebuild.
       for (final int ms in <int>[500, 1000, 2000, 3000]) {
         controller.emit(
           controller.state.copyWith(position: Duration(milliseconds: ms)),

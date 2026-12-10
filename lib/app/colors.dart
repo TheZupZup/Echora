@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 ///
 /// The identity is two colours working together: a vivid **violet** that
 /// carries the brand (logo, primary actions, structure) and a warm **orange**
-/// accent reserved for things that are *live* — the playing / selected / active
+/// accent reserved for things that are *live* - the playing / selected / active
 /// states and playback progress. Keeping orange scarce is what makes it read as
 /// energy rather than decoration, and it's what separates Linthra from a calm
 /// productivity app. Dark is the signature look, but Linthra follows the
@@ -12,7 +12,7 @@ import 'package:flutter/material.dart';
 /// light palette re-tones the same two hues rather than mirroring the dark
 /// tones, which would not survive on pale surfaces.
 abstract final class AppColors {
-  // Brand violet — the primary identity.
+  // Brand violet - the primary identity.
   /// The core brand colour: app identity, primary buttons, structural accents.
   static const Color brand = Color(0xFF7C5CFF);
 
@@ -22,7 +22,7 @@ abstract final class AppColors {
   /// Deeper violet for gradient bottoms and pressed states.
   static const Color brandDeep = Color(0xFF5B3FD9);
 
-  // Warm orange — the "live" accent.
+  // Warm orange - the "live" accent.
   /// The accent: playback / active / selected states, key highlights, progress.
   static const Color accent = Color(0xFFFF9F43);
 
@@ -59,12 +59,12 @@ abstract final class AppColors {
   /// Secondary text on the light surfaces.
   ///
   /// Nudged one step darker than the original `0xFF6B6878`, which cleared 4.5:1
-  /// on [lightBackground] (5.00:1) but not on [lightSurfaceHighest] — the popup
-  /// menu and SnackBar surface — where it landed at 4.38:1. This clears 4.5:1
+  /// on [lightBackground] (5.00:1) but not on [lightSurfaceHighest] - the popup
+  /// menu and SnackBar surface - where it landed at 4.38:1. This clears 4.5:1
   /// on all four light surfaces, the tightest being 4.71:1.
   static const Color lightOnSurfaceMuted = Color(0xFF666374);
 
-  /// The border tone for *controls* on the light surfaces — text-field and
+  /// The border tone for *controls* on the light surfaces - text-field and
   /// outlined-button borders, chip outlines.
   ///
   /// These delimit an interactive control, so they carry WCAG 1.4.11's 3:1
@@ -74,7 +74,7 @@ abstract final class AppColors {
   /// managed only 1.33:1 and read as almost no border at all.)
   static const Color lightOutline = Color(0xFF8F88A6);
 
-  /// The separator tone for the light surfaces — list dividers only.
+  /// The separator tone for the light surfaces - list dividers only.
   ///
   /// Dividers here are decorative: the rows they sit between are already
   /// distinguished by their text and spacing, so 1.4.11 does not apply and
@@ -96,8 +96,8 @@ abstract final class AppColors {
   static const Color brandLight = Color(0xFF633DFF);
 
   /// Light-mode [brandBright]: the identity tone for text, icons, and focus
-  /// rings on light surfaces (6.65:1 on [lightSurface]). This is [brandDeep] —
-  /// an existing Linthra violet — reused rather than a newly invented one.
+  /// rings on light surfaces (6.65:1 on [lightSurface]). This is [brandDeep] -
+  /// an existing Linthra violet - reused rather than a newly invented one.
   static const Color brandBrightLight = brandDeep;
 
   /// Light-mode [accent]. Also used as SnackBar action *text*, which is the
@@ -124,7 +124,7 @@ abstract final class AppColors {
   static const Color error = Color(0xFFE5484D);
 
   /// Light-mode [error]. The shared [error] reaches only 3.91:1 on
-  /// [lightSurface] — large-text only — so error copy gets a deeper red on the
+  /// [lightSurface] - large-text only - so error copy gets a deeper red on the
   /// light surfaces (6.44:1). Dark mode keeps [error] unchanged.
   static const Color lightError = Color(0xFFB3282E);
 }

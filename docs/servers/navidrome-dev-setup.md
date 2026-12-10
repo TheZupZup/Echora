@@ -2,7 +2,7 @@
 
 How to run a local [Navidrome](https://www.navidrome.org/) server to test
 Linthra's Subsonic-compatible provider end to end, plus the URL rules, the error
-messages you might see, and a manual test checklist — so the integration can be
+messages you might see, and a manual test checklist - so the integration can be
 exercised without a production server.
 
 Linthra speaks the **Subsonic REST API**, so this also applies to other
@@ -49,7 +49,7 @@ and cast.
 ## 2. Connect Linthra to it
 
 In Linthra: **Settings → Navidrome / Subsonic**, then enter the **server root
-URL** — Linthra appends the `/rest/...` API paths itself, so you never type
+URL** - Linthra appends the `/rest/...` API paths itself, so you never type
 `/rest`.
 
 | Running Linthra on… | Server URL to enter |
@@ -85,11 +85,11 @@ sign-in always agree:
 | `http://192.168.1.50:4533` | `http://192.168.1.50:4533` | Explicit scheme + port kept (LAN). |
 | `music.example.com` | `https://music.example.com` | Bare host → HTTPS. |
 | `https://example.com/navidrome` | `https://example.com/navidrome` | A reverse-proxy **subpath** is preserved. |
-| `http://host:4533/rest` | `http://host:4533` | A trailing **`/rest`** is stripped — Linthra adds it itself, so keeping it would double to `/rest/rest/...`. |
+| `http://host:4533/rest` | `http://host:4533` | A trailing **`/rest`** is stripped - Linthra adds it itself, so keeping it would double to `/rest/rest/...`. |
 | `https://host/?x=1#y` | `https://host` | Trailing slash, query and fragment dropped. |
 
-Endpoints are built in **one place** — `SubsonicEndpoints`
-(`lib/core/sources/subsonic/subsonic_endpoints.dart`) — as
+Endpoints are built in **one place** - `SubsonicEndpoints`
+(`lib/core/sources/subsonic/subsonic_endpoints.dart`) - as
 `<base>/rest/<method>.view` with the token+salt auth woven into the query
 (`u`,`t`,`s`,`v`,`c`,`f`). The salt/token ride in the query only, never the path,
 and are never stored on a track or in the catalog.

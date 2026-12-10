@@ -8,7 +8,7 @@ void main() {
     test('returns null (no selection) off Android without touching the channel',
         () async {
       // Off Android the picker short-circuits, so the host test never reaches a
-      // platform channel — the caller treats null as "no folder chosen".
+      // platform channel - the caller treats null as "no folder chosen".
       const picker = MethodChannelSafFolderPicker();
 
       expect(Platform.isAndroid, isFalse, reason: 'precondition for this host');

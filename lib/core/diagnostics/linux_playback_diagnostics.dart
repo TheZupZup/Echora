@@ -83,7 +83,7 @@ enum AudioOutputDriver {
   /// Classifies a backend device id by its driver prefix.
   ///
   /// Only the part *before* the first `/` is looked at, and only against this
-  /// fixed list — the node name after it is never read, let alone reported.
+  /// fixed list - the node name after it is never read, let alone reported.
   static AudioOutputDriver fromDeviceId(String? id) {
     if (id == null || id.isEmpty || id == 'auto') return systemDefault;
     final int slash = id.indexOf('/');
@@ -104,8 +104,8 @@ enum AudioOutputDriver {
 ///
 /// Classified from a handful of fixed substrings in the backend's device name
 /// (`hdmi`, `bluez`, `usb`, …). The result is one of these constants, so a
-/// Bluetooth sink's node name — which embeds the adapter's MAC address, and a
-/// speaker name the listener chose — never reaches the report. That is the
+/// Bluetooth sink's node name - which embeds the adapter's MAC address, and a
+/// speaker name the listener chose - never reaches the report. That is the
 /// point: the useful fact for debugging is "the selected output is HDMI", not
 /// which HDMI port on whose machine.
 enum AudioOutputKind {
@@ -157,7 +157,7 @@ enum AudioOutputKind {
 class LinuxPlaybackFailure {
   const LinuxPlaybackFailure({required this.kind, required this.count});
 
-  /// A structural failure label — an enum name or fixed token such as `load`,
+  /// A structural failure label - an enum name or fixed token such as `load`,
   /// `resolution`, `timeout`, `suspend-resume-recovery`. Never a raw error
   /// string: these come from [SafeEventLog], which has no field for one.
   final String kind;
@@ -178,7 +178,7 @@ class LinuxPlaybackFailure {
 /// An immutable, display-safe snapshot of the Linux playback stack.
 ///
 /// **Security: safe by construction, not by redaction.** Every field here is
-/// one of four things — a value from a closed enum, a bool, an int, or a
+/// one of four things - a value from a closed enum, a bool, an int, or a
 /// version string that has already been through
 /// [LinuxPlaybackDiagnostics.sanitizeVersion]. There is deliberately no field
 /// for a stream URL, a token, a header, a device node name, a file path, or a
@@ -189,12 +189,12 @@ class LinuxPlaybackFailure {
 ///
 ///  * the **output device** is reported as a driver and a kind
 ///    ([AudioOutputDriver], [AudioOutputKind]), never as libmpv's device name.
-///    A PipeWire Bluetooth sink is named `bluez_output.AC_12_2F_…` — the
-///    adapter's MAC — and its description is a speaker name the listener chose.
+///    A PipeWire Bluetooth sink is named `bluez_output.AC_12_2F_…` - the
+///    adapter's MAC - and its description is a speaker name the listener chose.
 ///    "bluetooth, via pipewire" answers the debugging question without either.
 ///  * **failures** come from [SafeEventLog], whose entries are already fixed
-///    structural labels, aggregated to kind + count. The raw engine error —
-///    the one thing that can carry a tokenized URL — is never collected, which
+///    structural labels, aggregated to kind + count. The raw engine error -
+///    the one thing that can carry a tokenized URL - is never collected, which
 ///    is why it cannot be leaked.
 @immutable
 class LinuxPlaybackDiagnosticsData {
@@ -245,7 +245,7 @@ class LinuxPlaybackDiagnosticsData {
   final bool outputSelectionSupported;
 
   /// How many outputs the backend reported, when it answered. Null when the
-  /// list has never been asked for, and null when the ask *failed* — see
+  /// list has never been asked for, and null when the ask *failed* - see
   /// [outputEnumerationFailed]. A count is only ever a real count.
   final int? outputsEnumerated;
 
@@ -254,7 +254,7 @@ class LinuxPlaybackDiagnosticsData {
   /// Distinct from a count of zero, and never reported as one. A successful
   /// enumeration always contains at least the system default (
   /// `audioOutputDevicesFromBackend` prepends it), so an empty list can only
-  /// mean the backend could not be asked — which is one of the failures this
+  /// mean the backend could not be asked - which is one of the failures this
   /// report exists to surface, not a machine with no outputs.
   final bool outputEnumerationFailed;
 
@@ -288,15 +288,15 @@ class LinuxPlaybackDiagnosticsData {
 ///
 /// Pure and free of any I/O or plugin, like [BugReport]: it is handed an
 /// already-safe snapshot and returns text. It has no redaction step because
-/// there is nothing to redact — see the class doc on
+/// there is nothing to redact - see the class doc on
 /// [LinuxPlaybackDiagnosticsData].
 abstract final class LinuxPlaybackDiagnostics {
   /// The libmpv property keys the report may show, and nothing else.
   ///
   /// All three are values Linthra itself writes:
-  ///  * `cache-on-disk` — Linthra always sets `no`;
-  ///  * `ao` — set only by the headless audio smoke;
-  ///  * `audio-device` — reported as *set / not set*, never as its value, for
+  ///  * `cache-on-disk` - Linthra always sets `no`;
+  ///  * `ao` - set only by the headless audio smoke;
+  ///  * `audio-device` - reported as *set / not set*, never as its value, for
   ///    the same reason the selected output is reported as a driver and a kind.
   static const Set<String> reportableMpvProperties = <String>{
     'cache-on-disk',
@@ -343,7 +343,7 @@ abstract final class LinuxPlaybackDiagnostics {
   ///
   /// The values Linthra writes are all of this shape (`no`, `alsa`), so the
   /// pattern costs nothing in practice. What it buys is that *no* multi-word,
-  /// spaced, or punctuated value can ever be printed — a header, a URL, or a
+  /// spaced, or punctuated value can ever be printed - a header, a URL, or a
   /// key/value pair does not match, and is reported as `set` instead.
   static final RegExp _reportableValue = RegExp(r'^[A-Za-z0-9_.+-]{1,24}$');
 
@@ -369,7 +369,7 @@ abstract final class LinuxPlaybackDiagnostics {
   /// Assembles the multi-line report.
   ///
   /// Every optional line is emitted only when its value is known, so a report
-  /// built before anything has played is still valid and still useful — an
+  /// built before anything has played is still valid and still useful - an
   /// unprobed libmpv and an un-enumerated output list are honest answers, not
   /// failures.
   static String report(LinuxPlaybackDiagnosticsData data) {

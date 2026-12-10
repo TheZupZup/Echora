@@ -55,7 +55,7 @@ void ReadBool(std::string_view value, bool* out) {
 //
 // Widened to 64 bits on purpose. A hand-edited or truncated state file can hold
 // a coordinate near INT_MAX that parses perfectly well, and adding a width to it
-// in `int` is signed overflow — undefined behaviour, which an optimising build
+// in `int` is signed overflow - undefined behaviour, which an optimising build
 // is free to turn into a crash or into a nonsense answer, before the caller ever
 // gets to reject the position. In 64 bits every value this parser can produce
 // adds and subtracts exactly, so the rejection happens on the numbers rather

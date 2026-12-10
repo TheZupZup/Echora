@@ -10,7 +10,7 @@ import 'cdrom_toc_source.dart';
 ///
 /// Reading a CD-DA table of contents means asking the drive, and on Linux the
 /// only things that can ask are the kernel and a library that wraps it. The
-/// kernel's answer is `CDROMREADTOCHDR` and `CDROMREADTOCENTRY` — two ioctls
+/// kernel's answer is `CDROMREADTOCHDR` and `CDROMREADTOCENTRY` - two ioctls
 /// that have been in `<linux/cdrom.h>` and stable for the whole life of the
 /// interface, documented in `Documentation/userspace-api/ioctl/cdrom.rst`, and
 /// available on every Linux Linthra runs on with no package to install. The
@@ -23,13 +23,13 @@ import 'cdrom_toc_source.dart';
 ///
 ///  * **`dart:ffi` into libc or libcdio.** Linthra's own security guard
 ///    (`scripts/check_pr_security_surface.py`) rejects runtime FFI and dynamic
-///    library loading outright, by a rule that approval cannot clear — see
+///    library loading outright, by a rule that approval cannot clear - see
 ///    `docs/audits/pr-security-guard.md`. That is a deliberate property of this
 ///    codebase, not an obstacle to route around.
 ///  * **libcdio or libdiscid.** A native library, a build-system change on
 ///    every target, a licence to audit and a `.so` whose soname has moved
 ///    three times, to wrap two ioctls Linthra can issue itself. Reading their
-///    *algorithms* — which is what `cd_disc_id.dart` does — costs none of
+///    *algorithms* - which is what `cd_disc_id.dart` does - costs none of
 ///    that.
 ///  * **Parsing `cd-info`, `cdparanoia` or `udevadm`.** Scraping
 ///    human-readable output from a subprocess, which the same guard blocks and
@@ -37,8 +37,8 @@ import 'cdrom_toc_source.dart';
 ///
 /// ## The platform half is the thin one
 ///
-/// Everything with a rule in it — which tracks are playable, where each one
-/// ends, what the CD-Text says, what the disc's identity is — happens in Dart,
+/// Everything with a rule in it - which tracks are playable, where each one
+/// ends, what the CD-Text says, what the disc's identity is - happens in Dart,
 /// over the plain numbers and raw bytes this class carries. The runner decides
 /// nothing, which is what makes the feature testable without a drive.
 class MethodChannelCdromTocSource implements CdromTocSource {
@@ -173,7 +173,7 @@ class MethodChannelCdromTocSource implements CdromTocSource {
         ),
       );
     }
-    // Absent is fine — CD-Text is optional and most discs have none. Present
+    // Absent is fine - CD-Text is optional and most discs have none. Present
     // and the wrong type is not: it means the two halves of this build
     // disagree about the wire, and quietly reading it as "no CD-Text" would
     // hide that behind a disc that looks perfectly fine apart from having

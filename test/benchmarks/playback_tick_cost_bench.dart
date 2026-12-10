@@ -1,7 +1,7 @@
 // A measurement harness, not a regression test.
 //
 // It times the work that the services hanging off the playback state stream do
-// for a run of *position ticks* — the ~4 Hz emissions that make up the
+// for a run of *position ticks* - the ~4 Hz emissions that make up the
 // overwhelming majority of what a playing session produces, and the one cost
 // that runs for the whole length of a screen-off listening session. See
 // docs/audits/battery-playback.md for what it was written for and the numbers it

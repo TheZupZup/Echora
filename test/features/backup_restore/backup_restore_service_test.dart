@@ -96,7 +96,7 @@ const PlexSession _secretPlex = PlexSession(
 void main() {
   const BackupRestoreService service = BackupRestoreService();
 
-  group('export — buildBackup', () {
+  group('export - buildBackup', () {
     test('build → encode → read round-trips the same document', () {
       final LinthraBackup backup = service.buildBackup(
         jellyfin: _secretJellyfin,
@@ -141,7 +141,7 @@ void main() {
     });
   });
 
-  group('export — settings, never secrets', () {
+  group('export - settings, never secrets', () {
     test('a backup the service builds carries no secret/excluded value', () {
       final String json = service.encode(
         service.buildBackup(
@@ -168,7 +168,7 @@ void main() {
     });
   });
 
-  group('restore preview — reading & gating malformed files', () {
+  group('restore preview - reading & gating malformed files', () {
     test('a valid backup yields a ready plan', () {
       final String text = _wrap(<String, dynamic>{
         'formatVersion': 1,
@@ -228,7 +228,7 @@ void main() {
     });
   });
 
-  group('import preview — server classification', () {
+  group('import preview - server classification', () {
     test('adds known servers, flags unknown, and skips malformed entries', () {
       final String text = _wrap(<String, dynamic>{
         'formatVersion': 1,
@@ -249,7 +249,7 @@ void main() {
             'selectedSectionKeys': <String>['3'],
           },
           <String, dynamic>{'type': 'local', 'folderHint': 'content://x'},
-          // Unknown provider type — skipped with a notice, not dropped.
+          // Unknown provider type - skipped with a notice, not dropped.
           <String, dynamic>{
             'type': 'futuresonic',
             'displayName': 'Future Server',
@@ -303,13 +303,13 @@ void main() {
     });
   });
 
-  group('import preview — duplicate detection (type + normalized URL)', () {
+  group('import preview - duplicate detection (type + normalized URL)', () {
     test('an already-configured server is flagged, not re-added', () {
       final String text = _wrap(<String, dynamic>{
         'formatVersion': 1,
         'servers': <Object>[
           // Same server as the existing one, but with a cosmetic trailing
-          // slash — must still be recognised as already configured.
+          // slash - must still be recognised as already configured.
           <String, dynamic>{
             'type': 'jellyfin',
             'baseUrl': 'https://music.example.com/',
@@ -380,7 +380,7 @@ void main() {
     });
   });
 
-  group('import preview — preferences (applied / clamped / ignored)', () {
+  group('import preview - preferences (applied / clamped / ignored)', () {
     test('known preferences apply; numeric values are clamped to range', () {
       final String text = _wrap(<String, dynamic>{
         'formatVersion': 1,

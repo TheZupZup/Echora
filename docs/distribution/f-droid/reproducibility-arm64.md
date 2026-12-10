@@ -5,7 +5,7 @@
 > Flutter `3.47.5` / AGP `9.1.1` / Gradle `9.3.1`, which changes the release
 > APK bytes, so the comparison has not been re-run against the current
 > toolchain. The *cause* documented here is the build invocation, not the tool
-> versions, so it is expected to carry over — but treat the specific manifest
+> versions, so it is expected to carry over - but treat the specific manifest
 > line numbers and the "verified" status as a record of the older build.
 
 ## Symptom
@@ -23,14 +23,14 @@ signature copying failed: APK Signing Block offset < central directory offset
 This was first raised on the auto-update MR for v0.1.2 (versionCode 1029993)
 and reproduces identically on v0.1.5 (the linked job 14938363064 actually
 builds 1059991/1059992/1059993). **It is not version-specific and there is no
-"clean" release to jump to — every release with the per-ABI `binary:` setup is
+"clean" release to jump to - every release with the per-ABI `binary:` setup is
 affected the same way.**
 
 ## Root cause (proven, not a bad artifact)
 
 F-Droid's rebuilt arm64-v8a APK is *not byte-identical* to our uploaded
 reference APK, so `apksigcopier` cannot transplant our signature onto it
-(that's exactly what the error above means — see
+(that's exactly what the error above means - see
 [apksigcopier#89](https://github.com/obfusk/apksigcopier/issues/89)).
 
 Diffing F-Droid's rebuild against our release asset entry-by-entry:
@@ -42,7 +42,7 @@ Diffing F-Droid's rebuild against our release asset entry-by-entry:
 | every `lib/arm64-v8a/*.so` | **identical** |
 | `assets/**` | **identical** |
 | **`AndroidManifest.xml`** | **differs (same size, different bytes)** |
-| `META-INF/MANIFEST.MF`, `CERT.SF`, `CERT.RSA` | differ — but only because they embed the manifest digest + signature |
+| `META-INF/MANIFEST.MF`, `CERT.SF`, `CERT.RSA` | differ - but only because they embed the manifest digest + signature |
 
 Inside `AndroidManifest.xml` the **string pools are identical**. The only bytes
 that differ are the **source line-number metadata** on each XML tag. Our
@@ -56,7 +56,7 @@ every ABI:
 | v0.1.5 last manifest line | 265 | **266** | **266** |
 | F-Droid rebuild (any ABI) | 265 | **265** | 265 |
 
-The toolchains are otherwise **identical** on both sides — AGP `8.2.1`
+The toolchains are otherwise **identical** on both sides - AGP `8.2.1`
 (read from each APK's `app-metadata.properties`), Flutter `3.27.4`, the same
 aapt2 (proven by the identical `resources.arsc`), the same NDK (proven by the
 identical `.so` files). So **pinning tool versions changes nothing.**
@@ -76,16 +76,16 @@ Building all ABIs in one pass gives the 64-bit (arm64-v8a / x86_64) split
 manifests one extra `AndroidManifest.xml` source line versus F-Droid's
 single-ABI build (last manifest line **266 vs 265**); armeabi-v7a lands on the
 same number either way, which is why it reproduces. Proof: F-Droid's own arm64
-rebuild — built with `--target-platform=android-arm64` — has manifest line
+rebuild - built with `--target-platform=android-arm64` - has manifest line
 **265**, identical to what a single-target build on our side produces. The apps
 are functionally byte-identical; the difference is cosmetic line metadata only.
 
-Classification: **build/Gradle reproducibility issue** — *not* a bad/corrupt
+Classification: **build/Gradle reproducibility issue** - *not* a bad/corrupt
 APK, *not* bad metadata, *not* a wrong versionCode, *not* a signing-key problem.
 
 ## Primary fix (keep reproducible + upstream signature)
 
-Build each per-ABI reference APK the **same way F-Droid builds it** — one ABI at
+Build each per-ABI reference APK the **same way F-Droid builds it** - one ABI at
 a time, in its own clean tree, with the matching `--target-platform`:
 
 ```
@@ -121,7 +121,7 @@ build already **succeeds** for every ABI (the failure is only the signature
 *comparison*), so this always works.
 
 Apply this to **`metadata/io.github.thezupzup.linthra.yml` in fdroiddata**
-(do not change it blindly — propose it to the maintainer; this is the standard
+(do not change it blindly - propose it to the maintainer; this is the standard
 F-Droid remedy when a build can't be byte-reproduced):
 
 1. **Remove** the top-level upstream-signing pin:
@@ -132,7 +132,7 @@ F-Droid remedy when a build can't be byte-reproduced):
 
 2. **Remove the `binary:` line from every Build entry** (the per-ABI reference
    URLs). Keep everything else (`output:`, `versionCode`, `VercodeOperation`,
-   the per-ABI split) unchanged — F-Droid still builds one APK per ABI, it just
+   the per-ABI split) unchanged - F-Droid still builds one APK per ABI, it just
    signs them with the F-Droid key:
 
    ```diff
@@ -156,4 +156,4 @@ app is identical.
 The maintainer asked "armv7 is fine, but not armv8?" and skipping the affected
 version was floated. It does not help: v0.1.5 (the latest release) fails the
 same way, x86_64 is affected as well as arm64-v8a, and the cause is systemic to
-the per-ABI reproducible-build setup — not a stale or corrupt v0.1.2 artifact.
+the per-ABI reproducible-build setup - not a stale or corrupt v0.1.2 artifact.

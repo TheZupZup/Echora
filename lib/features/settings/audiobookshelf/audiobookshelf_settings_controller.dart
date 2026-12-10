@@ -17,9 +17,9 @@ import 'audiobookshelf_settings_state.dart';
 /// Drives the Audiobookshelf connection screen: loads any saved session, tests
 /// an address, signs in, lists the libraries, and signs out.
 ///
-/// The single coordinator between the three separated concerns — the
+/// The single coordinator between the three separated concerns - the
 /// authenticator (auth), the session store (persistence), and the client
-/// (library access) — so the UI only ever talks to this controller and its
+/// (library access) - so the UI only ever talks to this controller and its
 /// [AudiobookshelfSettingsState], never to HTTP or storage.
 ///
 /// This is the audiobook seam and it stays on its own side of it: nothing here

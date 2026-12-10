@@ -7,8 +7,8 @@ import 'lyrics_provider.dart';
 import 'lyrics_text_parser.dart';
 
 /// The [LyricsProvider] for on-device tracks: it reads lyrics from a sidecar
-/// file sitting next to the audio — `Song.lrc` (synced) or `Song.txt` (plain)
-/// beside `Song.mp3` — located through a [LocalLyricsReader] (the Android
+/// file sitting next to the audio - `Song.lrc` (synced) or `Song.txt` (plain)
+/// beside `Song.mp3` - located through a [LocalLyricsReader] (the Android
 /// binding finds the sibling SAF document under the folder's existing grant;
 /// desktop reads the neighbouring file).
 ///
@@ -16,7 +16,7 @@ import 'lyrics_text_parser.dart';
 /// routed here only when `MusicProviders.forTrackUri` says the on-device
 /// source owns it. That registry is the single place that knows every remote
 /// scheme, so this class keeps no "schemes that aren't mine" blacklist of its
-/// own — the kind of list that went stale when `plex:` arrived and would have
+/// own - the kind of list that went stale when `plex:` arrived and would have
 /// sent Plex tracks to the sidecar reader.
 ///
 /// Local lyrics are deliberately *best-effort and silent*: unlike the remote

@@ -8,7 +8,7 @@ import 'lyric_line_tile.dart';
 ///
 /// This is the piece that keeps the synced view cheap. The viewport publishes
 /// the active line index as a [ValueListenable] instead of rebuilding through
-/// it, and each row subscribes directly — then repaints **only when its own
+/// it, and each row subscribes directly - then repaints **only when its own
 /// [LyricEmphasis] changes**. Crossing a line boundary therefore touches the
 /// handful of rows whose emphasis actually moved (the old and new active lines
 /// and their neighbours), not every row the list happens to have built, and the
@@ -59,7 +59,7 @@ class _SyncedLyricLineState extends State<SyncedLyricLine> {
     }
     // A recycled row now standing in for a different line (or a different
     // song's notifier) must re-derive its emphasis rather than keep the old
-    // one. No setState — a rebuild is already under way.
+    // one. No setState - a rebuild is already under way.
     if (oldWidget.index != widget.index ||
         oldWidget.activeLine != widget.activeLine) {
       _emphasis = _emphasisNow();

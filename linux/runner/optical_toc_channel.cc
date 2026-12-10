@@ -93,7 +93,7 @@ struct Toc {
 };
 
 // A read that did not produce a table of contents: one of the error codes
-// above, and nothing else. No errno string, no device node — a failure
+// above, and nothing else. No errno string, no device node - a failure
 // travelling up into a UI or a bug report must not carry the user's hardware
 // with it.
 struct ReadResult {
@@ -109,7 +109,7 @@ ReadResult Failure(const char* error) { return ReadResult{false, error, Toc{}}; 
 // A deadline on the Dart side can only stop the *caller* waiting. It cannot
 // abort an ioctl a struggling drive has not returned from, and that read goes
 // on holding its worker thread and its open descriptor until the drive gives
-// up on its own. Without a guard, every retry would start another one — and a
+// up on its own. Without a guard, every retry would start another one - and a
 // few retries on exactly the marginal hardware the deadline exists for would
 // exhaust GLib's thread pool and leave the app unable to do anything else.
 //
@@ -153,7 +153,7 @@ class DeviceClaim {
 // Whether `device` is a Linux optical-drive device node.
 //
 // The value comes from UDisks2 by way of Dart rather than from a person, so
-// this is a guard against a bug rather than against an attacker — but what is
+// this is a guard against a bug rather than against an attacker - but what is
 // on the other side of it is open() on a path, so it is worth spending. The
 // name is only the first of three checks: what is opened must also be a block
 // device, and must answer as a CD-ROM.
@@ -198,7 +198,7 @@ const char* ErrorForErrno(int err) {
 //  * `CDS_NO_INFO` is what a drive that does not implement the query returns.
 //    Treating it as an empty tray would make Linthra report "no disc" for
 //    every disc in such a drive.
-//  * `CDS_DRIVE_NOT_READY` is a drive still spinning up — and also a drive
+//  * `CDS_DRIVE_NOT_READY` is a drive still spinning up - and also a drive
 //    struggling with a damaged disc, which is exactly the case this whole
 //    layer exists to tell apart from an empty tray.
 //
@@ -222,8 +222,8 @@ const char* DriveStatusError(int fd, bool* confirmed) {
 // Reads the TOC header: the first and last track numbers on the disc.
 //
 // Returns an error code, or nullptr on success. Deliberately *not* a bool:
-// these helpers fail in two different ways — an ioctl the kernel refused, and
-// an answer that does not make sense — and only the first leaves anything
+// these helpers fail in two different ways - an ioctl the kernel refused, and
+// an answer that does not make sense - and only the first leaves anything
 // useful in `errno`. Handing a caller a bare false made it reach for `errno`
 // either way, which on a reused worker thread means classifying a malformed
 // table of contents by whatever unrelated syscall happened to fail on that
@@ -293,7 +293,7 @@ bool ReadCdTextBytes(int fd, int length, std::vector<unsigned char>* out) {
   // A drive may transfer less than it was asked for, and `resid` is how much
   // it left untransferred. The tail of the buffer is then still the zeros it
   // was allocated with, and handing those on would invent CD-Text packs the
-  // disc never carried — all-zero packs whose blank CRC the decoder accepts,
+  // disc never carried - all-zero packs whose blank CRC the decoder accepts,
   // and whose repeated sequence number would make it throw away the real
   // packs in front of them. So the buffer is cut back to what actually
   // arrived, and to a whole number of packs: half a pack is not a pack.
@@ -329,9 +329,9 @@ void ReadCdText(int fd, std::vector<unsigned char>* out) {
   std::vector<unsigned char> data;
   if (!ReadCdTextBytes(fd, total, &data)) return;
   // A short transfer leaves fewer packs than the header promised. That is a
-  // partial answer rather than a wrong one — each pack still carries its own
+  // partial answer rather than a wrong one - each pack still carries its own
   // sequence number and CRC, and the decoder refuses the lot if what arrived
-  // does not hang together — so it is passed on as it came.
+  // does not hang together - so it is passed on as it came.
   if (data.size() <= static_cast<size_t>(kCdTextHeaderLength)) return;
   *out = std::move(data);
 }
@@ -345,7 +345,7 @@ void ReadCdText(int fd, std::vector<unsigned char>* out) {
 //
 // Pulled out so the read can be done twice: once to gather the disc, and once
 // afterwards to prove the disc did not change underneath it. `cd_text` is left
-// alone — only the geometry is compared.
+// alone - only the geometry is compared.
 //
 // `saw_media` (optional) is raised as soon as the header comes back, so a
 // caller can tell a disc that vanished part-way through from one that was
@@ -354,7 +354,7 @@ const char* ReadWholeToc(int fd, Toc* toc, bool* saw_media) {
   int first = 0;
   int last = 0;
   if (const char* error = ReadTocHeader(fd, &first, &last)) return error;
-  // A header came back, so there was a disc here to read it from — even if
+  // A header came back, so there was a disc here to read it from - even if
   // the drive would not say so when it was asked.
   if (saw_media != nullptr) *saw_media = true;
   // A header the drive returned happily, describing a disc that cannot exist.
@@ -382,7 +382,7 @@ const char* ReadWholeToc(int fd, Toc* toc, bool* saw_media) {
 //
 // Everything the drive reported, not a summary of it. Comparing only the
 // track range and the lead-out would accept a disc swapped for another with
-// the same outline but different track positions — and the whole point of
+// the same outline but different track positions - and the whole point of
 // re-reading is that the answer must describe the disc that is in the drive
 // *now*, not one that resembles it.
 bool SameDisc(const Toc& a, const Toc& b) {
@@ -407,7 +407,7 @@ ReadResult ReadToc(const std::string& device) {
   if (!claim.held()) return Failure(kUnreadableError);
 
   // O_NONBLOCK is not an optimisation. Opening a CD-ROM without it blocks
-  // until there is a disc — and on a drive with an open tray, it can make the
+  // until there is a disc - and on a drive with an open tray, it can make the
   // kernel close the tray on the user's fingers.
   const int fd = open(device.c_str(), O_RDONLY | O_NONBLOCK | O_CLOEXEC);
   if (fd < 0) return Failure(ErrorForErrno(errno));
@@ -427,7 +427,7 @@ ReadResult ReadToc(const std::string& device) {
   } else {
     Toc toc;
     if (const char* error = ReadWholeToc(fd, &toc, &saw_media)) {
-      // A no-medium failure means the disc *left while this was reading it* —
+      // A no-medium failure means the disc *left while this was reading it* -
       // but only if something had established it was there. The drive saying
       // `CDS_DISC_OK`, or a header that already came back, both count.
       //
@@ -441,7 +441,7 @@ ReadResult ReadToc(const std::string& device) {
     } else {
       ReadCdText(fd, &toc.cd_text);
 
-      // The disc can be ejected — or swapped — at any point above: it is a
+      // The disc can be ejected - or swapped - at any point above: it is a
       // button on the hardware, and the CD-Text read is the slowest part of
       // this function. Reading the table of contents again is what turns "the
       // numbers we gathered describe a disc that has gone" into an answer,
@@ -449,7 +449,7 @@ ReadResult ReadToc(const std::string& device) {
       // Whatever went wrong on the way back is reported as itself, with one
       // translation: the first read succeeded, so this drive definitely held
       // a disc, and "no medium" now can only mean it left. Everything else
-      // has its own answer and is more useful as that answer — a USB drive
+      // has its own answer and is more useful as that answer - a USB drive
       // unplugged mid-read is `drive_unavailable`, and a marginal disc that
       // fails on the second pass is `unreadable`. Calling either of those a
       // disc change would send the caller back to retry a drive that is gone

@@ -35,7 +35,7 @@ final playbackVolumePersistenceProvider =
   final PlaybackVolumePersistence service = PlaybackVolumePersistence(
     preferences: ref.watch(playbackPreferencesProvider),
     // The routing controller, so a level set while casting is still stored and
-    // restored — it is the device's own volume either way.
+    // restored - it is the device's own volume either way.
     controller: ref.read(playbackControllerProvider),
     playbackStates: ref.read(playbackControllerProvider).stateStream,
   );

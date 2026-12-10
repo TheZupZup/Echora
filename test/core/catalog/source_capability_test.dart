@@ -11,7 +11,7 @@ Track _track(
     Track(id: id, title: 'Hello', uri: uri, duration: duration);
 
 void main() {
-  group('PlaybackSourceCapability.fromTrack — provider type', () {
+  group('PlaybackSourceCapability.fromTrack - provider type', () {
     test('a Jellyfin candidate gets provider type Jellyfin', () {
       final cap = PlaybackSourceCapability.fromTrack(_track('j', 'jellyfin:j'));
       expect(cap.providerType, SourceProviderType.jellyfin);
@@ -55,7 +55,7 @@ void main() {
     });
   });
 
-  group('PlaybackSourceCapability — delivery & cache detection', () {
+  group('PlaybackSourceCapability - delivery & cache detection', () {
     test('a resolved offline-cache copy is marked cache/offline', () {
       // The existing resolver reports PlaybackSource.offlineCache (a safe, no-
       // network signal); the profile reflects it while keeping the owning
@@ -89,7 +89,7 @@ void main() {
     });
   });
 
-  group('PlaybackSourceCapability — unknown is never faked', () {
+  group('PlaybackSourceCapability - unknown is never faked', () {
     test('bitrate, codec, and file size are unknown (null), not invented', () {
       final cap = PlaybackSourceCapability.fromTrack(_track('j', 'jellyfin:j'));
       expect(cap.codec, isNull);
@@ -134,7 +134,7 @@ void main() {
     });
   });
 
-  group('PlaybackSourceCapability — no private data leaks', () {
+  group('PlaybackSourceCapability - no private data leaks', () {
     test('toString never exposes a local path', () {
       final cap = PlaybackSourceCapability.fromTrack(
         _track('l', '/Users/alice/Music/Secret Album/01 song.mp3'),
@@ -157,7 +157,7 @@ void main() {
     });
   });
 
-  group('PlaybackSourceCapability — value semantics', () {
+  group('PlaybackSourceCapability - value semantics', () {
     test('equal field sets are equal', () {
       final a = PlaybackSourceCapability.fromTrack(_track('j', 'jellyfin:j'));
       final b = PlaybackSourceCapability.fromTrack(_track('j', 'jellyfin:j'));

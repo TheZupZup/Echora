@@ -13,7 +13,7 @@ import '../../native/api/scan.dart';
 ///  * **Normalization.** Blank entries, duplicates and folders that already sit
 ///    inside another selected folder are dropped, keeping the outermost one.
 ///    That is what stops overlapping selections (`~/Music` and
-///    `~/Music/Live sets`) from importing the same file twice — the file is
+///    `~/Music/Live sets`) from importing the same file twice - the file is
 ///    only ever visited once, under one root, so it also gets one stable set of
 ///    folder-derived artist/album names.
 ///  * **Ownership.** Every scanned file belongs to exactly one root: the
@@ -49,7 +49,7 @@ abstract final class LocalMusicRoots {
   static String canonicalize(String root) => localRootCanonicalize(root: root);
 
   /// The root [pathOrUri] belongs to, or null when no selected folder covers
-  /// it — a track left over from a folder the user has since removed.
+  /// it - a track left over from a folder the user has since removed.
   ///
   /// Roots are expected to be [normalize]d and therefore disjoint; the deepest
   /// match is still preferred so an un-normalized list gives a deterministic

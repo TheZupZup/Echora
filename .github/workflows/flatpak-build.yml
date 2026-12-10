@@ -7,7 +7,7 @@ name: Flatpak build
 # package, install it, and reach a real desktop window without developer state.
 #
 # It also serves the Flatpak release path (#618), via workflow_dispatch's
-# optional `release_tag` input — the same mechanism, for the same reason, as
+# optional `release_tag` input - the same mechanism, for the same reason, as
 # linux-desktop-build.yml's: Linthra's release automation creates tags and
 # Releases with its own GITHUB_TOKEN, and GitHub generally does not start new
 # workflow runs from GITHUB_TOKEN-authored events, so publish-stable-release.yml
@@ -18,8 +18,8 @@ name: Flatpak build
 # the release metadata at it, and runs unchanged; it then turns the repository
 # it just exported into a standalone `.flatpak` bundle and launches that bundle
 # too. A second job attaches the bundle to that Release. Everything else about
-# this workflow — what it builds, what it proves, and the fact that it is
-# read-only on PRs — is unchanged. See docs/distribution/release-process.md §4b.
+# this workflow - what it builds, what it proves, and the fact that it is
+# read-only on PRs - is unchanged. See docs/distribution/release-process.md §4b.
 on:
   push:
     branches: [main]
@@ -312,7 +312,7 @@ jobs:
       #
       # That is not hypothetical: run 34173146020 on main died on libplacebo
       # with "Wrong sha256 checksum ... was 150e307c..." after
-      # code.videolan.org answered with 3857 bytes — an error page, not the
+      # code.videolan.org answered with 3857 bytes - an error page, not the
       # 10 MB tarball. The manifest was fine; it had built on the previous 40+
       # runs and on the feature branch 14 minutes earlier.
       #
@@ -445,7 +445,7 @@ jobs:
       # are inside the bundle.
       #
       # The name comes from scripts/flatpak_bundle.py, which derives it from
-      # the tag — the workflow never spells a version itself.
+      # the tag - the workflow never spells a version itself.
       - name: Build the standalone Flatpak bundle
         id: bundle
         if: ${{ steps.resolve.outputs.is_release_build == 'true' }}
@@ -511,8 +511,8 @@ jobs:
 
   # Attaches the bundle build-flatpak already built, verified and launched to
   # the GitHub Release named by that tag. Only reachable when build-flatpak
-  # confirmed a validated release_tag, so this job — the only one with
-  # `contents: write` — never exists on a PR, a push, or a no-tag manual run.
+  # confirmed a validated release_tag, so this job - the only one with
+  # `contents: write` - never exists on a PR, a push, or a no-tag manual run.
   # It never builds anything: it downloads the artifact, checks it again, and
   # uploads it, so what lands on the Release cannot drift from what was tested.
   package-flatpak-release:

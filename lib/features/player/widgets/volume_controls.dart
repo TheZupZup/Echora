@@ -8,7 +8,7 @@ import '../../../shared/scroll/pointer_scroll_adjust.dart';
 import '../player_providers.dart';
 
 /// How far one scroll notch moves the level. Small enough to fine-tune, large
-/// enough that a few notches cross the range — the step desktop mixers settle
+/// enough that a few notches cross the range - the step desktop mixers settle
 /// on. (Arrow keys are the Slider's own 10% step, not this one.)
 const double volumeStep = 0.05;
 
@@ -17,14 +17,14 @@ const double volumeStep = 0.05;
 ///
 /// It reads the level from [PlaybackState] rather than keeping its own, so the
 /// UI can never drift from what is actually playing: a change made anywhere
-/// else — the other copy of this widget, a shell's MPRIS slider, a restored
-/// preference at startup — moves this slider too. The only local state is the
+/// else - the other copy of this widget, a shell's MPRIS slider, a restored
+/// preference at startup - moves this slider too. The only local state is the
 /// in-progress drag, so a state event mid-gesture doesn't fight the pointer.
 ///
 /// Desktop only by placement, not by check: the phone layouts don't build it,
 /// because a phone's volume is the system's and belongs to its hardware keys.
-/// It sizes itself to sit in a row of icon buttons — the Now Playing action row
-/// and the mini-player bar both host it that way — so callers add their own
+/// It sizes itself to sit in a row of icon buttons - the Now Playing action row
+/// and the mini-player bar both host it that way - so callers add their own
 /// spacing rather than working around padding baked in here.
 class VolumeControls extends ConsumerStatefulWidget {
   const VolumeControls({super.key});
@@ -42,7 +42,7 @@ class _VolumeControlsState extends ConsumerState<VolumeControls> {
   void _onChanged(double value) {
     // Applied live rather than on release: a volume slider that only takes
     // effect when you let go gives no feedback while you are choosing a level.
-    // (It is also what makes arrow-key adjustment work — the Slider's keyboard
+    // (It is also what makes arrow-key adjustment work - the Slider's keyboard
     // actions call onChanged and never onChangeEnd.)
     setState(() => _dragValue = value);
     _controller.setVolume(value);
@@ -55,7 +55,7 @@ class _VolumeControlsState extends ConsumerState<VolumeControls> {
 
   /// Scroll wheel over the control: up is louder, down is quieter.
   ///
-  /// One notch is one [volumeStep], however the notch arrived — a wheel click
+  /// One notch is one [volumeStep], however the notch arrived - a wheel click
   /// or the dozens of small deltas a trackpad sends for the same gesture,
   /// which [PointerScrollAdjust] has already counted into whole notches by the
   /// time this runs. Stepping per *event* instead is what used to take a
@@ -118,7 +118,7 @@ class _VolumeControlsState extends ConsumerState<VolumeControls> {
             width: 120,
             // Merged, not just wrapped: a `Semantics` label alone sits on its
             // own node above the slider's, so a screen reader landing on the
-            // slider hears "70%" with nothing saying of what — next to a
+            // slider hears "70%" with nothing saying of what - next to a
             // position slider on the same screen, that is unusable. Merging
             // puts the name on the same node as the value and the
             // increase/decrease actions. (`Slider.label` is not this: it drives

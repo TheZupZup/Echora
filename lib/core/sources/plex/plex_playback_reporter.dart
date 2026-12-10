@@ -15,7 +15,7 @@ import 'plex_track_mapper.dart';
 
 /// Reports playback of `plex:<ratingKey>` tracks back to the Plex Media
 /// Server's `/:/timeline` endpoint, so Linthra shows up as an active player in
-/// the server's Now Playing dashboard — playing, paused, progressing, and
+/// the server's Now Playing dashboard - playing, paused, progressing, and
 /// cleared again when playback stops or moves on.
 ///
 /// Every Plex-specific reporting detail lives here: the lifecycle → timeline
@@ -23,14 +23,14 @@ import 'plex_track_mapper.dart';
 /// the millisecond units PMS expects. The playback layer only ever sees the
 /// provider-neutral [ServerPlaybackReporter].
 ///
-/// The session and client are read through getters at event time — exactly
-/// like `PlexPlayableUriResolver` reads its source — so signing in/out (and
+/// The session and client are read through getters at event time - exactly
+/// like `PlexPlayableUriResolver` reads its source - so signing in/out (and
 /// the client identity persisted at sign-in, which is what PMS keys the
 /// player session on) is always the live one without rebuilding anything.
 /// With no session every event is a silent no-op.
 ///
 /// Best-effort by contract: every failure (typed or not) is swallowed, so a
-/// down server or rejected token can never disturb playback — at most it
+/// down server or rejected token can never disturb playback - at most it
 /// leaves a debug breadcrumb carrying only the error *kind* (an enum name).
 /// Token safety follows the established Plex rules: the token is handed to
 /// the [PlexClient] (which sends it as a header) and never reaches a URL this
@@ -122,7 +122,7 @@ class PlexPlaybackReporter implements ServerPlaybackReporter {
 
   /// Sends one timeline report, best-effort. A non-Plex track, a missing
   /// session, or a blank ratingKey is a silent no-op; a failed request is
-  /// swallowed (with a kind-only debug breadcrumb) — playback never notices.
+  /// swallowed (with a kind-only debug breadcrumb) - playback never notices.
   Future<void> _report(
     Track track,
     PlexTimelineState state,
@@ -166,7 +166,7 @@ class PlexPlaybackReporter implements ServerPlaybackReporter {
       );
     } on PlexException catch (error) {
       // Best-effort by contract. The breadcrumb carries only the error kind
-      // and the reported state — never the message, a URL, or the token.
+      // and the reported state - never the message, a URL, or the token.
       _log('timeline ${state.value} failed: ${error.kind.name}');
     } catch (_) {
       _log('timeline ${state.value} failed: unexpected');

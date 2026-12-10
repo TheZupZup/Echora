@@ -13,9 +13,9 @@ import 'plex_tv_endpoints.dart';
 ///
 /// The only file in the app that talks to plex.tv over HTTP (the sibling of
 /// `HttpPlexClient`, which owns the user's own server): it sets
-/// `Accept: application/json`, the [PlexClientIdentity] headers — plex.tv
+/// `Accept: application/json`, the [PlexClientIdentity] headers - plex.tv
 /// binds a PIN to the `X-Plex-Client-Identifier` that minted it, so the same
-/// identity must sign every call — and, only where a call needs one, the
+/// identity must sign every call - and, only where a call needs one, the
 /// account token as the `X-Plex-Token` **header**. Every URL it requests is
 /// token-free and safe to log.
 ///
@@ -53,7 +53,7 @@ class HttpPlexTvClient implements PlexTvClient {
     final http.Response response = await _send(
       () => _client.get(PlexTvEndpoints.pin(pinId), headers: _headers()),
     );
-    // A 404: plex.tv discarded the PIN before it was approved — definitive,
+    // A 404: plex.tv discarded the PIN before it was approved - definitive,
     // so the poll loop stops instead of spinning on a dead id.
     _checkStatus(response, PlexCall.tvPin);
     return authTokenOf(await _readObject(response, PlexRead.authToken));
@@ -117,12 +117,12 @@ class HttpPlexTvClient implements PlexTvClient {
     if (authToken != null) {
       return authToken;
     }
-    // A 2xx switch with no token is unusable — there's nothing to connect with.
+    // A 2xx switch with no token is unusable - there's nothing to connect with.
     throw PlexException.plexTvUnexpected();
   }
 
   /// The headers every plex.tv call sends: `Accept: application/json`, the
-  /// stable client-identity headers, and — only when a call needs one — the
+  /// stable client-identity headers, and - only when a call needs one - the
   /// account [token] as the `X-Plex-Token` **header** (never a query param,
   /// so the URLs stay token-free and loggable).
   Map<String, String> _headers({String? token}) => <String, String>{
@@ -135,7 +135,7 @@ class HttpPlexTvClient implements PlexTvClient {
   /// the single friendly [PlexException.plexTvUnreachable].
   ///
   /// Security: the low-level error text is **never** echoed into the thrown
-  /// message — only the static, token-free factory is used.
+  /// message - only the static, token-free factory is used.
   Future<http.Response> _send(Future<http.Response> Function() request) async {
     try {
       return await request().timeout(_timeout);
@@ -152,7 +152,7 @@ class HttpPlexTvClient implements PlexTvClient {
   /// Maps an HTTP status to a [PlexException], as the Rust core judges it
   /// for [call] (a PIN poll's 404 means "expired"). 2xx passes; everything
   /// else throws before the body is parsed, so error handling never depends
-  /// on — or echoes — response content.
+  /// on - or echoes - response content.
   void _checkStatus(
     http.Response response, [
     PlexCall call = PlexCall.tv,

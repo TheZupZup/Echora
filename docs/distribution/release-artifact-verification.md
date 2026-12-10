@@ -8,7 +8,7 @@ distributed binary" has to be checked against the binary.
 
 This page is how that check is run, what it is worth, and the record of the
 releases it has been run on. The safeguard in question is the Cast security
-containment — casting is withheld from shipped builds while a reported security
+containment - casting is withheld from shipped builds while a reported security
 issue is resolved. See [cast.md](../features/cast.md#temporary-containment); the report
 itself stays in the private advisory.
 
@@ -29,7 +29,7 @@ inside it (`libapp.so`, one per ABI on Android), and searches those bytes for:
 
 A `.flatpak` is an OSTree static delta rather than an archive, so the payloads
 are read by unpacking the bundle with the extractor in
-`scripts/flatpak_bundle.py` — one way of opening a bundle, shared with the
+`scripts/flatpak_bundle.py` - one way of opening a bundle, shared with the
 packaging checks. It needs `flatpak` and `ostree` on the machine running it,
 installs nothing, and touches no Flatpak installation; a missing tool is an
 error, not a skipped check.
@@ -62,10 +62,10 @@ snapshot (platform channels, native libraries, a plugin's own Java/Kotlin), or
 whether an absent string is absent because the code is gone or because this build
 stored it differently.
 
-The behavioural evidence is still the test suite —
+The behavioural evidence is still the test suite -
 `test/app/production_cast_containment_test.dart` drives the real production
 wiring per platform, and `test/core/services/cast/cast_containment_test.dart`
-calls the transport directly — at the commit the artifact is built from. What
+calls the transport directly - at the commit the artifact is built from. What
 this script adds is the one thing those cannot give: it looks at the file that is
 actually distributed, so a release built from some other tree, or an artifact
 swapped after the fact, does not pass quietly.
@@ -80,8 +80,8 @@ exit non-zero rather than reporting a pass.
 | --- | --- | --- |
 | Every PR and push | `ci.yml` ▸ *Cast containment markers* | The verifier's own unit tests (`test/tooling/verify_release_containment_test.py`), on synthetic artifacts, so a change that stops it catching an uncontained build is caught here. |
 | Every release build | `android-release-build.yml` ▸ *Verify the built artifacts carry the Cast containment* | The APK/AAB in `dist/`, before they are uploaded anywhere. |
-| Every Linux release build | `linux-desktop-build.yml` ▸ *Verify the archive carries the Cast containment* | The `.tar.gz`, before it is attached to the Release — the Release is already public by then, so an artifact that fails the check must never become downloadable from it. |
-| Every Flatpak release build | `flatpak-build.yml` ▸ *Verify the bundle carries the Cast containment* | The `.flatpak` bundle, before it is attached to the Release, for the same reason. The bundle is also checked against its own manifest first (`scripts/flatpak_bundle.py verify`) — see [release-process.md §4b](release-process.md#4b-linux-flatpak-bundle-dispatched-alongside-the-android-and-linux-builds). |
+| Every Linux release build | `linux-desktop-build.yml` ▸ *Verify the archive carries the Cast containment* | The `.tar.gz`, before it is attached to the Release - the Release is already public by then, so an artifact that fails the check must never become downloadable from it. |
+| Every Flatpak release build | `flatpak-build.yml` ▸ *Verify the bundle carries the Cast containment* | The `.flatpak` bundle, before it is attached to the Release, for the same reason. The bundle is also checked against its own manifest first (`scripts/flatpak_bundle.py verify`) - see [release-process.md §4b](release-process.md#4b-linux-flatpak-bundle-dispatched-alongside-the-android-and-linux-builds). |
 
 Each of those release builds checks out the tag it is building, so the script
 itself comes from a second, script-only checkout of the revision the workflow is
@@ -135,7 +135,7 @@ carries a live-cast marker.
 | Channel | State |
 | --- | --- |
 | GitHub Release | Published, assets verified above. |
-| F-Droid | F-Droid builds `v0.2.6` from source on its own infrastructure and signs with its own key, picked up automatically (`UpdateCheckMode: Tags` + `AutoUpdateMode: Version`; `metadata/io.github.thezupzup.linthra.yml` names `0.2.6` / `2069993`). It is on F-Droid's build cycle, not ours, so confirm the published version on f-droid.org rather than assuming the tag is enough. An F-Droid APK is built from the same tagged source as the verified GitHub asset, but is a different binary — verify it there by version, not by the digests above. |
+| F-Droid | F-Droid builds `v0.2.6` from source on its own infrastructure and signs with its own key, picked up automatically (`UpdateCheckMode: Tags` + `AutoUpdateMode: Version`; `metadata/io.github.thezupzup.linthra.yml` names `0.2.6` / `2069993`). It is on F-Droid's build cycle, not ours, so confirm the published version on f-droid.org rather than assuming the tag is enough. An F-Droid APK is built from the same tagged source as the verified GitHub asset, but is a different binary - verify it there by version, not by the digests above. |
 | Google Play (closed testing) | Only ever receives the release-signed AAB from a tagged build, and only a non-production track ([Google Play publishing](google-play/publishing.md)). |
 
 The user-facing message, the disclosure timing, and any credential-rotation
@@ -148,7 +148,7 @@ either, and saying otherwise without it would be its own harm.
 The reviewed restoration ([#575](https://github.com/TheZupZup/Linthra/issues/575))
 changes `CastContainment`, the production wiring, the transport guards and
 `scripts/check_cast_containment.py` in one pull request. It must update this
-verifier too — its markers describe a contained build, so after restoration they
+verifier too - its markers describe a contained build, so after restoration they
 describe nothing. That edit is one of the signals a reviewer should look for, the
 same way the tripwire's is. Until then, an artifact that does not verify is not
 published.

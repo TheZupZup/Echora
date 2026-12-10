@@ -3,7 +3,7 @@ import '../../core/repositories/playlist_store.dart';
 
 /// An in-memory [PlaylistStore] for development and tests.
 ///
-/// The whole list lives on the heap, so nothing is persisted — data is lost when
+/// The whole list lives on the heap, so nothing is persisted - data is lost when
 /// the instance is dropped. That is exactly what unit tests and plugin-free dev
 /// runs want; the app overrides it with the `shared_preferences` binding.
 class InMemoryPlaylistStore implements PlaylistStore {

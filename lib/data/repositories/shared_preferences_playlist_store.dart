@@ -12,7 +12,7 @@ import '../../core/repositories/playlist_store.dart';
 ///
 /// Playlists are a small set of user-authored documents (a name, an ordered list
 /// of stable track ids, and sync bookkeeping), so a JSON key/value document is
-/// the right weight — the same reasoning favourites and the offline-download set
+/// the right weight - the same reasoning favourites and the offline-download set
 /// follow. A corrupt or unrecognised record reads as "no playlists" rather than
 /// crashing the app.
 ///

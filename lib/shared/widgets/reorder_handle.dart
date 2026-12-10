@@ -8,8 +8,8 @@ import '../focus/focus_ring.dart';
 
 /// The modifier the move chord is spelled with on [platform].
 ///
-/// Both modifiers stay registered everywhere — an unused activator costs
-/// nothing — but the hint has to name the one that actually works here. On
+/// Both modifiers stay registered everywhere - an unused activator costs
+/// nothing - but the hint has to name the one that actually works here. On
 /// macOS Ctrl+Arrow belongs to Mission Control and never reaches the app, so a
 /// hint saying Ctrl there would point people at a chord the OS eats.
 String reorderModifierLabel(TargetPlatform platform) =>

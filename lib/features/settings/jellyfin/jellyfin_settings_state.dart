@@ -14,14 +14,14 @@ enum JellyfinConnectionPhase {
   /// Sign-in is running.
   signingIn,
 
-  /// Signed in — a session exists.
+  /// Signed in - a session exists.
   connected,
 }
 
 /// Immutable snapshot the Jellyfin settings UI renders from.
 ///
 /// The screen reads this and never reaches into HTTP, the authenticator, or the
-/// session store directly — the controller is the only thing that mutates it.
+/// session store directly - the controller is the only thing that mutates it.
 ///
 /// Security: this state intentionally holds NO secret. There is no token and no
 /// password field; only display-safe values (server URL, username, server name)

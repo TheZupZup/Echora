@@ -14,7 +14,7 @@ abstract interface class SafPermissionProbe {
   /// Whether a persisted read grant for [treeUri] is currently held.
   ///
   /// Returns `null` when the answer can't be determined on this platform (off
-  /// Android, or the native handler isn't registered) — never a guess.
+  /// Android, or the native handler isn't registered) - never a guess.
   Future<bool?> hasPersistedPermission(String treeUri);
 }
 

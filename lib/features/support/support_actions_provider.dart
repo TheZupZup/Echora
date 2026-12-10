@@ -7,8 +7,8 @@ import 'support_action.dart';
 /// support actions and optional cosmetic rewards to offer.
 ///
 /// Read once from `--dart-define=LINTHRA_DISTRIBUTION=...` and defaulting to
-/// [fdroid]. The default is the safe one: an ordinary `flutter build` — local,
-/// CI, and the F-Droid build server alike — gets external donation links only
+/// [fdroid]. The default is the safe one: an ordinary `flutter build` - local,
+/// CI, and the F-Droid build server alike - gets external donation links only
 /// and never a proprietary billing path.
 enum SupportDistribution {
   /// F-Droid, ordinary development builds, and the canonical reproducible APKs.
@@ -91,7 +91,7 @@ List<SupportAction> supportActionsFor(SupportDistribution distribution) {
     const SupportAction(
       id: 'github-sponsors',
       title: 'GitHub Sponsors',
-      description: 'Sponsor Linthra on GitHub — one-off or monthly.',
+      description: 'Sponsor Linthra on GitHub - one-off or monthly.',
       icon: Icons.favorite_outline,
       kind: SupportActionKind.externalLink,
       url: SupportLinks.gitHubSponsors,
@@ -107,7 +107,7 @@ List<SupportAction> supportActionsFor(SupportDistribution distribution) {
     const SupportAction(
       id: 'source-code',
       title: 'View source code',
-      description: 'Linthra is open source — read, build, and contribute.',
+      description: 'Linthra is open source - read, build, and contribute.',
       icon: Icons.code_outlined,
       kind: SupportActionKind.externalLink,
       url: SupportLinks.sourceCode,

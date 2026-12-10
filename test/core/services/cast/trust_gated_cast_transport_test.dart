@@ -14,7 +14,7 @@ import 'package:linthra/core/services/cast/trust_gated_cast_transport.dart';
 /// The receiver-trust boundary: no verified identity, no session, no media
 /// ([#575](https://github.com/TheZupZup/Linthra/issues/575)).
 ///
-/// Casting is still withheld from production — nothing here restores it, and the
+/// Casting is still withheld from production - nothing here restores it, and the
 /// shipped authenticator refuses every receiver. What these tests are for is the
 /// half of the restoration that can be proved without a device: that the failure
 /// cases a real handshake will hit (a refusal, a device answering for another
@@ -127,7 +127,7 @@ void main() {
     test('a device that authenticates as another device is refused', () async {
       final _FakeTransport transport = _FakeTransport();
 
-      // The receiver proves an identity — just not the one the user picked.
+      // The receiver proves an identity - just not the one the user picked.
       final CastReceiverTrustException error = await refusal(
         transport,
         authenticator: _AcceptingAuthenticator(as: other),
@@ -158,8 +158,8 @@ void main() {
       final _FakeTransport transport = _FakeTransport();
 
       // Ready, then not: the receiver went away while it was being checked.
-      // (A `false` before the first `true` is only "not ready yet" — the
-      // receiver's media app is still launching — and must not fail the check.)
+      // (A `false` before the first `true` is only "not ready yet" - the
+      // receiver's media app is still launching - and must not fail the check.)
       final Future<CastSessionHandle> connecting = gate(
         transport,
         authenticator: _HangingAuthenticator(),
@@ -369,7 +369,7 @@ void main() {
       await pumpEventQueue();
 
       // The connection the proof was made over is gone, so the handoff refuses
-      // even though nobody has called close() yet — a track resolution that
+      // even though nobody has called close() yet - a track resolution that
       // started before the drop must not still reach a dead receiver.
       await expectLater(
         session.loadMedia(media),
@@ -386,7 +386,7 @@ void main() {
         () async {
       // The handshake sees the session go ready; it drops in the gap before the
       // wrapper subscribes, so all the wrapper is replayed is that latest
-      // `false`. Read naively that looks like "not ready yet" — it is not.
+      // `false`. Read naively that looks like "not ready yet" - it is not.
       final _FakeTransport transport = _FakeTransport();
 
       final CastSessionHandle session = await gate(
@@ -864,7 +864,7 @@ void main() {
 class _FakeTransport implements CastTransport {
   final _FakeHandle session = _FakeHandle();
 
-  /// When set, [connect] throws it — how a contained transport behaves.
+  /// When set, [connect] throws it - how a contained transport behaves.
   Object? connectError;
 
   /// When set, [discover] throws it.
@@ -901,14 +901,14 @@ class _FakeHandle implements CastSessionHandle {
   /// When set, [close] throws it, so a failing teardown can be exercised.
   Object? closeError;
 
-  /// When true, [close] never completes — a receiver that accepts the request
+  /// When true, [close] never completes - a receiver that accepts the request
   /// and then says nothing.
   bool closeHangs = false;
 
   /// When true, [close] throws before it returns a future at all.
   bool closeThrowsSynchronously = false;
 
-  /// When true, cancelling a [readyStream] subscription never completes — a
+  /// When true, cancelling a [readyStream] subscription never completes - a
   /// stream whose own teardown stalls.
   bool cancelHangs = false;
 
@@ -925,7 +925,7 @@ class _FakeHandle implements CastSessionHandle {
     if (!_ready.isClosed) _ready.add(false);
   }
 
-  /// Drops without emitting, so only a later listener's replay carries it —
+  /// Drops without emitting, so only a later listener's replay carries it -
   /// the receiver going away between two subscriptions.
   void dropSilently() => _last = false;
 
@@ -1002,7 +1002,7 @@ class _FakeHandle implements CastSessionHandle {
   }
 }
 
-/// Vouches for a receiver — as itself over its own session by default, or as
+/// Vouches for a receiver - as itself over its own session by default, or as
 /// [as] / over [over] to model a device answering for another one, or a proof
 /// made on a different connection.
 class _AcceptingAuthenticator implements CastReceiverAuthenticator {
@@ -1024,7 +1024,7 @@ class _AcceptingAuthenticator implements CastReceiverAuthenticator {
   final Duration? after;
 
   /// When set, the proof names this session instead of the one being
-  /// authenticated — a receiver proved over some other connection.
+  /// authenticated - a receiver proved over some other connection.
   final CastSessionHandle? over;
 
   /// Every device this was asked about, so a test can show it was never asked.
@@ -1075,7 +1075,7 @@ class _ExplodingAuthenticator implements CastReceiverAuthenticator {
   }
 }
 
-/// Refuses with handshake material in its message — the mistake the gate has to
+/// Refuses with handshake material in its message - the mistake the gate has to
 /// make harmless.
 class _LeakyAuthenticator implements CastReceiverAuthenticator {
   const _LeakyAuthenticator();

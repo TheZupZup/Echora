@@ -43,7 +43,7 @@ class _StubSubsonicSettings extends SubsonicSettingsController {
 }
 
 /// Plex is configured when a *session* is retained, not when the phase says
-/// connected — `connectWithPlex` keeps the session while the user is away in
+/// connected - `connectWithPlex` keeps the session while the user is away in
 /// the browser. The stub mirrors that so [phase] and [session] can be moved
 /// independently.
 class _StubPlexSettings extends PlexSettingsController {

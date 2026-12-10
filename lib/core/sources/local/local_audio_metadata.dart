@@ -48,7 +48,7 @@ class LocalAudioMetadata {
   /// Vorbis `DISCNUMBER`), when the file carries a usable one.
   ///
   /// Null for a single-disc release, a file with no disc tag, and a tag that
-  /// can't be trusted (blank, non-numeric, zero or negative) — the same "no
+  /// can't be trusted (blank, non-numeric, zero or negative) - the same "no
   /// trustworthy value" meaning every other field here has. There is no
   /// filename fallback: a disc number is never guessed from a name or folder,
   /// only read from real tags.
@@ -58,19 +58,19 @@ class LocalAudioMetadata {
   final int? discNumber;
 
   /// The track's real duration, when the source reported one. Distinct from the
-  /// filename — a filename can never reveal a duration, so this only comes from
+  /// filename - a filename can never reveal a duration, so this only comes from
   /// actual tag/stream metadata.
   final Duration? duration;
 
   /// A URI to the file's embedded cover art when one was extracted, or null when
   /// the file carries none. Unlike the text fields this is not derived from the
-  /// file name — it can only come from real embedded artwork — so it is passed
+  /// file name - it can only come from real embedded artwork - so it is passed
   /// straight through to [Track.artworkUri]. On Android the native SAF walk
   /// caches the embedded picture into Linthra's private cache and reports a
   /// `file://` URI to it (never a user file path).
   final Uri? artworkUri;
 
-  /// Whether every field is absent — i.e. the source carried no usable tag (or
+  /// Whether every field is absent - i.e. the source carried no usable tag (or
   /// embedded art) at all, so the mapper relies entirely on filename/folder
   /// fallback.
   bool get isEmpty =>

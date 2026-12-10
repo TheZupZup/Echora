@@ -35,9 +35,9 @@ import '../../support/fake_remote_music_servers.dart';
 /// what it is handed it actually fetches, over HTTP, off the same loopback
 /// socket the resolver just authenticated against.
 ///
-/// It keeps the *shape* of the real engine — an open that can fail, a
+/// It keeps the *shape* of the real engine - an open that can fail, a
 /// player-state stream, a `playbackEventStream` that carries mid-stream errors
-/// — and adds the one thing a pure mock cannot: a URL the server would reject
+/// - and adds the one thing a pure mock cannot: a URL the server would reject
 /// fails the load here too, which is what turns "the stream URL that reached
 /// the engine really was valid" from an assumption into an assertion.
 ///
@@ -59,13 +59,13 @@ class LoopbackEngine extends Fake implements AudioPlayer {
   /// Every URL handed to the engine, in order.
   final List<String> opened = <String>[];
 
-  /// The status each fetch came back with — proof the bytes were really served.
+  /// The status each fetch came back with - proof the bytes were really served.
   final List<int> fetched = <int>[];
 
   final List<Duration> seeks = <Duration>[];
 
   /// When true, the open fails *after* fetching, with an error quoting the
-  /// URL — what the vendored media_kit backend passes through as
+  /// URL - what the vendored media_kit backend passes through as
   /// `Failed to open <uri>`.
   bool failLoadQuotingUrl = false;
 
@@ -183,8 +183,8 @@ class LoopbackEngine extends Fake implements AudioPlayer {
 /// a synthetic token this file created, and is torn down with the test.
 ///
 /// What stays out of reach here is libmpv itself. `flutter test` runs on the
-/// Dart VM without the Linux plugin bundle, so the last hop — media_kit
-/// decoding those bytes and putting them out through PipeWire — is exercised by
+/// Dart VM without the Linux plugin bundle, so the last hop - media_kit
+/// decoding those bytes and putting them out through PipeWire - is exercised by
 /// `tool/linux_audio_backend_smoke.dart` and the manual matrix in
 /// docs/linux/desktop.md instead. Everything up to and including the handoff to
 /// the engine is real here, and the Linux-specific seams
@@ -205,8 +205,8 @@ void main() {
 
   /// Waits until [predicate] holds, then returns.
   ///
-  /// Transitions that nothing hands back a future for — a track ending, a
-  /// stream dropping — settle through a real socket here, and a fixed number of
+  /// Transitions that nothing hands back a future for - a track ending, a
+  /// stream dropping - settle through a real socket here, and a fixed number of
   /// event-queue pumps is a guess about how long that takes. Waiting for the
   /// outcome itself is the deterministic version: the loop ends the moment the
   /// state is right (microseconds, on loopback), and the bound only exists so a
@@ -223,7 +223,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 1));
     }
     // The observable state can land a microtask before the controller's own
-    // bookkeeping does — playback reaches `playing` inside `_playCurrent`,
+    // bookkeeping does - playback reaches `playing` inside `_playCurrent`,
     // while the recovery gate reopens in the `finally` that runs after it
     // returns. Draining what is already scheduled closes that window, so a test
     // that pushes the next failure straight after a wait cannot have it
@@ -321,7 +321,7 @@ void main() {
     )
       // Deterministic and fast: the mid-stream backoff is a real wait and
       // nothing here is testing how long it is. The buffering watchdog keeps
-      // its production timeout — it must not fire during a test — and dispose
+      // its production timeout - it must not fire during a test - and dispose
       // cancels it.
       ..streamRetryBackoff = Duration.zero;
     addTearDown(controller.dispose);
@@ -335,8 +335,8 @@ void main() {
   Track plexTrack(String id) =>
       Track(id: id, title: 'Track $id', uri: 'plex:$id');
 
-  /// Every synthetic secret these tests create. Nothing the app produces — a
-  /// track, a state, a message, a breadcrumb, a persisted session — may contain
+  /// Every synthetic secret these tests create. Nothing the app produces - a
+  /// track, a state, a message, a breadcrumb, a persisted session - may contain
   /// any of them.
   const List<String> syntheticSecrets = <String>[
     syntheticJellyfinToken,
@@ -561,7 +561,7 @@ void main() {
         syntheticPlexToken,
       );
       // Plex resolves in two steps and never probes the stream, so the Part is
-      // fetched exactly once — by the engine.
+      // fetched exactly once - by the engine.
       expect(server.streamProbes, isEmpty);
 
       expect(engine.fetched, hasLength(1));
@@ -1069,7 +1069,7 @@ void main() {
   // ---------------------------------------------------------------------------
 
   group('the Linux audio backend seam', () {
-    /// A registration that fails while [broken] — what a machine with no
+    /// A registration that fails while [broken] - what a machine with no
     /// libmpv does. Clearing it is the listener installing the package.
     late bool broken;
     late int registrations;

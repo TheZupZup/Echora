@@ -50,7 +50,7 @@ class HttpJellyfinClient implements JellyfinClient {
   static const Duration _timeout = Duration(seconds: 20);
 
   /// How many times a single library page is attempted before its transient
-  /// failure surfaces — bounded, so a flaky network/server is ridden out but a
+  /// failure surfaces - bounded, so a flaky network/server is ridden out but a
   /// genuinely down one fails in finite time rather than retrying forever.
   final int _maxItemFetchAttempts;
 
@@ -72,7 +72,7 @@ class HttpJellyfinClient implements JellyfinClient {
   /// server always advances `StartIndex` (or reports a `TotalRecordCount`), so
   /// this only ever bites a broken server that ignores paging and would
   /// otherwise loop forever; at the default page size it still allows millions
-  /// of items — far beyond any real music library. Injectable so a test can
+  /// of items - far beyond any real music library. Injectable so a test can
   /// drive the backstop without 10,000 pages.
   final int _maxItemPages;
 
@@ -247,8 +247,8 @@ class HttpJellyfinClient implements JellyfinClient {
     // its media endpoints (it powers seeking), so this returns `206` with two
     // bytes rather than the whole file.
     //
-    // Auth rides in the URL's `ApiKey` query — exactly how the engine will
-    // fetch it — so no `Authorization` header is added here: the probe must
+    // Auth rides in the URL's `ApiKey` query - exactly how the engine will
+    // fetch it - so no `Authorization` header is added here: the probe must
     // mirror what `just_audio`/ExoPlayer actually sends, and query auth also
     // survives the redirects (e.g. Cloudflare) a stripped header would not. The
     // status is returned, not checked, so the caller can tell auth / web-page /
@@ -326,7 +326,7 @@ class HttpJellyfinClient implements JellyfinClient {
         JellyfinEndpoints.playbackStopped(session.baseUrl),
     };
     // PositionTicks is Jellyfin's 100-nanosecond unit (10 ticks per
-    // microsecond) — the same unit the item listings report RunTimeTicks in.
+    // microsecond) - the same unit the item listings report RunTimeTicks in.
     final Map<String, Object> body = <String, Object>{
       'ItemId': itemId,
       'PositionTicks': position.inMicroseconds * 10,
@@ -349,7 +349,7 @@ class HttpJellyfinClient implements JellyfinClient {
       ),
     );
     // The body is deliberately not parsed: Jellyfin answers these with
-    // `204 No Content` — a 2xx alone means the report landed.
+    // `204 No Content` - a 2xx alone means the report landed.
     _checkStatus(response);
   }
 

@@ -10,8 +10,8 @@ import 'package:linthra/features/player/player_providers.dart';
 import 'fake_playback_controller.dart';
 
 /// The bar is the only playback surface on screen while you browse, so on a
-/// desktop window it carries the whole transport — previous, next, and the
-/// heart — and skipping a track never means opening the full player first.
+/// desktop window it carries the whole transport - previous, next, and the
+/// heart - and skipping a track never means opening the full player first.
 ///
 /// It is the same widget on a phone, where that row does not fit, so what it
 /// drops as the window narrows is pinned down here too: the controls disappear

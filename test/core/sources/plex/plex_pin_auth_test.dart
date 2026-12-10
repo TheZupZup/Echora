@@ -71,7 +71,7 @@ void main() {
 
       expect(link.pinId, 99);
       // The page is bound to the same client identifier the client's headers
-      // announce — plex.tv ties the PIN to it.
+      // announce - plex.tv ties the PIN to it.
       expect(
         link.authUrl.toString(),
         'https://app.plex.tv/auth#?clientID=install-uuid-1&code=the-code'
@@ -317,7 +317,7 @@ void main() {
       expect(session.machineIdentifier, 'machine-abc');
       expect(session.serverName, 'Office Server');
       expect(session.serverVersion, '1.41.0.9999');
-      // The library picker starts empty — selection is the user's next step.
+      // The library picker starts empty - selection is the user's next step.
       expect(session.selectedSectionKeys, isEmpty);
     });
 
@@ -374,7 +374,7 @@ void main() {
 
     test('reports unreachable when no address reaches the picked server',
         () async {
-      // Every advertised address answers as a different server — none is the
+      // Every advertised address answers as a different server - none is the
       // one the user picked, so nothing is persisted.
       final serverClient = FakePlexClient(
         identity:

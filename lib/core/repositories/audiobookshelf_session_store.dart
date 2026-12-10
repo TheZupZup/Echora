@@ -9,7 +9,7 @@ import '../models/audiobookshelf_session.dart';
 /// isolation.
 ///
 /// The production binding encrypts on-device; tests and dev use an in-memory
-/// implementation. The user's password is never given to this store — only the
+/// implementation. The user's password is never given to this store - only the
 /// session (server, user, access/refresh tokens) is.
 abstract interface class AudiobookshelfSessionStore {
   /// The persisted session, or `null` if the user isn't signed in (or the

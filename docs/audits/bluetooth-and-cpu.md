@@ -1,4 +1,4 @@
-# Audit — Bluetooth, Bluetooth LE / modern-Android compatibility, and CPU efficiency
+# Audit - Bluetooth, Bluetooth LE / modern-Android compatibility, and CPU efficiency
 
 This is the **audit report** for the phase that follows the Chromecast paused-poll
 battery fix (PR #142). It is a read-only review of what the code does today, with
@@ -12,7 +12,7 @@ compatibility, and CPU efficiency across the playback states. It deliberately do
 > **Bottom line.** Linthra drives Bluetooth (classic and LE/LE-audio), the lock
 > screen, the notification, car audio, and Android Auto entirely through the
 > **standard Android `MediaSession` + audio-focus** path provided by
-> `audio_service` + `just_audio` — there is **no custom Bluetooth code** anywhere
+> `audio_service` + `just_audio` - there is **no custom Bluetooth code** anywhere
 > in the app. Pause-on-disconnect ("becoming noisy"), audio-focus ducking, and
 > media routing are handled by `just_audio`'s defaults. The CPU/wake-up profile is
 > already tight: the only periodic timers are the (now play-state-gated) cast poll,
@@ -49,9 +49,9 @@ Versions in `pubspec.lock`: `just_audio 0.9.46`, `audio_service 0.18.18`,
 
 **Verdict: correct, and now covered by regression tests.**
 
-All Bluetooth transport — a headset's play/pause/next/previous/stop, a
+All Bluetooth transport - a headset's play/pause/next/previous/stop, a
 steering-wheel button, a car head unit, the lock screen, and the Android media
-notification — arrives as the **same** `MediaSession` callbacks. `audio_service`
+notification - arrives as the **same** `MediaSession` callbacks. `audio_service`
 routes them to `LinthraAudioHandler`, which forwards to the single
 `PlaybackController`. There is no separate Bluetooth path.
 
@@ -67,7 +67,7 @@ routes them to `LinthraAudioHandler`, which forwards to the single
 - **Capabilities advertised to the device.** `_playbackStateFor`
   (`linthra_audio_handler.dart:329`) advertises `seek`, `skipToNext`,
   `skipToPrevious`, `skipToQueueItem`, `setShuffleMode`, `setRepeatMode` in
-  `systemActions` **steadily** — not toggled at queue edges — so a head unit /
+  `systemActions` **steadily** - not toggled at queue edges - so a head unit /
   Bluetooth device that caches the capability set when it connects keeps its
   Next/Previous and queue-row buttons live. The **visible** notification /
   lock-screen buttons are still gated (`_controlsFor`, `:411`): `skipToPrevious`
@@ -88,18 +88,18 @@ routes them to `LinthraAudioHandler`, which forwards to the single
 | title | `Track.title` | always present |
 | artist | `Track.artistName` | nullable; omitted when absent |
 | album | `Track.albumName` | nullable; omitted when absent |
-| artwork | `Track.artUri` | **when available** — see below |
+| artwork | `Track.artUri` | **when available** - see below |
 | duration | live engine duration, falling back to catalog | omitted while unknown |
 
 - **Artwork "when available".** `artUri` is the **token-free** image endpoint for
   Jellyfin and `null` for Subsonic/local tracks (local-folder scanning doesn't
-  populate embedded art yet — a separate feature, noted in `android-auto.md`). So
+  populate embedded art yet - a separate feature, noted in `android-auto.md`). So
   artwork shows on the lock screen / car for Jellyfin and is gracefully absent
   otherwise. A regression test now asserts `artUri` is mirrored when present and
   `null` when absent (§5).
 - **Coalesced, never thrashed.** `_broadcast` (`:194`) re-pushes the media item
   only when its identity/metadata actually changes (`_sameItem`, `:228`) and the
-  queue only when its contents/order change (`_sameQueue`, `:287`) — never on a
+  queue only when its contents/order change (`_sameQueue`, `:287`) - never on a
   position tick. This keeps the car's "Up Next" list and the device's metadata
   stable and is already covered by existing tests.
 
@@ -107,18 +107,18 @@ routes them to `LinthraAudioHandler`, which forwards to the single
 
 When a Bluetooth device disconnects (or wired headphones are unplugged) Android
 broadcasts `ACTION_AUDIO_BECOMING_NOISY`. Linthra does **not** handle this with
-custom code — and it doesn't need to: `just_audio`'s `AudioPlayer` is constructed
+custom code - and it doesn't need to: `just_audio`'s `AudioPlayer` is constructed
 with the default `handleInterruptions: true`
 (`just_audio_playback_controller.dart:53`, which overrides only
 `audioLoadConfiguration`). Per the `just_audio` docs, with `handleInterruptions:
 true` *"the player will automatically pause/duck and resume/unduck when audio
 interruptions occur (e.g. a phone call) or when headphones are unplugged."*
 
-- **Pauses safely** — playback pauses, it does not keep blasting from the phone
+- **Pauses safely** - playback pauses, it does not keep blasting from the phone
   speaker.
-- **Does not crash** — it is library-managed; the app holds no broadcast receiver
+- **Does not crash** - it is library-managed; the app holds no broadcast receiver
   to mis-handle.
-- **Does not resume unexpectedly** — becoming-noisy is a one-way pause; there is no
+- **Does not resume unexpectedly** - becoming-noisy is a one-way pause; there is no
   code that auto-plays. (Only a *transient* audio-focus interruption that ends
   triggers `just_audio`'s resume, and only if it was playing.)
 
@@ -137,20 +137,20 @@ interruptions occur (e.g. a phone call) or when headphones are unplugged."*
 
 ## 2. Bluetooth LE / modern-Android compatibility
 
-**Verdict: compatible — because everything is standard; nothing custom can break LE
+**Verdict: compatible - because everything is standard; nothing custom can break LE
 audio.**
 
 - **No custom Bluetooth code.** The only platform channel in the app is the SAF
   folder scanner (`MainActivity.kt` / `SafDocumentScanner.kt`,
   `io.github.thezupzup.linthra/saf`). A repo-wide sweep found **no** `Bluetooth`
   API use, **no** `AUDIO_BECOMING_NOISY` `BroadcastReceiver`, **no** custom audio
-  focus, and **no** `BLUETOOTH*` permission (which is correct — `MediaSession`
+  focus, and **no** `BLUETOOTH*` permission (which is correct - `MediaSession`
   routing does not require it).
 - **Standard media routing.** `just_audio` is built with the default
   `androidApplyAudioAttributes: true`, so playback carries
   `usage = media, contentType = music` attributes. Android's audio framework uses
-  those to route to whatever output is active — classic A2DP, **LE Audio**, a car's
-  audio, or Android Auto — with no app involvement. LE Audio is an OS-level
+  those to route to whatever output is active - classic A2DP, **LE Audio**, a car's
+  audio, or Android Auto - with no app involvement. LE Audio is an OS-level
   output-routing change; an app that uses standard media attributes + `MediaSession`
   (as Linthra does) needs no LE-specific code.
 - **Standard session & service.** `MainActivity` extends `AudioServiceActivity`;
@@ -218,7 +218,7 @@ that from turning into CPU churn:
 
 No widget watches the whole `playbackStateProvider`; every consumer uses
 `.select(...)` for the exact field it needs. So the ~4 Hz position updates rebuild
-only the progress bar and (when open) the synced-lyrics list — not the whole
+only the progress bar and (when open) the synced-lyrics list - not the whole
 now-playing screen. Those rebuilds happen only while that screen is foregrounded.
 
 ### Per-state CPU assessment
@@ -226,7 +226,7 @@ now-playing screen. Those rebuilds happen only while that screen is foregrounded
 | State | Assessment |
 | --- | --- |
 | Idle app open | No playback timers; UI is event-driven. |
-| App background idle (paused) | Position flush cancelled; no cast poll; no app timers — **no periodic wake-ups**. (Manual: confirm over 30 min.) |
+| App background idle (paused) | Position flush cancelled; no cast poll; no app timers - **no periodic wake-ups**. (Manual: confirm over 30 min.) |
 | Local playback | CPU is busy decoding regardless; the ~4 Hz flush + ≤1 Hz session push are negligible on top. |
 | Streaming playback | As local, plus network buffering tuned for resilience (`_streamBuffering`); preload warms only the immediate next track, sequentially. |
 | Paused playback | Engine idle; flush timer stopped; foreground service demoted (`androidStopForegroundOnPause`); wake locks released. |
@@ -259,14 +259,14 @@ No runtime/playback code is modified.
 Added to `test/core/services/linthra_audio_handler_test.dart`, group
 **"Bluetooth / car media-session surface"**:
 
-- **stable transport capabilities are advertised even at a queue boundary** —
+- **stable transport capabilities are advertised even at a queue boundary** -
   asserts `systemActions` always contains `seek`, `skipToNext`, `skipToPrevious`,
   and `skipToQueueItem` for a single-track queue, so a Bluetooth device / head unit
   that caches capabilities at connect time keeps Next/Previous live.
-- **artwork is mirrored into the now-playing media item when the track has it** —
+- **artwork is mirrored into the now-playing media item when the track has it** -
   asserts `mediaItem.artUri` equals the track's `artworkUri` when present and is
   `null` when absent ("artwork when available").
-- **the stop control is always offered to Bluetooth/notification** — asserts
+- **the stop control is always offered to Bluetooth/notification** - asserts
   `MediaControl.stop` is present while playing and while paused.
 
 These complement the existing tests for transport forwarding, metadata, position

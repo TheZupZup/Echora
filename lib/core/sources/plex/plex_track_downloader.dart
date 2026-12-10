@@ -11,9 +11,9 @@ import 'plex_track_mapper.dart';
 
 /// The [RemoteTrackDownloader] for Plex tracks.
 ///
-/// Resolves the authenticated download URL only at fetch time — through the live
+/// Resolves the authenticated download URL only at fetch time - through the live
 /// signed-in [PlexDownloadSource], read via a getter so signing in or out is
-/// picked up without a rebuild — then fetches the bytes over HTTP. The URL, and
+/// picked up without a rebuild - then fetches the bytes over HTTP. The URL, and
 /// the `X-Plex-Token` woven into its query, never leave [fetch]: not stored, not
 /// returned, and not placed in any thrown error (a transport failure is
 /// re-raised as a generic message so a `ClientException` carrying the tokenized
@@ -25,8 +25,8 @@ import 'plex_track_mapper.dart';
 ///
 /// The session check and URL resolution run *before* the transport try-block, so
 /// a typed, token-free `PlexException` from them (expired token, unreachable
-/// server, a vanished item) surfaces as-is — exactly as the play path surfaces
-/// it — rather than being flattened to the generic transport message.
+/// server, a vanished item) surfaces as-is - exactly as the play path surfaces
+/// it - rather than being flattened to the generic transport message.
 class PlexTrackDownloader implements RemoteTrackDownloader {
   PlexTrackDownloader(this._source, {http.Client? httpClient})
       : _client = httpClient ?? http.Client();

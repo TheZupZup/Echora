@@ -1,7 +1,7 @@
 import 'package:linthra/core/sources/local/saf_document_lister.dart';
 
 /// A [SafDocumentLister] that returns a canned [SafScanResult], reports SAF
-/// traversal unavailable, or throws an arbitrary error — so content-URI
+/// traversal unavailable, or throws an arbitrary error - so content-URI
 /// scanning can be driven without a device or a platform channel.
 ///
 /// [documents] are the audio documents the native walk would return; pass

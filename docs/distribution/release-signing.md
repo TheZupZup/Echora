@@ -14,9 +14,9 @@ this relates to F-Droid.
 `android/app/build.gradle` resolves the release signing config at build time
 from one of two sources, in this order of precedence:
 
-1. **Environment variables** — used by CI. The release workflow decodes a
+1. **Environment variables** - used by CI. The release workflow decodes a
    keystore from a secret and exports its path.
-2. **`android/key.properties`** — a git-ignored file for local release builds.
+2. **`android/key.properties`** - a git-ignored file for local release builds.
 
 | Purpose          | Environment variable        | `key.properties` key |
 | ---------------- | --------------------------- | -------------------- |
@@ -25,7 +25,7 @@ from one of two sources, in this order of precedence:
 | Key alias        | `LINTHRA_KEY_ALIAS`         | `keyAlias`           |
 | Key password     | `LINTHRA_KEY_PASSWORD`      | `keyPassword`        |
 
-If — and only if — all four values are present **and** the keystore file
+If - and only if - all four values are present **and** the keystore file
 exists, the release build is signed with that key. Otherwise the build falls
 back to the **debug** key so `flutter run --release` still works. Debug-signed
 release builds are **not** real releases and must never be distributed as such.
@@ -68,7 +68,7 @@ Artifacts are named with the version (tag) and signing label, e.g.
 be confused with a production release. They are uploaded as workflow artifacts
 (`linthra-<signing>-apk` / `linthra-<signing>-aab`). On a tag build the
 `versionName`/`versionCode` baked into the APK/AAB (and the in-app version) are
-derived from the tag — see
+derived from the tag - see
 [release-process.md §1](release-process.md#1-versioning-model). Signing is
 independent of this and unchanged.
 
@@ -97,7 +97,7 @@ independent of this and unchanged.
 
 A release keystore is a long-lived secret. Generate it once, back it up
 securely (a password manager or offline encrypted storage), and reuse it for
-every release — Android will reject an update signed by a different key.
+every release - Android will reject an update signed by a different key.
 
 ```sh
 keytool -genkey -v \
@@ -114,7 +114,7 @@ password manager.
 
 For a **local** release build, create `android/key.properties` (git-ignored).
 A committed, secret-free template is provided at
-[`android/key.properties.example`](../../android/key.properties.example) — copy it
+[`android/key.properties.example`](../../android/key.properties.example) - copy it
 and fill in your own values:
 
 ```sh
@@ -143,7 +143,7 @@ covered by `android/.gitignore` (`key.properties`, `**/*.keystore`,
 
 Rotate if the key may be compromised, or as routine hygiene. Note that for a
 given app **identity on a store**, the signing key generally cannot be changed
-freely once published — plan rotation carefully.
+freely once published - plan rotation carefully.
 
 1. Generate a **new** keystore with the steps in §4 (use a fresh file name,
    alias, and passwords; keep the old one until rotation is verified).
@@ -160,7 +160,7 @@ freely once published — plan rotation carefully.
    procedure:
    - **Play Store:** if Play App Signing is enabled, rotate the *upload* key via
      the Play Console; the app signing key is managed by Google.
-   - **F-Droid:** F-Droid signs with its own key (see §6) — rotating our key
+   - **F-Droid:** F-Droid signs with its own key (see §6) - rotating our key
      does not change F-Droid-distributed artifacts.
 
 ## 6. F-Droid signing considerations
@@ -175,7 +175,7 @@ freely once published — plan rotation carefully.
   same version have **different signatures** and cannot be cross-installed as
   updates of each other. This is expected; document it clearly for users.
   (Debug-signed artifacts attached to an alpha/beta/rc pre-release are signed
-  with the Android **debug** key and are for testing only — never for F-Droid or
+  with the Android **debug** key and are for testing only - never for F-Droid or
   any store.)
 - **Reproducible builds (optional, advanced).** F-Droid supports verifying that
   a developer-signed binary matches what it builds from source, but that

@@ -15,7 +15,7 @@ import 'library_rules.dart';
 /// off, so it stays name-based. Album grouping, however, prefers a track's own
 /// [Track.albumId] when the source reported one (see [albumIdForTrack]), so
 /// tracks belonging to the same source album stay grouped together even when
-/// their per-track [Track.artistName] differs — e.g. one track is a
+/// their per-track [Track.artistName] differs - e.g. one track is a
 /// collaboration/feature and another isn't. Sources with no stable album id
 /// (local files, or a source that didn't report one for a given track) fall
 /// back to name-based grouping, same as before.
@@ -25,13 +25,13 @@ import 'library_rules.dart';
 /// feature). Grouping keys fold case and common accents, so they never
 /// split one album/artist into two. Album identity, from most to least
 /// specific:
-///  1. [Track.albumId] — a source-reported, provider-namespaced stable id
+///  1. [Track.albumId] - a source-reported, provider-namespaced stable id
 ///     (e.g. `jellyfin:al-1`), when present. This is the only tier that can
 ///     group tracks with different [Track.artistName] values into one album.
-///  2. `albumName + albumArtistName` — when the source has no stable id but
+///  2. `albumName + albumArtistName` - when the source has no stable id but
 ///     does report a distinct album-artist, e.g. Subsonic without ID3
 ///     browsing.
-///  3. `albumName + artistName` — the original fallback, so two different
+///  3. `albumName + artistName` - the original fallback, so two different
 ///     artists' "Greatest Hits" still stay distinct without either signal.
 /// Tracks with no album title (and no [Track.albumId]) fold into one "Unknown
 /// Album" *per artist*, keyed exactly like [artistIdForTrack], so an artist
@@ -39,7 +39,7 @@ import 'library_rules.dart';
 /// tier's key is prefixed so ids from different tiers can never collide with
 /// one another. All ordering uses total comparators (every tie
 /// broken down to the stable id), so a given catalog always produces the exact
-/// same order — sorting is predictable and stable.
+/// same order - sorting is predictable and stable.
 
 /// Display label for tracks with no album metadata.
 const String kUnknownAlbum = 'Unknown Album';
@@ -59,12 +59,12 @@ String? _nonBlank(String? value) {
 
 /// The stable album id [track] belongs to, tried in order:
 ///
-///  1. [Track.albumId], when the source reported one — encoded behind an
+///  1. [Track.albumId], when the source reported one - encoded behind an
 ///     `id:` tier prefix so it can never collide with a name-derived key from
 ///     tier 2/3 even if the raw strings happened to match.
 ///  2. `albumName + albumArtistName`, behind an `aa:` tier prefix, when the
 ///     source has no stable id but does report a distinct album artist.
-///  3. `albumName + artistName`, behind an `ar:` tier prefix — the original
+///  3. `albumName + artistName`, behind an `ar:` tier prefix - the original
 ///     name-only fallback.
 ///
 /// A track with no album title (and no [Track.albumId]) has no album to name,

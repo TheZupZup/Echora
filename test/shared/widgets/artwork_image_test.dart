@@ -111,7 +111,7 @@ void main() {
         () {
       // No resolver installed → the reference can't be turned into a real URL.
       // It still yields a NetworkImage (of the unloadable reference), which the
-      // caller's errorBuilder turns into the calm placeholder — never a crash.
+      // caller's errorBuilder turns into the calm placeholder - never a crash.
       final provider = artworkImageProvider(Uri.parse('subsonic-cover:al-123'));
       expect(provider, isA<NetworkImage>());
       expect((provider as NetworkImage).url, 'subsonic-cover:al-123');
@@ -121,7 +121,7 @@ void main() {
   // The regression guard: install the *exact* resolver main() installs (the
   // real SubsonicArtwork.resolve bound to a session) and prove that adding the
   // Subsonic cover path did not change how Jellyfin network covers or local
-  // file: covers are loaded — they are byte-for-byte what they were before.
+  // file: covers are loaded - they are byte-for-byte what they were before.
   group(
       'the production Subsonic resolver leaves Jellyfin + local covers '
       'unchanged', () {
@@ -220,7 +220,7 @@ void main() {
 
     test(
         'signed out of Plex, a plex-thumb reference falls back to the raw '
-        'reference (the placeholder path) — never a stale URL', () {
+        'reference (the placeholder path) - never a stale URL', () {
       installChain(subsonic: _subsonicSession, plex: null);
 
       final provider = artworkImageProvider(
@@ -229,7 +229,7 @@ void main() {
 
       // Unresolved references load as a NetworkImage of the unloadable
       // reference itself; the caller's errorBuilder shows the placeholder.
-      // No token, no server address — nothing stale to leak.
+      // No token, no server address - nothing stale to leak.
       expect(provider, isA<NetworkImage>());
       final String url = (provider as NetworkImage).url;
       expect(url, 'plex-thumb:/library/metadata/123/thumb/1670000000');
@@ -274,7 +274,7 @@ void main() {
   });
 
   // Issue #356: persistent artwork caching. No [ArtworkDiskCache] installed is
-  // covered by every group above (they never install one) — this group covers
+  // covered by every group above (they never install one) - this group covers
   // the seam's behaviour once one *is* installed.
   group('artworkImageProvider with an installed disk cache', () {
     late Directory dir;
@@ -287,7 +287,7 @@ void main() {
       if (await dir.exists()) await dir.delete(recursive: true);
     });
 
-    test('a cache hit returns a FileImage — no NetworkImage, no resolver call',
+    test('a cache hit returns a FileImage - no NetworkImage, no resolver call',
         () async {
       bool resolverCalled = false;
       installArtworkReferenceResolver((Uri ref) {
@@ -320,7 +320,7 @@ void main() {
 
       final provider = artworkImageProvider(key);
 
-      // The render itself is unaffected by the miss — same type, same URL as
+      // The render itself is unaffected by the miss - same type, same URL as
       // with no disk cache installed at all.
       expect(provider, isA<NetworkImage>());
       expect((provider as NetworkImage).url, key.toString());

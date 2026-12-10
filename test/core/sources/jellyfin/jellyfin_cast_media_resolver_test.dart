@@ -61,7 +61,7 @@ void main() {
 
       final media = await resolver.resolve(_jellyfinTrack);
 
-      // The receiver fetches this URL itself, so the token must be in it — that
+      // The receiver fetches this URL itself, so the token must be in it - that
       // is the whole point of resolving at cast time rather than storing a URL.
       expect(media.url.scheme, 'https');
       expect(media.url.queryParameters['api_key'], 'TOKEN123');

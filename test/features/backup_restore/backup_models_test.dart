@@ -159,7 +159,7 @@ void main() {
       expect(backup.servers.single, isA<JellyfinBackupServer>());
       expect(backup.preferences.defaultProvider, 'jellyfin');
       expect(backup.preferences.cache?.maxBytes, 5368709120);
-      // The unknown keys are gone — not re-emitted on a known type's toJson.
+      // The unknown keys are gone - not re-emitted on a known type's toJson.
       expect(backup.servers.single.toJson().containsKey('futureServerField'),
           isFalse);
     });
@@ -329,7 +329,7 @@ void main() {
           'formatVersion': 1,
           'servers': <Object>[],
           'preferences': <String, dynamic>{
-            // Wrong types throughout — each should be ignored, none should crash.
+            // Wrong types throughout - each should be ignored, none should crash.
             'defaultProvider': 123,
             'preferredSourceOrder': 'jellyfin',
             'cache': <String, dynamic>{'maxBytes': 'huge'},

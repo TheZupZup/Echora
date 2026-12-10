@@ -19,7 +19,7 @@ void main() {
       );
     });
 
-    test('mobile hosts do not — a detach there can be a backgrounded app', () {
+    test('mobile hosts do not - a detach there can be a backgrounded app', () {
       expect(
         PlatformShutdownPolicy.shutsDownOnDetached(HostPlatform.android),
         isFalse,

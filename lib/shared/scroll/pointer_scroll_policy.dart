@@ -50,7 +50,7 @@ double scrollDeltaAlong(Axis axis, Offset scrollDelta) => switch (axis) {
       Axis.vertical => scrollDelta.dy,
     };
 
-/// Whether [scrollDelta] moved only across [axis] — a sideways wheel or
+/// Whether [scrollDelta] moved only across [axis] - a sideways wheel or
 /// trackpad flick over a vertical surface, or a vertical one over a horizontal
 /// surface.
 bool isCrossAxisOnly(Axis axis, Offset scrollDelta) {
@@ -61,7 +61,7 @@ bool isCrossAxisOnly(Axis axis, Offset scrollDelta) {
 
 /// Turns a stream of scroll deltas into whole wheel notches.
 ///
-/// A control with a handful of steps — volume, a seek position — cannot take
+/// A control with a handful of steps - volume, a seek position - cannot take
 /// its input raw. A mouse wheel delivers one [wheelNotchExtent] jump per click,
 /// but a trackpad delivers the *same gesture* as dozens of small deltas, so a
 /// control that steps once per event jumps a notch per event and a two-finger
@@ -74,7 +74,7 @@ bool isCrossAxisOnly(Axis axis, Offset scrollDelta) {
 /// a carried half-notch upward must not eat the first notch of a downward
 /// scroll, which would read as the control ignoring the input. A [reset] from
 /// the call site, when the pointer leaves. And a gap of [gestureGap] between
-/// events — see there for why a trackpad needs one.
+/// events - see there for why a trackpad needs one.
 class WheelNotches {
   WheelNotches({this.notchExtent = wheelNotchExtent})
       : assert(notchExtent > 0, 'a notch has to have a size');
@@ -88,11 +88,11 @@ class WheelNotches {
   /// A trackpad has no "I let go" in a scroll event: fingers lifting look
   /// exactly like a pause. Without a boundary, a swipe that stopped a third of
   /// the way into a notch keeps that third forever, and a separate small swipe
-  /// minutes later completes it — so the first gesture did nothing and the
+  /// minutes later completes it - so the first gesture did nothing and the
   /// second moved the control by something it had not earned.
   ///
   /// Half a second is the compromise. Long enough that scrolling slowly on
-  /// purpose — a few events a second while aiming at a level — keeps adding
+  /// purpose - a few events a second while aiming at a level - keeps adding
   /// up, short enough that two gestures a person would call separate always
   /// are. A mouse is unaffected either way: every click is a whole notch, so
   /// there is never a remainder to drop.
@@ -136,8 +136,8 @@ class WheelNotches {
     return notches;
   }
 
-  /// Forgets a partial notch. Call this when the gesture is over — the pointer
-  /// left the control, or the control was let go — so the next one starts from
+  /// Forgets a partial notch. Call this when the gesture is over - the pointer
+  /// left the control, or the control was let go - so the next one starts from
   /// zero rather than from someone else's leftovers.
   void reset() {
     _carried = 0.0;

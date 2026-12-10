@@ -1,30 +1,30 @@
 #!/usr/bin/env bash
 #
-# check_secrets.sh — a lightweight, offline secret & privacy scan.
+# check_secrets.sh - a lightweight, offline secret & privacy scan.
 #
 # This is a guardrail, not a vault scanner: it catches the *obvious* mistakes
 # (a committed keystore, a pasted private key, an API token, a diagnostics
 # snapshot with a real server URL) before they reach a PR or a release. It is
 # deliberately:
 #
-#   * Offline — no network calls, no downloads, no external services.
-#   * Dependency-free — pure bash + git/grep, nothing to install.
-#   * Fast — it scans only tracked files (git ls-files), skipping binaries.
-#   * Local-twin — the CI "secret-scan" job runs exactly this script, so a
+#   * Offline - no network calls, no downloads, no external services.
+#   * Dependency-free - pure bash + git/grep, nothing to install.
+#   * Fast - it scans only tracked files (git ls-files), skipping binaries.
+#   * Local-twin - the CI "secret-scan" job runs exactly this script, so a
 #     contributor sees the same result with `./scripts/check_secrets.sh`.
 #
 # It checks three things:
 #
-#   1. Forbidden files — a tracked file whose name marks it as a secret
+#   1. Forbidden files - a tracked file whose name marks it as a secret
 #      (.env, *.keystore/*.jks, *.pem/*.key/*.p12, an SSH private key,
 #      key.properties, a Play service-account JSON, …). `*.example` /
 #      `*.sample` / `*.template` placeholders are allowed.
-#   2. Secret content — high-signal secret *formats* anywhere in tracked text
+#   2. Secret content - high-signal secret *formats* anywhere in tracked text
 #      (a PEM "BEGIN … PRIVATE KEY" block, a GitHub/Slack/AWS/Google token).
 #      The patterns are specific on purpose so they do NOT flag the redaction
 #      test inputs (e.g. `?api_key=secret`, `user:pass@…`) the diagnostics
 #      suite deliberately carries.
-#   3. Diagnostics privacy — any committed diagnostics *fixture/snapshot* must
+#   3. Diagnostics privacy - any committed diagnostics *fixture/snapshot* must
 #      not carry a real private URL, credential, token, or home path. Reserved
 #      example hosts (example.com, localhost, RFC1918, TEST-NET) are allowed.
 #
@@ -53,7 +53,7 @@ note()  { printf '%s\n' "$*"; }
 fail()  { findings=$((findings + 1)); printf '%s%s%s\n' "$RED" "$*" "$RESET"; }
 header(){ printf '\n%s==> %s%s\n' "$BOLD" "$*" "$RESET"; }
 
-# Tracked files only — deterministic and fast. NUL-separated for odd names.
+# Tracked files only - deterministic and fast. NUL-separated for odd names.
 mapfile -d '' -t TRACKED < <(git ls-files -z 2>/dev/null)
 if [ "${#TRACKED[@]}" -eq 0 ]; then
   note "WARNING: no tracked files found (not a git checkout?). Nothing to scan."
@@ -123,7 +123,7 @@ fi
 rm -f /tmp/linthra_secret_hits
 
 # ----------------------------------------------------------------------------
-# 3. Diagnostics privacy — only committed fixture/snapshot artifacts, never the
+# 3. Diagnostics privacy - only committed fixture/snapshot artifacts, never the
 #    unit-test sources (which carry redaction inputs on purpose). The runtime
 #    redaction itself is unit-tested in test/core/diagnostics/.
 # ----------------------------------------------------------------------------
@@ -173,7 +173,7 @@ fi
 # ----------------------------------------------------------------------------
 header "Summary"
 if [ "$findings" -eq 0 ]; then
-  note "  ${BOLD}Secret/privacy scan passed — no obvious secrets or private data.${RESET}"
+  note "  ${BOLD}Secret/privacy scan passed - no obvious secrets or private data.${RESET}"
   exit 0
 fi
 fail "  Secret/privacy scan FAILED with $findings finding(s) above."

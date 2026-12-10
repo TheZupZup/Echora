@@ -1,17 +1,17 @@
 /// A provider-neutral remote playback command: one transport action a remote
 /// controller has asked Linthra to perform on whatever is playing now.
 ///
-/// Remote controllers speak very different wire protocols — Plex's Companion
+/// Remote controllers speak very different wire protocols - Plex's Companion
 /// `/player/playback/*` requests, a Jellyfin control WebSocket's
-/// `PlaystateCommand` messages — but they all reduce to the same small set of
+/// `PlaystateCommand` messages - but they all reduce to the same small set of
 /// transport intents. Each provider's `RemoteControlReceiver` maps its protocol
 /// onto these neutral commands, and `RemoteControlService` maps these onto the
 /// existing `PlaybackController`, so a remote command takes exactly the same
 /// path as the user tapping the matching on-screen control.
 ///
 /// The set is deliberately closed to **transport only**: there is no command
-/// that reads, creates, edits, or deletes anything in the library — no
-/// playlist, favorite, rating, or catalog mutation — so by construction remote
+/// that reads, creates, edits, or deletes anything in the library - no
+/// playlist, favorite, rating, or catalog mutation - so by construction remote
 /// control can never reach past play/pause/skip/seek into the user's library.
 sealed class RemoteCommand {
   const RemoteCommand();
@@ -39,7 +39,7 @@ final class RemotePause extends RemoteCommand {
   int get hashCode => runtimeType.hashCode;
 }
 
-/// Toggle between playing and paused — what most controllers send for a single
+/// Toggle between playing and paused - what most controllers send for a single
 /// play/pause button. [RemoteControlService] consults the live playback state
 /// to decide which way to flip.
 final class RemotePlayPause extends RemoteCommand {

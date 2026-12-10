@@ -8,7 +8,7 @@ the thing worth testing is that it says no when it should. Real APKs are 25-70 M
 and cannot be built here, so every case is a synthetic archive: a zip or a
 tarball holding a `libapp.so` that is a few hundred bytes of made-up snapshot
 with (or without) the markers the script looks for. That is exactly the surface
-the script reads — it searches bytes for strings — so a fixture is a faithful
+the script reads - it searches bytes for strings - so a fixture is a faithful
 stand-in, and it keeps the tests independent of Linthra's current version, the
 Flutter SDK, and the network.
 
@@ -48,7 +48,7 @@ def _load(name: str, filename: str):
 
 verifier = _load("verify_release_containment", "verify_release_containment.py")
 
-MESSAGE = "Casting is off — everything else works."
+MESSAGE = "Casting is off - everything else works."
 
 # Filler around the markers, so a fixture payload looks like what the script
 # really reads: a blob where the strings sit among unrelated bytes.
@@ -286,7 +286,7 @@ class FlatpakBundleTest(unittest.TestCase):
     """The Flatpak release bundle (#618) is read like every other artifact.
 
     A real `.flatpak` is an OSTree static delta produced by a full
-    flatpak-builder run, so what is faked here is the unpacking — the same seam
+    flatpak-builder run, so what is faked here is the unpacking - the same seam
     the script itself uses, scripts/flatpak_bundle.py's `extract_bundle`. The
     payload it finds afterwards is the ordinary synthetic `libapp.so` every
     other case uses, because that is all the containment check ever reads.
@@ -326,7 +326,7 @@ class FlatpakBundleTest(unittest.TestCase):
         record = verifier.verify_artifact(artifact, MESSAGE)
 
         # The digest is of the bundle a user downloads, not of the payload
-        # unpacked out of it — that is the whole point of hashing here.
+        # unpacked out of it - that is the whole point of hashing here.
         self.assertEqual(record["artifact"], "Linthra-v0.2.7-x86_64.flatpak")
         self.assertEqual(
             record["sha256"],

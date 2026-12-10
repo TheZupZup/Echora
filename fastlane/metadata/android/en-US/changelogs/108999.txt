@@ -1,4 +1,4 @@
-Linthra 0.1.8 — visual polish & Jellyfin stability.
+Linthra 0.1.8 - visual polish & Jellyfin stability.
 
 A polish and stability release, plus optional community links.
 
@@ -23,7 +23,7 @@ Community (optional):
 
 Notes:
 - Linthra remains free and open source, and works on its own.
-- The Support screen stays optional and cosmetic — no gating, no
+- The Support screen stays optional and cosmetic - no gating, no
   telemetry, no billing SDK, no required account.
 
 No ads. No tracking. No locked features.

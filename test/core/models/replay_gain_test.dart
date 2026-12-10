@@ -17,7 +17,7 @@ void main() {
 
     test('a positive gain cannot amplify past full (attenuation only)', () {
       // +6 dB would be ~2.0 linear, but just_audio can't amplify, so it's
-      // clamped to 1.0 — a quiet track plays at its original level.
+      // clamped to 1.0 - a quiet track plays at its original level.
       expect(const ReplayGain(trackGainDb: 6.0).linearVolume(), 1.0);
     });
 

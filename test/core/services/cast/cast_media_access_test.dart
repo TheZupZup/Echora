@@ -14,7 +14,7 @@ import 'package:linthra/core/sources/subsonic/subsonic_cast_media_resolver.dart'
 /// pleasant lie: a source that claims to hand over a scoped capability when its
 /// server issues nothing of the sort, or a default that treats an undeclared
 /// source as harmless. Neither Jellyfin nor Subsonic supports a per-item
-/// capability today, and the tests say so on purpose — when one of them gains
+/// capability today, and the tests say so on purpose - when one of them gains
 /// one, this file is where the change shows up.
 void main() {
   const Track jellyfinTrack =
@@ -99,7 +99,7 @@ void main() {
       // the server to invalidate it. Subsonic's credential is derived from the
       // password, so only changing that password invalidates a kept copy.
       // Saying "until you sign out" would be the comfortable answer and the
-      // wrong one — this model exists to avoid exactly that.
+      // wrong one - this model exists to avoid exactly that.
       for (final CastMediaAccess access in <CastMediaAccess>[
         JellyfinCastMediaResolver.access,
         SubsonicCastMediaResolver.access,

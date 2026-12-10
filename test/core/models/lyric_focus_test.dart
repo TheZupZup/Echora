@@ -47,7 +47,7 @@ void main() {
 
     test('before the first timed line nothing is highlighted', () {
       // Lyrics.activeLineIndex reports -1 during an instrumental intro. Every
-      // line must then read the same — inventing an "active" line would be a
+      // line must then read the same - inventing an "active" line would be a
       // lie about where playback is.
       for (final int index in <int>[0, 1, 2, 9]) {
         expect(

@@ -55,8 +55,8 @@ class PlaybackHistoryController extends Notifier<PlaybackHistory> {
 ///
 /// **Instantiated at bootstrap, not by the UI.** The controller's state stream
 /// is a plain broadcast stream with no replay, so the recorder only sees what
-/// happens after it subscribes. Left to the queue pane to create — the pane
-/// starts closed — nothing would be recorded until the listener first opened
+/// happens after it subscribes. Left to the queue pane to create - the pane
+/// starts closed - nothing would be recorded until the listener first opened
 /// it, and the list they opened it to read would be empty. `bootstrapApplication`
 /// reads this alongside the other side-effect-only services so recording starts
 /// with the app. Off desktop [PlaybackHistoryController.build] still creates no
@@ -82,7 +82,7 @@ final playbackHistoryProvider =
 ///    the ordinary play path.
 ///
 /// Either way the source is resolved fresh through the normal resolver and its
-/// fallbacks — the history holds a catalog [Track] and nothing else, so there
+/// fallbacks - the history holds a catalog [Track] and nothing else, so there
 /// is no stale stream URL to reuse even in principle.
 Future<void> playFromRecentHistory(WidgetRef ref, Track track) {
   final PlaybackController controller = ref.read(playbackControllerProvider);

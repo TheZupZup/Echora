@@ -16,7 +16,7 @@ import 'plex_reply.dart';
 /// The real [PlexClient], backed by `package:http`.
 ///
 /// The only file in the app that talks to a Plex Media Server over HTTP: it sets
-/// the `Accept: application/json` header (Plex defaults to XML — see
+/// the `Accept: application/json` header (Plex defaults to XML - see
 /// docs/servers/plex.md → Risks), the `X-Plex-Token` header, the [PlexClientIdentity]
 /// headers, and hands each body to the Rust core to read (`plex_reply.dart`).
 /// The token-bearing stream/art URLs are built elsewhere ([PlexEndpoints]);
@@ -161,7 +161,7 @@ class HttpPlexClient implements PlexClient {
       token,
     );
     if (container.metadata.isEmpty) {
-      // A 200 Plex envelope that carried no item — a shape we can't use.
+      // A 200 Plex envelope that carried no item - a shape we can't use.
       throw PlexException.unsupportedResponse();
     }
     return container.metadata.first;
@@ -187,7 +187,7 @@ class HttpPlexClient implements PlexClient {
     if (stream == null) return null;
 
     // Step 2: fetch the stream's content and parse it. A 404 means the content
-    // has gone missing — treated as "no lyrics" too, never a hard failure.
+    // has gone missing - treated as "no lyrics" too, never a hard failure.
     final Uint8List? body = await _getLyricBody(
       PlexEndpoints.lyricStream(baseUrl, streamKey: stream.key),
       token,
@@ -219,7 +219,7 @@ class HttpPlexClient implements PlexClient {
     // Same transport + status mapping as every API call (token in the header,
     // never the URL), but the body is deliberately not parsed: PMS answers a
     // timeline report with a small (often empty, sometimes XML) body that
-    // carries nothing Linthra needs — a 2xx alone means the report landed.
+    // carries nothing Linthra needs - a 2xx alone means the report landed.
     final http.Response response = await _send(
       () => _client.get(uri, headers: _headers(token)),
     );
@@ -227,7 +227,7 @@ class HttpPlexClient implements PlexClient {
   }
 
   /// GETs [uri] with the auth + identity headers, checks the status, and reads
-  /// a JSON `MediaContainer` envelope — throwing [PlexException.notPlex] when the
+  /// a JSON `MediaContainer` envelope - throwing [PlexException.notPlex] when the
   /// body isn't a Plex `MediaContainer` (missing envelope, or non-JSON/XML).
   ///
   /// The read runs on a background thread for bodies at or above
@@ -268,7 +268,7 @@ class HttpPlexClient implements PlexClient {
     return reply;
   }
 
-  /// GETs a lyric stream's content, returning its body — or `null` on a 404
+  /// GETs a lyric stream's content, returning its body - or `null` on a 404
   /// (the content is gone: "no lyrics", not a failure). Other non-2xx statuses
   /// throw the usual [PlexException].
   Future<Uint8List?> _getLyricBody(Uri uri, String token) async {
@@ -296,7 +296,7 @@ class HttpPlexClient implements PlexClient {
   /// [PlexException.notReachable].
   ///
   /// Security: the low-level error text could in principle contain a URL, so it
-  /// is **never** echoed into the thrown message — only the static, token-free
+  /// is **never** echoed into the thrown message - only the static, token-free
   /// factory is used.
   Future<http.Response> _send(Future<http.Response> Function() request) async {
     try {
@@ -313,7 +313,7 @@ class HttpPlexClient implements PlexClient {
 
   /// Maps an HTTP status to a [PlexException], as the Rust core judges it.
   /// 2xx passes; everything else throws before the body is parsed, so error
-  /// handling never depends on — or echoes — response content.
+  /// handling never depends on - or echoes - response content.
   void _checkStatus(http.Response response) {
     final PlexException? problem =
         plexStatusProblem(PlexCall.server, response.statusCode);

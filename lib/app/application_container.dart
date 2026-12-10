@@ -53,7 +53,7 @@ import '../features/player/player_providers.dart';
 import '../features/player/song_origins_binding.dart';
 import '../features/settings/jellyfin/jellyfin_availability_controller.dart';
 
-/// Production [ProviderContainer] overrides — the same list `main()` applies
+/// Production [ProviderContainer] overrides - the same list `main()` applies
 /// before bootstrap. Tests build their own override list and may include these
 /// selectively; they are extracted so the real startup graph can be wired
 /// without calling `runApp`.

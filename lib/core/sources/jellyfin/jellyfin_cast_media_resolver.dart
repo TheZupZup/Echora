@@ -14,7 +14,7 @@ import 'jellyfin_track_mapper.dart';
 /// [JellyfinStreamSource.resolvePlayableUri]), so the cast URL is minted on
 /// demand at cast time, with the token woven in by the source and never stored
 /// on the track or in the catalog. The receiver fetches that URL directly, so a
-/// Jellyfin track casts as a live stream — including one that also has an
+/// Jellyfin track casts as a live stream - including one that also has an
 /// offline copy, since a receiver can't read the on-device file but can reach
 /// the server.
 ///
@@ -36,8 +36,8 @@ class JellyfinCastMediaResolver implements CastMediaResolver {
 
   /// What casting a Jellyfin track hands over.
   ///
-  /// Jellyfin authenticates a stream request with the session's access token —
-  /// the same token the app uses for everything else — carried in the URL's
+  /// Jellyfin authenticates a stream request with the session's access token -
+  /// the same token the app uses for everything else - carried in the URL's
   /// `api_key`, because that is the only authentication its stream endpoint
   /// accepts for a client that is not sending headers. There is no per-item
   /// signed URL, no scoped download token, and no server-side expiry to ask for

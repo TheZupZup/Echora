@@ -52,7 +52,7 @@ final notificationPermissionProvider = Provider<NotificationPermission>((ref) {
 /// engine's platform-brightness signal and repaints live whenever that signal
 /// changes, via the same `WidgetsBindingObserver.didChangePlatformBrightness`
 /// path on every platform. Linthra never reads that signal itself and never
-/// shells out to `gsettings`, D-Bus, or a GNOME/KDE-specific command — there is
+/// shells out to `gsettings`, D-Bus, or a GNOME/KDE-specific command - there is
 /// deliberately no Linux-only theme code; Light, Dark, and System all resolve
 /// through this one shared path on Android and Linux alike.
 ///
@@ -61,7 +61,7 @@ final notificationPermissionProvider = Provider<NotificationPermission>((ref) {
 /// preference (`flutter/engine`'s `fl_settings.cc`, via the XDG desktop portal
 /// or a GNOME GSettings fallback) and pushes live changes the same way Android
 /// does. That native bridge is outside this app's code and isn't independently
-/// exercised by Linthra's widget tests — see docs/linux/desktop.md's
+/// exercised by Linthra's widget tests - see docs/linux/desktop.md's
 /// "Light/Dark/System theme" row for what is and isn't verified.
 class LinthraApp extends ConsumerStatefulWidget {
   const LinthraApp({super.key, this.lifecycle});
@@ -115,7 +115,7 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
         state == AppLifecycleState.inactive) {
       if (state != AppLifecycleState.inactive) {
         // The UI is off screen. Background work that only serves the visible UI
-        // stands down here — with playback keeping the isolate alive, a poll
+        // stands down here - with playback keeping the isolate alive, a poll
         // nobody can see is a pure wake-up. Playback itself is untouched.
         ref.read(appVisibilityProvider.notifier).onHidden();
       }
@@ -158,7 +158,7 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
     if (state == AppLifecycleState.detached) {
       // Desktop only. On Android `detached` also fires when the Activity is
       // destroyed while `audio_service` keeps playing in a foreground service,
-      // so shutting down here would stop background audio — see
+      // so shutting down here would stop background audio - see
       // [PlatformShutdownPolicy].
       final HostPlatform host = ref.read(hostPlatformProvider);
       if (PlatformShutdownPolicy.shutsDownOnDetached(host)) {
@@ -261,7 +261,7 @@ class _LinthraAppState extends ConsumerState<LinthraApp>
       routerConfig: router,
       // Keyboard shortcuts wrap the router rather than living inside the
       // navigation shell. Key events travel up from whatever holds focus, so a
-      // binding under the shell would be invisible to routes pushed over it —
+      // binding under the shell would be invisible to routes pushed over it -
       // Now Playing above all, which is where opening a song from quick search
       // lands you. Here every route is a descendant.
       builder: (BuildContext context, Widget? child) => LinthraShortcuts(

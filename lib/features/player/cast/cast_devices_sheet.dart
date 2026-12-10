@@ -15,11 +15,11 @@ import 'cast_providers.dart';
 /// The cast target picker, opened from the now-playing [CastButton].
 ///
 /// It renders honestly from [castStateProvider]: when casting is unavailable it
-/// shows a calm explanation rather than an empty or fake device list — the
+/// shows a calm explanation rather than an empty or fake device list - the
 /// platform has no backend, or (with a [CastState.message]) casting is
 /// temporarily withheld by the security containment.
 /// When a real backend lands, the same sheet lists discovered devices and lets
-/// the user connect/disconnect — no UI changes needed. Discovery is started
+/// the user connect/disconnect - no UI changes needed. Discovery is started
 /// while the sheet is open and stopped when it closes.
 class CastDevicesSheet extends ConsumerStatefulWidget {
   const CastDevicesSheet({super.key});
@@ -364,8 +364,8 @@ class _DeviceTileState extends ConsumerState<_DeviceTile> {
 
 /// Cast device volume controls, shown in the sheet while connected.
 ///
-/// Drives the receiver's *own* volume entirely through [CastService] — never a
-/// cast SDK directly — so a command failure can't break playback (the service
+/// Drives the receiver's *own* volume entirely through [CastService] - never a
+/// cast SDK directly - so a command failure can't break playback (the service
 /// swallows it and surfaces a calm notice). It follows live volume updates from
 /// [CastState] (which the sheet watches) while tracking the in-progress drag
 /// locally, mirroring [PlaybackProgressBar]. When the device doesn't support
@@ -387,7 +387,7 @@ class CastVolumeControls extends StatefulWidget {
 }
 
 class _CastVolumeControlsState extends State<CastVolumeControls> {
-  /// The in-progress drag level (0–1), or null when not dragging — so live
+  /// The in-progress drag level (0–1), or null when not dragging - so live
   /// device updates don't fight the user's finger.
   double? _dragValue;
 

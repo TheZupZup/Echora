@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# check_release_bump_files.sh — assert a release-bump PR only touches the files
+# check_release_bump_files.sh - assert a release-bump PR only touches the files
 # a version bump is supposed to touch.
 #
 # The "Prepare release bump" workflow (and its local twin
@@ -92,7 +92,7 @@ fi
   echo "  - fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt"
   echo "  - docs/release-notes/**"
   echo
-  echo "Move the unrelated change to its own PR, or — if it genuinely belongs"
-  echo "with the release — widen the allowlist in scripts/check_release_bump_files.sh."
+  echo "Move the unrelated change to its own PR, or - if it genuinely belongs"
+  echo "with the release - widen the allowlist in scripts/check_release_bump_files.sh."
 } >&2
 exit 1

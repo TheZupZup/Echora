@@ -19,7 +19,7 @@ import '../quick_search_providers.dart';
 ///
 /// It is a dialog on the root navigator, so the current screen keeps its state:
 /// nothing is pushed onto a tab's stack, no branch is switched, and closing the
-/// overlay leaves the user exactly where they were — including mid-scroll, with
+/// overlay leaves the user exactly where they were - including mid-scroll, with
 /// a Library search of their own still typed in the box behind it.
 Future<void> showQuickSearch(BuildContext context) {
   return showDialog<void>(
@@ -36,7 +36,7 @@ Future<void> showQuickSearch(BuildContext context) {
 /// artists and playlists at once, fully drivable from the keyboard.
 ///
 /// Everything it shows comes from the providers the Library screen already
-/// browses (see `quick_search_providers.dart`) — there is no second catalog and
+/// browses (see `quick_search_providers.dart`) - there is no second catalog and
 /// no separate query path to the repository. Typing is debounced so a large
 /// library is ranked when the user pauses, not on every keystroke.
 class QuickSearchOverlay extends ConsumerStatefulWidget {
@@ -66,7 +66,7 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
   /// into view without guessing at row heights.
   final List<GlobalKey> _rowKeys = <GlobalKey>[];
 
-  /// The debounced query the ranking runs on — deliberately not the field text,
+  /// The debounced query the ranking runs on - deliberately not the field text,
   /// which changes on every keystroke.
   String _query = '';
 
@@ -162,7 +162,7 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
   }
 
   void _clear() {
-    // Clearing must be immediate — a pending debounce would otherwise write the
+    // Clearing must be immediate - a pending debounce would otherwise write the
     // just-cleared query back a moment later.
     _debounce?.cancel();
     _debounce = null;
@@ -184,7 +184,7 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
     _scrollHighlightedIntoView();
   }
 
-  /// Moves the highlight to a hovered row — but only when the pointer really
+  /// Moves the highlight to a hovered row - but only when the pointer really
   /// moved there.
   ///
   /// A row sliding under a stationary pointer (a re-render on a new query, or
@@ -252,7 +252,7 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
         // Quick search opens from anywhere, Now Playing included, so the screen
         // it wants may already be the one showing. Pushing a second copy would
         // leave an identical screen behind it and cost the user an extra Back
-        // to get home — and one more for every search they run from there.
+        // to get home - and one more for every search they run from there.
         if (openNowPlaying && router.state.uri.path != AppRoutes.player) {
           router.push(AppRoutes.player);
         }
@@ -387,8 +387,8 @@ class _QuickSearchOverlayState extends ConsumerState<QuickSearchOverlay> {
     if (results.isNotEmpty) return _resultList(theme, results);
 
     // Nothing to show. Which of the reasons it is matters: a user who typed
-    // something and sees "nothing here" while the catalog is still loading — or
-    // failed to load — would reasonably conclude their music is missing.
+    // something and sees "nothing here" while the catalog is still loading - or
+    // failed to load - would reasonably conclude their music is missing.
     final Widget message;
     if (availability == QuickSearchAvailability.loading) {
       message = _Placeholder(
@@ -538,7 +538,7 @@ class _CloseQuickSearchIntent extends Intent {
 }
 
 /// One result row. Highlighted rows are tinted rather than focused, because the
-/// text field keeps focus the whole time — the arrow keys move a selection, not
+/// text field keeps focus the whole time - the arrow keys move a selection, not
 /// the focus.
 class _ResultRow extends StatelessWidget {
   const _ResultRow({

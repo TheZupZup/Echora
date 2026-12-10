@@ -7,9 +7,9 @@ let a music disc be browsed and played like any other source.
 
 Two layers, and they are deliberately separate:
 
-1. **Detection** — is there a drive, and is there an audio CD in it? Cheap, and
+1. **Detection** - is there a drive, and is there an audio CD in it? Cheap, and
    answered by a daemon that already knows.
-2. **Discovery** — what is on that disc? A real read of the disc itself: its
+2. **Discovery** - what is on that disc? A real read of the disc itself: its
    table of contents, its track boundaries and durations, and its CD-Text.
 
 **Neither of them plays anything.** Nothing here opens an audio stream, decodes
@@ -27,7 +27,7 @@ answers the whole question:
 | State | What it means |
 | --- | --- |
 | `unsupported` | Nothing in this build can look: Android, a non-Linux desktop, the Flatpak (see below), or a Linux box with no UDisks2 on it. |
-| `supported`, no drives | The host was asked and it has no optical drive. A finding, not a failure — and the difference matters, because telling somebody with a perfectly good CD drive that they do not have one is the bug this distinction exists to prevent. |
+| `supported`, no drives | The host was asked and it has no optical drive. A finding, not a failure - and the difference matters, because telling somebody with a perfectly good CD drive that they do not have one is the bug this distinction exists to prevent. |
 | `supported`, drives listed | Each drive reports `empty`, `audioCd` or `otherMedia`. |
 | `permissionDenied` | The host refused. Rare, and the one failure a user can actually act on. |
 | `error` | Something else went wrong: a timeout, a dropped connection, a reply that did not parse. |
@@ -83,7 +83,7 @@ merely holds audio files. It counts CD-DA tracks that the drive reads off the
 disc itself, so it is non-zero only for a Red Book audio disc. A data CD full
 of FLAC files has an ISO 9660 filesystem and zero audio tracks, and reads as
 `otherMedia` no matter what is inside that filesystem. Nothing in this path
-looks at a mount point, a directory listing or a file extension — which is
+looks at a mount point, a directory listing or a file extension - which is
 also why a CD-DA disc, which has no filesystem to mount at all, is never
 missed for want of one.
 
@@ -96,7 +96,7 @@ disc with audio tracks.
 UDisks2 already watches the hardware, so Linthra does not. Inserting a disc,
 ejecting one, plugging in a USB drive or pulling it out each produce a D-Bus
 signal, and a signal is what makes Linthra look again. At rest there is no
-timer armed, no device open and no syscall on a schedule — which also means
+timer armed, no device open and no syscall on a schedule - which also means
 Linthra never spins a drive back up that the user let go quiet.
 
 The one timer in the implementation is a 250 ms *settle* delay between a
@@ -117,8 +117,8 @@ group requirement and no privileged helper.
 
 | Approach | Why not |
 | --- | --- |
-| `CDROM_*` ioctls on `/dev/sr0` | Means opening the device (waking the drive), and polling — an ioctl cannot tell you a disc was inserted. Also fails outright without the right group membership. |
-| libcdio / libdiscid | A native dependency and a build-system change on every target, to learn one integer that is already on the bus. Revisited — and again declined — for the table of contents; see [What was considered instead](#what-was-considered-instead-1) below. |
+| `CDROM_*` ioctls on `/dev/sr0` | Means opening the device (waking the drive), and polling - an ioctl cannot tell you a disc was inserted. Also fails outright without the right group membership. |
+| libcdio / libdiscid | A native dependency and a build-system change on every target, to learn one integer that is already on the bus. Revisited - and again declined - for the table of contents; see [What was considered instead](#what-was-considered-instead-1) below. |
 | Parsing `lsblk`, `udevadm`, `/proc/sys/dev/cdrom/info` | Scraping human-readable output from a subprocess, which a music player should not be spawning. Fragile across distributions and versions. |
 | Watching mount points | Cannot work: an audio CD has no filesystem, so it is never mounted. This is the mistake the feature is designed around. |
 
@@ -138,9 +138,9 @@ takes the drive and answers with an
 | `noDisc` | The drive is empty, its tray is open, or it has not finished spinning up. |
 | `notAudioCd` | There is a disc and it has no playable CD-DA track: a data CD, a DVD, a Blu-ray, a blank. |
 | `discChanged` | The disc changed, or left, **while it was being read**. The numbers gathered describe a disc that is no longer there, so they are dropped rather than answered with. |
-| `unreadable` | There is a disc and its table of contents could not be read: scratched, unfinalised, or a TOC that contradicts itself. **The state detection alone can never reach.** Also where a medium with no CD table of contents at all lands — see the note below. |
+| `unreadable` | There is a disc and its table of contents could not be read: scratched, unfinalised, or a TOC that contradicts itself. **The state detection alone can never reach.** Also where a medium with no CD table of contents at all lands - see the note below. |
 | `driveUnavailable` | The drive is gone, or the handle does not name an optical drive. |
-| `permissionDenied` | Opening the drive was refused — a group membership, a udev rule. The one failure a user can act on. |
+| `permissionDenied` | Opening the drive was refused - a group membership, a udev rule. The one failure a user can act on. |
 | `unsupported` | Nothing in this build can read a disc: Android, every non-Linux desktop, the Flatpak. |
 
 A successful read produces an `AudioCdDisc`: the drive it came from, a disc
@@ -179,7 +179,7 @@ of. Those fall through to the table-of-contents read, whose own failure is a
 better answer than a guess made before trying.
 
 The runner also tracks whether anything ever *positively* established that a
-disc was in the drive — `CDS_DISC_OK`, or a TOC header that came back. That is
+disc was in the drive - `CDS_DISC_OK`, or a TOC header that came back. That is
 what separates the two ways a read can fail for want of a medium: a disc that
 left part-way through reports `discChanged`, while the ordinary empty tray of a
 drive that never answered the status query reports `noDisc`. Without the
@@ -189,7 +189,7 @@ happened.
 **One read per drive at a time.** A deadline on the Dart side stops the caller
 waiting; it cannot abort an ioctl a struggling drive has not returned from, and
 that read keeps its worker thread and its descriptor until the drive gives up.
-Without a guard, each retry would strand another one — so a second read on a
+Without a guard, each retry would strand another one - so a second read on a
 drive that already has one is refused immediately, which is what the disc looks
 like from the caller's side anyway.
 
@@ -197,22 +197,22 @@ like from the caller's side anyway.
 locks the tray, never starts playback and never opens the device for writing;
 `test/tooling/optical_toc_channel_contract_test.dart` asserts that it does not
 even name those ioctls. Every command it does issue is on the kernel's
-read-safe list for an unprivileged caller who can open the device — which the
+read-safe list for an unprivileged caller who can open the device - which the
 desktop already grants the logged-in user.
 
 **The platform half decides nothing.** It issues the ioctls and passes the raw
-numbers and the undecoded CD-Text bytes to Dart. Every rule — which tracks are
+numbers and the undecoded CD-Text bytes to Dart. Every rule - which tracks are
 playable, where each one ends, what the CD-Text says, what the disc's identity
-is — is a pure function in `lib/core/services/optical/`, driven by fixtures.
+is - is a pure function in `lib/core/services/optical/`, driven by fixtures.
 
 #### What was considered instead
 
 | Approach | Why not |
 | --- | --- |
 | `dart:ffi` into libc or libcdio | Linthra's own security guard rejects runtime FFI and dynamic library loading outright, by a rule approval cannot clear ([pr-security-guard.md](../audits/pr-security-guard.md)). That is a deliberate property of this codebase, not an obstacle to route around. |
-| libcdio | A native library, a build-system change on every target, a `.so` whose soname has moved repeatedly, and a package many distributions do not install by default — to wrap ioctls Linthra can issue itself. Its GPL-3.0-or-later licence would have been compatible with Linthra's AGPL-3.0-or-later; the cost was never the licence. |
+| libcdio | A native library, a build-system change on every target, a `.so` whose soname has moved repeatedly, and a package many distributions do not install by default - to wrap ioctls Linthra can issue itself. Its GPL-3.0-or-later licence would have been compatible with Linthra's AGPL-3.0-or-later; the cost was never the licence. |
 | libdiscid | The same costs, for a narrower library: a TOC and a disc ID, and no CD-Text at all. Its *algorithm* is what Linthra actually needed, and reading an algorithm costs no dependency (see [Disc identity](#disc-identity)). |
-| Reading the TOC through libmpv | Linthra already links libmpv, and mpv can open `cdda://` — but only when it was built with libcdio, which is not guaranteed; it spins the drive through the player; and it would make the metadata layer depend on the playback engine, which is exactly the coupling PR 3 must not inherit. |
+| Reading the TOC through libmpv | Linthra already links libmpv, and mpv can open `cdda://` - but only when it was built with libcdio, which is not guaranteed; it spins the drive through the player; and it would make the metadata layer depend on the playback engine, which is exactly the coupling PR 3 must not inherit. |
 | Parsing `cd-info`, `cdparanoia`, `cdda2wav`, `udevadm` | Scraping human-readable output from a subprocess. The same guard blocks subprocess execution outright, and it is fragile across distributions and versions besides. |
 | Asking UDisks2 | It publishes how many audio tracks a disc has and nothing about where they are. There is no TOC on the bus to read. |
 
@@ -222,7 +222,7 @@ in the runner that was already there.
 ### Track boundaries and durations
 
 A CD's table of contents gives **start positions only**, so every track's
-length is the distance to whatever comes next — and everything hard about this
+length is the distance to whatever comes next - and everything hard about this
 feature is in "whatever comes next".
 
 Positions are in **frames**: 75 to the second, exactly, and a whole number of
@@ -236,13 +236,13 @@ The rules, in order:
 
 - the **last track on the disc** ends at the lead-out;
 - a track followed by another track ends where that one starts;
-- the **last audio track followed by a data track** — a CD-Extra — ends
+- the **last audio track followed by a data track** - a CD-Extra - ends
   **11 400 frames** (2:32) before the data track starts. The second session's
   run-out, lead-in and pre-gap sit in that gap. Counting them as music adds
   two and a half minutes of silence to the last song on the disc.
 
-A data track *before* the last audio track — an ordinary single-session
-mixed-mode disc, whose track 1 is data — gets no such adjustment: there is no
+A data track *before* the last audio track - an ordinary single-session
+mixed-mode disc, whose track 1 is data - gets no such adjustment: there is no
 session boundary there, and the next audio track starts exactly where the data
 track ends.
 
@@ -253,8 +253,8 @@ audio, wherever the data sits: a game CD whose track 1 is data has a first
 playable track numbered **2**, and there is no track 1 in the list.
 
 The numbers are the disc's own. Renumbering them 1..n would be a lie the next
-layer could not undo, because the physical track number — with the drive's
-device node — is exactly what a player has to hand the drive to play it.
+layer could not undo, because the physical track number - with the drive's
+device node - is exactly what a player has to hand the drive to play it.
 
 A disc whose every track is data is not an audio CD at all, and reports
 `notAudioCd`.
@@ -266,7 +266,7 @@ table of contents, with one data track in it, and that is what the reader sees.
 
 A **Blu-ray, a blank disc, and some DVDs** have no CD table of contents at all,
 so the read fails and they report `unreadable` instead. That is honest as far as
-it goes — this layer genuinely could not read a CD table of contents off them —
+it goes - this layer genuinely could not read a CD table of contents off them -
 but `notAudioCd` would be the more useful answer.
 
 Telling "this medium has no CD TOC" from "this CD is damaged" means asking the
@@ -282,13 +282,13 @@ table-of-contents reader at all is an unusual path.
 ### CD-Text
 
 Read when the disc has it, from the same drive, in the same call. Linthra takes
-four fields — disc title, disc performer, track title, track performer — and
+four fields - disc title, disc performer, track title, track performer - and
 ignores the other nine pack types. A disc's "message area" is free text
 somebody typed at mastering time, and putting it in front of a listener as
 metadata is how a track ends up called `THANKS FOR BUYING THIS CD`.
 
-**Nothing is guessed.** The decoder returns *no* CD-Text at all — so the whole
-disc falls back — whenever it cannot be sure:
+**Nothing is guessed.** The decoder returns *no* CD-Text at all - so the whole
+disc falls back - whenever it cannot be sure:
 
 - a truncated header, or a byte count that is not a whole number of packs. A
   drive that transfers less than it promised is cut back to what actually
@@ -297,7 +297,7 @@ disc falls back — whenever it cannot be sure:
 - a pack whose CRC does not match (a CRC of zero means the drive did not fill
   it in, which many do not, and is not a mismatch);
 - a gap in the block's sequence numbers, or a first pack numbered anything but
-  zero — a block counts from zero, so either means a pack went missing, and a
+  zero - a block counts from zero, so either means a pack went missing, and a
   missing pack joins the end of one title to the start of another or hides a
   run of tracks the disc did name;
 - double-byte text (MS-JIS), which Linthra has no decoder for. Rendering those
@@ -306,8 +306,8 @@ disc falls back — whenever it cannot be sure:
   `ï¾€ï½`.
 
 Non-ASCII single-byte text is fully supported: a block declaring ISO-8859-1
-decodes accented Latin text as the disc meant it. Only block 0 — the primary
-language — is read; choosing between a disc's eight language blocks means
+decodes accented Latin text as the disc meant it. Only block 0 - the primary
+language - is read; choosing between a disc's eight language blocks means
 matching them against the user's locale, which is a feature with a UI attached.
 
 A disc that names only some of its tracks gets a partial answer, not a
@@ -326,7 +326,7 @@ Audio CD
 ```
 
 Two digits, so a track list sorts and aligns. `AudioCdDisc.title` and
-`AudioCdTrack.title` stay **null** — the fallbacks live in `displayTitle`, so a
+`AudioCdTrack.title` stay **null** - the fallbacks live in `displayTitle`, so a
 caller that needs to know whether the disc actually named something still can.
 
 ### Disc identity
@@ -337,7 +337,7 @@ track offsets.
 A disc needs an identity that is the *disc's*: `/dev/sr0` names the tray, and
 using it would make every disc anybody ever puts in that drive the same disc.
 The standard answer is a hash of the disc's own geometry, and Linthra computes
-it exactly as `libdiscid` does — the first and last *audio* track numbers, 100
+it exactly as `libdiscid` does - the first and last *audio* track numbers, 100
 offsets in frames, SHA-1, base64 with `+/=` replaced by `._-`. A CD-Extra's
 data track is excluded, and the data track's start minus the XA interval stands
 in for the lead-out.
@@ -348,7 +348,7 @@ would need this exact string.
 
 **Computing it is not looking it up.** It is arithmetic over bytes the drive
 already handed us. Nothing sends it anywhere, and this layer makes no network
-request of any kind — no MusicBrainz, no Discogs, no cover art.
+request of any kind - no MusicBrainz, no Discogs, no cover art.
 
 ### Ejecting mid-read
 
@@ -359,8 +359,8 @@ exception:
 - the drive **disappears before** the read → `driveUnavailable`;
 - the disc is **removed during** the read → `discChanged`;
 - the disc is **swapped during** the read → `discChanged`. After gathering
-  everything the runner reads the **whole** table of contents again — header,
-  every track's position and control field, and the lead-out — and compares it
+  everything the runner reads the **whole** table of contents again - header,
+  every track's position and control field, and the lead-out - and compares it
   with what it started from. The full comparison matters because two different
   discs can easily share a track range and even a lead-out; only the track
   positions prove the disc in the drive is still the one that was read;
@@ -414,7 +414,7 @@ the options are all worse than they look:
 - there is no portal for this either.
 
 Whatever is decided needs a row in the permission table, a written rationale,
-and a pass through `scripts/check_flatpak_permissions.py` — which checks both
+and a pass through `scripts/check_flatpak_permissions.py` - which checks both
 the manifests *and* the installed package.
 
 Until then, the native Linux build is the one that can see a disc, and the
@@ -454,7 +454,7 @@ this feature, and no Android native code exists for it.
 
 The split is what makes it testable. Everything with a decision in it is a
 pure function or a state machine over an injected seam, so the whole feature
-is exercised with fixtures — **no test needs a drive, a disc or a bus, and CI
+is exercised with fixtures - **no test needs a drive, a disc or a bus, and CI
 never depends on `/dev/sr0` existing**.
 
 ## Manual smoke test (needs real hardware)
@@ -485,7 +485,7 @@ disc, ejects one, or changes anything on the machine.
 1. With an audio CD in the drive, inspect it. Expect `success`, and a track
    count that matches the number of tracks printed on the disc.
 2. Check the durations against the case or the booklet. They should match to
-   the second — the last track included, which is the one a wrong lead-out
+   the second - the last track included, which is the one a wrong lead-out
    would get wrong.
 3. Check the total. It should equal the sum of the track durations, and the
    disc's stated running time.
@@ -496,7 +496,7 @@ disc, ejects one, or changes anything on the machine.
 5. With a disc that carries CD-Text (many 1990s and later pressings do; the
    case usually says so), expect the real disc title, performer and track
    titles. With a disc that does not, expect `Audio CD` and `Track 01`,
-   `Track 02`, … — and **no invented names**.
+   `Track 02`, … - and **no invented names**.
    **Try several CD-Text discs from different labels and eras.** The decoder
    refuses a pack whose item byte or character position contradicts the
    stream, which is correct by the specification but stricter than some
@@ -506,10 +506,10 @@ disc, ejects one, or changes anything on the machine.
 6. With a CD-Extra or enhanced CD (audio tracks plus a data session), expect
    only the audio tracks, and expect the last one **not** to run two and a half
    minutes long.
-7. With a mixed-mode disc whose first track is data — a 1990s game CD — expect
+7. With a mixed-mode disc whose first track is data - a 1990s game CD - expect
    the first playable track to be numbered **2**, not 1.
 8. With a data CD or a DVD, expect `notAudioCd`.
-9. With a badly scratched or unfinalised disc, expect `unreadable` — not a
+9. With a badly scratched or unfinalised disc, expect `unreadable` - not a
    hang, not a crash, and not an empty track list presented as success.
 10. Start an inspection and **press eject while it is running**. Expect
     `discChanged` or `noDisc`, never a track list. The app must stay
@@ -521,25 +521,25 @@ disc, ejects one, or changes anything on the machine.
 12. Unplug a USB optical drive and inspect it. Expect `driveUnavailable`.
 13. On a machine where the user is not in the group that owns `/dev/sr0`
     (check with `ls -l /dev/sr0`), expect `permissionDenied` rather than a
-    generic failure. Do not change any system permission to test this — if the
+    generic failure. Do not change any system permission to test this - if the
     desktop already grants access, this step is simply not reproducible on
     that machine.
 14. Run the same build inside the Flatpak: reading reports `unsupported`.
 15. Confirm the read is offline. With the network disconnected, every step
-    above behaves identically — nothing here contacts MusicBrainz, Discogs or
+    above behaves identically - nothing here contacts MusicBrainz, Discogs or
     anything else.
 
 ## What comes next
 
 Detection and discovery are the foundation. Still to come under #631:
 
-- **PR 3** — playback through the existing `PlaybackController` and queue. No
+- **PR 3** - playback through the existing `PlaybackController` and queue. No
   second player implementation. The locator it needs is already here: the pair
   (`AudioCdDisc.driveId`, `AudioCdTrack.number`).
-- **PR 4** — the desktop optical-disc source and its UI, including what a
+- **PR 4** - the desktop optical-disc source and its UI, including what a
   queued track does when its disc leaves the machine, and whether a disc's
   metadata is worth caching against its identifier.
-- **PR 5** — the Flatpak decision described above, for **both** the system bus
+- **PR 5** - the Flatpak decision described above, for **both** the system bus
   and the device node, and sandbox validation.
 
 Out of scope for all of them, per the issue: ripping, importing to the
@@ -548,9 +548,9 @@ circumvention, Blu-ray video, and burning.
 
 ## Related
 
-- [flatpak-permissions.md](../audits/flatpak-permissions.md) — every permission
+- [flatpak-permissions.md](../audits/flatpak-permissions.md) - every permission
   Linthra asks for, and the ones it refuses
-- [local-music.md](../features/local-music.md) — the ordinary local-file path, which is
+- [local-music.md](../features/local-music.md) - the ordinary local-file path, which is
   what a *data* disc of audio files would eventually reuse
-- [Linux desktop](desktop.md) — building and running the Linux
+- [Linux desktop](desktop.md) - building and running the Linux
   desktop build

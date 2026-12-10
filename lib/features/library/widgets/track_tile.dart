@@ -57,12 +57,12 @@ enum _TrackAction {
 /// The row is deliberately calm: artwork (or a placeholder), the title, and a
 /// clean artist • album subtitle. Per-track actions live behind a trailing
 /// 3-dots overflow menu rather than a dedicated button, so the list stays
-/// uncluttered. Status is still surfaced — but only as one subtle glyph next to
+/// uncluttered. Status is still surfaced - but only as one subtle glyph next to
 /// the menu, never as a large control: its download task and whether the row
 /// still plays with its server away, both handled by [TrackStatusGlyph].
 ///
 /// Tapping the row plays the tapped track and queues the rest of [tracks]
-/// behind it, then opens the now-playing screen — unchanged from before.
+/// behind it, then opens the now-playing screen - unchanged from before.
 ///
 /// Selection: when [selectable] is set, a long-press starts multi-select via
 /// [onSelectStart] and, while [selectionActive], a tap toggles this row via
@@ -91,7 +91,7 @@ enum _TrackAction {
 /// Source-awareness: offline/download actions only appear for *remote* tracks
 /// (resolved through [remoteTrackDownloaderProvider], the same seam the
 /// download repository uses). On-device tracks are already local, so showing
-/// "Download for offline" on them would be meaningless — they only get the
+/// "Download for offline" on them would be meaningless - they only get the
 /// queue/playlist/remove actions.
 class TrackTile extends ConsumerWidget {
   const TrackTile({
@@ -237,7 +237,7 @@ class TrackTile extends ConsumerWidget {
             return;
           }
           // Ctrl (or Cmd) picks this row out on its own, and starts a selection
-          // when there isn't one — the whole point of it on a desktop, where
+          // when there isn't one - the whole point of it on a desktop, where
           // holding a row down for half a second to begin is not the gesture
           // anybody reaches for.
           if (selectable && _togglesSelection) {
@@ -431,7 +431,7 @@ bool _hasArtistPage(WidgetRef ref, Track track) =>
 ///
 /// Shared by the trailing 3-dot button and the row's right-click menu:
 /// one list, one dispatcher, so a right-click can never offer an action a tap
-/// cannot — or run it differently.
+/// cannot - or run it differently.
 List<PopupMenuEntry<_TrackAction>> _trackMenuItems(
   AppLocalizations l10n, {
   required Track track,
@@ -473,7 +473,7 @@ List<PopupMenuEntry<_TrackAction>> _trackMenuItems(
   }
   // Navigation, last before the destructive action and separated from the
   // rest: "where does this song live" is a different question from "do
-  // something to it". Offered only where there is somewhere to go — a track
+  // something to it". Offered only where there is somewhere to go - a track
   // with no album tags has no album page to open.
   final bool hasAlbum = hasAlbumPage &&
       ((track.albumName ?? '').trim().isNotEmpty ||
@@ -512,8 +512,8 @@ PopupMenuItem<_TrackAction> _item(
   );
 }
 
-/// Runs one action against the shared commands — the playback controller, the
-/// favourites and download repositories, the safe remove actions — so the menu
+/// Runs one action against the shared commands - the playback controller, the
+/// favourites and download repositories, the safe remove actions - so the menu
 /// owns no business logic of its own.
 Future<void> _runTrackAction(
   BuildContext context,

@@ -35,7 +35,7 @@ Track _local(String path) =>
     Track(id: path, title: path.split('/').last, uri: path);
 
 void main() {
-  group('album grouping — Jellyfin tracks', () {
+  group('album grouping - Jellyfin tracks', () {
     test('groups tracks that share an album + artist into one album', () {
       final List<Album> albums = groupAlbums(<Track>[
         _jelly('1', title: 'One', artist: 'Adele', album: '25', trackNumber: 1),
@@ -76,7 +76,7 @@ void main() {
 
   // Issue #281: an album whose tracks credit different collaborating artists
   // used to split into one album entry per distinct artist string.
-  group('album grouping — collaborations (albumId tier)', () {
+  group('album grouping - collaborations (albumId tier)', () {
     test('tracks sharing an albumId group despite differing artists', () {
       final List<Album> albums = groupAlbums(<Track>[
         _jelly('1',
@@ -219,7 +219,7 @@ void main() {
     });
   });
 
-  group('album grouping — albumArtistName tier', () {
+  group('album grouping - albumArtistName tier', () {
     test('collaborations group by album + album artist without an albumId', () {
       final List<Album> albums = groupAlbums(<Track>[
         _jelly('1',
@@ -262,7 +262,7 @@ void main() {
 
     test('albumId wins over albumArtistName when both are present', () {
       // Same album artist, different source albums (e.g. an album and its
-      // deluxe reissue) — the stable id is the more specific signal.
+      // deluxe reissue) - the stable id is the more specific signal.
       final List<Album> albums = groupAlbums(<Track>[
         _jelly('1',
             title: 'a',
@@ -304,7 +304,7 @@ void main() {
     });
   });
 
-  group('album grouping — artistName fallback tier', () {
+  group('album grouping - artistName fallback tier', () {
     test('tracks with neither albumId nor albumArtist group by name pair', () {
       final List<Album> albums = groupAlbums(<Track>[
         _jelly('1', title: 'a', artist: 'Adele', album: '25'),
@@ -343,7 +343,7 @@ void main() {
     });
   });
 
-  group('album grouping — local tracks', () {
+  group('album grouping - local tracks', () {
     test('untagged local files fold into a single Unknown Album', () {
       final List<Album> albums = groupAlbums(<Track>[
         _local('/music/a.mp3'),
@@ -533,7 +533,7 @@ void main() {
     });
   });
 
-  group('artist grouping — Jellyfin tracks', () {
+  group('artist grouping - Jellyfin tracks', () {
     test('groups by artist and counts distinct albums and tracks', () {
       final List<Artist> artists = groupArtists(<Track>[
         _jelly('1', title: 'a', artist: 'Radiohead', album: 'OK Computer'),
@@ -548,7 +548,7 @@ void main() {
     });
   });
 
-  group('artist grouping — local tracks', () {
+  group('artist grouping - local tracks', () {
     test('untagged local files fold into a single Unknown Artist', () {
       final List<Artist> artists = groupArtists(<Track>[
         _local('/music/a.mp3'),

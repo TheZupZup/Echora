@@ -5,7 +5,7 @@ import '../models/track.dart';
 /// player (e.g. Plex's Now Playing dashboard) and keep its play state in sync.
 ///
 /// This is the provider-neutral seam: the playback layer emits the events and
-/// never knows *how* (or whether) a provider reports them — a routing
+/// never knows *how* (or whether) a provider reports them - a routing
 /// implementation selects the reporter that [handles] the track, and providers
 /// without reporting support fall through to [NoOpServerPlaybackReporter].
 ///
@@ -13,7 +13,7 @@ import '../models/track.dart';
 ///  - **Best-effort, never fatal.** Reporting must never throw out of these
 ///    methods and must never stall, stop, or alter playback. A failed report is
 ///    silently dropped (at most a secret-free debug breadcrumb).
-///  - **Secret-free.** No credential — token, password, authenticated URL —
+///  - **Secret-free.** No credential - token, password, authenticated URL -
 ///    may reach a log, an error, or any other output on any reporting path.
 ///  - **Stateless inputs.** Events carry only the catalog [Track] (opaque,
 ///    credential-free uri) plus the playback [position] and [duration]; an
@@ -36,7 +36,7 @@ abstract interface class ServerPlaybackReporter {
   /// answering.
   ServerPlaybackReporter capture();
 
-  /// A track started playing (a fresh start — not a resume after pause).
+  /// A track started playing (a fresh start - not a resume after pause).
   Future<void> onPlaybackStarted(
       Track track, Duration position, Duration duration);
 

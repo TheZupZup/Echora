@@ -12,7 +12,7 @@ name: Python lint
 #
 # The linted scope is exactly the three paths passed on the command line below,
 # so nothing vendored or generated can be linted by accident. ruff.toml sets the
-# rules, not the scope — it only adds excludes — so the local twin of this job is
+# rules, not the scope - it only adds excludes - so the local twin of this job is
 # the two commands below with those same paths, not a bare `ruff check .`.
 on:
   pull_request:

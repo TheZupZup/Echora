@@ -6,12 +6,12 @@ import '../../diagnostics/safe_event_log.dart';
 import 'local_scan_report.dart';
 
 /// Holds the last local-folder scan outcome so the diagnostics report and the
-/// "Report a bug" flow can show *why* a scan found no music — selected-folder
+/// "Report a bug" flow can show *why* a scan found no music - selected-folder
 /// presence, files visited, audio candidates, skipped/unsupported, read
-/// failures, and the last error — without anyone re-running a scan.
+/// failures, and the last error - without anyone re-running a scan.
 ///
 /// Secret-free by construction: it stores only a [LocalScanReport], which holds
-/// booleans, counts, and a fixed error enum — no folder path, file name, or raw
+/// booleans, counts, and a fixed error enum - no folder path, file name, or raw
 /// error string. The breadcrumb mirrored into [SafeEventLog] is likewise just
 /// `category: detail` with structural counts, so nothing sensitive is recorded.
 ///
@@ -38,7 +38,7 @@ abstract final class LocalScanDiagnostics {
   /// next.
   static void reset() => last = null;
 
-  /// A one-line, secret-free summary of [report] — counts and a fixed error
+  /// A one-line, secret-free summary of [report] - counts and a fixed error
   /// label only. Pure and public so a test can assert it carries no secret (it
   /// cannot: there is no parameter for a path, name, or raw error).
   static String describe(LocalScanReport report) {

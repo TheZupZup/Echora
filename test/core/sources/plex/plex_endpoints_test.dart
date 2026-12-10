@@ -133,7 +133,7 @@ void main() {
       expect(uri.queryParameters[PlexEndpoints.identifierParam],
           PlexEndpoints.libraryIdentifier);
       expect(uri.queryParameters[PlexEndpoints.stateParam], 'playing');
-      // Position and duration ride in milliseconds — PMS's unit everywhere.
+      // Position and duration ride in milliseconds - PMS's unit everywhere.
       expect(uri.queryParameters[PlexEndpoints.timeParam], '65000');
       expect(uri.queryParameters[PlexEndpoints.durationParam], '180000');
     });
@@ -193,7 +193,7 @@ void main() {
       expect(uri.port, 32400);
     });
 
-    test('weaves the token into the query — never the path', () {
+    test('weaves the token into the query - never the path', () {
       final Uri uri =
           PlexEndpoints.streamUrl(_base, partKey: partKey, token: _token);
       expect(uri.queryParameters[PlexEndpoints.tokenParam], _token);
@@ -202,7 +202,7 @@ void main() {
 
     test('preserves a query the Part key already carried', () {
       // A Part key is normally a plain path, but adding the token must merge
-      // into — not replace — any query, so an unusual key survives intact.
+      // into - not replace - any query, so an unusual key survives intact.
       final Uri uri = PlexEndpoints.streamUrl(
         _base,
         partKey: '/library/parts/12345/167/file.flac?download=1',
@@ -231,7 +231,7 @@ void main() {
       expect(uri.queryParameters[PlexEndpoints.downloadParam], '1');
     });
 
-    test('weaves the token into the query — never the path', () {
+    test('weaves the token into the query - never the path', () {
       final Uri uri =
           PlexEndpoints.downloadUrl(_base, partKey: partKey, token: _token);
       expect(uri.queryParameters[PlexEndpoints.tokenParam], _token);
@@ -261,14 +261,14 @@ void main() {
       expect(uri.path, '/library/metadata/123/thumb/1670000000');
       expect(uri.queryParameters[PlexEndpoints.tokenParam], _token);
       // The image URL is fetched plainly, so the token must ride in the query
-      // exactly like the stream URL — and never in the path.
+      // exactly like the stream URL - and never in the path.
       expect(uri.path, isNot(contains(_token)));
     });
 
     test('preserves the query of a sizing-transcoder thumb path', () {
       // Some items report their art as a photo-transcoder path whose query
       // *is* the request (`url`, `width`, …). Weaving the token in must keep
-      // those params — replacing the whole query would break the image.
+      // those params - replacing the whole query would break the image.
       final Uri uri = PlexEndpoints.coverArt(
         _base,
         thumbPath:
@@ -318,7 +318,7 @@ void main() {
         () {
       // The live session's token is the only credential allowed into a minted
       // URL: a stored path carrying its own X-Plex-Token (however cased or
-      // with its name percent-encoded) must not survive — neither pinning a
+      // with its name percent-encoded) must not survive - neither pinning a
       // stale token nor doubling the param.
       for (final String smuggled in <String>[
         '/photo/:/transcode?x-plex-token=stale-leaked&width=200',
@@ -367,7 +367,7 @@ void main() {
 
     test('omitting the size keeps the full-size cover URL (in-app render)', () {
       // The default (no size) is byte-for-byte the original behaviour: the raw
-      // thumb path, not a transcode — so the in-app full-size render is
+      // thumb path, not a transcode - so the in-app full-size render is
       // unaffected, exactly like Subsonic's size-free coverArt.
       final Uri full =
           PlexEndpoints.coverArt(_base, thumbPath: thumb, token: _token);
@@ -404,7 +404,7 @@ void main() {
       final Map<String, String> q = uri.queryParameters;
       expect(uri.path, '/photo/:/transcode');
       expect(q[PlexEndpoints.urlParam], '/library/metadata/123/thumb/167');
-      // Its own width is untouched — no 512 override, no nested transcode.
+      // Its own width is untouched - no 512 override, no nested transcode.
       expect(q[PlexEndpoints.widthParam], '200');
       expect(q[PlexEndpoints.tokenParam], _token);
     });

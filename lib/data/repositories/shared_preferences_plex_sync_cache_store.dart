@@ -6,18 +6,18 @@ import '../../core/repositories/plex_sync_cache_store.dart';
 
 /// A [PlexSyncCacheStore] backed by `shared_preferences`.
 ///
-/// Persists a tiny JSON record — `{ machineIdentifier, signature }` — under one
+/// Persists a tiny JSON record - `{ machineIdentifier, signature }` - under one
 /// key. The server's `machineIdentifier` is stored alongside the signature so
 /// [readSignature] can refuse a fingerprint that belongs to a *different* Plex
 /// server (reconnecting elsewhere must rebuild the catalog, not skip it).
 ///
-/// Privacy: both fields are non-secret — the `machineIdentifier` is the server's
+/// Privacy: both fields are non-secret - the `machineIdentifier` is the server's
 /// public id, and the signature is a one-way content hash over section keys +
 /// track count + per-track display fields (never a token, URL, title, or path).
 /// Plain `shared_preferences` (not encrypted storage) is the right weight here
 /// precisely because there is no secret, exactly like the Jellyfin auto-sync
 /// fingerprint. A corrupt or absent value reads as "no record" rather than
-/// throwing, so a storage hiccup can never break a sync — at worst it costs one
+/// throwing, so a storage hiccup can never break a sync - at worst it costs one
 /// redundant rebuild.
 class SharedPreferencesPlexSyncCacheStore implements PlexSyncCacheStore {
   const SharedPreferencesPlexSyncCacheStore();

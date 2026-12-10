@@ -6,7 +6,7 @@ import '../../../l10n/l10n_context.dart';
 /// The Library search box. A thin, themed wrapper over [TextField] that filters
 /// the active tab as the user types and offers a clear button once there's text.
 ///
-/// It owns no state — the host screen holds the query and the controller — so a
+/// It owns no state - the host screen holds the query and the controller - so a
 /// tab switch can clear it from the outside. It only ever reports plain typed
 /// text upward; it never reads or renders a URL or token.
 class LibrarySearchField extends StatelessWidget {

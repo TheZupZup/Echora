@@ -4,7 +4,7 @@
     python3 test/tooling/check_linux_runner_test.py
 
 The checker's job is to notice when the committed Linux runner drifts from the
-app's identity — most plausibly because someone re-ran
+app's identity - most plausibly because someone re-ran
 `flutter create --platforms=linux .` and the template overwrote it. So the tests
 are mostly "take a good checkout, break exactly one thing, expect it to be
 caught", built on a synthetic checkout rather than the real one: a fixture that
@@ -319,7 +319,7 @@ ICON_INSTALL_LINE = (
 )
 
 # The raster sizes the checker requires alongside the scalable icon, and the
-# install step for one of them — the window icon's half of the same set.
+# install step for one of them - the window icon's half of the same set.
 RASTER_ICON_SIZES = (48, 64, 128, 256)
 RASTER_ICON_INSTALL_LINE = (
     "      - install -Dm644 linux/packaging/icons/hicolor/{size}x{size}/apps/{app_id}.png "
@@ -1739,7 +1739,7 @@ class DesktopEntryTest(CheckoutCase):
 
     def test_an_entry_not_named_for_the_app_id_is_not_found(self) -> None:
         # Flatpak exports `<app-id>.desktop` and nothing else, so a renamed
-        # file is not a cosmetic difference — it is an entry that never ships.
+        # file is not a cosmetic difference - it is an entry that never ships.
         build_checkout(self.root, desktop_entry_name="exampleapp.desktop")
         with self.assertRaises(checker.CheckError):
             checker.check(self.root)
@@ -1899,7 +1899,7 @@ class FlatpakPermissionTest(CheckoutCase):
 
     def test_the_approved_surface_talks_to_nothing_on_the_bus(self) -> None:
         # #543's network grant stands; #441 adds nothing beside it. #397 adds
-        # the two MPRIS names Linthra *owns* — and nothing it may talk to. That
+        # the two MPRIS names Linthra *owns* - and nothing it may talk to. That
         # asymmetry is the point: owning a name lets shells call Linthra and
         # gives Linthra no way to call anything, so the approved surface still
         # carries no --talk-name of any shape and no whole-bus socket.
@@ -1940,7 +1940,7 @@ class FlatpakPermissionTest(CheckoutCase):
 
     def test_dropping_an_mpris_grant_is_caught(self) -> None:
         # Without it the Flatpak starts, plays audio, and is invisible to every
-        # desktop shell — a silence only this check notices.
+        # desktop shell - a silence only this check notices.
         for permission in (
             "--own-name=org.mpris.MediaPlayer2.linthra",
             "--own-name=org.mpris.MediaPlayer2.linthra.*",
@@ -1974,7 +1974,7 @@ class IconInstallTest(CheckoutCase):
 
     Nothing else connects them: `Icon=` is a theme name, the install step is a
     shell line in a manifest, and every mismatch here builds, installs and
-    launches perfectly — it just shows a generic icon.
+    launches perfectly - it just shows a generic icon.
     """
 
     def test_a_consistent_checkout_installs_the_icon(self) -> None:
@@ -2012,7 +2012,7 @@ class IconInstallTest(CheckoutCase):
     def test_renaming_the_entrys_icon_is_caught_on_both_sides(self) -> None:
         # The mirror image: `Icon=` changes and the install steps do not. The
         # entry check reports the identity break, and the icon check reports
-        # that nothing installs a file answering to the new name — for the
+        # that nothing installs a file answering to the new name - for the
         # scalable icon in both manifests, and for every raster size, which is
         # neither generated nor installed under the new name either.
         build_checkout(
@@ -2065,7 +2065,7 @@ class IconInstallTest(CheckoutCase):
 
     def test_installing_outside_the_icon_theme_is_caught(self) -> None:
         # /app/share/icons/<app-id>.svg is not in any theme, so no launcher
-        # ever looks there — the same shape of mistake as installing the
+        # ever looks there - the same shape of mistake as installing the
         # desktop entry outside /app/share/applications.
         build_checkout(
             self.root,

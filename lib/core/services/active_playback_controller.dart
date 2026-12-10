@@ -24,7 +24,7 @@ import 'stability_diagnostics.dart';
 ///    casting, so the UI follows the *device* rather than the silenced engine;
 ///  - routing transport commands (play/pause/seek) to whichever output is
 ///    active, and queue commands (skip/playTracks) always to the local
-///    controller — whose track changes the cast service mirrors onto the
+///    controller - whose track changes the cast service mirrors onto the
 ///    receiver.
 ///
 /// It owns the local-vs-cast switch too: when [CastState.isCasting] turns on it
@@ -234,7 +234,7 @@ class ActivePlaybackController implements PlaybackController {
   @override
   Future<void> stop() => _casting ? _cast.pause() : _local.stop();
 
-  // Volume is this *device's* level, so it always goes to the local engine —
+  // Volume is this *device's* level, so it always goes to the local engine -
   // even while casting, where it is retained and applied again when the engine
   // resumes. A receiver's own volume is a different control with a different
   // scale, owned by the cast sheet (`CastVolumeControls`) through

@@ -6,7 +6,7 @@ import 'audiobookshelf_api.dart';
 ///
 /// Every request to Audiobookshelf goes through this interface, so the rest
 /// of the app (authenticator, future library/playback code) depends only on
-/// it — never on `http`, URLs, headers, or JSON. That keeps networking
+/// it - never on `http`, URLs, headers, or JSON. That keeps networking
 /// swappable and, crucially, lets tests drive the feature with a fake client
 /// and canned responses (no real server).
 ///

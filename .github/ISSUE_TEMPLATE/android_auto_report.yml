@@ -9,7 +9,7 @@ body:
         so reports from real setups are genuinely useful.
 
         **Heads up:** sideloaded builds only appear after you enable Android
-        Auto's developer **"Unknown sources"** toggle — a one-time step described
+        Auto's developer **"Unknown sources"** toggle - a one-time step described
         in [docs/features/android-auto.md](../../docs/features/android-auto.md). Flag any
         **duplicate playback** (phone + car at once) explicitly.
   - type: input

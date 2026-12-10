@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:linthra/core/models/local_file_stamp.dart';
 import 'package:linthra/core/services/local_artwork_cache.dart';
 
-/// A real, decodable solid-colour PNG of [width]x[height] — a corrupt/garbage
+/// A real, decodable solid-colour PNG of [width]x[height] - a corrupt/garbage
 /// byte string can stand in for "not an image", but bounding/resizing needs a
 /// container [LocalArtworkCache]'s decoder can actually walk.
 Future<Uint8List> _solidPng(int width, int height) async {
@@ -37,7 +37,7 @@ Future<ui.Size> _decodedSize(Uint8List bytes) async {
 }
 
 /// What a file looked like on disk when its cover was extracted. The cache
-/// never stats anything itself — the reader hands it the stamp — so a test can
+/// never stats anything itself - the reader hands it the stamp - so a test can
 /// describe a re-tag simply by passing a different one.
 LocalFileStamp _stamp({int size = 4096, int mtime = 1700000000000}) =>
     LocalFileStamp(sizeBytes: size, modifiedAtMs: mtime);

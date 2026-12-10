@@ -267,7 +267,7 @@ void main() {
       expect(await _signIn(container), isTrue);
       await _drainAutoSync();
 
-      // Connected, but no unsolicited full re-sync — the manual button remains.
+      // Connected, but no unsolicited full re-sync - the manual button remains.
       expect(repo.upsertCount, 0);
       expect(
         container.read(jellyfinSyncControllerProvider).status,
@@ -536,7 +536,7 @@ void main() {
       final manual = _container(
         authenticator: FakeJellyfinAuthenticator(session: _sessionFor()),
         repository: manualRepo,
-        // A store that already knows the account, so sign-in won't auto-sync —
+        // A store that already knows the account, so sign-in won't auto-sync -
         // leaving the manual call as the only sync.
         autoSyncStore: InMemoryJellyfinAutoSyncStore(
           jellyfinAccountFingerprint(_sessionFor()),
@@ -576,7 +576,7 @@ void main() {
         autoSyncStore: store,
         // The catalog fetch fails once connected, but the server itself stays
         // reachable (the fake's verifySession succeeds), so this is a
-        // library-sync failure — not "server unreachable".
+        // library-sync failure - not "server unreachable".
         client:
             FakeJellyfinClient(itemsError: JellyfinException.notReachable()),
       );
@@ -587,7 +587,7 @@ void main() {
       await _drainAutoSync();
 
       // Still connected, sync errored with a friendly, secret-free message that
-      // correctly says the connection is fine and the library was kept — NOT
+      // correctly says the connection is fine and the library was kept - NOT
       // the misleading "couldn't reach your server".
       expect(
         container.read(jellyfinSettingsControllerProvider).phase,

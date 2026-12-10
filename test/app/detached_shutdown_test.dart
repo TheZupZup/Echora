@@ -50,7 +50,7 @@ Future<(ApplicationHandle, FakePlaybackController)> _pumpApp(
     ),
   );
   // One container behind both the widget tree and the handle, exactly as
-  // `main()` wires it — so a shutdown really does reach the app's playback
+  // `main()` wires it - so a shutdown really does reach the app's playback
   // controller rather than an unrelated scope.
   final ProviderContainer container = ProviderContainer(
     overrides: <Override>[
@@ -62,7 +62,7 @@ Future<(ApplicationHandle, FakePlaybackController)> _pumpApp(
     ],
   );
   final ApplicationHandle handle = ApplicationHandle(container: container);
-  // Not `handle.shutdown` — awaiting a full teardown inside the widget
+  // Not `handle.shutdown` - awaiting a full teardown inside the widget
   // tester's fake-async zone would park on work only the real event loop
   // advances. Disposing the container releases the test's own resources.
   addTearDown(() {
@@ -165,7 +165,7 @@ void main() {
     await _detach(tester);
 
     // `detached` on Android also means "the Activity went away while the
-    // foreground service keeps playing" — tearing the app down here would kill
+    // foreground service keeps playing" - tearing the app down here would kill
     // background audio and leave a re-attached UI on a disposed container.
     expect(handle.isShuttingDown, isFalse);
     expect(controller.stopCount, 0);

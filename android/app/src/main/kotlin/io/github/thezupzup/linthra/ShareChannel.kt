@@ -6,7 +6,7 @@ import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
 
 // Opens the Android system share sheet for a short piece of text. Fires a plain
-// ACTION_SEND intent wrapped in a chooser — the standard AOSP share sheet, no
+// ACTION_SEND intent wrapped in a chooser - the standard AOSP share sheet, no
 // Google Play Services and no permission required. The text is the only thing
 // it touches; there is no recipient, account, or tracking.
 //

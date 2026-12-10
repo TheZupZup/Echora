@@ -17,7 +17,7 @@ import 'smart_mix_providers.dart';
 /// One smart mix's tracks, with Play / Shuffle and tap-to-play.
 ///
 /// Read-only by design: a smart mix is derived from on-device signals, not a
-/// hand-curated list, so there's no reorder/rename/delete — reopening it simply
+/// hand-curated list, so there's no reorder/rename/delete - reopening it simply
 /// reflects the latest data. Reuses [TrackTile], so per-track actions and
 /// download state look identical to the rest of the library.
 class SmartMixDetailScreen extends ConsumerWidget {

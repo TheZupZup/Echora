@@ -3,21 +3,21 @@
 /// `BackupRestoreService.previewRestore` / `planRestore` from a parsed backup
 /// and the user's current setup.
 ///
-/// This model never mutates app state and never carries a credential — it only
+/// This model never mutates app state and never carries a credential - it only
 /// classifies the backup's entries so a (future) restore screen can show the
 /// user exactly what will happen before they confirm:
 ///
-/// - [BackupImportPlan.serversToAdd] — valid, known sources not already
+/// - [BackupImportPlan.serversToAdd] - valid, known sources not already
 ///   configured. Each lands needing a [BackupRestoreFollowUp] (sign-in for a
 ///   network provider, folder re-pick for a local source) because V1 never
 ///   restores secrets.
-/// - [BackupImportPlan.serversAlreadyConfigured] — entries whose
+/// - [BackupImportPlan.serversAlreadyConfigured] - entries whose
 ///   (`type`, normalized `baseUrl`) identity already exists; left as-is, never
 ///   duplicated.
-/// - [BackupImportPlan.unknownServers] — a `type` this build doesn't recognise;
+/// - [BackupImportPlan.unknownServers] - a `type` this build doesn't recognise;
 ///   skipped with a notice, per the format's forward-compatibility rule.
-/// - [BackupImportPlan.skippedServers] — malformed/unusable raw entries.
-/// - [BackupImportPlan.preferences] — the clamped, ready-to-apply preferences,
+/// - [BackupImportPlan.skippedServers] - malformed/unusable raw entries.
+/// - [BackupImportPlan.preferences] - the clamped, ready-to-apply preferences,
 ///   plus what was clamped and which unknown keys were ignored.
 ///
 /// It is deliberately free of Flutter, plugin, session, or store coupling so
@@ -45,11 +45,11 @@ bool isKnownBackupServerType(String type) =>
 ///
 /// Two addresses that point at the same server must collapse to the same key,
 /// so the comparison is generous about the cosmetic differences a hand-typed or
-/// hand-edited URL carries — without ever merging two genuinely different
+/// hand-edited URL carries - without ever merging two genuinely different
 /// servers:
 ///
 /// - a missing scheme defaults to `https` (matching how the app normalizes a
-///   typed address — a bare host is reached over TLS);
+///   typed address - a bare host is reached over TLS);
 /// - the scheme and host are lower-cased (both are case-insensitive per the URL
 ///   spec);
 /// - the default port for the scheme (`:80` for http, `:443` for https) is
@@ -166,7 +166,7 @@ class BackupServerIdentity {
 /// credential, so every added server requires one of these one-time follow-ups.
 enum BackupRestoreFollowUp {
   /// A network provider (`jellyfin` / `subsonic` / `plex`) must be signed in
-  /// again — the user re-enters a password or pastes a token.
+  /// again - the user re-enters a password or pastes a token.
   signIn,
 
   /// An on-device folder (`local`) must be re-picked: an Android SAF grant is
@@ -205,7 +205,7 @@ class PlannedServerAddition {
   bool get needsSignIn => followUp == BackupRestoreFollowUp.signIn;
 }
 
-/// A known backup server **skipped because it is already configured** — its
+/// A known backup server **skipped because it is already configured** - its
 /// (`type`, normalized `baseUrl`) identity matches a source the user already
 /// has. Restore leaves the existing one untouched rather than duplicating it.
 class PlannedDuplicateServer {
@@ -220,7 +220,7 @@ class PlannedDuplicateServer {
 
 /// A backup server whose `type` this build does not recognise (a newer
 /// provider, or a platform-specific type like `local` on Desktop). Restore
-/// **skips it with a notice**, never an error — the format is forward-compatible
+/// **skips it with a notice**, never an error - the format is forward-compatible
 /// by design.
 class PlannedUnknownServer {
   const PlannedUnknownServer({required this.typeName, this.displayName});
@@ -288,7 +288,7 @@ class BackupPreferencesPlan {
 
   /// The preferences ready to apply: only the keys the file actually carried,
   /// with numeric values already clamped to the live ranges. Applying these is
-  /// the future restore step — this PR only *previews* them.
+  /// the future restore step - this PR only *previews* them.
   final BackupPreferences applied;
 
   /// Numeric values that were clamped into range, for the user to see.
@@ -316,7 +316,7 @@ class BackupImportPlan {
     this.createdAt,
   });
 
-  /// Valid, known sources not already configured — what restore will add.
+  /// Valid, known sources not already configured - what restore will add.
   final List<PlannedServerAddition> serversToAdd;
 
   /// Entries already configured (same type + normalized base URL); left as-is.
@@ -345,7 +345,7 @@ class BackupImportPlan {
   bool get hasServersToAdd => serversToAdd.isNotEmpty;
   bool get hasPreferencesToApply => preferences.hasChanges;
 
-  /// True when applying this plan would change nothing — no new server and no
+  /// True when applying this plan would change nothing - no new server and no
   /// preference to set.
   bool get isEmpty => serversToAdd.isEmpty && !preferences.hasChanges;
 

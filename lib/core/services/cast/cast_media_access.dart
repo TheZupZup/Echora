@@ -5,7 +5,7 @@ import 'package:flutter/foundation.dart';
 /// A cast handoff is a delegation: the phone stops fetching the audio and tells
 /// a device on the network to fetch it instead, which means giving that device
 /// whatever it needs to be allowed to. How *much* it needs is not Linthra's
-/// choice alone — it is whatever the music server is willing to issue.
+/// choice alone - it is whatever the music server is willing to issue.
 enum CastMediaDelegation {
   /// A capability minted for this one piece of media: a signed or otherwise
   /// scoped URL that lets the bearer fetch this item and nothing else, and that
@@ -17,7 +17,7 @@ enum CastMediaDelegation {
   /// holds an account credential, not a permission to play one song.
   accountCredential,
 
-  /// Nothing is delegated, because nothing is handed over — an on-device file
+  /// Nothing is delegated, because nothing is handed over - an on-device file
   /// has no URL a receiver could fetch at all.
   none,
 }
@@ -106,7 +106,7 @@ class CastMediaAccess {
   final String summary;
 
   /// How long the delegated access stays usable, when the server bounds it.
-  /// Null means it lasts as long as the credential behind it does — which for
+  /// Null means it lasts as long as the credential behind it does - which for
   /// an account credential is "until the user signs out or changes it".
   final Duration? lifetime;
 

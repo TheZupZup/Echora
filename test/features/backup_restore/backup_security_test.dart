@@ -108,7 +108,7 @@ void main() {
 
       // The single strongest regression: every secret and every excluded id /
       // version string was seeded with `SENTINEL-`. If ANY of them appears, the
-      // projection leaked it — and this fails.
+      // projection leaked it - and this fails.
       expect(json, isNot(contains('SENTINEL-')));
     });
 
@@ -142,7 +142,7 @@ void main() {
     });
   });
 
-  group('the projection — not the session — is what drops the secret', () {
+  group('the projection - not the session - is what drops the secret', () {
     test('the sessions really do carry the secrets that must be dropped', () {
       // Sanity: prove the inputs are secret-bearing, so the absence above is
       // the mapper doing its job, not an empty fixture.
@@ -190,7 +190,7 @@ void main() {
   group('passwords are never part of the format', () {
     test('no password field exists anywhere in a full backup', () {
       // Linthra never stores a password (it derives a token once, then discards
-      // it), and the format has no field for one — assert both: the key is
+      // it), and the format has no field for one - assert both: the key is
       // absent from the model output entirely.
       final Object? decoded =
           jsonDecode(encodeBackup(_backupFromSecretSessions()));

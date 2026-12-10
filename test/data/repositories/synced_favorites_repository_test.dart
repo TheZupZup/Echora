@@ -401,7 +401,7 @@ void main() {
   });
 
   // A controllable gateway that lets a test vary push-failure and the server's
-  // starred set independently — so the repository's retry/reconcile logic can be
+  // starred set independently - so the repository's retry/reconcile logic can be
   // exercised precisely (the shared client fake ties star and getStarred2 to one
   // error flag).
   group('SyncedFavoritesRepository (failed-write retry / non-revert)', () {
@@ -439,7 +439,7 @@ void main() {
       // The server's starred list still doesn't contain it (push failed).
       expect(gateway.serverUris, isEmpty);
 
-      // First refresh: retry still fails, server list is empty — but the heart
+      // First refresh: retry still fails, server list is empty - but the heart
       // must NOT be reverted (non-destructive: local intent wins until landed).
       await repo.refreshFromRemote();
       expect(repo.isFavorite('subsonic:mf-1'), isTrue);

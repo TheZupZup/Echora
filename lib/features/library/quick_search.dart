@@ -42,7 +42,7 @@ enum QuickSearchKind {
 }
 
 /// One result row. Sealed so every consumer (the overlay's rendering and its
-/// activation) has to handle all four kinds — adding a fifth becomes a compile
+/// activation) has to handle all four kinds - adding a fifth becomes a compile
 /// error rather than a silently dead row.
 @immutable
 sealed class QuickSearchResult {

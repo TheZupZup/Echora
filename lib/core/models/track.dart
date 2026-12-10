@@ -37,13 +37,13 @@ class Track {
   /// [uri]'s namespacing so two providers' same bare album id can never
   /// collide. `null` for sources with no stable album id (local files) or when
   /// the source didn't report one for this track. Preferred over [albumName] +
-  /// [artistName] for album grouping — see `library_grouping.dart`.
+  /// [artistName] for album grouping - see `library_grouping.dart`.
   final String? albumId;
 
   /// The album's artist, as reported by the source (e.g. Jellyfin's
   /// `AlbumArtist`, Plex's grandparent title), distinct from [artistName]
-  /// (this track's own credited artist). Lets tracks that are collaborations —
-  /// same album, different per-track [artistName] — still group under one
+  /// (this track's own credited artist). Lets tracks that are collaborations -
+  /// same album, different per-track [artistName] - still group under one
   /// album via `albumName + albumArtistName` when no [albumId] is available.
   /// `null` when the source carries no separate album-artist concept, or when
   /// it isn't a trustworthy fit (e.g. Subsonic's classic API has no reliable

@@ -266,7 +266,7 @@ void main() {
         all.map((Track t) => t.uri),
         containsAll(<String>['jellyfin:101', 'plex:101']),
       );
-      // Each copy keeps its own metadata — neither overwrote the other.
+      // Each copy keeps its own metadata - neither overwrote the other.
       expect((await repository.getTrackByUri('jellyfin:101'))!.duration,
           const Duration(milliseconds: 1000));
       expect((await repository.getTrackByUri('plex:101'))!.duration,

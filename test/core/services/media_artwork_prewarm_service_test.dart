@@ -199,7 +199,7 @@ void main() {
       upNext: <Track>[_subsonic('b', 'al-b')],
     ));
     await _settle();
-    // Batch 2: skip to x — its cover must jump ahead of the still-pending b.
+    // Batch 2: skip to x - its cover must jump ahead of the still-pending b.
     states.add(_playing(current: _subsonic('x', 'al-x')));
     await _settle();
     gate.complete(); // let the held first warm finish; the drain proceeds

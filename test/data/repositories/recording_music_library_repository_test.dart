@@ -93,7 +93,7 @@ void main() {
       final RecordingMusicLibraryRepository repo = build();
       await sync(repo, <Track>[_t('a')]);
       final Map<String, DateTime> added = await addedStore.load();
-      // The credential-free uri (scheme:id) is the key — never the bare id, so
+      // The credential-free uri (scheme:id) is the key - never the bare id, so
       // two providers' same-id tracks can't share a timestamp. (Track.uri is
       // guaranteed credential-free by the source mappers, tested there.)
       expect(added.keys, <String>['jellyfin:a']);

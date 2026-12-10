@@ -572,7 +572,7 @@ class CapabilityNamedInProse(ScannerTestCase):
 
     def test_source_files_are_still_blocked(self):
         """Only the path decides. Comment and string context inside source is
-        deliberately not inferred — telling a comment from a string literal
+        deliberately not inferred - telling a comment from a string literal
         needs a lexer, and a wrong answer there is a bypass, not a nuisance."""
         for name, text in (
             ("lib/a.dart", f"void main() {{ {PROCESS_RUN}('sh'); }}\n"),
@@ -987,7 +987,7 @@ class ConstructCompletedFromContext(ScannerTestCase):
         """Editing elsewhere in a file that already contains a blocked call.
 
         The construct was not introduced here, so it must not hard-block the
-        PR — an approval has to remain possible. It is still surfaced, because
+        PR - an approval has to remain possible. It is still surfaced, because
         an edit elsewhere in the file can be what made it reachable.
         """
         base = f"void t() {{\n  {PROCESS_RUN}('x');\n}}\n// tail\n"
@@ -1356,7 +1356,7 @@ class SensitiveActivation(ScannerTestCase):
         """The load-bearing case: 356 files hold a sensitive match.
 
         If an edit near any of them demanded review, the ordinary UI/tests/docs
-        PR would always be a reviewed PR — the one thing the guard must not do.
+        PR would always be a reviewed PR - the one thing the guard must not do.
         """
         base = "class W {\n  final c = HttpClient();\n}\n// tail\n"
         head = "class W {\n  final c = HttpClient();\n}\n// tail edited\n"
@@ -1405,8 +1405,8 @@ class UndecodablePathnames(ScannerTestCase):
 class GuardSelfSafety(unittest.TestCase):
     """The guard must not hard-block a PR that edits the guard.
 
-    Blocked rules match added lines in any file, so the guard's own sources —
-    which necessarily describe the patterns they reject — have to be written so
+    Blocked rules match added lines in any file, so the guard's own sources -
+    which necessarily describe the patterns they reject - have to be written so
     that no rule matches them. That is what `_split_literal` in the scanner and
     `blocked()` here are for, and this test is what keeps it true: without it a
     future contributor could add one contiguous literal and make every PR

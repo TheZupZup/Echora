@@ -10,7 +10,7 @@ import 'playback_diagnostics.dart';
 /// This is the single place the "play the local copy if we have it, otherwise
 /// stream" rule lives. It wraps the source-routing resolver: a cache hit yields
 /// a `file://` URI for the downloaded bytes; a miss delegates to [_fallback],
-/// which streams from Jellyfin when online — or surfaces a friendly offline
+/// which streams from Jellyfin when online - or surfaces a friendly offline
 /// error when not. Local tracks have no managed cache file, so they fall
 /// straight through to the on-device resolver and play from their original
 /// path.
@@ -50,7 +50,7 @@ class OfflineFirstPlayableUriResolver implements PlayableUriResolver {
       );
     }
     // A cache miss falls straight through to streaming (or the on-device
-    // resolver) — it is never treated as "offline/unavailable" on its own.
+    // resolver) - it is never treated as "offline/unavailable" on its own.
     return _fallback.resolve(track);
   }
 }

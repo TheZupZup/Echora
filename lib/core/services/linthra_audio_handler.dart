@@ -29,7 +29,7 @@ const String _logName = 'Linthra.AndroidAuto';
 void _log(String message) => developer.log(message, name: _logName);
 
 /// The non-secret category an [id] belongs to, for safe diagnostics. Returns a
-/// fixed label set — never the id itself — so a track id, playlist id, URI, or
+/// fixed label set - never the id itself - so a track id, playlist id, URI, or
 /// token can never reach the log.
 String _categoryOf(String id) {
   if (MediaId.isBrowsePage(id)) return 'browse-page';
@@ -114,7 +114,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   // playback), so [_broadcast] pushes only when something the session shows
   // actually changes. `audio_service` already interpolates the displayed
   // position from `updatePosition` + the wall clock, so it does not need a push
-  // per tick — only when the position is discontinuous (a seek/track change) or
+  // per tick - only when the position is discontinuous (a seek/track change) or
   // has drifted enough to re-sync.
   audio.MediaItem? _lastItem;
   audio.PlaybackState? _lastPlaybackState;
@@ -138,7 +138,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   // so a tick that only advances the position cannot have changed a single row.
   // Without this guard each of those ticks re-materialized the published window
   // (up to [maxPublishedQueueItems] tracks) and rebuilt a [audio.MediaItem],
-  // only for the comparisons below to conclude nothing changed — several
+  // only for the comparisons below to conclude nothing changed - several
   // thousand list writes a minute, for the whole length of a screen-off
   // session. Identity is a conservative test: a genuinely new list (a queue
   // edit, a skip, a shuffle) is a different object and falls through to the
@@ -152,7 +152,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   //
   // A detached handler must never drive the controller again. `audio_service`
   // hands a command to whichever handler its callbacks currently point at, and
-  // a rebind installs a new one — but nothing tears the old one down, and a
+  // a rebind installs a new one - but nothing tears the old one down, and a
   // command already in flight (or a car that still holds a reference across a
   // reconnect) can still land on it. Forwarding then would run the *same* press
   // through the controller twice, once per live handler. Every transport
@@ -166,12 +166,12 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
 
   /// The most rows the platform session's queue ever carries.
   ///
-  /// The published queue is delivered to every media controller — Android Auto
-  /// included — in a single Binder transaction (`MediaSessionCompat.setQueue`),
+  /// The published queue is delivered to every media controller - Android Auto
+  /// included - in a single Binder transaction (`MediaSessionCompat.setQueue`),
   /// exactly like a browse response and against the same ~1 MB per-process
   /// buffer. Selecting one song from the Songs list hands the controller the
   /// whole catalog, so an unbounded mirror would publish a six-figure queue and
-  /// recreate the browse bug on the playback path — and, because
+  /// recreate the browse bug on the playback path - and, because
   /// `AudioServicePlugin.raw2queue` runs every row through
   /// `createMediaMetadata`, would also add one permanently-cached
   /// `MediaMetadataCompat` per row to `AudioService`'s static
@@ -185,7 +185,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   static const int publishedQueueHistory = 50;
 
   /// How far the reported position may drift before a fresh playback-state push
-  /// re-syncs the session — so steady playback produces only this ~1 Hz
+  /// re-syncs the session - so steady playback produces only this ~1 Hz
   /// correction rather than ~5 platform pushes a second.
   static const Duration _positionResyncThreshold = Duration(seconds: 1);
 
@@ -195,7 +195,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     // A play that arrived through the platform media session: the user tapped
     // the notification / lock-screen play, or Android Auto / Bluetooth / a
     // headset sent PLAY. Breadcrumb it (secret-free) so every legitimate resume
-    // is accounted for and distinguishable from an unwanted self-resume — which,
+    // is accounted for and distinguishable from an unwanted self-resume - which,
     // with the engine's audio-focus auto-resume disabled, no longer happens.
     StabilityDiagnostics.playCommand('media-session');
     await _controller.play();
@@ -253,7 +253,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   /// on-screen control, a steering-wheel or Bluetooth button, a wired headset,
   /// or the notification. They all arrive here, and all of them mean the same
   /// thing, so this forwards to the one shared [PlaybackController.skipToNext]
-  /// and does nothing else — no Android-Auto-only queue, no index arithmetic.
+  /// and does nothing else - no Android-Auto-only queue, no index arithmetic.
   ///
   /// Exactly one advance per press: the controller moves its queue pointer
   /// synchronously before it awaits anything, so two presses in quick
@@ -264,13 +264,13 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   Future<void> skipToNext() async {
     if (_detached) return;
     // Breadcrumb it (secret-free) so a "the car's Next did nothing" report can
-    // tell a command that never arrived (no breadcrumb — the head unit swallowed
+    // tell a command that never arrived (no breadcrumb - the head unit swallowed
     // it) from one that arrived and was a legitimate queue-boundary no-op.
     StabilityDiagnostics.skipCommand('next');
     await _controller.skipToNext();
   }
 
-  /// Steps back, on behalf of whoever pressed Previous — same transports, same
+  /// Steps back, on behalf of whoever pressed Previous - same transports, same
   /// shared policy as [skipToNext].
   ///
   /// It calls [PlaybackController.skipToPrevious] and nothing else, so the car
@@ -285,7 +285,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     await _controller.skipToPrevious();
   }
 
-  /// Jumps to the [index]-th row of the published [queue] — what a head unit /
+  /// Jumps to the [index]-th row of the published [queue] - what a head unit /
   /// Android Auto's "Up Next" list reports when tapped.
   ///
   /// The published queue is a *window* onto the controller's full queue (see
@@ -304,8 +304,8 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   /// track the car never showed. So a row outside what was actually published
   /// is rejected up front.
   ///
-  /// Out-of-range — a stale row from a window published before the queue moved
-  /// or shrank — and the current row are safe no-ops. It never bypasses the
+  /// Out-of-range - a stale row from a window published before the queue moved
+  /// or shrank - and the current row are safe no-ops. It never bypasses the
   /// controller, so Cast routing and "no duplicate local playback" hold exactly
   /// as for a skip.
   @override
@@ -358,7 +358,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   ///
   /// [options] carries Android's `MediaBrowserCompat` browse options. When the
   /// client asked for a page (`EXTRA_PAGE` / `EXTRA_PAGE_SIZE`), this honours it
-  /// — and it must, because nothing else on this stack does:
+  /// - and it must, because nothing else on this stack does:
   /// `MediaBrowserServiceCompat` applies its own `applyOptions` only under
   /// `RESULT_FLAG_OPTION_NOT_HANDLED`, which the base class sets only for
   /// services that leave `onLoadChildren(parentId, result, options)`
@@ -382,7 +382,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     final page = MediaBrowseOptions.applyPage(nodes, options);
     // Secret-free browse trace: confirms Android Auto bound and is requesting
     // children, and shows whether a node returned content (vs. an empty
-    // "library not synced yet" case) — without logging any id, title, or URI.
+    // "library not synced yet" case) - without logging any id, title, or URI.
     _log('browse: ${_categoryOf(parentMediaId)} -> ${page.length}'
         '${page.length == nodes.length ? '' : ' of ${nodes.length}'} children');
     return page.map(_mediaItemForNode).toList();
@@ -421,13 +421,13 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     }
     final request = await _tree.resolve(mediaId, _controller.state);
     // Secret-free selection trace: which category was picked and whether it
-    // resolved to something playable — useful when "controls don't work" turns
+    // resolved to something playable - useful when "controls don't work" turns
     // out to be a stale id resolving to nothing.
     _log('play: ${_categoryOf(mediaId)} resolved=${request != null}');
     if (request == null) return;
     // Re-checked after the await, not only before it: resolving a media id is
     // asynchronous (it reads the catalog), so this handler can be detached
-    // while it runs — a reconnect rebinding the session is exactly that shape.
+    // while it runs - a reconnect rebinding the session is exactly that shape.
     // Without this a superseded handler would still start playback on the
     // controller it no longer speaks for, which is the in-flight command the
     // inert-handler guard exists to stop. Every other command reaches the
@@ -442,7 +442,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     // Delegates to the single PlaybackController, exactly like tapping a track
     // in the app. While a Cast session is active the controller has suspended
     // the local engine, so this updates the queue and mirrors onto the receiver
-    // *without* starting any local audio — Android Auto can never produce a
+    // *without* starting any local audio - Android Auto can never produce a
     // second, duplicate stream on the phone. The controller owns that routing;
     // this handler stays a thin, output-agnostic bridge.
     await _controller.playTracks(request.tracks,
@@ -461,7 +461,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     // A pure position tick carries the same queue objects, the same track, and
     // the same duration as the last broadcast, so nothing the notification, the
     // lock screen, or the car's "Up Next" renders can have moved. Reuse what
-    // was published instead of rebuilding it several times a second — the
+    // was published instead of rebuilding it several times a second - the
     // playback state below still follows the position and re-syncs on drift.
     if (!force && _isPublishedMetadataUnchanged(state)) {
       _pushPlaybackState(state, start: _lastQueueStart);
@@ -472,7 +472,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
         ? null
         : _trackMediaItem(track, id: track.id, live: state.duration);
     // Re-push the media item only when its identity/metadata changes (a track
-    // change, or its duration becoming known) — not on every position tick.
+    // change, or its duration becoming known) - not on every position tick.
     if (!_seeded || !_sameItem(item, _lastItem)) {
       _lastItem = item;
       mediaItem.add(item);
@@ -487,9 +487,9 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     // controller's queue and a tapped row (skipToQueueItem) lands on the right
     // track. Only a bounded window around the current track is published (see
     // [maxPublishedQueueItems]); the controller keeps the full queue, so nothing
-    // is lost — the car just sees a slice of it, and the window follows playback.
+    // is lost - the car just sees a slice of it, and the window follows playback.
     // Like the media item, it is pushed only when the window's contents, order,
-    // or offset change — never on a position tick (which would thrash the list).
+    // or offset change - never on a position tick (which would thrash the list).
     final int total = _queueLengthOf(state);
     final int start = _publishedQueueStart(total, state.previous.length);
     final List<Track> window = _publishedWindow(state, start, total);
@@ -529,7 +529,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   /// at, so the highlighted row stays numbered within what was published.
   void _pushPlaybackState(PlaybackState state, {required int start}) {
     // The active row, numbered within the published window so the car
-    // highlights the right one — a window-relative index, matching the ids
+    // highlights the right one - a window-relative index, matching the ids
     // `audio_service` assigns the rows it published.
     final audio.PlaybackState next = _playbackStateFor(
       state,
@@ -550,7 +550,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   /// URI) is handed to the session unchanged. A credential-free *reference* (e.g.
   /// Subsonic's `subsonic-cover:<id>`) is replaced by its already-fetched, cached
   /// `content://` copy (a FileProvider URI the session's process can read) when
-  /// one exists, or `null` otherwise — so an unloadable reference, and crucially
+  /// one exists, or `null` otherwise - so an unloadable reference, and crucially
   /// never a credentialed URL, reaches `MediaItem.artUri`. Covers are
   /// fetched+cached ahead of time off the playback path by
   /// `MediaArtworkPrewarmService`; this read is purely synchronous.
@@ -565,13 +565,13 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   /// next playback tick. Off the playback path (driven by the cache, not the
   /// engine), and safe: [_broadcast]'s [_sameItem] check pushes only when the
   /// item actually changed, so an already-shown cover (or a cover for some other
-  /// track) is a no-op — no double-push, no loop (a re-broadcast never emits
+  /// track) is a no-op - no double-push, no loop (a re-broadcast never emits
   /// `coverReady`).
   void _onCoverReady(Uri reference) {
     if (_controller.state.currentTrack?.artworkUri == reference) {
       // A cover finished warming: refresh the now-playing card so the art shows.
       // Breadcrumb it (secret-free) so a "cover art refresh restarted my music"
-      // report shows the rebroadcast is off the playback path — [_broadcast]
+      // report shows the rebroadcast is off the playback path - [_broadcast]
       // mirrors the controller's *current* state and issues no transport command.
       StabilityDiagnostics.mediaItemRebroadcast('artwork');
       // Forced: the state itself hasn't changed (same track, same queue), only
@@ -581,7 +581,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     }
   }
 
-  /// The non-secret *scheme* of an artwork [uri], for the diagnostic trace —
+  /// The non-secret *scheme* of an artwork [uri], for the diagnostic trace -
   /// never the URI itself (a `content:`/`file:`/`http` URI is credential-free,
   /// but logging only the scheme keeps the trace trivially safe). `none` for
   /// null; `other` flags the bug where a reference leaked into `artUri`.
@@ -612,7 +612,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   /// field the session renders as a *control/mode* changes, or when the position
   /// is discontinuous relative to the last push (a seek, a track reset) or has
   /// drifted past [_positionResyncThreshold]. Steady position ticks within the
-  /// threshold are skipped — `audio_service` interpolates them.
+  /// threshold are skipped - `audio_service` interpolates them.
   static bool _shouldPushPlayback(
     audio.PlaybackState next,
     audio.PlaybackState? last,
@@ -692,7 +692,7 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
 
   /// The rows to publish: at most [maxPublishedQueueItems] tracks starting at
   /// flat position [start] of a queue holding [total] of them. Materializes only
-  /// what is published — 250 tracks at most, whatever the queue's real size.
+  /// what is published - 250 tracks at most, whatever the queue's real size.
   static List<Track> _publishedWindow(
     PlaybackState state,
     int start,
@@ -751,8 +751,8 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
       artist: track.artistName,
       album: track.albumName,
       duration: duration > Duration.zero ? duration : null,
-      // Only a platform-loadable cover (or a locally-cached reference) — never a
-      // credentialed URL or an unloadable reference — reaches the session.
+      // Only a platform-loadable cover (or a locally-cached reference) - never a
+      // credentialed URL or an unloadable reference - reaches the session.
       artUri: _sessionArtUri(track.artworkUri),
     );
   }
@@ -799,11 +799,11 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   /// `androidStopForegroundOnPause: true`, demotes it the moment it goes
   /// `false`. If a mid-stream re-buffer or a track transition reported
   /// `playing: false`, the OS could freeze the backgrounded process with the
-  /// screen off — so streaming would go silent and only resume when the app is
+  /// screen off - so streaming would go silent and only resume when the app is
   /// reopened (the exact field bug this guards against).
   ///
   /// So the session is "playing" whenever the engine is actively working toward
-  /// sound — steadily playing, re-buffering mid-stream, or loading the next
+  /// sound - steadily playing, re-buffering mid-stream, or loading the next
   /// track. The distinct buffering/loading `processingState` still drives the
   /// notification's spinner; the foreground service stays up.
   ///
@@ -862,20 +862,20 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
 
   /// The rate the reported position is actually advancing at.
   ///
-  /// `audio_service` — and, through it, `PlaybackStateCompat` — extrapolates the
+  /// `audio_service` - and, through it, `PlaybackStateCompat` - extrapolates the
   /// position every consumer *displays* (notification, lock screen, Android
   /// Auto, Bluetooth head unit) from `updatePosition` + wall clock × speed while
   /// the session says it is playing. A transient-focus hold is the one state
   /// where the session says `playing` while the engine is stopped for an
-  /// open-ended stretch — up to the controller's hold timeout — so leaving the
+  /// open-ended stretch - up to the controller's hold timeout - so leaving the
   /// speed at 1.0 would run the progress bar (and a car's) minutes ahead of the
   /// audio during a call, then snap it back on the resume.
   ///
   /// Reporting 0.0 freezes the displayed position exactly where the audio
   /// stopped, with no extra pushes or timers, and does not touch the foreground
   /// service: `audio_service` promotes and demotes it on the `playing` flag
-  /// alone. Buffering and loading keep 1.0 — they are bounded by the engine's
-  /// own watchdog and behave as before — unless the listener paused them, which
+  /// alone. Buffering and loading keep 1.0 - they are bounded by the engine's
+  /// own watchdog and behave as before - unless the listener paused them, which
   /// stops the position like any other pause.
   static double _sessionSpeed(PlaybackState state) =>
       state.status == PlaybackStatus.paused || _pausedWhileBusy(state)
@@ -932,17 +932,17 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
 
   /// The session-level processing state for a controller [state].
   ///
-  /// Opening a track — [PlaybackStatus.loading] — is reported as *buffering*,
+  /// Opening a track - [PlaybackStatus.loading] - is reported as *buffering*,
   /// not as `audio_service`'s `loading`.
   ///
   /// `AudioProcessingState.loading` is the one value that becomes
   /// `PlaybackStateCompat.STATE_CONNECTING`
   /// (`AudioService.getPlaybackState()`), and `STATE_CONNECTING` does not mean
-  /// "preparing the next item" — the platform defines it as the session
+  /// "preparing the next item" - the platform defines it as the session
   /// connecting to a *new destination*. Android Auto reads it that way: while
   /// the session sits in `STATE_CONNECTING` the head unit shows its connecting
   /// placeholder, drops the position/progress it was drawing, and stops
-  /// dispatching transport presses — so a Next pressed in that window is
+  /// dispatching transport presses - so a Next pressed in that window is
   /// acknowledged by the car and never reaches this handler at all.
   ///
   /// Linthra enters `loading` on *every* track change: the controller's
@@ -957,8 +957,8 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   /// Buffering is also simply the truthful state: the item is being prepared,
   /// which is exactly what `STATE_BUFFERING` is for, and the car keeps its
   /// transport row live and its metadata/progress visible across the change.
-  /// This is a *reporting* change only — nothing about the queue, the
-  /// controller, or [PlaybackStatus] moves — and the session keeps reporting
+  /// This is a *reporting* change only - nothing about the queue, the
+  /// controller, or [PlaybackStatus] moves - and the session keeps reporting
   /// `playing` through the transition ([_isSessionPlaying]), so the foreground
   /// service is held exactly as before.
   ///
@@ -995,9 +995,9 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   ///
   /// Call before disposing the controller, and whenever this handler stops being
   /// the session's handler. Idempotent, and it closes both directions: no
-  /// further state is mirrored *out*, and any command that still arrives *in* —
+  /// further state is mirrored *out*, and any command that still arrives *in* -
   /// from a car that is reconnecting, or one already in flight when the session
-  /// was rebound — is dropped instead of driving a controller this handler no
+  /// was rebound - is dropped instead of driving a controller this handler no
   /// longer speaks for.
   Future<void> dispose() async {
     _detached = true;
@@ -1009,12 +1009,12 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
 
 /// Registers [controller] with the platform media session so playback appears
 /// in the notification / lock screen and is reachable from Android Auto, with a
-/// browsable tree backed by [library] and — when supplied — the user's
+/// browsable tree backed by [library] and - when supplied - the user's
 /// [playlists], [favorites], and offline [downloads].
 ///
 /// Runs entirely off repository seams, so when Android Auto starts the media
 /// service cold (before any phone screen is opened) the browse tree is already
-/// answerable from the persisted catalog/playlists/favourites/downloads — it
+/// answerable from the persisted catalog/playlists/favourites/downloads - it
 /// does not wait on the Flutter UI.
 ///
 /// When [artwork] is supplied the now-playing media item can show a
@@ -1036,8 +1036,8 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
 /// `AudioService.init` installs a fresh set of platform callbacks and starts a
 /// fresh set of stream observers each time it runs, but it tears none of the
 /// previous ones down: a second init would leave the first handler mirroring
-/// state into the *same* platform session — two writers racing over the
-/// notification, the now-playing metadata and the car's Up Next list — while
+/// state into the *same* platform session - two writers racing over the
+/// notification, the now-playing metadata and the car's Up Next list - while
 /// commands went to the second. It is an assertion error in debug and silent in
 /// release, which is exactly the shape of a bug that only shows up on a real
 /// head unit, so the guard is here rather than left to the caller.
@@ -1058,7 +1058,7 @@ Future<LinthraAudioHandler?> connectMediaSession(
   // An attach that is still running is *joined*, not raced. Attaching is
   // asynchronous, so a second caller arriving before the first finishes would
   // otherwise see no attached handler yet and start its own `AudioService.init`
-  // alongside it — the very duplication the guard exists to prevent, just
+  // alongside it - the very duplication the guard exists to prevent, just
   // through a narrower window. Holding the in-flight future closes it: both
   // callers get the one handler the single init produced.
   final Future<LinthraAudioHandler?>? pending = _attaching;
@@ -1096,7 +1096,7 @@ Future<LinthraAudioHandler?> _attachMediaSession(
 }) async {
   // The generation this attach belongs to. A reset moves it on, so an attach
   // that was already in flight can tell it has been superseded and publish
-  // nothing — without it, a reset during an attach would be overwritten by the
+  // nothing - without it, a reset during an attach would be overwritten by the
   // handler that finished afterwards.
   final int generation = _attachGeneration;
   // A detached handler is never handed back: it forwards nothing, so returning
@@ -1120,7 +1120,7 @@ Future<LinthraAudioHandler?> _attachMediaSession(
       config: audio.AudioServiceConfig(
         androidNotificationChannelId: 'com.linthra.audio',
         androidNotificationChannelName: labels.playbackChannel,
-        // Demote the foreground media service on a pause — but only on a pause
+        // Demote the foreground media service on a pause - but only on a pause
         // that is really the user's.
         //
         // `audio_service` releases the foreground service AND the CPU wake lock
@@ -1129,7 +1129,7 @@ Future<LinthraAudioHandler?> _attachMediaSession(
         // focus handling runs in that isolate (just_audio disables ExoPlayer's
         // native focus and routes interruptions through audio_session/Dart), so
         // a frozen isolate can't process the `AUDIOFOCUS_GAIN` that another app
-        // emits when it ends a voice/transient interruption — and playback would
+        // emits when it ends a voice/transient interruption - and playback would
         // only recover when reopening the app.
         //
         // `androidStopForegroundOnPause: false` would solve that, but it
@@ -1153,12 +1153,12 @@ Future<LinthraAudioHandler?> _attachMediaSession(
         // Downscale the album-art bitmap `audio_service` embeds in the session
         // metadata. The metadata (with the bitmap) is delivered to the platform
         // session and to Android Auto across a process boundary; a full-size
-        // cover can exceed the cross-process limit and be dropped — leaving
+        // cover can exceed the cross-process limit and be dropped - leaving
         // Android Auto, which then can only fall back to the art URI it loads in
         // its own process, with no art. A small bitmap crosses reliably, so the
         // now-playing cover actually shows. This applies to all sources (it only
         // changes the bitmap *size*, not whether art shows) and is the artwork
-        // change that — with the content:// cover URI — makes Subsonic covers
+        // change that - with the content:// cover URI - makes Subsonic covers
         // appear on the car; it does not touch audio playback.
         artDownscaleWidth: 256,
         artDownscaleHeight: 256,
@@ -1177,7 +1177,7 @@ Future<LinthraAudioHandler?> _attachMediaSession(
     return handler;
   } catch (error) {
     // The error here is a platform/plugin init failure (e.g. unsupported
-    // platform, or a test host with no native binding) — it carries no Jellyfin
+    // platform, or a test host with no native binding) - it carries no Jellyfin
     // token or URL. Log its type so the cause is visible without leaking
     // anything from the catalog or a session.
     _log('media session init failed: ${error.runtimeType}');
@@ -1204,7 +1204,7 @@ int _attachGeneration = 0;
 ///
 /// Only for tests. Production never detaches on Android: the session outlives
 /// the app object (see `AudioServiceMediaSessionBinding`). Disposing the old
-/// handler is the point — it makes it inert, so a stale command can't reach a
+/// handler is the point - it makes it inert, so a stale command can't reach a
 /// controller it no longer speaks for.
 ///
 /// Settles completely: an attach that is still in flight is superseded (it

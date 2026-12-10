@@ -24,7 +24,7 @@ final playlistStoreProvider = Provider<PlaylistStore>((ref) {
 });
 
 /// The app's [PlaylistRepository]. The data-layer default is local-only (no
-/// remote gateways) — exactly what tests and offline use need; the composition
+/// remote gateways) - exactly what tests and offline use need; the composition
 /// root overrides it to sync with the signed-in servers (see
 /// [remotePlaylistSyncOverride]). Disposed with the scope.
 final playlistRepositoryProvider = Provider<PlaylistRepository>((ref) {
