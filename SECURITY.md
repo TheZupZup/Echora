@@ -1,7 +1,8 @@
 # Security policy
 
-Thanks for taking the time to look at Linthra's security. Linthra is early alpha,
-built by a small group, and reports are genuinely useful.
+Thanks for taking the time to look at Linthra's security. Linthra is stable on
+Android and Linux desktop, and security reports are always useful. Windows is
+planned but is not a supported release target yet.
 
 ## Reporting a vulnerability
 
@@ -25,7 +26,7 @@ fine; the advisory form is easier to coordinate a fix in.
 The more of this you can give, the faster a fix lands:
 
 - what the issue is and what an attacker gets out of it
-- affected version or commit, and platform (Android or Linux)
+- affected version or commit, and platform
 - steps to reproduce, ideally minimal
 - any proof-of-concept, logs, or screenshots
 
