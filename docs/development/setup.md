@@ -1,15 +1,15 @@
 # Development
 
 Linthra is a standard Flutter app. The **Android** (`android/`) and **Linux**
-(`linux/`) platform scaffolds are both committed, so no `flutter create` step is
-needed for either. Any other native platform folder (`windows/`, `macos/`, …)
-would be generated locally, and none is a target today.
+(`linux/`) platform scaffolds are committed and supported. The **Windows**
+(`windows/`) scaffold is not committed yet; Windows is a planned target, not
+an available build today. Contributors interested in bringing it up are
+welcome; see the [contributor roadmap](contributor-roadmap.md#windows-desktop-planned).
 
 > Building for the Linux desktop? Start with
-> [Linux desktop](../linux/desktop.md) — required native packages, how to run
-> from source, and what is intentionally unsupported so far (playback, most of
-> all). Android is the platform Linthra ships on; Linux is not production-ready
-> yet.
+> [Linux desktop](../linux/desktop.md) for required native packages, build and
+> run instructions, and desktop-specific behavior. Linux is a stable,
+> functional target alongside Android.
 
 > New to the code itself? The [codebase tour](codebase-tour.md) maps where each
 > feature lives and how the pieces fit together.
