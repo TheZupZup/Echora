@@ -3,38 +3,12 @@
 Linthra has a native Flutter Linux target. This page is how to build and run it,
 what works today, and what deliberately does not yet.
 
-> **Linux is not production-ready.** This is the second milestone of
-> [issue #376](https://github.com/TheZupZup/Linthra/issues/376): the app
-> compiles, launches, renders in a real desktop window, and plays local and
-> server audio. Desktop media controls and packaging are later milestones.
-> Android is unaffected and remains the platform Linthra actually ships on.
+> **Linux desktop is stable and functional.** The native Flutter app supports
+> local music and self-hosted servers, encrypted credential storage, and
+> official GitHub Release builds. This page documents how to build and run it,
+> its desktop integrations, and the remaining platform-specific limitations.
 
-## What exists after this milestone
-
-* `linux/` is committed, like `android/`. No `flutter create` step.
-* `flutter build linux` produces a runnable bundle.
-* The window carries Linthra's real identity: application id
-  `io.github.thezupzup.linthra` (the same reverse-DNS id as the Android build),
-  window title `Linthra`, a 1180×780 default size and a 420×600 minimum.
-* The window remembers its size, maximized state and (on X11) its position
-  across restarts — see [Window state](#window-state).
-* Every shared layer is the same code Android runs: domain models, providers,
-  repositories, routing, theming, the local scanner, and the Jellyfin /
-  Navidrome / Subsonic / Plex integrations.
-* Server credentials persist in **encrypted** storage on Linux, through the
-  desktop Secret Service (see [Secure storage](#secure-storage)).
-* CI builds the Linux target on every PR
-  ([`linux-desktop-build.yml`](../../.github/workflows/linux-desktop-build.yml)).
-  For an official release, that same workflow is separately dispatched to
-  build at the exact release tag, package the bundle into a `.tar.gz`, and
-  attach it to the GitHub Release — see [Release tarball](#release-tarball)
-  below and
-  [docs/distribution/release-process.md §4a](../distribution/release-process.md#4a-linux-release-tarball-dispatched-alongside-the-android-build).
-* A stable Release also carries an installable `.flatpak` bundle, built by
-  [`flatpak-build.yml`](../../.github/workflows/flatpak-build.yml) at the same tag
-  — see
-  [Installing from GitHub Releases](#installing-from-github-releases-flatpak).
-
+## Current Linux desktop support
 ## Required packages
 
 The Flutter Linux toolchain plus the native libraries Linthra's plugins need,
