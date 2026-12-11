@@ -9,4 +9,4 @@
      checks the built App Bundle still has them
      (scripts/check_android_kept_resources.py). -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/ic_shuffle,@drawable/ic_favorite,@drawable/audio_service_play_arrow,@drawable/audio_service_pause,@drawable/audio_service_stop,@drawable/audio_service_skip_next,@drawable/audio_service_skip_previous" />
+    tools:keep="@drawable/ic_shuffle,@drawable/ic_shuffle_active,@drawable/ic_favorite,@drawable/audio_service_play_arrow,@drawable/audio_service_pause,@drawable/audio_service_stop,@drawable/audio_service_skip_next,@drawable/audio_service_skip_previous" />

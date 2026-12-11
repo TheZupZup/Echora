@@ -128,6 +128,101 @@ void main() {
       expect(controller.seeks, [const Duration(seconds: 12)]);
     });
 
+    group('Android Auto startup restore (#1116)', () {
+      late Completer<void> startup;
+
+      setUp(() {
+        startup = Completer<void>();
+        LinthraAudioHandler.waitForStartupRestore(startup.future);
+      });
+
+      tearDown(() async {
+        if (!startup.isCompleted) startup.complete();
+        await _settle();
+      });
+
+      Future<void> restoreQueue() async {
+        await controller.restoreSession(
+          tracks: _library,
+          startIndex: 1,
+          position: const Duration(seconds: 155),
+        );
+      }
+
+      test('early play waits for the saved queue and position', () async {
+        final pending = handler.play();
+        await _settle();
+
+        expect(controller.playCount, 0);
+
+        await restoreQueue();
+        startup.complete();
+        await pending;
+
+        expect(controller.playCount, 1);
+        expect(controller.state.currentTrack?.id, 'b');
+        expect(controller.state.position, const Duration(seconds: 155));
+        expect(controller.state.previous.single.id, 'a');
+        expect(controller.state.upNext.single.id, 'c');
+      });
+
+      test('pause cancels a pending startup play', () async {
+        final pending = handler.play();
+        await handler.pause();
+
+        await restoreQueue();
+        startup.complete();
+        await pending;
+
+        expect(controller.pauseCount, 1);
+        expect(controller.playCount, 0);
+      });
+
+      test('stop cancels a pending startup play', () async {
+        final pending = handler.play();
+        await handler.stop();
+
+        await restoreQueue();
+        startup.complete();
+        await pending;
+
+        expect(controller.stopCount, 1);
+        expect(controller.playCount, 0);
+      });
+
+      test('restoring a session never autoplays by itself', () async {
+        await restoreQueue();
+        startup.complete();
+        await _settle();
+
+        expect(controller.playCount, 0);
+        expect(controller.state.status, PlaybackStatus.paused);
+        expect(controller.state.position, const Duration(seconds: 155));
+      });
+
+      test('repeated early play requests resume only once', () async {
+        final first = handler.play();
+        final second = handler.play();
+
+        await restoreQueue();
+        startup.complete();
+
+        await Future.wait([first, second]);
+        expect(controller.playCount, 1);
+      });
+
+      test('detached handler cannot resume after restoration', () async {
+        final pending = handler.play();
+        await handler.dispose();
+
+        await restoreQueue();
+        startup.complete();
+        await pending;
+
+        expect(controller.playCount, 0);
+      });
+    });
+
     group('Android Auto track navigation (#638)', () {
       // The car's Next / Previous must reach Linthra's real queue, exactly
       // once per press, and leave the session showing the track that is now

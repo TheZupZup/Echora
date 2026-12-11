@@ -67,6 +67,20 @@ void main() {
         for (final control in handler.playbackState.value.controls)
           control.androidIcon,
       ]);
+
+      controller.emit(PlaybackState(
+        status: status,
+        currentTrack: track('b'),
+        previous: <Track>[track('a')],
+        upNext: <Track>[track('c')],
+        hasPrevious: true,
+        shuffleEnabled: true,
+      ));
+      await Future<void>.delayed(Duration.zero);
+      icons.addAll(<String>[
+        for (final control in handler.playbackState.value.controls)
+          control.androidIcon,
+      ]);
     }
 
     expect(
@@ -77,6 +91,8 @@ void main() {
         'drawable/audio_service_play_arrow',
         'drawable/audio_service_stop',
         'drawable/audio_service_skip_next',
+        'drawable/ic_shuffle',
+        'drawable/ic_shuffle_active',
       ]),
       reason: 'the states above no longer reach every control',
     );
