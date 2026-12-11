@@ -1237,14 +1237,14 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/rustls/rustls-0.23.46.crate",
-        "sha256": "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf",
-        "dest": "cargo/vendor/rustls-0.23.46"
+        "url": "https://static.crates.io/crates/rustls/rustls-0.23.48.crate",
+        "sha256": "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8",
+        "dest": "cargo/vendor/rustls-0.23.48"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf\", \"files\": {}}",
-        "dest": "cargo/vendor/rustls-0.23.46",
+        "contents": "{\"package\": \"86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8\", \"files\": {}}",
+        "dest": "cargo/vendor/rustls-0.23.48",
         "dest-filename": ".cargo-checksum.json"
     },
     {
@@ -1614,27 +1614,27 @@
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/ureq/ureq-3.5.2.crate",
-        "sha256": "3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d",
-        "dest": "cargo/vendor/ureq-3.5.2"
+        "url": "https://static.crates.io/crates/ureq/ureq-3.6.0.crate",
+        "sha256": "d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4",
+        "dest": "cargo/vendor/ureq-3.6.0"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"3ac5cecf619ca81f66a96482db09687c9f7465af65f4300a8c30cca05bd5a59d\", \"files\": {}}",
-        "dest": "cargo/vendor/ureq-3.5.2",
+        "contents": "{\"package\": \"d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4\", \"files\": {}}",
+        "dest": "cargo/vendor/ureq-3.6.0",
         "dest-filename": ".cargo-checksum.json"
     },
     {
         "type": "archive",
         "archive-type": "tar-gzip",
-        "url": "https://static.crates.io/crates/ureq-proto/ureq-proto-0.7.1.crate",
-        "sha256": "622dce33c252115466d83f63e9744a18f12b4406aae51a01c15ad8fcf1185eb3",
-        "dest": "cargo/vendor/ureq-proto-0.7.1"
+        "url": "https://static.crates.io/crates/ureq-proto/ureq-proto-0.7.2.crate",
+        "sha256": "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57",
+        "dest": "cargo/vendor/ureq-proto-0.7.2"
     },
     {
         "type": "inline",
-        "contents": "{\"package\": \"622dce33c252115466d83f63e9744a18f12b4406aae51a01c15ad8fcf1185eb3\", \"files\": {}}",
-        "dest": "cargo/vendor/ureq-proto-0.7.1",
+        "contents": "{\"package\": \"cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57\", \"files\": {}}",
+        "dest": "cargo/vendor/ureq-proto-0.7.2",
         "dest-filename": ".cargo-checksum.json"
     },
     {

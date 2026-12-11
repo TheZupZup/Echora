@@ -10,6 +10,7 @@ import '../core/models/subsonic_session.dart';
 import '../core/services/artwork_disk_cache.dart';
 import '../core/services/artwork_server.dart';
 import '../core/services/desktop_window_lifecycle_service.dart';
+import '../core/services/linthra_audio_handler.dart';
 import '../core/services/media_session_binding.dart';
 import '../core/services/playback_reporting_service.dart';
 import '../core/services/playback_session_persistence.dart';
@@ -245,6 +246,7 @@ Future<ApplicationHandle> bootstrapApplication(
     container: container,
     closingReportDeadline: closingReportDeadline,
   );
+  final Completer<void> mediaStartup = Completer<void>();
   try {
     // The desktop window lifecycle: what a window close does, and the
     // explicit quit. Started before the media session so MPRIS can offer the
@@ -293,6 +295,8 @@ Future<ApplicationHandle> bootstrapApplication(
         PlatformMediaSessionBinding(
           labels: mediaLabelsFor(container.read(appStringsProvider)),
         );
+    LinthraAudioHandler.waitForStartupRestore(mediaStartup.future);
+
     final MediaSession? session = await binding.attach(
       container.read(playbackControllerProvider),
       container.read(musicLibraryRepositoryProvider),
@@ -515,6 +519,8 @@ Future<ApplicationHandle> bootstrapApplication(
       final Future<void> restored =
           sessionPersistence.restore().catchError((Object _) {
         // Ignore: a failed restore must never stop the app from launching.
+      }).whenComplete(() {
+        if (!mediaStartup.isCompleted) mediaStartup.complete();
       });
       try {
         await restored.timeout(_sessionRestoreDeadline);
@@ -523,8 +529,13 @@ Future<ApplicationHandle> bootstrapApplication(
       }
     }
 
+    if (sessionPersistence == null && !mediaStartup.isCompleted) {
+      mediaStartup.complete();
+    }
+
     return handle;
   } catch (error, stackTrace) {
+    if (!mediaStartup.isCompleted) mediaStartup.complete();
     // Unwind everything this bootstrap managed to create, then surface the
     // original failure untouched - the cleanup must not become the error the
     // caller sees.

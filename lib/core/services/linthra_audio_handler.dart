@@ -160,6 +160,19 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
   // second, invisible driver of the queue.
   bool _detached = false;
 
+  static Future<void>? _startupRestore;
+  int _transportGeneration = 0;
+
+  /// Holds early media-session Play requests until startup restore settles.
+  static void waitForStartupRestore(Future<void> restored) {
+    _startupRestore = restored;
+    unawaited(restored.whenComplete(() {
+      if (identical(_startupRestore, restored)) {
+        _startupRestore = null;
+      }
+    }));
+  }
+
   /// Whether [dispose] has run, i.e. this handler no longer speaks for the
   /// session and forwards nothing to the controller.
   bool get isDetached => _detached;
@@ -198,6 +211,12 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     // is accounted for and distinguishable from an unwanted self-resume - which,
     // with the engine's audio-focus auto-resume disabled, no longer happens.
     StabilityDiagnostics.playCommand('media-session');
+    final int generation = ++_transportGeneration;
+    final Future<void>? restoring = _startupRestore;
+    if (restoring != null && _controller.state.currentTrack == null) {
+      await restoring;
+    }
+    if (_detached || generation != _transportGeneration) return;
     await _controller.play();
   }
 
@@ -210,12 +229,14 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
     // report can tell a real session PAUSE apart from an audio-focus-loss or
     // becoming-noisy pause (both logged under `audio focus:` by the engine).
     StabilityDiagnostics.pauseCommand('media-session');
+    _transportGeneration++;
     await _controller.pause();
   }
 
   @override
   Future<void> stop() async {
     if (_detached) return;
+    _transportGeneration++;
     await _controller.stop();
     await super.stop();
   }
@@ -918,7 +939,9 @@ class LinthraAudioHandler extends audio.BaseAudioHandler {
       audio.MediaControl.stop,
       if (state.hasNext) audio.MediaControl.skipToNext,
       audio.MediaControl.custom(
-        androidIcon: 'drawable/ic_shuffle',
+        androidIcon: state.shuffleEnabled
+            ? 'drawable/ic_shuffle_active'
+            : 'drawable/ic_shuffle',
         label: _labels.shuffleAction,
         name: 'shuffle',
       ),
